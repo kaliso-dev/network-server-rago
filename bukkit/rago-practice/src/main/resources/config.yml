@@ -291,20 +291,24 @@ kb-displace:
 
 # Block extend on the owner's map Double Block Ladder (the owner's ask of 28/11, evening, in the place
 # of the three levels of BlockClutchExtend): the edge of a pit, RagoBot in front of the player, a
-# zombie that never moves, with the sword of Knockback II of the zombie of the map; a second after
-# the start it hits the player over the pit, and they double extend with their wool and ladders.
+# zombie that never moves; a second after the start it hits the player over the pit, a plain hit
+# (the owner, 28/11, night: "un kb normal"), and they double extend with their wool and ladders.
 # "centre" and "zone": as the sumo maps (the command blocks, the redstone, the white wool and the
 # ladders of the map are left out, as its own reset does); "joueur": where the player starts, x, y,
-# z, yaw, pitch as F3 gives them (facing RagoBot); "bot": where RagoBot stands, x, y, z, yaw (facing
-# the player, 1 to 3 blocks away); "sol": the height of the floor of the pit, down on it the
-# attempt fails. Without the world: plain blocks at the same places.
+# z, yaw, pitch as F3 gives them (facing RagoBot; a block behind the edge of the platform, the
+# owner's ask); "bot": where RagoBot stands, x, y, z, yaw (facing the player, 1 to 3 blocks away);
+# "sol": the height of the floor of the pit, down on it the attempt fails; "niveaux" (optional): the
+# five levels of the green dye, Very Easy to Impossible, each [lowest, highest] height of the block
+# a save stands on (or the ladder it holds on to): the bands of colour of the map's walls, lime,
+# yellow, orange, red, gray. Without the world: plain blocks at the same places.
 block-extend:
   monde: "Double Block Ladder"
   centre: [0, 99, 0]
   zone: [-7, 87, -5, 7, 99, 19]
-  joueur: [0.5, 100, 0.5, 180, 0]
+  joueur: [0.5, 100, 1.5, 180, 0]
   bot: [0.5, 100, -1.5, 0]
   sol: 87
+  niveaux: [[98, 99], [96, 97], [94, 95], [91, 93], [90, 90]]
 
 # Block clutch on the owner's map BlockClutchNew: its island alone, its bed and its end stone
 # defense, copied once ("centre" and "zone" as the sumo maps; the islands of the players stand 28

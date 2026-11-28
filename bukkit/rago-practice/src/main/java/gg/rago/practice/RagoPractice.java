@@ -664,7 +664,8 @@ public final class RagoPractice extends JavaPlugin {
     /**
      * The course of the block extend (block-extend): the owner's map Double Block Ladder copied once
      * (without its command blocks, its redstone, nor the white wool and the ladders its own reset
-     * clears), the start of the player, RagoBot's place and the floor of the pit. With a mistake in
+     * clears), the start of the player, RagoBot's place, the floor of the pit and the bands of the five
+     * levels (niveaux, optional: the colours of the map's walls). With a mistake in
      * the section, the plugin's own blocks; without the world, the places of the section on plain
      * blocks.
      */
@@ -688,7 +689,16 @@ public final class RagoPractice extends JavaPlugin {
         if (copy != null) {
             copy = copy.without(BlockExtendTraining.leftovers(copy));
         }
-        return new BlockExtendTraining.Course(copy, at, bot, floor);
+        int[][] bands = BlockExtendTraining.MAP_BANDS;
+        List<?> levels = section.getList("niveaux");
+        if (levels != null) {
+            bands = new int[levels.size()][];
+            for (int k = 0; k < bands.length; k++) {
+                List<?> pair = (List<?>) levels.get(k);
+                bands[k] = new int[] {(int) number(pair.get(0)) - origin[1], (int) number(pair.get(1)) - origin[1]};
+            }
+        }
+        return new BlockExtendTraining.Course(copy, at, bot, floor, bands);
     }
 
     /** What is wrong with the block-extend section, or null. */
@@ -730,6 +740,26 @@ public final class RagoPractice extends JavaPlugin {
         int floor = section.getInt("sol");
         if (floor < Math.min(zone[1], zone[4]) || floor >= number(a.get(1)) - 2) {
             return "sol: in the zone, under the start";
+        }
+        if (section.contains("niveaux")) {
+            List<?> levels = section.getList("niveaux");
+            if (levels == null || levels.size() != BlockExtendTraining.variants().length) {
+                return "niveaux: " + BlockExtendTraining.variants().length + " pairs [lowest, highest], one a level";
+            }
+            for (Object level : levels) {
+                if (!numbersOf(level, 2)) {
+                    return "niveaux: each a pair [lowest, highest] of heights of blocks";
+                }
+                List<?> pair = (List<?>) level;
+                double low = number(pair.get(0));
+                double high = number(pair.get(1));
+                if (low != Math.floor(low) || high != Math.floor(high) || low > high) {
+                    return "niveaux: whole heights, the lowest first";
+                }
+                if (low <= floor || high >= number(a.get(1))) {
+                    return "niveaux: over the floor of the pit, under the start";
+                }
+            }
         }
         return null;
     }
