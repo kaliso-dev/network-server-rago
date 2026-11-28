@@ -95,10 +95,9 @@ categories:
     slogan: "&aDuel your friends &7or &aanyone"
     description:
       - "Bed fight, Top BedFight, top"
-      - "bridge, bridge fight, block"
-      - "placement in 1v1 or 2v2; Lobby"
-      - "Fight, sumo, boxing, fireball"
-      - "fight, bow."
+      - "bridge, block placement in"
+      - "1v1 or 2v2; Lobby Fight, sumo,"
+      - "boxing, fireball fight, bow."
       - "/duel a player to challenge them."
   # the modes without a queue: in at once, with whoever is there
   arenes:
@@ -1799,11 +1798,14 @@ modes:
       - "four defenders: 5 players,"
       - "each attacks once, in turn."
   # Bridge fight FFA (the arena of several platforms) left the Arenas (the owner, 27/11): its
-  # records stay in the data; the Bridge fight 1v1 and 2v2 stay in the Duels
+  # records stay in the data. The Bridge fight 1v1 and 2v2 left the Duels too (the owner, 29/11:
+  # "Supprimer LE MOD BRIDGE FIGHT dans Duel"): hidden from the selector, /duel and the NPCs, their
+  # stats kept; the 1v1 stays for its kit, that Ranked Bridge Fight 1v1 plays (kit-de).
   bridge-fight-1v1:
     nom: "&aBridge fight 1v1"
     categorie: duels
     groupe: bridge-fight
+    cache: true
     icone: WOOL
     equipes: 2
     joueurs-par-equipe: 1
@@ -1817,6 +1819,7 @@ modes:
     nom: "&aBridge fight 2v2"
     categorie: duels
     groupe: bridge-fight
+    cache: true
     icone: WOOL
     equipes: 2
     joueurs-par-equipe: 2

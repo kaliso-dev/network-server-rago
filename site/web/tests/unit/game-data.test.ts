@@ -108,7 +108,17 @@ describe('the game data', () => {
     );
     expect(kitHolders.has('invis-practice') && kitHolders.has('bed-break-simulator')).toBe(true);
     expect(kitHolders.has('lobby-fight-ffa'), 'Lobby Fight FFA is played from the selector').toBe(false);
-    const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id));
+    // a hidden mode that is neither an event of /host nor a size of a private game is no longer
+    // played from the lobby: not on the site either
+    const sizes = new Set<string>([
+      ...Object.values<{ cartes?: string[] }>(lobby['parties-privees-equipes'] ?? {}).flatMap((room) => room.cartes ?? []),
+      ...Object.values<string[]>(lobby['parties-privees'] ?? {}).flat(),
+    ]);
+    const retired = Object.keys(configModes).filter(
+      (id) => configModes[id]?.cache === true && !kitHolders.has(id) && !id.startsWith('event-') && !sizes.has(id),
+    );
+    expect(retired.sort()).toEqual(['bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']);
+    const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id) && !retired.includes(id));
     expect(game.modes.map((mode) => mode.id).sort()).toEqual(shown.sort());
     for (const mode of game.modes) {
       expect(mode.plugins, mode.id).toHaveLength(1);
@@ -135,6 +145,13 @@ describe('the game data', () => {
       'bed-break-simulator-1v2', 'invis-practice-1v2', 'clutch-scenario-1v2', 'bed-fight-1v2']);
     const events = game.modes.filter((mode) => mode.event);
     expect(events.every((mode) => lobby.modes[mode.id].cache === true)).toBe(true);
+    // the events are those of /host only; a mode out of the selector for good is not on the site
+    // (the Bridge fight out of the Duels, the owner, 29/11; 2017 Bedwars, kept for the bots of the CI)
+    expect(events.map((mode) => mode.id)).toEqual(['event-sumo', 'event-brackets', 'event-lms']);
+    for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']) {
+      expect(game.modes.some((mode) => mode.id === gone), gone).toBe(false);
+    }
+    expect(modeOf('ranked-bridge-fight-1v1').category).toBe('classe');
     // the 4s and 2s of Bedwars Normal: hidden too, but no events, played only from Bedwars Normal
     for (const size of ['bedwars-normal-4s', 'bedwars-normal-2s']) {
       expect(modeOf(size).event, size).toBe(false);

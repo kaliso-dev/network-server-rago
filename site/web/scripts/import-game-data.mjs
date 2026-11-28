@@ -273,7 +273,12 @@ export function buildGameData() {
       }
     }
   }
-  const modes = Object.entries(lobby.modes).filter(([id]) => !kitHolders.has(id)).map(([id, mode]) => ({
+  // the events of /host (EventGame), out of the selector: the other modes out of it, neither an
+  // event, nor a size, nor the kit of another, are no longer played from the lobby (the Bridge fight
+  // out of the Duels, the owner, 29/11; 2017 Bedwars, kept for the bots of the CI): not on the site
+  const eventIds = new Set([...read(SOURCES.eventGame).matchAll(/^\s*[A-Z_]+\("([a-z0-9-]+)",/gm)].map((m) => 'event-' + m[1]));
+  const retired = (id, mode) => mode.cache === true && !(id in sizeOf) && !eventIds.has(id);
+  const modes = Object.entries(lobby.modes).filter(([id, mode]) => !kitHolders.has(id) && !retired(id, mode)).map(([id, mode]) => ({
     id,
     name: plain(mode.nom),
     colour: colourOf(mode.nom),
@@ -283,7 +288,7 @@ export function buildGameData() {
     format: format(mode),
     ranked: mode.classe === true,
     startHere: mode['commencer-ici'] === true,
-    event: mode.cache === true && !(id in sizeOf),
+    event: mode.cache === true && eventIds.has(id),
     sizeOf: sizeOf[id] ?? null,
     description: paragraph(mode.description),
     plugins: pluginsOf(id),
@@ -323,7 +328,7 @@ export function buildGameData() {
     name: plain(group.nom),
     description: paragraph(group.description),
     modes: modes.filter((mode) => mode.group === id).map((mode) => mode.id),
-  }));
+  })).filter((group) => group.modes.length > 0);
 
   const rewards = lobby.saison?.recompenses ?? {};
   const divisions = Object.entries(lobby.elo.divisions).map(([name, division]) => ({
