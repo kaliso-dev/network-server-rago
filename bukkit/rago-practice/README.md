@@ -512,6 +512,15 @@ checkpoint. Les valeurs de départ ci-dessous sont **à régler avec le proprié
   `blocs-secondes` (3, « despawn très vite » : à confirmer). Aucune frappe : ni poussée, ni dégât.
   Les maps du propriétaire pourront aller dans `fireball-knockback.cartes` (comme celles du sumo,
   avec un départ pour chacun des trois) ; sans map, la plateforme du plugin.
+  Dans d'autres tailles aussi, en un seul objet du menu (ta demande du 28/11, « Oui 1v1 1v1v1 ou
+  meme 1v1v1v1 et meme par team quand les joueurs lance en party ») : `fireball-knockback-1v1`,
+  `fireball-knockback` (1v1v1), `fireball-knockback-1v1v1v1` (quatrième couleur : jaune),
+  `fireball-knockback-2v2` et `fireball-knockback-3v3` (les joueurs d'une équipe côte à côte au
+  départ, la dernière équipe sur la plateforme gagne la manche ; la fireball d'un coéquipier pousse
+  comme en Bed Wars). Mêmes réglages, même plateforme ou mêmes maps (quatre départs pour le
+  1v1v1v1), dans les mêmes arènes. En party : la taille cliquée si elle prend la party,
+  sinon la plus petite qui la prend (2 : le 1v1, 3 : le 1v1v1, 4 : le 1v1v1v1 ou le 2v2, 5 ou 6 :
+  le 3v3).
 - **Snowball Spleef** (`snowball-spleef`) : deux sols de neige au-dessus du vide, l'un sous
   l'autre (`etages` 2, `ecart-etages` 9 blocs entre eux, 6 avant ta demande du 22/11 à 19h55 ;
   `rayon` 18, à confirmer : ton choix du 22/11, « agrandi la map, fait 2 étages »), une pelle en

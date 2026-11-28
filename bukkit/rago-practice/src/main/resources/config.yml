@@ -376,7 +376,12 @@ bow-practice:
 # start, "despawn très vite": to confirm), cracking more and more. No hits and no damage: only the
 # fireballs push. The last one on the platform wins the round, the first to points-pour-gagner rounds
 # (1 to 10) wins. cartes: the owner's maps, as the boxing's (with "departs", one for each of the
-# three); none: the platform of the plugin.
+# three; four for the 1v1v1v1, a map with fewer is played from the starts of the plugin's
+# platform); none: the platform of the plugin. Every size of the lobby (the owner, 28/11: "Oui 1v1
+# 1v1v1 ou meme 1v1v1v1 et meme par team quand les joueurs lance en party": fireball-knockback-1v1,
+# fireball-knockback (1v1v1), fireball-knockback-1v1v1v1, fireball-knockback-2v2 and -3v3) plays
+# with these settings; in teams, the players of a team start side by side, and a teammate's
+# fireball pushes as in Bed Wars.
 fireball-knockback:
   points-pour-gagner: 1
   rayon: 20

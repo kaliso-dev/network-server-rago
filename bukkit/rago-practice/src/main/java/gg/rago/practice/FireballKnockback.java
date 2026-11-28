@@ -35,6 +35,11 @@ import org.bukkit.util.Vector;
  * each block placed gone after a few seconds. No hits, no damage: only the push of the fireballs.
  * The last one on the platform wins the round. Not the Fireball fight of the Duels ({@link
  * FireballFight}, with beds). Its settings: fireball-knockback in config.yml.
+ *
+ * <p>In other sizes too (the owner, 28/11: "Oui 1v1 1v1v1 ou meme 1v1v1v1 et meme par team quand les
+ * joueurs lance en party"): 1v1 and 1v1v1v1 each for themselves, and 2v2 and 3v3 in teams
+ * ({@link #inTeams}), the last team with a player on the platform winning the round. Every size
+ * plays with the same settings, on the same platform or maps.
  */
 final class FireballKnockback extends Duel {
 
@@ -87,10 +92,12 @@ final class FireballKnockback extends Duel {
     /** The names of the items, in the kit as the player arranged it. */
     static final String FIREBALL_NAME = ChatColor.GOLD + "Fireball";
     static final String GUST_NAME = ChatColor.AQUA + "Wind gust";
-    /** The three sides: their colour in the chat, their name and the colour of their wool. */
-    static final ChatColor[] SIDE_CHAT = {ChatColor.RED, ChatColor.BLUE, ChatColor.GREEN};
-    static final String[] SIDE_NAMES = {"Red", "Blue", "Green"};
-    static final int[] SIDE_WOOL = {Shapes.RED, Shapes.BLUE, Shapes.LIME};
+    /** The sides, four at most (1v1v1v1): their colour in the chat, their name and the colour of their wool. */
+    static final ChatColor[] SIDE_CHAT = {ChatColor.RED, ChatColor.BLUE, ChatColor.GREEN, ChatColor.YELLOW};
+    static final String[] SIDE_NAMES = {"Red", "Blue", "Green", "Yellow"};
+    static final int[] SIDE_WOOL = {Shapes.RED, Shapes.BLUE, Shapes.LIME, Shapes.YELLOW};
+    /** Blocks between two players of a team at the start, side by side. */
+    static final double TEAMMATE_GAP = 2;
     /** How often the cracks of the blocks placed are brought up to date. */
     private static final int CRACK_TICKS = 5;
 
@@ -117,16 +124,54 @@ final class FireballKnockback extends Duel {
     private final Deque<Placed> decaying = new ArrayDeque<>();
     private final Map<Block, Placed> latest = new HashMap<>();
 
-    /** Teams: a player a side ({@link RedRover#alone}), three of them. */
+    /** Teams: the sides of the game ({@link #sidesOf}), two to four of them. */
     FireballKnockback(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, int target, Settings settings) {
         super(host, mode, arena, teams, target);
         this.settings = settings;
         this.scores = new int[sides.size()];
     }
 
+    /**
+     * True for a size played in teams (2v2, 3v3: two teams of several players); false for one
+     * played each for themselves (1v1, and 1v1v1 and 1v1v1v1, which the lobby brings as one team).
+     */
+    static boolean inTeams(GameMode mode) {
+        return mode.teams() >= 2 && mode.playersPerTeam() >= 2;
+    }
+
+    /** The sides of a game of this mode: its teams as the lobby made them, or a player a side ({@link RedRover#alone}). */
+    static List<List<Player>> sidesOf(GameMode mode, List<List<Player>> teams) {
+        if (!inTeams(mode)) {
+            return RedRover.alone(teams);
+        }
+        List<List<Player>> sides = new ArrayList<>();
+        for (List<Player> team : teams) {
+            if (!team.isEmpty()) {
+                sides.add(team);
+            }
+        }
+        return sides;
+    }
+
     @Override
     String title() {
         return "Fireball Fight";
+    }
+
+    /** True while a side holds more than one player (a game in teams). */
+    private boolean teamGame() {
+        for (List<UUID> side : sides) {
+            if (side.size() > 1) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Who a side is in the messages: its player each for themselves, its colour in teams ("Red"). */
+    private String whoOf(int side) {
+        List<UUID> players = sides.get(side);
+        return players.size() == 1 ? nameOf(players.get(0)) : nameOfSide(side);
     }
 
     /** The colour of a side in the chat. */
@@ -152,14 +197,20 @@ final class FireballKnockback extends Duel {
         List<String> others = new ArrayList<>();
         for (int s = 0; s < sides.size(); s++) {
             if (s != side) {
-                others.add(chatOf(s) + namesOf(s) + ChatColor.GREEN);
+                // in teams: "Blue (A, B)"
+                others.add(chatOf(s) + (sides.get(s).size() > 1 ? nameOfSide(s) + " (" + namesOf(s) + ")" : namesOf(s))
+                        + ChatColor.GREEN);
             }
         }
         player.sendMessage(ChatColor.GREEN + title() + " against " + joined(others) + ": first to " + goal() + " wins.");
+        boolean teams = teamGame();
+        if (sides.get(side).size() > 1) {
+            player.sendMessage(ChatColor.GRAY + "Your team: " + chatOf(side) + namesOf(side));
+        }
         player.sendMessage(ChatColor.GRAY + "Knock them off with your fireballs (right click); jump twice to double jump."
                 + " Your wool never runs out, but each block goes after " + settings.blockSeconds
-                + (settings.blockSeconds == 1 ? " second" : " seconds") + ". No hits, no damage: the last one on the platform"
-                + " wins the round.");
+                + (settings.blockSeconds == 1 ? " second" : " seconds") + ". No hits, no damage: the last "
+                + (teams ? "team" : "one") + " on the platform wins the round.");
     }
 
     /** "A", "A and B", "A, B and C". */
@@ -217,6 +268,18 @@ final class FireballKnockback extends Duel {
         return new double[] {x, z, Math.toDegrees(Math.atan2(x, -z))};
     }
 
+    /**
+     * A start moved this many blocks to the side, across the way it looks (a player of a team
+     * beside the others, {@link #across}), looking the same way: x, z and the yaw.
+     */
+    static double[] beside(double[] start, double offset) {
+        double distance = Math.hypot(start[0], start[1]);
+        if (distance < 1e-9 || offset == 0) {
+            return start.clone();
+        }
+        return new double[] {start[0] - start[1] / distance * offset, start[1] + start[0] / distance * offset, start[2]};
+    }
+
     @Override
     Location spawnOf(UUID player) {
         int side = Math.max(0, sideOf(player));
@@ -226,7 +289,7 @@ final class FireballKnockback extends Duel {
                 return start;
             }
         }
-        double[] start = start(side, sides.size(), startDistance(settings.radius));
+        double[] start = beside(start(side, sides.size(), startDistance(settings.radius)), across(player) * TEAMMATE_GAP);
         return arena.at(0.5 + start[0], 1, 0.5 + start[1], (float) start[2]);
     }
 
@@ -302,10 +365,13 @@ final class FireballKnockback extends Duel {
     void blasted(Player player, Player thrower, double damage) {
     }
 
-    /** The others are pushed harder than in Bed Wars; the thrower's own fireball jump stays as it is. */
+    /**
+     * The others are pushed harder than in Bed Wars; the thrower's own fireball jump stays as it is,
+     * and so does the push of a teammate's fireball (2v2, 3v3), as in Bed Wars.
+     */
     @Override
     double[] fireballPush(Player player, Player thrower, double[] push) {
-        if (thrower == null || thrower.equals(player)) {
+        if (thrower == null || thrower.equals(player) || sameSide(thrower.getUniqueId(), player.getUniqueId())) {
             return push;
         }
         return scaled(push, settings.across, settings.up);
@@ -561,7 +627,8 @@ final class FireballKnockback extends Duel {
         replayChat(chatOf(side) + "Point for " + nameOfSide(side) + ChatColor.GRAY + " " + scoreLine(scores, -1));
         for (Player player : online()) {
             int mine = sideOf(player.getUniqueId());
-            player.sendMessage((mine == side ? ChatColor.GREEN + "Point for you" : chatOf(side) + "Point for " + nameOf(sides.get(side).get(0)))
+            String ours = sides.get(side).size() > 1 ? "Point for your team" : "Point for you";
+            player.sendMessage((mine == side ? ChatColor.GREEN + ours : chatOf(side) + "Point for " + whoOf(side))
                     + ChatColor.GRAY + " " + scoreLine(scores, mine));
             pointSound(player, mine == side);
         }
@@ -610,7 +677,7 @@ final class FireballKnockback extends Duel {
         lines.add(cut(mode.name()));
         lines.add("");
         for (int side = 0; side < sides.size(); side++) {
-            String who = sides.get(side).isEmpty() ? nameOfSide(side) : nameOf(sides.get(side).get(0));
+            String who = sides.get(side).isEmpty() ? nameOfSide(side) : whoOf(side);
             String state = out.containsAll(sides.get(side)) ? ChatColor.GRAY + " ✘" : "";
             lines.add(cut(chatOf(side) + who + ": " + ChatColor.WHITE + scores[side] + state + (side == mine ? ChatColor.GRAY + " (you)" : "")));
         }

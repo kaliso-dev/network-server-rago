@@ -88,8 +88,9 @@ describe('the game data', () => {
       plugin === 'bedwars'
         ? bedwars.has(id)
         : practice.includes(`register("${id}"`) ||
-          // a ranked duel (plan 3.7), on the host of its mode of Solo
-          new RegExp(`alsoRanked\\([^;]*?,\\s*"${id}"\\);`).test(practice) ||
+          // a ranked duel (plan 3.7), on the host of its mode of Solo; another size of the Fireball
+          // Fight, on the host of its 1v1v1
+          new RegExp(`(?:alsoRanked|alsoSize)\\([^;]*?,\\s*"${id}"\\);`).test(practice) ||
           sumo.includes(`MODE_ID = "${id}"`) ||
           (id.startsWith('event-') && events.includes(`("${id.slice('event-'.length)}",`));
     // a private game plays the modes of its list, with the party; Bedwars Normal those of its maps
