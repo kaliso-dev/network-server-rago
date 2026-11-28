@@ -152,8 +152,8 @@ categories:
       - "against itself, at its size."
       - "Only the leader starts one."
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
-  # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and the six great
-  # duels in 1v1, the same games as their unranked modes (same maps, same kit, arranged once in the
+  # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
+  # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked modes (same maps, same kit, arranged once in the
   # kit editor), with their own queue. /duel and the private games of a party are never ranked.
   classe:
     nom: "&6&lRanked"
@@ -161,10 +161,10 @@ categories:
     slogan: "&6Your ELO &7in every game"
     description:
       - "Ranked Bedwars 1v1 to 4v4, and"
-      - "Bed Fight, Top Bridge, Bridge"
-      - "Fight, Block Placement, Sumo"
-      - "and Boxing in 1v1: each with"
-      - "its own ELO and divisions."
+      - "Bed Fight, Top Bridge, Block"
+      - "Placement, Sumo and Boxing in"
+      - "1v1: each with its own ELO and"
+      - "divisions."
 
 # At each arrival in the lobby, the ways to play in the chat: a line per category (its name and
 # slogan), a click opens its modes (/play category); at the first arrival, a title too. false: none.
@@ -1393,8 +1393,10 @@ modes:
     description:
       - "Ranked Bedwars, four against"
       - "four, on the RBW maps."
-  # The six great duels in ranked 1v1 (plan 3.7, the owner's choice of 22/11): the game of their
-  # unranked mode (kit-de: its kit, as each player arranged it), with their own queue by ELO.
+  # The great duels in ranked 1v1 (plan 3.7, the owner's choice of 22/11): the game of their
+  # unranked mode (kit-de: its kit, as each player arranged it), with their own queue by ELO. The
+  # Ranked Bridge Fight 1v1 left (the owner, 29/11: "Oui enleve le aussi", after the Bridge fight
+  # left the Duels): its ELO stays in the stats, never shown.
   ranked-bed-fight-1v1:
     nom: "&6Ranked Bed Fight 1v1"
     categorie: classe
@@ -1419,17 +1421,6 @@ modes:
       - "Top Bridge in 1v1, ranked: the"
       - "first to 5 points wins, your"
       - "ELO follows."
-  ranked-bridge-fight-1v1:
-    nom: "&6Ranked Bridge Fight 1v1"
-    categorie: classe
-    icone: WOOL
-    equipes: 2
-    joueurs-par-equipe: 1
-    classe: true
-    kit-de: bridge-fight-1v1
-    description:
-      - "Bridge fight in 1v1, ranked:"
-      - "first to 5, your ELO follows."
   ranked-block-fight-1v1:
     nom: "&6Ranked Block Placement 1v1"
     categorie: classe
@@ -1800,7 +1791,7 @@ modes:
   # Bridge fight FFA (the arena of several platforms) left the Arenas (the owner, 27/11): its
   # records stay in the data. The Bridge fight 1v1 and 2v2 left the Duels too (the owner, 29/11:
   # "Supprimer LE MOD BRIDGE FIGHT dans Duel"): hidden from the selector, /duel and the NPCs, their
-  # stats kept; the 1v1 stays for its kit, that Ranked Bridge Fight 1v1 plays (kit-de).
+  # stats kept; the Ranked Bridge Fight 1v1 left too ("Oui enleve le aussi").
   bridge-fight-1v1:
     nom: "&aBridge fight 1v1"
     categorie: duels

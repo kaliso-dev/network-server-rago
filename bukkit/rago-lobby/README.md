@@ -733,9 +733,10 @@ signature, pas la couleur de tout :
   confirmer.
 - **Solo / Party / Ranked (plan 3.7).** Les six premières catégories sont le Solo d'avant ; **Ranked**
   (`classe`) tient tous les modes classés, chacun avec son ELO, sa division, sa file par ELO et son
-  classement : Ranked Bedwars 1v1 à 4v4 (sorti de RBW Modes, ses ELO gardés) et les six grands duels
-  en 1v1 (ton choix du 22/11) : Ranked Bed Fight, Ranked Top Bridge, Ranked Bridge Fight, Ranked
-  Block Placement, Ranked Sumo et Ranked Boxing. Chacun est le même jeu que son mode de Solo (même
+  classement : Ranked Bedwars 1v1 à 4v4 (sorti de RBW Modes, ses ELO gardés) et les grands duels
+  en 1v1 (ton choix du 22/11) : Ranked Bed Fight, Ranked Top Bridge, Ranked Block Placement, Ranked
+  Sumo et Ranked Boxing (Ranked Bridge Fight retiré le 29/11 : « Oui enleve le aussi », son ELO
+  reste dans les stats sans être montré). Chacun est le même jeu que son mode de Solo (même
   map, même kit avec `kit-de:`, arrangé une fois dans l'éditeur), joué par le même plugin sur les
   mêmes zones, avec sa propre file ; le mode de Solo ne change pas, et `/duel` ne propose que lui
   (un `/duel` n'est jamais classé). **Party** (`party: true`, une catégorie au plus, sans modes à

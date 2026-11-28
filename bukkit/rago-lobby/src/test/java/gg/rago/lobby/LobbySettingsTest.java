@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(98, settings.modes().size(), "the six ranked duels (plan 3.7), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(97, settings.modes().size(), "five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -165,7 +165,7 @@ class LobbySettingsTest {
             {"ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"},
             {"bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "ranked-bed-fight-1v1"},
             {"top-bridge-1v1", "top-bridge-2v2", "top-bridge-ffa", "ranked-top-bridge-1v1", "red-rover-top-bridge"},
-            {"bridge-fight-1v1", "bridge-fight-2v2", "ranked-bridge-fight-1v1"},
+            {"bridge-fight-1v1", "bridge-fight-2v2"},
             {"block-fight-1v1", "block-fight-2v2", "block-fight-arena", "ranked-block-fight-1v1", "red-rover-block-placement"},
             {"lobby-fight-ffa", "lobby-fight-1v1"},
             {"sumo", "ranked-sumo", "red-rover-sumo", "event-sumo"},
@@ -303,11 +303,11 @@ class LobbySettingsTest {
         for (String hidden : Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2")) {
             assertTrue(settings.display(hidden).hidden(), hidden + ": hidden from the selector, /duel and the NPCs");
         }
-        assertEquals("bridge-fight-1v1", settings.kitMode("ranked-bridge-fight-1v1"), "the ranked one still plays its kit");
-        assertEquals(Arrays.asList(true, false), Arrays.asList(
+        assertNull(settings.display("ranked-bridge-fight-1v1"), "the ranked one left too (the owner, 29/11: \"Oui enleve le aussi\")");
+        assertEquals(Arrays.asList(false, false), Arrays.asList(
                 displayIds(KitEditor.withKits(settings.modes())).contains("bridge-fight-1v1"),
                 displayIds(KitEditor.withKits(settings.modes())).contains("bridge-fight-2v2")),
-                "in the kit editor, the kit of the 1v1 (the ranked one plays it), not that of the 2v2");
+                "no Bridge fight kit in the kit editor: nobody plays it");
         assertTrue(displayIds(KitEditor.withKits(settings.modes())).contains("invis-practice"), "hidden, but its kit played by others");
         assertEquals(Arrays.asList("bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2"),
                 displayIds(settings.modesOfGroup("bed-fight")), "the 1v2 with them, its player alone with a better stuff");
@@ -709,10 +709,11 @@ class LobbySettingsTest {
     void rankedHoldsEveryRankedModeWithItsOwnElo() throws Exception {
         LobbySettings settings = LobbySettings.load(bundledConfig());
         List<LobbySettings.Entry> entries = settings.entriesIn("classe");
-        assertEquals(7, entries.size(), "Ranked Bedwars as one item, then the six great duels in 1v1 (the owner's choice, 22/11)");
+        assertEquals(6, entries.size(), "Ranked Bedwars as one item, then the great duels in 1v1 (the owner's choice, 22/11), five"
+                + " since the Ranked Bridge Fight left (29/11)");
         assertEquals("ranked", entries.get(0).group.id());
         String[][] twins = {{"ranked-bed-fight-1v1", "bed-fight-1v1"}, {"ranked-top-bridge-1v1", "top-bridge-1v1"},
-            {"ranked-bridge-fight-1v1", "bridge-fight-1v1"}, {"ranked-block-fight-1v1", "block-fight-1v1"},
+            {"ranked-block-fight-1v1", "block-fight-1v1"},
             {"ranked-sumo", "sumo"}, {"ranked-boxing", "boxing"}};
         for (int i = 0; i < twins.length; i++) {
             String id = twins[i][0];

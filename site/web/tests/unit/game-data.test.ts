@@ -117,7 +117,7 @@ describe('the game data', () => {
     const retired = Object.keys(configModes).filter(
       (id) => configModes[id]?.cache === true && !kitHolders.has(id) && !id.startsWith('event-') && !sizes.has(id),
     );
-    expect(retired.sort()).toEqual(['bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']);
+    expect(retired.sort()).toEqual(['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']);
     const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id) && !retired.includes(id));
     expect(game.modes.map((mode) => mode.id).sort()).toEqual(shown.sort());
     for (const mode of game.modes) {
@@ -151,7 +151,8 @@ describe('the game data', () => {
     for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']) {
       expect(game.modes.some((mode) => mode.id === gone), gone).toBe(false);
     }
-    expect(modeOf('ranked-bridge-fight-1v1').category).toBe('classe');
+    // its ranked one left too (the owner, 29/11)
+    expect(game.modes.some((mode) => mode.id === 'ranked-bridge-fight-1v1')).toBe(false);
     // the 4s and 2s of Bedwars Normal: hidden too, but no events, played only from Bedwars Normal
     for (const size of ['bedwars-normal-4s', 'bedwars-normal-2s']) {
       expect(modeOf(size).event, size).toBe(false);

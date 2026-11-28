@@ -312,8 +312,9 @@ public final class RagoPractice extends JavaPlugin {
         register("clutch-top-fight", (h, m, a, t) -> new ClutchTraining(h, m, a, t, true, null), slots, ClutchTraining.SPACING, false);
         register("block-edit", BlockEditTraining::new, slots, spacing, false);
         register("block-edit-duel", (h, m, a, t) -> new BlockEditDuel(h, m, a, t, edit), slots, spacing, false);
-        alsoRanked(register("bridge-fight-1v1", (h, m, a, t) -> new BridgeDuel(h, m, a, t, bridge, bridgeProtection), slots,
-                spacing, false), "ranked-bridge-fight-1v1");
+        // the Bridge fight left the Duels, and its ranked one too (the owner, 29/11): still registered
+        // here, hidden in the lobby, so that the modes after it keep their zones
+        register("bridge-fight-1v1", (h, m, a, t) -> new BridgeDuel(h, m, a, t, bridge, bridgeProtection), slots, spacing, false);
         BlockExtendTraining.Course course = blockExtendCourse(config, spacing);
         register("block-extend", (h, m, a, t) -> new BlockExtendTraining(h, m, a, t, course), slots, spacing, false);
         BowTraining.Course bow = bowCourse(config, spacing);
