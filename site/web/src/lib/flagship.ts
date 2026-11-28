@@ -139,6 +139,10 @@ export const FLAGSHIPS: Flagship[] = [
         title: 'At your wall',
         text: 'Five levels, the coloured walls of the pit: from Very Easy at the lime wall to Impossible at the gray one, lowest.',
       },
+      {
+        title: 'Again at once',
+        text: 'Down on the floor of the pit, you are back at the start at once, and the next hit comes a second later.',
+      },
     ],
     facts: [
       { label: 'Players', value: 'Solo' },
