@@ -2,19 +2,22 @@ package gg.rago.practice;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import gg.rago.game.GameMode;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.Arrays;
+import java.util.HashSet;
 import org.bukkit.ChatColor;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.Test;
 
-/** The Fireball Fight of FUN PRACTICE: its stronger push, its double jump, its three sides and its settings. */
+/** The Fireball Fight of FUN PRACTICE: its stronger push, its double jump, its sides (two to four, in teams too) and its settings. */
 class FireballKnockbackTest {
 
     @Test
@@ -111,12 +114,70 @@ class FireballKnockbackTest {
     }
 
     @Test
-    void theThreeSidesHaveTheirColours() {
+    void theFourSidesHaveTheirColours() {
         assertEquals("Red", FireballKnockback.nameOfSide(0));
         assertEquals("Blue", FireballKnockback.nameOfSide(1));
         assertEquals("Green", FireballKnockback.nameOfSide(2));
+        assertEquals("Yellow", FireballKnockback.nameOfSide(3), "the fourth side of the 1v1v1v1");
         assertEquals(ChatColor.GREEN, FireballKnockback.chatOf(2));
-        assertEquals(3, FireballKnockback.SIDE_WOOL.length, "a colour of wool for each side");
+        assertEquals(ChatColor.YELLOW, FireballKnockback.chatOf(3));
+        assertEquals(Shapes.YELLOW, FireballKnockback.SIDE_WOOL[3]);
+        assertEquals(4, FireballKnockback.SIDE_WOOL.length, "a colour of wool for each side");
+        assertEquals(4, FireballKnockback.SIDE_CHAT.length);
+        assertEquals(4, FireballKnockback.SIDE_NAMES.length);
+        assertEquals(4, new HashSet<>(Arrays.asList(FireballKnockback.SIDE_NAMES)).size(), "four colours apart");
+    }
+
+    @Test
+    void twoAndFourSidesStartAroundThePlatformFacingTheMiddle() {
+        double distance = 10;
+        for (int count : new int[] {2, 4}) {
+            for (int side = 0; side < count; side++) {
+                double[] start = FireballKnockback.start(side, count, distance);
+                assertEquals(distance, Math.hypot(start[0], start[1]), 1e-9, count + " sides, side " + side);
+                double yaw = Math.toRadians(start[2]);
+                assertEquals(-start[0] / distance, -Math.sin(yaw), 1e-9, count + " sides, side " + side + " looks at the middle");
+                assertEquals(-start[1] / distance, Math.cos(yaw), 1e-9, count + " sides, side " + side + " looks at the middle");
+                double[] next = FireballKnockback.start((side + 1) % count, count, distance);
+                assertEquals(2 * distance * Math.sin(Math.PI / count), Math.hypot(next[0] - start[0], next[1] - start[1]), 1e-9,
+                        count + " sides: the same way round from the next one");
+            }
+        }
+        // four: west, north, east and south of the middle, a quarter of the way round each
+        assertArrayEquals(new double[] {-distance, 0}, Arrays.copyOf(FireballKnockback.start(0, 4, distance), 2), 1e-9);
+        assertArrayEquals(new double[] {0, -distance}, Arrays.copyOf(FireballKnockback.start(1, 4, distance), 2), 1e-9);
+        assertArrayEquals(new double[] {distance, 0}, Arrays.copyOf(FireballKnockback.start(2, 4, distance), 2), 1e-9);
+        assertArrayEquals(new double[] {0, distance}, Arrays.copyOf(FireballKnockback.start(3, 4, distance), 2), 1e-9);
+    }
+
+    @Test
+    void theTeamsStartSideBySide() {
+        double[] west = FireballKnockback.start(0, 2, 10);
+        // a 2v2: one block on either side of the start, across the way they look (north and south)
+        double[] left = FireballKnockback.beside(west, -0.5 * FireballKnockback.TEAMMATE_GAP);
+        double[] right = FireballKnockback.beside(west, 0.5 * FireballKnockback.TEAMMATE_GAP);
+        assertEquals(-10, left[0], 1e-9, "as far west as the start");
+        assertEquals(-10, right[0], 1e-9);
+        assertEquals(FireballKnockback.TEAMMATE_GAP, Math.abs(right[1] - left[1]), 1e-9, "two blocks apart");
+        assertEquals(0, left[1] + right[1], 1e-9, "either side of the start");
+        assertEquals(west[2], left[2], 1e-9, "looking the same way");
+        assertEquals(west[2], right[2], 1e-9);
+        // a 3v3 on the east: the middle one on the start
+        double[] east = FireballKnockback.start(1, 2, 10);
+        assertArrayEquals(east, FireballKnockback.beside(east, 0), 1e-9);
+        double[] far = FireballKnockback.beside(east, 2);
+        assertEquals(10, far[0], 1e-9);
+        assertEquals(2, Math.abs(far[1]), 1e-9);
+    }
+
+    @Test
+    void theTeamsAreKeptOnlyForTheSizesInTeams() {
+        assertTrue(FireballKnockback.inTeams(new GameMode("fireball-knockback-2v2", "2v2", 2, 2, false)));
+        assertTrue(FireballKnockback.inTeams(new GameMode("fireball-knockback-3v3", "3v3", 2, 3, false)));
+        assertFalse(FireballKnockback.inTeams(new GameMode("fireball-knockback-1v1", "1v1", 2, 1, false)), "a player a side");
+        assertFalse(FireballKnockback.inTeams(new GameMode("fireball-knockback", "1v1v1", 1, 3, false)),
+                "one team of three from the lobby, each for themselves");
+        assertFalse(FireballKnockback.inTeams(new GameMode("fireball-knockback-1v1v1v1", "1v1v1v1", 1, 4, false)));
     }
 
     @Test

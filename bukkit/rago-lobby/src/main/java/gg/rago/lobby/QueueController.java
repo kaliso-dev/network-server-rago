@@ -699,8 +699,17 @@ final class QueueController {
         return best;
     }
 
-    /** True if a party of this size plays this mode alone: two teams or more, one player in two of them at least. */
+    /**
+     * True if a party of this size plays this mode alone: two teams or more, one player in two of
+     * them at least. A mode of one team of several players, which its game plays each for
+     * themselves (the Fireball Fight 1v1v1 and 1v1v1v1, the owner, 28/11: "Oui 1v1 1v1v1 ou meme
+     * 1v1v1v1 et meme par team quand les joueurs lance en party"), a party of its size only: its
+     * team is full or the game cannot start, and a smaller party plays a smaller size of its item.
+     */
     static boolean takesFunParty(GameMode mode, int size) {
+        if (mode.teams() == 1) {
+            return mode.playersPerTeam() >= 2 && size == mode.playersPerTeam();
+        }
         return mode.teams() >= 2 && size >= 2 && size <= mode.playersPerMatch();
     }
 
@@ -777,12 +786,16 @@ final class QueueController {
         List<List<String>> names = new ArrayList<>();
         for (int t = 0; t < mode.teams(); t++) {
             teams.add(new ArrayList<>());
+        }
+        // one team that its game plays each for themselves (the Fireball Fight 1v1v1): "A vs B vs C"
+        int shown = mode.teams() == 1 ? players.size() : mode.teams();
+        for (int s = 0; s < shown; s++) {
             names.add(new ArrayList<>());
         }
         for (int i = 0; i < players.size(); i++) {
             Player member = players.get(i);
             teams.get(i % mode.teams()).add(new QueueEntry(member.getUniqueId(), settings.defaultRating(), now, map, party.id()));
-            names.get(i % mode.teams()).add(member.getName());
+            names.get(i % shown).add(member.getName());
         }
         List<String> sides = new ArrayList<>();
         for (List<String> side : names) {
