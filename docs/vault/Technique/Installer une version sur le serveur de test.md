@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 0h03, personne connecté)
+## Dernière installation (29/11, 0h29, personne connecté)
+Commit `e67d1e0` (PR #65) : qAbel déconnecté à 0h17, 0 joueur au ping ; arrêt propre à 0h28 ; sauvegarde `sauvegarde-avant-maj-e67d1e0\plugins\` ; jar rago-lobby (arbre identique à celui de la tête `1d1e2ea`, jar reconstruit et comparé) ; `config.yml` du lobby par script (`install_configs_29a.py`, à relancer sans risque) : `cache: true` à `bridge-fight-1v1` et `bridge-fight-2v2`, texte des Duels. Démarrage vérifié : 96 modes, aucune erreur. Laissé allumé.
+
+## Installation de 0h03 (29/11, personne connecté)
 Commit `98f8f6f` (PR #64) : qAbel déconnecté à 23h48, 0 joueur au ping ; arrêt propre (`stop` dans `scripts\commandes.txt`) à 0h02 ; sauvegarde `sauvegarde-avant-maj-98f8f6f\plugins\` ; jars rago-lobby et rago-practice (arbre identique à celui de la tête `d2287f2`) ; `config.yml` par script (`install_configs_28e.py`, à relancer sans risque, essai à blanc sur une copie avant) : RagoLobby (texte de Block extend, commentaire du Fireball Fight), RagoPractice remplacé par celui du jar. Démarrage vérifié : 96 modes, Double Block Ladder copiée (773 blocs), aucune erreur. Laissé allumé.
 
 ## Installation de 23h00 (28/11, personne connecté)
