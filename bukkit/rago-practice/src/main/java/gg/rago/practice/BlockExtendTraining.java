@@ -28,18 +28,19 @@ import org.bukkit.util.Vector;
  * place of the three levels of BlockClutchExtend): the player starts at the edge of a pit, a block
  * back from the edge of the map's platform (the owner, 28/11, night: "il faut que le joueur spawn 1
  * block derriere"), in front of RagoBot, a zombie that never moves; a second later it hits them,
- * always the same hit, straight back over the pit: a plain hit of 1.8, as a player's without sprint
- * ("il faut qu'on prenne un kb normal", not the Knockback II of the map's zombie). They save
- * themselves with a double extend, wool and ladders: once they stand on their own blocks (or hold on
- * to their ladder) for half a second in the band of the level, "SAVED!", a sound, and back to the
- * start. The five levels (the green dye) are the coloured bands of the map's walls, as its signs name
- * them: lime Very Easy at the top, then yellow, orange, red, and gray Impossible, lowest. Down on the
- * floor of the pit (or past it, in the void), back to the start at once, and the next hit a second
- * later. Each save adds one to the streak of the level; a miss ends it.
+ * always the same hit, straight back over the pit: the hit of 1.8 of a sword of Knockback, the
+ * level of Knockback going up with the level played (the owner, 28/11, night: "il faut un kb comme
+ * au kb stick normal", Knockback I at the first level, and "il faut que ca augmente juste le kb a
+ * chaque niveau"; the five levels, the green dye, have the names of the map's signs, Very Easy to
+ * Impossible). They save themselves with a double extend, wool and ladders: once they stand on their
+ * own blocks (or hold on to their ladder) for half a second, over the floor, "SAVED!", a sound, and
+ * back to the start. Down on the floor of the pit (or past it, in the void), back to the start at
+ * once, and the next hit a second later. Each save adds one to the streak of the level; a miss ends
+ * it.
  */
 final class BlockExtendTraining extends Training {
 
-    /** The course: the copy of the map (or null: plain blocks), the start, RagoBot's place, the floor, the bands. */
+    /** The course: the copy of the map (or null: plain blocks), the start, RagoBot's place, the floor, the Knockback of each level. */
     static final class Course {
         final MapCopy copy;
         /** x, y, z of the feet, yaw, pitch: the player's start, offsets from the origin of the map. */
@@ -48,43 +49,35 @@ final class BlockExtendTraining extends Training {
         final double[] bot;
         /** The height of the blocks of the floor of the pit: down on them, the attempt fails. */
         final int floor;
-        /** For each level, the lowest and the highest block a save may stand on (or hold on to). */
-        final int[][] bands;
+        /** For each level, the level of Knockback of RagoBot's hit. */
+        final int[] knockbacks;
 
-        Course(MapCopy copy, double[] start, double[] bot, int floor, int[][] bands) {
+        Course(MapCopy copy, double[] start, double[] bot, int floor, int[] knockbacks) {
             this.copy = copy;
             this.start = start;
             this.bot = bot;
             this.floor = floor;
-            this.bands = bands;
+            this.knockbacks = knockbacks;
         }
     }
 
     /**
-     * The level of the Knockback of RagoBot's hit: none, a plain hit (the owner, 28/11, night: "on
-     * prend trop de recul, il faut qu'on prenne un kb normal"; the zombie of his map has Knockback II).
+     * The level of Knockback of RagoBot's hit at each level, without niveaux-knockback in config.yml:
+     * a knockback stick's at the first (Knockback I: the owner, 28/11, night, "il faut un kb comme au
+     * kb stick normal"; a plain hit was "beaucoup trop bas", the map zombie's Knockback II too much as
+     * the only level), one more at each level ("il faut que ca augmente juste le kb a chaque niveau").
      */
-    static final int KNOCKBACK = 0;
-    /**
-     * The bands of the levels on the owner's map, from the top of its platform (the block under the
-     * start, 0): the colours of its walls, lime 98-99, yellow 96-97, orange 94-95, red 91-93, gray 90
-     * (the platform at 99, the floor of the pit at 87).
-     */
-    static final int[][] MAP_BANDS = {{-1, 0}, {-3, -2}, {-5, -4}, {-8, -6}, {-9, -9}};
-    /** The colour of the walls of each level, in the chat. */
-    private static final ChatColor[] BAND_CHAT = {ChatColor.GREEN, ChatColor.YELLOW, ChatColor.GOLD, ChatColor.RED, ChatColor.GRAY};
-    /** The colour of the walls of each level, in words. */
-    static final String[] BAND_NAMES = {"lime", "yellow", "orange", "red", "gray"};
-    /** The colour of the wool of each band: the walls of the plain course. */
-    private static final int[] BAND_WOOL = {5, 4, 1, 14, 7};
+    static final int[] KNOCKBACKS = {1, 2, 3, 4, 5};
     /** The levels, the green dye: the names of the map's signs, easiest first. */
     private static final Variant[] LEVELS = {
-        new Variant("very-easy", "Very Easy: save at the lime wall", false, "saves"),
-        new Variant("easy", "Easy: save at the yellow wall", false, "saves"),
-        new Variant("medium", "Medium: save at the orange wall", false, "saves"),
-        new Variant("hard", "Hard: save at the red wall", false, "saves"),
-        new Variant("impossible", "Impossible: save at the gray wall", false, "saves"),
+        new Variant("level-1", "Level 1: Very Easy", false, "saves"),
+        new Variant("level-2", "Level 2: Easy", false, "saves"),
+        new Variant("level-3", "Level 3: Medium", false, "saves"),
+        new Variant("level-4", "Level 4: Hard", false, "saves"),
+        new Variant("level-5", "Level 5: Impossible", false, "saves"),
     };
+    /** A save this high over the floor at least: lower, it is the floor. */
+    static final double ABOVE_FLOOR = 2.0;
     /** From the start to the hit: a second (the owner: "attend 1 seconde avant de le frapper"). */
     static final int WAIT_TICKS = 20;
     /** Ticks still on one's own blocks that make a save: half a second. */
@@ -118,32 +111,25 @@ final class BlockExtendTraining extends Training {
         this.course = course;
     }
 
-    /** The five levels: the bands of the map's walls. */
+    /** The five levels: more Knockback at each. */
     static Variant[] variants() {
         return LEVELS.clone();
     }
 
-    /** Without the section of config.yml: the start, RagoBot, the floor and the bands as on the owner's map. */
+    /** Without the section of config.yml: the start, RagoBot, the floor and the Knockback of each level as on the owner's map. */
     static Course plainCourse() {
-        return new Course(null, new double[] {0.5, 1, 1.5, 180, 0}, new double[] {0.5, 1, -1.5, 0}, -12, MAP_BANDS);
+        return new Course(null, new double[] {0.5, 1, 1.5, 180, 0}, new double[] {0.5, 1, -1.5, 0}, -12, KNOCKBACKS.clone());
     }
 
-    /** The number of the level played, within the bands. */
-    private int level() {
-        return Math.max(0, Math.min(Math.min(course.bands.length, BAND_NAMES.length) - 1, variant));
+    /** The level of Knockback of RagoBot's hit at the level played. */
+    int knockback() {
+        return course.knockbacks[Math.max(0, Math.min(course.knockbacks.length - 1, variant))];
     }
 
-    /** The colour of the walls of the level played, coloured, for the chat. */
-    private String wall() {
-        return BAND_CHAT[level()] + BAND_NAMES[level()];
-    }
-
-    /**
-     * Where a save holding on to a block at this height (from the top of the platform) stands for a
-     * level of this band: 0 in it, 1 over it (too high), -1 under it (too low).
-     */
-    static int judge(int[] band, int blockY) {
-        return blockY > band[1] ? 1 : blockY < band[0] ? -1 : 0;
+    /** A level of Knockback as the game writes it: I, II, III... (0: none). */
+    static String roman(int level) {
+        String[] numerals = {"0", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"};
+        return level >= 0 && level < numerals.length ? numerals[level] : String.valueOf(level);
     }
 
     /**
@@ -187,7 +173,7 @@ final class BlockExtendTraining extends Training {
     @Override
     String describe() {
         return "a second after the start, RagoBot hits you over the pit: double extend with your wool and ladders,"
-                + " and stand on your own blocks at the wall of your level (green dye: the next level).";
+                + " and stand on your own blocks (green dye: the next level, more knockback).";
     }
 
     @Override
@@ -196,8 +182,7 @@ final class BlockExtendTraining extends Training {
             course.copy.build(arena);
             return;
         }
-        // without the map: the edge where the player and RagoBot stand, the floor of the pit, and a
-        // column of wool of the colour of each band on both sides, as the walls of the map
+        // without the map: the edge where the player and RagoBot stand, and the floor of the pit
         int top = (int) Math.floor(course.start[1]) - 1;
         int edge = (int) Math.floor(course.start[2]);
         for (int x = -1; x <= 1; x++) {
@@ -208,12 +193,6 @@ final class BlockExtendTraining extends Training {
         for (int x = -5; x <= 5; x++) {
             for (int z = edge + 1; z <= edge + 12; z++) {
                 arena.build(x, course.floor, z, Material.STAINED_CLAY, (x + z) % 2 == 0 ? 13 : 5);
-            }
-        }
-        for (int b = 0; b < course.bands.length && b < BAND_WOOL.length; b++) {
-            for (int y = course.bands[b][0]; y <= course.bands[b][1]; y++) {
-                arena.build(-5, top + y, edge + 4, Material.WOOL, BAND_WOOL[b]);
-                arena.build(5, top + y, edge + 4, Material.WOOL, BAND_WOOL[b]);
             }
         }
     }
@@ -259,18 +238,19 @@ final class BlockExtendTraining extends Training {
             bot = Bots.spawn(this, botStart(), "RagoBot", Color.fromRGB(0x55FF55), 0);
             // it never walks: the game holds it in place
             bot.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, 255, false, false), true);
-            ItemStack sword = new ItemStack(Material.WOOD_SWORD);
-            if (KNOCKBACK > 0) {
-                sword.addUnsafeEnchantment(Enchantment.KNOCKBACK, KNOCKBACK);
-            }
-            bot.getEquipment().setItemInHand(sword);
         } else {
             bot.teleport(botStart());
         }
+        // its sword shows the Knockback of the level played (the green dye may change it)
+        ItemStack sword = new ItemStack(Material.WOOD_SWORD);
+        if (knockback() > 0) {
+            sword.addUnsafeEnchantment(Enchantment.KNOCKBACK, knockback());
+        }
+        bot.getEquipment().setItemInHand(sword);
         bot.setVelocity(new Vector());
         Bots.chase(bot, player);
         if (player != null) {
-            title(player, ChatColor.YELLOW + "Get ready...", ChatColor.GRAY + "Save at the " + wall() + ChatColor.GRAY + " wall");
+            title(player, ChatColor.YELLOW + "Get ready...", ChatColor.GRAY + "RagoBot hits you with Knockback " + roman(knockback()));
         }
     }
 
@@ -300,8 +280,8 @@ final class BlockExtendTraining extends Training {
         }
         double feet = player.getLocation().getY() - arena.floorY();
         if (feet < course.floor + 1.5) {
-            // down on the floor of the pit: at once again, and the next hit a second later
-            lost("You touched the ground.");
+            // down on the floor of the pit, or past it in the void: at once again, the next hit a second later
+            lost("You fell.");
             return;
         }
         if (tickCount - hitTick > GIVE_UP_TICKS) {
@@ -321,9 +301,8 @@ final class BlockExtendTraining extends Training {
         if (++stillTicks < SAVED_TICKS) {
             return;
         }
-        int where = judge(course.bands[level()], holder.getY() - arena.floorY());
-        if (where != 0) {
-            lost((where > 0 ? "Too high" : "Too low") + ": save at the " + wall() + ChatColor.RED + " wall.");
+        if (feet < course.floor + 1 + ABOVE_FLOOR) {
+            lost("Too low: that is the floor.");
             return;
         }
         over = true;
@@ -381,7 +360,7 @@ final class BlockExtendTraining extends Training {
         return a > 180f ? a - 360f : a < -180f ? a + 360f : a;
     }
 
-    /** RagoBot's hit: a plain hit of 1.8 (KNOCKBACK 0), always the same, straight back over the pit. */
+    /** RagoBot's hit: that of 1.8 with the Knockback of the level, always the same, straight back over the pit. */
     private void hit(Player player) {
         Vector before = player.getVelocity();
         Location from = bot != null && bot.isValid() ? bot.getLocation() : botStart();
@@ -395,7 +374,7 @@ final class BlockExtendTraining extends Training {
             }
         }
         double[] push = hitBy(before.getX(), before.getY(), before.getZ(), from.getX(), from.getZ(), at.getX(), at.getZ(),
-                (float) course.bot[3], KNOCKBACK);
+                (float) course.bot[3], knockback());
         player.setVelocity(new Vector(push[0], push[1], push[2]));
         player.setFallDistance(0f);
         hit = true;
@@ -484,7 +463,7 @@ final class BlockExtendTraining extends Training {
 
     @Override
     void trainingLines(List<String> lines) {
-        lines.add(ChatColor.WHITE + "Save at: " + wall());
+        lines.add(ChatColor.WHITE + "Knockback: " + ChatColor.GREEN + roman(knockback()));
         lines.add(ChatColor.WHITE + "Streak: " + ChatColor.GREEN + streak);
         lines.add(ChatColor.WHITE + "Best: " + ChatColor.GREEN + best);
         lines.add(ChatColor.WHITE + "Blocks: " + ChatColor.GREEN + (hit ? placedSinceHit : 0));

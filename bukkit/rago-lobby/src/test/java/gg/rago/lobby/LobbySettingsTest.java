@@ -935,6 +935,11 @@ class LobbySettingsTest {
         assertEquals("fireball-knockback-3v3", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-1v1"), 5).id(),
                 "5: three against two in the 3v3");
         assertEquals("fireball-knockback-3v3", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-2v2"), 6).id());
+        // 3 from the teams: the 1v1v1, not two against one (the owner, 28/11, night)
+        assertEquals("fireball-knockback", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-2v2"), 3).id());
+        assertEquals("fireball-knockback", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-3v3"), 3).id());
+        assertEquals("fireball-knockback-3v3", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-3v3"), 4).id(),
+                "4 from the 3v3: two against two in it, even");
     }
 
     @Test

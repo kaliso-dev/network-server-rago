@@ -690,8 +690,8 @@ public final class RagoPractice extends JavaPlugin {
     /**
      * The course of the block extend (block-extend): the owner's map Double Block Ladder copied once
      * (without its command blocks, its redstone, nor the white wool and the ladders its own reset
-     * clears), the start of the player, RagoBot's place, the floor of the pit and the bands of the five
-     * levels (niveaux, optional: the colours of the map's walls). With a mistake in
+     * clears), the start of the player, RagoBot's place, the floor of the pit and the level of
+     * Knockback of RagoBot's hit at each of the five levels (niveaux-knockback, optional). With a mistake in
      * the section, the plugin's own blocks; without the world, the places of the section on plain
      * blocks.
      */
@@ -715,16 +715,14 @@ public final class RagoPractice extends JavaPlugin {
         if (copy != null) {
             copy = copy.without(BlockExtendTraining.leftovers(copy));
         }
-        int[][] bands = BlockExtendTraining.MAP_BANDS;
-        List<?> levels = section.getList("niveaux");
+        int[] knockbacks = BlockExtendTraining.KNOCKBACKS.clone();
+        List<?> levels = section.getList("niveaux-knockback");
         if (levels != null) {
-            bands = new int[levels.size()][];
-            for (int k = 0; k < bands.length; k++) {
-                List<?> pair = (List<?>) levels.get(k);
-                bands[k] = new int[] {(int) number(pair.get(0)) - origin[1], (int) number(pair.get(1)) - origin[1]};
+            for (int k = 0; k < knockbacks.length; k++) {
+                knockbacks[k] = (int) number(levels.get(k));
             }
         }
-        return new BlockExtendTraining.Course(copy, at, bot, floor, bands);
+        return new BlockExtendTraining.Course(copy, at, bot, floor, knockbacks);
     }
 
     /** What is wrong with the block-extend section, or null. */
@@ -767,23 +765,15 @@ public final class RagoPractice extends JavaPlugin {
         if (floor < Math.min(zone[1], zone[4]) || floor >= number(a.get(1)) - 2) {
             return "sol: in the zone, under the start";
         }
-        if (section.contains("niveaux")) {
-            List<?> levels = section.getList("niveaux");
-            if (levels == null || levels.size() != BlockExtendTraining.variants().length) {
-                return "niveaux: " + BlockExtendTraining.variants().length + " pairs [lowest, highest], one a level";
+        if (section.contains("niveaux-knockback")) {
+            List<?> levels = section.getList("niveaux-knockback");
+            int count = BlockExtendTraining.variants().length;
+            if (levels == null || levels.size() != count) {
+                return "niveaux-knockback: " + count + " levels of Knockback, one a level";
             }
             for (Object level : levels) {
-                if (!numbersOf(level, 2)) {
-                    return "niveaux: each a pair [lowest, highest] of heights of blocks";
-                }
-                List<?> pair = (List<?>) level;
-                double low = number(pair.get(0));
-                double high = number(pair.get(1));
-                if (low != Math.floor(low) || high != Math.floor(high) || low > high) {
-                    return "niveaux: whole heights, the lowest first";
-                }
-                if (low <= floor || high >= number(a.get(1))) {
-                    return "niveaux: over the floor of the pit, under the start";
+                if (!(level instanceof Integer) || (Integer) level < 0 || (Integer) level > 10) {
+                    return "niveaux-knockback: whole levels of Knockback, from 0 to 10";
                 }
             }
         }
