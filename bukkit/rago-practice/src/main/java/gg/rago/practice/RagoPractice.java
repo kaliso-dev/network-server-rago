@@ -315,7 +315,10 @@ public final class RagoPractice extends JavaPlugin {
         register("block-extend", (h, m, a, t) -> new BlockExtendTraining(h, m, a, t, course), slots, spacing, false);
         BowTraining.Course bow = bowCourse(config, spacing);
         int bowHits = config.getInt("points-pour-gagner.bow", 10);
-        register("bow-training", (h, m, a, t) -> new BowTraining(h, m, a, t, bow), slots, spacing, false);
+        // Bow training left the menus (the owner, 28/11, evening: "Bow Training à enlever"): its row
+        // stays reserved, so that the other modes keep their zones; its code stays, unplugged (its
+        // course still serves the bow duel)
+        hosted.add("(bow-training)");
         register("bow-duel", (h, m, a, t) -> new BowDuel(h, m, a, t, bowHits, bow), slots, spacing, false);
         // the events of /host: one game at a time each, on the sumo maps
         List<MapZones.ZoneMap> eventMaps = zoneMaps(config, "sumo.cartes", spacing, "the events");
@@ -354,8 +357,9 @@ public final class RagoPractice extends JavaPlugin {
         // Find Your Sensitivity (plan, step 7) left the menus (the owner, 22/11, 19h51): its row stays
         // reserved, so that the other modes keep their zones; its code stays, unplugged
         hosted.add("(find-your-sensitivity)");
-        // Block aim, the placement on a target (plan, step 6.4), after them all too
-        register("block-aim", BlockAimTraining::new, slots, spacing, false);
+        // Block aim, the placement on a target (plan, step 6.4), left the menus (the owner, 28/11,
+        // evening: Block Method 1v1 in its place in Practice): its row stays reserved, its code unplugged
+        hosted.add("(block-aim)");
         // Parkour Duel (FUN PRACTICE, the owner's choice of 22/11), last, so that the others keep their zones
         int parkourPoints = Math.max(1, Math.min(10, config.getInt("parkour-duel.points-pour-gagner", 1)));
         register("parkour-duel", (h, m, a, t) -> new ParkourDuel(h, m, a, t, parkourPoints), slots, spacing, false);
@@ -479,7 +483,8 @@ public final class RagoPractice extends JavaPlugin {
         }
         MapCopy copy = MapCopy.read(section.getString("monde", ""), numbers(section.getList("zone"), 6), origin, getLogger(),
                 "Hypixel Bow Practice");
-        return copy == null ? BowPractice.plainCourse() : new BowPractice.Course(copy, BowPractice.levels(players, bridges, origin));
+        double push = section.getDouble("recul", BowPractice.PUSH);
+        return copy == null ? BowPractice.plainCourse() : new BowPractice.Course(copy, BowPractice.levels(players, bridges, origin), push);
     }
 
     /** What is wrong with the bow-practice section, or null. */
@@ -496,6 +501,10 @@ public final class RagoPractice extends JavaPlugin {
         List<Map<?, ?>> levels = section.getMapList("niveaux");
         if (levels.isEmpty() || levels.size() > 9) {
             return "niveaux: one to nine levels";
+        }
+        double push = section.getDouble("recul", BowPractice.PUSH);
+        if (push < 0.5 || push > 4.0) {
+            return "recul: from 0.5 to 4";
         }
         for (Map<?, ?> level : levels) {
             if (!numbersOf(level.get("joueur") instanceof List ? (List<?>) level.get("joueur") : null, 5)) {
@@ -590,12 +599,6 @@ public final class RagoPractice extends JavaPlugin {
         return null;
     }
 
-    /**
-     * The course of the block extend (block-extend): the owner's map copied once, its gold, diamond
-     * and emerald markers turned to wool, and its three levels (or, diamant, emeraude). With a
-     * mistake in the section, the plugin's own levels on plain blocks; without the world, the
-     * levels of the section on plain blocks.
-     */
     /** The place of the KB displace: the owner's map of the section kb-displace, or the plugin's own bridge. */
     private KbDisplace.Place kbDisplacePlace(FileConfiguration config, int spacing) {
         ConfigurationSection section = config.getConfigurationSection("kb-displace");
@@ -658,45 +661,34 @@ public final class RagoPractice extends JavaPlugin {
         return null;
     }
 
+    /**
+     * The course of the block extend (block-extend): the owner's map Double Block Ladder copied once
+     * (without its command blocks, its redstone, nor the white wool and the ladders its own reset
+     * clears), the start of the player, RagoBot's place and the floor of the pit. With a mistake in
+     * the section, the plugin's own blocks; without the world, the places of the section on plain
+     * blocks.
+     */
     private BlockExtendTraining.Course blockExtendCourse(FileConfiguration config, int spacing) {
         ConfigurationSection section = config.getConfigurationSection("block-extend");
         String problem = section == null ? "the section is missing" : checkBlockExtend(section, spacing);
         if (problem != null) {
             getLogger().warning("block-extend in config.yml: " + problem + ". The block extend plays on the plugin's own blocks.");
-            return new BlockExtendTraining.Course(null, BlockExtendTraining.plainLevels());
+            return BlockExtendTraining.plainCourse();
         }
         int[] origin = numbers(section.getList("centre"), 3);
-        BlockExtendTraining.Level[] levels = new BlockExtendTraining.Level[BlockExtendTraining.IDS.length];
-        for (int i = 0; i < levels.length; i++) {
-            ConfigurationSection level = section.getConfigurationSection("niveaux." + BlockExtendTraining.IDS[i]);
-            List<?> start = level.getList("depart");
-            double[] at = new double[5];
-            for (int k = 0; k < 5; k++) {
-                at[k] = number(start.get(k)) - (k < 3 ? origin[k] : 0);
-            }
-            int[] target = numbers(level.getList("cible"), 3);
-            for (int k = 0; k < 3; k++) {
-                target[k] -= origin[k];
-            }
-            List<?> force = level.getList("force");
-            double[] way;
-            BlockExtendTraining.From from = null;
-            if (level.isList("vers")) {
-                List<?> towards = level.getList("vers");
-                way = BlockExtendTraining.towards(at, number(towards.get(0)) - origin[0], number(towards.get(1)) - origin[2]);
-            } else {
-                from = BlockExtendTraining.From.of(level.getString("coup", "devant"));
-                way = BlockExtendTraining.thrown((float) at[3], from);
-            }
-            levels[i] = new BlockExtendTraining.Level(BlockExtendTraining.IDS[i], BlockExtendTraining.LABELS[i], at, target, way,
-                    from, number(force.get(0)), number(force.get(1)));
+        List<?> start = section.getList("joueur");
+        double[] at = new double[5];
+        for (int k = 0; k < 5; k++) {
+            at[k] = number(start.get(k)) - (k < 3 ? origin[k] : 0);
         }
+        double[] bot = offsets(section.getList("bot"), origin);
+        int floor = section.getInt("sol") - origin[1];
         MapCopy copy = MapCopy.read(section.getString("monde", ""), numbers(section.getList("zone"), 6), origin, getLogger(),
                 "the block extend");
         if (copy != null) {
-            copy = copy.markersAsWool(BlockExtendTraining.MARKERS);
+            copy = copy.without(BlockExtendTraining.leftovers(copy));
         }
-        return new BlockExtendTraining.Course(copy, levels);
+        return new BlockExtendTraining.Course(copy, at, bot, floor);
     }
 
     /** What is wrong with the block-extend section, or null. */
@@ -710,28 +702,34 @@ public final class RagoPractice extends JavaPlugin {
         if (zoneProblem != null) {
             return zoneProblem;
         }
-        for (String id : BlockExtendTraining.IDS) {
-            ConfigurationSection level = section.getConfigurationSection("niveaux." + id);
-            String where = "niveaux." + id;
-            if (level == null) {
-                return where + ": the level is missing";
-            }
-            if (!numbersOf(level.getList("depart"), 5)) {
-                return where + ".depart: x, y, z, yaw, pitch, as F3 gives them";
-            }
-            if (numbers(level.getList("cible"), 3) == null) {
-                return where + ".cible: x, y, z of the block to land on, whole numbers";
-            }
-            if (!numbersOf(level.getList("force"), 2)) {
-                return where + ".force: horizontal, vertical (a hit of a fight: 0.42, 0.36; a sprint hit: 0.80, 0.43)";
-            }
-            if (level.contains("vers")) {
-                if (!numbersOf(level.getList("vers"), 2)) {
-                    return where + ".vers: x, z of the point the hit throws towards";
+        int[] zone = numbers(section.getList("zone"), 6);
+        if (!numbersOf(section.getList("joueur"), 5)) {
+            return "joueur: x, y, z, yaw, pitch, as F3 gives them";
+        }
+        if (!numbersOf(section.getList("bot"), 4)) {
+            return "bot: x, y, z, yaw of RagoBot, as F3 gives them";
+        }
+        for (String key : new String[] {"joueur", "bot"}) {
+            List<?> place = section.getList(key);
+            for (int i = 0; i < 3; i++) {
+                double v = number(place.get(i));
+                if (v < Math.min(zone[i], zone[i + 3]) || v > Math.max(zone[i], zone[i + 3]) + 1) {
+                    return key + ": in the zone";
                 }
-            } else if (BlockExtendTraining.From.of(level.getString("coup", "devant")) == null) {
-                return where + ".coup: devant, droite, gauche or derriere";
             }
+        }
+        List<?> a = section.getList("joueur");
+        List<?> b = section.getList("bot");
+        double apart = Math.hypot(number(a.get(0)) - number(b.get(0)), number(a.get(2)) - number(b.get(2)));
+        if (apart < 1 || apart > 3) {
+            return "bot: from 1 to 3 blocks from the player, at hand";
+        }
+        if (!(section.get("sol") instanceof Integer)) {
+            return "sol: the height of the floor of the pit, a whole number";
+        }
+        int floor = section.getInt("sol");
+        if (floor < Math.min(zone[1], zone[4]) || floor >= number(a.get(1)) - 2) {
+            return "sol: in the zone, under the start";
         }
         return null;
     }
@@ -815,6 +813,8 @@ public final class RagoPractice extends JavaPlugin {
         List<int[]> out = new ArrayList<>(defense);
         out.add(new int[] {0, BlockInTraining.BED_Y, 0});
         out.add(new int[] {hx, BlockInTraining.BED_Y, hz});
+        // one layer of glass over the bed, the ring of the training: the map's own, lower, left out
+        out.addAll(BlockInTraining.lowerGlass(copy));
         List<int[]> moved = new ArrayList<>();
         for (int[] block : defense) {
             moved.add(new int[] {block[0] + BlockInTraining.RBW_X, block[1], block[2], block[3], block[4]});

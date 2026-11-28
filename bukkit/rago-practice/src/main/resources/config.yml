@@ -289,36 +289,22 @@ kb-displace:
   defenseur: [896056.5, 98, 896081.5, 0]
   attaquant: [896056.5, 98, 896090.5, 180]
 
-# Block extend on the owner's map BlockClutchExtend: the player starts at an exact place of a
-# bridge, frozen until the hit (no move, no turn), takes it and saves themselves with their wool. The gold, diamond and emerald blocks
-# of the map are wool in the game. "centre" and "zone": as the sumo maps. For each level (or,
-# diamant, emeraude): "depart", x, y, z, yaw, pitch as F3 gives them (decimals welcome); "cible",
-# the block to save oneself on; "force", the hit, horizontal then vertical (a hit of a fight:
-# 0.42, 0.36; a sprint hit: 0.80, 0.43; a big hit: 0.68, 0.40; 0.10 more horizontal is about one
-# block further, 0.30 less vertical about one block lower); and where it throws: "coup", where the
-# hit comes from as the player looks at the start (devant: straight back; droite, gauche, derriere:
-# a hit from the right throws to the left), or "vers", the x, z of a point. Without the world:
-# plain blocks at the places.
+# Block extend on the owner's map Double Block Ladder (the owner's ask of 28/11, evening, in the place
+# of the three levels of BlockClutchExtend): the edge of a pit, RagoBot in front of the player, a
+# zombie that never moves, with the sword of Knockback II of the zombie of the map; a second after
+# the start it hits the player over the pit, and they double extend with their wool and ladders.
+# "centre" and "zone": as the sumo maps (the command blocks, the redstone, the white wool and the
+# ladders of the map are left out, as its own reset does); "joueur": where the player starts, x, y,
+# z, yaw, pitch as F3 gives them (facing RagoBot); "bot": where RagoBot stands, x, y, z, yaw (facing
+# the player, 1 to 3 blocks away); "sol": the height of the floor of the pit, down on it the
+# attempt fails. Without the world: plain blocks at the same places.
 block-extend:
-  monde: "BlockClutchExtend"
-  centre: [870603, 91, 870629]
-  zone: [870583, 78, 870583, 870623, 136, 870675]
-  niveaux:
-    or:
-      depart: [870604.589, 101, 870630.939, -179.9, 1.3]
-      cible: [870600, 96, 870635]
-      coup: devant
-      force: [0.80, 0.55]
-    diamant:
-      depart: [870613.518, 101, 870620.339, 179.7, 2.6]
-      cible: [870605, 95, 870619]
-      coup: droite
-      force: [0.80, 0.43]
-    emeraude:
-      depart: [870598.424, 98, 870612.227, 179.4, 1.4]
-      cible: [870598, 91, 870613]
-      coup: devant
-      force: [0.85, 0.12]
+  monde: "Double Block Ladder"
+  centre: [0, 99, 0]
+  zone: [-7, 87, -5, 7, 99, 19]
+  joueur: [0.5, 100, 0.5, 180, 0]
+  bot: [0.5, 100, -1.5, 0]
+  sol: 87
 
 # Block clutch on the owner's map BlockClutchNew: its island alone, its bed and its end stone
 # defense, copied once ("centre" and "zone" as the sumo maps; the islands of the players stand 28
@@ -351,14 +337,18 @@ bow-training:
 
 # Hypixel Bow Practice (the owner's ask of 27/11), on his map BowPractice, copied once ("centre"
 # and "zone" as the sumo maps). "niveaux": the levels in their order (the dyes change them), each
-# "joueur", the player's start (x, y, z, yaw, pitch as F3 gives them; they move on 5 by 5 blocks
-# around it) and "pont", the bridge of the zombie: x, y, z of its first block (the zombie starts on
-# it) then x, z of its last one (getting there is a loss). The first arrow knocks the zombie off, two
-# more hits in the air win. Without the world: the plugin's own levels on plain blocks.
+# "joueur", the player's start (x, y, z, yaw, pitch as F3 gives them; from there they go where they
+# want on the map, but on the bridges of the zombies) and "pont", the bridge of the zombie: x, y, z of
+# its first block (the zombie starts on it) then x, z of its last one (getting there is a loss). The
+# first arrow knocks the zombie off, two more hits in the air win, before it falls 50 blocks.
+# "recul": the knockback of an arrow on the zombie, times a zombie's own (0.5 to 4; 1.5, the owner's
+# ask of 28/11 "Le zombi ne prend pas assez de kb", to set in game). Without the world: the plugin's
+# own levels on plain blocks.
 bow-practice:
   monde: BowPractice
   centre: [26, 66, 50]
   zone: [4, 45, 26, 48, 100, 72]
+  recul: 1.5
   niveaux:
     # level 1 (the gold blocks of the map): a straight bridge
     - joueur: [36.5, 66, 62.5, 153.5, 0]

@@ -2,6 +2,7 @@ package gg.rago.practice;
 
 import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -75,7 +76,9 @@ class BowPracticeTest {
     @Test
     void theRulesOfTheOwner() {
         assertEquals(2, BowPractice.AIR_HITS, "two hits in the air after the first arrow (the owner, 27/11)");
-        assertEquals(5, BowPractice.ZONE, "about five by five blocks to move on");
+        assertEquals(5, BowPractice.ZONE, "the plain platform of a start");
+        assertEquals(50.0, BowPractice.VOID, 1e-9, "about three seconds of fall to hit it in the air");
+        assertEquals(1.5, BowPractice.PUSH, 1e-9, "more knockback than a zombie's own");
         assertEquals(3, BowPractice.LEVELS.length, "three levels, the dyes of every training");
         assertEquals(3, BowPractice.plainCourse().levels.length, "the plain course has them too");
         assertEquals(2.0, BowPractice.clamp(5.0, -2.0, 2.0), 1e-9);
@@ -90,5 +93,28 @@ class BowPracticeTest {
         ConfigurationSection section = config.getConfigurationSection("bow-practice");
         section.set("niveaux", Collections.emptyList());
         assertTrue(RagoPractice.checkBowPractice(section, spacing).startsWith("niveaux"));
+    }
+    @Test
+    void thePlayerGoesAnywhereButOnTheBridges() {
+        BowPractice.Level[] levels = BowPractice.levels(
+                java.util.Arrays.asList(new double[] {36.5, 66, 62.5, 153.5, 0}, new double[] {31.5, 66, 62.5, 114.8, 3.4}),
+                java.util.Arrays.asList(new int[] {31, 66, 51, 31, 59}, new int[] {15, 65, 52, 26, 62}), new int[] {26, 66, 50});
+        assertTrue(BowPractice.onABridge(levels, 5.5, 1, 4.5), "on the straight bridge");
+        assertTrue(BowPractice.onABridge(levels, 5.5, 2.2, 9.6), "just over its last block");
+        assertFalse(BowPractice.onABridge(levels, 5.5, -3, 4.5), "under it, falling");
+        assertFalse(BowPractice.onABridge(levels, 10.5, 0, 12.5), "on the start");
+        assertFalse(BowPractice.onABridge(levels, 7.5, 1, 4.5), "two blocks aside");
+        assertTrue(BowPractice.onABridge(levels, -5.5, 0, 7.5), "on the diagonal bridge");
+    }
+
+    @Test
+    void theKnockbackOfTheZombieIsRead() {
+        YamlConfiguration config = bundled();
+        int spacing = config.getInt("espacement");
+        ConfigurationSection section = config.getConfigurationSection("bow-practice");
+        assertEquals(1.5, section.getDouble("recul"), 1e-9);
+        assertNull(RagoPractice.checkBowPractice(section, spacing));
+        section.set("recul", 9);
+        assertTrue(RagoPractice.checkBowPractice(section, spacing).startsWith("recul"));
     }
 }

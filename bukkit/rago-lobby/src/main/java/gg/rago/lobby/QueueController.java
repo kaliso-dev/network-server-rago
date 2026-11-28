@@ -45,6 +45,8 @@ final class QueueController {
     private final RagoLobby lobby;
     private final Logger logger;
     private final Matchmaker matchmaker;
+    /** The category of FUN PRACTICE (categories: of config.yml). */
+    static final String FUN_CATEGORY = "fun";
     private final Map<String, MatchHost> hosts = new HashMap<>();
     private final Map<String, Plugin> hostPlugins = new HashMap<>();
     /** Players already told that no arena is free, so that they are told once, not every second. */
@@ -596,6 +598,12 @@ final class QueueController {
             startPrivate(party, players, mode, map, false);
             return;
         }
+        GameMode fun = funTogether(mode, players.size());
+        if (fun != null) {
+            // FUN PRACTICE: the party plays it alone, at once
+            startPrivate(party, players, fun, fun == mode ? map : null, false);
+            return;
+        }
         if (mode.teams() == 1 && mode.playersPerTeam() == 1 && players.size() > 1) {
             // a free for all, the invis practice, a training: the party goes in together, one after
             // the other, so that an open game or a practice waiting for its players takes them all
@@ -644,6 +652,56 @@ final class QueueController {
                 leader.sendMessage(ChatColor.RED + "This mode does not exist.");
                 break;
         }
+    }
+
+    /**
+     * FUN PRACTICE is played with the party (the owner, 28/11, evening: "Tout les mods fun practice
+     * peuvent et doivent se jouer en party"): a party that does not fill a mode of it plays it
+     * alone, at once, in teams as even as can be (a party of 3 in a 2v2: 2 against 1); one too big
+     * for it, the smallest mode of its item that takes it (a party of 4 in CTF The Bridge 1v1: the
+     * 2v2). Null: not a mode of FUN PRACTICE (or a hidden one, for the bots of the CI), or none of
+     * its item for this many: the party goes on as in the other modes.
+     */
+    private GameMode funTogether(GameMode mode, int size) {
+        ModeDisplay display = settings.display(mode.id());
+        if (display == null || display.hidden() || !FUN_CATEGORY.equals(display.category())) {
+            return null;
+        }
+        List<GameMode> choices = new ArrayList<>();
+        choices.add(mode);
+        if (display.group() != null) {
+            for (ModeDisplay sibling : settings.modesOfGroup(display.group())) {
+                if (!sibling.hidden() && !sibling.mode().id().equals(mode.id()) && hosts.containsKey(sibling.mode().id())) {
+                    choices.add(sibling.mode());
+                }
+            }
+        }
+        return funTogether(choices, size);
+    }
+
+    /**
+     * The mode of FUN PRACTICE a party of this size plays alone: the first of these (the one
+     * clicked) if it takes it, else the smallest of the others that does; null if none.
+     */
+    static GameMode funTogether(List<GameMode> choices, int size) {
+        if (choices.isEmpty() || size < 2) {
+            return null;
+        }
+        if (takesFunParty(choices.get(0), size)) {
+            return choices.get(0);
+        }
+        GameMode best = null;
+        for (GameMode choice : choices) {
+            if (takesFunParty(choice, size) && (best == null || choice.playersPerMatch() < best.playersPerMatch())) {
+                best = choice;
+            }
+        }
+        return best;
+    }
+
+    /** True if a party of this size plays this mode alone: two teams or more, one player in two of them at least. */
+    static boolean takesFunParty(GameMode mode, int size) {
+        return mode.teams() >= 2 && size >= 2 && size <= mode.playersPerMatch();
     }
 
     /**
@@ -738,8 +796,10 @@ final class QueueController {
                     + String.join(ChatColor.LIGHT_PURPLE + " vs " + ChatColor.WHITE, sides) + ChatColor.LIGHT_PURPLE
                     + (counted ? ". It counts in your stats, never in the ELO." : ". It counts in no stats."));
         }
-        // a free for all: one player in each team, the others empty
-        startDirect(eachForThemselves(mode) ? MatchProposal.withChosenTeams(mode, teams) : new MatchProposal(mode, teams),
+        // a free for all: one player in each team, the others empty; a party of FUN PRACTICE smaller
+        // than its mode: its teams as even as can be
+        boolean full = players.size() == mode.playersPerMatch();
+        startDirect(eachForThemselves(mode) || !full ? MatchProposal.withChosenTeams(mode, teams) : new MatchProposal(mode, teams),
                 !counted, practice);
     }
 

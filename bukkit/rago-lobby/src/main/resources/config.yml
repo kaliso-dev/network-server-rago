@@ -333,10 +333,10 @@ groupes:
     nom: "&d2012 Bedwars"
     icone: BED
     description:
-      - "A rush of 2012, 4v4: hide"
-      - "your bed, clay, no upgrades."
-      - "With or without the diamonds"
-      - "and the emeralds."
+      - "A rush of 2012: hide your bed,"
+      - "clay, no upgrades. 1v1, 2v2,"
+      - "4v4, and the Classic 4v4"
+      - "without diamonds nor emeralds."
   clutch:
     nom: "&bBlock clutch"
     icone: SANDSTONE
@@ -1172,7 +1172,7 @@ titres:
     snowball-spleef: {nom: "Snowball Spleef", modes: [snowball-spleef]}
     parkour-duel: {nom: "Parkour Duel", modes: [parkour-duel]}
     capture-the-flag: {nom: "Capture the Flag", modes: [ctf-bridge-1v1, ctf-bridge-2v2, ctf-castle-2v2, ctf-castle-4v4]}
-    bedwars-2012: {nom: "2012 Bedwars", modes: [bedwars-2012, bedwars-2012-classique]}
+    bedwars-2012: {nom: "2012 Bedwars", modes: [bedwars-2012-1v1, bedwars-2012-2v2, bedwars-2012, bedwars-2012-classique]}
     red-rover: {nom: "Red Rover", modes: [red-rover-sumo, red-rover-block-edit, red-rover-block-placement,
         red-rover-top-bridge]}
 
@@ -1615,23 +1615,6 @@ modes:
       - "Bed fight: kill them or knock"
       - "them off, rounds of one life,"
       - "the first to 5 points wins."
-  # Block Method 1v1 (the owner's ask of 28/11): alone against RagoBot (ragobot.seul: above), on
-  # the owner's four Bed Fight maps, chosen when joining and changed in game; the kit of Bed Fight
-  # (as each player arranged it), RagoBot too; nobody wins: each death and the blaze rod start
-  # again on the map as it was
-  block-method-1v1:
-    nom: "&aBlock Method 1v1"
-    categorie: duels
-    icone: "WOOL:11"
-    equipes: 2
-    joueurs-par-equipe: 1
-    classe: false
-    kit-de: bed-fight-1v1
-    description:
-      - "Alone against RagoBot on a Bed"
-      - "Fight map: it bridges at you as"
-      - "a player. Block it, box it, kill"
-      - "it: the map starts again."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels
@@ -2343,9 +2326,36 @@ modes:
   # 2012 Bedwars (the owner's ask of 27/11), in the place of 2017 Bedwars, whose stats are not kept
   # (as every mode of the Fun Practice): a rush of 2012, four against four on its own map, each
   # team hides its bed in the first minute; played by RagoBedwars (bedwars-2012 and
-  # bedwars-2012-classique in its jeux:), with or without the diamonds and the emeralds.
+  # bedwars-2012-classique in its jeux:), with or without the diamonds and the emeralds. In 1v1 and
+  # 2v2 too (the owner, 28/11, evening: "Bedwars 2012 pouvoir jouer en 1v1 ou 2v2"), on the same map.
+  bedwars-2012-1v1:
+    nom: "&d2012 Bedwars 1v1"
+    categorie: fun
+    groupe: bedwars-2012
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "A rush of 2012, one against"
+      - "one: hide your bed in the"
+      - "first minute. Clay, diamonds"
+      - "and emeralds, no upgrades."
+  bedwars-2012-2v2:
+    nom: "&d2012 Bedwars 2v2"
+    categorie: fun
+    groupe: bedwars-2012
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "A rush of 2012, two against"
+      - "two: hide your bed in the"
+      - "first minute. Clay, diamonds"
+      - "and emeralds, no upgrades."
   bedwars-2012:
-    nom: "&d2012 Bedwars"
+    nom: "&d2012 Bedwars 4v4"
     categorie: fun
     groupe: bedwars-2012
     icone: BED
@@ -2478,6 +2488,7 @@ modes:
       - "6+0, 6+1, 7+0, 7-1, 7-2)."
       - "Chain: 10 pads in a row,"
       - "no stop. Ladders included."
+  # Block extend on the owner's map Double Block Ladder (28/11, evening), RagoBot hits (RagoPractice)
   block-extend:
     nom: "&bBlock extend"
     categorie: entrainement
@@ -2486,12 +2497,10 @@ modes:
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "As in a real bed fight: take"
-      - "a hit on the bridge, save"
-      - "yourself with your wool."
-      - "Gold, Diamond, Emerald: the"
-      - "hit comes from your look."
-      - "Wool and ladders."
+      - "RagoBot hits you over a pit"
+      - "with Knockback II: double"
+      - "extend, wool and ladders,"
+      - "and stand on your blocks."
   ladder-practice:
     nom: "&bLadder practice"
     categorie: entrainement
@@ -2544,18 +2553,24 @@ modes:
       - "each course."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
-  block-aim:
-    nom: "&bBlock aim"
+  # Block Method 1v1 (the owner's ask of 28/11): alone against RagoBot (ragobot.seul: above), on
+  # the owner's four Bed Fight maps, chosen when joining and changed in game; the kit of Bed Fight
+  # (as each player arranged it), RagoBot too; nobody wins: each death and the blaze rod start
+  # again on the map as it was. In the Practice in the place of Block aim (the owner, 28/11, evening),
+  # out of the Duels
+  block-method-1v1:
+    nom: "&aBlock Method 1v1"
     categorie: entrainement
-    icone: GLOWSTONE_DUST
-    equipes: 1
+    icone: "WOOL:11"
+    equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    kit-de: bed-fight-1v1
     description:
-      - "A face lights up: under your"
-      - "feet, on the side of the"
-      - "bridge or on the bed. A block"
-      - "on it, faster at each level."
+      - "Alone against RagoBot on a Bed"
+      - "Fight map: it bridges at you as"
+      - "a player. Block it, box it, kill"
+      - "it: the map starts again."
   bow-duel:
     nom: "&aBow duel"
     categorie: duels
@@ -2584,7 +2599,8 @@ modes:
   # records stay in RagoPractice's data, its fight goes to RagoBot. KB displace against a bot too
   # (the owner, 23/11), its records kept.
   # Hypixel Bow Practice (the owner's ask of 27/11), played by RagoPractice on the owner's map
-  # BowPractice: three levels, the dyes change them.
+  # BowPractice: three levels, the dyes change them. Bow training left the menus (the owner, 28/11,
+  # evening: "Bow Training a enlever"), Block aim too (Block Method 1v1 in its place).
   bow-practice:
     nom: "&bHypixel Bow Practice"
     categorie: entrainement
@@ -2597,18 +2613,6 @@ modes:
       - "knock it off with your bow,"
       - "then hit it twice in the air."
       - "Three levels, the dyes."
-  bow-training:
-    nom: "&bBow training"
-    categorie: entrainement
-    icone: BOW
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "On Archway: bots bridge from"
-      - "the middle to your base, knock"
-      - "them off with your bow. Hits,"
-      - "accuracy, the longest shot."
   # The events a PREMIUM player hosts with /host (RagoPractice): hidden from the selector, the
   # players come in with /join while the server is told about it.
   event-sumo:

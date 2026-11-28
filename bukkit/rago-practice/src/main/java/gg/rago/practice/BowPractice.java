@@ -30,8 +30,10 @@ import org.bukkit.util.Vector;
  * first arrow knocks it off (it does not count), then the player has to hit it {@value #AIR_HITS}
  * more times in the air before it dies in the void: a win. It wins if it gets to the end of its
  * bridge, or if it dies in the void without its hits in the air. The player has a bow (Power IV,
- * Infinity) and an arrow, and moves freely on {@value #ZONE} by {@value #ZONE} blocks around their
- * start. Three levels, the dyes of every training to change: a straight bridge, a diagonal one, a
+ * Infinity) and an arrow, and goes where they want on the map (the owner's ask of 28/11, evening),
+ * but on the bridges of the zombies, from where the second arrow is impossible: they cannot see the
+ * zombie fall. The zombie takes {@link Course#push} times the knockback of an arrow, so that it
+ * comes off a diagonal bridge too. Three levels, the dyes of every training to change: a straight bridge, a diagonal one, a
  * high one. Each win adds to the streak; a new zombie comes at once, with the sounds of a win and of
  * a loss. Main thread only.
  */
@@ -78,14 +80,21 @@ final class BowPractice extends Training {
         }
     }
 
-    /** The place: the copy of the map (or null: plain platforms) and its levels. */
+    /** The place: the copy of the map (or null: plain platforms), its levels and the push of an arrow on the zombie. */
     static final class Course {
         final MapCopy copy;
         final Level[] levels;
+        /** The share of an arrow's knockback the zombie takes (recul of config.yml): 1 is a zombie's own. */
+        final double push;
 
         Course(MapCopy copy, Level[] levels) {
+            this(copy, levels, PUSH);
+        }
+
+        Course(MapCopy copy, Level[] levels, double push) {
             this.copy = copy;
             this.levels = levels;
+            this.push = push;
         }
     }
 
@@ -100,12 +109,22 @@ final class BowPractice extends Training {
 
     /** Hits in the air after the first arrow, to win (the owner: two). */
     static final int AIR_HITS = 2;
-    /** The side of the square the player moves in, around their start (the owner: about five). */
+    /** The side of the plain platform of each start, without the map. */
     static final int ZONE = 5;
+    /**
+     * The knockback of an arrow on the zombie, without recul in config.yml: half as much again as a
+     * zombie's own (the owner, 28/11: "Le zombi ne prend pas assez de kb"), to set in game.
+     */
+    static final double PUSH = 1.5;
+    /** Half the width of a bridge the player may not stand on, from its middle line (a block and a half wide). */
+    static final double BRIDGE_HALF = 0.8;
     /** Ticks a zombie flies after an arrow before it walks again, if it is back on its bridge. */
     static final int KNOCK_TICKS = 8;
-    /** A zombie this far under its bridge died in the void. */
-    static final double VOID = 25.0;
+    /**
+     * A zombie this far under its bridge died in the void: about three seconds of fall (25 before
+     * the owner's ask of 28/11, evening, "plus de temps pour lui mettre plusieurs flèches").
+     */
+    static final double VOID = 50.0;
     /** Ticks before the next zombie, after a win or a loss: at once, or nearly. */
     static final int NEXT_TICKS = 10;
     /** How far the zombie walks in a tick: a zombie's pace, a little more than 2 blocks a second. */
@@ -126,6 +145,8 @@ final class BowPractice extends Training {
     private int wins;
     private int losses;
     private boolean waiting;
+    /** Where the player last stood off the bridges, from the origin (x, y, z): back there when they step on one. */
+    private double[] lastSafe;
 
     BowPractice(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, Course course) {
         super(host, mode, arena, teams, LEVELS);
@@ -253,7 +274,7 @@ final class BowPractice extends Training {
         if (player == null) {
             return;
         }
-        keepInZone(player);
+        keepOffBridges(player);
         if (zombie == null || waiting) {
             return;
         }
@@ -285,20 +306,30 @@ final class BowPractice extends Training {
         zombie.setVelocity(new Vector(vx, zombie.getVelocity().getY(), vz));
     }
 
-    /** The player stays on the square around their start: back on its edge when they step out. */
-    private void keepInZone(Player player) {
-        double[] start = level().player;
+    /** The player goes anywhere but on the bridges of the zombies: back where they last stood when they step on one. */
+    private void keepOffBridges(Player player) {
         double[] at = arena.offset(player.getLocation());
-        double half = ZONE / 2.0;
-        double cx = Math.floor(start[0]) + 0.5;
-        double cz = Math.floor(start[2]) + 0.5;
-        double x = clamp(at[0], cx - half + 0.3, cx + half - 0.3);
-        double z = clamp(at[2], cz - half + 0.3, cz + half - 0.3);
-        if (x != at[0] || z != at[2]) {
-            Location back = arena.at(x, at[1], z, player.getLocation().getYaw());
-            back.setPitch(player.getLocation().getPitch());
-            player.teleport(back);
+        if (!onABridge(course.levels, at[0], at[1], at[2])) {
+            lastSafe = at;
+            return;
         }
+        double[] back = lastSafe != null ? lastSafe : level().player;
+        Location location = arena.at(back[0], back[1], back[2], player.getLocation().getYaw());
+        location.setPitch(player.getLocation().getPitch());
+        player.teleport(location);
+        player.setFallDistance(0f);
+    }
+
+    /** True if a player at (x, y, z), from the origin, stands on or just over the bridge of a level. */
+    static boolean onABridge(Level[] levels, double x, double y, double z) {
+        for (Level level : levels) {
+            double along = level.along(x, z);
+            if (along >= -0.5 && along <= level.length() + 0.5 && Math.abs(level.aside(x, z)) <= BRIDGE_HALF
+                    && y >= level.first[1] && y <= level.first[1] + 3) {
+                return true;
+            }
+        }
+        return false;
     }
 
     static double clamp(double value, double min, double max) {
@@ -361,6 +392,7 @@ final class BowPractice extends Training {
             return;
         }
         event.setDamage(0.0);
+        pushHarder();
         if (!knocked) {
             knocked = true;
             knockedAt = tickCount;
@@ -375,6 +407,21 @@ final class BowPractice extends Training {
         }
     }
 
+    /**
+     * The arrow's knockback, set by the server once this event is over, times the push of the course,
+     * across only: the next tick.
+     */
+    private void pushHarder() {
+        final Zombie hit = zombie;
+        final double push = course.push;
+        later(1L, () -> {
+            if (hit != null && hit.isValid() && hit.equals(zombie)) {
+                Vector velocity = hit.getVelocity();
+                hit.setVelocity(new Vector(velocity.getX() * push, velocity.getY(), velocity.getZ() * push));
+            }
+        });
+    }
+
     @Override
     void entityHurt(Entity entity, EntityDamageEvent event) {
         event.setCancelled(true);
@@ -385,9 +432,10 @@ final class BowPractice extends Training {
         return false;
     }
 
-    /** A fall from the start: back on it, the zombie goes on. */
+    /** A fall off the map: back on the start, the zombie goes on. */
     @Override
     void fell(Player player) {
+        lastSafe = null;
         player.teleport(spawnOf(player.getUniqueId()));
         player.setFallDistance(0f);
     }

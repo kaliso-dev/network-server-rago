@@ -66,15 +66,17 @@ class LobbySettingsTest {
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
         assertEquals(94, settings.modes().size(), "the six ranked duels (plan 3.7), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
-                + " BedFight, Block Method 1v1 against RagoBot, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
+                + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
-                + " 2v2, CTF Castle 2v2 and 4v4 with them, 2012 Bedwars and its Classic, 2017 Bedwars 1v1 and 2v2 hidden, Hypixel Bow Practice, Block Pattern Practice), Red Rover (sumo, block edit, block placement, top bridge),"
-                + " Block aim and Parkour Duel, without the top fight, the ranked scenarios, the Combo bot, Find Your Sensitivity,"
+                + " 2v2, CTF Castle 2v2 and 4v4 with them, 2012 Bedwars in 1v1, 2v2, 4v4 and its Classic, 2017 Bedwars 1v1 and 2v2 hidden, Hypixel Bow Practice, Block Pattern Practice), Red Rover (sumo, block edit, block placement, top bridge),"
+                + " Block Method 1v1 against RagoBot (in the Practice) and Parkour Duel, without the top fight, Block aim and Bow training (the owner, 28/11), the ranked scenarios, the Combo bot, Find Your Sensitivity,"
                 + " KB displace (1v1 and against a bot), Pearl practice or Fireball practice (the owner, 23/11), nor the bridge fight"
                 + " FFA (the owner, 27/11)");
         assertNull(settings.display("bridge-fight"), "the bridge fight FFA left the Arenas (the owner, 27/11)");
         assertNull(settings.display("find-your-sensitivity"), "no Find Your Sensitivity in the menus (the owner, 22/11, 19h51)");
-        assertEquals("entrainement", settings.display("block-aim").category(), "a training of the placement");
+        assertNull(settings.display("block-aim"), "no Block aim in the menus (the owner, 28/11): Block Method 1v1 in its place");
+        assertNull(settings.display("bow-training"), "no Bow training in the menus (the owner, 28/11)");
+        assertEquals("entrainement", settings.display("block-method-1v1").category(), "Block Method 1v1 in the Practice, out of the Duels");
         for (String id : Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement",
                 "red-rover-top-bridge")) {
             GameMode rover = settings.catalog().get(id);
@@ -121,13 +123,18 @@ class LobbySettingsTest {
         for (String id : Arrays.asList("fast-bedwars-1v1", "fast-bedwars-2v2")) {
             assertTrue(settings.display(id).hidden(), id + ": 2017 Bedwars left the menus, kept hidden for the bots of the CI");
         }
-        for (String id : Arrays.asList("bedwars-2012", "bedwars-2012-classique")) {
+        // and in 1v1 and 2v2 too (the owner, 28/11, evening)
+        String[] versions = {"bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique"};
+        int[] sizes = {1, 2, 4, 4};
+        for (int i = 0; i < versions.length; i++) {
+            String id = versions[i];
             assertEquals("fun", settings.display(id).category(), id + ": in FUN PRACTICE");
-            assertEquals("bedwars-2012", settings.display(id).group(), id + ": its two versions in one item");
+            assertEquals("bedwars-2012", settings.display(id).group(), id + ": its versions in one item");
             assertFalse(settings.catalog().get(id).ranked(), id);
             assertEquals(2, settings.catalog().get(id).teams(), id + ": two great bases");
-            assertEquals(4, settings.catalog().get(id).playersPerTeam(), id + ": four against four");
+            assertEquals(sizes[i], settings.catalog().get(id).playersPerTeam(), id);
         }
+        assertEquals(Arrays.asList(versions), displayIds(settings.modesOfGroup("bedwars-2012")));
         assertEquals("skyrise", settings.display("skyrise-resources-1v1").group(), "beside Sky Rise");
         assertFalse(settings.catalog().get("top-bridge-1v1").ranked(), "Top Bridge: no ELO");
         assertEquals("2v2", settings.catalog().get("top-bridge-2v2").format());
@@ -165,7 +172,7 @@ class LobbySettingsTest {
             {"block-edit", "block-edit-duel", "red-rover-block-edit"},
             {"fireball", "fireball-knockback"},
             {"clutch", "clutch-top-fight"},
-            {"bow-duel", "bow-training", "aim-trainer", "bow-practice"},
+            {"bow-duel", "aim-trainer", "bow-practice"},
         };
         for (String[] game : games) {
             Material first = settings.display(game[0]).icon();
@@ -297,23 +304,24 @@ class LobbySettingsTest {
         List<LobbySettings.Entry> duels = settings.entriesIn("duels");
         assertEquals("bed-fight", duels.get(0).group.id(), "the duels: 1v1 or 2v2 in one item each");
         assertEquals("top-bed-fight-1v1", duels.get(1).mode.mode().id(), "Top BedFight next to the bed fight, in 1v1 only");
-        assertEquals("block-method-1v1", duels.get(2).mode.mode().id(), "Block Method against RagoBot, a bed fight too (the owner, 28/11)");
         assertEquals("bed-fight-1v1", settings.kitMode("block-method-1v1"), "the kit of the bed fight");
         // the order of the owner (27/11): our own modes and the most played first, the known ones last
-        assertEquals("block-placement", duels.get(3).group.id());
-        assertEquals("bridge-fight", duels.get(4).group.id());
-        assertEquals("top-bridge", duels.get(5).group.id());
-        assertEquals("block-edit-duel", duels.get(6).mode.mode().id());
-        assertEquals("lobby-fight-1v1", duels.get(7).mode.mode().id());
-        assertEquals("red-rover", duels.get(8).group.id());
-        assertEquals(Arrays.asList("boxing", "sumo", "fireball", "bow-duel"), Arrays.asList(duels.get(9).mode.mode().id(),
-                duels.get(10).mode.mode().id(), duels.get(11).mode.mode().id(), duels.get(12).mode.mode().id()));
+        assertEquals("block-placement", duels.get(2).group.id());
+        assertEquals("bridge-fight", duels.get(3).group.id());
+        assertEquals("top-bridge", duels.get(4).group.id());
+        assertEquals("block-edit-duel", duels.get(5).mode.mode().id());
+        assertEquals("lobby-fight-1v1", duels.get(6).mode.mode().id());
+        assertEquals("red-rover", duels.get(7).group.id());
+        assertEquals(Arrays.asList("boxing", "sumo", "fireball", "bow-duel"), Arrays.asList(duels.get(8).mode.mode().id(),
+                duels.get(9).mode.mode().id(), duels.get(10).mode.mode().id(), duels.get(11).mode.mode().id()));
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch and its top fight: a sandstone (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.display("clutch-top-fight").icon());
         assertEquals("fast-defense", practice.get(1).mode.mode().id());
-        assertEquals("bow-training", practice.get(practice.size() - 1).mode.mode().id(), "the bow last: known everywhere");
+        assertEquals("bow-practice", practice.get(practice.size() - 1).mode.mode().id(), "the bow last: known everywhere");
+        assertEquals("block-method-1v1", practice.get(practice.size() - 3).mode.mode().id(),
+                "Block Method 1v1 in the place of Block aim (the owner, 28/11), before the aim trainer");
         assertEquals(Material.WOOL, settings.group("block-placement").icon(), "a yellow wool (the owner, 27/11)");
         assertEquals(4, settings.group("block-placement").iconData());
         assertEquals(Material.LEASH, settings.display("sumo").icon(), "a leash, as on Minemen");
@@ -834,6 +842,21 @@ class LobbySettingsTest {
         assertFalse(QueueController.takesParty(duel, 3));
         assertFalse(QueueController.eachForThemselves(settings.catalog().get("bedwars-normal-4s")), "4 teams of 4");
         assertFalse(QueueController.eachForThemselves(settings.catalog().get("ffa")), "the open FFA: one team, joined one by one");
+        // FUN PRACTICE with the party (the owner, 28/11, evening): alone, at once, the mode clicked if it takes it
+        List<GameMode> castle = Arrays.asList(settings.catalog().get("ctf-castle-2v2"), settings.catalog().get("ctf-castle-4v4"));
+        assertEquals("ctf-castle-2v2", QueueController.funTogether(castle, 2).id(), "2 in a 2v2: one against one");
+        assertEquals("ctf-castle-2v2", QueueController.funTogether(castle, 3).id(), "3 in a 2v2: two against one");
+        assertEquals("ctf-castle-4v4", QueueController.funTogether(castle, 5).id(), "too many for the 2v2: the 4v4");
+        List<GameMode> bridge = Arrays.asList(settings.catalog().get("ctf-bridge-1v1"), settings.catalog().get("ctf-bridge-2v2"));
+        assertEquals("ctf-bridge-2v2", QueueController.funTogether(bridge, 3).id());
+        assertEquals("ctf-bridge-2v2", QueueController.funTogether(bridge, 4).id());
+        assertNull(QueueController.funTogether(bridge, 5), "none of its item for 5: too many, as elsewhere");
+        assertNull(QueueController.funTogether(bridge, 1), "alone: no party");
+        assertNull(QueueController.funTogether(Collections.singletonList(settings.catalog().get("fireball-knockback")), 2),
+                "the fireball fight, one team of three: with the queue, as before");
+        List<GameMode> rush = Arrays.asList(settings.catalog().get("bedwars-2012"), settings.catalog().get("bedwars-2012-1v1"),
+                settings.catalog().get("bedwars-2012-2v2"));
+        assertEquals("bedwars-2012", QueueController.funTogether(rush, 4).id(), "the 4v4 clicked: two against two in it");
     }
 
     @Test

@@ -408,6 +408,26 @@ final class BlockInTraining extends Training {
         return type == null ? Material.ENDER_STONE : type;
     }
 
+    /** The id of plain glass, as in a map of 1.8. */
+    private static final int GLASS_ID = 20;
+
+    /**
+     * The places of a ring of plain glass of the map under the ring of the training, over the
+     * defense (from {@code BED_Y + 4} to {@code PLATFORM_Y - 1}): the RBW map has its own six blocks
+     * over its bed, and the owner wants only one layer of glass, the upper one (28/11, evening:
+     * "Il y a 2 couches de verre, supprime celle en dessous").
+     */
+    static List<int[]> lowerGlass(MapCopy copy) {
+        List<int[]> glass = new ArrayList<>();
+        int[] blocks = copy.blocks();
+        for (int i = 0; i < blocks.length; i += 5) {
+            if (blocks[i + 3] == GLASS_ID && blocks[i + 1] >= BED_Y + 4 && blocks[i + 1] < PLATFORM_Y) {
+                glass.add(new int[] {blocks[i], blocks[i + 1], blocks[i + 2]});
+            }
+        }
+        return glass;
+    }
+
     /**
      * The defense of a bed of a map copied with the foot of the bed at (0, BED_Y, 0): its blocks of
      * {@link #DEFENSE_IDS} at most {@link #DEFENSE_REACH} from the bed, from its level up.
