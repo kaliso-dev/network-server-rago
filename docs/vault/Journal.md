@@ -9,6 +9,10 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 28/11 | `7fb3fbe` installé vers 21h26 (serveur arrêté depuis 17h42, personne connecté) : jars rago-lobby, rago-practice et rago-bedwars, `config.yml` par script (`install_configs_28c.py`), monde Double Block Ladder copié, sauvegarde `sauvegarde-avant-maj-7fb3fbe\plugins\` ; démarrage vérifié (92 modes) | [[Installer une version sur le serveur de test]] |
+| 28/11 | PR #62 fusionnée à 21h24 (`7fb3fbe`, CI 14/14) : liste d'Abel du soir ; essai local de Block extend avec un bot (coup à 0,8 s, retour au départ, coup suivant 1 s après) | [[Entraînements]], [[Fun Practice]] |
+| 28/11 | Liste d'Abel du soir : Block extend sur sa map Double Block Ladder, 2012 Bedwars 1v1 et 2v2, Fun Practice en party, Hypixel Bow Practice, Bow training retiré, Block aim remplacé par Block Method 1v1 dans Practice, Fast defense RBW tournée, Block in RBW : une couche de verre | [[Décisions]] |
+| 28/11 | Serveur relancé à 17h00 (demande d'Abel), arrêté par qRago (`/stop`) à 17h42 | [[Serveur de test]] |
 | 28/11 | Abel joue Block Method 1v1 de 16h54 à 16h58 (aucune erreur dans le log), puis arrête le serveur (`/stop`, 16h59) | [[Duels]] |
 | 28/11 | `3316b1f` installé vers 16h30 (serveur arrêté par Abel à 15h46, personne connecté) : jars rago-lobby et rago-bedwars, mode `block-method-1v1`, `ragobot.seul` et maps ajoutés aux `config.yml` (script), mondes GodMethod1, GodMethod2, MapV2 et MinemenBedFight copiés, sauvegarde `sauvegarde-avant-maj-3316b1f\plugins\` ; démarrage vérifié (92 modes, 4 maps prêtes, aucune erreur) ; essai local avec un bot sur GodMethod1 et GodMethod2 | [[Installer une version sur le serveur de test]] |
 | 28/11 | PR #61 fusionnée à 16h28 (`3316b1f`, CI 14/14) : **Block Method 1v1** (Bed Fight en entraînement contre un RagoBot moins fort, mort = la manche recommence, bâton de blaze, carte pour changer de map), bot de CI `block-method-bots.mjs` | [[Duels]], [[RagoBot]] |

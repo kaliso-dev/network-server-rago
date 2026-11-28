@@ -30,7 +30,8 @@ Mode d'emploi (outil ArtifactData, collection `questions`) :
 ## Questions pour Abel (28/11, Block Method)
 Pas sur la page (les fils lancés par Abel n'y ont pas accès) : à poser à Abel directement.
 - Les **4 « Pattern » solo** de la fin de la vidéo « Block Method » : Abel a répondu oui le 28/11 (« le joueur doit faire des pattern », dans la simulation de vraie partie contre RagoBot) ; mais les images de la vidéo sont trop rapides et floues pour les recopier bloc par bloc : **demander à Abel de les construire sur une map** (ou de les décrire) pour les recopier à l'identique ([[Duels]], [[Entraînements]])
-- Block Method 1v1 : réponses d'Abel du 28/11 reçues (pas de victoire, la mort recommence, kit de Bed Fight 1v1, ses 4 maps, RagoBot sort d'une full box) ; fait (PR #61) ([[Duels]])
+- Block Method 1v1 : réponses d'Abel du 28/11 reçues (pas de victoire, la mort recommence, kit de Bed Fight 1v1, ses 4 maps, RagoBot sort d'une full box) ; fait (PR #61), dans Practice depuis la PR #62 ([[Entraînements]]). Reste : RagoBot « qui fait des movment et chemin bien precis » (28/11 au soir) : quels trajets, quelles positions ? Pas encore changé (**À VÉRIFIER** avec Abel).
+- Block extend sur Double Block Ladder (PR #62) : les panneaux de difficulté de la map ne sont pas repris (un seul niveau) ; à demander à Abel s'il en veut plusieurs.
 - Block Pattern Practice (PR #58, installé le 28/11) : les formes des 10 techniques et le trajet du bot sont lus dans la vidéo, **à régler avec Abel en jeu**.
 
 ## Réglée sans passer par la page

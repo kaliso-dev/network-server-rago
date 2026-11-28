@@ -10,7 +10,7 @@ Tous les modes du jeu au 28/11/2026, lus dans la section `modes:` du `config.yml
 
 **Catégories** (`categories:`) : Practice (`entrainement`, bleu clair), Bedwars Modes (`ranked`, or ; s'appelait « RBW Modes » jusqu'au 23/11), Duels (`duels`, vert), Arenas (`arenes`, rouge), Fun Practice (`fun`, rose), 3 Players (`trois-joueurs`, jaune, qui reprend des modes d'autres catégories par `aussi:`), Party (`party`, bleu, ce que la party joue contre elle-même), Ranked (`classe`, or). Un **groupe** (`groupes:`) montre plusieurs tailles d'un même jeu comme un seul objet du menu (ex. `bed-fight` : 1v1, 2v2, 1v2).
 
-**Retirés des menus** (code et records gardés, plus jouables) : Bridge fight FFA (`bridge-fight`, retiré des Arenas le 27/11 et du `config.yml` du lobby : RagoPractice le laisse fermé au démarrage ; les Bridge fight 1v1 et 2v2 restent dans Duels) ; 2017 Bedwars (`fast-bedwars-1v1`, `fast-bedwars-2v2`, 27/11 : remplacé par 2012 Bedwars, gardé caché pour les bots de la CI) ; `kb-displace` et KB displace contre un bot, Pearl practice, Fireball practice (23/11) ; Combo bot, Find Your Sensitivity (22/11). Voir [[Décisions]].
+**Retirés des menus** (code et records gardés, plus jouables) : Bridge fight FFA (`bridge-fight`, retiré des Arenas le 27/11 et du `config.yml` du lobby : RagoPractice le laisse fermé au démarrage ; les Bridge fight 1v1 et 2v2 restent dans Duels) ; 2017 Bedwars (`fast-bedwars-1v1`, `fast-bedwars-2v2`, 27/11 : remplacé par 2012 Bedwars, gardé caché pour les bots de la CI) ; `kb-displace` et KB displace contre un bot, Pearl practice, Fireball practice (23/11) ; Combo bot, Find Your Sensitivity (22/11) ; Bow training (`bow-training`) et Block aim (`block-aim`) (28/11 au soir, liste d'Abel : Block Method 1v1 a pris la place de Block aim dans Practice). Voir [[Décisions]].
 
 Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], [[Bed Wars]], [[Fun Practice]], [[Red Rover et 3 Players]], [[Parties privées]], [[Events host]]. Les modes classés et l'ELO : [[Files, Ranked et ELO]].
 
@@ -39,15 +39,14 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `block-edit` | Block edit | solo / ouvert | RagoPractice | Break a block of the wall, hit the bot behind it, put the block back before it hits you. |
 | `shop-practice` | Fast Shop | solo / ouvert | RagoBedwars | Buy lists of items as fast as you can, with your own Hypixel quick buy (copy it in one click: the book). |
 | `extend-practice` | Extend practice | solo / ouvert | RagoPractice | Double and triple extends: jump a gap too long, extend your wool in the air (5+1, 6+0, 6+1, 7+0, 7-1, 7-2). Chain: 10 pads in a row, no stop. Ladders included. |
-| `block-extend` | Block extend | solo / ouvert | RagoPractice | As in a real bed fight: take a hit on the bridge, save yourself with your wool. Gold, Diamond, Emerald: the hit comes from your look. Wool and ladders. |
+| `block-extend` | Block extend | solo / ouvert | RagoPractice | RagoBot hits you over a pit with Knockback II: double extend, wool and ladders, and stand on your blocks. |
 | `ladder-practice` | Ladder practice | solo / ouvert | RagoPractice | Block-ladder clutch: jump from 4 to 24 blocks, wool and a ladder before the ground. |
 | `block-in` | Block in practice | solo / ouvert | RagoPractice | Drop on a bed defense, block yourself in and dig to the bed: the time of each layer. |
 | `block-pattern-practice` | Block Pattern Practice | solo / ouvert | RagoPractice | RagoBot runs at you: place the blocks of the technique, then hit it first. Ten techniques of Block Method, the dyes. |
 | `bridge-chrono` | Timed bridge | solo / ouvert | RagoPractice | Bridge 16, 32 or 64 blocks against the clock, with any technique: straight or diagonal, flat or uphill, or with a turn. A record for each course. |
-| `block-aim` | Block aim | solo / ouvert | RagoPractice | A face lights up: under your feet, on the side of the bridge or on the bed. A block on it, faster at each level. |
+| `block-method-1v1` | Block Method 1v1 | seul contre RagoBot ; kit de `bed-fight-1v1` | RagoBedwars | Alone against RagoBot on a Bed Fight map: it bridges at you as a player. Block it, box it, kill it: the map starts again. |
 | `aim-trainer` | Aim trainer | solo / ouvert | RagoPractice | Aim training, solo, moving targets. XP for each second on the target, and a top of the best. |
 | `bow-practice` | Hypixel Bow Practice | solo / ouvert | RagoPractice | A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes. |
-| `bow-training` | Bow training | solo / ouvert | RagoPractice | On Archway: bots bridge from the middle to your base, knock them off with your bow. Hits, accuracy, the longest shot. |
 
 ## Bedwars Modes (`ranked`)
 
@@ -90,7 +89,6 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `bed-fight-1v1` | Bed fight 1v1 | 1v1 ; groupe `bed-fight` | RagoBedwars | Two islands face to face, a bed on each: bridge over, break their bed and kill them. You come back while yours stands. |
 | `bed-fight-2v2` | Bed fight 2v2 | 2v2 ; groupe `bed-fight` | RagoBedwars | Bed fight, two against two: break their bed, then the last team standing wins. |
 | `bed-fight-1v2` | Bed fight 1v2 | 1v2 ; groupe `bed-fight` | RagoBedwars | Bed fight, one against two: the player alone, drawn at random, has a better stuff than the two others. |
-| `block-method-1v1` | Block Method 1v1 | seul contre RagoBot ; kit de `bed-fight-1v1` | RagoBedwars | Alone against RagoBot on a Bed Fight map: it bridges at you as a player. Block it, box it, kill it: the map starts again. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `block-fight-1v1` | Block placement 1v1 | 1v1 ; groupe `block-placement` | RagoPractice | On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100. |
 | `block-fight-2v2` | Block placement 2v2 | 2v2 ; groupe `block-placement` | RagoPractice | Block placement, two against two: each hit is a point, the void costs 10. First to 100. |
@@ -133,7 +131,9 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `ctf-bridge-2v2` | CTF The Bridge 2v2 | 2v2 ; groupe `ctf-bridge` | RagoBedwars | CTF The Bridge, two against two: one takes their flag, the other guards yours. |
 | `ctf-castle-2v2` | CTF Castle 2v2 | 2v2 ; groupe `ctf-castle` | RagoBedwars | Castle against castle, a mid between: Bed Wars with a flag in each keep in place of the bed. Bring theirs to yours. |
 | `ctf-castle-4v4` | CTF Castle 4v4 | 4v4 ; groupe `ctf-castle` | RagoBedwars | CTF Castle, four against four: defend your keep, raid theirs. |
-| `bedwars-2012` | 2012 Bedwars | 4v4 ; groupe `bedwars-2012` | RagoBedwars | A rush of 2012, four against four: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades. |
+| `bedwars-2012-1v1` | 2012 Bedwars 1v1 | 1v1 ; groupe `bedwars-2012` | RagoBedwars | A rush of 2012, one against one: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades. |
+| `bedwars-2012-2v2` | 2012 Bedwars 2v2 | 2v2 ; groupe `bedwars-2012` | RagoBedwars | A rush of 2012, two against two: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades. |
+| `bedwars-2012` | 2012 Bedwars 4v4 | 4v4 ; groupe `bedwars-2012` | RagoBedwars | A rush of 2012, four against four: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades. |
 | `bedwars-2012-classique` | 2012 Bedwars Classic | 4v4 ; groupe `bedwars-2012` | RagoBedwars | The same rush without the diamonds and the emeralds: the forges of the bases only. |
 | `fast-bedwars-1v1` | 2017 Bedwars 1v1 | 1v1 ; caché | RagoBedwars | Bed Wars made fast: faster forges, earlier events, the beds gone at 15 minutes, a smaller shop, no upgrades. |
 | `fast-bedwars-2v2` | 2017 Bedwars 2v2 | 2v2 ; caché | RagoBedwars | 2017 Bedwars, two against two: rush fast, defend fast. |

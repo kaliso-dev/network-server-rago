@@ -77,6 +77,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 27/11 | Block edit en barrière partout (entraînement, Block edit 1v1, Red Rover Block Edit) : « Oui » | [[Duels]], [[Red Rover et 3 Players]] |
 | 27/11 | Block Method : « Oui je suis d'accord » : d'abord 10 techniques, **Block Pattern Practice** dans Practice, **Block Method 1v1** dans Duels | [[Entraînements]], [[RagoBot]] |
 | 28/11 | Block Method 1v1 (Abel) : contre RagoBot « en beaucoup moins fort » qui avance « comme un vrai joueur » ; « On gagne pas, c'est du practice » : chaque kill recommence la manche, map remise comme au début, bâton de blaze pour recommencer ; 20 PV, dégâts et kit de Bed Fight 1v1 ; ses 4 maps, au choix ; « Bedfight Full Box oui mais rago bot doit pouvoir essayer de s'enfuir de la full box » ; les « Pattern » : oui | [[Duels]], [[RagoBot]] |
+| 28/11 | Liste d'Abel du soir : Block extend refait sur sa map **Double Block Ladder** (RagoBot frappe en Knockback II, double extend, « SAVED! » puis retour ; le sol = retour tout de suite, coup une seconde après) ; **2012 Bedwars en 1v1 et 2v2** ; **tous les modes Fun Practice en party** ; Hypixel Bow Practice : partout sauf sur les ponts, plus de recul, plus de temps dans le vide ; **Bow training retiré** ; **Block aim remplacé par Block Method 1v1**, déplacé de Duels dans Practice ; Fast defense RBW tournée de 90° ; Block in RBW : une seule couche de verre | [[Entraînements]], [[Fun Practice]], [[Bed Wars]] |
 
 ## Abandonné
 - 07/11 : ping simulé au corps à corps (PR #8 fermée) : injouable en jeu.
@@ -90,3 +91,6 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 - 27/11 : Bridge fight FFA (`bridge-fight`) retiré des Arenas et du `config.yml` du lobby (code et records gardés, le mode reste fermé) : liste d'Abel ; les Bridge fight 1v1 et 2v2 restent.
 - 27/11 : 2017 Bedwars (l'ancien Fast Bedwars) retiré des menus : remplacé par 2012 Bedwars (demande d'Abel) ; gardé caché seulement pour les bots de la CI.
 - 27/11 : la cage de verre du Block edit, remplacée par des blocs barrière (demande d'Abel).
+- 28/11 : Bow training (`bow-training`) et Block aim (`block-aim`) retirés des menus (liste d'Abel ; code et records gardés, hors de `/records`) ; Block aim remplacé par Block Method 1v1.
+- 28/11 : les 3 niveaux de Block extend sur BlockClutchExtend (Gold, Diamond, Emerald : le coup vient du regard) : remplacés par la map Double Block Ladder d'Abel (un niveau).
+- 28/11 : Block Method 1v1 dans Duels : déplacé dans Practice (demande d'Abel).
