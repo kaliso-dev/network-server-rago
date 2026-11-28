@@ -2497,10 +2497,10 @@ modes:
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "RagoBot hits you over a pit"
-      - "with Knockback II: double"
-      - "extend, wool and ladders,"
-      - "and stand on your blocks."
+      - "RagoBot hits you over a pit:"
+      - "double extend, wool and"
+      - "ladders. Five levels, the"
+      - "dyes: save at their wall."
   ladder-practice:
     nom: "&bLadder practice"
     categorie: entrainement
