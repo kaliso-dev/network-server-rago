@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 28/11 | CI 14/14 verte aussi sur le commit de fusion `98bb341` (23h11) : c'est la version installée ; serveur allumé, aucune erreur au démarrage, personne connecté à 23h12 | [[Serveur de test]] |
 | 28/11 | Serveur relancé à 23h06 à la demande d'Abel (« Tu peux installer » : version `98bb341` déjà installée), démarrage vérifié (96 modes) | [[Serveur de test]] |
 | 28/11 | `98bb341` installé vers 23h00 (serveur arrêté par Abel à 22h36, personne connecté) : jars rago-lobby et rago-practice, `config.yml` par script (`install_configs_28d.py`), sauvegarde `sauvegarde-avant-maj-98bb341\plugins\` ; démarrage vérifié (96 modes, les 4 nouveaux Fireball Fight servis par RagoPractice, aucune erreur), puis arrêt propre à 23h03 | [[Serveur de test]] |
 | 28/11 | PR #63 fusionnée à 22h57 (`98bb341`, CI 14/14 sur `1107c0b`) : liste d'Abel de la nuit (Block extend en 5 niveaux et coup normal, zombie de Bow Practice, Fireball Fight de 1v1 à 3v3) | [[Entraînements]], [[Fun Practice]] |
