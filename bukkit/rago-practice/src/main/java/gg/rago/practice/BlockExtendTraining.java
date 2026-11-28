@@ -1,205 +1,137 @@
 package gg.rago.practice;
 
 import gg.rago.game.GameMode;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
-import java.util.Locale;
-import java.util.Random;
+import java.util.Set;
 import java.util.UUID;
 import org.bukkit.ChatColor;
-import org.bukkit.EntityEffect;
+import org.bukkit.Color;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.block.Block;
+import org.bukkit.enchantments.Enchantment;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
+import org.bukkit.entity.Zombie;
 import org.bukkit.event.block.BlockPlaceEvent;
+import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.potion.PotionEffect;
+import org.bukkit.potion.PotionEffectType;
 import org.bukkit.util.Vector;
 
 /**
- * Block extend, as in a real bed fight, on the owner's map (BlockClutchExtend): the player stands
- * at an exact place of a bridge, frozen (they can neither move nor turn) until a hit, and saves
- * themselves with their wool: they must turn first, as in a real fight, and the hit always comes
- * along the same line. Three levels: gold, a big high hit from the front, straight back, and they
- * clutch; diamond, a sprint hit from the right, they turn to the bridge and extend to its diamond
- * blocks; emerald, from the emerald block at the end of the bridge, a long and low hit from the
- * front, they clutch on the emerald blocks below. The gold, diamond and emerald markers of the map
- * are wool in the game. Each save adds one
- * to the streak of the level; a fall ends it. The kit has ladders too, for the ladder clutches (a
- * setting takes them out).
+ * Block extend on the owner's map Double Block Ladder (the owner's ask of 28/11, evening, in the
+ * place of the three levels of BlockClutchExtend): the player starts at the edge of a pit, in front
+ * of RagoBot, a zombie that never moves; a second later it hits them with its sword of Knockback II,
+ * as the zombie of the map does, always the same hit, straight back over the pit. They save
+ * themselves with a double extend, wool and ladders: once they stand on their own blocks (or hold on
+ * to their ladder) for half a second, "SAVED!", a sound, and back to the start. Down on the floor of
+ * the pit (or past it, in the void), back to the start at once, and the next hit a second later.
+ * Each save adds one to the streak; a miss ends it.
  */
 final class BlockExtendTraining extends Training {
 
-    /** Where a hit comes from, seen by the player at the start: it throws them the other way. */
-    enum From {
-        FRONT, RIGHT, LEFT, BACK;
-
-        /** The word of config.yml: devant, droite, gauche, derriere. Null if it is none of them. */
-        static From of(String word) {
-            switch (word.trim().toLowerCase(Locale.ROOT)) {
-                case "devant":
-                case "front":
-                    return FRONT;
-                case "droite":
-                case "right":
-                    return RIGHT;
-                case "gauche":
-                case "left":
-                    return LEFT;
-                case "derriere":
-                case "derrière":
-                case "back":
-                    return BACK;
-                default:
-                    return null;
-            }
-        }
-    }
-
-    /** One level of the course. Offsets are from the origin of the map (the centre of the zone). */
-    static final class Level {
-        final String id;
-        final String label;
-        /** x, y, z of the feet, yaw, pitch: exactly where the player starts. */
-        final double[] start;
-        /** The block to save oneself on (its top is the landing). */
-        final int[] target;
-        /** The way the hit throws, on x and z, length 1, as the player looks at the start. */
-        final double[] way;
-        /** Where the hit comes from, or null when it throws towards a point. */
-        final From from;
-        final double horizontal;
-        final double vertical;
-
-        Level(String id, String label, double[] start, int[] target, double[] way, From from, double horizontal,
-                double vertical) {
-            this.id = id;
-            this.label = label;
-            this.start = start;
-            this.target = target;
-            this.way = way;
-            this.from = from;
-            this.horizontal = horizontal;
-            this.vertical = vertical;
-        }
-    }
-
-    /** The course: the copy of the map (or null: plain blocks at the places) and its levels. */
+    /** The course: the copy of the map (or null: plain blocks), the start, RagoBot's place, the floor. */
     static final class Course {
         final MapCopy copy;
-        final Level[] levels;
+        /** x, y, z of the feet, yaw, pitch: the player's start, offsets from the origin of the map. */
+        final double[] start;
+        /** x, y, z, yaw: where RagoBot stands, facing the player. */
+        final double[] bot;
+        /** The height of the blocks of the floor of the pit: down on them, the attempt fails. */
+        final int floor;
 
-        Course(MapCopy copy, Level[] levels) {
+        Course(MapCopy copy, double[] start, double[] bot, int floor) {
             this.copy = copy;
-            this.levels = levels;
+            this.start = start;
+            this.bot = bot;
+            this.floor = floor;
         }
     }
 
-    /** The ids of the levels, as config.yml names them, and their names in the game. */
-    static final String[] IDS = {"or", "diamant", "emeraude"};
-    static final String[] LABELS = {"Gold: big hit, clutch", "Diamond: sprint hit from the right, extend",
-        "Emerald: long low hit, clutch below"};
-    /** The block ids of the markers: gold, diamond and emerald blocks. */
-    static final int[] MARKERS = {41, 57, 133};
-    /** Ticks on the ground after the hit that make a save: half a second. */
+    /** The level of the Knockback of RagoBot's sword: the zombie of the owner's map has a sword of Knockback II. */
+    static final int KNOCKBACK = 2;
+    /** From the start to the hit: a second (the owner: "attend 1 seconde avant de le frapper"). */
+    static final int WAIT_TICKS = 20;
+    /** Ticks still on one's own blocks that make a save: half a second. */
     static final int SAVED_TICKS = 10;
     /** Ticks from a save back to the start. */
-    static final long AFTER_SAVE = 4L;
-    /** A landing this many blocks under the target is not a save. */
-    private static final double TOO_LOW = 3.0;
-    /** Before the hit: at least this many ticks, and up to this many more at random. */
-    static final int WAIT_TICKS = 10;
-    static final int WAIT_RANDOM = 10;
-    /** The blue wool of the map's kit. */
-    private static final int WOOL_COLOUR = Shapes.BLUE;
+    static final long AFTER_SAVE = 8L;
+    /** An attempt that ends neither way in this many ticks after the hit starts again. */
+    static final int GIVE_UP_TICKS = 200;
+    /** A save this high over the floor at least: lower, it is the floor. */
+    static final double ABOVE_FLOOR = 2.0;
+    /** Ids of the map's own leftovers: the white wool and the ladders the map's reset clears too. */
+    private static final int WOOL_ID = 35;
+    private static final int LADDER_ID = 65;
+    /** The id of the only level, as the records name it. */
+    static final String LEVEL = "double";
 
     private final Course course;
-    private final Setting ladders;
-    private final Random random = new Random();
+    private Zombie bot;
     private int hitIn;
     private boolean hit;
     private int hitTick;
-    private int groundTicks;
-    private int placedSinceHit;
-    private int streak;
+    private int stillTicks;
+    private double lastY;
     private boolean over;
+    private int streak;
+    private int best;
+    private int placedSinceHit;
+    /** The blocks the player placed in this attempt. */
+    private final Set<Block> placedBlocks = new HashSet<>();
+    /** True while RagoBot's own hit goes through (the damage hook lets only it through). */
+    private boolean botHitting;
 
     BlockExtendTraining(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, Course course) {
-        super(host, mode, arena, teams, variants(course));
+        super(host, mode, arena, teams, variants());
         this.course = course;
-        this.ladders = toggle("Ladders", true);
     }
 
-    /**
-     * The levels without the section of config.yml: those of the owner's map, from its centre
-     * (870603, 91, 870629).
-     */
-    static Level[] plainLevels() {
-        double[] gold = {1.589, 10, 1.939, -179.9f, 1.3};
-        double[] diamond = {10.518, 10, -8.661, 179.7f, 2.6};
-        double[] emerald = {-4.576, 7, -16.773, 179.4f, 1.4};
-        return new Level[] {
-            new Level(IDS[0], LABELS[0], gold, new int[] {-3, 5, 6}, thrown((float) gold[3], From.FRONT), From.FRONT, 0.80, 0.55),
-            new Level(IDS[1], LABELS[1], diamond, new int[] {2, 4, -10}, thrown((float) diamond[3], From.RIGHT), From.RIGHT,
-                0.80, 0.43),
-            new Level(IDS[2], LABELS[2], emerald, new int[] {-5, 0, -16}, thrown((float) emerald[3], From.FRONT), From.FRONT,
-                0.85, 0.12),
-        };
-    }
-
-    /** The levels of every course: gold, diamond, emerald, whatever the map. */
+    /** The only level: the double block ladder of the owner's map. */
     static Variant[] variants() {
-        Variant[] variants = new Variant[IDS.length];
-        for (int i = 0; i < variants.length; i++) {
-            variants[i] = new Variant(IDS[i], LABELS[i], false, "saves");
-        }
-        return variants;
+        return new Variant[] {new Variant(LEVEL, "Double block ladder", false, "saves")};
     }
 
-    private static Variant[] variants(Course course) {
-        Variant[] variants = new Variant[course.levels.length];
-        for (int i = 0; i < variants.length; i++) {
-            variants[i] = new Variant(course.levels[i].id, course.levels[i].label, false, "saves");
-        }
-        return variants;
-    }
-
-    private Level level() {
-        return course.levels[variant];
+    /** Without the section of config.yml: the start, RagoBot and the floor as on the owner's map. */
+    static Course plainCourse() {
+        return new Course(null, new double[] {0.5, 1, 0.5, 180, 0}, new double[] {0.5, 1, -1.5, 0}, -12);
     }
 
     /**
-     * The way a hit from there throws a player who looks along this yaw (degrees, as Minecraft
-     * gives it: 0 is south, +z), on x and z.
+     * The places of the map's leftovers in a copy: its white wool and its ladders, the blocks of a
+     * player that the map's own reset clears (fill ... air replace wool 0, then ladder).
      */
-    static double[] thrown(float yaw, From from) {
-        double r = Math.toRadians(yaw);
-        // where the player looks, and their right hand
-        double fx = -Math.sin(r);
-        double fz = Math.cos(r);
-        double rx = -Math.cos(r);
-        double rz = -Math.sin(r);
-        switch (from) {
-            case FRONT:
-                return new double[] {-fx, -fz};
-            case BACK:
-                return new double[] {fx, fz};
-            case RIGHT:
-                return new double[] {-rx, -rz};
-            default:
-                return new double[] {rx, rz};
+    static List<int[]> leftovers(MapCopy copy) {
+        List<int[]> out = new ArrayList<>();
+        int[] blocks = copy.blocks();
+        for (int i = 0; i < blocks.length; i += 5) {
+            if (blocks[i + 3] == WOOL_ID && blocks[i + 4] == 0 || blocks[i + 3] == LADDER_ID) {
+                out.add(new int[] {blocks[i], blocks[i + 1], blocks[i + 2]});
+            }
         }
+        return out;
     }
 
-    /** The way from the start towards a point (x, z), length 1; straight back if it is right under the start. */
-    static double[] towards(double[] start, double x, double z) {
-        double dx = x - start[0];
-        double dz = z - start[2];
-        double length = Math.sqrt(dx * dx + dz * dz);
-        if (length < 0.01) {
-            return thrown((float) start[3], From.FRONT);
+    /**
+     * The speed of a player hit by a mob holding a sword of this Knockback level, as a 1.8 server
+     * gives it: the push of any hit (their speed halved, 0.4 away from the mob and 0.4 up, at most
+     * 0.4 up), then level x 0.5 more the way the mob faces (its yaw) and 0.1 up. (ax, az): the mob;
+     * (px, pz): the player; (vx, vy, vz): the player's speed before.
+     */
+    static double[] hitBy(double vx, double vy, double vz, double ax, double az, double px, double pz, float yaw, int level) {
+        double[] push = ComboAi.knockback(vx, vy, vz, ax, az, px, pz, false, 0, 0);
+        if (level > 0) {
+            double r = Math.toRadians(yaw);
+            push[0] += -Math.sin(r) * level * 0.5;
+            push[1] += 0.1;
+            push[2] += Math.cos(r) * level * 0.5;
         }
-        return new double[] {dx / length, dz / length};
+        return push;
     }
 
     /** A fall or a miss gives the next attempt by itself: no blaze rod. */
@@ -210,10 +142,8 @@ final class BlockExtendTraining extends Training {
 
     @Override
     String describe() {
-        From from = level().from;
-        String hit = from == null ? "a hit" : from == From.FRONT ? "a hit from the front" : from == From.BACK
-                ? "a hit from behind" : from == From.RIGHT ? "a hit from your right" : "a hit from your left";
-        return "you are frozen until " + hit + ": then turn and save yourself with your wool or a ladder.";
+        return "a second after the start, RagoBot hits you over the pit: double extend with your wool and ladders,"
+                + " and stand on your own blocks.";
     }
 
     @Override
@@ -222,37 +152,40 @@ final class BlockExtendTraining extends Training {
             course.copy.build(arena);
             return;
         }
-        // without the map: a block under each start, and a short strip of wool at each target
-        for (Level each : course.levels) {
-            arena.build((int) Math.floor(each.start[0]), (int) Math.floor(each.start[1]) - 1, (int) Math.floor(each.start[2]),
-                    Material.WOOL, WOOL_COLOUR);
-            int[] t = each.target;
-            boolean alongX = Math.abs(each.way[0]) < Math.abs(each.way[1]);
-            for (int d = -1; d <= 1; d++) {
-                arena.build(t[0] + (alongX ? d : 0), t[1], t[2] + (alongX ? 0 : d), Material.WOOL, WOOL_COLOUR);
+        // without the map: the edge where the player and RagoBot stand, and the floor of the pit
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -3; z <= 0; z++) {
+                arena.build(x, (int) Math.floor(course.start[1]) - 1, z, Material.QUARTZ_BLOCK, 0);
+            }
+        }
+        for (int x = -5; x <= 5; x++) {
+            for (int z = 1; z <= 12; z++) {
+                arena.build(x, course.floor, z, Material.STAINED_CLAY, (x + z) % 2 == 0 ? 13 : 5);
             }
         }
     }
 
     @Override
     Location spawnOf(UUID player) {
-        double[] start = level().start;
+        double[] start = course.start;
         Location at = arena.at(start[0], start[1], start[2], (float) start[3]);
         at.setPitch((float) start[4]);
         return at;
     }
 
+    private Location botStart() {
+        double[] at = course.bot;
+        return arena.at(at[0], at[1], at[2], (float) at[3]);
+    }
+
     @Override
     double fallY() {
-        return arena.floorY() + level().target[1] - 7;
+        return arena.floorY() + course.floor - 3;
     }
 
     @Override
     ItemStack[] kit() {
-        if (ladders.on()) {
-            return new ItemStack[] {stack(Material.WOOL, WOOL_COLOUR), stack(Material.LADDER)};
-        }
-        return new ItemStack[] {stack(Material.WOOL, WOOL_COLOUR)};
+        return new ItemStack[] {stack(Material.WOOL), stack(Material.LADDER)};
     }
 
     @Override
@@ -262,15 +195,34 @@ final class BlockExtendTraining extends Training {
 
     @Override
     void onFight() {
-        hitIn = WAIT_TICKS + random.nextInt(WAIT_RANDOM);
+        hitIn = WAIT_TICKS;
         hit = false;
         over = false;
-        groundTicks = 0;
+        stillTicks = 0;
         placedSinceHit = 0;
+        placedBlocks.clear();
         Player player = player();
-        if (player != null) {
-            title(player, ChatColor.YELLOW + "Get ready...", ChatColor.GRAY + level().label);
+        if (bot == null || !bot.isValid()) {
+            bot = Bots.spawn(this, botStart(), "RagoBot", Color.fromRGB(0x55FF55), 0);
+            // it never walks: the game holds it in place
+            bot.addPotionEffect(new PotionEffect(PotionEffectType.SLOW, Integer.MAX_VALUE, 255, false, false), true);
+            ItemStack sword = new ItemStack(Material.WOOD_SWORD);
+            sword.addUnsafeEnchantment(Enchantment.KNOCKBACK, KNOCKBACK);
+            bot.getEquipment().setItemInHand(sword);
+        } else {
+            bot.teleport(botStart());
         }
+        bot.setVelocity(new Vector());
+        Bots.chase(bot, player);
+        if (player != null) {
+            title(player, ChatColor.YELLOW + "Get ready...", ChatColor.GRAY + "RagoBot hits you in a second");
+        }
+    }
+
+    @Override
+    void ended() {
+        Bots.remove(this, bot);
+        bot = null;
     }
 
     @Override
@@ -279,6 +231,7 @@ final class BlockExtendTraining extends Training {
         if (player == null || over) {
             return;
         }
+        holdBot();
         if (!hit) {
             hold(player);
             if (--hitIn <= 0) {
@@ -287,44 +240,70 @@ final class BlockExtendTraining extends Training {
             refresh();
             return;
         }
-        if (tickCount - hitTick < 8) {
-            return;
-        }
-        if (!onGround(player)) {
-            groundTicks = 0;
+        if (tickCount - hitTick < 5) {
             return;
         }
         double feet = player.getLocation().getY() - arena.floorY();
-        if (feet < level().target[1] + 1 - TOO_LOW) {
-            lost(player, "You landed too low.");
+        if (feet < course.floor + 1.5) {
+            // down on the floor of the pit: at once again, and the next hit a second later
+            lost("You touched the ground.");
             return;
         }
-        if (++groundTicks < SAVED_TICKS) {
+        if (tickCount - hitTick > GIVE_UP_TICKS) {
+            lost("Too long: again.");
+            return;
+        }
+        boolean still = Math.abs(feet - lastY) < 0.05;
+        lastY = feet;
+        if (!still || !onTheirBlocks(player)) {
+            if (still && onGround(player) && placedSinceHit == 0) {
+                lost("You landed without a block.");
+            }
+            stillTicks = 0;
+            return;
+        }
+        if (++stillTicks < SAVED_TICKS) {
+            return;
+        }
+        if (feet < course.floor + 1 + ABOVE_FLOOR) {
+            lost("Too low: that is the floor.");
             return;
         }
         over = true;
-        if (placedSinceHit == 0) {
-            player.sendMessage(ChatColor.GRAY + "You landed without a block: no save, again.");
-            again(10L);
-            return;
-        }
         streak++;
-        player.sendMessage(ChatColor.GREEN + "Saved! " + ChatColor.GRAY + placedSinceHit + (placedSinceHit == 1 ? " block" : " blocks")
-                + ", streak: " + ChatColor.WHITE + streak);
+        best = Math.max(best, streak);
+        player.sendMessage(ChatColor.GREEN + "Well done, saved! " + ChatColor.GRAY + placedSinceHit
+                + (placedSinceHit == 1 ? " block" : " blocks") + ", streak: " + ChatColor.WHITE + streak);
         title(player, ChatColor.GREEN + "" + ChatColor.BOLD + "SAVED!", ChatColor.GRAY + "Streak " + streak);
-        sound(player, Sound.ORB_PICKUP, 1.2f);
+        sound(player, Sound.LEVEL_UP, 1.2f);
+        sound(player, Sound.ORB_PICKUP, 1.5f);
         score(streak, true);
         again(AFTER_SAVE);
     }
 
-    /**
-     * Until the hit, the player is frozen at the start, look included: each move or turn takes them
-     * back (and this, in case a move got through).
-     */
+    /** RagoBot stays where it stands, facing the player. */
+    private void holdBot() {
+        if (bot == null || !bot.isValid()) {
+            return;
+        }
+        Location at = bot.getLocation();
+        Location home = botStart();
+        if (at.distanceSquared(home) > 0.01) {
+            bot.teleport(home);
+            bot.setVelocity(new Vector());
+        }
+    }
+
+    /** Until the hit, the player stays at the start (they may look around). */
     private void hold(Player player) {
         Location at = player.getLocation();
         Location start = spawnOf(me);
-        if (!still(at, start)) {
+        double dx = at.getX() - start.getX();
+        double dy = at.getY() - start.getY();
+        double dz = at.getZ() - start.getZ();
+        if (dx * dx + dy * dy + dz * dz > 0.0025) {
+            start.setYaw(at.getYaw());
+            start.setPitch(at.getPitch());
             player.teleport(start);
             player.setFallDistance(0f);
         }
@@ -345,25 +324,52 @@ final class BlockExtendTraining extends Training {
         return a > 180f ? a - 360f : a < -180f ? a + 360f : a;
     }
 
-    /** Frozen at the start until the hit: the moves and turns of the player are undone at once. */
-    @Override
-    Location heldAt(Player player) {
-        return hit || over ? null : spawnOf(me);
-    }
-
-    /** The hit of the level, as a player would give it, always along the line of the start. */
+    /** RagoBot's hit, as the zombie of the map gives it: its sword of Knockback II, always the same. */
     private void hit(Player player) {
-        Level level = level();
-        double[] way = level.way;
-        player.setVelocity(new Vector(way[0] * level.horizontal, level.vertical, way[1] * level.horizontal));
-        player.playEffect(EntityEffect.HURT);
-        sound(player, Sound.HURT_FLESH, 1f);
+        Vector before = player.getVelocity();
+        Location from = bot != null && bot.isValid() ? bot.getLocation() : botStart();
+        Location at = player.getLocation();
+        if (bot != null && bot.isValid()) {
+            botHitting = true;
+            try {
+                player.damage(0.0, bot);
+            } finally {
+                botHitting = false;
+            }
+        }
+        double[] push = hitBy(before.getX(), before.getY(), before.getZ(), from.getX(), from.getZ(), at.getX(), at.getZ(),
+                (float) course.bot[3], KNOCKBACK);
+        player.setVelocity(new Vector(push[0], push[1], push[2]));
+        player.setFallDistance(0f);
         hit = true;
         hitTick = tickCount;
+        lastY = at.getY() - arena.floorY();
         placedSinceHit = 0;
     }
 
-    private void lost(Player player, String why) {
+    /** True if the player stands on a block they placed, or holds on to their ladder. */
+    private boolean onTheirBlocks(Player player) {
+        Location at = player.getLocation();
+        Block feet = at.getBlock();
+        if (feet.getType() == Material.LADDER && placedBlocks.contains(feet)) {
+            return true;
+        }
+        for (double dx = -0.3; dx <= 0.31; dx += 0.3) {
+            for (double dz = -0.3; dz <= 0.31; dz += 0.3) {
+                Block under = at.clone().add(dx, -0.05, dz).getBlock();
+                if (placedBlocks.contains(under) && under.getType().isSolid()) {
+                    return true;
+                }
+                Block beside = at.clone().add(dx, 0.0, dz).getBlock();
+                if (beside.getType() == Material.LADDER && placedBlocks.contains(beside)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    private void lost(String why) {
         over = true;
         String text = streak > 0 ? why + " The streak of " + streak + " starts again." : why;
         streak = 0;
@@ -372,20 +378,45 @@ final class BlockExtendTraining extends Training {
 
     @Override
     boolean canPlace(Player player, Block block, BlockPlaceEvent event) {
-        if (!hit) {
-            return false;
-        }
-        return near(block, 0, 0, 60, 30, 60);
+        return hit && !over && near(block, 0, 0, 40, 30, 40);
     }
 
     @Override
     void placed(Player player, Block block) {
         placedSinceHit++;
+        placedBlocks.add(block);
     }
 
     @Override
     void fell(Player player) {
-        lost(player, "You fell.");
+        lost("You fell.");
+    }
+
+    @Override
+    boolean mayTarget(Entity entity, Entity target) {
+        return target instanceof Player && target.getUniqueId().equals(me);
+    }
+
+    /** RagoBot is never hurt. */
+    @Override
+    void entityHurt(Entity entity, EntityDamageEvent event) {
+        event.setCancelled(true);
+    }
+
+    /** The player hits RagoBot: nothing. */
+    @Override
+    void hitEntity(Player attacker, Entity target, EntityDamageEvent event) {
+        event.setCancelled(true);
+    }
+
+    /** Only the hit of the game goes through, without damage; RagoBot's own attacks do not. */
+    @Override
+    boolean damage(Player victim, Player attacker, EntityDamageEvent event) {
+        if (bot == null || damager(event) != bot || !botHitting) {
+            return false;
+        }
+        noDamage(event);
+        return true;
     }
 
     /** The sidebar keeps to the jump: no ranking. */
@@ -397,6 +428,7 @@ final class BlockExtendTraining extends Training {
     @Override
     void trainingLines(List<String> lines) {
         lines.add(ChatColor.WHITE + "Streak: " + ChatColor.GREEN + streak);
+        lines.add(ChatColor.WHITE + "Best: " + ChatColor.GREEN + best);
         lines.add(ChatColor.WHITE + "Blocks: " + ChatColor.GREEN + (hit ? placedSinceHit : 0));
         lines.add(ChatColor.GRAY + (hit ? "Save yourself!" : "Get ready..."));
     }

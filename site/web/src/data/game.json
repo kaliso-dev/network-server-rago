@@ -42,7 +42,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 15,
+      "modes": 14,
       "also": []
     },
     {
@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, bridge fight, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 21,
+      "modes": 20,
       "also": []
     },
     {
@@ -134,7 +134,7 @@
       ],
       "description": "Fireball Fight: knock them off with fireballs, three at once; Snowball Spleef: break the snow under their feet; Capture the Flag on The Bridge or castle against castle; 2012 Bedwars; Parkour Duel: race them to the finish.",
       "skin": "fun",
-      "modes": 9,
+      "modes": 11,
       "also": []
     },
     {
@@ -345,8 +345,10 @@
     {
       "id": "bedwars-2012",
       "name": "2012 Bedwars",
-      "description": "A rush of 2012, 4v4: hide your bed, clay, no upgrades. With or without the diamonds and the emeralds.",
+      "description": "A rush of 2012: hide your bed, clay, no upgrades. 1v1, 2v2, 4v4, and the Classic 4v4 without diamonds nor emeralds.",
       "modes": [
+        "bedwars-2012-1v1",
+        "bedwars-2012-2v2",
         "bedwars-2012",
         "bedwars-2012-classique"
       ]
@@ -732,23 +734,6 @@
       "event": false,
       "sizeOf": null,
       "description": "On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "block-method-1v1",
-      "name": "Block Method 1v1",
-      "colour": "#55FF55",
-      "icon": "WOOL:11",
-      "category": "duels",
-      "group": null,
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Alone against RagoBot on a Bed Fight map: it bridges at you as a player. Block it, box it, kill it: the map starts again.",
       "plugins": [
         "bedwars"
       ]
@@ -1536,8 +1521,42 @@
       ]
     },
     {
+      "id": "bedwars-2012-1v1",
+      "name": "2012 Bedwars 1v1",
+      "colour": "#FF55FF",
+      "icon": "BED",
+      "category": "fun",
+      "group": "bedwars-2012",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A rush of 2012, one against one: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-2012-2v2",
+      "name": "2012 Bedwars 2v2",
+      "colour": "#FF55FF",
+      "icon": "BED",
+      "category": "fun",
+      "group": "bedwars-2012",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A rush of 2012, two against two: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
       "id": "bedwars-2012",
-      "name": "2012 Bedwars",
+      "name": "2012 Bedwars 4v4",
       "colour": "#FF55FF",
       "icon": "BED",
       "category": "fun",
@@ -1717,7 +1736,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "As in a real bed fight: take a hit on the bridge, save yourself with your wool. Gold, Diamond, Emerald: the hit comes from your look. Wool and ladders.",
+      "description": "RagoBot hits you over a pit with Knockback II: double extend, wool and ladders, and stand on your blocks.",
       "plugins": [
         "practice"
       ]
@@ -1791,20 +1810,20 @@
       ]
     },
     {
-      "id": "block-aim",
-      "name": "Block aim",
-      "colour": "#55FFFF",
-      "icon": "GLOWSTONE_DUST",
+      "id": "block-method-1v1",
+      "name": "Block Method 1v1",
+      "colour": "#55FF55",
+      "icon": "WOOL:11",
       "category": "entrainement",
       "group": null,
-      "format": "Solo",
+      "format": "1v1",
       "ranked": false,
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "A face lights up: under your feet, on the side of the bridge or on the bed. A block on it, faster at each level.",
+      "description": "Alone against RagoBot on a Bed Fight map: it bridges at you as a player. Block it, box it, kill it: the map starts again.",
       "plugins": [
-        "practice"
+        "bedwars"
       ]
     },
     {
@@ -1854,23 +1873,6 @@
       "event": false,
       "sizeOf": null,
       "description": "A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "bow-training",
-      "name": "Bow training",
-      "colour": "#55FFFF",
-      "icon": "BOW",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "On Archway: bots bridge from the middle to your base, knock them off with your bow. Hits, accuracy, the longest shot.",
       "plugins": [
         "practice"
       ]

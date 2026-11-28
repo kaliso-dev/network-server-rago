@@ -78,4 +78,19 @@ class BlockInRbwTest {
         MapCopy moved = MapCopy.of(1, 2, 3, 1, 0).shifted(BlockInTraining.RBW_X, 0, 0);
         assertArrayEquals(new int[] {1 + BlockInTraining.RBW_X, 2, 3, 1, 0}, moved.blocks());
     }
+
+    @Test
+    void onlyTheRingOfTheTrainingIsLeftOverTheBed() {
+        // the owner, 28/11, evening: "Il y a 2 couches de verre, supprime celle en dessous"
+        MapCopy copy = MapCopy.of(
+                3, 7, 0, 20, 0, -3, 7, 2, 20, 0,         // the map's own ring, six blocks over its bed
+                0, 2, 0, 20, 0,                          // glass of the defense: kept
+                0, 3, 1, 95, 14,                         // red glass: kept
+                0, BlockInTraining.PLATFORM_Y, 4, 20, 0, // as high as the ring of the training: kept
+                5, 7, 5, 35, 0);                         // wool there: kept
+        List<int[]> lower = BlockInTraining.lowerGlass(copy);
+        assertEquals(2, lower.size(), "the map's ring only");
+        assertArrayEquals(new int[] {3, 7, 0}, lower.get(0));
+        assertArrayEquals(new int[] {-3, 7, 2}, lower.get(1));
+    }
 }
