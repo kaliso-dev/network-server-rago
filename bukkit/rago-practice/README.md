@@ -32,8 +32,9 @@ Les joueurs lisent l'arrivée de chacun en rouge et en gras, avec un ding.
 qui l'ont gagné, le son de l'orbe d'XP (`ORB_PICKUP`). La victoire garde aussi son son de level up.
 Chaque duel, sumo compris, est enregistré : `/replay` le montre à nouveau depuis le lobby, avec
 **[REPLAY]** dans la ligne d'après-partie (voir le [README du lobby](../rago-lobby/README.md)).
-Quatre duels ont leur version classée (plan 3.7, catégorie Ranked de la boussole) : `ranked-sumo`,
-`ranked-boxing`, `ranked-block-fight-1v1` et `ranked-bridge-fight-1v1`. Chacune est jouée par l'hôte
+Trois duels ont leur version classée (plan 3.7, catégorie Ranked de la boussole) : `ranked-sumo`,
+`ranked-boxing` et `ranked-block-fight-1v1` (`ranked-bridge-fight-1v1` retiré le 29/11, ta réponse
+« Oui enleve le aussi »). Chacune est jouée par l'hôte
 de son mode de Solo, sur ses zones et ses maps (les rangées des autres modes ne bougent pas), avec
 sa propre file et son propre ELO ; les stats, les kills et le replay de la partie vont à la version
 jouée.
@@ -490,8 +491,10 @@ toute l'équipe d'en face est tombée ou morte.
 
 Depuis le 29/11 (ta demande : « Supprimer LE MOD BRIDGE FIGHT dans Duel »), les deux sont cachés
 (`cache: true` dans le `config.yml` du lobby) : plus dans les Duels, ni dans `/duel`, ni sur le site ;
-leurs stats restent. Le Ranked Bridge Fight 1v1 reste dans Ranked : il joue le kit du 1v1
-(`kit-de`), que l'éditeur de kits montre toujours ; celui du 2v2 n'y est plus.
+leurs stats restent. Le Ranked Bridge Fight 1v1 est retiré aussi (« Oui enleve le aussi ») : plus
+dans Ranked ni dans les classements ELO ; l'éditeur de kits ne montre plus aucun kit de Bridge fight.
+`bridge-fight-1v1` reste enregistré par RagoPractice, pour que les zones des modes d'après ne bougent
+pas.
 
 ## FUN PRACTICE (plan 6.1)
 

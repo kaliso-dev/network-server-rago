@@ -185,9 +185,9 @@
           "colour": "#AAAAAA"
         }
       ],
-      "description": "Ranked Bedwars 1v1 to 4v4, and Bed Fight, Top Bridge, Bridge Fight, Block Placement, Sumo and Boxing in 1v1: each with its own ELO and divisions.",
+      "description": "Ranked Bedwars 1v1 to 4v4, and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1: each with its own ELO and divisions.",
       "skin": "ranked",
-      "modes": 10,
+      "modes": 9,
       "also": []
     }
   ],
@@ -467,23 +467,6 @@
       "description": "Top Bridge in 1v1, ranked: the first to 5 points wins, your ELO follows.",
       "plugins": [
         "bedwars"
-      ]
-    },
-    {
-      "id": "ranked-bridge-fight-1v1",
-      "name": "Ranked Bridge Fight 1v1",
-      "colour": "#FFAA00",
-      "icon": "WOOL",
-      "category": "classe",
-      "group": null,
-      "format": "1v1",
-      "ranked": true,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Bridge fight in 1v1, ranked: first to 5, your ELO follows.",
-      "plugins": [
-        "practice"
       ]
     },
     {
