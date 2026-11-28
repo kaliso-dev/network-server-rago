@@ -153,8 +153,9 @@ categories:
       - "Only the leader starts one."
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
-  # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked modes (same maps, same kit, arranged once in the
-  # kit editor), with their own queue. /duel and the private games of a party are never ranked.
+  # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
+  # modes (same maps, same kit, arranged once in the kit editor), with their own queue. /duel and
+  # the private games of a party are never ranked.
   classe:
     nom: "&6&lRanked"
     icone: DIAMOND_SWORD
