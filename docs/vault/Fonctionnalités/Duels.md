@@ -38,7 +38,7 @@ Tiré de la vidéo « Block Method » d'Abel ; demande d'Abel du 28/11 : « On e
 - **Maps** (de Abel, 28/11) : GodMethod1, GodMethod2, MapV2, MinemenBedFight (`block-method-1v1:` du `config.yml` de RagoBedwars, [[Maps et mondes]]).
 - **RagoBot** avance comme un joueur : pont en marche arrière, accroupi au bord, bloc posé contre le côté du dernier ; il suit l'axe où l'autre est le plus loin, saute les marches, casse ce qui le gêne à la tête ; enfermé dans une **full box**, il creuse du côté opposé au joueur (cisaille pour la laine) ([[RagoBot]]).
 - `/spawn` ramène au lobby ; RagoBot quitte alors le serveur.
-- Joué par Abel environ 4 minutes le 28/11 à 16h54 (sur GodMethod2 puis GodMethod1 d'après le log, aucune erreur) ; pas encore d'avis. Les 4 « Pattern » solo de la vidéo : en attente d'Abel ([[Questions ouvertes]]).
+- Joué par Abel environ 4 minutes le 28/11 à 16h54 (aucune erreur dans le log) ; pas encore d'avis. Les 4 « Pattern » solo de la vidéo : en attente d'Abel ([[Questions ouvertes]]).
 
 ## /duel
 `/duel <joueur> [mode]` défie un joueur du lobby ([Accept] / [Deny], une minute, `DuelRequests`) ; le chef d'une party de 2+ qui tape `/duel` sans nom voit les autres parties ([[Party, amis et messages]]). `/duel RagoBot` renvoie vers la party ([[RagoBot]]).
