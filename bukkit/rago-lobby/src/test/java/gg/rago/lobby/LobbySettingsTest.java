@@ -298,7 +298,17 @@ class LobbySettingsTest {
                 displayIds(settings.modesOfGroup("ranked")));
         assertEquals(Arrays.asList("top-bridge-1v1", "top-bridge-2v2"), displayIds(settings.modesOfGroup("top-bridge")));
         assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2"), displayIds(settings.modesOfGroup("block-placement")));
-        assertEquals(Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2"), displayIds(settings.modesOfGroup("bridge-fight")));
+        assertEquals(Collections.emptyList(), displayIds(settings.modesOfGroup("bridge-fight")),
+                "the Bridge fight left the Duels (the owner, 29/11: \"Supprimer LE MOD BRIDGE FIGHT dans Duel\")");
+        for (String hidden : Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2")) {
+            assertTrue(settings.display(hidden).hidden(), hidden + ": hidden from the selector, /duel and the NPCs");
+        }
+        assertEquals("bridge-fight-1v1", settings.kitMode("ranked-bridge-fight-1v1"), "the ranked one still plays its kit");
+        assertEquals(Arrays.asList(true, false), Arrays.asList(
+                displayIds(KitEditor.withKits(settings.modes())).contains("bridge-fight-1v1"),
+                displayIds(KitEditor.withKits(settings.modes())).contains("bridge-fight-2v2")),
+                "in the kit editor, the kit of the 1v1 (the ranked one plays it), not that of the 2v2");
+        assertTrue(displayIds(KitEditor.withKits(settings.modes())).contains("invis-practice"), "hidden, but its kit played by others");
         assertEquals(Arrays.asList("bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2"),
                 displayIds(settings.modesOfGroup("bed-fight")), "the 1v2 with them, its player alone with a better stuff");
         assertEquals(Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement",
@@ -309,13 +319,12 @@ class LobbySettingsTest {
         assertEquals("bed-fight-1v1", settings.kitMode("block-method-1v1"), "the kit of the bed fight");
         // the order of the owner (27/11): our own modes and the most played first, the known ones last
         assertEquals("block-placement", duels.get(2).group.id());
-        assertEquals("bridge-fight", duels.get(3).group.id());
-        assertEquals("top-bridge", duels.get(4).group.id());
-        assertEquals("block-edit-duel", duels.get(5).mode.mode().id());
-        assertEquals("lobby-fight-1v1", duels.get(6).mode.mode().id());
-        assertEquals("red-rover", duels.get(7).group.id());
-        assertEquals(Arrays.asList("boxing", "sumo", "fireball", "bow-duel"), Arrays.asList(duels.get(8).mode.mode().id(),
-                duels.get(9).mode.mode().id(), duels.get(10).mode.mode().id(), duels.get(11).mode.mode().id()));
+        assertEquals("top-bridge", duels.get(3).group.id(), "no Bridge fight any more (the owner, 29/11)");
+        assertEquals("block-edit-duel", duels.get(4).mode.mode().id());
+        assertEquals("lobby-fight-1v1", duels.get(5).mode.mode().id());
+        assertEquals("red-rover", duels.get(6).group.id());
+        assertEquals(Arrays.asList("boxing", "sumo", "fireball", "bow-duel"), Arrays.asList(duels.get(7).mode.mode().id(),
+                duels.get(8).mode.mode().id(), duels.get(9).mode.mode().id(), duels.get(10).mode.mode().id()));
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch and its top fight: a sandstone (the owner, 27/11)");
@@ -356,9 +365,10 @@ class LobbySettingsTest {
             assertTrue(settings.display(size).hidden(), "played only from Bedwars Normal, not in the selector: " + size);
         }
         assertTrue(settings.display("ffa-archway-partie").hidden(), "played only from FFA Archway, not in the selector");
-        assertEquals(settings.modes().size() - 10, shown,
+        assertEquals(settings.modes().size() - 12, shown,
                 "every mode but the hidden ones (the 3 events, the 2 kits of sizes, the 4s and 2s of Bedwars Normal, the game"
-                        + " of FFA Archway, 2017 Bedwars 1v1 and 2v2 kept for the bots of the CI) is in the selector, once");
+                        + " of FFA Archway, 2017 Bedwars 1v1 and 2v2 kept for the bots of the CI, the Bridge fight 1v1 and 2v2"
+                        + " out of the Duels) is in the selector, once");
         assertInvalid("groupes:\n  g: {}\nmodes:\n  sumo:\n    groupe: autre\n", "modes.sumo.groupe");
     }
 

@@ -488,6 +488,11 @@ l'autre (un son de victoire pour qui gagne la manche, un autre pour qui la perd)
 `bridge-fight-2v2` est le même en 2v2 (avec la même épée en bois) : chaque équipe côte à côte sur son carré, le point quand
 toute l'équipe d'en face est tombée ou morte.
 
+Depuis le 29/11 (ta demande : « Supprimer LE MOD BRIDGE FIGHT dans Duel »), les deux sont cachés
+(`cache: true` dans le `config.yml` du lobby) : plus dans les Duels, ni dans `/duel`, ni sur le site ;
+leurs stats restent. Le Ranked Bridge Fight 1v1 reste dans Ranked : il joue le kit du 1v1
+(`kit-de`), que l'éditeur de kits montre toujours ; celui du 2v2 n'y est plus.
+
 ## FUN PRACTICE (plan 6.1)
 
 Trois modes dans la catégorie FUN PRACTICE du lobby (son PNJ Fun Practice, sur un bloc de quartz,

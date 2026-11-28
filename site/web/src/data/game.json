@@ -84,9 +84,9 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Top BedFight, top bridge, bridge fight, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 20,
+      "modes": 18,
       "also": []
     },
     {
@@ -264,15 +264,6 @@
         "clutch-scenario-1v2",
         "clutch-scenario-1v3",
         "clutch-scenario-1v4"
-      ]
-    },
-    {
-      "id": "bridge-fight",
-      "name": "Bridge fight",
-      "description": "On a wool platform, no blocks: a 1v1 or a 2v2, first to 5.",
-      "modes": [
-        "bridge-fight-1v1",
-        "bridge-fight-2v2"
       ]
     },
     {
@@ -918,40 +909,6 @@
       "description": "An invisible attacker against four defenders: 5 players, each attacks once, in turn.",
       "plugins": [
         "bedwars"
-      ]
-    },
-    {
-      "id": "bridge-fight-1v1",
-      "name": "Bridge fight 1v1",
-      "colour": "#55FF55",
-      "icon": "WOOL",
-      "category": "duels",
-      "group": "bridge-fight",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "A real 1v1 on a platform of its own, no blocks: a kill or a fall is a point. First to 5.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "bridge-fight-2v2",
-      "name": "Bridge fight 2v2",
-      "colour": "#55FF55",
-      "icon": "WOOL",
-      "category": "duels",
-      "group": "bridge-fight",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "The bridge fight, two against two on one platform: when a whole team is out, the other scores. First to 5.",
-      "plugins": [
-        "practice"
       ]
     },
     {
@@ -1664,40 +1621,6 @@
       "event": false,
       "sizeOf": null,
       "description": "The same rush without the diamonds and the emeralds: the forges of the bases only.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "fast-bedwars-1v1",
-      "name": "2017 Bedwars 1v1",
-      "colour": "#FF55FF",
-      "icon": "BED",
-      "category": "fun",
-      "group": null,
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": true,
-      "sizeOf": null,
-      "description": "Bed Wars made fast: faster forges, earlier events, the beds gone at 15 minutes, a smaller shop, no upgrades.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "fast-bedwars-2v2",
-      "name": "2017 Bedwars 2v2",
-      "colour": "#FF55FF",
-      "icon": "BED",
-      "category": "fun",
-      "group": null,
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": true,
-      "sizeOf": null,
-      "description": "2017 Bedwars, two against two: rush fast, defend fast.",
       "plugins": [
         "bedwars"
       ]

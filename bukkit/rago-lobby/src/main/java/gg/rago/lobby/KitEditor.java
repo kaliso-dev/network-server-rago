@@ -122,13 +122,31 @@ final class KitEditor implements Listener {
 
     /** The modes that give a kit, in the order of config.yml. */
     List<ModeDisplay> modes() {
+        return withKits(settings.modes());
+    }
+
+    /**
+     * Of these modes, those that give a kit, in their order; a mode hidden from the selector only
+     * when another mode plays its kit (kit-de:), as the Invis practice: a hidden mode that nobody
+     * plays has no kit to arrange (the Bridge fight 2v2, out of the Duels: the owner, 29/11).
+     */
+    static List<ModeDisplay> withKits(List<ModeDisplay> all) {
         List<ModeDisplay> modes = new ArrayList<>();
-        for (ModeDisplay display : settings.modes()) {
-            if (display.kit() != null) {
+        for (ModeDisplay display : all) {
+            if (display.kit() != null && (!display.hidden() || playedByAnother(display.mode().id(), all))) {
                 modes.add(display);
             }
         }
         return modes;
+    }
+
+    private static boolean playedByAnother(String modeId, List<ModeDisplay> all) {
+        for (ModeDisplay display : all) {
+            if (modeId.equals(display.kitFrom())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
