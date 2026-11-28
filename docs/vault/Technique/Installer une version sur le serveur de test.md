@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 0h29, personne connecté)
+## Dernière installation (29/11, 0h56, personne connecté)
+Commit `61d1f99` (PR #66) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-61d1f99\plugins\` ; jars rago-lobby et rago-practice (arbre identique à celui de la tête `7490b07`) ; `config.yml` du lobby par script (`ranked_bf_patch.py`, à relancer sans risque) : `ranked-bridge-fight-1v1` enlevé, description et commentaires de Ranked. Démarrage vérifié, aucune erreur. Laissé allumé.
+
+## Installation de 0h29 (29/11, personne connecté)
 Commit `e67d1e0` (PR #65) : qAbel déconnecté à 0h17, 0 joueur au ping ; arrêt propre à 0h28 ; sauvegarde `sauvegarde-avant-maj-e67d1e0\plugins\` ; jar rago-lobby (arbre identique à celui de la tête `1d1e2ea`, jar reconstruit et comparé) ; `config.yml` du lobby par script (`install_configs_29a.py`, à relancer sans risque) : `cache: true` à `bridge-fight-1v1` et `bridge-fight-2v2`, texte des Duels. Démarrage vérifié : 96 modes, aucune erreur. Laissé allumé.
 
 ## Installation de 0h03 (29/11, personne connecté)

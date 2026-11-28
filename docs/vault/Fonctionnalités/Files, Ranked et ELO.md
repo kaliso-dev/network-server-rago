@@ -16,7 +16,7 @@ Retour à [[Catalogue des modes]]. Code : [[Code de rago-game-model]], [[Code de
 - Partie impossible (aucune arène ou copie libre) : les joueurs gardent leur place.
 
 ## Le Ranked
-- **Catégorie Ranked** (`classe`, `/ranked`, PNJ Ranked sur le point `prive` depuis le 23/11) : Ranked Bedwars 1v1 à 4v4 et six duels classés en 1v1 (`ranked-bed-fight-1v1`, `ranked-top-bridge-1v1`, `ranked-bridge-fight-1v1`, `ranked-block-fight-1v1`, `ranked-sumo`, `ranked-boxing`), chacun le même jeu que son mode non classé (même map, `kit-de:`), avec sa file et son ELO.
+- **Catégorie Ranked** (`classe`, `/ranked`, PNJ Ranked sur le point `prive` depuis le 23/11) : Ranked Bedwars 1v1 à 4v4 et cinq duels classés en 1v1 (`ranked-bed-fight-1v1`, `ranked-top-bridge-1v1`, `ranked-block-fight-1v1`, `ranked-sumo`, `ranked-boxing` ; `ranked-bridge-fight-1v1` retiré le 29/11, PR #66, Abel : « Oui enleve le aussi », son ELO gardé dans les stats sans être montré), chacun le même jeu que son mode non classé (même map, `kit-de:`), avec sa file et son ELO.
 - Appariement : le joueur qui attend depuis le plus longtemps contre les ELO les plus proches ; écart accepté **100 points**, +50 toutes les 10 s, jusqu'à 500 (`file.ecart-elo-*`) ; équipes équilibrées par ELO (1-2-2-1). Une party file avec la moyenne de ses ELO.
 - **Seule une partie trouvée par la file compte** : un `/duel`, une partie privée, un duel entre parties ou une partie avec RagoBot ne bougent ni l'ELO ni les séries.
 - **Abandon** (quitter une partie classée en cours : `/spawn`, Play again, déconnexion) : files classées fermées **5 minutes** (`file.abandon-classe-minutes`), aussi pour sa party ; un redémarrage les rouvre (`RankedBans`).

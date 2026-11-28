@@ -33,7 +33,7 @@ Pas sur la page (les fils lancés par Abel n'y ont pas accès) : à poser à Abe
 - Block Method 1v1 : réponses d'Abel du 28/11 reçues (pas de victoire, la mort recommence, kit de Bed Fight 1v1, ses 4 maps, RagoBot sort d'une full box) ; fait (PR #61), dans Practice depuis la PR #62 ([[Entraînements]]). Reste : RagoBot « qui fait des movment et chemin bien precis » (28/11 au soir) : quels trajets, quelles positions ? Pas encore changé (**À VÉRIFIER** avec Abel).
 - Block extend sur Double Block Ladder : réponse d'Abel (28/11 dans la nuit) : non, un niveau ne change que le knockback (« il faut que ca augmente juste le kb a chaque niveau »), et le premier est un kb stick ; fait (PR #64 : Knockback I à V). Reste (**À VÉRIFIER** avec Abel, en jeu) : un de plus par niveau jusqu'à V, choix de Claude, réglable dans `niveaux-knockback`.
 - Fireball Fight en toutes tailles (PR #63) : réponses d'Abel (28/11 dans la nuit) : une party de 3 au 2v2 joue le 1v1v1 (fait, PR #64, aussi depuis le 3v3) ; 3v3 gardé ; 1v1v1 de party sans stats : oui. Reste (**À VÉRIFIER** avec Abel) : pas de 2v2v2 ; une party de 5 dans le 3v3 joue à 3 contre 2.
-- Bridge fight retiré des Duels le 29/11 (PR #65) : le **Ranked Bridge Fight 1v1** reste dans Ranked (Abel a dit « dans Duel ») ; faut-il l'enlever aussi ? **À VÉRIFIER** avec Abel.
+- Bridge fight retiré des Duels le 29/11 (PR #65) ; le Ranked Bridge Fight 1v1 aussi ? Réponse d'Abel : « Oui enleve le aussi » : fait (PR #66).
 - Block Method 1v1 : Abel expliquera les « mouvements précis » de RagoBot (28/11 dans la nuit : « ca ne va pas ») ; il construit les Pattern lui-même.
 - Block Pattern Practice (PR #58, installé le 28/11) : les formes des 10 techniques et le trajet du bot sont lus dans la vidéo, **à régler avec Abel en jeu**.
 

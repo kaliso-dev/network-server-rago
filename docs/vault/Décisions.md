@@ -89,7 +89,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 - 23/11 : Private game qui envoie la party au lobby d'attente d'Archway dès le clic : remplacée le 25/11 (la map d'abord, au lobby).
 - 26/11 : CI sous Java 25 (PR #10 fermée sans fusion) : pas utile pour l'instant ; à refaire si l'hébergeur de production tourne sous Java 25. (La PR #48, fermée le même jour, n'abandonne rien : son contenu est dans la #47.)
 - 27/11 : Bridge fight FFA (`bridge-fight`) retiré des Arenas et du `config.yml` du lobby (code et records gardés, le mode reste fermé) : liste d'Abel ; les Bridge fight 1v1 et 2v2 restent.
-- 29/11 : Bridge fight 1v1 et 2v2 retirés des Duels (Abel : « Supprimer LE MOD BRIDGE FIGHT dans Duel », PR #65) : cachés, stats gardées ; le Ranked Bridge Fight 1v1 reste (il n'était pas nommé ; **À VÉRIFIER** avec Abel s'il doit partir aussi).
+- 29/11 : Bridge fight 1v1 et 2v2 retirés des Duels (Abel : « Supprimer LE MOD BRIDGE FIGHT dans Duel », PR #65) : cachés, stats gardées ; le Ranked Bridge Fight 1v1 reste (il n'était pas nommé) ; puis, à la question, Abel : « Oui enleve le aussi » : Ranked Bridge Fight 1v1 retiré aussi (PR #66, son ELO gardé dans les stats).
 - 27/11 : 2017 Bedwars (l'ancien Fast Bedwars) retiré des menus : remplacé par 2012 Bedwars (demande d'Abel) ; gardé caché seulement pour les bots de la CI.
 - 27/11 : la cage de verre du Block edit, remplacée par des blocs barrière (demande d'Abel).
 - 28/11 : Bow training (`bow-training`) et Block aim (`block-aim`) retirés des menus (liste d'Abel ; code et records gardés, hors de `/records`) ; Block aim remplacé par Block Method 1v1.

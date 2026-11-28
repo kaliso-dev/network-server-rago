@@ -22,7 +22,7 @@ La boussole (1re case de la barre, ou `/play`) ouvre le **sélecteur des modes**
 - **« Start here »** : le mode marqué `commencer-ici: true` (le Block clutch) brille.
 
 ## Les catégories spéciales
-- **Ranked** (`classe`) : Ranked Bedwars 1v1 à 4v4 et six duels classés en 1v1 (Bed Fight, Top Bridge, Bridge Fight, Block Placement, Sumo, Boxing), chacun avec son ELO ; `/ranked` l'ouvre directement (23/11). [[Files, Ranked et ELO]].
+- **Ranked** (`classe`) : Ranked Bedwars 1v1 à 4v4 et cinq duels classés en 1v1 (Bed Fight, Top Bridge, Block Placement, Sumo, Boxing ; Bridge Fight retiré le 29/11, PR #66), chacun avec son ELO ; `/ranked` l'ouvre directement (23/11). [[Files, Ranked et ELO]].
 - **Party** (`party: true`) : ce que la party joue contre elle-même à sa taille, l'objet **Private games** ([[Parties privées]]) et, dans la dernière case, **Party Duels** (épée en fer) ([[Party, amis et messages]]).
 - **3 Players** (`trois-joueurs`, sans PNJ) : Red Rover, Bed Break Simulator 1v2, Invis practice 1v2, Clutch scenario 1v2, Bed fight 1v2 (par `aussi:` : ces modes restent dans leur catégorie, leurs stats aussi) ([[Red Rover et 3 Players]]).
 
