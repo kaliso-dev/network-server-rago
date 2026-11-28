@@ -143,15 +143,19 @@ function amount(price) {
   return Number(match[1].replace(',', '.'));
 }
 
-/** A ranked duel of the practice plugin, on the host of its mode of Solo: alsoRanked(..., "ranked-boxing"); */
-const RANKED_TWIN = /alsoRanked\([^;]*?,\s*"([a-z0-9-]+)"\);/g;
+/**
+ * A ranked duel of the practice plugin, on the host of its mode of Solo: alsoRanked(..., "ranked-boxing");
+ * or another size of a mode, on the host of the mode: alsoSize(..., "fireball-knockback-2v2");
+ */
+const RANKED_TWIN = /(?:alsoRanked|alsoSize)\([^;]*?,\s*"([a-z0-9-]+)"\);/g;
 
 /** The modes each plugin runs: the Bed Wars plugin by its config, the practice plugin by its code. */
 function plugins(lobby) {
   const bedwars = new Set(Object.keys(parse(read(SOURCES.bedwarsConfig)).modes ?? {}));
   const practiceCode = read(SOURCES.practicePlugin);
   const practice = new Set([...practiceCode.matchAll(/register\("([a-z0-9-]+)"/g)].map((m) => m[1]));
-  // the ranked duels (plan 3.7), played by the hosts of their modes of Solo: alsoRanked(host, "id")
+  // the ranked duels (plan 3.7), played by the hosts of their modes of Solo: alsoRanked(host, "id");
+  // the other sizes of the Fireball Fight, by its host: alsoSize(host, "id")
   for (const twin of practiceCode.matchAll(RANKED_TWIN)) {
     practice.add(twin[1]);
   }

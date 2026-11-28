@@ -64,11 +64,12 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(94, settings.modes().size(), "the six ranked duels (plan 3.7), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(98, settings.modes().size(), "the six ranked duels (plan 3.7), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
-                + " 2v2, CTF Castle 2v2 and 4v4 with them, 2012 Bedwars in 1v1, 2v2, 4v4 and its Classic, 2017 Bedwars 1v1 and 2v2 hidden, Hypixel Bow Practice, Block Pattern Practice), Red Rover (sumo, block edit, block placement, top bridge),"
+                + " 2v2, CTF Castle 2v2 and 4v4 with them, 2012 Bedwars in 1v1, 2v2, 4v4 and its Classic, 2017 Bedwars 1v1 and 2v2 hidden, Hypixel Bow Practice, Block Pattern Practice,"
+                + " the Fireball Fight in 1v1, 1v1v1v1, 2v2 and 3v3 too), Red Rover (sumo, block edit, block placement, top bridge),"
                 + " Block Method 1v1 against RagoBot (in the Practice) and Parkour Duel, without the top fight, Block aim and Bow training (the owner, 28/11), the ranked scenarios, the Combo bot, Find Your Sensitivity,"
                 + " KB displace (1v1 and against a bot), Pearl practice or Fireball practice (the owner, 23/11), nor the bridge fight"
                 + " FFA (the owner, 27/11)");
@@ -170,7 +171,8 @@ class LobbySettingsTest {
             {"sumo", "ranked-sumo", "red-rover-sumo", "event-sumo"},
             {"boxing", "ranked-boxing"},
             {"block-edit", "block-edit-duel", "red-rover-block-edit"},
-            {"fireball", "fireball-knockback"},
+            {"fireball", "fireball-knockback", "fireball-knockback-1v1", "fireball-knockback-1v1v1v1", "fireball-knockback-2v2",
+                "fireball-knockback-3v3"},
             {"clutch", "clutch-top-fight"},
             {"bow-duel", "aim-trainer", "bow-practice"},
         };
@@ -853,10 +855,86 @@ class LobbySettingsTest {
         assertNull(QueueController.funTogether(bridge, 5), "none of its item for 5: too many, as elsewhere");
         assertNull(QueueController.funTogether(bridge, 1), "alone: no party");
         assertNull(QueueController.funTogether(Collections.singletonList(settings.catalog().get("fireball-knockback")), 2),
-                "the fireball fight, one team of three: with the queue, as before");
+                "the fireball fight 1v1v1 alone, one team of three: never a party of two (its team must be full)");
         List<GameMode> rush = Arrays.asList(settings.catalog().get("bedwars-2012"), settings.catalog().get("bedwars-2012-1v1"),
                 settings.catalog().get("bedwars-2012-2v2"));
         assertEquals("bedwars-2012", QueueController.funTogether(rush, 4).id(), "the 4v4 clicked: two against two in it");
+    }
+
+    /** The modes a party that clicked this one of its group may play, as QueueController gives them: the one clicked first. */
+    private static List<GameMode> clickedInGroup(LobbySettings settings, String clicked) {
+        List<GameMode> choices = new ArrayList<>();
+        choices.add(settings.catalog().get(clicked));
+        for (ModeDisplay sibling : settings.modesOfGroup(settings.display(clicked).group())) {
+            if (!sibling.hidden() && !sibling.mode().id().equals(clicked)) {
+                choices.add(sibling.mode());
+            }
+        }
+        return choices;
+    }
+
+    @Test
+    void theFireballFightInEverySizeInOneItem() throws Exception {
+        // the owner, 28/11: "Oui 1v1 1v1v1 ou meme 1v1v1v1 et meme par team quand les joueurs lance en party"
+        LobbySettings settings = LobbySettings.load(bundledConfig());
+        List<String> sizes = Arrays.asList("fireball-knockback-1v1", "fireball-knockback", "fireball-knockback-1v1v1v1",
+                "fireball-knockback-2v2", "fireball-knockback-3v3");
+        List<String> grouped = new ArrayList<>();
+        for (ModeDisplay display : settings.modesOfGroup("fireball-knockback")) {
+            grouped.add(display.mode().id());
+        }
+        assertEquals(sizes, grouped, "one item of FUN PRACTICE, the sizes in this order");
+        assertEquals(Material.FIREBALL, settings.group("fireball-knockback").icon());
+        assertEquals(Arrays.asList("1v1", "1v1v1", "1v1v1v1", "2v2", "3v3"), Arrays.asList(
+                settings.display("fireball-knockback-1v1").format(), settings.display("fireball-knockback").format(),
+                settings.display("fireball-knockback-1v1v1v1").format(), settings.display("fireball-knockback-2v2").format(),
+                settings.display("fireball-knockback-3v3").format()), "as the menus show them");
+        for (String id : sizes) {
+            assertEquals("fun", settings.display(id).category(), id);
+            assertFalse(settings.display(id).hidden(), id);
+            assertFalse(settings.catalog().get(id).ranked(), id);
+            assertEquals("fireball-knockback", settings.kitMode(id), id + ": one kit for every size, arranged once");
+        }
+        GameMode four = settings.catalog().get("fireball-knockback-1v1v1v1");
+        assertEquals(Arrays.asList(1, 4), Arrays.asList(four.teams(), four.playersPerTeam()),
+                "one team of four that the game plays each for themselves, as the 1v1v1");
+        GameMode duo = settings.catalog().get("fireball-knockback-2v2");
+        assertEquals(Arrays.asList(2, 2), Arrays.asList(duo.teams(), duo.playersPerTeam()), "in teams");
+        GameMode trio = settings.catalog().get("fireball-knockback-3v3");
+        assertEquals(Arrays.asList(2, 3), Arrays.asList(trio.teams(), trio.playersPerTeam()), "in teams");
+        Titles.Family family = Titles.defaults().family("fireball-knockback");
+        assertEquals(sizes, family.modes, "the wins of every size count for the title");
+        Titles bundled = ServerSettings.readTitles(bundledConfig().getConfigurationSection("titres"));
+        assertEquals(sizes, bundled.family("fireball-knockback").modes, "the config as the plugin");
+
+        // with a party: the size clicked if it takes the party, else the smallest of the item that does
+        assertTrue(QueueController.takesFunParty(settings.catalog().get("fireball-knockback"), 3));
+        assertFalse(QueueController.takesFunParty(settings.catalog().get("fireball-knockback"), 2), "its one team full, or no game");
+        assertFalse(QueueController.takesFunParty(four, 3));
+        assertTrue(QueueController.takesFunParty(four, 4));
+        for (String clicked : sizes) {
+            List<GameMode> choices = clickedInGroup(settings, clicked);
+            assertNull(QueueController.funTogether(choices, 1), clicked + ": alone, no party");
+            assertEquals(clicked.equals("fireball-knockback-2v2") || clicked.equals("fireball-knockback-3v3") ? clicked
+                    : "fireball-knockback-1v1", QueueController.funTogether(choices, 2).id(),
+                    clicked + ": a party of 2 plays the 1v1, or one against one in the teams clicked");
+            assertNull(QueueController.funTogether(choices, 7), clicked + ": too many for every size");
+        }
+        assertEquals("fireball-knockback", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-1v1"), 3).id(),
+                "3 from the 1v1: the 1v1v1");
+        assertEquals("fireball-knockback", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-1v1v1v1"), 3)
+                .id(), "3 from the 1v1v1v1: the 1v1v1, the four of it cannot start with three");
+        assertEquals("fireball-knockback-1v1v1v1",
+                QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-1v1v1v1"), 4).id());
+        assertEquals("fireball-knockback-2v2", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-2v2"), 4).id(),
+                "4 from the 2v2: two against two");
+        assertEquals("fireball-knockback-1v1v1v1", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback"), 4).id(),
+                "4 from the 1v1v1: the 1v1v1v1, the first of the two sizes of four");
+        assertEquals("fireball-knockback-1v1v1v1", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-1v1"), 4)
+                .id());
+        assertEquals("fireball-knockback-3v3", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-1v1"), 5).id(),
+                "5: three against two in the 3v3");
+        assertEquals("fireball-knockback-3v3", QueueController.funTogether(clickedInGroup(settings, "fireball-knockback-2v2"), 6).id());
     }
 
     @Test

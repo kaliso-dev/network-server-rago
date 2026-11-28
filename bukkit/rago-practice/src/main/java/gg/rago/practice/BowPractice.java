@@ -127,8 +127,21 @@ final class BowPractice extends Training {
     static final double VOID = 50.0;
     /** Ticks before the next zombie, after a win or a loss: at once, or nearly. */
     static final int NEXT_TICKS = 10;
-    /** How far the zombie walks in a tick: a zombie's pace, a little more than 2 blocks a second. */
-    static final double STEP = 0.115;
+    /**
+     * How far the zombie walks in a tick: 2.6 blocks a second, a little faster than a zombie's pace
+     * (0.115 before the owner's ask of 28/11, night: "il faut qu'il marche plus vite legerement").
+     */
+    static final double STEP = 0.13;
+    /**
+     * A zombie on the ground this far to the side of its bridge, or past its ends, or under it, is
+     * off its bridge (on the island, on another bridge): it can no longer die in the void.
+     */
+    static final double OFF_SIDE = 1.5;
+    /** Ticks on the ground off its bridge before it counts: a brush against a block in its fall is not a landing. */
+    static final int OFF_TICKS = 5;
+    /** Ticks of walking on its bridge in which the zombie must get on at least STALL_MIN, or it is stuck. */
+    static final int STALL_TICKS = 30;
+    static final double STALL_MIN = 0.5;
 
     static final Variant LEVEL_1 = new Variant("straight", "Level 1: straight bridge", false, "wins in a row");
     static final Variant LEVEL_2 = new Variant("diagonal", "Level 2: diagonal bridge", false, "wins in a row");
@@ -140,6 +153,11 @@ final class BowPractice extends Training {
     /** True once the first arrow hit the zombie (it does not count). */
     private boolean knocked;
     private int knockedAt = -100;
+    /** Ticks the zombie stood off its bridge. */
+    private int offTicks;
+    /** From this tick (-1: not walking) the zombie walked on from walkAlong along its bridge. */
+    private int walkFrom = -1;
+    private double walkAlong;
     private int airHits;
     private int streak;
     private int wins;
@@ -248,6 +266,8 @@ final class BowPractice extends Training {
         }
         knocked = false;
         airHits = 0;
+        offTicks = 0;
+        walkFrom = -1;
     }
 
     private void spawnZombie() {
@@ -285,12 +305,24 @@ final class BowPractice extends Training {
             return;
         }
         if (tickCount - knockedAt < KNOCK_TICKS || !zombie.isOnGround()) {
+            offTicks = 0;
+            walkFrom = -1;
             return;
         }
-        if (at[1] < level.first[1] + 0.5) {
-            // under its bridge, on something: it is falling past it, let it go
+        if (offItsBridge(level, at[0], at[1], at[2])) {
+            // landed on the island or on another bridge (the 28/11 bug, "des fois il n'avance pas"): it
+            // would stand there for good; knocked there, it is a miss, else a new zombie
+            walkFrom = -1;
+            if (++offTicks >= OFF_TICKS) {
+                if (knocked) {
+                    lost(player, "It landed on a block, not in the void.");
+                } else {
+                    spawnZombie();
+                }
+            }
             return;
         }
+        offTicks = 0;
         // back on its bridge: it walks again, the hits start over
         knocked = false;
         airHits = 0;
@@ -300,10 +332,36 @@ final class BowPractice extends Training {
             return;
         }
         double[] way = level.way();
+        if (walkFrom < 0) {
+            walkFrom = tickCount;
+            walkAlong = along;
+        } else if (tickCount - walkFrom >= STALL_TICKS) {
+            if (along - walkAlong < STALL_MIN) {
+                // stuck against something: on along its bridge, on its middle line
+                double on = Math.min(level.length() - 0.5, Math.max(0.0, along) + 0.5);
+                Location to = arena.at(level.first[0] + 0.5 + way[0] * on, level.first[1] + 1, level.first[2] + 0.5 + way[1] * on,
+                        (float) Math.toDegrees(Math.atan2(-way[0], way[1])));
+                zombie.teleport(to);
+                along = on;
+            }
+            walkFrom = tickCount;
+            walkAlong = along;
+        }
         double aside = level.aside(at[0], at[2]);
         double vx = way[0] * STEP + way[1] * aside * 0.3;
         double vz = way[1] * STEP - way[0] * aside * 0.3;
         zombie.setVelocity(new Vector(vx, zombie.getVelocity().getY(), vz));
+    }
+
+    /**
+     * True if a zombie on the ground at (x, y, z), from the origin, stands off its bridge: under it,
+     * to its side, or past its ends (higher on its line, as on the end of another bridge over it, it
+     * walks back onto its own).
+     */
+    static boolean offItsBridge(Level level, double x, double y, double z) {
+        double along = level.along(x, z);
+        return y < level.first[1] + 0.5 || Math.abs(level.aside(x, z)) > OFF_SIDE || along < -OFF_SIDE
+                || along > level.length() + OFF_SIDE;
     }
 
     /** The player goes anywhere but on the bridges of the zombies: back where they last stood when they step on one. */

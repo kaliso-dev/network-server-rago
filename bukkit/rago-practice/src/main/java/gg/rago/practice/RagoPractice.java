@@ -66,6 +66,8 @@ public final class RagoPractice extends JavaPlugin {
     private final List<String> hosted = new ArrayList<>();
     /** The ranked twins of the duels (plan 3.7), played by the hosts of their modes of Solo. */
     private final List<String> rankedTwins = new ArrayList<>();
+    /** The other sizes of a mode (the Fireball Fight of FUN PRACTICE), played by the host of the mode. */
+    private final List<String> sizeTwins = new ArrayList<>();
     /** The Network XP of the trainings and the free arenas, given every two minutes. */
     private PracticeXp xp;
     /** How often the XP of the trainings goes to the lobby: two minutes. */
@@ -177,7 +179,8 @@ public final class RagoPractice extends JavaPlugin {
         getCommand("center").setExecutor(new CenterCommand(this));
         startRecords(config);
         getLogger().info("Arenas in the world " + world.getName() + ": " + slots + " games of each mode at once at most. Modes: "
-                + String.join(", ", hosted) + (rankedTwins.isEmpty() ? "" : "; ranked: " + String.join(", ", rankedTwins)));
+                + String.join(", ", hosted) + (rankedTwins.isEmpty() ? "" : "; ranked: " + String.join(", ", rankedTwins))
+                + (sizeTwins.isEmpty() ? "" : "; other sizes: " + String.join(", ", sizeTwins)));
     }
 
     /**
@@ -333,12 +336,13 @@ public final class RagoPractice extends JavaPlugin {
         register("bridge-chrono", BridgeTraining::new, slots, spacing, false);
         // FUN PRACTICE (plan 6.1), after the others so that they keep their zones: the Fireball Fight
         // of the knockback, three players each for themselves (a player a side), on the plugin's
-        // platform or on the maps of fireball-knockback.cartes, and the Snowball Spleef
+        // platform or on the maps of fireball-knockback.cartes (its other sizes too, alsoSize at the
+        // end), and the Snowball Spleef
         int fireballPoints = Math.max(1, Math.min(10, config.getInt("fireball-knockback.points-pour-gagner", 1)));
         FireballKnockback.Settings fireball = fireballKnockback(config);
-        onMaps(register("fireball-knockback", (h, m, a, t) -> new FireballKnockback(h, m, a, RedRover.alone(t), fireballPoints,
-                fireball), slots, spacing, false), zoneMaps(config, "fireball-knockback.cartes", spacing,
-                "the Fireball Fight of FUN PRACTICE"));
+        PracticeHost fireballHost = register("fireball-knockback", (h, m, a, t) -> new FireballKnockback(h, m, a,
+                FireballKnockback.sidesOf(m, t), fireballPoints, fireball), slots, spacing, false);
+        onMaps(fireballHost, zoneMaps(config, "fireball-knockback.cartes", spacing, "the Fireball Fight of FUN PRACTICE"));
         int spleefPoints = Math.max(1, Math.min(10, config.getInt("snowball-spleef.points-pour-gagner", 1)));
         SnowballSpleef.Settings spleef = snowballSpleef(config);
         register("snowball-spleef", (h, m, a, t) -> new SnowballSpleef(h, m, a, t, spleefPoints, spleef), slots, spacing, false);
@@ -370,6 +374,28 @@ public final class RagoPractice extends JavaPlugin {
         register("bow-practice", (h, m, a, t) -> new BowPractice(h, m, a, t, bowPractice), slots, spacing, false);
         // Block Pattern Practice (the owner's ask of 27/11): the techniques of his video Block Method
         register("block-pattern-practice", BlockPatternPractice::new, slots, spacing, false);
+        // the other sizes of the Fireball Fight of FUN PRACTICE (the owner, 28/11: "Oui 1v1 1v1v1 ou
+        // meme 1v1v1v1 et meme par team quand les joueurs lance en party"): played by its host, in its
+        // zones and on its maps, as the ranked twins; no row of their own, so no zone moves
+        alsoSize(fireballHost, "fireball-knockback-1v1");
+        alsoSize(fireballHost, "fireball-knockback-1v1v1v1");
+        alsoSize(fireballHost, "fireball-knockback-2v2");
+        alsoSize(fireballHost, "fireball-knockback-3v3");
+    }
+
+    /**
+     * Another size of a mode, played by the host of the mode (in its zones, on its maps): its game
+     * reads the size from the mode it is given (FireballKnockback#sidesOf).
+     */
+    private void alsoSize(MatchHost host, String sizeId) {
+        if (host == null) {
+            return;
+        }
+        if (lobby.registerHost(this, sizeId, host)) {
+            sizeTwins.add(sizeId);
+        } else {
+            getLogger().warning("The lobby has no mode \"" + sizeId + "\" in its config.yml: it stays closed.");
+        }
     }
 
     /** The settings of Red Rover (red-rover); the defaults when they are wrong. */
@@ -664,7 +690,8 @@ public final class RagoPractice extends JavaPlugin {
     /**
      * The course of the block extend (block-extend): the owner's map Double Block Ladder copied once
      * (without its command blocks, its redstone, nor the white wool and the ladders its own reset
-     * clears), the start of the player, RagoBot's place and the floor of the pit. With a mistake in
+     * clears), the start of the player, RagoBot's place, the floor of the pit and the bands of the five
+     * levels (niveaux, optional: the colours of the map's walls). With a mistake in
      * the section, the plugin's own blocks; without the world, the places of the section on plain
      * blocks.
      */
@@ -688,7 +715,16 @@ public final class RagoPractice extends JavaPlugin {
         if (copy != null) {
             copy = copy.without(BlockExtendTraining.leftovers(copy));
         }
-        return new BlockExtendTraining.Course(copy, at, bot, floor);
+        int[][] bands = BlockExtendTraining.MAP_BANDS;
+        List<?> levels = section.getList("niveaux");
+        if (levels != null) {
+            bands = new int[levels.size()][];
+            for (int k = 0; k < bands.length; k++) {
+                List<?> pair = (List<?>) levels.get(k);
+                bands[k] = new int[] {(int) number(pair.get(0)) - origin[1], (int) number(pair.get(1)) - origin[1]};
+            }
+        }
+        return new BlockExtendTraining.Course(copy, at, bot, floor, bands);
     }
 
     /** What is wrong with the block-extend section, or null. */
@@ -730,6 +766,26 @@ public final class RagoPractice extends JavaPlugin {
         int floor = section.getInt("sol");
         if (floor < Math.min(zone[1], zone[4]) || floor >= number(a.get(1)) - 2) {
             return "sol: in the zone, under the start";
+        }
+        if (section.contains("niveaux")) {
+            List<?> levels = section.getList("niveaux");
+            if (levels == null || levels.size() != BlockExtendTraining.variants().length) {
+                return "niveaux: " + BlockExtendTraining.variants().length + " pairs [lowest, highest], one a level";
+            }
+            for (Object level : levels) {
+                if (!numbersOf(level, 2)) {
+                    return "niveaux: each a pair [lowest, highest] of heights of blocks";
+                }
+                List<?> pair = (List<?>) level;
+                double low = number(pair.get(0));
+                double high = number(pair.get(1));
+                if (low != Math.floor(low) || high != Math.floor(high) || low > high) {
+                    return "niveaux: whole heights, the lowest first";
+                }
+                if (low <= floor || high >= number(a.get(1))) {
+                    return "niveaux: over the floor of the pit, under the start";
+                }
+            }
         }
         return null;
     }

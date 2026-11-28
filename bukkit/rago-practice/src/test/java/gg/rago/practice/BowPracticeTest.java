@@ -79,11 +79,28 @@ class BowPracticeTest {
         assertEquals(5, BowPractice.ZONE, "the plain platform of a start");
         assertEquals(50.0, BowPractice.VOID, 1e-9, "about three seconds of fall to hit it in the air");
         assertEquals(1.5, BowPractice.PUSH, 1e-9, "more knockback than a zombie's own");
+        assertEquals(0.13, BowPractice.STEP, 1e-9, "a little faster than a zombie (the owner, 28/11, night)");
         assertEquals(3, BowPractice.LEVELS.length, "three levels, the dyes of every training");
         assertEquals(3, BowPractice.plainCourse().levels.length, "the plain course has them too");
         assertEquals(2.0, BowPractice.clamp(5.0, -2.0, 2.0), 1e-9);
         assertEquals(-2.0, BowPractice.clamp(-5.0, -2.0, 2.0), 1e-9);
         assertEquals(1.0, BowPractice.clamp(1.0, -2.0, 2.0), 1e-9);
+    }
+
+    @Test
+    void aZombieThatLandsOffItsBridgeIsSeen() {
+        // the bridges of the owner's map: level 1 at 66 along x 31, level 3 at 67 over its first block
+        BowPractice.Level[] levels = BowPractice.levels(
+                java.util.Arrays.asList(new double[] {36.5, 66, 62.5, 153.5, 0}, new double[] {22.5, 65, 33.5, -46.4, -7.9}),
+                java.util.Arrays.asList(new int[] {31, 66, 51, 31, 59}, new int[] {31, 67, 49, 31, 36}), new int[] {0, 0, 0});
+        BowPractice.Level one = levels[0];
+        BowPractice.Level three = levels[1];
+        assertTrue(!BowPractice.offItsBridge(one, 31.5, 67, 55.5), "on its bridge");
+        assertTrue(!BowPractice.offItsBridge(one, 31.5, 68, 50.5), "on the end of level 3, over its own: it walks back");
+        assertTrue(BowPractice.offItsBridge(one, 33.5, 66, 60.5), "on the island, under its bridge");
+        assertTrue(BowPractice.offItsBridge(three, 31.5, 67, 52.5), "knocked onto the bridge of level 1, under its own");
+        assertTrue(BowPractice.offItsBridge(one, 27.5, 67, 55.5), "far to its side");
+        assertTrue(!BowPractice.offItsBridge(one, 32.2, 67, 55.5), "a little to its side, still on it");
     }
 
     @Test

@@ -118,7 +118,7 @@ categories:
     slogan: "&dFun modes &7to play with &danyone"
     description:
       - "Fireball Fight: knock them off"
-      - "with fireballs, three at once;"
+      - "with fireballs, 1v1 to 3v3;"
       - "Snowball Spleef: break the snow"
       - "under their feet; Capture the"
       - "Flag on The Bridge or castle"
@@ -313,6 +313,15 @@ groupes:
       - "3 kits and break the bed; the"
       - "defenders have their forge full."
       - "Each in turn, 1v1 to 1v4."
+  # the Fireball Fight of FUN PRACTICE in every size (the owner, 28/11)
+  fireball-knockback:
+    nom: "&dFireball Fight"
+    icone: FIREBALL
+    description:
+      - "Knock them off a big platform"
+      - "over the void with fireballs:"
+      - "1v1, 1v1v1, 1v1v1v1, or in"
+      - "teams, 2v2 and 3v3."
   # Capture the Flag (category fun)
   ctf-bridge:
     nom: "&dCTF The Bridge"
@@ -1168,7 +1177,8 @@ titres:
     block-edit: {nom: "Block Edit", modes: [block-edit-duel]}
     fireball: {nom: "Fireball Fight", modes: [fireball]}
     bow: {nom: "Bow Duel", modes: [bow-duel]}
-    fireball-knockback: {nom: "Fireball Fight (Fun)", modes: [fireball-knockback]}
+    fireball-knockback: {nom: "Fireball Fight (Fun)", modes: [fireball-knockback-1v1, fireball-knockback,
+      fireball-knockback-1v1v1v1, fireball-knockback-2v2, fireball-knockback-3v3]}
     snowball-spleef: {nom: "Snowball Spleef", modes: [snowball-spleef]}
     parkour-duel: {nom: "Parkour Duel", modes: [parkour-duel]}
     capture-the-flag: {nom: "Capture the Flag", modes: [ctf-bridge-1v1, ctf-bridge-2v2, ctf-castle-2v2, ctf-castle-4v4]}
@@ -2223,9 +2233,30 @@ modes:
   # three of the queue. The fireballs as many as the player likes, one every half second, unless
   # fireball-knockback in the config.yml of RagoPractice says how many; the double jump from the
   # start (no feather); wool that never runs out, each block gone after a few seconds; no hits.
-  fireball-knockback:
-    nom: "&dFireball Fight"
+  # In other sizes too, in one item (the owner, 28/11: "Oui 1v1 1v1v1 ou meme 1v1v1v1 et meme par
+  # team quand les joueurs lance en party"): 1v1, 1v1v1v1 (one team of four, each for themselves
+  # as in the 1v1v1), and 2v2 and 3v3 in teams; one kit, that of fireball-knockback. A party plays
+  # the size it clicked if that one takes it, else the smallest that does (2: the 1v1, 3: the
+  # 1v1v1, 4: the 1v1v1v1 or the 2v2, 5 or 6: the 3v3).
+  fireball-knockback-1v1:
+    nom: "&dFireball Fight 1v1"
     categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "One against one on a big"
+      - "platform over the void:"
+      - "knock them off with"
+      - "fireballs. Double jump, and"
+      - "wool that goes fast."
+  fireball-knockback:
+    nom: "&dFireball Fight 1v1v1"
+    categorie: fun
+    groupe: fireball-knockback
     icone: FIREBALL
     equipes: 1
     joueurs-par-equipe: 3
@@ -2239,6 +2270,46 @@ modes:
       - "fireballs. Double jump, and"
       - "wool that goes fast. No"
       - "hits, no damage."
+  fireball-knockback-1v1v1v1:
+    nom: "&dFireball Fight 1v1v1v1"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 1
+    joueurs-par-equipe: 4
+    format: 1v1v1v1
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "Four players, each for"
+      - "themselves: the last one on"
+      - "the platform wins the round."
+  fireball-knockback-2v2:
+    nom: "&dFireball Fight 2v2"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "Two against two: the last"
+      - "team on the platform wins"
+      - "the round."
+  fireball-knockback-3v3:
+    nom: "&dFireball Fight 3v3"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "Three against three: the"
+      - "last team on the platform"
+      - "wins the round."
   snowball-spleef:
     nom: "&dSnowball Spleef"
     categorie: fun
@@ -2497,10 +2568,10 @@ modes:
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "RagoBot hits you over a pit"
-      - "with Knockback II: double"
-      - "extend, wool and ladders,"
-      - "and stand on your blocks."
+      - "RagoBot hits you over a pit:"
+      - "double extend, wool and"
+      - "ladders. Five levels, the"
+      - "dyes: save at their wall."
   ladder-practice:
     nom: "&bLadder practice"
     categorie: entrainement
