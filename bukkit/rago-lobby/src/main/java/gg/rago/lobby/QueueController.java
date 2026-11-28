@@ -681,14 +681,25 @@ final class QueueController {
 
     /**
      * The mode of FUN PRACTICE a party of this size plays alone: the first of these (the one
-     * clicked) if it takes it, else the smallest of the others that does; null if none.
+     * clicked) if it takes it, else the smallest of the others that does; null if none. Where the
+     * one clicked would play in uneven teams, a mode of its item the party fills, if there is one
+     * (the owner, 28/11, night: a party of 3 in the Fireball Fight 2v2 plays the 1v1v1, not two
+     * against one).
      */
     static GameMode funTogether(List<GameMode> choices, int size) {
         if (choices.isEmpty() || size < 2) {
             return null;
         }
-        if (takesFunParty(choices.get(0), size)) {
-            return choices.get(0);
+        GameMode clicked = choices.get(0);
+        if (takesFunParty(clicked, size)) {
+            if (clicked.teams() >= 2 && size % clicked.teams() != 0) {
+                for (GameMode choice : choices) {
+                    if (choice != clicked && choice.playersPerMatch() == size && takesFunParty(choice, size)) {
+                        return choice;
+                    }
+                }
+            }
+            return clicked;
         }
         GameMode best = null;
         for (GameMode choice : choices) {

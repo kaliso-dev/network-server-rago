@@ -78,8 +78,8 @@ class BowPracticeTest {
         assertEquals(2, BowPractice.AIR_HITS, "two hits in the air after the first arrow (the owner, 27/11)");
         assertEquals(5, BowPractice.ZONE, "the plain platform of a start");
         assertEquals(50.0, BowPractice.VOID, 1e-9, "about three seconds of fall to hit it in the air");
-        assertEquals(1.5, BowPractice.PUSH, 1e-9, "more knockback than a zombie's own");
-        assertEquals(0.13, BowPractice.STEP, 1e-9, "a little faster than a zombie (the owner, 28/11, night)");
+        assertEquals(1.8, BowPractice.PUSH, 1e-9, "more knockback than a zombie's own");
+        assertEquals(0.15, BowPractice.STEP, 1e-9, "faster than a zombie (the owner, 28/11, night)");
         assertEquals(3, BowPractice.LEVELS.length, "three levels, the dyes of every training");
         assertEquals(3, BowPractice.plainCourse().levels.length, "the plain course has them too");
         assertEquals(2.0, BowPractice.clamp(5.0, -2.0, 2.0), 1e-9);
@@ -129,7 +129,7 @@ class BowPracticeTest {
         YamlConfiguration config = bundled();
         int spacing = config.getInt("espacement");
         ConfigurationSection section = config.getConfigurationSection("bow-practice");
-        assertEquals(1.5, section.getDouble("recul"), 1e-9);
+        assertEquals(1.8, section.getDouble("recul"), 1e-9);
         assertNull(RagoPractice.checkBowPractice(section, spacing));
         section.set("recul", 9);
         assertTrue(RagoPractice.checkBowPractice(section, spacing).startsWith("recul"));

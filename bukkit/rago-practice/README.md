@@ -254,17 +254,16 @@ réglages. Un entraînement de la liste que le serveur ne joue pas est laissé d
   Claude » du propriétaire, le lit pointé vers le joueur, end stone autour du lit et dessus, avec
   un bloc de plus derrière la tête, puis de la laine sur le tout (35 blocs ; c'est aussi la défense
   du Clutch Scenario). Chrono.
-- **Block extend**, comme dans un vrai bed fight, sur la map BlockClutchExtend du propriétaire
-  (`block-extend` dans `config.yml`) : le joueur part d'une place exacte d'un pont, figé jusqu'au
-  coup (il ne peut ni bouger ni tourner : il doit se retourner, comme en vrai, et le coup vient
-  toujours du même axe), puis se sauve avec sa laine bleue. Trois niveaux : Or, un gros coup de
-  face, plus haut et plus fort (0.80, 0.55), droit en arrière, il clutch ; Diamant, un coup en
-  sprint (0.80, 0.43) par la droite, il se retourne et extend jusqu'aux blocs de diamant ;
-  Émeraude, depuis le bloc d'émeraude au bout du pont, un coup de face long et bas (0.85, 0.12),
-  il clutch sur les blocs d'émeraude plus bas. Les blocs d'or, de diamant et
-  d'émeraude de la map sont de la laine dans le jeu. Chaque niveau donne sa place de départ (F3),
-  le bloc où se sauver, la force du coup et d'où il vient (`coup` : devant, droite, gauche,
-  derriere, ou `vers` un point). Le kit a des échelles avec la laine (un réglage les retire). Série.
+- **Block extend**, sur ta map Double Block Ladder (`block-extend` dans `config.yml`, ta demande du
+  28/11 au soir, à la place des trois niveaux sur BlockClutchExtend) : le joueur part un bloc
+  derrière le bord d'une fosse, figé jusqu'au coup (il peut regarder autour), devant RagoBot, un
+  zombie immobile ; une seconde après, RagoBot le frappe, toujours de la même façon, droit en
+  arrière au-dessus de la fosse ; il se sauve en double extend, laine et échelles : une demi-seconde
+  debout sur ses blocs (ou accroché à son échelle), au-dessus du sol, et c'est sauvé. Cinq niveaux à
+  la teinture verte, les noms des panneaux de la map (Very Easy à Impossible) : le coup a le
+  Knockback I au premier, comme un kb stick, puis un de plus à chaque niveau (`niveaux-knockback`,
+  tes demandes du 28/11 dans la nuit). Le sol de la fosse touché : retour au départ, nouveau coup une
+  seconde après. Série de saves par niveau.
 - **Extend practice** : les sauts du Clutch Training de Flarefin, un vide trop long pour sauter
   entre deux pads de quartz : on court, on saute et on extend sa laine en l'air (double extend
   5+1 et 6+0 avec 2 blocs au plus, triple extend 6+1 et 7+0, sauts en descente 7-1 et 7-2 avec
@@ -520,7 +519,8 @@ checkpoint. Les valeurs de départ ci-dessous sont **à régler avec le proprié
   comme en Bed Wars). Mêmes réglages, même plateforme ou mêmes maps (quatre départs pour le
   1v1v1v1), dans les mêmes arènes. En party : la taille cliquée si elle prend la party,
   sinon la plus petite qui la prend (2 : le 1v1, 3 : le 1v1v1, 4 : le 1v1v1v1 ou le 2v2, 5 ou 6 :
-  le 3v3).
+  le 3v3) ; une party de 3 qui clique le 2v2 ou le 3v3 joue le 1v1v1, pas 2 contre 1 (ta réponse
+  du 28/11 dans la nuit).
 - **Snowball Spleef** (`snowball-spleef`) : deux sols de neige au-dessus du vide, l'un sous
   l'autre (`etages` 2, `ecart-etages` 9 blocs entre eux, 6 avant ta demande du 22/11 à 19h55 ;
   `rayon` 18, à confirmer : ton choix du 22/11, « agrandi la map, fait 2 étages »), une pelle en

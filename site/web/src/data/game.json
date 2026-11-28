@@ -1816,7 +1816,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "RagoBot hits you over a pit: double extend, wool and ladders. Five levels, the dyes: save at their wall.",
+      "description": "RagoBot hits you over a pit: double extend, wool and ladders. Five levels, the dyes: more knockback each.",
       "plugins": [
         "practice"
       ]

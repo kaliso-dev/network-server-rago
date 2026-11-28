@@ -128,7 +128,7 @@ export const FLAGSHIPS: Flagship[] = [
     where: 'Compass, Practice, Block extend',
     hook: 'Take the hit over the pit. Double extend, and save yourself.',
     summary:
-      'At the edge of a pit, RagoBot stands in front of you. A second after the start it hits you, a plain hit, always the same, straight back over the pit: double extend with your wool and ladders, and stand on your own blocks at the wall of your level.',
+      'At the edge of a pit, RagoBot stands in front of you. A second after the start it hits you, always the same way, straight back over the pit: double extend with your wool and ladders, and stand on your own blocks.',
     steps: [
       {
         title: 'A second to get ready',
@@ -136,8 +136,8 @@ export const FLAGSHIPS: Flagship[] = [
       },
       { title: 'Double extend', text: 'Wool and ladders: catch yourself on your own blocks before the floor of the pit.' },
       {
-        title: 'At your wall',
-        text: 'Five levels, the coloured walls of the pit: from Very Easy at the lime wall to Impossible at the gray one, lowest.',
+        title: 'More knockback',
+        text: 'Five levels, from Very Easy to Impossible: Knockback I at the first, as a knockback stick, then one more at each level.',
       },
       {
         title: 'Again at once',

@@ -112,10 +112,11 @@ final class BowPractice extends Training {
     /** The side of the plain platform of each start, without the map. */
     static final int ZONE = 5;
     /**
-     * The knockback of an arrow on the zombie, without recul in config.yml: half as much again as a
-     * zombie's own (the owner, 28/11: "Le zombi ne prend pas assez de kb"), to set in game.
+     * The knockback of an arrow on the zombie, without recul in config.yml: 1.8 times a zombie's own
+     * (the owner, 28/11: "Le zombi ne prend pas assez de kb", 1.5; then, at night, "Augmente
+     * legerment le KB du zombi"), to set in game.
      */
-    static final double PUSH = 1.5;
+    static final double PUSH = 1.8;
     /** Half the width of a bridge the player may not stand on, from its middle line (a block and a half wide). */
     static final double BRIDGE_HALF = 0.8;
     /** Ticks a zombie flies after an arrow before it walks again, if it is back on its bridge. */
@@ -128,10 +129,11 @@ final class BowPractice extends Training {
     /** Ticks before the next zombie, after a win or a loss: at once, or nearly. */
     static final int NEXT_TICKS = 10;
     /**
-     * How far the zombie walks in a tick: 2.6 blocks a second, a little faster than a zombie's pace
-     * (0.115 before the owner's ask of 28/11, night: "il faut qu'il marche plus vite legerement").
+     * How far the zombie walks in a tick: 3 blocks a second, faster than a zombie's pace (0.115, then
+     * 0.13 after the owner's ask of 28/11, night, "il faut qu'il marche plus vite legerement", then
+     * 0.15 after "Augmente legerment leur vitesse").
      */
-    static final double STEP = 0.13;
+    static final double STEP = 0.15;
     /**
      * A zombie on the ground this far to the side of its bridge, or past its ends, or under it, is
      * off its bridge (on the island, on another bridge): it can no longer die in the void.

@@ -2237,7 +2237,8 @@ modes:
   # team quand les joueurs lance en party"): 1v1, 1v1v1v1 (one team of four, each for themselves
   # as in the 1v1v1), and 2v2 and 3v3 in teams; one kit, that of fireball-knockback. A party plays
   # the size it clicked if that one takes it, else the smallest that does (2: the 1v1, 3: the
-  # 1v1v1, 4: the 1v1v1v1 or the 2v2, 5 or 6: the 3v3).
+  # 1v1v1, 4: the 1v1v1v1 or the 2v2, 5 or 6: the 3v3); a party of 3 that clicks the 2v2 or the
+  # 3v3 plays the 1v1v1, not two against one (the owner, 28/11, night).
   fireball-knockback-1v1:
     nom: "&dFireball Fight 1v1"
     categorie: fun
@@ -2571,7 +2572,7 @@ modes:
       - "RagoBot hits you over a pit:"
       - "double extend, wool and"
       - "ladders. Five levels, the"
-      - "dyes: save at their wall."
+      - "dyes: more knockback each."
   ladder-practice:
     nom: "&bLadder practice"
     categorie: entrainement
