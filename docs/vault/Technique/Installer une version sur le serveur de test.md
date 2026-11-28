@@ -24,13 +24,19 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (28/11, vers 21h26, personne connecté)
+## Dernière installation (29/11, 0h03, personne connecté)
+Commit `98f8f6f` (PR #64) : qAbel déconnecté à 23h48, 0 joueur au ping ; arrêt propre (`stop` dans `scripts\commandes.txt`) à 0h02 ; sauvegarde `sauvegarde-avant-maj-98f8f6f\plugins\` ; jars rago-lobby et rago-practice (arbre identique à celui de la tête `d2287f2`) ; `config.yml` par script (`install_configs_28e.py`, à relancer sans risque, essai à blanc sur une copie avant) : RagoLobby (texte de Block extend, commentaire du Fireball Fight), RagoPractice remplacé par celui du jar. Démarrage vérifié : 96 modes, Double Block Ladder copiée (773 blocs), aucune erreur. Laissé allumé.
+
+## Installation de 23h00 (28/11, personne connecté)
+Commit `98bb341` (PR #63) : serveur arrêté par Abel et qRago à 22h36 ; sauvegarde `sauvegarde-avant-maj-98bb341\plugins\` ; jars rago-lobby et rago-practice ; `config.yml` par script (`install_configs_28d.py` : modes Fireball Fight et texte de Block extend dans celui du lobby, celui de RagoPractice remplacé par le nouveau) ; démarrage vérifié (96 modes) ; relancé à 23h06 à la demande d'Abel.
+
+## Installation de 21h26 (28/11, personne connecté)
 Commit `7fb3fbe` (PR #62) : serveur arrêté depuis 17h42 (`/stop` de qRago), personne connecté ; sauvegarde `sauvegarde-avant-maj-7fb3fbe\plugins\` ; jars rago-lobby, rago-practice et rago-bedwars de `7fb3fbe` ; `config.yml` changés par script (`install_configs_28c.py`, à relancer sans risque) : RagoLobby (Block aim et Bow training enlevés, Block Method 1v1 dans Practice, 2012 Bedwars 1v1 et 2v2, textes), RagoBedwars (jeux 2012 1v1 et 2v2), et celui de RagoPractice remplacé par le fichier fourni (il était identique à celui de `3316b1f`) ; monde **Double Block Ladder** copié dans `C:\Users\rgabe\Rago\mondes` (sans `uid.dat` ni `session.lock`). Démarrage vérifié : 92 modes, « Mode block-extend hosted by RagoPractice », aucune erreur nouvelle. Rien n'est encore joué en jeu.
 
-## Installation d'avant (28/11, vers 16h30, personne connecté)
+## Installation de 16h30 (28/11, personne connecté)
 Commit `3316b1f` (PR #61) : serveur arrêté par Abel à 15h46 ; sauvegarde `sauvegarde-avant-maj-3316b1f\plugins\` ; jars rago-lobby et rago-bedwars de `3316b1f` ; ajoutés par script (`install_configs_28b.py`, à relancer sans risque) : le mode `block-method-1v1` (avant `block-fight-1v1`) et la section `ragobot.seul` au `config.yml` de RagoLobby, `block-method-1v1:` (maps et sorte) au `config.yml` de RagoBedwars ; mondes GodMethod1, GodMethod2, MapV2 et MinemenBedFight copiés dans `C:\Users\rgabe\Rago\mondes`. Démarrage vérifié : 92 modes, « Mode block-method-1v1 hosted by RagoBedwars », les 4 maps prêtes, aucune erreur (seulement les avertissements déjà connus). Abel y a joué Block Method 1v1 de 16h54 à 16h58 (aucune erreur dans le log), puis a arrêté le serveur (`/stop`, 16h59).
 
-## Installation encore avant (28/11, vers 11h29, personne connecté)
+## Installation de 11h29 (28/11, personne connecté)
 Commit `d050af8` (PR #58) : sauvegarde `sauvegarde-avant-maj-d050af8\plugins\` ; jars rago-practice et rago-lobby de `d050af8` ; mode `block-pattern-practice` ajouté par script au `config.yml` de RagoLobby du serveur. Démarrage vérifié : 91 modes dans le lobby, « Mode block-pattern-practice hosted by RagoPractice », zones d'arène de nouveau dans l'ordre d'avant la #56 (`bow-practice` puis `block-pattern-practice` à la fin) ; puis arrêt propre. Pas encore joué en jeu.
 
 ## Installation de 10h33 (28/11, personne connecté)
