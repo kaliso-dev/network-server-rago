@@ -36,6 +36,7 @@ Pas sur la page (les fils lancés par Abel n'y ont pas accès) : à poser à Abe
 - Bridge fight retiré des Duels le 29/11 (PR #65) ; le Ranked Bridge Fight 1v1 aussi ? Réponse d'Abel : « Oui enleve le aussi » : fait (PR #66).
 - Icônes du 29/11 (PR #69) : FFA Ranked Bedwars passe à l'épée en diamant ; **FFA Archway** (privé) et **Low Mid FFA Artemis**, le même jeu, gardent l'épée en pierre (pas dans la liste d'Abel) : les passer aussi en diamant ? **À VÉRIFIER** avec Abel.
 - Block Method 1v1 : Abel expliquera les « mouvements précis » de RagoBot (28/11 dans la nuit : « ca ne va pas ») ; il construit les Pattern lui-même.
+- Modes « 2v2 à 3 » (29/11, proposition dans [[Red Rover et 3 Players]]) : lesquels construire d'abord (proposé : Rotation 2v2 avec RagoBot, Block Placement 1v2, Top BedFight 1v2 en tenaille) ; pour équilibrer le joueur seul : meilleur stuff, points doublés ou objectif plus court ; 3 ou 6 manches. Réponse attendue d'Abel.
 - Block Pattern Practice (PR #58, installé le 28/11) : les formes des 10 techniques et le trajet du bot sont lus dans la vidéo, **à régler avec Abel en jeu**.
 
 ## Réglée sans passer par la page

@@ -60,6 +60,7 @@ Rago Practice n'est **pas encore ouvert au public**. Tout le travail sur le jeu 
 3. Répondre aux propositions en attente (23/11, 25/11, étape 8) et aux [[Questions ouvertes]] ; passer q122 à q126 en « traitée » sur la page des questions (compte qui y a accès).
 4. Dire si la PR #47 doit être fusionnée dans `main` (rien n'est fusionné sans la demande de Sofiene ou d'Abel, [[Règles de travail]]).
 5. Donner l'accord pour chaque installation sur le serveur de test ([[Installer une version sur le serveur de test]]).
+6. Choisir les modes « 2v2 à 3 » à construire d'abord, et l'équilibrage du joueur seul (proposition du 29/11 dans [[Red Rover et 3 Players]]). Le serveur de test est **arrêté** depuis le 29/11 à 10h26 (demande d'Abel).
 
 ## À vérifier
 - Rien de nouveau : la version de Java du serveur de test est lue (JDK 17.0.21, 28/11) et les plugins de fireball ont reçu un avis (ne pas installer, 28/11).
