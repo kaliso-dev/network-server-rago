@@ -345,11 +345,24 @@ final class ModeMenu {
     }
 
     /**
-     * The column (0 to 8) of the n-th of {@code count} in a row of the compass: side by side, in
-     * the centre (Abel, 29/11: « centre et réunit les item au centre »).
+     * The column (0 to 8) of the n-th of {@code count} in the middle row of the compass and in
+     * "Popular now": side by side, in the centre (Abel, 29/11: « centre et réunit les item au
+     * centre »; the top row stays one slot apart, {@link #compassColumn}).
      */
     static int rowColumn(int index, int count) {
         return (9 - Math.min(9, count)) / 2 + index;
+    }
+
+    /**
+     * The column (0 to 8) of the n-th of {@code count} in the top row of the compass, centred: one
+     * slot apart up to five (the owner's ask of 22/11, "plus clair"; Abel, 29/11: « ecarte les remet
+     * les comme avant »), side by side beyond.
+     */
+    static int compassColumn(int index, int count) {
+        if (2 * count - 1 <= 9) {
+            return (9 - (2 * count - 1)) / 2 + 2 * index;
+        }
+        return rowColumn(index, count);
     }
 
     /**
@@ -747,7 +760,7 @@ final class ModeMenu {
             int[] columns = middleColumns(middle.size(), countIn(middleIds, right));
             for (int i = 0; i < top.size(); i++) {
                 ModeCategory category = settings.category(top.get(i));
-                int slot = rowColumn(i, top.size());
+                int slot = compassColumn(i, top.size());
                 inventory.setItem(slot, category != null ? categoryIcon(category, current, viewer)
                         : icon(settings.group(top.get(i)), current, viewer));
                 holder.links[slot] = top.get(i);

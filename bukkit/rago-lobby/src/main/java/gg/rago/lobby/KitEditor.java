@@ -49,8 +49,12 @@ final class KitEditor implements Listener {
     static final int SAVE = 11;
     static final int RESET = 13;
     static final int CANCEL = 15;
-    /** The first chest: the categories in its middle row, the buttons in its bottom row. */
-    static final int CATEGORIES_SIZE = 27;
+    /**
+     * The first chest: the categories in its second row, an empty row on each side of it (Abel,
+     * 29/11: « rajoute une ligne de vide entre les item du centre et les item du bas »), the buttons
+     * in its bottom row.
+     */
+    static final int CATEGORIES_SIZE = 36;
     /** In the bottom row of the first chest: copy the Hypixel shop, how it works, show the shop. */
     static final int IMPORT_COLUMN = 3;
     static final int HELP_COLUMN = 4;

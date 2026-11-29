@@ -18,7 +18,7 @@ jouent comme des joueurs :
    coffre de l'import Hypixel en bas du livre, et l'émeraude comme `/hypixel import Notch` disent
    que l'import n'est pas en place, `/hypixel shop` que rien n'a été importé ;
 2. RagoUn ouvre le sélecteur d'un clic droit : Ranked, Double, Red Rover et 3 Players sur la
-   ligne du haut, côte à côte au centre, Practice, Bedwars Modes, Duels et Arenas en dessous, côte
+   ligne du haut, une case entre chacun, Practice, Bedwars Modes, Duels et Arenas en dessous, côte
    à côte, Duels au centre, Fun Practice à part tout à droite (choix d'Abel du 29/11) ; Red Rover ouvre ses modes, dont le bouton retour revient à la
    boussole ; il clique sur Duels : ses jeux s'ouvrent, rien sur leur ligne du haut (le sumo montre
    « In queue: 0 ») ; il clique sur le duel sumo : sous le PNJ Duels, RagoDeux lit « 0 in queue » puis « 1 in queue » (plan 3.8) ;

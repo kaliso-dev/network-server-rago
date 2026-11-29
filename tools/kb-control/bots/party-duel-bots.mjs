@@ -204,8 +204,8 @@ async function main () {
   let count = one.windows.length
   one.chat('/play double')
   const doubles = await windowAfter(one, count, 'Double', 'the Double category')
-  // its 13 games in 2v2 and the back button
-  await waitFor(() => new Set([...chestSlots(doubles, '2v2'), ...chestSlots(doubles, 'duo')]).size >= 13, 5000,
+  // its 9 games in 2v2 (none of Fun Practice) and the back button
+  await waitFor(() => new Set([...chestSlots(doubles, '2v2'), ...chestSlots(doubles, 'duo')]).size >= 9, 5000,
     () => `the 2v2s of Double: ${JSON.stringify(doubles.slots.slice(0, doubles.inventoryStart).map((item) => item?.name ?? null))}`)
   one.closeWindow(doubles)
   log('Double category: its games in 2v2')

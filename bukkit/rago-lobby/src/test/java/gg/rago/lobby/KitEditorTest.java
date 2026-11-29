@@ -67,6 +67,12 @@ class KitEditorTest {
     }
 
     @Test
+    void theFirstChestHasAnEmptyRowAboveItsButtons() {
+        // Abel, 29/11: an empty row above the categories and one under them, then the buttons
+        assertEquals(36, KitEditor.CATEGORIES_SIZE);
+    }
+
+    @Test
     void theKitsOfACategoryAreLaidAsInTheMenusOfTheCompass() {
         // seven a row under an empty row, the bottom row for the back button; each row in the centre
         // (Abel, 29/11: « les item ne sont pas centre »)
