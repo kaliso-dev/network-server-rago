@@ -46,5 +46,12 @@ Les six modes sont montrés par la catégorie **3 Players** (`aussi:`) et resten
 Abandonnés le 29/11 (Abel) : Red Rover Boxing, Sumo 1v2, Boxing 1v2 ([[Décisions]]). Déjà couverts, donc pas reproposés : attaquer seul un lit défendu par deux (Bed Break Simulator 1v2, Invis practice 1v2) et le clutch sans lit contre deux (Clutch scenario 1v2).
 
 **Juggernaut** (proposé, en attente d'Abel). Un joueur seul affronte les deux autres, mais le rôle change en cours de jeu : celui qui fait tomber ou tue le seul devient le seul. On ne marque des points que quand on est le seul, avec le meilleur stuff. Les deux autres s'allient contre lui, puis se battent pour prendre sa place. Le premier à N points gagne.
+Abel, 29/11 : « c'est une bonne idée, mais concretement le mod, c'est quoi la map, le stuff etc ? ». Proposition concrète qui lui a été faite, rien n'est codé :
+- **Map** : les maps du Block placement (BlockPlacement map 1, 2 et 4). Le Juggernaut part d'un côté et les deux autres de l'autre.
+- **Stuff** : le kit du Block placement pour tous. Le Juggernaut a en plus le meilleur stuff du Bed Fight 1v2 (`stuff-ameliore` : armure 2, épée en pierre) et son nom en rouge. Le recul est celui du serveur, aucune valeur nouvelle.
+- **Points** : comme le Block placement, mais seul le Juggernaut marque : +1 par coup, +10 quand un adversaire tombe dans le vide. Celui qui fait tomber ou tue le Juggernaut prend sa place ; si personne ne l'a touché, c'est un tirage entre les deux.
+- **Fin** : premier à 100 ; sinon, au bout de 10 minutes, le plus de points gagne.
+
+Valeurs de départ, **à confirmer avec Abel** : la map (Block placement ou Top Bridge), l'objectif et la durée.
 
 Voir aussi [[Boussole et menus]], [[Party, amis et messages]].
