@@ -157,6 +157,12 @@ class NetworkFeaturesTest {
         assertEquals(16, ShopMenu.slotOf(6));
         assertEquals(19, ShopMenu.slotOf(7));
         assertTrue(ProfileMenu.bar(0.5f).replaceAll("§.", "").length() == 10);
+        // Abel, 29/11: an empty row between the second row of items and the titles and daily reward
+        assertEquals(6, ProfileMenu.ROWS);
+        assertEquals(5, ProfileMenu.TITLES_SLOT / 9);
+        assertEquals(5, ProfileMenu.DAILY_SLOT / 9);
+        assertEquals(3, ProfileMenu.TITLES_SLOT % 9);
+        assertEquals(5, ProfileMenu.DAILY_SLOT % 9);
     }
 
     @Test

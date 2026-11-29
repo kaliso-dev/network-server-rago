@@ -140,9 +140,18 @@ final class ProfileMenu {
         return bar.toString();
     }
 
+    /**
+     * "My profile": the head on top, two rows of four, then an empty row (Abel, 29/11: « rajouter une
+     * ligne de vide entre la deuxieme ligne d'item et la derniere », to set the titles and the daily
+     * reward apart) and the titles and the daily reward in the bottom row.
+     */
+    static final int ROWS = 6;
+    static final int TITLES_SLOT = 48;
+    static final int DAILY_SLOT = 50;
+
     void open(Player player) {
         PlayerStats profile = profiles.of(player);
-        ClickMenu menu = new ClickMenu(5, "My profile");
+        ClickMenu menu = new ClickMenu(ROWS, "My profile");
         menu.set(4, ClickMenu.head(player.getName(), profiles.styledName(player.getUniqueId(), player.getName()),
                 summary(profile, player.getUniqueId())), null);
         menu.set(19, ClickMenu.item(Material.PAPER, ChatColor.GREEN + "Stats", "Wins, kills, streaks and ELO", "of every mode.",
@@ -182,13 +191,13 @@ final class ProfileMenu {
         Titles all = profiles.server().titles();
         if (titles != null && all.on()) {
             Titles.Title worn = all.worn(mine);
-            menu.set(39, ClickMenu.item(Material.GOLD_INGOT, 0, ChatColor.GOLD + "Titles", listOf(
+            menu.set(TITLES_SLOT, ClickMenu.item(Material.GOLD_INGOT, 0, ChatColor.GOLD + "Titles", listOf(
                     "A title for each mode, earned", "with wins: Sumo Gold III...", "", "Yours: " + (worn == null
                             ? ChatColor.DARK_GRAY + "none yet" : worn.text()), "",
                     Brand.ACCENT + "Click to see them")), (p, right) -> titles.open(p));
         }
         boolean ready = profiles.dailyReady(player.getUniqueId());
-        menu.set(41, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
+        menu.set(DAILY_SLOT, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
                 ready ? Brand.ACCENT + "Click to claim" : ChatColor.GRAY + "Claimed today, come back tomorrow"),
                 (p, right) -> {
                     // ready: the spin of the Daily Chest opens in place of the profile
