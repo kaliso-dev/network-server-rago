@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 9h54, personne connecté)
+## Dernière installation (29/11, 11h50, serveur arrêté)
+Commit `01225a5` (PR #72 et #73, modes à 3 joueurs) : le serveur était arrêté depuis 10h26 (demande d'Abel), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-01225a5\plugins\`, identique à l'original. Aucune map ne change. Les jars rago-bedwars, rago-lobby et rago-practice sont construits depuis `01225a5`. Le `config.yml` de RagoPractice était identique à celui de `f79dbc1` : il est remplacé par celui de `01225a5`. Ceux du lobby et de RagoBedwars sont mis à jour en appliquant le diff `f79dbc1..01225a5` (`patch`). Un bloc a été placé à la main dans chacun : le mode `top-bed-fight-1v2` (lobby) et un commentaire (RagoBedwars). Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
+
+## Installation de 9h54 (29/11, personne connecté)
 Commit `f79dbc1` (PR #71) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-f79dbc1\plugins\` et des deux `bedwars.yml` ; jars rago-bedwars et rago-lobby (arbre identique à celui de la tête `40be116`) ; `ffa_maps_patch.py` sur `C:\Users\rgabe\Rago\mondes` (spawns, plus d'`iles:`) et `ffa_lobby_texts.py` sur le `config.yml` du lobby, tous deux à relancer sans risque. Démarrage vérifié, aucune erreur. Laissé allumé.
 
 ## Installation de 2h19 (29/11, personne connecté)

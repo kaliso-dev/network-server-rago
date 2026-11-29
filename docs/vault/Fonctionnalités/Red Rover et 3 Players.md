@@ -23,7 +23,7 @@ Réglages communs dans `red-rover:` du `config.yml` de RagoPractice (RagoBedwars
 ## La catégorie 3 Players (plan 6.6)
 `trois-joueurs`, **dans la boussole seulement, sans PNJ** (choix du 21/11), sur la ligne du haut. Elle n'a pas de modes à elle : par `aussi:` elle montre Red Rover, Bed fight 1v2, Top BedFight 1v2, Block Placement 1v2, Block placement Rotation 2v2, Top Bridge Rotation 2v2, Bed Break Simulator 1v2, Invis practice 1v2 et Clutch scenario 1v2 (PR #72 et #73 pour les nouveaux) ([[Bed Wars]], [[Duels]]). Ces modes restent dans leur catégorie et y gardent leurs stats. Son nom, son slogan et sa description sont **à confirmer** (README de RagoLobby).
 
-## Modes « 2v2 à 3 » (29/11) : choix d'Abel, codés, pas encore installés
+## Modes « 2v2 à 3 » (29/11) : choix d'Abel, fusionnés et installés (pas encore essayés en jeu)
 Abel, 29/11 : « Les party a 3 joueurs ils veulent avoir du Fun a 3 mais surtout s'entrainer et pouvoir jouer dans des mods 2v2 a 3 [...] focus toi sur les mods les plus aimés (block placement bedfight, pvp, top fight) ». Sept modes lui ont été proposés. Sa réponse : « Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2. On oublie c'est 3 mods ». Pour **Juggernaut**, il a demandé une explication ; elle lui a été donnée. Il n'a pas encore dit s'il le veut ([[Questions ouvertes]]).
 
 **Idée commune : la rotation.** Dans un 1v2, le joueur seul n'est plus tiré au hasard : quand chacun des trois peut être seul (une party de 3, ou trois inconnus), **chacun est seul à son tour**, avec un classement individuel à la fin (top 3). Une party de 2 avec un inconnu fait une seule partie, et l'inconnu est seul. Le tirage est `LoneRotation.order` (game-model). Qui quitte une partie à manches la termine sur les points, et il perd.
