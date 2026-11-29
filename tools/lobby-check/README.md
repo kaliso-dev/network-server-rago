@@ -17,9 +17,9 @@ jouent comme des joueurs :
    l'éditeur. Le serveur de test n'a pas de clé d'API Hypixel : RagoDeux trouve l'émeraude et le
    coffre de l'import Hypixel en bas du livre, et l'émeraude comme `/hypixel import Notch` disent
    que l'import n'est pas en place, `/hypixel shop` que rien n'a été importé ;
-2. RagoUn ouvre le sélecteur d'un clic droit : Red Rover, Party, 3 Players et Ranked sur la
-   ligne du haut, une case entre chacun, les cinq autres catégories en dessous, Duels au centre
-   (ton choix du 22/11, 17h54) ; Red Rover ouvre ses modes, dont le bouton retour revient à la
+2. RagoUn ouvre le sélecteur d'un clic droit : Ranked, Double, Red Rover et 3 Players sur la
+   ligne du haut, côte à côte au centre, Practice, Bedwars Modes, Duels et Arenas en dessous, côte
+   à côte, Duels au centre, Fun Practice à part tout à droite (choix d'Abel du 29/11) ; Red Rover ouvre ses modes, dont le bouton retour revient à la
    boussole ; il clique sur Duels : ses jeux s'ouvrent, rien sur leur ligne du haut (le sumo montre
    « In queue: 0 ») ; il clique sur le duel sumo : sous le PNJ Duels, RagoDeux lit « 0 in queue » puis « 1 in queue » (plan 3.8) ;
    RagoDeux tape `/queue sumo` ;
@@ -249,8 +249,8 @@ entre deux bots n'est pas joué : l'ordre du classement avec des kills est véri
 unitaires (`BedwarsMapTest`).
 Puis deux parties de deux se défient (`tools/kb-control/bots/party-duel-bots.mjs`, ta demande du
 25/11) : RagoDuoUn mène RagoDuoDeux, RagoDuoTrois mène RagoDuoQuatre. `/duel` de RagoDuoDeux est
-refusé (seul le chef défie). RagoDuoUn ouvre la catégorie Party (`/play party`) : « Party Duels »
-dans sa dernière case ; le clic montre les parties du serveur, celle de RagoDuoTrois avec la tête
+refusé (seul le chef défie). RagoDuoUn ouvre la catégorie Double (`/play double`, tous les 2v2,
+à la place de Party depuis le 29/11), puis `/duel` montre les parties du serveur, celle de RagoDuoTrois avec la tête
 de son chef et ses deux joueurs ; le clic sur elle montre les modes des Duels pour deux parties de
 deux, Top Bridge 2v2 parmi eux, que des 2v2 ; le clic sur Top Bridge 2v2 envoie le défi, lu par les
 quatre (RagoDuoTrois avec [Accept] [Deny]) ; `/duel deny RagoDuoUn` le refuse. RagoDuoUn défie de
