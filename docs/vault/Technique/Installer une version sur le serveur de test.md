@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 13h00, serveur arrêté)
+## Dernière installation (29/11, 15h19, serveur arrêté proprement puis redémarré)
+Commit `4f93352` (PR #76, menus d'Abel) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, venu 5 s à 15h14), arrêt propre à 15h19 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-4f93352\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change (construit depuis `d86b7de`, dont `bukkit/` est identique à `4f93352` : la PR n'a ensuite changé que les robots de la CI) ; le `config.yml` du lobby reçoit le diff `c89a450..4f93352` (`patch`), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 15h20** (Abel veut le serveur allumé) : démarrage sans erreur.
+
+## Installation de 13h00 (29/11, serveur arrêté)
 Commit `c89a450` (PR #75, Juggernaut) : le serveur est toujours arrêté (demande d'Abel, 10h26), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-c89a450\plugins\`, identique à l'original. Aucune map ne change (Juggernaut joue sur les maps du Block placement). Les jars rago-lobby et rago-practice sont construits depuis `c89a450` ; celui de rago-bedwars ne change pas depuis `de429d0`. Les `config.yml` du lobby et de RagoPractice reçoivent le diff `de429d0..c89a450` (`patch`) ; celui de RagoBedwars ne change pas. Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Démarré le 29/11 à 13h01** à la demande d'Abel (« Lance le server une fois que tu as installé ») : prêt en 5 s, aucune erreur ; le lobby a 103 modes, `juggernaut` est servi par RagoPractice et `chase-1v2` par RagoBedwars.
 
 ## Installation de 12h34 (29/11, serveur arrêté)
