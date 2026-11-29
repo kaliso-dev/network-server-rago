@@ -717,8 +717,8 @@ signature, pas la couleur de tout :
   19h51, `boussole: haut:`) a six lignes, centrées, une case entre chaque objet : en haut Ranked,
   Party, Red Rover (le groupe, qui ouvre ses quatre modes, et son bouton retour revient à la
   boussole) et 3 Players ; au centre (troisième ligne) les catégories des PNJ du lobby : Practice,
-  RBW Modes avec un lit, Duels au milieu, Arenas (les modes sans file, FFA, Top Bridge FFA, Lobby
-  Fight FFA, Bridge fight, Block placement arena et Arena Free, où l'on entre tout de suite ; Lobby
+  RBW Modes avec un lit, Duels au milieu, Arenas (les modes sans file, FFA, Low Mid FFA Artemis
+  (29/11), Top Bridge FFA, Lobby Fight FFA, Block placement arena et Arena Free, où l'on entre tout de suite ; Lobby
   Fight 1v1 est dans Duels) et Fun Practice ; en bas « Popular now ». Un clic ouvre les jeux de celle qu'on choisit, avec « Back to the categories » en bas
   (9 catégories, 28 objets par catégorie au plus, un groupe comptant pour un). `boussole: haut:`
   prend des catégories ou des groupes (`groupes:`), 9 au plus, chacun une fois ; sans lui, la

@@ -25,6 +25,9 @@ modes:
   first-rush-full-duo: [Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc]
   top-bridge-ffa: [Invasion]
   ffa: [ArchwayFFA]
+  # Low Mid FFA Artemis (the owner's ask of 29/11): the FFA on the owner's Artemis for the free for
+  # all, without the top bridge
+  ffa-low-mid-artemis: [LowMidArtemisFFA]
   invis-practice-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   invis-practice-1v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   invis-practice-1v3: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -200,6 +203,7 @@ jeux:
   top-bridge-2v2: top-bridge
   top-bridge-ffa: ffa
   ffa: ffa
+  ffa-low-mid-artemis: ffa
   invis-practice-1v1: invis
   invis-practice-1v2: invis
   invis-practice-1v3: invis

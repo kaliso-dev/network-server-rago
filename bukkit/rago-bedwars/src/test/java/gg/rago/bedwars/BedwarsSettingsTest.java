@@ -79,7 +79,7 @@ class BedwarsSettingsTest {
         assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "top-bridge-1v1",
                 "top-bridge-2v2", "skyrise-1v1", "skyrise-2v2", "skyrise-resources-1v1", "skyrise-resources-2v2",
                 "first-rush", "first-rush-duo", "first-rush-full", "first-rush-full-duo", "top-bridge-ffa", "ffa",
-                "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
+                "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "block-method-1v1", "top-bed-fight-1v1",
                 "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -158,6 +158,10 @@ class BedwarsSettingsTest {
                 "not a mode of its own any more: its sizes are (it holds their kit in the lobby)");
         assertEquals(BedwarsSettings.Kind.FAST_SHOP, settings.kind("shop-practice"));
         assertEquals(Arrays.asList("ArchwayFFA"), settings.mapsOf("ffa"), "the owner's Archway FFA only: no map to choose");
+        // Low Mid FFA Artemis (the owner's ask of 29/11): the same FFA on the owner's Artemis for it
+        assertEquals(BedwarsSettings.Kind.FFA, settings.kind("ffa-low-mid-artemis"));
+        assertEquals(Arrays.asList("LowMidArtemisFFA"), settings.mapsOf("ffa-low-mid-artemis"), "its map only");
+        assertFalse(settings.topBridge("ffa-low-mid-artemis"), "no top bridge");
         // FFA Archway (the owner's choice of 23/11): the FFA of a party alone, on the FFA's map, 30 minutes
         assertEquals(BedwarsSettings.Kind.FFA, settings.kind("ffa-archway-partie"));
         assertEquals(settings.mapsOf("ffa"), settings.mapsOf("ffa-archway-partie"), "the map of the FFA");

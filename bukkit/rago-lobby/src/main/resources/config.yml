@@ -106,10 +106,11 @@ categories:
     slogan: "&cJump in &7and &cfight now"
     description:
       - "No queue, come and go when you"
-      - "like: the FFA, Top Bridge FFA,"
-      - "Lobby Fight FFA, block placement"
-      - "arena and Arena Free. Someone to"
-      - "fight at once."
+      - "like: the FFA, Low Mid FFA"
+      - "Artemis, Top Bridge FFA, Lobby"
+      - "Fight FFA, block placement arena"
+      - "and Arena Free. Someone to fight"
+      - "at once."
   # FUN PRACTICE (plan 6.1): the fun modes, one after the other
   fun:
     nom: "&d&lFun Practice"
@@ -1676,6 +1677,25 @@ modes:
       - "at random; come and go when"
       - "you like. A kill heals you and"
       - "gives your whole kit back."
+  # Low Mid FFA Artemis (the owner's ask of 29/11: « le meme mod que FFA Archway mais sur une
+  # differente map et sans top bridge »): the FFA above, its kit as each player arranged it
+  # (kit-de: ffa), its armour, damage and rules, on Low Mid FFA Artemis (the owner's Artemis with
+  # bridges of wool between its islands): spawn low, mid or at random, no top bridge
+  ffa-low-mid-artemis:
+    nom: "&cLow Mid FFA Artemis"
+    categorie: arenes
+    icone: STONE_SWORD
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: ffa
+    description:
+      - "Free for all on Low Mid FFA"
+      - "Artemis, in diamond armour:"
+      - "spawn low, mid or at random;"
+      - "come and go when you like. A"
+      - "kill heals you and gives your"
+      - "whole kit back."
   lobby-fight-ffa:
     nom: "&cLobby Fight FFA"
     categorie: arenes
