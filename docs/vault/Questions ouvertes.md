@@ -35,6 +35,7 @@ Pas sur la page (les fils lancés par Abel n'y ont pas accès) : à poser à Abe
 - Fireball Fight en toutes tailles (PR #63) : réponses d'Abel (28/11 dans la nuit) : une party de 3 au 2v2 joue le 1v1v1 (fait, PR #64, aussi depuis le 3v3) ; 3v3 gardé ; 1v1v1 de party sans stats : oui. Reste (**À VÉRIFIER** avec Abel) : pas de 2v2v2 ; une party de 5 dans le 3v3 joue à 3 contre 2.
 - Bridge fight retiré des Duels le 29/11 (PR #65) ; le Ranked Bridge Fight 1v1 aussi ? Réponse d'Abel : « Oui enleve le aussi » : fait (PR #66).
 - Low Mid FFA Artemis (PR #67) : où sont **Low** et **Mid** sur la map ? Placés pour l'instant au sol du milieu (y 76) et sur la croix surélevée du centre (y 79), d'après la forme de la map : **À VÉRIFIER** avec Abel (les points sont les `apparitions:` du `bedwars.yml` de `LowMidArtemisFFA`, sur le serveur).
+- Icônes du 29/11 (PR #69) : FFA Ranked Bedwars passe à l'épée en diamant ; **FFA Archway** (privé) et **Low Mid FFA Artemis**, le même jeu, gardent l'épée en pierre (pas dans la liste d'Abel) : les passer aussi en diamant ? **À VÉRIFIER** avec Abel.
 - Block Method 1v1 : Abel expliquera les « mouvements précis » de RagoBot (28/11 dans la nuit : « ca ne va pas ») ; il construit les Pattern lui-même.
 - Block Pattern Practice (PR #58, installé le 28/11) : les formes des 10 techniques et le trajet du bot sont lus dans la vidéo, **à régler avec Abel en jeu**.
 

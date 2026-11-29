@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 1h41, personne connecté)
+## Dernière installation (29/11, 2h19, personne connecté)
+Commit `339416a` (PR #69) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-339416a\plugins\` ; jar rago-lobby (arbre identique à celui de la tête `0500b89`) ; `config.yml` du lobby par script (`icons_patch.py`, à relancer sans risque) : les 8 icônes, `icone-brillante: true` à Block in, « Fight now » en épée en diamant. Démarrage vérifié, aucune erreur. Laissé allumé.
+
+## Installation de 1h41 (29/11, personne connecté)
 Commit `a9d9816` (PR #67) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-a9d9816\plugins\` ; jars rago-lobby et rago-bedwars (arbre identique à celui de la tête `e835e4f`) ; configs par script (`install_configs_29c.py`, à relancer sans risque) : mode `ffa-low-mid-artemis` dans le lobby (Arenas) et dans RagoBedwars (map `LowMidArtemisFFA`, sorte `ffa`), texte des Arenas ; nouveau monde `Rago\mondes\LowMidArtemisFFA` (level.dat, region, `bedwars.yml` vérifié par `BedwarsMap.fromYaml`). Démarrage vérifié, aucune erreur. Laissé allumé.
 
 ## Installation de 0h56 (29/11, personne connecté)
