@@ -341,18 +341,67 @@ final class ModeMenu {
 
     /** The slot of the n-th of {@code count} items of "Popular now", centred in its row of the compass (0 to 8). */
     static int popularSlot(int index, int count) {
-        return categorySlot(index, count) - 9;
+        return rowColumn(index, count);
     }
 
     /**
-     * The column (0 to 8) of the n-th of {@code count} in a row of the compass, centred: one slot
-     * apart up to five (the owner's ask of 22/11, "plus clair"), side by side beyond.
+     * The column (0 to 8) of the n-th of {@code count} in a row of the compass: side by side, in
+     * the centre (Abel, 29/11: « centre et réunit les item au centre »).
      */
-    static int compassColumn(int index, int count) {
-        if (2 * count - 1 <= 9) {
-            return (9 - (2 * count - 1)) / 2 + 2 * index;
+    static int rowColumn(int index, int count) {
+        return (9 - Math.min(9, count)) / 2 + index;
+    }
+
+    /**
+     * The columns (0 to 8) of a row of {@code count} categories whose last {@code right} stay apart
+     * at its right end (boussole.a-droite, Fun Practice: Abel, 29/11, « fun practice laisse le
+     * écarté a droite »): the others side by side in the centre, a free column at least between.
+     * Too many for the free column: all side by side in the centre.
+     */
+    static int[] middleColumns(int count, int right) {
+        int[] columns = new int[count];
+        int main = count - right;
+        if (right <= 0 || main + 1 + right > 9) {
+            for (int i = 0; i < count; i++) {
+                columns[i] = rowColumn(i, count);
+            }
+            return columns;
         }
-        return (9 - count) / 2 + index;
+        int start = Math.min((9 - main) / 2, 9 - right - 1 - main);
+        for (int i = 0; i < main; i++) {
+            columns[i] = start + i;
+        }
+        for (int i = 0; i < right; i++) {
+            columns[main + i] = 9 - right + i;
+        }
+        return columns;
+    }
+
+    /** How many of these ids are in {@code right}. */
+    static int countIn(List<String> ids, List<String> right) {
+        int count = 0;
+        for (String id : ids) {
+            if (right.contains(id)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** These ids, those of {@code right} last, in its order (boussole.a-droite). */
+    static List<String> rightLast(List<String> ids, List<String> right) {
+        List<String> ordered = new ArrayList<>();
+        for (String id : ids) {
+            if (!right.contains(id)) {
+                ordered.add(id);
+            }
+        }
+        for (String id : right) {
+            if (ids.contains(id)) {
+                ordered.add(id);
+            }
+        }
+        return ordered;
     }
 
     /** The back button: middle of the bottom row. */
@@ -682,21 +731,30 @@ final class ModeMenu {
             Holder holder = (Holder) inventory.getHolder();
             java.util.Arrays.fill(holder.links, null);
             List<String> top = settings.compassTop();
-            List<ModeCategory> middle = new ArrayList<>();
+            List<String> middleIds = new ArrayList<>();
             for (ModeCategory category : settings.categories()) {
                 if (!top.contains(category.id())) {
-                    middle.add(category);
+                    middleIds.add(category.id());
                 }
             }
+            // side by side in the centre, Fun Practice apart on the right (Abel, 29/11)
+            List<String> right = settings.compassRight();
+            middleIds = rightLast(middleIds, right);
+            List<ModeCategory> middle = new ArrayList<>();
+            for (String id : middleIds) {
+                middle.add(settings.category(id));
+            }
+            int[] columns = middleColumns(middle.size(), countIn(middleIds, right));
             for (int i = 0; i < top.size(); i++) {
                 ModeCategory category = settings.category(top.get(i));
-                int slot = compassColumn(i, top.size());
+                int slot = rowColumn(i, top.size());
                 inventory.setItem(slot, category != null ? categoryIcon(category, current, viewer)
                         : icon(settings.group(top.get(i)), current, viewer));
                 holder.links[slot] = top.get(i);
             }
             for (int i = 0; i < middle.size(); i++) {
-                int slot = top.isEmpty() ? categorySlot(i, middle.size()) : 9 * CENTRE_ROW + compassColumn(i, middle.size());
+                int slot = top.isEmpty() && right.isEmpty() ? categorySlot(i, middle.size())
+                        : 9 * (top.isEmpty() ? 1 : CENTRE_ROW) + columns[i];
                 inventory.setItem(slot, categoryIcon(middle.get(i), current, viewer));
                 holder.links[slot] = middle.get(i).id();
             }

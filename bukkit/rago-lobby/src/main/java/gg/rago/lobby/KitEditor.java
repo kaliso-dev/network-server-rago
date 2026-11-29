@@ -193,10 +193,14 @@ final class KitEditor implements Listener {
 
     /**
      * The slot of the n-th of {@code count} kits of a view: seven a row under an empty row, as in
-     * the menus of the compass, up to {@link #FRAMED_KITS}; nine a row from the top beyond.
+     * the menus of the compass, up to {@link #FRAMED_KITS}; nine a row from the top beyond. Each row
+     * in the centre (Abel, 29/11: « les item ne sont pas centré »): a row not full too.
      */
     static int kitSlot(int index, int count) {
-        return count <= FRAMED_KITS ? ModeMenu.slotOf(index) : index;
+        int perRow = count <= FRAMED_KITS ? 7 : 9;
+        int row = index / perRow;
+        int inRow = Math.min(perRow, count - row * perRow);
+        return (count <= FRAMED_KITS ? 1 + row : row) * 9 + (9 - inRow) / 2 + index % perRow;
     }
 
     /** The rows of the chest of {@code count} kits (at most {@link #MAX_KITS}), its bottom row included. */
@@ -276,12 +280,17 @@ final class KitEditor implements Listener {
         Holder holder = new Holder(null, view, links);
         Inventory inventory;
         if (view == null) {
-            // as the middle row of the compass: one slot apart, centred, in the order of the selector
-            List<String> shown = categories(ids, categoryOf, order);
+            // as the middle row of the compass: side by side in the centre, in the order of the
+            // selector, Fun Practice apart on the right (boussole.a-droite, Abel 29/11)
+            List<String> shown = ModeMenu.rightLast(categories(ids, categoryOf, order), settings.compassRight());
+            if (shown.size() > 9) {
+                shown = shown.subList(0, 9);
+            }
+            int[] columns = ModeMenu.middleColumns(shown.size(), ModeMenu.countIn(shown, settings.compassRight()));
             inventory = Bukkit.createInventory(holder, CATEGORIES_SIZE, TITLE);
-            for (int i = 0; i < shown.size() && i < 9; i++) {
+            for (int i = 0; i < shown.size(); i++) {
                 String id = shown.get(i);
-                int slot = 9 + ModeMenu.compassColumn(i, Math.min(9, shown.size()));
+                int slot = 9 + columns[i];
                 links.put(slot, id);
                 inventory.setItem(slot, categoryItem(OTHER.equals(id) ? null : settings.category(id),
                         kitsOf(id, ids, categoryOf, nameOf, order).size()));

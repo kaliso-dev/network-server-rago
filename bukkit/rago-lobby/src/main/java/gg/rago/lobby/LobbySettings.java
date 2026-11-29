@@ -32,6 +32,8 @@ final class LobbySettings {
     /** The menu of the first arrival ({@link FirstJoinMenu}): empty for none. */
     private List<FirstChoice> firstChoices = Collections.emptyList();
     private List<String> compassTop = Collections.emptyList();
+    /** The categories apart on the right of the middle row of the compass (boussole.a-droite), in order. */
+    private List<String> compassRight = Collections.emptyList();
     /** The billboards of the lobby ({@link Billboards}): none without panneaux:. */
     private List<Billboard> billboards = Collections.emptyList();
     /** The texts of the lobby ({@link LobbyText}): none without textes:. */
@@ -141,6 +143,7 @@ final class LobbySettings {
         }
         List<ModeCategory> groups = readGroups(config.getConfigurationSection("groupes"));
         List<String> compassTop = readCompassTop(config.getConfigurationSection("boussole"), categories, groups);
+        List<String> compassRight = readCompassRight(config.getConfigurationSection("boussole"), categories, compassTop);
         Map<String, Integer> perCategory = new HashMap<>();
         Map<String, String> groupCategory = new HashMap<>();
         java.util.Set<String> groupsSeen = new java.util.HashSet<>();
@@ -224,6 +227,7 @@ final class LobbySettings {
             settings.welcome = config.getBoolean("accueil", true);
             settings.firstChoices = Collections.unmodifiableList(firstChoices);
             settings.compassTop = Collections.unmodifiableList(compassTop);
+            settings.compassRight = Collections.unmodifiableList(compassRight);
             settings.billboards = billboards;
             settings.texts = Collections.unmodifiableList(texts);
             settings.bots = bots;
@@ -777,7 +781,8 @@ final class LobbySettings {
             categories.add(new ModeCategory(id, colour(category.getString("nom", id)),
                     icon(where, category.getString("icone", "CHEST")), description(category),
                     slogan == null || slogan.trim().isEmpty() ? null : colour(slogan), also, party)
-                    .withIconData(iconData(where, category.getString("icone", "CHEST"))));
+                    .withIconData(iconData(where, category.getString("icone", "CHEST")))
+                    .withStats(category.getBoolean("stats", true)));
         }
         return categories;
     }
@@ -1050,6 +1055,48 @@ final class LobbySettings {
         return compassTop;
     }
 
+    /**
+     * boussole.a-droite: the categories apart at the right end of the middle row of the compass (and
+     * of the first chest of the kit editor), the others side by side in the centre; empty: none.
+     */
+    List<String> compassRight() {
+        return compassRight;
+    }
+
+    /**
+     * boussole.a-droite: ids of categories of the middle row (not in haut:), each once, with a free
+     * column between them and the others; empty without it.
+     */
+    static List<String> readCompassRight(ConfigurationSection compass, List<ModeCategory> categories, List<String> top) {
+        List<String> right = new ArrayList<>();
+        if (compass == null) {
+            return right;
+        }
+        List<String> middle = new ArrayList<>();
+        for (ModeCategory category : categories) {
+            if (!top.contains(category.id())) {
+                middle.add(category.id());
+            }
+        }
+        for (String id : compass.getStringList("a-droite")) {
+            if (top.contains(id)) {
+                throw new IllegalArgumentException("boussole.a-droite: \"" + id + "\" is in the top row (haut:)");
+            }
+            if (!middle.contains(id)) {
+                throw new IllegalArgumentException("boussole.a-droite: \"" + id + "\" is not a category (categories:)");
+            }
+            if (right.contains(id)) {
+                throw new IllegalArgumentException("boussole.a-droite: \"" + id + "\" twice");
+            }
+            right.add(id);
+        }
+        if (!right.isEmpty() && middle.size() + 1 > 9) {
+            throw new IllegalArgumentException("boussole.a-droite: " + middle.size() + " categories in the middle row, no free"
+                    + " column left between them (8 at most)");
+        }
+        return right;
+    }
+
     /** boussole.haut: ids of categories or groups, each once, a row of 9 at most; empty without it. */
     static List<String> readCompassTop(ConfigurationSection compass, List<ModeCategory> categories, List<ModeCategory> groups) {
         List<String> top = new ArrayList<>();
@@ -1233,6 +1280,24 @@ final class LobbySettings {
     /** The modes in the order of config.yml, which is the order of the selector. */
     List<ModeDisplay> modes() {
         return modes;
+    }
+
+    /**
+     * The modes out of the stats: those of a category with stats: false (FUN PRACTICE, Abel 29/11).
+     * They count in no total: the leaderboards, the head of the stats.
+     */
+    java.util.Set<String> outOfStats() {
+        java.util.Set<String> out = new java.util.HashSet<>();
+        for (ModeCategory category : categories) {
+            if (!category.stats()) {
+                for (ModeDisplay display : modes) {
+                    if (category.id().equals(display.category())) {
+                        out.add(display.mode().id());
+                    }
+                }
+            }
+        }
+        return out;
     }
 
     /** The categories in the order of config.yml; empty when the selector shows every mode at once. */

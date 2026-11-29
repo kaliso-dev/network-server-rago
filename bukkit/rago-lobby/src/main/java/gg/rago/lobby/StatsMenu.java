@@ -114,7 +114,8 @@ final class StatsMenu {
 
     /**
      * The categories with a button: those with modes of their own. One of the modes of others only
-     * (aussi:, as 3 Players) has none, their stats are in their own categories.
+     * (aussi:, as 3 Players) has none, their stats are in their own categories. One out of the
+     * stats (stats: false, FUN PRACTICE) has none either, and its modes are not in "Other modes".
      */
     static List<ModeCategory> withModes(List<ModeCategory> categories, List<ModeDisplay> modes) {
         List<String> ids = new ArrayList<>();
@@ -123,7 +124,7 @@ final class StatsMenu {
         }
         List<ModeCategory> shown = new ArrayList<>();
         for (ModeCategory category : categories) {
-            if (!modesOf(modes, category.id(), ids).isEmpty()) {
+            if (category.stats() && !modesOf(modes, category.id(), ids).isEmpty()) {
                 shown.add(category);
             }
         }

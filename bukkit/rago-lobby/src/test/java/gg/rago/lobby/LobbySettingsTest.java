@@ -234,10 +234,12 @@ class LobbySettingsTest {
         assertEquals("fun", settings.categories().get(4).id(), "FUN PRACTICE (plan 6.1), after the arenas");
         assertEquals("§d§lFun Practice", settings.categories().get(4).name());
         assertEquals("trois-joueurs", settings.categories().get(5).id(), "3 Players (plan 6.6): in the compass only");
-        // plan 3.7: the Solo categories, then Party and Ranked, side by side in the top row of the compass
-        assertEquals("party", settings.categories().get(6).id(), "Party, after the Solo categories");
-        assertEquals("§9§lParty", settings.categories().get(6).name());
-        assertTrue(settings.categories().get(6).party(), "the category of the parties");
+        // plan 3.7: the Solo categories, then Double (in place of Party: Abel, 29/11) and Ranked, in the top row
+        assertEquals("double", settings.categories().get(6).id(), "Double, after the Solo categories");
+        assertEquals("§9§lDouble", settings.categories().get(6).name());
+        assertFalse(settings.categories().get(6).party(), "no more category of the parties: a party queues from any menu");
+        assertFalse(settings.categories().get(4).stats(), "FUN PRACTICE out of the stats (Abel, 29/11)");
+        assertTrue(settings.categories().get(2).stats(), "the Duels in the stats");
         assertEquals("classe", settings.categories().get(7).id(), "Ranked, last");
         assertEquals("§6§lRanked", settings.categories().get(7).name());
         assertFalse(settings.categories().get(7).party());
@@ -429,10 +431,12 @@ class LobbySettingsTest {
     }
 
     @Test
-    void theCompassPutsRankedPartyRedRoverAndThreePlayersOnTop() throws Exception {
-        // the owner's ask of 22/11 (19h51): Ranked, Party, Red Rover (a group) and 3 Players on top
+    void theCompassPutsRankedDoubleRedRoverAndThreePlayersOnTop() throws Exception {
+        // the owner's ask of 22/11 (19h51): Ranked, Party, Red Rover (a group) and 3 Players on top; Double in
+        // place of Party (Abel, 29/11), Fun Practice apart on the right of the middle row
         LobbySettings settings = LobbySettings.load(bundledConfig());
-        assertEquals(Arrays.asList("classe", "party", "red-rover", "trois-joueurs"), settings.compassTop());
+        assertEquals(Arrays.asList("classe", "double", "red-rover", "trois-joueurs"), settings.compassTop());
+        assertEquals(Collections.singletonList("fun"), settings.compassRight());
         assertNotNull(settings.group("red-rover"), "Red Rover is a group, which the top row opens");
         assertNull(settings.category("red-rover"));
         List<String> middle = new ArrayList<>();
@@ -448,14 +452,27 @@ class LobbySettingsTest {
         assertEquals(Collections.emptyList(), LobbySettings.load(without).compassTop(), "without boussole: the compass as before");
         YamlConfiguration other = bundledConfig();
         other.set("boussole.haut", Arrays.asList("red-rover", "fun"));
+        other.set("boussole.a-droite", null);
         assertEquals(Arrays.asList("red-rover", "fun"), LobbySettings.load(other).compassTop(), "a group, then a category");
         for (Object[] wrong : new Object[][] {{Arrays.asList("nope"), "boussole.haut: \"nope\" is neither"},
-                {Arrays.asList("party", "party"), "boussole.haut: \"party\" twice"}}) {
+                {Arrays.asList("double", "double"), "boussole.haut: \"double\" twice"}}) {
             YamlConfiguration yaml = bundledConfig();
             yaml.set("boussole.haut", wrong[0]);
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> LobbySettings.load(yaml));
             assertTrue(error.getMessage().startsWith((String) wrong[1]), error.getMessage());
         }
+        for (Object[] wrong : new Object[][] {{Arrays.asList("classe"), "boussole.a-droite: \"classe\" is in the top row"},
+                {Arrays.asList("red-rover"), "boussole.a-droite: \"red-rover\" is in the top row"},
+                {Arrays.asList("nope"), "boussole.a-droite: \"nope\" is not a category"},
+                {Arrays.asList("fun", "fun"), "boussole.a-droite: \"fun\" twice"}}) {
+            YamlConfiguration yaml = bundledConfig();
+            yaml.set("boussole.a-droite", wrong[0]);
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> LobbySettings.load(yaml));
+            assertTrue(error.getMessage().startsWith((String) wrong[1]), error.getMessage());
+        }
+        YamlConfiguration none = bundledConfig();
+        none.set("boussole.a-droite", null);
+        assertEquals(Collections.emptyList(), LobbySettings.load(none).compassRight(), "without a-droite: none apart");
     }
 
     @Test
@@ -795,10 +812,36 @@ class LobbySettingsTest {
     }
 
     @Test
+    void doubleShowsEveryGameIn2v2() throws Exception {
+        // Abel, 29/11: « cree la categorie Double et tu mes tout les mod de jeux mais en double »
+        LobbySettings settings = LobbySettings.load(bundledConfig());
+        ModeCategory doubles = settings.category("double");
+        assertEquals(doubles.also().size(), settings.modesIn("double").size(), "no modes of its own: those of the other"
+                + " categories (aussi:)");
+        for (ModeDisplay display : settings.modesIn("double")) {
+            assertFalse("double".equals(display.category()), display.mode().id() + ": still in its own category");
+        }
+        assertEquals(Arrays.asList("ranked-2v2", "skyrise-2v2", "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo",
+                "attack-defense-2v2", "bed-fight-2v2", "top-bridge-2v2", "block-fight-2v2", "fireball-knockback-2v2", "ctf-bridge-2v2",
+                "ctf-castle-2v2", "bedwars-2012-2v2"), doubles.also());
+        for (ModeDisplay display : settings.modes()) {
+            String id = display.mode().id();
+            boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;
+            if (twoByTwo && !display.hidden() && !id.contains("rotation")) {
+                assertTrue(doubles.also().contains(id), id + ": a 2v2 of the selector, in Double");
+            }
+            if (doubles.also().contains(id)) {
+                assertTrue(twoByTwo && !display.hidden(), id + ": two teams of two, shown");
+            }
+        }
+        for (ModeCategory category : settings.categories()) {
+            assertFalse(category.party(), category.id() + ": no more category of the parties");
+        }
+    }
+
+    @Test
     void partyShowsWhatAPartyPlaysAgainstItself() throws Exception {
         LobbySettings settings = LobbySettings.load(bundledConfig());
-        assertTrue(settings.category("party").party());
-        assertTrue(settings.modesIn("party").isEmpty(), "no modes of its own");
         GameMode bedFight = settings.catalog().get("bed-fight-1v1");
         assertTrue(ModeMenu.fitsParty(bedFight, 2), "two players fill a 1v1: a private game");
         assertFalse(ModeMenu.fitsParty(bedFight, 3));

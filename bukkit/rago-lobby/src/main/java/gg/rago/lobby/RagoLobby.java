@@ -273,6 +273,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         stats.book().setBoost(id -> names.xpBoost(id) * boosters.multiplier(id));
         // RagoBot has no stats of its own: its games count for the players against it
         stats.book().setCounted(id -> !RagoBots.isBot(id));
+        // FUN PRACTICE out of the totals: the leaderboards, the head of the stats (Abel, 29/11)
+        java.util.Set<String> outOfStats = settings.outOfStats();
+        stats.book().setInTotals(mode -> !outOfStats.contains(mode));
         queues.setPriorities(names::queuePriority);
         stats.setCoinBoost(boosters::coinMultiplier);
         stats.setPrestiges(this::prestige);

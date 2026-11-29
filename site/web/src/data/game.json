@@ -178,6 +178,44 @@
       ]
     },
     {
+      "id": "double",
+      "name": "Double",
+      "colour": "#5555FF",
+      "icon": "LEASH",
+      "slogan": [
+        {
+          "text": "Every game ",
+          "colour": "#5555FF"
+        },
+        {
+          "text": "in ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "2v2",
+          "colour": "#5555FF"
+        }
+      ],
+      "description": "Every game two against two: Bedwars, Bed fight, Top Bridge, Block placement, Fireball Fight, Capture the Flag...",
+      "skin": null,
+      "modes": 13,
+      "also": [
+        "ranked-2v2",
+        "skyrise-2v2",
+        "skyrise-resources-2v2",
+        "first-rush-duo",
+        "first-rush-full-duo",
+        "attack-defense-2v2",
+        "bed-fight-2v2",
+        "top-bridge-2v2",
+        "block-fight-2v2",
+        "fireball-knockback-2v2",
+        "ctf-bridge-2v2",
+        "ctf-castle-2v2",
+        "bedwars-2012-2v2"
+      ]
+    },
+    {
       "id": "classe",
       "name": "Ranked",
       "colour": "#FFAA00",
