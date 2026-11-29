@@ -17,7 +17,7 @@ final class LobbyNpc {
         STATS,
         /** A wall of leaderboards. */
         LEADERBOARDS,
-        /** The Shop: opens the store menu; the line under its name is its own (the starter pack). */
+        /** The Shop: opens the Rago Shop, as the emerald does; the line under its name is its own. */
         SHOP,
         /**
          * The leaderboard selector (plan 3.1): opens the menu of its stats; the stat chosen shows on

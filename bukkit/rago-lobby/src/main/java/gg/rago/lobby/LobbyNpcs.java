@@ -52,8 +52,8 @@ final class LobbyNpcs implements Listener {
     private final FakeEntities fakes;
     private final StatsDisplays displays;
 
-    /** Opens the store menu (the Shop NPC). */
-    private java.util.function.Consumer<Player> store;
+    /** Opens the Rago Shop (the Shop NPC), as the emerald of the hotbar does. */
+    private java.util.function.Consumer<Player> shop;
     /** The signed skin of a name of skin.yml, or null for Steve. */
     private java.util.function.Function<String, Skin> skins = id -> null;
     /** The skin of a Minecraft account (skin-joueur:), or null for Steve. */
@@ -79,8 +79,8 @@ final class LobbyNpcs implements Listener {
         this.displays = displays;
     }
 
-    void setStore(java.util.function.Consumer<Player> store) {
-        this.store = store;
+    void setShop(java.util.function.Consumer<Player> shop) {
+        this.shop = shop;
     }
 
     void setSkins(java.util.function.Function<String, Skin> skins) {
@@ -393,8 +393,8 @@ final class LobbyNpcs implements Listener {
             return;
         }
         if (npc.kind() == LobbyNpc.Kind.SHOP) {
-            if (store != null) {
-                store.accept(player);
+            if (shop != null) {
+                shop.accept(player);
             }
             return;
         }

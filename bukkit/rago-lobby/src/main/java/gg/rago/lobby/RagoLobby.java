@@ -100,7 +100,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private ServerSettings server;
     private Profiles profiles;
     private ShopMenu shop;
-    /** The Shop NPC's menu: everything sold, the starter pack first (/pack). */
+    /** The store: everything sold, the starter pack first (/pack, the chest of the shop). */
     private StoreMenu store;
     private StyleMenu styleMenu;
     private LevelMenu levelMenu;
@@ -338,7 +338,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         store = new StoreMenu(profiles, stats.book(), shop, styleMenu, boosters);
         shop.setStore(store::open);
         npcs = new LobbyNpcs(settings, state, points, queues, menu, fakes, statsDisplays);
-        npcs.setStore(store::open);
+        // the Shop NPC opens the Rago Shop, as the emerald does (Abel, 29/11: « Le PNJ shop doit
+        // afficher le Menu Shop comme dans L'emerald »); the starter pack is its chest, and /pack
+        npcs.setShop(shop::open);
         // -Drago.mineskin.api=... points the signing elsewhere (a test server); MineSkin else.
         npcSkins = new NpcSkins(this, System.getProperty("rago.mineskin.api", MineSkin.API), settings.mineskinKey(), this::write);
         List<String> skinIds = new ArrayList<>();
