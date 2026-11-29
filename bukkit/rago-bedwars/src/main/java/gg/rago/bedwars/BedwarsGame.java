@@ -928,6 +928,11 @@ class BedwarsGame {
         return true;
     }
 
+    /** True if the player can use this item now (eat, drink, throw, shoot it): {@link #itemsUsable()} unless a game says more. */
+    boolean itemUsable(ItemStack item) {
+        return itemsUsable();
+    }
+
     /**
      * The kit of the mode as the player arranged it in the lobby's kit editor, ready to play: the
      * wool in the team's colour, the swords, tools and shears unbreakable. Null if the mode has none.

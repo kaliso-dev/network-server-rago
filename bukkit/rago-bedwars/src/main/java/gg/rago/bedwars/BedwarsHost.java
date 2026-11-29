@@ -354,6 +354,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new TopBedFightGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT_1V2:
                 return new TopBedFightLoneGame(plugin, this, instance, mode.id(), name, sides);
+            case CHASE:
+                return new ChaseGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BRIDGE_ROTATION:
                 return new TopBridgeRotationGame(plugin, this, instance, mode.id(), name, sides,
                         plugin.settings().topBridgePairRounds());
@@ -1508,9 +1510,9 @@ final class BedwarsHost implements MatchHost, Listener {
             event.setCancelled(true);
             return;
         }
-        if (!game.itemsUsable() && event.getItem() != null
+        if (event.getItem() != null && !game.itemUsable(event.getItem())
                 && (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) {
-            // the shop practice: the items bought are only shown
+            // the shop practice: the items bought are only shown; Chase: nothing thrown in the first second
             event.setCancelled(true);
             return;
         }

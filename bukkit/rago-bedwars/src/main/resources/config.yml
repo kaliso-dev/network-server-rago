@@ -46,6 +46,8 @@ modes:
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
+  # Chase (Abel, 29/11): the Bed Wars maps of eight teams (doubles)
+  chase-1v2: [Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc]
   lobby-fight-1v1: [ArchwayFFA]
   lobby-fight-ffa: [ArchwayFFA]
   bed-break-simulator-1v1: [Archway, Invasion]
@@ -174,6 +176,9 @@ modes:
 #   top-bed-fight-1v2  Top BedFight 1v2 (Abel, 29/11): on the bridge of Top Bed Fight, the player
 #              alone in its middle, the two others at its two ends, one at each; rounds of one life,
 #              each player alone in turn with the better stuff of stuff-ameliore: rotation-1v2
+#   chase      Chase (Abel, 29/11): on a Bed Wars map, one alone runs from the two others, one life
+#              each, no bed, no forge nor shop; the one alone starts a few blocks ahead and wins the
+#              round by killing both or by staying alive to its end; each player alone in turn: chase
 #   red-rover-top-bed-fight  Red Rover Top BedFight (Abel, 29/11): Red Rover Top Bridge, each 1v1
 #              played as Top Bed Fight on the bridge of its map (points-par-1v1-top-bed-fight in
 #              red-rover of RagoPractice: the rounds that win a 1v1)
@@ -238,6 +243,7 @@ jeux:
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
+  chase-1v2: chase
   lobby-fight-1v1: lobby-fight
   lobby-fight-ffa: lobby-fight-ffa
   bed-break-simulator-1v1: bed-break
@@ -352,6 +358,29 @@ rotation-1v2:
 # with Abel.
 rotation-2v2:
   manches-top-bridge: 6
+
+# Chase (Abel, 29/11): one alone (in diamond armour) runs from the two others (in iron), all three
+# with one life, no bed; the two start on the spawn of a base of the map, drawn each round, and the
+# one alone avance blocks in front of them (0 to 20). The one alone wins the round by killing both,
+# or by staying alive secondes (30 to 1800; Abel: 3 minutes, then the one alone wins); the two, by
+# killing them. In the first objets-bloques-secondes of a round (0 to 10) nothing is thrown, eaten
+# nor drunk (the blocks and the sword do). manches, points-seul and points-duo as in rotation-1v2
+# (3 rounds = each one alone once). armure-seul and armure-duo: 0 leather, 1 chainmail, 2 iron,
+# 3 diamond; protection (0 to 4) on everyone's armour, tranchant (0 to 5, Sharpness) on the
+# swords. objets: the items of everyone, "id" or "id amount" of the shop (Abel: shears, no pickaxe
+# nor axe). Starting values, to set in game with Abel.
+chase:
+  manches: 3
+  points-seul: 2
+  points-duo: 1
+  secondes: 180
+  avance: 5
+  objets-bloques-secondes: 1
+  armure-seul: 3
+  armure-duo: 2
+  protection: 4
+  tranchant: 1
+  objets: [iron_sword, shears, wool 64, wool 64, fireball 3, golden_apple 2, jump, ender_pearl]
 
 # Capture the Flag (ctf-bridge and ctf-chateau): captures, the captures that win (1 to 20);
 # minutes-bridge and minutes-chateau, how long a game lasts at most (1 to 60): then the team with

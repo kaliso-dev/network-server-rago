@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(103, settings.modes().size(), "Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(104, settings.modes().size(), "Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -704,23 +704,31 @@ class LobbySettingsTest {
         assertEquals("§e§l3 Players", three.name());
         assertEquals(Material.SKULL_ITEM, three.icon());
         List<LobbySettings.Entry> entries = settings.entriesIn("trois-joueurs");
-        assertEquals(9, entries.size(), "Red Rover as one item, the three 1v2 in turn, the two Rotation 2v2, three 1v2");
+        assertEquals(10, entries.size(), "Red Rover as one item, the three 1v2 in turn, Chase, the two Rotation 2v2, three 1v2");
         assertEquals("red-rover", entries.get(0).group.id());
         assertEquals("bed-fight-1v2", entries.get(1).mode.mode().id(), "the 1v2 in turn first (Abel, 29/11)");
         assertEquals("top-bed-fight-1v2", entries.get(2).mode.mode().id());
         assertEquals("block-fight-1v2", entries.get(3).mode.mode().id());
-        assertEquals("block-fight-rotation-2v2", entries.get(4).mode.mode().id(), "with RagoBot");
-        assertEquals("top-bridge-rotation-2v2", entries.get(5).mode.mode().id());
-        assertEquals("bed-break-simulator-1v2", entries.get(6).mode.mode().id());
-        assertEquals("invis-practice-1v2", entries.get(7).mode.mode().id());
-        assertEquals("clutch-scenario-1v2", entries.get(8).mode.mode().id());
+        assertEquals("chase-1v2", entries.get(4).mode.mode().id(), "Chase, each one alone in turn too (Abel, 29/11)");
+        assertEquals("block-fight-rotation-2v2", entries.get(5).mode.mode().id(), "with RagoBot");
+        assertEquals("top-bridge-rotation-2v2", entries.get(6).mode.mode().id());
+        assertEquals("bed-break-simulator-1v2", entries.get(7).mode.mode().id());
+        assertEquals("invis-practice-1v2", entries.get(8).mode.mode().id());
+        assertEquals("clutch-scenario-1v2", entries.get(9).mode.mode().id());
         assertEquals(Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement", "red-rover-top-bridge",
-                "red-rover-top-bed-fight", "bed-fight-1v2", "top-bed-fight-1v2", "block-fight-1v2", "block-fight-rotation-2v2",
+                "red-rover-top-bed-fight", "bed-fight-1v2", "top-bed-fight-1v2", "block-fight-1v2", "chase-1v2", "block-fight-rotation-2v2",
                 "top-bridge-rotation-2v2", "bed-break-simulator-1v2", "invis-practice-1v2", "clutch-scenario-1v2"),
                 displayIds(settings.modesIn("trois-joueurs")));
         // the same modes and queues: they stay in their categories
         assertEquals("duels", settings.display("red-rover-sumo").category());
         assertEquals("ranked", settings.display("bed-break-simulator-1v2").category());
+        GameMode chase = settings.display("chase-1v2").mode();
+        assertEquals("ranked", settings.display("chase-1v2").category(), "Chase: in the RBW modes, one item");
+        assertNull(settings.display("chase-1v2").group());
+        assertEquals(1, chase.teams(), "one team of 3, split by the game");
+        assertEquals(3, chase.playersPerTeam());
+        assertEquals(3, chase.playersPerMatch());
+        assertFalse(chase.ranked());
         assertEquals("invis", settings.display("invis-practice-1v2").group());
         assertTrue(displayIds(settings.modesIn("duels")).contains("red-rover-top-bridge"));
         for (LobbyNpc npc : settings.npcs()) {

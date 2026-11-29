@@ -62,7 +62,7 @@
       ],
       "description": "Modes close to Ranked Bedwars: Sky Rise, first rush, invis, clutch scenarios, attack and defense, Bed Break Simulator, private games. With the server or your friends. Ranked Bedwars is in Ranked.",
       "skin": "ranked",
-      "modes": 24,
+      "modes": 25,
       "also": []
     },
     {
@@ -156,9 +156,9 @@
           "colour": "#FFFF55"
         }
       ],
-      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2: each plays alone in turn. Rotation 2v2 with RagoBot: each plays with each. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
+      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2, Chase: each plays alone in turn. Rotation 2v2 with RagoBot: each plays with each. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
       "skin": null,
-      "modes": 13,
+      "modes": 14,
       "also": [
         "red-rover-sumo",
         "red-rover-block-edit",
@@ -168,6 +168,7 @@
         "bed-fight-1v2",
         "top-bed-fight-1v2",
         "block-fight-1v2",
+        "chase-1v2",
         "block-fight-rotation-2v2",
         "top-bridge-rotation-2v2",
         "bed-break-simulator-1v2",
@@ -1231,6 +1232,23 @@
       "event": false,
       "sizeOf": null,
       "description": "One attacker against four defenders: 5 players, each attacks once, in turn.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "chase-1v2",
+      "name": "Chase",
+      "colour": "#FFAA00",
+      "icon": "DIAMOND_CHESTPLATE",
+      "category": "ranked",
+      "group": null,
+      "format": "1v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One runs alone, two chase: one life each, no bed. Kill both or survive 3 minutes. Each runs alone in turn, the most points win.",
       "plugins": [
         "bedwars"
       ]
