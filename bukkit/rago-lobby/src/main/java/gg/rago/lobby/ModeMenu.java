@@ -810,7 +810,7 @@ final class ModeMenu {
         clickLines(lore, mode, waitingHere, viewer);
         meta.setLore(lore);
         item.setItemMeta(meta);
-        return item;
+        return display.shining() ? ClickMenu.glow(item) : item;
     }
 
     /** The challenge of the day in "Popular now": what it asks, a click plays it. */
@@ -989,7 +989,7 @@ final class ModeMenu {
         }
         meta.setLore(lore);
         item.setItemMeta(meta);
-        return display.startHere() ? ClickMenu.glow(item) : item;
+        return display.startHere() || display.shining() ? ClickMenu.glow(item) : item;
     }
 
     /** What a click on a playable mode does, under its queue: the map one waits for first. */

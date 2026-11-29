@@ -11,6 +11,8 @@ final class ModeDisplay {
     private final GameMode mode;
     private final Material icon;
     private short iconData;
+    /** Its icon shines as an enchanted item (icone-brillante: true). */
+    private boolean shining;
     private final List<String> description;
     private final String category;
     private final Kit kit;
@@ -109,6 +111,17 @@ final class ModeDisplay {
     /** Its icon of this data (icone: with a colon), for the menus; the same object. */
     ModeDisplay withIconData(short data) {
         this.iconData = data;
+        return this;
+    }
+
+    /** True if its icon shines as an enchanted item in the menus (icone-brillante:, the enchanted golden pickaxe of Block in). */
+    boolean shining() {
+        return shining;
+    }
+
+    /** Its icon shining or not (icone-brillante:); the same object. */
+    ModeDisplay withShine(boolean shine) {
+        this.shining = shine;
         return this;
     }
 

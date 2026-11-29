@@ -960,7 +960,8 @@ final class LobbySettings {
         }
         return new ModeDisplay(mode, icon, description(section), category, kit, group,
                 section.getBoolean("cache", false), section.getBoolean("commencer-ici", false), kitFrom, format)
-                .withIconData(iconData(where, section.getString("icone", "PAPER")));
+                .withIconData(iconData(where, section.getString("icone", "PAPER")))
+                .withShine(section.getBoolean("icone-brillante", false));
     }
 
     /**

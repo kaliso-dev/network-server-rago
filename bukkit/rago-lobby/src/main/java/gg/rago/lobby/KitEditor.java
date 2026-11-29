@@ -367,7 +367,8 @@ final class KitEditor implements Listener {
         lore.add(arranged ? ChatColor.GREEN + "Your layout is saved." : ChatColor.GRAY + "The default layout.");
         lore.add("");
         lore.add(Brand.ACCENT + "Click to arrange this kit");
-        return item(display.icon(), 0, ChatColor.RESET + display.mode().name(), lore.toArray(new String[0]));
+        ItemStack icon = item(display.icon(), display.iconData(), ChatColor.RESET + display.mode().name(), lore.toArray(new String[0]));
+        return display.shining() ? ClickMenu.glow(icon) : icon;
     }
 
     /** Puts the mode's kit in the player's inventory, as they arranged it, under the editor chest. */

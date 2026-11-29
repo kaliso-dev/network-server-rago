@@ -166,7 +166,8 @@ final class PartyDuels {
             lore.add("");
             lore.add(ChatColor.GRAY + display.format() + ": your party against " + otherLeader.getName() + "'s");
             lore.add(ChatColor.GREEN + "Click to challenge them");
-            menu.set(i, ClickMenu.item(display.icon(), 0, display.mode().name(), lore), (clicker, right) -> {
+            ItemStack icon = ClickMenu.item(display.icon(), display.iconData(), display.mode().name(), lore);
+            menu.set(i, display.shining() ? ClickMenu.glow(icon) : icon, (clicker, right) -> {
                 clicker.closeInventory();
                 challenge(clicker, partyId, display.mode());
             });

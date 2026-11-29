@@ -203,7 +203,7 @@ premiere-venue:
       - "sumo, boxing, bridge..."
   arenes:
     nom: "&cFight now"
-    icone: STONE_SWORD
+    icone: DIAMOND_SWORD
     mode: ffa
     description:
       - "The FFA: no queue, in at once"
@@ -1324,6 +1324,8 @@ outils-owner:
 #                      With a colour after a colon, from 0 to 15: "WOOL:14" a red wool, "WOOL:4"
 #                      a yellow one (the owner's ask of 27/11). Under it, the players in a game of
 #                      it, as on Minemen (1 to 64)
+#   icone-brillante    true: the icon shines as an enchanted item in the menus (the enchanted
+#                      golden pickaxe of Block in, the owner's list of 29/11); false without it
 #   equipes            the number of teams in a game
 #   joueurs-par-equipe the number of players in each team
 #   categorie          the category of the mode (one of categories: above)
@@ -1662,7 +1664,8 @@ modes:
   ffa:
     nom: "&cFFA Ranked Bedwars"
     categorie: arenes
-    icone: STONE_SWORD
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: DIAMOND_SWORD
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -2526,7 +2529,8 @@ modes:
   fast-defense:
     nom: "&bFast defense"
     categorie: entrainement
-    icone: OBSIDIAN
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: "STAINED_GLASS:14"
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -2564,7 +2568,8 @@ modes:
   extend-practice:
     nom: "&bExtend practice"
     categorie: entrainement
-    icone: QUARTZ_BLOCK
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: PISTON_BASE
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -2602,7 +2607,9 @@ modes:
   block-in:
     nom: "&bBlock in practice"
     categorie: entrainement
-    icone: ENDER_STONE
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: GOLD_PICKAXE
+    icone-brillante: true
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -2615,7 +2622,8 @@ modes:
   block-pattern-practice:
     nom: "&bBlock Pattern Practice"
     categorie: entrainement
-    icone: "WOOL:3"
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: REDSTONE
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -2627,7 +2635,8 @@ modes:
   bridge-chrono:
     nom: "&bTimed bridge"
     categorie: entrainement
-    icone: SANDSTONE
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: WATCH
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -2648,7 +2657,8 @@ modes:
   block-method-1v1:
     nom: "&aBlock Method 1v1"
     categorie: entrainement
-    icone: "WOOL:11"
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: BRICK
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
@@ -2673,7 +2683,8 @@ modes:
   aim-trainer:
     nom: "&bAim trainer"
     categorie: entrainement
-    icone: BOW
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: DIAMOND_SWORD
     equipes: 1
     joueurs-par-equipe: 1
     classe: false

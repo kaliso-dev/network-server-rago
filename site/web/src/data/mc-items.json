@@ -25,6 +25,11 @@
       "kind": "item",
       "src": "/mc/items/bow.png"
     },
+    "BRICK": {
+      "kind": "block",
+      "top": "/mc/blocks/brick.png",
+      "side": "/mc/blocks/brick.png"
+    },
     "COMPASS": {
       "kind": "item",
       "src": "/mc/items/compass.png"
@@ -87,6 +92,10 @@
       "kind": "item",
       "src": "/mc/items/gold_ingot.png"
     },
+    "GOLD_PICKAXE": {
+      "kind": "item",
+      "src": "/mc/items/gold_pickaxe.png"
+    },
     "GOLD_SWORD": {
       "kind": "item",
       "src": "/mc/items/gold_sword.png"
@@ -143,6 +152,11 @@
       "top": "/mc/blocks/obsidian.png",
       "side": "/mc/blocks/obsidian.png"
     },
+    "PISTON_BASE": {
+      "kind": "block",
+      "top": "/mc/blocks/piston_top_normal.png",
+      "side": "/mc/blocks/piston_side.png"
+    },
     "POTION": {
       "kind": "item",
       "src": "/mc/items/potion.png"
@@ -194,10 +208,19 @@
       "kind": "item",
       "src": "/mc/items/stone_sword.png"
     },
+    "STAINED_GLASS:14": {
+      "kind": "block",
+      "top": "/mc/blocks/glass_red.png",
+      "side": "/mc/blocks/glass_red.png"
+    },
     "TNT": {
       "kind": "block",
       "top": "/mc/blocks/tnt_top.png",
       "side": "/mc/blocks/tnt_side.png"
+    },
+    "WATCH": {
+      "kind": "item",
+      "src": "/mc/items/watch.png"
     },
     "WOOL": {
       "kind": "block",
