@@ -127,18 +127,23 @@ categories:
       - "finish."
   # The games for three players (plan 6.6), in the compass only (the owner's choice, 21/11): no NPC.
   # aussi: the modes (or groups) of other categories it shows too, with the same queues: Red Rover
-  # of the Duels, the 1v2 of the RBW modes. Its name, slogan and description are to confirm.
+  # of the Duels, the 1v2 of the RBW modes and of the Duels (Abel, 29/11: « des mods 2v2 a 3 »:
+  # Bed Fight 1v2 and Top BedFight 1v2, each player alone in turn). Its name, slogan and
+  # description are to confirm.
   trois-joueurs:
     nom: "&e&l3 Players"
     icone: SKULL_ITEM
     slogan: "&eThree friends&7? Play &etogether"
     description:
       - "Red Rover: 1v1 in turn, who"
-      - "waits watches. Bed Break"
+      - "waits watches. Bed Fight and"
+      - "Top BedFight 1v2: each plays"
+      - "alone in turn. Bed Break"
       - "Simulator, Invis Practice,"
-      - "Clutch Scenario and Bed Fight:"
-      - "one against two."
-    aussi: [red-rover, bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2, bed-fight-1v2]
+      - "Clutch Scenario: one against"
+      - "two."
+    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, bed-break-simulator-1v2, invis-practice-1v2,
+      clutch-scenario-1v2]
   # PARTY (plan 3.7): no modes of its own (party: true). The compass shows there what the viewer's
   # party plays against itself, at its size: two players the 1v1s, three the 1v2s and Red Rover,
   # four the 2v2s... (a private game, in no stats). A party that fits in one team (two players in a
@@ -242,6 +247,13 @@ groupes:
       - "Two islands, a bed each: break"
       - "theirs and kill them. You come"
       - "back while your bed stands."
+  top-bed-fight:
+    nom: "&aTop BedFight"
+    icone: IRON_BLOCK
+    description:
+      - "On the bridge at the top of"
+      - "Bed fight: rounds of one life,"
+      - "in 1v1, or one against two."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -249,7 +261,8 @@ groupes:
       - "Three players, 1v1 in turn,"
       - "who waits watches: the sumo,"
       - "the block edit, the block"
-      - "placement, the top bridge."
+      - "placement, the top bridge,"
+      - "Top BedFight."
   top-bridge:
     nom: "&aTop Bridge"
     icone: LADDER
@@ -1161,7 +1174,8 @@ titres:
   familles:
     sky-rise: {nom: "Sky Rise", modes: [skyrise-1v1, skyrise-2v2, skyrise-resources-1v1, skyrise-resources-2v2]}
     first-rush: {nom: "First Rush", modes: [first-rush, first-rush-duo, first-rush-full, first-rush-full-duo]}
-    bed-fight: {nom: "Bed Fight", modes: [bed-fight-1v1, bed-fight-2v2, bed-fight-1v2, top-bed-fight-1v1]}
+    bed-fight: {nom: "Bed Fight", modes: [bed-fight-1v1, bed-fight-2v2, bed-fight-1v2, top-bed-fight-1v1,
+      top-bed-fight-1v2]}
     top-bridge: {nom: "Top Bridge", modes: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa]}
     # with the 2v2, 3v3 and 4v4 of before 22/11: their wins still count
     clutch-scenario: {nom: "Clutch Scenario", modes: [clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
@@ -1185,7 +1199,7 @@ titres:
     capture-the-flag: {nom: "Capture the Flag", modes: [ctf-bridge-1v1, ctf-bridge-2v2, ctf-castle-2v2, ctf-castle-4v4]}
     bedwars-2012: {nom: "2012 Bedwars", modes: [bedwars-2012-1v1, bedwars-2012-2v2, bedwars-2012, bedwars-2012-classique]}
     red-rover: {nom: "Red Rover", modes: [red-rover-sumo, red-rover-block-edit, red-rover-block-placement,
-        red-rover-top-bridge]}
+        red-rover-top-bridge, red-rover-top-bed-fight]}
 
 # The Hypixel import: players copy the quick buy of their Bed Wars shop and their hotbar manager
 # from Hypixel, in one click (the emerald in the kit editor book) or with /hypixel import <name>,
@@ -1587,7 +1601,8 @@ modes:
       - "break their bed, then the last"
       - "team standing wins."
   # one team of 3 here, split by the game: the player alone, drawn at random (not one of a party),
-  # against the two others
+  # against the two others; when each of the three may play alone (a party of 3, three strangers),
+  # rounds, each one alone in turn (rotation-1v2: in the config.yml of rago-bedwars, Abel 29/11)
   bed-fight-1v2:
     nom: "&aBed fight 1v2"
     categorie: duels
@@ -1602,12 +1617,14 @@ modes:
     kit: [WOOD_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 64"]
     description:
       - "Bed fight, one against two:"
-      - "the player alone, drawn at"
-      - "random, has a better stuff"
-      - "than the two others."
+      - "the player alone has a better"
+      - "stuff. In a party of 3, each"
+      - "plays alone in turn, 3 rounds:"
+      - "the most points win."
   top-bed-fight-1v1:
     nom: "&aTop BedFight 1v1"
     categorie: duels
+    groupe: top-bed-fight
     icone: IRON_BLOCK
     equipes: 2
     joueurs-par-equipe: 1
@@ -1619,6 +1636,26 @@ modes:
       - "Bed fight: kill them or knock"
       - "them off, rounds of one life,"
       - "the first to 5 points wins."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): one team of 3, split by the game: the player alone in the
+  # middle of the bridge, the two others at its ends; each one alone in turn (rotation-1v2: in the
+  # config.yml of rago-bedwars), with the better stuff of the Bed fight 1v2
+  top-bed-fight-1v2:
+    nom: "&aTop BedFight 1v2"
+    categorie: duels
+    groupe: top-bed-fight
+    icone: IRON_BLOCK
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of Top BedFight 1v1, as each player arranged it
+    kit-de: top-bed-fight-1v1
+    description:
+      - "One alone in the middle of the"
+      - "bridge, the two others come"
+      - "from both ends: rounds of one"
+      - "life, each plays alone in turn."
+      - "The most points win."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels
@@ -2213,6 +2250,23 @@ modes:
       - "Three players, 1v1 in turn"
       - "on the top bridge: a round"
       - "of one life wins the 1v1."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): the Red Rover of Top Bridge on the bridge of Top BedFight
+  red-rover-top-bed-fight:
+    nom: "&aRed Rover Top BedFight"
+    categorie: duels
+    groupe: red-rover
+    icone: IRON_BLOCK
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    # the kit of Top BedFight 1v1, as each player arranged it
+    kit-de: top-bed-fight-1v1
+    description:
+      - "Three players, 1v1 in turn"
+      - "on the bridge of Top BedFight:"
+      - "a round of one life wins the"
+      - "1v1."
   boxing:
     nom: "&aBoxing"
     categorie: duels

@@ -44,12 +44,14 @@ modes:
   bed-fight-1v2: [BedFight]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
+  top-bed-fight-1v2: [TopBedFight]
   lobby-fight-1v1: [ArchwayFFA]
   lobby-fight-ffa: [ArchwayFFA]
   bed-break-simulator-1v1: [Archway, Invasion]
   bed-break-simulator-1v2: [Archway, Invasion]
   bed-break-simulator-1v3: [Archway, Invasion]
   bed-break-simulator-1v4: [Archway, Invasion]
+  red-rover-top-bed-fight: [TopBedFight]
   red-rover-top-bridge: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   # Capture the Flag: the two maps the plugin makes itself the first time a mode lists them
   ctf-bridge-1v1: [CtfBridge]
@@ -128,7 +130,8 @@ modes:
 #              colour at each life; back while the bed stands, the last team wins; the beds go at
 #              10 minutes, a draw at 15. In a 1v2 (one team of 3 in the lobby's config.yml), the
 #              player alone is drawn at random (not one of a party) and has the better stuff of
-#              stuff-ameliore: below
+#              stuff-ameliore: below; when each of the three may play alone (a party of 3, or three
+#              strangers), the 1v2 is played in rounds, each player alone in turn: rotation-1v2
 #   block-method  Block Method 1v1: Bed Fight as a practice, the player alone against a RagoBot that
 #              comes for them (ragobot.seul in the lobby's config.yml), much weaker than the one of
 #              the parties; no clock, no result: each death starts the round again, the map as at the
@@ -164,6 +167,12 @@ modes:
 #              stone under glass), back 5 seconds after a death; everyone in iron armour,
 #              Protection II, no Sharpness; a bed broken or the attacker killed gives a point; it
 #              starts as the invis practice
+#   top-bed-fight-1v2  Top BedFight 1v2 (Abel, 29/11): on the bridge of Top Bed Fight, the player
+#              alone in its middle, the two others at its two ends, one at each; rounds of one life,
+#              each player alone in turn with the better stuff of stuff-ameliore: rotation-1v2
+#   red-rover-top-bed-fight  Red Rover Top BedFight (Abel, 29/11): Red Rover Top Bridge, each 1v1
+#              played as Top Bed Fight on the bridge of its map (points-par-1v1-top-bed-fight in
+#              red-rover of RagoPractice: the rounds that win a 1v1)
 #   red-rover-top-bridge  Red Rover Top Bridge (plan 6.5): three players (one team of the lobby's
 #              queue) on the top bridge of Top Bridge, on its maps, in 1v1 in turn; who waits
 #              watches above the bridge. A 1v1 is played as Top Bridge (one life a round, the kit of
@@ -223,6 +232,7 @@ jeux:
   bed-fight-1v2: bed-fight
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
+  top-bed-fight-1v2: top-bed-fight-1v2
   lobby-fight-1v1: lobby-fight
   lobby-fight-ffa: lobby-fight-ffa
   bed-break-simulator-1v1: bed-break
@@ -230,6 +240,7 @@ jeux:
   bed-break-simulator-1v3: bed-break
   bed-break-simulator-1v4: bed-break
   red-rover-top-bridge: red-rover-top-bridge
+  red-rover-top-bed-fight: red-rover-top-bed-fight
   ctf-bridge-1v1: ctf-bridge
   ctf-bridge-2v2: ctf-bridge
   ctf-castle-2v2: ctf-chateau
@@ -316,6 +327,18 @@ stuff-ameliore:
   armure: 2
   epee: STONE_SWORD
   protection: 0
+
+# The 1v2 in turn (Abel, 29/11: « des mods 2v2 a 3 »): Bed Fight 1v2 (when each of the three may
+# play alone: a party of 3, or three strangers) and Top BedFight 1v2. Each player plays alone in
+# turn, with the better stuff above. manches-bed-fight and manches-top-bed-fight: the rounds of a
+# game (1 to 30; 3 = each one alone once, 6 = twice); points-seul: the points of a round won alone,
+# points-duo: those of each of the two who win it together (0 to 10). The most points win the
+# game. Starting values, to set in game with Abel.
+rotation-1v2:
+  manches-bed-fight: 3
+  manches-top-bed-fight: 6
+  points-seul: 2
+  points-duo: 1
 
 # Capture the Flag (ctf-bridge and ctf-chateau): captures, the captures that win (1 to 20);
 # minutes-bridge and minutes-chateau, how long a game lasts at most (1 to 60): then the team with

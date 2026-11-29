@@ -316,10 +316,7 @@ class TopBridgeGame extends BedwarsGame {
         if (winner != null) {
             points[teams.indexOf(winner)]++;
         }
-        String score = score();
-        broadcast(winner == null ? ChatColor.YELLOW + "Round " + round + ": nobody is left, no point. " + score
-                : winner.color.coloured() + ChatColor.YELLOW + " wins round " + round + "! " + score,
-                winner == null ? Sound.NOTE_BASS : Sound.LEVEL_UP);
+        announceRound(winner, round);
         if (winner != null) {
             ding(winner);
         }
@@ -330,6 +327,14 @@ class TopBridgeGame extends BedwarsGame {
         }
         later(NEXT_ROUND_TICKS, () -> nextRound(winner));
         sidebars();
+    }
+
+    /** What everyone hears at the end of a round: who won it (null: nobody is left) and the score. */
+    void announceRound(Team winner, int round) {
+        String score = score();
+        broadcast(winner == null ? ChatColor.YELLOW + "Round " + round + ": nobody is left, no point. " + score
+                : winner.color.coloured() + ChatColor.YELLOW + " wins round " + round + "! " + score,
+                winner == null ? Sound.NOTE_BASS : Sound.LEVEL_UP);
     }
 
     /**

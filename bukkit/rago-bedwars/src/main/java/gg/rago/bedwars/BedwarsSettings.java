@@ -6,6 +6,7 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import gg.rago.game.LoneRotation;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -178,6 +179,33 @@ final class BedwarsSettings {
     }
 
     /**
+     * The 1v2 in turn (rotation-1v2: in config.yml, Abel's ask of 29/11, « des mods 2v2 a 3 »):
+     * the rounds of a Bed Fight 1v2 and of a Top BedFight 1v2, each player playing alone in turn,
+     * and the points of a round won alone and by the duo. Starting values, to set in game with Abel.
+     */
+    static final class Rotation {
+        final int bedFightRounds;
+        final int topBedFightRounds;
+        final int pointsAlone;
+        final int pointsDuo;
+
+        Rotation(int bedFightRounds, int topBedFightRounds, int pointsAlone, int pointsDuo) {
+            this.bedFightRounds = bedFightRounds;
+            this.topBedFightRounds = topBedFightRounds;
+            this.pointsAlone = pointsAlone;
+            this.pointsDuo = pointsDuo;
+        }
+
+        LoneRotation.Settings bedFight() {
+            return new LoneRotation.Settings(bedFightRounds, pointsAlone, pointsDuo);
+        }
+
+        LoneRotation.Settings topBedFight() {
+            return new LoneRotation.Settings(topBedFightRounds, pointsAlone, pointsDuo);
+        }
+    }
+
+    /**
      * Capture the Flag (ctf: in config.yml): the captures that win, the minutes a game of The Bridge
      * and of the castles lasts at most, the seconds before a dropped flag goes back by itself.
      * Starting values, to set in game with the owner.
@@ -309,6 +337,12 @@ final class BedwarsSettings {
          */
         TOP_BED_FIGHT("top-bed-fight"),
         /**
+         * Top BedFight 1v2 (Abel, 29/11): on the bridge of Top Bed Fight, one alone in its middle,
+         * the two others at its ends; rounds of one life, each player alone in turn, the points of
+         * rotation-1v2.
+         */
+        TOP_BED_FIGHT_1V2("top-bed-fight-1v2"),
+        /**
          * Lobby Fight: Top Bridge's rounds of one life to 5 points in the waiting lobby of the map
          * (salle-attente: in its bedwars.yml), with the kit of the FFA.
          */
@@ -326,6 +360,11 @@ final class BedwarsSettings {
          * config.yml of RagoPractice).
          */
         RED_ROVER_TOP_BRIDGE("red-rover-top-bridge"),
+        /**
+         * Red Rover Top BedFight (Abel, 29/11): the Red Rover of Top Bridge, each 1v1 played as Top
+         * Bed Fight on the bridge of its map.
+         */
+        RED_ROVER_TOP_BED_FIGHT("red-rover-top-bed-fight"),
         /**
          * Capture the Flag, The Bridge (plan 6.2): two bases joined by a bridge of clay that breaks,
          * the kit of The Bridge, a flag at the back of each base; no bed, no forge, no shop.
@@ -419,6 +458,8 @@ final class BedwarsSettings {
     private List<String> privateRuleModes = Collections.emptyList();
     /** ffa-privee-minutes: see {@link #privateFfaMinutes}. */
     private int privateFfaMinutes = 30;
+    /** rotation-1v2: see {@link Rotation}. */
+    private Rotation rotation = new Rotation(3, 6, 2, 1);
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
     private String privateWaitingMap = "";
     /** The kits of Attack and Defense to choose from, each side its own (attaque-defense:). */
@@ -553,6 +594,7 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("ffa-privee-minutes: from 1 to 120");
         }
         settings.privateFfaMinutes = ffaMinutes;
+        settings.rotation = rotation(config);
         settings.privateWaitingMap = config.getString("salle-attente-privee", "").trim();
         return settings;
     }
@@ -631,6 +673,27 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("ctf.retour-drapeau-secondes: from 5 to 300");
         }
         return new Ctf(captures, bridge, castle, back);
+    }
+
+    /** rotation-1v2: the 1v2 in turn (3 rounds of Bed Fight, 6 of Top BedFight, 2 points alone, 1 in the duo by default). */
+    private static Rotation rotation(ConfigurationSection config) {
+        int bedFight = config.getInt("rotation-1v2.manches-bed-fight", 3);
+        int topBedFight = config.getInt("rotation-1v2.manches-top-bed-fight", 6);
+        int alone = config.getInt("rotation-1v2.points-seul", 2);
+        int duo = config.getInt("rotation-1v2.points-duo", 1);
+        if (bedFight < 1 || bedFight > LoneRotation.MAX_ROUNDS) {
+            throw new IllegalArgumentException("rotation-1v2.manches-bed-fight: from 1 to " + LoneRotation.MAX_ROUNDS);
+        }
+        if (topBedFight < 1 || topBedFight > LoneRotation.MAX_ROUNDS) {
+            throw new IllegalArgumentException("rotation-1v2.manches-top-bed-fight: from 1 to " + LoneRotation.MAX_ROUNDS);
+        }
+        if (alone < 0 || alone > LoneRotation.MAX_POINTS) {
+            throw new IllegalArgumentException("rotation-1v2.points-seul: from 0 to " + LoneRotation.MAX_POINTS);
+        }
+        if (duo < 0 || duo > LoneRotation.MAX_POINTS) {
+            throw new IllegalArgumentException("rotation-1v2.points-duo: from 0 to " + LoneRotation.MAX_POINTS);
+        }
+        return new Rotation(bedFight, topBedFight, alone, duo);
     }
 
     /** stuff-ameliore: the better stuff of the player alone of a Bed Fight 1v2 (iron, a stone sword, no Protection by default). */
@@ -1010,6 +1073,10 @@ final class BedwarsSettings {
 
     Ctf ctf() {
         return ctf;
+    }
+
+    Rotation rotation() {
+        return rotation;
     }
 
     Fast fast() {

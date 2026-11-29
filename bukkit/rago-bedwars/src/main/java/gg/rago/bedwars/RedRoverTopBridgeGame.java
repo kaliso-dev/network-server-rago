@@ -23,9 +23,10 @@ import org.bukkit.entity.Player;
  * (RagoPractice's config.yml) wins the 1v1. Who fights next and how the game is won (the first to
  * a number of 1v1 won, or the last one in): {@link RedRoverRotation}, with the settings of every
  * Red Rover (red-rover, read in RagoPractice's config.yml). Between two rounds the map is made as
- * it was. One wins the game, the others lose it. Main thread only.
+ * it was. One wins the game, the others lose it. {@link RedRoverTopBedFightGame} plays the same
+ * 1v1 on the bridge of Top Bed Fight. Main thread only.
  */
-final class RedRoverTopBridgeGame extends TopBridgeGame {
+class RedRoverTopBridgeGame extends TopBridgeGame {
 
     /** The rounds that win a 1v1 when red-rover.points-par-1v1-top-bridge is missing: one, as a round of the sumo. */
     static final int ROUNDS_PER_1V1 = 1;
@@ -76,7 +77,15 @@ final class RedRoverTopBridgeGame extends TopBridgeGame {
 
     /** The rounds that win a 1v1 in this red-rover (points-par-1v1-top-bridge), or -1 if wrong. */
     static int roundsOf(ConfigurationSection section) {
-        int rounds = section.getInt("points-par-1v1-top-bridge", ROUNDS_PER_1V1);
+        return roundsOf(section, TOP_BRIDGE_ROUNDS);
+    }
+
+    /** The key of the rounds that win a 1v1 of Red Rover Top Bridge, in red-rover. */
+    static final String TOP_BRIDGE_ROUNDS = "points-par-1v1-top-bridge";
+
+    /** The rounds that win a 1v1 in this red-rover under this key, or -1 if wrong. */
+    static int roundsOf(ConfigurationSection section, String key) {
+        int rounds = section.getInt(key, ROUNDS_PER_1V1);
         return rounds < 1 || rounds > MAX_ROUNDS_PER_1V1 ? -1 : rounds;
     }
 

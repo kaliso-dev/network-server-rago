@@ -433,8 +433,9 @@ parkour-duel:
 # edit (a clean edit), the block placement (on block-fight.cartes: the first to
 # points-par-1v1-block-placement, a hit +1, a fall into the void +10, chosen by the owner), the top
 # bridge (in RagoBedwars, on the maps of Top Bridge: the first to points-par-1v1-top-bridge rounds
-# of one life, chosen by the owner). The same settings for all, the top bridge's too (RagoBedwars
-# reads them here).
+# of one life, chosen by the owner), the top bed fight (in RagoBedwars, on the bridge of Top
+# BedFight: the first to points-par-1v1-top-bed-fight rounds of one life). The same settings for
+# all, those of RagoBedwars too (it reads them here).
 # Starting values, to set with the owner.
 red-rover:
   # points: the first to points-pour-gagner 1v1 won wins; elimination: a lost 1v1 is out, the last
@@ -449,3 +450,6 @@ red-rover:
   points-par-1v1-block-placement: 10
   # the top bridge: the rounds of one life that win a 1v1 (1 to 5; Top Bridge plays to 5), chosen by the owner
   points-par-1v1-top-bridge: 1
+  # Red Rover Top BedFight (RagoBedwars, Abel 29/11): the rounds of one life that win a 1v1 (1 to 5;
+  # Top BedFight plays to 5), as the top bridge's to start
+  points-par-1v1-top-bed-fight: 1
