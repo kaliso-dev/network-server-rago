@@ -279,8 +279,12 @@ public final class RagoPractice extends JavaPlugin {
         // the 2v2 host plays the 1v2 too (block-fight-1v2, alsoSize at the end): three players as one team
         BlockFightTurns.Settings blockLone = blockFightLone(config);
         int blockPairs = config.getInt("block-fight-rotation-2v2.manches", 3);
-        PracticeHost blockFight2v2 = register("block-fight-2v2", (h, m, a, t) -> BlockFight.create(h, m, a, t, blocks, blockLone,
-                blockPairs), slots, spacing, false);
+        // and Juggernaut (Abel, 29/11), on its maps too
+        int juggernautTarget = config.getInt("juggernaut.objectif", 100);
+        int juggernautMinutes = config.getInt("juggernaut.minutes", 10);
+        PracticeHost blockFight2v2 = register("block-fight-2v2", (h, m, a, t) -> JuggernautFight.MODE.equals(m.id())
+                ? JuggernautFight.create(h, m, a, t, juggernautTarget, juggernautMinutes)
+                : BlockFight.create(h, m, a, t, blocks, blockLone, blockPairs), slots, spacing, false);
         onMaps(blockFight2v2, blockMaps);
         // the rows of the old Top Fight, and of Attack and Defense (on the owner's maps, in the Bed
         // Wars plugin), stay reserved, so that the other modes keep their zones
@@ -393,6 +397,8 @@ public final class RagoPractice extends JavaPlugin {
         alsoSize(blockFight2v2, "block-fight-1v2");
         // the Rotation 2v2 (the same ask: a party of three with RagoBot), by the host of the 2v2 too
         alsoSize(blockFight2v2, "block-fight-rotation-2v2");
+        // Juggernaut (Abel, 29/11: « Code Juggernaut a la toute fin »), by the host of the 2v2 too
+        alsoSize(blockFight2v2, "juggernaut");
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */
@@ -1394,6 +1400,9 @@ public final class RagoPractice extends JavaPlugin {
             {"block-fight-1v2.points-seul", "2", "0", String.valueOf(LoneRotation.MAX_POINTS)},
             {"block-fight-1v2.points-duo", "1", "0", String.valueOf(LoneRotation.MAX_POINTS)},
             {"block-fight-rotation-2v2.manches", "3", "1", String.valueOf(PairRotation.MAX_ROUNDS)},
+            // Juggernaut (Abel, 29/11)
+            {"juggernaut.objectif", "100", "10", "500"},
+            {"juggernaut.minutes", "10", "1", "60"},
         };
         for (String[] range : ranges) {
             int value = config.getInt(range[0], Integer.parseInt(range[1]));

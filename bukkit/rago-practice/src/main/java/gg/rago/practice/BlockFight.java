@@ -49,7 +49,7 @@ import org.bukkit.inventory.ItemStack;
  * 2v2 where the teams change at each round, each player with each of the three others in turn
  * ({@link PairRotation}, block-fight-rotation-2v2.manches rounds): the most rounds won win.
  */
-final class BlockFight extends Duel {
+class BlockFight extends Duel {
 
     /** The points the other side gets for a fall into the void. */
     static final int VOID_BONUS = 10;

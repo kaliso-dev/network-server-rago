@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 23,
+      "modes": 24,
       "also": []
     },
     {
@@ -156,9 +156,9 @@
           "colour": "#FFFF55"
         }
       ],
-      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2, Chase: each plays alone in turn. Rotation 2v2 with RagoBot: each plays with each. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
+      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2, Chase: each plays alone in turn. Juggernaut: knock him off to take his place. Rotation 2v2 with RagoBot: each plays with each. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
       "skin": null,
-      "modes": 14,
+      "modes": 15,
       "also": [
         "red-rover-sumo",
         "red-rover-block-edit",
@@ -169,6 +169,7 @@
         "top-bed-fight-1v2",
         "block-fight-1v2",
         "chase-1v2",
+        "juggernaut",
         "block-fight-rotation-2v2",
         "top-bridge-rotation-2v2",
         "bed-break-simulator-1v2",
@@ -286,12 +287,13 @@
     {
       "id": "block-placement",
       "name": "Block placement",
-      "description": "Build, clutch and fight on the block placement maps: 1v1, 2v2, 1v2, the Rotation 2v2.",
+      "description": "Build, clutch and fight on the block placement maps: 1v1, 2v2, 1v2, the Rotation 2v2, Juggernaut.",
       "modes": [
         "block-fight-1v1",
         "block-fight-2v2",
         "block-fight-1v2",
-        "block-fight-rotation-2v2"
+        "block-fight-rotation-2v2",
+        "juggernaut"
       ]
     },
     {
@@ -824,6 +826,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Three friends and RagoBot: the teams change each round, each plays with each, 3 rounds to 100: the most rounds won win.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "juggernaut",
+      "name": "Juggernaut",
+      "colour": "#FF5555",
+      "icon": "WOOL:14",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "1v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One is the Juggernaut, the two others fight him. Only he scores: a hit +1, void +10. Knock him off: you are the Juggernaut. First to 100.",
       "plugins": [
         "practice"
       ]
