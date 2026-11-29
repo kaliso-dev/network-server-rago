@@ -2,7 +2,7 @@
 type: fonctionnalité
 tags: [red-rover, 3-players, 1v2]
 maj: 2026-11-29
-code: game/rago-game-model (RedRoverRotation), bukkit/rago-practice (RedRover, RedRoverTurns, Duel.asRedRover), bukkit/rago-bedwars (RedRoverTopBridgeGame)
+code: game/rago-game-model (RedRoverRotation, LoneRotation, PairRotation, TeamRounds), bukkit/rago-practice (RedRover, RedRoverTurns, Duel.asRedRover, BlockFight, BlockFightTurns), bukkit/rago-bedwars (RedRoverTopBridgeGame, RedRoverTopBedFightGame, LoneTurns, PairTurns, TopBridgeRotationGame, TopBedFightLoneGame)
 ---
 # Red Rover et 3 Players
 
@@ -21,25 +21,30 @@ Trois joueurs (une party de 3 ou la file) en **1v1 chacun leur tour** ; celui qu
 Réglages communs dans `red-rover:` du `config.yml` de RagoPractice (RagoBedwars les lit là) : `variante` `points` (premier à `points-pour-gagner` 1v1 gagnés, 3) ou `elimination` ; `reste` `gagnant` ou `perdant` (qui reste pour le 1v1 suivant) ; `secondes-par-1v1` 90 (au bout, le plus de coups gagne). Celui qui quitte est éliminé. À la fin : **top 3** (« 1st - Alice - 3 1v1 won »), calculé par `RedRoverRotation.top`. Kits : ceux du block edit, du block placement 1v1 et du Top Bridge 1v1 rangés par le joueur (`kit-de:`). Valeurs **à régler avec Sofiene**. [[RagoBot]] peut être le 3e joueur.
 
 ## La catégorie 3 Players (plan 6.6)
-`trois-joueurs`, **dans la boussole seulement, sans PNJ** (choix du 21/11), sur la ligne du haut. Elle n'a pas de modes à elle : par `aussi:` elle montre Red Rover, Bed Break Simulator 1v2, Invis practice 1v2, Clutch scenario 1v2 et Bed fight 1v2 ([[Bed Wars]], [[Duels]]). Ces modes restent dans leur catégorie et y gardent leurs stats. Son nom, son slogan et sa description sont **à confirmer** (README de RagoLobby).
+`trois-joueurs`, **dans la boussole seulement, sans PNJ** (choix du 21/11), sur la ligne du haut. Elle n'a pas de modes à elle : par `aussi:` elle montre Red Rover, Bed fight 1v2, Top BedFight 1v2, Block Placement 1v2, Block placement Rotation 2v2, Top Bridge Rotation 2v2, Bed Break Simulator 1v2, Invis practice 1v2 et Clutch scenario 1v2 (PR #72 et #73 pour les nouveaux) ([[Bed Wars]], [[Duels]]). Ces modes restent dans leur catégorie et y gardent leurs stats. Son nom, son slogan et sa description sont **à confirmer** (README de RagoLobby).
 
-## Proposition du 29/11 : des modes « 2v2 à 3 » (en attente d'Abel)
-Abel, 29/11 : « Les party a 3 joueurs ils veulent avoir du Fun a 3 mais surtout s'entrainer et pouvoir jouer dans des mods 2v2 a 3 [...] soit en 1v2 soit en Red Rover et tu peux aussi inventer de nouveau mod. Mais focus toi sur les mods les plus aimés (block placement bedfight, pvp, top fight) ». **Rien n'est codé** ; l'ordre, l'équilibrage et toutes les valeurs sont **à décider avec Abel** (aucune valeur de recul inventée).
+## Modes « 2v2 à 3 » (29/11) : choix d'Abel, codés, pas encore installés
+Abel, 29/11 : « Les party a 3 joueurs ils veulent avoir du Fun a 3 mais surtout s'entrainer et pouvoir jouer dans des mods 2v2 a 3 [...] focus toi sur les mods les plus aimés (block placement bedfight, pvp, top fight) ». Sept modes lui ont été proposés. Sa réponse : « Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2. On oublie c'est 3 mods ». Pour **Juggernaut**, il a demandé une explication ; elle lui a été donnée. Il n'a pas encore dit s'il le veut ([[Questions ouvertes]]).
 
-**Idée de base : la rotation.** Un 2v2 fait vivre deux situations : être à deux sur un adversaire, et rester seul contre deux quand le coéquipier meurt. Un 1v2 entraîne exactement les deux. Pour que ce soit juste, le joueur seul n'est plus tiré au hasard (ce que fait Bed fight 1v2 aujourd'hui) : **chacun est seul à son tour** (3 manches, ou 6), avec un classement individuel à la fin (top 3, comme Red Rover). Pour équilibrer le seul, trois leviers au choix d'Abel : un meilleur stuff (existe : `stuff-ameliore`), des points qui comptent double, ou un objectif plus court.
+**Idée commune : la rotation.** Dans un 1v2, le joueur seul n'est plus tiré au hasard : quand chacun des trois peut être seul (une party de 3, ou trois inconnus), **chacun est seul à son tour**, avec un classement individuel à la fin (top 3). Une party de 2 avec un inconnu fait une seule partie, et l'inconnu est seul. Le tirage est `LoneRotation.order` (game-model). Qui quitte une partie à manches la termine sur les points, et il perd.
 
-| # | Mode proposé | Base | Principe | Travail |
-|---|---|---|---|---|
-| 1 | **Rotation 2v2 avec RagoBot** | Block placement 2v2, Top Bridge 2v2 | La party de 3 invite [[RagoBot]] et joue un **vrai 2v2** ; les équipes changent à chaque manche : A + bot contre B + C, puis B + bot contre A + C, puis C + bot contre A + B. Chacun joue avec chacun ; score individuel = manches gagnées. | Rotation des équipes ; RagoBot joue déjà ces deux modes. Bed fight 2v2 : il faudrait apprendre le lit à RagoBot. |
-| 2 | **Block Placement 1v2** | Block placement (Minemen) | Coup +1, vide 10 ; le duo partage un score, le seul a un objectif plus court ; chacun seul à son tour ; une manche gagnée en seul compte plus. | Nouveau mode RagoPractice, maps du block placement. |
-| 3 | **Top BedFight 1v2 « en tenaille »** | Top BedFight | Sur le pont du haut de Bed fight, le seul part du milieu, le duo arrive des deux bouts ; manches d'une vie : le seul gagne en tuant les deux, le duo en le tuant. | Nouveau mode RagoBedwars, map existante. |
-| 4 | **Bed Fight 1v2 en rotation** | Bed fight 1v2 | Le Bed fight 1v2 actuel, mais 3 parties, chacun seul une fois. | Peu de code. |
-| 5 | **Red Rover Top BedFight** et **Red Rover Boxing** | Groupe Red Rover | Deux modes de plus dans Red Rover : 1v1 chacun son tour, manches d'une vie (Top BedFight) ou premier à N coups (Boxing). | Peu de code (comme Red Rover Top Bridge). |
-| 6 | **Sumo 1v2** et **Boxing 1v2** | Sumo, Boxing | Sumo en manches d'une vie (rapide) ; Boxing : le duo partage le compteur, le seul vise moins de coups. | Nouveaux modes RagoPractice. |
-| 7 | **Juggernaut** (nouveau) | Block placement ou Top Bridge, puis Boxing | Un seul contre deux, mais le rôle change en jeu : celui qui fait tomber ou tue le seul devient le seul ; on ne marque qu'en étant le seul (avec le meilleur stuff). Les deux autres s'allient contre lui, puis se battent pour la place. Premier à N points. | Nouveau jeu. |
+**Toutes les valeurs ci-dessous sont des valeurs de départ, à régler en jeu avec Abel.** Elles sont dans les `config.yml`, sans valeur de recul.
 
-Déjà couvert, pas reproposé : attaquer seul un lit défendu par deux (Bed Break Simulator 1v2, Invis practice 1v2), clutch sans lit contre deux (Clutch scenario 1v2).
+| Mode | id | Plugin | Principe | Réglages (départ) | PR |
+|---|---|---|---|---|---|
+| **Bed Fight 1v2 en rotation** | `bed-fight-1v2` | RagoBedwars | Le Bed fight 1v2, en 3 parties, chacun seul une fois ; le seul a le meilleur stuff (`stuff-ameliore`). | `rotation-1v2` : `manches-bed-fight` 3, `points-seul` 2, `points-duo` 1 (points d'une manche gagnée) | #72 |
+| **Top BedFight 1v2 « en tenaille »** | `top-bed-fight-1v2` | RagoBedwars | Sur le pont de TopBedFight, le seul part du **milieu**, les deux autres arrivent chacun d'un bout. Ce sont des manches d'une vie, chacun seul à son tour, avec le meilleur stuff. | `rotation-1v2.manches-top-bed-fight` 6 ; mêmes points | #72 |
+| **Red Rover Top BedFight** | `red-rover-top-bed-fight` | RagoBedwars | Red Rover Top Bridge, chaque 1v1 joué en Top BedFight sur la map TopBedFight. | `red-rover.points-par-1v1-top-bed-fight` 1 (RagoPractice) | #72 |
+| **Block Placement 1v2** | `block-fight-1v2` | RagoPractice (hôte du Block placement 2v2) | Le seul (rouge) vise un objectif plus court ; le duo (bleu) partage un score jusqu'à l'objectif habituel. Chacun est seul à son tour, et la map est remise pour chaque manche. | `block-fight-1v2` : `objectif-seul` 50 (le duo 100), `manches` 3, `points-seul` 2, `points-duo` 1 | #73 |
+| **Block placement Rotation 2v2** | `block-fight-rotation-2v2` | RagoPractice | La party de 3 invite [[RagoBot]] : vrai 2v2, les équipes changent à chaque manche (chacun joue avec chacun des trois autres). Une manche gagnée vaut +1 à ses deux gagnants ; le plus de manches gagnées gagne. | `block-fight-rotation-2v2.manches` 3 | #73 |
+| **Top Bridge Rotation 2v2** | `top-bridge-rotation-2v2` | RagoBedwars | La même rotation, sur les 20 maps de Top Bridge 2v2, en manches d'une vie. | `rotation-2v2.manches-top-bridge` 6 (chaque paire deux fois) | #73 |
 
-Ordre proposé : 1, 2, 3, puis 4, 5, 7, 6. Questions posées à Abel le 29/11 : lesquels d'abord ; quel levier pour le seul ; 3 ou 6 manches ([[Questions ouvertes]]).
+Les six modes sont montrés par la catégorie **3 Players** (`aussi:`) et restent dans leur groupe. Block Placement : 1v1, 2v2, 1v2, Rotation. Top Bridge : 1v1, 2v2, Rotation. Pour les deux Rotation 2v2, une party de 3 sans RagoBot reçoit « /p invite RagoBot first ». À chaque manche, le lobby apprend les nouvelles équipes par `LobbyService.teamsChanged`, pour que RagoBot vise les bons adversaires.
+
+**À VÉRIFIER en jeu :** le milieu du pont de TopBedFight est-il un spawn sûr pour le joueur seul ?
+
+Abandonnés le 29/11 (Abel) : Red Rover Boxing, Sumo 1v2, Boxing 1v2 ([[Décisions]]). Déjà couverts, donc pas reproposés : attaquer seul un lit défendu par deux (Bed Break Simulator 1v2, Invis practice 1v2) et le clutch sans lit contre deux (Clutch scenario 1v2).
+
+**Juggernaut** (proposé, en attente d'Abel). Un joueur seul affronte les deux autres, mais le rôle change en cours de jeu : celui qui fait tomber ou tue le seul devient le seul. On ne marque des points que quand on est le seul, avec le meilleur stuff. Les deux autres s'allient contre lui, puis se battent pour prendre sa place. Le premier à N points gagne.
 
 Voir aussi [[Boussole et menus]], [[Party, amis et messages]].
