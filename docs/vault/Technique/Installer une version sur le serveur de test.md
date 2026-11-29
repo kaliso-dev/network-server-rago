@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 16h07, serveur arrêté proprement puis redémarré)
+## Dernière installation (29/11, 16h24, serveur arrêté proprement puis redémarré)
+Commit `37913e4` (PR #79, My profile) : personne en ligne (ping : 0 joueur ; personne depuis 15h52), arrêt propre à 16h24 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-37913e4\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change (le `config.yml` du lobby ne change pas). **Redémarré à 16h24** : démarrage sans erreur.
+
+## Installation de 16h07 (29/11, serveur arrêté proprement puis redémarré)
 Commit `e6d3d2d` (PR #78, PNJ Shop) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, parti à 15h52), arrêt propre à 16h07 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-e6d3d2d\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change ; le `config.yml` du lobby reçoit le diff `dde8a64..e6d3d2d` (`patch`, des commentaires seulement), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 16h07** : démarrage sans erreur.
 
 ## Installation de 15h45 (29/11, serveur arrêté proprement puis redémarré)
