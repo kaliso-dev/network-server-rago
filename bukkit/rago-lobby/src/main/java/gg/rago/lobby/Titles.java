@@ -150,7 +150,7 @@ final class Titles {
                 new Family("sumo", "Sumo", Arrays.asList("sumo")),
                 new Family("boxing", "Boxing", Arrays.asList("boxing")),
                 new Family("block-placement", "Block Placement", Arrays.asList("block-fight-1v1", "block-fight-2v2",
-                        "block-fight-1v2", "block-fight-rotation-2v2")),
+                        "block-fight-1v2", "block-fight-rotation-2v2", "juggernaut")),
                 new Family("bridge-fight", "Bridge Fight", Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2")),
                 new Family("block-edit", "Block Edit", Arrays.asList("block-edit-duel")),
                 new Family("fireball", "Fireball Fight", Arrays.asList("fireball")),

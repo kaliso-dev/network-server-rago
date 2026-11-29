@@ -128,8 +128,8 @@ categories:
   # The games for three players (plan 6.6), in the compass only (the owner's choice, 21/11): no NPC.
   # aussi: the modes (or groups) of other categories it shows too, with the same queues: Red Rover
   # of the Duels, the 1v2 of the RBW modes and of the Duels (Abel, 29/11: « des mods 2v2 a 3 »:
-  # Bed Fight 1v2 and Top BedFight 1v2, each player alone in turn; Chase, Abel's own). Its name, slogan and
-  # description are to confirm.
+  # Bed Fight 1v2 and Top BedFight 1v2, each player alone in turn; Chase, Abel's own; Juggernaut). Its name,
+  # slogan and description are to confirm.
   trois-joueurs:
     nom: "&e&l3 Players"
     icone: SKULL_ITEM
@@ -139,13 +139,15 @@ categories:
       - "waits watches. Bed Fight, Top"
       - "BedFight, Block Placement 1v2,"
       - "Chase: each plays alone in"
-      - "turn. Rotation 2v2 with"
-      - "RagoBot: each plays with each."
-      - "Bed Break Simulator, Invis"
+      - "turn. Juggernaut: knock him"
+      - "off to take his place."
+      - "Rotation 2v2 with RagoBot:"
+      - "each plays with each. Bed"
+      - "Break Simulator, Invis"
       - "Practice, Clutch Scenario: one"
       - "against two."
-    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, chase-1v2, block-fight-rotation-2v2,
-      top-bridge-rotation-2v2, bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
+    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, chase-1v2, juggernaut,
+      block-fight-rotation-2v2, top-bridge-rotation-2v2, bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
   # PARTY (plan 3.7): no modes of its own (party: true). The compass shows there what the viewer's
   # party plays against itself, at its size: two players the 1v1s, three the 1v2s and Red Rover,
   # four the 2v2s... (a private game, in no stats). A party that fits in one team (two players in a
@@ -294,7 +296,8 @@ groupes:
     description:
       - "Build, clutch and fight on the"
       - "block placement maps: 1v1,"
-      - "2v2, 1v2, the Rotation 2v2."
+      - "2v2, 1v2, the Rotation 2v2,"
+      - "Juggernaut."
   prive:
     nom: "&6Private games"
     icone: NAME_TAG
@@ -1190,7 +1193,7 @@ titres:
     sumo: {nom: "Sumo", modes: [sumo]}
     boxing: {nom: "Boxing", modes: [boxing]}
     block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2, block-fight-1v2,
-        block-fight-rotation-2v2]}
+        block-fight-rotation-2v2, juggernaut]}
     bridge-fight: {nom: "Bridge Fight", modes: [bridge-fight-1v1, bridge-fight-2v2]}
     block-edit: {nom: "Block Edit", modes: [block-edit-duel]}
     fireball: {nom: "Fireball Fight", modes: [fireball]}
@@ -1726,6 +1729,26 @@ modes:
       - "teams change each round, each"
       - "plays with each, 3 rounds to"
       - "100: the most rounds won win."
+  # Juggernaut (Abel, 29/11: « Code Juggernaut a la toute fin »): three players as one team, split by
+  # RagoPractice (juggernaut in its config.yml): the Juggernaut against the two others, on the maps
+  # of the block placement; red, as his name in the game
+  juggernaut:
+    nom: "&cJuggernaut"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:14"
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of the block placement 1v1, as each player arranged it
+    kit-de: block-fight-1v1
+    description:
+      - "One is the Juggernaut, the two"
+      - "others fight him. Only he"
+      - "scores: a hit +1, void +10."
+      - "Knock him off: you are the"
+      - "Juggernaut. First to 100."
   top-bridge-ffa:
     nom: "&cTop Bridge FFA"
     categorie: arenes

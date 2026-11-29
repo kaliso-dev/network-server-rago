@@ -142,7 +142,7 @@ describe('the game data', () => {
     // 3 Players, in the compass only: Red Rover of the Duels, the 1v2 in turn and Chase (Abel, 29/11), the 1v2 of the RBW modes
     const three = categoryOf('trois-joueurs');
     expect(three.also).toEqual(['red-rover-sumo', 'red-rover-block-edit', 'red-rover-block-placement', 'red-rover-top-bridge',
-      'red-rover-top-bed-fight', 'bed-fight-1v2', 'top-bed-fight-1v2', 'block-fight-1v2', 'chase-1v2',
+      'red-rover-top-bed-fight', 'bed-fight-1v2', 'top-bed-fight-1v2', 'block-fight-1v2', 'chase-1v2', 'juggernaut',
       'block-fight-rotation-2v2', 'top-bridge-rotation-2v2', 'bed-break-simulator-1v2', 'invis-practice-1v2',
       'clutch-scenario-1v2']);
     const events = game.modes.filter((mode) => mode.event);

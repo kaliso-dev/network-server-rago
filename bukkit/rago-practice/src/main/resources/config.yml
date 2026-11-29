@@ -129,6 +129,16 @@ block-fight-1v2:
 block-fight-rotation-2v2:
   manches: 3
 
+# Juggernaut (Abel, 29/11: « Code Juggernaut a la toute fin »), on the maps of block-fight, with the
+# kit of the block placement: one of the three is the Juggernaut (red, a stone sword: the better stuff
+# of the Bed Fight 1v2, its iron armour already in the kit), the two others fight him together. Only the Juggernaut scores: a hit +1, one of the
+# two in the void +10; the one who knocks him into the void takes his place. The first to objectif
+# points (10 to 500) wins, else the most points after minutes minutes (1 to 60). Starting values, to
+# set in game with Abel.
+juggernaut:
+  objectif: 100
+  minutes: 10
+
 # The block placement arena (open to everyone) plays on this map of the owner: its green arena in
 # its walls of barriers. The players come in anywhere on the grass; its slime blocks (the one in the
 # black pit of the corner) throw whoever stands on them three blocks up and two forward. Its gold
