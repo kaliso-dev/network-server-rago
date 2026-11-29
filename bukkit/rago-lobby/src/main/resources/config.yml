@@ -499,9 +499,9 @@ pnj:
   #   nom: "&b&lPractice"
   #   categorie: entrainement
   #   skin: practice
-  # The Shop NPC (type: shop), at the centre: a click opens the store, the starter pack
-  # (pack-depart) and VIP, then what Rago Points buy. sous-titre: the line under its name. On a
-  # block of emerald. Its point: /lobby point shop.
+  # The Shop NPC (type: shop), at the centre: a click opens the Rago Shop, as the emerald of the
+  # hotbar (Abel, 29/11); the starter pack (pack-depart) is its chest, and /pack. sous-titre: the
+  # line under its name. On a block of emerald. Its point: /lobby point shop.
   shop:
     nom: "&a&lSHOP"
     sous-titre: "&6Starter Pack &7· &bVIP"
@@ -987,8 +987,8 @@ coffre-du-jour:
 boutique: {}
 
 # The starter pack, the cheapest thing sold on the web store (lien), once per player: the store
-# gives it from the console with /pack give <player> after the payment. The Shop NPC and /pack
-# show it and its price (prix, in devise). prix-normal: a price it was really sold at before,
+# gives it from the console with /pack give <player> after the payment. The Rago Shop and
+# /pack show it and its price (prix, in devise). prix-normal: a price it was really sold at before,
 # shown crossed out with the saving (-25%...), or the same as prix for none (a price shown crossed
 # out must be one the pack was really sold at). It gives rago-points, boosters (x3 XP for 30
 # minutes each), boosters-pieces (x3 Rago Points for 30 minutes each) and the cosmetics of

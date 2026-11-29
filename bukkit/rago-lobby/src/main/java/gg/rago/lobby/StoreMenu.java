@@ -10,8 +10,8 @@ import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 
 /**
- * The Shop NPC of the centre of the lobby (and /pack): the store of a player who starts, on one
- * page. The starter pack first (what is inside, its price), then the lowest rank of the web store
+ * /pack and the chest of the Rago Shop (the Shop NPC opened it until 29/11): the store of a
+ * player who starts, on one page. The starter pack first (what is inside, its price), then the lowest rank of the web store
  * (VIP) and its perks, the name colours, the XP boosters and the cosmetics that Rago Points buy,
  * the ranks of Rago Points, and how to earn Rago Points. PREMIUM+ is in the /shop, with the ranks.
  * What is sold on the web store gives its link; the rest opens its page of the shop. Main thread.
