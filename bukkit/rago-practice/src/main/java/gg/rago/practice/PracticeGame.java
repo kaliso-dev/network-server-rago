@@ -139,6 +139,11 @@ abstract class PracticeGame implements Spectators.Watched {
         return round > 1 ? Math.min(first, NEXT_ROUND_COUNTDOWN) : first;
     }
 
+    /** The countdown before the round starting now: {@link #countdownOf} by default. */
+    int roundCountdown() {
+        return countdownOf(round, countdownSeconds());
+    }
+
     /** True if the players stand still during the countdown. */
     boolean freezes() {
         return true;
@@ -471,7 +476,7 @@ abstract class PracticeGame implements Spectators.Watched {
         for (Player player : online()) {
             placeAtStart(player);
         }
-        int count = countdownOf(round, countdownSeconds());
+        int count = roundCountdown();
         if (round == 1) {
             // just come from the lobby's world: a client sinks into the map while its chunks have
             // not come yet (down through the block under its start); during the countdown and a
@@ -892,6 +897,22 @@ abstract class PracticeGame implements Spectators.Watched {
 
     boolean sameSide(UUID one, UUID other) {
         return sideOf(one) >= 0 && sideOf(one) == sideOf(other);
+    }
+
+    /**
+     * The same players on other sides (a 1v2 in turn: another one alone each round; its winners at
+     * the end): for the next round, or the result.
+     */
+    void resetSides(List<List<UUID>> newSides) {
+        sides.clear();
+        sideOf.clear();
+        for (List<UUID> side : newSides) {
+            List<UUID> copy = new ArrayList<>(side);
+            for (UUID id : copy) {
+                sideOf.put(id, sides.size());
+            }
+            sides.add(copy);
+        }
     }
 
     /** A player joins this game while it runs (an open arena), on a side of their own. */

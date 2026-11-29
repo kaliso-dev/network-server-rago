@@ -1,6 +1,8 @@
 package gg.rago.practice;
 
 import gg.rago.game.ArenaGrid;
+import gg.rago.game.LoneRotation;
+import gg.rago.game.PairRotation;
 import gg.rago.game.RedRoverRotation;
 import gg.rago.lobby.api.LobbyService;
 import gg.rago.lobby.api.MatchHost;
@@ -274,7 +276,12 @@ public final class RagoPractice extends JavaPlugin {
                 false);
         onMaps(blockFight, blockMaps);
         alsoRanked(blockFight, "ranked-block-fight-1v1");
-        onMaps(register("block-fight-2v2", (h, m, a, t) -> new BlockFight(h, m, a, t, blocks), slots, spacing, false), blockMaps);
+        // the 2v2 host plays the 1v2 too (block-fight-1v2, alsoSize at the end): three players as one team
+        BlockFightTurns.Settings blockLone = blockFightLone(config);
+        int blockPairs = config.getInt("block-fight-rotation-2v2.manches", 3);
+        PracticeHost blockFight2v2 = register("block-fight-2v2", (h, m, a, t) -> BlockFight.create(h, m, a, t, blocks, blockLone,
+                blockPairs), slots, spacing, false);
+        onMaps(blockFight2v2, blockMaps);
         // the rows of the old Top Fight, and of Attack and Defense (on the owner's maps, in the Bed
         // Wars plugin), stay reserved, so that the other modes keep their zones
         hosted.add("(top-fight-1v1)");
@@ -382,6 +389,17 @@ public final class RagoPractice extends JavaPlugin {
         alsoSize(fireballHost, "fireball-knockback-1v1v1v1");
         alsoSize(fireballHost, "fireball-knockback-2v2");
         alsoSize(fireballHost, "fireball-knockback-3v3");
+        // Block Placement 1v2 (Abel, 29/11: « des mods 2v2 a 3 »): by the host of the 2v2, on its maps
+        alsoSize(blockFight2v2, "block-fight-1v2");
+        // the Rotation 2v2 (the same ask: a party of three with RagoBot), by the host of the 2v2 too
+        alsoSize(blockFight2v2, "block-fight-rotation-2v2");
+    }
+
+    /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */
+    private static BlockFightTurns.Settings blockFightLone(FileConfiguration config) {
+        return new BlockFightTurns.Settings(config.getInt("block-fight-1v2.objectif-seul", 50),
+                new LoneRotation.Settings(config.getInt("block-fight-1v2.manches", 3), config.getInt("block-fight-1v2.points-seul", 2),
+                        config.getInt("block-fight-1v2.points-duo", 1)));
     }
 
     /**
@@ -1370,6 +1388,12 @@ public final class RagoPractice extends JavaPlugin {
             // read by RagoBedwars (Red Rover Top Bridge), checked here with the other Red Rover settings
             {"red-rover.points-par-1v1-top-bridge", "1", "1", "5"},
             {"red-rover.points-par-1v1-top-bed-fight", "1", "1", "5"},
+            // Block Placement 1v2 (Abel, 29/11)
+            {"block-fight-1v2.objectif-seul", "50", "10", "500"},
+            {"block-fight-1v2.manches", "3", "1", String.valueOf(LoneRotation.MAX_ROUNDS)},
+            {"block-fight-1v2.points-seul", "2", "0", String.valueOf(LoneRotation.MAX_POINTS)},
+            {"block-fight-1v2.points-duo", "1", "0", String.valueOf(LoneRotation.MAX_POINTS)},
+            {"block-fight-rotation-2v2.manches", "3", "1", String.valueOf(PairRotation.MAX_ROUNDS)},
         };
         for (String[] range : ranges) {
             int value = config.getInt(range[0], Integer.parseInt(range[1]));

@@ -1,10 +1,13 @@
 package gg.rago.game;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
+import java.util.function.BiPredicate;
 
 /**
  * A 1v2 in turn (Abel, 29/11: « des mods 2v2 a 3 »): rounds where one player plays alone against
@@ -16,7 +19,7 @@ import java.util.Map;
  * Bukkit here: the players are whatever T is (their UUID in the game). Shared by the 1v2 of
  * RagoBedwars (Bed Fight, Top BedFight) and of RagoPractice (Block Placement).
  */
-public final class LoneRotation<T> {
+public final class LoneRotation<T> implements TeamRounds<T> {
 
     /**
      * The points of a round, and how many rounds: starting values, to set in game with Abel. The
@@ -60,6 +63,29 @@ public final class LoneRotation<T> {
     private final Map<T, Integer> winsAlone = new LinkedHashMap<>();
     /** The round being played, from 1; past the last once the game is over. */
     private int round = 1;
+
+    /**
+     * Who may play alone, in the order they do: those without a friend of their party among the
+     * players, all of them when each has one (a party of 3: friends play together, as in Clutch
+     * Scenario, the owner's choice of 22/11), in an order drawn at random.
+     */
+    public static <T> List<T> order(List<T> players, BiPredicate<T, T> sameParty, Random random) {
+        List<T> free = new ArrayList<>();
+        for (int i = 0; i < players.size(); i++) {
+            boolean friend = false;
+            for (int j = 0; j < players.size() && !friend; j++) {
+                friend = i != j && sameParty.test(players.get(i), players.get(j));
+            }
+            if (!friend) {
+                free.add(players.get(i));
+            }
+        }
+        if (free.isEmpty()) {
+            free.addAll(players);
+        }
+        Collections.shuffle(free, random);
+        return free;
+    }
 
     /**
      * The players of the game, in their order; who may play alone, in the order they do (each one
@@ -112,6 +138,18 @@ public final class LoneRotation<T> {
     /** Who plays alone this round. */
     public T alone() {
         return turns.get((round() - 1) % turns.size());
+    }
+
+    /** The one alone (team 0), the others together (team 1). */
+    @Override
+    public List<List<T>> teams() {
+        return Arrays.asList(Collections.singletonList(alone()), duo());
+    }
+
+    /** Won by the one alone (team 0) or by the others (team 1); null: nobody. */
+    @Override
+    public boolean wonBy(Integer team) {
+        return won(team == null ? null : team == 0);
     }
 
     /** Who plays alone in the round after this one (the same one when nobody else may). */

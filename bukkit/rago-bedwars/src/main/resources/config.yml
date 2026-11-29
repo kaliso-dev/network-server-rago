@@ -15,6 +15,7 @@ modes:
   ranked-4v4: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   top-bridge-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   top-bridge-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  top-bridge-rotation-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   skyrise-1v1: [SkyRise]
   skyrise-2v2: [SkyRise]
   skyrise-resources-1v1: [SkyRise]
@@ -167,6 +168,9 @@ modes:
 #              stone under glass), back 5 seconds after a death; everyone in iron armour,
 #              Protection II, no Sharpness; a bed broken or the attacker killed gives a point; it
 #              starts as the invis practice
+#   top-bridge-rotation-2v2  Top Bridge Rotation 2v2 (Abel, 29/11): Top Bridge 2v2 where the teams
+#              change at each round, each player with each of the three others in turn (a party of
+#              three with RagoBot): rotation-2v2
 #   top-bed-fight-1v2  Top BedFight 1v2 (Abel, 29/11): on the bridge of Top Bed Fight, the player
 #              alone in its middle, the two others at its two ends, one at each; rounds of one life,
 #              each player alone in turn with the better stuff of stuff-ameliore: rotation-1v2
@@ -213,6 +217,7 @@ modes:
 jeux:
   top-bridge-1v1: top-bridge
   top-bridge-2v2: top-bridge
+  top-bridge-rotation-2v2: top-bridge-rotation-2v2
   top-bridge-ffa: ffa
   ffa: ffa
   ffa-low-mid-artemis: ffa
@@ -340,6 +345,14 @@ rotation-1v2:
   points-seul: 2
   points-duo: 1
 
+# The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
+# each round so that each plays with each of the three others in turn. manches-top-bridge: the
+# rounds of one life of the Top Bridge Rotation 2v2 (1 to 30; 6 = each pairing twice); a round won
+# is a point for each of its two winners, the most rounds won win. Starting value, to set in game
+# with Abel.
+rotation-2v2:
+  manches-top-bridge: 6
+
 # Capture the Flag (ctf-bridge and ctf-chateau): captures, the captures that win (1 to 20);
 # minutes-bridge and minutes-chateau, how long a game lasts at most (1 to 60): then the team with
 # the most captures wins, a draw when they have as many; retour-drapeau-secondes, how long a dropped
@@ -423,7 +436,7 @@ reapparition-secondes: 5
 # goes with the game. In a free for all (top-bridge-ffa), it links the two islands farthest apart,
 # and everyone starts and comes back on the platform, with a sword only; a player 10 blocks under
 # it has fallen, dead as in the void (in the top-bridge games too).
-top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1]
+top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1, top-bridge-rotation-2v2]
 
 # The modes whose teams play on neighbouring islands (First Rush: the first island and the one
 # next to it), instead of opposite islands as in the other modes.

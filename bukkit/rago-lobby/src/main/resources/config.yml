@@ -136,14 +136,16 @@ categories:
     slogan: "&eThree friends&7? Play &etogether"
     description:
       - "Red Rover: 1v1 in turn, who"
-      - "waits watches. Bed Fight and"
-      - "Top BedFight 1v2: each plays"
-      - "alone in turn. Bed Break"
+      - "waits watches. Bed Fight, Top"
+      - "BedFight, Block Placement 1v2:"
+      - "each plays alone in turn."
+      - "Rotation 2v2 with RagoBot: each"
+      - "plays with each. Bed Break"
       - "Simulator, Invis Practice,"
       - "Clutch Scenario: one against"
       - "two."
-    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, bed-break-simulator-1v2, invis-practice-1v2,
-      clutch-scenario-1v2]
+    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, block-fight-rotation-2v2, top-bridge-rotation-2v2,
+      bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
   # PARTY (plan 3.7): no modes of its own (party: true). The compass shows there what the viewer's
   # party plays against itself, at its size: two players the 1v1s, three the 1v2s and Red Rover,
   # four the 2v2s... (a private game, in no stats). A party that fits in one team (two players in a
@@ -270,7 +272,7 @@ groupes:
       - "The fight on the top bridge of"
       - "Antenna, on the 20 RBW maps:"
       - "rounds to 5 points in 1v1 or"
-      - "2v2."
+      - "2v2, the Rotation 2v2."
   clutch-scenario:
     nom: "&6Clutch scenario"
     icone: IRON_CHESTPLATE
@@ -291,8 +293,8 @@ groupes:
     icone: "WOOL:4"
     description:
       - "Build, clutch and fight on the"
-      - "block placement maps: 1v1"
-      - "or 2v2."
+      - "block placement maps: 1v1,"
+      - "2v2, 1v2, the Rotation 2v2."
   prive:
     nom: "&6Private games"
     icone: NAME_TAG
@@ -1176,7 +1178,7 @@ titres:
     first-rush: {nom: "First Rush", modes: [first-rush, first-rush-duo, first-rush-full, first-rush-full-duo]}
     bed-fight: {nom: "Bed Fight", modes: [bed-fight-1v1, bed-fight-2v2, bed-fight-1v2, top-bed-fight-1v1,
       top-bed-fight-1v2]}
-    top-bridge: {nom: "Top Bridge", modes: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa]}
+    top-bridge: {nom: "Top Bridge", modes: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, top-bridge-rotation-2v2]}
     # with the 2v2, 3v3 and 4v4 of before 22/11: their wins still count
     clutch-scenario: {nom: "Clutch Scenario", modes: [clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
       clutch-scenario-1v4, clutch-scenario-2v2, clutch-scenario-3v3, clutch-scenario-4v4]}
@@ -1187,7 +1189,8 @@ titres:
       bed-break-simulator-1v3, bed-break-simulator-1v4]}
     sumo: {nom: "Sumo", modes: [sumo]}
     boxing: {nom: "Boxing", modes: [boxing]}
-    block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2]}
+    block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2, block-fight-1v2,
+        block-fight-rotation-2v2]}
     bridge-fight: {nom: "Bridge Fight", modes: [bridge-fight-1v1, bridge-fight-2v2]}
     block-edit: {nom: "Block Edit", modes: [block-edit-duel]}
     fireball: {nom: "Fireball Fight", modes: [fireball]}
@@ -1274,9 +1277,10 @@ ragobot:
   max: 10
   # Boxing and Lobby Fight 1v1: step 1 of the owner's order of 22/11 (17h54), no new skill; the
   # Block Placement 1v1, 2v2 and its Red Rover: step 2, with the blocks; the Block edit 1v1 and its
-  # Red Rover: step 3 (it opens the wall, hits through the hole, closes it)
+  # Red Rover: step 3 (it opens the wall, hits through the hole, closes it); the Rotation 2v2 of a
+  # party of three (Abel, 29/11): the fourth player, its team changes at each round
   modes: [top-bridge-1v1, top-bridge-2v2, sumo, boxing, lobby-fight-1v1, block-fight-1v1, block-fight-2v2,
-    red-rover-block-placement, block-edit-duel, red-rover-block-edit]
+    red-rover-block-placement, block-edit-duel, red-rover-block-edit, block-fight-rotation-2v2, top-bridge-rotation-2v2]
   skill:
     cps: 11
     precision: 0.88
@@ -1684,6 +1688,44 @@ modes:
       - "Block placement, two against"
       - "two: each hit is a point,"
       - "the void costs 10. First to 100."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): one team of 3, split by RagoPractice: the one alone to 50,
+  # the two others share one score to 100; in a party of 3, each one alone in turn (block-fight-1v2
+  # in the config.yml of rago-practice)
+  block-fight-1v2:
+    nom: "&aBlock placement 1v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of the block placement 1v1, as each player arranged it
+    kit-de: block-fight-1v1
+    description:
+      - "One against two: the one alone"
+      - "to 50, the two others share"
+      - "one score to 100. In a party"
+      - "of 3, each plays alone in turn,"
+      - "3 rounds: the most points win."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
+  # change at each round, each one with each of the three others in turn (block-fight-rotation-2v2
+  # in the config.yml of rago-practice); a party of three without it is asked to invite it
+  block-fight-rotation-2v2:
+    nom: "&aBlock placement Rotation 2v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # the kit of the block placement 2v2, as each player arranged it
+    kit-de: block-fight-2v2
+    description:
+      - "Three friends and RagoBot: the"
+      - "teams change each round, each"
+      - "plays with each, 3 rounds to"
+      - "100: the most rounds won win."
   top-bridge-ffa:
     nom: "&cTop Bridge FFA"
     categorie: arenes
@@ -1915,6 +1957,24 @@ modes:
     description:
       - "Top Bridge, two against two:"
       - "the first team to 5 points."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
+  # change at each round, each one with each of the three others in turn (rotation-2v2 in the
+  # config.yml of rago-bedwars); a party of three without it is asked to invite it
+  top-bridge-rotation-2v2:
+    nom: "&aTop Bridge Rotation 2v2"
+    categorie: duels
+    groupe: top-bridge
+    icone: LADDER
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # the kit of Top Bridge 2v2, as each player arranged it
+    kit-de: top-bridge-2v2
+    description:
+      - "Three friends and RagoBot: the"
+      - "teams change each round, each"
+      - "plays with each. Rounds of one"
+      - "life: the most rounds won win."
   # KB displace 1v1 left the menus (the owner, 23/11): its records and wins stay in the data
   block-edit-duel:
     nom: "&aBlock edit 1v1"

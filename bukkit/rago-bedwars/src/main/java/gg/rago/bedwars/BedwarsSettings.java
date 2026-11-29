@@ -7,6 +7,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import gg.rago.game.LoneRotation;
+import gg.rago.game.PairRotation;
 import org.bukkit.Material;
 import org.bukkit.configuration.ConfigurationSection;
 
@@ -310,6 +311,11 @@ final class BedwarsSettings {
          */
         TOP_BRIDGE("top-bridge"),
         /**
+         * Top Bridge Rotation 2v2 (Abel, 29/11): Top Bridge 2v2 where the teams change at each
+         * round, each player with each of the three others in turn (rotation-2v2).
+         */
+        TOP_BRIDGE_ROTATION("top-bridge-rotation-2v2"),
+        /**
          * Attack and Defense: a map of one base and the attackers' bridge (attaquants: in its
          * bedwars.yml); two rounds, each side attacks once, as in a game.
          */
@@ -460,6 +466,8 @@ final class BedwarsSettings {
     private int privateFfaMinutes = 30;
     /** rotation-1v2: see {@link Rotation}. */
     private Rotation rotation = new Rotation(3, 6, 2, 1);
+    /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
+    private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
     private String privateWaitingMap = "";
     /** The kits of Attack and Defense to choose from, each side its own (attaque-defense:). */
@@ -595,6 +603,10 @@ final class BedwarsSettings {
         }
         settings.privateFfaMinutes = ffaMinutes;
         settings.rotation = rotation(config);
+        settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
+        if (PairRotation.check(settings.topBridgePairRounds) != null) {
+            throw new IllegalArgumentException("rotation-2v2.manches-top-bridge: from 1 to " + PairRotation.MAX_ROUNDS);
+        }
         settings.privateWaitingMap = config.getString("salle-attente-privee", "").trim();
         return settings;
     }
@@ -1077,6 +1089,11 @@ final class BedwarsSettings {
 
     Rotation rotation() {
         return rotation;
+    }
+
+    /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */
+    int topBridgePairRounds() {
+        return topBridgePairRounds;
     }
 
     Fast fast() {

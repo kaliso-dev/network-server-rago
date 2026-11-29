@@ -110,6 +110,25 @@ block-fight:
       zone: [937103, 87, 937103, 937151, 108, 937153]
       departs: [[937127, 91, 937114, 0], [937127, 91, 937142, 180]]
 
+# Block Placement 1v2 (Abel, 29/11: « des mods 2v2 a 3 »), on the maps of block-fight: the one alone
+# plays to objectif-seul (10 to 500), the two others share one score to points-pour-gagner.block-fight.
+# When each of the three may play alone (a party of 3, three strangers): manches rounds (1 to 30),
+# each one alone in turn, the map rebuilt for each; a round won alone gives points-seul points (0 to
+# 10), won together points-duo to each; the most points win. Starting values, to set in game with Abel.
+block-fight-1v2:
+  objectif-seul: 50
+  manches: 3
+  points-seul: 2
+  points-duo: 1
+
+# The Rotation 2v2 of the block placement (Abel, 29/11: a party of three with RagoBot), on the maps
+# of block-fight: four players, the teams change at each round so that each plays with each of the
+# three others in turn; each round a game to points-pour-gagner.block-fight, a round won +1 for each
+# of its two winners; manches rounds (1 to 30, 3: each pairing once); the most rounds won win.
+# Starting value, to set in game with Abel.
+block-fight-rotation-2v2:
+  manches: 3
+
 # The block placement arena (open to everyone) plays on this map of the owner: its green arena in
 # its walls of barriers. The players come in anywhere on the grass; its slime blocks (the one in the
 # black pit of the corner) throw whoever stands on them three blocks up and two forward. Its gold

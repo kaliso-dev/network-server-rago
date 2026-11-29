@@ -30,7 +30,9 @@ class BotSettingsTest {
                 new GameMode("red-rover-block-edit", "&aRed Rover Block Edit", 1, 3, false),
                 new GameMode("ranked-sumo", "&6Ranked Sumo", 2, 1, true),
                 new GameMode("clutch", "&eClutch", 1, 1, false),
-                new GameMode("block-method-1v1", "&aBlock Method 1v1", 2, 1, false))) {
+                new GameMode("block-method-1v1", "&aBlock Method 1v1", 2, 1, false),
+                new GameMode("block-fight-rotation-2v2", "&aBlock placement Rotation 2v2", 2, 2, false),
+                new GameMode("top-bridge-rotation-2v2", "&aTop Bridge Rotation 2v2", 2, 2, false))) {
             byId.put(mode.id(), mode);
         }
         return byId;
@@ -59,9 +61,12 @@ class BotSettingsTest {
         assertEquals(10, bots.max);
         assertEquals(BotSettings.DEFAULT_MODES, bots.modes);
         assertEquals("Top Bridge 1v1, Top Bridge 2v2, Sumo duel, Boxing, Lobby Fight 1v1, Block placement 1v1,"
-                + " Block placement 2v2, Red Rover Block Placement, Block edit 1v1 and Red Rover Block Edit", bots.modeNames,
+                + " Block placement 2v2, Red Rover Block Placement, Block edit 1v1, Red Rover Block Edit, Block placement"
+                + " Rotation 2v2 and Top Bridge Rotation 2v2", bots.modeNames,
                 "Boxing and Lobby Fight 1v1: step 1 of the owner's order of 22/11 (17h54); the Block Placement: step 2;"
-                + " the Block edit: step 3");
+                + " the Block edit: step 3; the Rotation 2v2 of a party of three (Abel, 29/11)");
+        assertTrue(BotSettings.DEFAULT_MODES.containsAll(BotSettings.ROTATION_MODES), "it is the fourth of the Rotation 2v2");
+        assertTrue(BotSettings.BLOCK_MODES.contains("block-fight-rotation-2v2"), "with its blocks");
         assertSame(BotBrain.Skill.BUNDLED, bots.skill);
         assertTrue(bots.plays("sumo"));
         assertTrue(bots.plays("boxing"));
@@ -76,8 +81,9 @@ class BotSettingsTest {
 
     @Test
     void itUsesTheBlocksInTheBlockPlacementOnly() {
-        assertEquals(new java.util.HashSet<>(Arrays.asList("block-fight-1v1", "block-fight-2v2", "red-rover-block-placement")),
-                BotSettings.BLOCK_MODES, "step 2 of the owner's order of 22/11 (17h54)");
+        assertEquals(new java.util.HashSet<>(Arrays.asList("block-fight-1v1", "block-fight-2v2", "red-rover-block-placement",
+                "block-fight-rotation-2v2")), BotSettings.BLOCK_MODES,
+                "step 2 of the owner's order of 22/11 (17h54), and the Rotation 2v2 (Abel, 29/11)");
         assertTrue(BotSettings.DEFAULT_MODES.containsAll(BotSettings.BLOCK_MODES));
     }
 

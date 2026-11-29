@@ -9,6 +9,10 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Random;
+import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 /** The 1v2 in turn (Abel, 29/11): who plays alone, the points, who wins. */
@@ -94,5 +98,22 @@ class LoneRotationTest {
                 Collections.singletonList("A"), THREE));
         assertThrows(IllegalArgumentException.class, () -> new LoneRotation<>(Arrays.asList("A", "B"),
                 Collections.singletonList("Z"), THREE));
+    }
+
+    @Test
+    void whoMayPlayAloneIsDrawnWithoutSplittingAParty() {
+        List<String> three = Arrays.asList("friend1", "stranger", "friend2");
+        for (int seed = 0; seed < 20; seed++) {
+            assertEquals(Collections.singletonList("stranger"), LoneRotation.order(three,
+                    (a, b) -> a.startsWith("friend") && b.startsWith("friend"), new Random(seed)), "friends play together");
+        }
+        Set<String> first = new HashSet<>();
+        for (int seed = 0; seed < 40; seed++) {
+            List<String> all = LoneRotation.order(three, (a, b) -> true, new Random(seed));
+            assertEquals(new HashSet<>(three), new HashSet<>(all), "a party of 3: each one alone in turn");
+            first.add(all.get(0));
+            assertEquals(3, LoneRotation.order(three, (a, b) -> false, new Random(seed)).size(), "three strangers too");
+        }
+        assertEquals(new HashSet<>(three), first, "anyone may start alone");
     }
 }
