@@ -64,7 +64,7 @@ Rago Practice n'est **pas encore ouvert au public**. Tout le travail sur le jeu 
 3. Répondre aux propositions en attente (23/11, 25/11, étape 8) et aux [[Questions ouvertes]] ; passer q122 à q126 en « traitée » sur la page des questions (compte qui y a accès).
 4. Dire si la PR #47 doit être fusionnée dans `main` (rien n'est fusionné sans la demande de Sofiene ou d'Abel, [[Règles de travail]]).
 5. Donner l'accord pour chaque installation sur le serveur de test ([[Installer une version sur le serveur de test]]).
-6. Modes à 3 joueurs ([[Red Rover et 3 Players]]) : les six modes choisis par Abel le 29/11 (PR #72 et #73) **Chase** (PR #74) et **Juggernaut** (PR #75, « a la toute fin » comme Abel l'a demandé) sont fusionnés et **installés** sur le serveur de test (`c89a450`). Le serveur est **arrêté** depuis 10h26 (demande d'Abel) : il démarre quand Abel le demande. Ensuite : régler les valeurs en jeu avec lui (Juggernaut : la map, l'objectif et la durée sont **À VÉRIFIER** avec lui).
+6. Modes à 3 joueurs ([[Red Rover et 3 Players]]) : les six modes choisis par Abel le 29/11 (PR #72 et #73), **Chase** (PR #74) et **Juggernaut** (PR #75, « a la toute fin » comme Abel l'a demandé) sont fusionnés et **installés** sur le serveur de test (`c89a450`). Le serveur, arrêté de 10h26 à 13h01 (demande d'Abel), **tourne de nouveau** depuis 13h01 (Abel : « Lance le server une fois que tu as installé ») : démarrage sans erreur. Ensuite : essayer et régler les valeurs en jeu avec lui (Juggernaut : la map, l'objectif et la durée sont **À VÉRIFIER** avec lui).
 
 ## À vérifier
 - Rien de nouveau : la version de Java du serveur de test est lue (JDK 17.0.21, 28/11) et les plugins de fireball ont reçu un avis (ne pas installer, 28/11).
