@@ -45,8 +45,8 @@ class LayoutTest {
 
     @Test
     void theRowsOfTheCompassAreSideBySideInTheCentre() {
-        // Abel, 29/11: « centre et reunit les item au centre »: Ranked, Double, Red Rover and 3 Players on top
-        assertEquals(Arrays.asList(2, 3, 4, 5), columns(4), "the top row");
+        // Abel, 29/11: « centre et reunit les item au centre »: the middle row and Popular now
+        assertEquals(Arrays.asList(2, 3, 4, 5), columns(4));
         assertEquals(Collections.singletonList(4), columns(1));
         assertEquals(Arrays.asList(3, 4, 5), columns(3));
         assertEquals(Arrays.asList(0, 1, 2, 3, 4, 5, 6, 7, 8), columns(9));
@@ -58,6 +58,21 @@ class LayoutTest {
             }
             assertTrue(Math.abs(columns.get(0) - (8 - columns.get(count - 1))) <= 1, count + ": in the centre");
         }
+    }
+
+    @Test
+    void theTopRowOfTheCompassIsOneSlotApart() {
+        // Abel, 29/11: « les mod tout en haut ... ne les centre pas, ecarte les remet les comme avant »
+        List<Integer> top = new java.util.ArrayList<>();
+        for (int i = 0; i < 4; i++) {
+            top.add(ModeMenu.compassColumn(i, 4));
+        }
+        assertEquals(Arrays.asList(1, 3, 5, 7), top, "Ranked, Double, Red Rover and 3 Players");
+        assertEquals(4, ModeMenu.compassColumn(0, 1));
+        assertEquals(Arrays.asList(0, 2, 4, 6, 8), Arrays.asList(ModeMenu.compassColumn(0, 5), ModeMenu.compassColumn(1, 5),
+                ModeMenu.compassColumn(2, 5), ModeMenu.compassColumn(3, 5), ModeMenu.compassColumn(4, 5)));
+        assertEquals(1, ModeMenu.compassColumn(0, 6), "side by side beyond five");
+        assertEquals(6, ModeMenu.compassColumn(5, 6));
     }
 
     @Test

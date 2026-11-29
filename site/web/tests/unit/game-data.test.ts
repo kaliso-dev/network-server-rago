@@ -145,10 +145,9 @@ describe('the game data', () => {
       'red-rover-top-bed-fight', 'bed-fight-1v2', 'top-bed-fight-1v2', 'block-fight-1v2', 'chase-1v2', 'juggernaut',
       'block-fight-rotation-2v2', 'top-bridge-rotation-2v2', 'bed-break-simulator-1v2', 'invis-practice-1v2',
       'clutch-scenario-1v2']);
-    // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party)
+    // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party), none of Fun Practice
     expect(categoryOf('double').also).toEqual(['ranked-2v2', 'skyrise-2v2', 'skyrise-resources-2v2', 'first-rush-duo',
-      'first-rush-full-duo', 'attack-defense-2v2', 'bed-fight-2v2', 'top-bridge-2v2', 'block-fight-2v2', 'fireball-knockback-2v2',
-      'ctf-bridge-2v2', 'ctf-castle-2v2', 'bedwars-2012-2v2']);
+      'first-rush-full-duo', 'attack-defense-2v2', 'bed-fight-2v2', 'top-bridge-2v2', 'block-fight-2v2']);
     expect(game.categories.map((category) => category.id)).not.toContain('party');
     const events = game.modes.filter((mode) => mode.event);
     expect(events.every((mode) => lobby.modes[mode.id].cache === true)).toBe(true);

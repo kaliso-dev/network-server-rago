@@ -51,9 +51,9 @@ replays:
   spectateurs-max: 6
 
 # The compass (the owner's asks of 22/11, 17h54 and 19h51): six rows; its top row holds these
-# categories or groups (groupes:), in this order, side by side in the centre (Abel, 29/11); the
-# other categories (those of the lobby NPCs) go in the middle, side by side in the centre too, and
-# "Popular now" in the bottom row, side by side in the centre. A group (Red Rover) opens its modes,
+# categories or groups (groupes:), in this order, one slot apart and centred (Abel, 29/11: as
+# before); the other categories (those of the lobby NPCs) go in the middle, side by side in the
+# centre (Abel, 29/11), and "Popular now" in the bottom row, side by side in the centre. A group (Red Rover) opens its modes,
 # whose back button comes back to the compass. Empty or missing: the compass as before, in three
 # rows, "Popular now" on top and every category in the middle row.
 # a-droite: categories of the middle row that stay apart at its right end, a free column between
@@ -155,8 +155,8 @@ categories:
       - "against two."
     aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, chase-1v2, juggernaut,
       block-fight-rotation-2v2, top-bridge-rotation-2v2, bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
-  # DOUBLE (Abel, 29/11: in place of the category of the parties): every game in 2v2, in the
-  # compass only (no NPC). A party queues from any menu: the queue sees how many it is (two
+  # DOUBLE (Abel, 29/11: in place of the category of the parties): every game in 2v2 but those of
+  # FUN PRACTICE (a category apart: Abel, 29/11), in the compass only (no NPC). A party queues from any menu: the queue sees how many it is (two
   # players in a 2v2 play as one team against another; a party that fills a game plays it
   # against itself, privately). The Rotation 2v2 are in 3 Players (three players and RagoBot).
   double:
@@ -165,12 +165,11 @@ categories:
     slogan: "&9Every game &7in &92v2"
     description:
       - "Every game two against two:"
-      - "Bedwars, Bed fight, Top Bridge,"
-      - "Block placement, Fireball Fight,"
-      - "Capture the Flag..."
+      - "Ranked Bedwars, RBW modes,"
+      - "Bed fight, Top Bridge, Block"
+      - "placement..."
     aussi: [ranked-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo, first-rush-full-duo, attack-defense-2v2,
-      bed-fight-2v2, top-bridge-2v2, block-fight-2v2, fireball-knockback-2v2, ctf-bridge-2v2, ctf-castle-2v2,
-      bedwars-2012-2v2]
+      bed-fight-2v2, top-bridge-2v2, block-fight-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked

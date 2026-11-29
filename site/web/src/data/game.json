@@ -196,9 +196,9 @@
           "colour": "#5555FF"
         }
       ],
-      "description": "Every game two against two: Bedwars, Bed fight, Top Bridge, Block placement, Fireball Fight, Capture the Flag...",
+      "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 13,
+      "modes": 9,
       "also": [
         "ranked-2v2",
         "skyrise-2v2",
@@ -208,11 +208,7 @@
         "attack-defense-2v2",
         "bed-fight-2v2",
         "top-bridge-2v2",
-        "block-fight-2v2",
-        "fireball-knockback-2v2",
-        "ctf-bridge-2v2",
-        "ctf-castle-2v2",
-        "bedwars-2012-2v2"
+        "block-fight-2v2"
       ]
     },
     {

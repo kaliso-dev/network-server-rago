@@ -822,16 +822,17 @@ class LobbySettingsTest {
             assertFalse("double".equals(display.category()), display.mode().id() + ": still in its own category");
         }
         assertEquals(Arrays.asList("ranked-2v2", "skyrise-2v2", "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo",
-                "attack-defense-2v2", "bed-fight-2v2", "top-bridge-2v2", "block-fight-2v2", "fireball-knockback-2v2", "ctf-bridge-2v2",
-                "ctf-castle-2v2", "bedwars-2012-2v2"), doubles.also());
+                "attack-defense-2v2", "bed-fight-2v2", "top-bridge-2v2", "block-fight-2v2"), doubles.also(),
+                "no mode of FUN PRACTICE, a category apart (Abel, 29/11)");
         for (ModeDisplay display : settings.modes()) {
             String id = display.mode().id();
             boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;
-            if (twoByTwo && !display.hidden() && !id.contains("rotation")) {
+            if (twoByTwo && !display.hidden() && !id.contains("rotation") && !"fun".equals(display.category())) {
                 assertTrue(doubles.also().contains(id), id + ": a 2v2 of the selector, in Double");
             }
             if (doubles.also().contains(id)) {
                 assertTrue(twoByTwo && !display.hidden(), id + ": two teams of two, shown");
+                assertFalse("fun".equals(display.category()), id + ": not of FUN PRACTICE");
             }
         }
         for (ModeCategory category : settings.categories()) {

@@ -80,18 +80,19 @@ const TEST_TIMEOUT_MS = 7 * 60 * 1000
 // A new lobby world has a platform at y = 64: players stand at y = 65, at the centre.
 const LOBBY_SPAWN = { x: 0.5, y: 65, z: 0.5 }
 // The compass (ModeMenu, the owner's asks of 22/11, 17h54 and 19h51, boussole.haut of the bundled
-// config.yml): five rows since 27/11 (smaller, everything centred); since 29/11 (Abel) each row side
-// by side in the centre (ModeMenu.rowColumn): Ranked, Double (a lead, in place of Party), Red Rover
-// and 3 Players in the top row, columns 2 to 5; Practice, RBW Modes, Duels and the Arenas (the
+// config.yml): five rows since 27/11 (smaller, everything centred): Ranked, Double (a lead, in place
+// of Party since 29/11), Red Rover and 3 Players in the top row, one slot apart (ModeMenu.compassColumn,
+// Abel 29/11: as before); since 29/11 (Abel) side by side in the centre (ModeMenu.rowColumn):
+// Practice, RBW Modes, Duels and the Arenas (the
 // categories of the lobby NPCs) in the third row (ModeMenu.CENTRE_ROW), columns 2 to 5, Duels in the
 // middle (slot 22), and Fun Practice apart at its right end (slot 26, boussole.a-droite); "Popular
 // now" in the bottom row (the modes with players right now).
 // A click on Duels opens its modes in a menu of their own, with nothing in its top row: the sumo is
 // its lead (a leash, as on Minemen: the owner, 27/11; Bed Fight comes first), the back button in the
 // bottom row. The Arenas are a red wool (the owner, 27/11).
-const COMPASS = { 2: 'diamond_sword', 3: 'lead', 4: 'redstone', 5: 'skull', 20: 'sandstone', 21: 'bed', 22: 'iron_sword', 23: 'wool', 26: 'snowball' }
+const COMPASS = { 1: 'diamond_sword', 3: 'lead', 5: 'redstone', 7: 'skull', 20: 'sandstone', 21: 'bed', 22: 'iron_sword', 23: 'wool', 26: 'snowball' }
 const COMPASS_ROWS = 5
-const RED_ROVER_SLOT = 4
+const RED_ROVER_SLOT = 5
 const DUELS_SLOT = 22
 const POINTS_TO_WIN = 3
 // run-lobby-test.sh places the NPC of the Duels category (point duels), a stats NPC
