@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [installation, serveur-de-test, procédure]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Installer une version sur le serveur de test
 
@@ -25,6 +25,11 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
 ## Dernière installation (29/11, 1h41, personne connecté)
+Commit `f2f8fd4` (PR #68, pas encore fusionnée) : 0 joueur ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-f2f8fd4\plugins\` ; jar rago-bedwars seul ; aucun `config.yml` changé. Démarrage vérifié : 92 modes, aucune erreur. Laissé allumé.
+
+**Deux sessions en même temps (29/11)** : la PR #68 avait d'abord été installée à 1h32 (`274dfed`, sur `61d1f99`) ; à 1h37, une autre session a installé la PR #67 (`a9d9816`) et son jar rago-bedwars a remplacé celui de la #68 sans le savoir. Avant d'installer : regarder les `sauvegarde-avant-maj-*` et `C:\Users\rgabe\Rago\sauvegardes` des dernières minutes, et l'heure du dernier démarrage dans `logs/` ; après : vérifier que les jars en place sont bien les siens (par exemple une classe nouvelle dans le jar).
+
+## Installation de 1h37 (29/11, personne connecté)
 Commit `a9d9816` (PR #67) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-a9d9816\plugins\` ; jars rago-lobby et rago-bedwars (arbre identique à celui de la tête `e835e4f`) ; configs par script (`install_configs_29c.py`, à relancer sans risque) : mode `ffa-low-mid-artemis` dans le lobby (Arenas) et dans RagoBedwars (map `LowMidArtemisFFA`, sorte `ffa`), texte des Arenas ; nouveau monde `Rago\mondes\LowMidArtemisFFA` (level.dat, region, `bedwars.yml` vérifié par `BedwarsMap.fromYaml`). Démarrage vérifié, aucune erreur. Laissé allumé.
 
 ## Installation de 0h56 (29/11, personne connecté)

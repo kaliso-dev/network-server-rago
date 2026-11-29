@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Décisions
 
@@ -22,6 +22,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 12/11 | 5 minutes sans file classée après une partie classée abandonnée | [[Files, Ranked et ELO]] |
 | 13/11 | Les files classées **ignorent la priorité** des rangs payants | [[Files, Ranked et ELO]] |
 | 13/11 | Site : sombre aux couleurs du logo, puis refonte « Master your skills » qui parle Minecraft ; le practice d'abord | [[Site]] |
+| 29/11 | Alerte d'achat d'obsidienne pour les mods de test privés d'Abel (« Obbydetector chaque fois qu'un ennemi achete de l'obby alerter le joueur ») : envoyée par RagoBedwars sur le canal `rago:practice`, seulement aux joueurs qui ont la permission `rago.practice.mods` (op par défaut), le dépôt étant public ; poussée et installée sur le serveur de test avec l'accord d'Abel (« Oui tu peux ») | [[Bed Wars]], PR #68 |
 
 ## Plan de sortie publique (21/11 au 25/11)
 | Date | Décision | Note |

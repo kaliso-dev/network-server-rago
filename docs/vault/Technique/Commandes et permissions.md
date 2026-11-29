@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [commandes, permissions]
-maj: 2026-11-25
+maj: 2026-11-29
 ---
 # Commandes et permissions
 
@@ -10,6 +10,7 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 ## Permissions
 - `rago.admin` > `rago.mod` > `rago.staff` > avantages `rago.perk.*` (`chat`, `fly`, `join`, `nick`, `message`, `speed`, `spectate` (plus utilisé), `host`, `gift`, `gadgets`, `booster`), cosmétiques `rago.cosmetic.<id>`.
 - `rago.lobby.admin` (lobby : spawn, points, build), `rago.combat.admin` (`/kb`), `rago.bedwars.admin` (`/bw`), `rago.build.admin` et `rago.build.construire` (outils de build).
+- `rago.practice.mods` (op par défaut ; PR #68, pas encore fusionnée, installée sur le serveur de test) : le joueur reçoit, sur le canal `rago:practice`, les achats d'obsidienne de ses ennemis pour les mods de test d'Abel ([[Bed Wars]]).
 - `/owner` : seulement le compte de `outils-owner.compte` avec `rago.admin` ([[Outils Owner]]).
 
 ## RagoLobby

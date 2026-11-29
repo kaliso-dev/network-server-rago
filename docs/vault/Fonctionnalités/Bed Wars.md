@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [bedwars, ragobedwars, rbw]
-maj: 2026-11-28
+maj: 2026-11-29
 code: bukkit/rago-bedwars (BedwarsGame, BedwarsHost, Instances…)
 ---
 # Bed Wars
@@ -13,6 +13,7 @@ Les modes Bed Wars sont joués par **RagoBedwars** (`bukkit/rago-bedwars`, 60 cl
 - **Forges** (`forge:`) : un nœud de fer donne 30 lingots/min (2 à la fois) ; 1 nœud sur les maps lentes, 2 moyennes, 3 rapides, +1 sur les maps à 4 équipes ; or 8/min (12 sur les maps de 4 îles ou moins) ; au plus 48 fers et 16 ors par terre ; deux fois plus vite les 30 premières secondes. Toutes rapides sauf Lighthouse et Lotus (lentes en solo, moyennes en équipe). La file RBW est plus lente (`forge.modes`) : 60 fers et 8 ors/min en 1v1, 90 et 12 en 2v2 à 4v4. **Split de la forge** (PR #42) : un coéquipier dans les 5×5 blocs autour reçoit autant (`partage-rayon: 2.5`), fer et or seulement.
 - **Générateurs** : diamant toutes les 30 / 23 / 12 s (tiers I à III, max 4), émeraude 65 / 50 / 35 s (max 2). **Événements** : Diamond II à 6 min, Emerald II à 12, Diamond III à 18, Emerald III à 24, **plus de lits à 30**, fin (égalité) à 45.
 - **Shop** (villageois « ITEM SHOP ») : Quick Buy + 7 catégories (Blocks, Melee, Armor, Tools, Ranged, Potions, Utility), 3 rangées de 7, prix d'Hypixel en solo et duo ; le Quick Buy et le hotbar manager sont ceux que le joueur a copiés d'Hypixel ([[Import Hypixel]]), sinon un défaut. Armure gardée, pioche et hache qui perdent un tier à la mort, cisailles gardées. **Améliorations et pièges** au PNJ des upgrades (Sharpened Swords, Reinforced Armor, etc., file de 3 pièges) ; **objets spéciaux** d'Hypixel (`Utilities`) ; coffres d'île et ender chest.
+- **Achat d'obsidienne et mods de test d'Abel** (PR #68, pas encore fusionnée ; installée sur le serveur de test le 29/11) : quand un joueur achète de l'obsidienne, RagoBedwars prévient sur le canal de plugin `rago:practice` chaque joueur d'une autre équipe qui a la permission `rago.practice.mods` (op par défaut) et dont le client écoute ce canal (les mods de test privés d'Abel, ObbyDetector, injectés dans Rago Client par Rago NoDelay Admin) : message `buy`, `obsidian`, nom de l'acheteur en couleur, nombre (UTF-8, séparés par un caractère nul). Rien ne change pour les autres joueurs. Le compte qAbel n'est pas op sur le serveur de test (29/11).
 - **Boules de feu** au clic droit (valeurs de BedWars1058 : vitesse 1, rayon 3, recul 1,0 et 0,65, 1 cœur aux autres et à soi, rien aux coéquipiers) ([[Boules de feu et TNT]]).
 - **Morts** : le kill revient au dernier qui a frappé dans les 10 s, avec ses ressources ; retour au bout de **5 s** tant que le lit tient (spectateur en attendant), sinon **final kill** ; « X was Y's final #41,000. FINAL KILL! » (total à vie) ; protection au respawn 1,5 s dans tous les modes où l'on revient.
 - **Lits** : on ne casse pas le sien ; l'annonce donne le total de lits cassés du joueur. **Blocs** : on ne casse que ce qui a été posé ; pas de bloc à moins de 3 blocs d'un spawn, 2 d'un générateur, ni au-dessus de `hauteur-max` ; explosions : jamais le verre blast-proof, l'obsidienne ni les lits ; l'end stone résiste aux boules de feu, pas à la TNT.
