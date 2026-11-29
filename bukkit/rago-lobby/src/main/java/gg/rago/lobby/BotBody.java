@@ -90,9 +90,10 @@ final class BotBody {
 
     /**
      * A new player of this name and id, with this skin (null: none), logged in now: the join event
-     * runs before this returns (the lobby puts it at its spawn).
+     * runs before this returns (the lobby puts it at its spawn). Its ping in the tab list: ping
+     * milliseconds, set before the join so that the players see it from the start.
      */
-    static BotBody login(UUID id, String name, Skin skin, Location at) throws ReflectiveOperationException {
+    static BotBody login(UUID id, String name, Skin skin, Location at, int ping) throws ReflectiveOperationException {
         Nms n = nms();
         Object minecraft = n.minecraftServer.invoke(Bukkit.getServer());
         Object world = n.worldHandle.invoke(at.getWorld());
@@ -103,6 +104,9 @@ final class BotBody {
         }
         Object interact = n.newInteractManager.newInstance(world);
         Object entity = n.newEntityPlayer.newInstance(minecraft, world, profile, interact);
+        if (n.latency != null) {
+            n.latency.setInt(entity, Math.max(0, ping));
+        }
         int entityId = (Integer) n.getId.invoke(entity);
         final Queue<double[]> arrived = new ConcurrentLinkedQueue<>();
         final int self = entityId;
@@ -199,6 +203,17 @@ final class BotBody {
             }
         }
         return knocked;
+    }
+
+    /**
+     * Its ping in the tab list, in milliseconds: the server keeps a player's from the answers of its
+     * client, which never come for it (0 ms until now). The players see it at the server's next
+     * update of the pings (every 30 seconds).
+     */
+    void ping(int millis) throws ReflectiveOperationException {
+        if (nms.latency != null) {
+            nms.latency.setInt(handle(), Math.max(0, millis));
+        }
     }
 
     /** True while it eats (an item in use). */
@@ -559,6 +574,8 @@ final class BotBody {
         final Field strafe;
         final Field forward;
         final Field jumping;
+        /** EntityPlayer.ping: its ping in the tab list; null if this server has none. */
+        final Field latency;
         final Class<?> velocityPacket;
         final Field velocityId;
         final Field velocityX;
@@ -664,6 +681,13 @@ final class BotBody {
             strafe = living.getField("aZ");
             forward = living.getField("ba");
             jumping = declared(living, "aY");
+            Field ping = null;
+            try {
+                ping = entityPlayer.getField("ping");
+            } catch (NoSuchFieldException e) {
+                // another server: its tab ping stays as the server keeps it
+            }
+            latency = ping != null && ping.getType() == int.class ? ping : null;
 
             velocityPacket = Class.forName(root + "PacketPlayOutEntityVelocity");
             velocityId = declared(velocityPacket, "a");
