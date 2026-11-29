@@ -76,10 +76,12 @@ final class PartyDuels {
 
     /**
      * Whether two parties of these sizes duel in this mode: two teams, each the size of a party
-     * (the same for both), never ranked.
+     * (the same for both), never ranked; never a Rotation 2v2, whose teams change at each round
+     * (the two parties would be mixed).
      */
     static boolean fits(GameMode mode, int size, int otherSize) {
-        return mode.teams() == 2 && !mode.ranked() && size >= 2 && size == otherSize && mode.playersPerTeam() == size;
+        return mode.teams() == 2 && !mode.ranked() && size >= 2 && size == otherSize && mode.playersPerTeam() == size
+                && !BotSettings.ROTATION_MODES.contains(mode.id());
     }
 
     /** The modes of the Duels that two parties of these sizes play now, in the order of config.yml. */
