@@ -54,4 +54,19 @@ Abel, 29/11 : « c'est une bonne idée, mais concretement le mod, c'est quoi la 
 
 Valeurs de départ, **à confirmer avec Abel** : la map (Block placement ou Top Bridge), l'objectif et la durée.
 
+**Chase** (idée d'Abel, 29/11, rien n'est codé). Ses mots : « Ca ce passe dans une map double en bedwars [...] 2 joueur dans la meme équipe [...] contre 1 joueur tout seul [...] les 3 joueurs sont en final kill [...] le but tuer la team adverse. » Le joueur seul doit fuir et gagner le 1v2.
+- **Stuff du seul** : « plein de block », des fireballs, une potion de jump, des gapples, « p4 sharp 1 armure en diams épée fer et 1 pearl ». Les deux autres ont le même stuff, « sauf armure en fer ».
+- **Rotation** : chacun est seul à son tour, et à la fin le plus de manches gagnées gagne, « comme un clutch simulator ».
+- **Départ** : le seul apparaît 5 blocs devant le duo, et pendant la première seconde, personne ne peut utiliser d'objet (fireball, perle, etc.).
+
+Ce qui a été compris et proposé à Abel :
+- Les « maps doubles » sont les maps Bedwars à 8 équipes, celles du Bedwars Normal 2s.
+- Les quantités sont des valeurs de départ.
+- Le duo part d'une base, et chaque manche se joue sur une nouvelle map.
+
+**À VÉRIFIER avec Abel** :
+- Une limite de temps par manche, et qui gagne si elle est atteinte.
+- La pioche et les cisailles.
+- Les quantités : blocs, fireballs, gapples, potion de jump.
+
 Voir aussi [[Boussole et menus]], [[Party, amis et messages]].
