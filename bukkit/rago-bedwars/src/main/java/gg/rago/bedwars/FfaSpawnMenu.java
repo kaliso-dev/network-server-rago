@@ -14,8 +14,8 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 /**
  * The menu of the FFA where a player chooses where they spawn: each spawn of the map (apparitions:
- * in its bedwars.yml: "Top bridge", "Low", "Mid"...), then Random, among all of them, the bases and
- * the diamonds. One row; the choice they have is lit. Main thread only.
+ * in its bedwars.yml: "Top bridge", "Low", "Mid", "Diamond", "Base"...), then Random, among all of
+ * them. One row; the choice they have is lit. Main thread only.
  */
 final class FfaSpawnMenu {
 
@@ -25,8 +25,11 @@ final class FfaSpawnMenu {
     /** The icons of the spawns, in their order (a ladder for the top bridge, grass for the low, an emerald for the mid). */
     private static final List<Material> ICONS = Arrays.asList(Material.LADDER, Material.GRASS, Material.EMERALD,
             Material.QUARTZ_BLOCK, Material.GOLD_BLOCK, Material.DIAMOND_BLOCK, Material.ENDER_STONE, Material.OBSIDIAN);
-    /** The names of the spawns of Archway FFA, in the order of their icons. */
+    /** The names of the spawns of the FFA maps, in the order of their icons (Diamond and Base: their own, below). */
     private static final List<String> NAMED = Arrays.asList(TOP_BRIDGE, "Low", "Mid");
+    /** The spawns on the diamonds (a diamond) and in the bases (a bed): Abel's spawns of 29/11. */
+    static final String DIAMOND = "Diamond";
+    static final String BASE = "Base";
 
     private FfaSpawnMenu() {
     }
@@ -78,10 +81,17 @@ final class FfaSpawnMenu {
     }
 
     /**
-     * The icon of a spawn: the one of its name for those of Archway FFA (Top bridge, Low, Mid), so
-     * that Low and Mid keep theirs on a map without the top bridge; else the one of its place.
+     * The icon of a spawn: the one of its name for those of the FFA maps (Top bridge, Low, Mid,
+     * Diamond, Base), so that each keeps its own on a map without the top bridge; else the one of
+     * its place.
      */
     static Material iconOf(String name, int index) {
+        if (DIAMOND.equals(name)) {
+            return Material.DIAMOND;
+        }
+        if (BASE.equals(name)) {
+            return Material.BED;
+        }
         int named = NAMED.indexOf(name);
         return ICONS.get(named >= 0 ? named : Math.min(index, ICONS.size() - 1));
     }

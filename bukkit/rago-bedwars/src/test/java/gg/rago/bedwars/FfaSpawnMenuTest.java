@@ -22,6 +22,13 @@ class FfaSpawnMenuTest {
     }
 
     @Test
+    void theDiamondsAndTheBasesHaveTheirsWhereverTheyAre() {
+        // Abel's spawns of 29/11: on the diamonds and in the bases
+        assertEquals(Material.DIAMOND, FfaSpawnMenu.iconOf("Diamond", 3));
+        assertEquals(Material.BED, FfaSpawnMenu.iconOf("Base", 1));
+    }
+
+    @Test
     void anotherSpawnHasTheIconOfItsPlace() {
         assertEquals(Material.QUARTZ_BLOCK, FfaSpawnMenu.iconOf("North", 3));
         assertEquals(Material.OBSIDIAN, FfaSpawnMenu.iconOf("Far", 12), "the last icon past the end");

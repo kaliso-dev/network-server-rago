@@ -1669,21 +1669,23 @@ modes:
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
-    # the fight kit, with 3 fireballs, a pearl, 2 stacks of wool (the blocks go after 10 s, and
-    # only on the islands) and shears: diamond leggings and boots, a red leather helmet and
-    # chestplate, all with Protection IV
+    # the fight kit, with 3 fireballs, a pearl, 2 stacks of wool (the blocks go after 10 s) and
+    # shears: diamond leggings and boots, a red leather helmet and chestplate, all with Protection
+    # IV; the spawns: the top bridge, the emeralds, the diamonds, the bases (Abel, 29/11)
     kit: [STONE_SWORD, "GOLDEN_APPLE 64", "FIREBALL 3", ENDER_PEARL, "WOOL 64", "WOOL 64", SHEARS]
     description:
       - "Free for all on Archway FFA,"
       - "in diamond armour: spawn on"
-      - "the top bridge, low, mid or"
-      - "at random; come and go when"
-      - "you like. A kill heals you and"
+      - "the top bridge, the emeralds,"
+      - "the diamonds, a base or at"
+      - "random; come and go when you"
+      - "like. A kill heals you and"
       - "gives your whole kit back."
   # Low Mid FFA Artemis (the owner's ask of 29/11: « le meme mod que FFA Archway mais sur une
   # differente map et sans top bridge »): the FFA above, its kit as each player arranged it
   # (kit-de: ffa), its armour, damage and rules, on Low Mid FFA Artemis (the owner's Artemis with
-  # bridges of wool between its islands): spawn low, mid or at random, no top bridge
+  # bridges of wool between its islands): spawn on the emeralds, the diamonds, a base or at
+  # random (Abel, 29/11), no top bridge
   ffa-low-mid-artemis:
     nom: "&cLow Mid FFA Artemis"
     categorie: arenes
@@ -1695,7 +1697,8 @@ modes:
     description:
       - "Free for all on Low Mid FFA"
       - "Artemis, in diamond armour:"
-      - "spawn low, mid or at random;"
+      - "spawn on the emeralds, the"
+      - "diamonds, a base or at random;"
       - "come and go when you like. A"
       - "kill heals you and gives your"
       - "whole kit back."

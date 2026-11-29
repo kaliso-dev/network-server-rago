@@ -134,7 +134,7 @@ public final class RagoBedwars extends JavaPlugin {
         PluginCommand bw = getCommand("bw");
         bw.setExecutor(commands);
         bw.setTabCompleter(commands);
-        // the FFA: where one spawns (Archway FFA: Top bridge, Low, Mid or Random)
+        // the FFA: where one spawns (FFA Ranked Bedwars: Top bridge, Low, Mid, Diamond, Base or Random)
         getCommand("ffaspawn").setExecutor((sender, command, label, args) -> {
             if (!(sender instanceof org.bukkit.entity.Player)) {
                 return true;

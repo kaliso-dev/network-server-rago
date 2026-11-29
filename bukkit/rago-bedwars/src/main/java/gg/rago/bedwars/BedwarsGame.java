@@ -1304,8 +1304,13 @@ class BedwarsGame {
 
     /** True if the block is within this horizontal radius of the point, from just under it to this height above. */
     static boolean near(MapPoint point, Block block, double radius, int height) {
-        return point != null && point.flatDistanceSquared(block.getX(), block.getZ()) < radius * radius
-                && block.getY() >= point.blockY() - 1 && block.getY() <= point.blockY() + height;
+        return near(point, block.getX(), block.getY(), block.getZ(), radius, height);
+    }
+
+    /** The same, for the block at these coordinates. */
+    static boolean near(MapPoint point, int x, int y, int z, double radius, int height) {
+        return point != null && point.flatDistanceSquared(x, z) < radius * radius
+                && y >= point.blockY() - 1 && y <= point.blockY() + height;
     }
 
     // --- Beds -----------------------------------------------------------------------------------
