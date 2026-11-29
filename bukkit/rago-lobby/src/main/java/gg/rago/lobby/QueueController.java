@@ -614,6 +614,14 @@ final class QueueController {
             }
             return;
         }
+        if (BotSettings.ROTATION_MODES.contains(mode.id()) && players.size() == mode.playersPerMatch() - 1
+                && RagoBots.botOf(party) == null) {
+            // the Rotation 2v2 of a party of three (Abel, 29/11): RagoBot is the fourth player
+            Parties.boxed(leader, ChatColor.YELLOW + mode.name() + ChatColor.YELLOW + " is for a party of three with "
+                    + ChatColor.GRAY + BotSettings.NAME + ChatColor.YELLOW + ": " + ChatColor.WHITE + "/p invite "
+                    + BotSettings.NAME + ChatColor.YELLOW + " first, then pick the mode again.");
+            return;
+        }
         if (players.size() > mode.playersPerTeam()) {
             Parties.boxed(leader, ChatColor.RED + "Your party has " + players.size() + " players: too many for "
                     + mode.name() + ChatColor.RED + " (" + format(mode) + ").");

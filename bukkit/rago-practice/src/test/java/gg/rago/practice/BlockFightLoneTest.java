@@ -26,6 +26,7 @@ class BlockFightLoneTest {
         assertEquals(3, config.getInt("block-fight-1v2.manches"), "each one alone once");
         assertEquals(2, config.getInt("block-fight-1v2.points-seul"));
         assertEquals(1, config.getInt("block-fight-1v2.points-duo"));
+        assertEquals(3, config.getInt("block-fight-rotation-2v2.manches"), "the Rotation 2v2: each pairing once");
     }
 
     @Test
@@ -36,6 +37,7 @@ class BlockFightLoneTest {
             {"block-fight-1v2.manches", "31"},
             {"block-fight-1v2.points-seul", "11"},
             {"block-fight-1v2.points-duo", "-1"},
+            {"block-fight-rotation-2v2.manches", "0"},
         };
         for (String[] value : wrong) {
             YamlConfiguration config = bundled();
@@ -50,5 +52,6 @@ class BlockFightLoneTest {
         assertEquals("  1st - Alice - 4 points, 1 round won alone",
                 ChatColor.stripColor(BlockFightTurns.topLine(0, "Alice", 4, 1)));
         assertEquals("  2nd - Bob - 1 point, 0 rounds won alone", ChatColor.stripColor(BlockFightTurns.topLine(1, "Bob", 1, 0)));
+        assertEquals("  1st - RagoBot - 2 rounds won", ChatColor.stripColor(BlockFightTurns.pairsLine(0, "RagoBot", 2)));
     }
 }

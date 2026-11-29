@@ -121,6 +121,14 @@ block-fight-1v2:
   points-seul: 2
   points-duo: 1
 
+# The Rotation 2v2 of the block placement (Abel, 29/11: a party of three with RagoBot), on the maps
+# of block-fight: four players, the teams change at each round so that each plays with each of the
+# three others in turn; each round a game to points-pour-gagner.block-fight, a round won +1 for each
+# of its two winners; manches rounds (1 to 30, 3: each pairing once); the most rounds won win.
+# Starting value, to set in game with Abel.
+block-fight-rotation-2v2:
+  manches: 3
+
 # The block placement arena (open to everyone) plays on this map of the owner: its green arena in
 # its walls of barriers. The players come in anywhere on the grass; its slime blocks (the one in the
 # black pit of the corner) throw whoever stands on them three blocks up and two forward. Its gold

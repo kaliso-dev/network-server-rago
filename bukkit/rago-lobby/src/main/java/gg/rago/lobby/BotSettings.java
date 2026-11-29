@@ -21,17 +21,24 @@ final class BotSettings {
     /**
      * The modes of the bundled config: those the owner asked for first (22/11), then Boxing and
      * Lobby Fight 1v1, step 1 of the owner's order of 22/11 (17h54), then the Block Placement 1v1
-     * and 2v2 and its Red Rover, step 2, then the Block edit 1v1 and its Red Rover, step 3.
+     * and 2v2 and its Red Rover, step 2, then the Block edit 1v1 and its Red Rover, step 3, then the
+     * Rotation 2v2 of a party of three (Abel, 29/11).
      */
     static final List<String> DEFAULT_MODES = Collections.unmodifiableList(Arrays.asList("top-bridge-1v1", "top-bridge-2v2",
             "sumo", "boxing", "lobby-fight-1v1", "block-fight-1v1", "block-fight-2v2", "red-rover-block-placement",
-            "block-edit-duel", "red-rover-block-edit"));
+            "block-edit-duel", "red-rover-block-edit", "block-fight-rotation-2v2", "top-bridge-rotation-2v2"));
     /**
      * The modes where it places and breaks blocks, as a player there (step 2 of the owner's order
      * of 22/11, 17h54: the Block Placement 1v1 and 2v2, and its Red Rover).
      */
     static final java.util.Set<String> BLOCK_MODES = Collections.unmodifiableSet(new java.util.HashSet<>(
-            Arrays.asList("block-fight-1v1", "block-fight-2v2", "red-rover-block-placement")));
+            Arrays.asList("block-fight-1v1", "block-fight-2v2", "red-rover-block-placement", "block-fight-rotation-2v2")));
+    /**
+     * The Rotation 2v2 (Abel, 29/11: « des mods 2v2 a 3 »): made for a party of three with it, the
+     * fourth player; a party of three without it is asked to invite it.
+     */
+    static final java.util.Set<String> ROTATION_MODES = Collections.unmodifiableSet(new java.util.HashSet<>(
+            Arrays.asList("block-fight-rotation-2v2", "top-bridge-rotation-2v2")));
     /**
      * The modes of the block edit, the wall of wool between it and the other (step 3 of the owner's
      * order of 22/11, the choices by default of its proposal, approved on 23/11): it opens the wall,

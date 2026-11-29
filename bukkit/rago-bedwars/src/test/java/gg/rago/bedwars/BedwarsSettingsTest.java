@@ -77,7 +77,7 @@ class BedwarsSettingsTest {
     void readsTheBundledConfig() throws Exception {
         BedwarsSettings settings = BedwarsSettings.read(bundled());
         assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "top-bridge-1v1",
-                "top-bridge-2v2", "skyrise-1v1", "skyrise-2v2", "skyrise-resources-1v1", "skyrise-resources-2v2",
+                "top-bridge-2v2", "top-bridge-rotation-2v2", "skyrise-1v1", "skyrise-2v2", "skyrise-resources-1v1", "skyrise-resources-2v2",
                 "first-rush", "first-rush-duo", "first-rush-full", "first-rush-full-duo", "top-bridge-ffa", "ffa",
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
@@ -160,6 +160,10 @@ class BedwarsSettingsTest {
         assertEquals(6, rotation.topBedFightRounds, "Top BedFight 1v2: each one alone twice (starting value)");
         assertEquals(2, rotation.pointsAlone);
         assertEquals(1, rotation.pointsDuo);
+        assertEquals(BedwarsSettings.Kind.TOP_BRIDGE_ROTATION, settings.kind("top-bridge-rotation-2v2"));
+        assertEquals(settings.mapsOf("top-bridge-2v2"), settings.mapsOf("top-bridge-rotation-2v2"), "the maps of Top Bridge");
+        assertTrue(settings.topBridge("top-bridge-rotation-2v2"), "on the top bridge of Top Bridge");
+        assertEquals(6, settings.topBridgePairRounds(), "Top Bridge Rotation 2v2: each pairing twice (starting value)");
         assertEquals(BedwarsSettings.Kind.FFA, settings.kind("ffa"));
         assertEquals(BedwarsSettings.Kind.ARENA, BedwarsSettings.Kind.of(" Arene "), "the kind stays for a mode that wants it");
         assertFalse(settings.modes().contains("free-ffa"), "Arena Free is on the owner's Arena, in the practice plugin");

@@ -67,6 +67,8 @@ final class LoneTurns {
             gamer.team = id.equals(rotation.alone()) ? alone : duo;
             gamer.team.members.add(id);
         }
+        // the opponents of each one in the lobby: the sidebar shows their ping
+        game.plugin.lobby().teamsChanged(rotation.teams());
     }
 
     /** The team of the player alone this round. */

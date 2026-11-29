@@ -354,6 +354,9 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new TopBedFightGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT_1V2:
                 return new TopBedFightLoneGame(plugin, this, instance, mode.id(), name, sides);
+            case TOP_BRIDGE_ROTATION:
+                return new TopBridgeRotationGame(plugin, this, instance, mode.id(), name, sides,
+                        plugin.settings().topBridgePairRounds());
             case LOBBY_FIGHT:
                 return new LobbyFightGame(plugin, this, instance, mode.id(), name, sides);
             case LOBBY_FIGHT_FFA:

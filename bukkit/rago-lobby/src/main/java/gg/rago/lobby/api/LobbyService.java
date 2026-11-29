@@ -239,6 +239,15 @@ public interface LobbyService {
     }
 
     /**
+     * The teams of a game changed while it plays (a game in turn: the 1v2 where each plays alone,
+     * the Rotation 2v2 where each plays with each): for each player, their opponents are now the
+     * players of the other teams (RagoBot fights them, the sidebar shows their ping). A lobby
+     * without it ignores it.
+     */
+    default void teamsChanged(List<List<UUID>> teams) {
+    }
+
+    /**
      * An item of another plugin in this player's lobby hotbar, in its last slot (that of the
      * profile) while it is set, as the red dye of an event the player waits for: a right click on
      * it runs {@code onUse}. It shows whenever they are in the lobby, and goes with a null item (or

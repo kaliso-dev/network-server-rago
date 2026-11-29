@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 21,
+      "modes": 23,
       "also": []
     },
     {
@@ -156,9 +156,9 @@
           "colour": "#FFFF55"
         }
       ],
-      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2: each plays alone in turn. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
+      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2: each plays alone in turn. Rotation 2v2 with RagoBot: each plays with each. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
       "skin": null,
-      "modes": 11,
+      "modes": 13,
       "also": [
         "red-rover-sumo",
         "red-rover-block-edit",
@@ -168,6 +168,8 @@
         "bed-fight-1v2",
         "top-bed-fight-1v2",
         "block-fight-1v2",
+        "block-fight-rotation-2v2",
+        "top-bridge-rotation-2v2",
         "bed-break-simulator-1v2",
         "invis-practice-1v2",
         "clutch-scenario-1v2"
@@ -262,10 +264,11 @@
     {
       "id": "top-bridge",
       "name": "Top Bridge",
-      "description": "The fight on the top bridge of Antenna, on the 20 RBW maps: rounds to 5 points in 1v1 or 2v2.",
+      "description": "The fight on the top bridge of Antenna, on the 20 RBW maps: rounds to 5 points in 1v1 or 2v2, the Rotation 2v2.",
       "modes": [
         "top-bridge-1v1",
-        "top-bridge-2v2"
+        "top-bridge-2v2",
+        "top-bridge-rotation-2v2"
       ]
     },
     {
@@ -282,11 +285,12 @@
     {
       "id": "block-placement",
       "name": "Block placement",
-      "description": "Build, clutch and fight on the block placement maps: 1v1, 2v2 or 1v2.",
+      "description": "Build, clutch and fight on the block placement maps: 1v1, 2v2, 1v2, the Rotation 2v2.",
       "modes": [
         "block-fight-1v1",
         "block-fight-2v2",
-        "block-fight-1v2"
+        "block-fight-1v2",
+        "block-fight-rotation-2v2"
       ]
     },
     {
@@ -807,6 +811,21 @@
       ]
     },
     {
+      "id": "block-fight-rotation-2v2",
+      "name": "Block placement Rotation 2v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three friends and RagoBot: the teams change each round, each plays with each, 3 rounds to 100: the most rounds won win.",
+      "plugins": []
+    },
+    {
       "id": "top-bridge-ffa",
       "name": "Top Bridge FFA",
       "colour": "#FF5555",
@@ -989,6 +1008,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Top Bridge, two against two: the first team to 5 points.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "top-bridge-rotation-2v2",
+      "name": "Top Bridge Rotation 2v2",
+      "colour": "#55FF55",
+      "icon": "LADDER",
+      "category": "duels",
+      "group": "top-bridge",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three friends and RagoBot: the teams change each round, each plays with each. Rounds of one life: the most rounds won win.",
       "plugins": [
         "bedwars"
       ]

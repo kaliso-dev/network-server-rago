@@ -1,6 +1,7 @@
 package gg.rago.game;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -18,7 +19,7 @@ import java.util.function.BiPredicate;
  * Bukkit here: the players are whatever T is (their UUID in the game). Shared by the 1v2 of
  * RagoBedwars (Bed Fight, Top BedFight) and of RagoPractice (Block Placement).
  */
-public final class LoneRotation<T> {
+public final class LoneRotation<T> implements TeamRounds<T> {
 
     /**
      * The points of a round, and how many rounds: starting values, to set in game with Abel. The
@@ -137,6 +138,18 @@ public final class LoneRotation<T> {
     /** Who plays alone this round. */
     public T alone() {
         return turns.get((round() - 1) % turns.size());
+    }
+
+    /** The one alone (team 0), the others together (team 1). */
+    @Override
+    public List<List<T>> teams() {
+        return Arrays.asList(Collections.singletonList(alone()), duo());
+    }
+
+    /** Won by the one alone (team 0) or by the others (team 1); null: nobody. */
+    @Override
+    public boolean wonBy(Integer team) {
+        return won(team == null ? null : team == 0);
     }
 
     /** Who plays alone in the round after this one (the same one when nobody else may). */

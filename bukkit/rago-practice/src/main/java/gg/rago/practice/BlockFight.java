@@ -2,6 +2,7 @@ package gg.rago.practice;
 
 import gg.rago.game.GameMode;
 import gg.rago.game.LoneRotation;
+import gg.rago.game.PairRotation;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -43,6 +44,10 @@ import org.bukkit.inventory.ItemStack;
  * play alone (a party of 3, three strangers), the game is played in rounds, each one alone in turn
  * ({@link BlockFightTurns}): the map is rebuilt for each round, the most points win. A party of two
  * with a stranger: one game, the stranger alone.
+ *
+ * <p>The Rotation 2v2 (block-fight-rotation-2v2, the same ask: a party of three with RagoBot) is a
+ * 2v2 where the teams change at each round, each player with each of the three others in turn
+ * ({@link PairRotation}, block-fight-rotation-2v2.manches rounds): the most rounds won win.
  */
 final class BlockFight extends Duel {
 
@@ -55,8 +60,10 @@ final class BlockFight extends Duel {
 
     /** The target of the one alone of a 1v2 (block-fight-1v2); 0 for a duel of two sides of the same size. */
     private int loneTarget;
-    /** The rounds of a 1v2 in turn, or null. */
+    /** The rounds where the teams change (a 1v2 in turn, a Rotation 2v2), or null. */
     private BlockFightTurns turns;
+    /** The mode of the Rotation 2v2: four players, the teams change at each round. */
+    static final String ROTATION_MODE = "block-fight-rotation-2v2";
 
     BlockFight(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, int target) {
         super(host, mode, arena, teams, target);
@@ -68,7 +75,25 @@ final class BlockFight extends Duel {
      * may play alone ({@link LoneRotation#order}).
      */
     static BlockFight create(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, int target,
-            BlockFightTurns.Settings lone) {
+            BlockFightTurns.Settings lone, int pairRounds) {
+        List<Player> all = new ArrayList<>();
+        for (List<Player> team : teams) {
+            all.addAll(team);
+        }
+        if (ROTATION_MODE.equals(mode.id()) && all.size() == PairRotation.PLAYERS && pairRounds > 0) {
+            PairRotation<UUID> pairs = new PairRotation<>(ids(all), pairRounds);
+            List<List<Player>> sides = new ArrayList<>();
+            for (List<UUID> team : pairs.teams()) {
+                List<Player> side = new ArrayList<>();
+                for (UUID id : team) {
+                    side.add(all.get(pairs.players().indexOf(id)));
+                }
+                sides.add(side);
+            }
+            BlockFight game = new BlockFight(host, mode, arena, sides, target);
+            game.turns = new BlockFightTurns(game, pairs);
+            return game;
+        }
         if (teams.size() != 1 || teams.get(0).size() < 3 || lone == null) {
             return new BlockFight(host, mode, arena, teams, target);
         }
@@ -81,7 +106,7 @@ final class BlockFight extends Duel {
                 target);
         game.loneTarget = lone.target;
         if (order.size() > 1 && lone.rounds.rounds > 1) {
-            game.turns = new BlockFightTurns(game, ids(players), ids(order), lone.rounds);
+            game.turns = new BlockFightTurns(game, new LoneRotation<>(ids(players), ids(order), lone.rounds));
         }
         return game;
     }
@@ -142,7 +167,7 @@ final class BlockFight extends Duel {
         }
     }
 
-    /** In a 1v2 in turn, the full countdown before each round: the sides have changed. */
+    /** In a game in turn, the full countdown before each round: the sides have changed. */
     @Override
     int roundCountdown() {
         return turns != null ? countdownSeconds() : super.roundCountdown();
@@ -167,17 +192,26 @@ final class BlockFight extends Duel {
         }
     }
 
-    /** This side reached its target: in a 1v2 in turn, the round is theirs. */
+    /** This side reached its target: in a game in turn, the round is theirs. */
     @Override
     void wonBy(int side) {
         if (turns != null) {
-            turns.roundWon(side == 0);
+            turns.roundWon(side);
             return;
         }
         super.wonBy(side);
     }
 
-    /** A player gone from a 1v2 in turn ends it on the points (they lose). */
+    /** In a game in turn, the lobby learns the teams of the round (RagoBot fights the other one). */
+    @Override
+    void roundReset() {
+        super.roundReset();
+        if (turns != null) {
+            plugin.lobby().teamsChanged(sides);
+        }
+    }
+
+    /** A player gone from a game in turn ends it on the points (they lose). */
     @Override
     void leave(Player player, boolean toLobby) {
         if (turns != null && phase != Phase.ENDED && !turns.over()) {

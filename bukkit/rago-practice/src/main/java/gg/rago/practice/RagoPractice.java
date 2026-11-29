@@ -2,6 +2,7 @@ package gg.rago.practice;
 
 import gg.rago.game.ArenaGrid;
 import gg.rago.game.LoneRotation;
+import gg.rago.game.PairRotation;
 import gg.rago.game.RedRoverRotation;
 import gg.rago.lobby.api.LobbyService;
 import gg.rago.lobby.api.MatchHost;
@@ -277,8 +278,9 @@ public final class RagoPractice extends JavaPlugin {
         alsoRanked(blockFight, "ranked-block-fight-1v1");
         // the 2v2 host plays the 1v2 too (block-fight-1v2, alsoSize at the end): three players as one team
         BlockFightTurns.Settings blockLone = blockFightLone(config);
-        PracticeHost blockFight2v2 = register("block-fight-2v2", (h, m, a, t) -> BlockFight.create(h, m, a, t, blocks, blockLone),
-                slots, spacing, false);
+        int blockPairs = config.getInt("block-fight-rotation-2v2.manches", 3);
+        PracticeHost blockFight2v2 = register("block-fight-2v2", (h, m, a, t) -> BlockFight.create(h, m, a, t, blocks, blockLone,
+                blockPairs), slots, spacing, false);
         onMaps(blockFight2v2, blockMaps);
         // the rows of the old Top Fight, and of Attack and Defense (on the owner's maps, in the Bed
         // Wars plugin), stay reserved, so that the other modes keep their zones
@@ -389,6 +391,8 @@ public final class RagoPractice extends JavaPlugin {
         alsoSize(fireballHost, "fireball-knockback-3v3");
         // Block Placement 1v2 (Abel, 29/11: « des mods 2v2 a 3 »): by the host of the 2v2, on its maps
         alsoSize(blockFight2v2, "block-fight-1v2");
+        // the Rotation 2v2 (the same ask: a party of three with RagoBot), by the host of the 2v2 too
+        alsoSize(blockFight2v2, BlockFight.ROTATION_MODE);
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */
@@ -1389,6 +1393,7 @@ public final class RagoPractice extends JavaPlugin {
             {"block-fight-1v2.manches", "3", "1", String.valueOf(LoneRotation.MAX_ROUNDS)},
             {"block-fight-1v2.points-seul", "2", "0", String.valueOf(LoneRotation.MAX_POINTS)},
             {"block-fight-1v2.points-duo", "1", "0", String.valueOf(LoneRotation.MAX_POINTS)},
+            {"block-fight-rotation-2v2.manches", "3", "1", String.valueOf(PairRotation.MAX_ROUNDS)},
         };
         for (String[] range : ranges) {
             int value = config.getInt(range[0], Integer.parseInt(range[1]));

@@ -1712,6 +1712,32 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return party != null && !one.equals(other) && party == parties.book().together(other);
     }
 
+    @Override
+    public void teamsChanged(List<List<UUID>> teams) {
+        for (Map.Entry<UUID, List<UUID>> opponents : opponentsOf(teams).entrySet()) {
+            if (state.gameOf(opponents.getKey()) != null) {
+                state.setOpponents(opponents.getKey(), opponents.getValue());
+            }
+        }
+    }
+
+    /** For each player of these teams, the players of the other teams. */
+    static Map<UUID, List<UUID>> opponentsOf(List<List<UUID>> teams) {
+        Map<UUID, List<UUID>> opponents = new LinkedHashMap<>();
+        for (int t = 0; t < teams.size(); t++) {
+            List<UUID> others = new ArrayList<>();
+            for (int o = 0; o < teams.size(); o++) {
+                if (o != t) {
+                    others.addAll(teams.get(o));
+                }
+            }
+            for (UUID player : teams.get(t)) {
+                opponents.put(player, others);
+            }
+        }
+        return opponents;
+    }
+
     /** True if one of these players plays a game started without the queue (a /duel). */
     private boolean isUnrated(List<UUID> players) {
         for (UUID player : players) {
