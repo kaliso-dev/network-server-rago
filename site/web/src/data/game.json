@@ -823,7 +823,9 @@
       "event": false,
       "sizeOf": null,
       "description": "Three friends and RagoBot: the teams change each round, each plays with each, 3 rounds to 100: the most rounds won win.",
-      "plugins": []
+      "plugins": [
+        "practice"
+      ]
     },
     {
       "id": "top-bridge-ffa",
