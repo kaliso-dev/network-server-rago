@@ -22,3 +22,6 @@ permissions:
   rago.bedwars.admin:
     description: Sets up the Bed Wars maps with /bw.
     default: op
+  rago.practice.mods:
+    description: The Rago Practice test mods of the player's client hear when an enemy buys obsidian.
+    default: op

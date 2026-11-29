@@ -97,6 +97,7 @@ public final class RagoBedwars extends JavaPlugin {
         }
         catalog = ShopCatalog.standard();
         arenaCatalog = ShopCatalog.arena();
+        PracticeModsChannel.register(this);
         io = Executors.newSingleThreadExecutor(task -> {
             Thread thread = new Thread(task, "RagoBedwars-io");
             thread.setDaemon(true);
