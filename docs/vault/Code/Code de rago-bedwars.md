@@ -1,7 +1,7 @@
 ---
 type: code
 tags: [code, rago-bedwars]
-maj: 2026-11-28
+maj: 2026-11-29
 code: bukkit/rago-bedwars
 ---
 # Code de rago-bedwars
@@ -57,6 +57,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `MapPoint` | 144 | A place in a map: a position and where it looks. |
 | `MapStore` | 175 | The Bed Wars maps of the server: every folder of the world folder that holds a BedwarsMap#FILE_NAME, read when the plugin starts. |
 | `NpcSpot` | 141 | Where a shop or upgrades villager really stands. |
+| `PracticeModsChannel` | 53 | (PR #68, pas encore fusionnée) Tells the Rago Practice mods (the owner's private test mods, injected into Rago Client) what their player's client cannot see: an enemy bought obsidian; a plugin message on `rago:practice`, only to a player who has the permission `rago.practice.mods`. |
 | `PrivateRules` | 276 | The settings the party leader chose for a private game of Bedwars Normal (reglages-prives in config.yml); each is as in a normal game until set. |
 | `PrivateWaitingLobby` | 82 | The waiting lobby of a private game of Bedwars Normal (the owner's ask of 23/11: « ça doit directement TP tous les joueurs au lobby d'attente bedwars de base et c'est là-bas que le host doit faire les settings de la map  |
 | `RagoBedwars` | 350 | RagoBedwars: the Bed Wars modes played from the lobby (Ranked Bedwars 1v1 to 4v4, RBW on Sky Rise, First Rush), each on its own maps, set up with /bw or the map tool, each game in a copy of its map. |

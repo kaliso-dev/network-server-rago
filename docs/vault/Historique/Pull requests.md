@@ -1,7 +1,7 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Pull requests
 
@@ -12,6 +12,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 28/11/2026. État a
 |---|---|---|---|
 | **#47** | Reset des arènes, spectateurs, kit Bed Fight, stats fiables, et checklist de la sortie publique | `claude/project-thread-wi9w0x` | ouverte le 21/11 ; **tout le travail sur le jeu depuis le 21/11** (210 commits au 29/11, dont les PR #54 à #58 et #60 à #67) ; sans conflit avec `main` ; la fusion attend Sofiene ou Abel |
 | #53 | Vault : réponses d'Abel du 26/11, PR #48 et #10 fermées, accord d'Abel | `claude/vault-abel-26-11` | ouverte le 26/11 ; `docs/vault/` et `CLAUDE.md` seulement ; la fusion attend Abel ou Sofiene |
+| #68 | Bed Wars: tell the Rago Practice mods when an enemy buys obsidian | `claude/practice-mods-obby-alert` | ouverte le 29/11, base `claude/project-thread-wi9w0x` ; alerte d'achat d'obsidienne pour les mods de test d'Abel (canal `rago:practice`, permission `rago.practice.mods`) ; CI 14/14 verte sur `f2f8fd4` ; installée sur le serveur de test le 29/11 à 1h41 ; la fusion attend Abel ou Sofiene |
 | #59 | Vault : PR #54 à #57, installation du 28/11, Block Method | `claude/vault-28-11` | ouverte le 28/11, base `claude/vault-abel-26-11` : à fusionner après la #53 ; `docs/vault/` seulement |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
