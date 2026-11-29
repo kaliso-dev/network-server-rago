@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 15h19, serveur arrêté proprement puis redémarré)
+## Dernière installation (29/11, 15h45, serveur arrêté proprement puis redémarré)
+Commit `dde8a64` (PR #77, menus, 2e tour) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, parti à 15h30), arrêt propre à 15h45 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-dde8a64\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change ; le `config.yml` du lobby reçoit le diff `4f93352..dde8a64` (`patch`), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 15h47** : démarrage sans erreur.
+
+## Installation de 15h19 (29/11, serveur arrêté proprement puis redémarré)
 Commit `4f93352` (PR #76, menus d'Abel) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, venu 5 s à 15h14), arrêt propre à 15h19 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-4f93352\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change (construit depuis `d86b7de`, dont `bukkit/` est identique à `4f93352` : la PR n'a ensuite changé que les robots de la CI) ; le `config.yml` du lobby reçoit le diff `c89a450..4f93352` (`patch`), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 15h20** (Abel veut le serveur allumé) : démarrage sans erreur.
 
 ## Installation de 13h00 (29/11, serveur arrêté)
