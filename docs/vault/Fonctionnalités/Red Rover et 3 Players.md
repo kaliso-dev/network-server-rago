@@ -45,14 +45,12 @@ Les six modes sont montrés par la catégorie **3 Players** (`aussi:`) et resten
 
 Abandonnés le 29/11 (Abel) : Red Rover Boxing, Sumo 1v2, Boxing 1v2 ([[Décisions]]). Déjà couverts, donc pas reproposés : attaquer seul un lit défendu par deux (Bed Break Simulator 1v2, Invis practice 1v2) et le clutch sans lit contre deux (Clutch scenario 1v2).
 
-**Juggernaut** (proposé, en attente d'Abel). Un joueur seul affronte les deux autres, mais le rôle change en cours de jeu : celui qui fait tomber ou tue le seul devient le seul. On ne marque des points que quand on est le seul, avec le meilleur stuff. Les deux autres s'allient contre lui, puis se battent pour prendre sa place. Le premier à N points gagne.
-Abel, 29/11 : « c'est une bonne idée, mais concretement le mod, c'est quoi la map, le stuff etc ? ». Proposition concrète qui lui a été faite, rien n'est codé :
-- **Map** : les maps du Block placement (BlockPlacement map 1, 2 et 4). Le Juggernaut part d'un côté et les deux autres de l'autre.
-- **Stuff** : le kit du Block placement pour tous. Le Juggernaut a en plus le meilleur stuff du Bed Fight 1v2 (`stuff-ameliore` : armure 2, épée en pierre) et son nom en rouge. Le recul est celui du serveur, aucune valeur nouvelle.
-- **Points** : comme le Block placement, mais seul le Juggernaut marque : +1 par coup, +10 quand un adversaire tombe dans le vide. Celui qui fait tomber ou tue le Juggernaut prend sa place ; si personne ne l'a touché, c'est un tirage entre les deux.
-- **Fin** : premier à 100 ; sinon, au bout de 10 minutes, le plus de points gagne.
-
-Valeurs de départ, **à confirmer avec Abel** : la map (Block placement ou Top Bridge), l'objectif et la durée.
+**Juggernaut** (proposé à Abel le 29/11 ; sa réponse : « Code Juggernaut a la toute fin ») : **fusionné (PR #75) et installé** (serveur arrêté), pas encore essayé en jeu. Codé comme la proposition qu'il a reçue : un joueur seul, le Juggernaut, affronte les deux autres ; seul lui marque ; celui qui le fait tomber prend sa place.
+- **Mode** `juggernaut` (une équipe de 3 du lobby, format 1v2), dans le groupe Block Placement des Duels et dans 3 Players après Chase (icône laine rouge). Joué par l'hôte du Block placement 2v2, sur ses maps (BlockPlacement map 1, 2 et 4) : le Juggernaut part du départ rouge, les deux autres du bleu.
+- **Stuff** : le kit du Block placement pour tous (arrangé par chacun dans l'éditeur de kit). Le Juggernaut, tiré au sort au départ, a son nom et son armure de cuir en rouge et une **épée en pierre** : le meilleur stuff du Bed Fight 1v2 (`stuff-ameliore` : armure 2, du fer, déjà dans le kit du Block placement, et épée en pierre). Comme au Block placement, un coup ne fait aucun dégât, seulement son recul : l'épée le distingue sans changer le combat. Le recul est celui du serveur, aucune valeur nouvelle.
+- **Points** : seul le Juggernaut marque : +1 par coup, +10 quand un des deux tombe dans le vide. Celui qui l'a touché en dernier avant sa chute dans le vide prend sa place, là où il est, avec ses blocs ; si personne ne l'a touché, tirage entre les deux. L'ancien Juggernaut repart du départ bleu avec le kit.
+- **Fin** : premier à `juggernaut.objectif` (100) ; sinon, au bout de `juggernaut.minutes` (10), le plus de points gagne ; tous à égalité, égalité ; celui qui part perd.
+- Réglages `juggernaut:` du `config.yml` de RagoPractice (objectif de 10 à 500, minutes de 1 à 60) : **valeurs de départ, À VÉRIFIER en jeu avec Abel**, comme la map (Block placement ou Top Bridge, la question de la proposition).
 
 **Chase** (idée d'Abel, 29/11) : **fusionné (PR #74) et installé** (serveur arrêté), pas encore essayé en jeu. Ses mots : « Ca ce passe dans une map double en bedwars [...] 2 joueur dans la meme équipe [...] contre 1 joueur tout seul [...] les 3 joueurs sont en final kill [...] le but tuer la team adverse. » Ses réponses : « 1. Oui limite de temps de 3 minutes, la personne solo gagne. 2. Cisaille pas de pioche ni de hache 3. Oui ».
 - **Mode** `chase-1v2` (une équipe de 3 du lobby, format 1v2), dans les Bedwars Modes (icône plastron en diamant) et dans 3 Players après Block Placement 1v2.

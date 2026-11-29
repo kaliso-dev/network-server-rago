@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 12h34, serveur arrêté)
+## Dernière installation (29/11, 13h00, serveur arrêté)
+Commit `c89a450` (PR #75, Juggernaut) : le serveur est toujours arrêté (demande d'Abel, 10h26), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-c89a450\plugins\`, identique à l'original. Aucune map ne change (Juggernaut joue sur les maps du Block placement). Les jars rago-lobby et rago-practice sont construits depuis `c89a450` ; celui de rago-bedwars ne change pas depuis `de429d0`. Les `config.yml` du lobby et de RagoPractice reçoivent le diff `de429d0..c89a450` (`patch`) ; celui de RagoBedwars ne change pas. Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
+
+## Installation de 12h34 (29/11, serveur arrêté)
 Commit `de429d0` (PR #74, Chase) : le serveur est toujours arrêté (demande d'Abel, 10h26), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-de429d0\plugins\`, identique à l'original. Aucune map ne change (Chase joue sur les maps de First Rush). Les jars rago-bedwars et rago-lobby sont construits depuis `de429d0` ; rago-practice n'a pas changé depuis `01225a5` (le même jar est remis). Les `config.yml` du lobby et de RagoBedwars reçoivent le diff `01225a5..de429d0` (`patch`) ; celui de RagoPractice ne change pas. Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
 
 ## Installation de 11h50 (29/11, serveur arrêté)
