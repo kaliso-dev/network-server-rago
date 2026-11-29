@@ -62,28 +62,50 @@ class BotBrainTest {
     }
 
     @Test
-    void itsHitsGoByWhereTheOtherWasItsPingAgo() {
+    void itSeesTheOtherItsHalfPingAndTheClientsSmoothingLate() {
         // the owner's ask of 23/11: a ping of 40 ms, as a player's; without, it had the first hit
-        // every time. Many clicks a tick, every one on its aim, no reaction: only the ping differs.
+        // every time. It sees the other 20 ms (its half ping) and 2 ticks (a client's smoothing) late.
         BotBrain.Skill bundled = BotBrain.Skill.BUNDLED;
         BotBrain.Skill lagging = new BotBrain.Skill(40, 1, 3.0, bundled.strafe, 0, 0, 0, bundled.turn, bundled.healAt,
                 bundled.blocksPerSecond, 40);
-        BotBrain.Skill none = new BotBrain.Skill(40, 1, 3.0, bundled.strafe, 0, 0, 0, bundled.turn, bundled.healAt,
-                bundled.blocksPerSecond, 0);
         assertEquals(40, BotBrain.Skill.BUNDLED.ping, "the bundled one: 40 ms");
         BotBrain late = new BotBrain(lagging, new Random(21));
-        BotBrain instant = new BotBrain(none, new Random(21));
-        // the other runs in: 3.5 from its eyes, then 2.9 (in its reach of 3)
-        BotBrain.Sight far = facing(0.5 + 3.9, 0.5);
-        assertFalse(late.think(far).hit);
-        assertFalse(instant.think(facing(0.5 + 3.9, 0.5)).hit);
-        BotBrain.Sight in = facing(0.5 + 3.3, 0.5);
-        assertTrue(instant.think(facing(0.5 + 3.3, 0.5)).hit, "no ping: the hit the tick they come in");
-        assertFalse(late.think(in).hit, "40 ms: it sees them where they were, 0.8 of the way back: out of its reach");
-        assertEquals(0.5 + 3.3, in.tx, 1e-9, "the sight given back as it was");
-        assertTrue(late.think(facing(0.5 + 3.3, 0.5)).hit, "the tick after, they were there: its hit");
-        double[] lagged = late.lagged();
-        assertEquals(0.5 + 3.3, lagged[0], 1e-9);
+        assertEquals(2.4, late.lagTicks(), 1e-9);
+        for (int tick = 0; tick < 5; tick++) {
+            late.think(facing(0.5 + 6 - 0.5 * tick, 0.5));
+        }
+        // seen at 6.5, 6, 5.5, 5, 4.5: 2.4 ticks back from the last, 0.4 of the way from 5.5 to 6
+        assertEquals(5.7, late.lagged()[0], 1e-9);
+        BotBrain.Skill none = new BotBrain.Skill(40, 1, 3.0, bundled.strafe, 0, 0, 0, bundled.turn, bundled.healAt,
+                bundled.blocksPerSecond, 0);
+        assertEquals(0, new BotBrain(none, new Random(21)).lagTicks(), 0, "no ping: as the server sees");
+    }
+
+    @Test
+    void itsFirstHitComesItsPingLaterThanWithout() {
+        BotBrain.Skill bundled = BotBrain.Skill.BUNDLED;
+        for (int seed = 0; seed < 20; seed++) {
+            BotBrain.Skill lagging = new BotBrain.Skill(40, 1, 3.0, bundled.strafe, 0, 0, 0, bundled.turn,
+                    bundled.healAt, bundled.blocksPerSecond, 40);
+            BotBrain.Skill none = new BotBrain.Skill(40, 1, 3.0, bundled.strafe, 0, 0, 0, bundled.turn,
+                    bundled.healAt, bundled.blocksPerSecond, 0);
+            BotBrain late = new BotBrain(lagging, new Random(seed));
+            BotBrain instant = new BotBrain(none, new Random(seed));
+            // out of its reach (3.1 from its eyes to the box) for 4 ticks, then in (1.6) from tick 4
+            int lateHit = -1;
+            int instantHit = -1;
+            for (int tick = 0; tick < 10; tick++) {
+                double x = 0.5 + (tick < 4 ? 3.5 : 2.0);
+                if (late.think(facing(x, 0.5)).hit && lateHit < 0) {
+                    lateHit = tick;
+                }
+                if (instant.think(facing(x, 0.5)).hit && instantHit < 0) {
+                    instantHit = tick;
+                }
+            }
+            assertEquals(4, instantHit, "no ping: the hit the tick they come in");
+            assertTrue(lateHit == 6 || lateHit == 7, "seen 2.4 ticks late, its click 20 ms on its way: " + lateHit);
+        }
     }
 
     @Test
@@ -426,8 +448,8 @@ class BotBrainTest {
         BotBrain.Sight top = facing(6.5, 0.5);
         top.ground = sight.ground;
         top.ty = 2;
-        assertFalse(new BotBrain(BotBrain.Skill.BUNDLED, new Random(14)).think(top).jump,
-                "outside the games of blocks, as before: it jumps only to the other right there");
+        assertTrue(new BotBrain(BotBrain.Skill.BUNDLED, new Random(14)).think(top).jump,
+                "in every game now (Abel, 29/11: it got stuck in the blocks): a step on its way, a jump");
     }
 
     @Test

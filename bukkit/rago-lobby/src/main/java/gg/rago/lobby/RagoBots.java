@@ -168,7 +168,7 @@ final class RagoBots implements Listener {
         BOTS.add(id);
         BotBody body;
         try {
-            body = BotBody.login(id, BotSettings.NAME, skins.apply(settings.skin), at);
+            body = BotBody.login(id, BotSettings.NAME, skins.apply(settings.skin), at, skill.ping);
         } catch (InvocationTargetException e) {
             // the server's join itself failed: this time only
             lobby.getLogger().log(Level.SEVERE, BotSettings.NAME + " could not join the server", e.getCause());
@@ -369,12 +369,21 @@ final class RagoBots implements Listener {
     }
 
     /**
-     * Once a second: a RagoBot back in the lobby without a party of players (kicked from it, the
-     * party disbanded, its players gone) leaves the server. In a game, it plays it to the end first.
+     * Once a second: its ping in the tab list moves a little; a RagoBot back in the lobby without a
+     * party of players (kicked from it, the party disbanded, its players gone) leaves the server. In
+     * a game, it plays it to the end first.
      */
     void second() {
         for (Bot bot : new ArrayList<>(bots.values())) {
             Player player = bot.body.player;
+            if (player.isOnline()) {
+                try {
+                    // its ping in the tab list, a few milliseconds up or down as a player's
+                    bot.body.ping(bot.brain.tabPing());
+                } catch (ReflectiveOperationException | RuntimeException e) {
+                    // the tab list only: it shows the ping of its join
+                }
+            }
             if (player.isOnline() && state.isInGame(player)) {
                 bot.played = true;
             }

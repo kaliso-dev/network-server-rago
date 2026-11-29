@@ -1,9 +1,13 @@
 package gg.rago.lobby;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import java.util.PriorityQueue;
 import java.util.Random;
 
 /**
@@ -14,9 +18,16 @@ import java.util.Random;
  *
  * <p>It fights the nearest player of the other team: it runs at them sprinting, strafes around them
  * once close, clicks at its CPS, its hits land when its aim is on them within its reach, as a
- * player's do. After a hit of its own it may w-tap (lets go of forward a few ticks: its next hit is
- * a sprint hit again); hit on the ground, it may jump reset (jumps in the tick the knockback
- * arrives). It steers towards where the other was its reaction time ago. On the ground, it never
+ * player's do. Where it goes and where it looks are two things, as for a player: it picks a way
+ * in the world (straight at the other, round them, or its own way round the blocks between them,
+ * {@link #findPath}), then presses the keys of a keyboard nearest to that way for where it looks;
+ * it looks at the other only close and in sight, else where it goes, its head turning smoothly.
+ * Stuck (its keys pressed, standing still), it jumps, then walks out to a side, then in a game
+ * of blocks digs the block in its way. Its hits never land beyond 3 blocks (vanilla), fewer the
+ * further, as in real fights; it sees the other its half ping and the client's smoothing late,
+ * and its clicks reach the server its half ping after it made them. After a hit of its own it may
+ * w-tap (lets go of forward a few ticks: its next hit is a sprint hit again); hit on the ground, it
+ * may jump reset (jumps in the tick the knockback arrives). It steers towards where the other was its reaction time ago. On the ground, it never
  * walks off an edge on its own (the void, the water of the sumo). Low on health, away from the
  * other one or very low, it eats a golden apple if it has one, once its regeneration is over. One
  * skill, the same for every RagoBot ({@link Skill}): no levels.
@@ -61,9 +72,12 @@ final class BotBrain {
         final double cps;
         /** The chance that a click with its aim on the other lands. */
         final double accuracy;
-        /** How far it hits, from its eyes to the box of the other (3 at most, as a fair player). */
+        /**
+         * How far it hits, from its eyes to the box of the other (3 at most, as a fair player, never
+         * beyond {@link BotBrain#MAX_REACH}): fewer the further, {@link BotBrain#REACH_LANDS}.
+         */
         final double reach;
-        /** How much it strafes around the other once close, 0 to 1. */
+        /** The share of its runs round the other once close with a strafe, 0 to 1 ({@link BotBrain#STRAFE_RUNS}). */
         final double strafe;
         /** The chance of a w-tap after one of its hits. */
         final double wTap;
@@ -81,8 +95,9 @@ final class BotBrain {
          */
         final double blocksPerSecond;
         /**
-         * Its ping, in milliseconds: its hits go by where the other was this long ago, as a
-         * player's do (the owner's ask of 23/11: with none, it had the first hit every time).
+         * Its ping, in milliseconds, in the tab list too: it sees the other half of it and the
+         * client's smoothing late, its clicks reach the server half of it later, as a player's
+         * (the owner's ask of 23/11: with none, it had the first hit every time).
          */
         final int ping;
 
@@ -212,17 +227,68 @@ final class BotBrain {
     static final double CHEST = 1.2;
     /** Its aim lands within this many degrees of the other. */
     static final double AIM = 30;
+    /** Vanilla: no hit of a fair player lands further than this from the eyes to the box. */
+    static final double MAX_REACH = 3.0;
+    /**
+     * The share of its clicks on the other that land, by reach, against those closer than 2.5:
+     * from the real fights recorded on 7/11 (302 clicks within 6 blocks, 189 hits: 0.85 of the
+     * clicks land within 2.5, 0.63 from 2.5 to 2.75, 0.50 to 2.9, 0.10 to 3, none further; of the
+     * hits, the median at 1.88, 13 % beyond 2.5, 4 % beyond 2.8, the furthest at 2.905).
+     */
+    static final double[][] REACH_LANDS = {{2.5, 1}, {2.65, 0.75}, {2.85, 0.6}, {2.95, 0.12}, {MAX_REACH, 0}};
+    /** It clicks once the other is this close (eyes to box), as a player starts before its reach. */
+    static final double CLICK_FROM = 4.5;
+    /**
+     * A client draws the other players 2 ticks behind the last place the server sent (1.8 moves
+     * them a third of the way left a tick): it sees them that late, after its half ping.
+     */
+    static final int VIEW_DELAY = 2;
+    /** Within this distance, and in sight, it looks at the other; further, where it goes. */
+    static final double LOOK_AT = 8;
+    /** Looking where it goes, this far down (degrees), as a running player. */
+    static final double WALK_PITCH = 10;
+    /**
+     * Its head turns this share of the way left a tick, at most its turn: a hand on a mouse, not
+     * a snap (the real fights recorded: within 6 blocks, the median turn 1.4 degrees a tick, 9.8
+     * at the 90th, 34 at the 99th).
+     */
+    static final double FOLLOW = 0.5;
+    /** Turns smaller than this (degrees) are made at once. */
+    static final double SNAP = 2;
+    /** Its keys go at most this far (degrees) from the way it wants: else it stands. */
+    static final double MAX_OFF = 70;
+    /**
+     * How long it strafes to one side (ticks), as the real fights: a quarter of the runs 4 ticks or
+     * less, half 8, three quarters 13, nine tenths 20.
+     */
+    static final double[][] STRAFE_RUNS = {{0, 3}, {0.25, 4}, {0.5, 8}, {0.75, 13}, {0.9, 20}, {1, 30}};
+    /** Moved less than this in a tick with its keys pressed: it stands still. */
+    static final double STILL = 0.03;
+    /** Ticks standing still with its keys pressed: stuck. */
+    static final int STUCK_TICKS = 8;
+    /** Ticks it walks out to a side once stuck. */
+    static final int UNSTICK_TICKS = 14;
+    /** Ticks walking freely after which it forgets it was stuck. */
+    static final int FREE_TICKS = 60;
+    /** Its way: the most cells it looks through, how far from it (blocks), and how often (ticks). */
+    static final int PATH_NODES = 900;
+    static final int PATH_RANGE = 24;
+    static final int REPATH_TICKS = 10;
+    /** Its way: how many of the next cells it may walk straight to. */
+    static final int PATH_AHEAD = 5;
+    /** Further than this, it does not look for a straight way at the other: its way only. */
+    static final double STRAIGHT_MAX = 32;
+    /** The other this many blocks above it, at most PILLAR_NEAR away: it pillars up after them. */
+    static final double PILLAR_RISE = 2;
+    static final double PILLAR_NEAR = 3.5;
+    /** It looks this far down at least (degrees) before it jumps for a block of its pillar. */
+    static final double PILLAR_PITCH = 80;
+    static final int NO_PILLAR = Integer.MIN_VALUE;
     /** Eating, a client moves at this much of its input, and does not sprint. */
     static final double EATING_SPEED = 0.2;
     /** How far ahead it looks for the ground before a step (blocks), and how far down (blocks). */
     static final double[] AHEAD = {0.6, 1.2};
     static final int DROP = 3;
-    /**
-     * When every way of its keys goes off an edge, it tries them turned by these angles (degrees),
-     * to one side then the other: never more than 60, so that the other beyond an edge with no way
-     * to them still leaves it standing, as before.
-     */
-    static final double[] TURNS = {20, 40, 60};
     /**
      * The sides of a block, as a client numbers them in its clicks: down, up, north (-z), south
      * (+z), west (-x), east (+x); each the way out of the block.
@@ -257,9 +323,32 @@ final class BotBrain {
     private final double[][] seen = new double[MEMORY][3];
     private int seenCount;
     private int seenAt;
-    /** 1 or -1: the side it strafes to. */
+    /** 1 or -1: the side it strafes to (1: its left as it faces the other), 0: none for now. */
     private int side = 1;
+    /** The side of its last strafe, the other one next. */
+    private int lastSide = 1;
     private int sideTicks;
+    /** Its clicks on their way to the server: {ticks left, swings, 1 if the first hits}. */
+    private final ArrayDeque<int[]> uplink = new ArrayDeque<>();
+    /** Its way to the other: the cells it walks through {x, feet y, z}, the next first; null: to find. */
+    private List<int[]> path;
+    private int pathAge;
+    private int[] pathGoal;
+    /** It pressed keys to go somewhere last tick, from there. */
+    private boolean pressed;
+    private double fromX = Double.NaN;
+    private double fromZ;
+    /** Ticks in a row it stood still pressing its keys, times it got stuck, ticks since it moves. */
+    private int stuckTicks;
+    private int stuckTimes;
+    private int freeTicks;
+    /** Ticks left of its walk out of where it got stuck, and that way (x, z). */
+    private int unstickTicks;
+    private double[] unstick;
+    /** The block in its way it digs since it got stuck, null: none. */
+    private int[] clearing;
+    /** The height of its feet when it jumped for its pillar's next block; {@link #NO_PILLAR}: none. */
+    private int pillarBase = NO_PILLAR;
     /** Ticks left of a w-tap (forward let go). */
     private int wTapTicks;
     private double clicks;
@@ -292,35 +381,104 @@ final class BotBrain {
         this.sideTicks = nextSideTicks();
     }
 
+    /**
+     * Its ping in the tab list now: its skill's, a few milliseconds up or down as a player's (never
+     * the 0 ms of a body without a client).
+     */
+    int tabPing() {
+        int jitter = Math.max(2, skill.ping / 10);
+        return Math.max(1, skill.ping - jitter + random.nextInt(2 * jitter + 1));
+    }
+
     /** Its ping at most, in milliseconds: the ticks it remembers. */
     static final int MAX_PING = 300;
 
     /**
-     * This tick's keys, from this tick's sight. In a fight, it decides by where the other was its
-     * ping ago (its hits too, as a player's), and remembers where they are now.
+     * This tick's keys, from this tick's sight. In a fight, it decides by where it sees the other
+     * ({@link #lagged}: its half ping and the client's smoothing late, its hits too, as a
+     * player's), and remembers where they are now; its clicks reach the server its half ping later
+     * ({@link #send}).
      */
     Controls think(Sight sight) {
         if (!sight.fighting) {
+            uplink.clear();
             return decide(sight);
         }
         see(sight.tx, sight.ty, sight.tz);
+        Controls controls;
         if (skill.ping <= 0) {
-            return decide(sight);
+            controls = decide(sight);
+        } else {
+            double tx = sight.tx;
+            double ty = sight.ty;
+            double tz = sight.tz;
+            double[] lagged = lagged();
+            sight.tx = lagged[0];
+            sight.ty = lagged[1];
+            sight.tz = lagged[2];
+            try {
+                controls = decide(sight);
+            } finally {
+                sight.tx = tx;
+                sight.ty = ty;
+                sight.tz = tz;
+            }
         }
-        double tx = sight.tx;
-        double ty = sight.ty;
-        double tz = sight.tz;
-        double[] lagged = lagged();
-        sight.tx = lagged[0];
-        sight.ty = lagged[1];
-        sight.tz = lagged[2];
-        try {
-            return decide(sight);
-        } finally {
-            sight.tx = tx;
-            sight.ty = ty;
-            sight.tz = tz;
+        send(sight, controls);
+        return controls;
+    }
+
+    /**
+     * Its clicks of this tick leave for the server, which gets them its half ping later (a tick
+     * or not, at random, for what is left of a tick): the swings and the hit given back are those
+     * that arrive now. A hit lands only if the other is then within its reach of 3 at most where
+     * the server has them (sight: as they are now), never further.
+     */
+    void send(Sight sight, Controls controls) {
+        if (controls.swings > 0) {
+            double ticks = skill.ping / 2.0 / 50.0;
+            int delay = (int) Math.floor(ticks) + (random.nextDouble() < ticks - Math.floor(ticks) ? 1 : 0);
+            uplink.add(new int[] {delay, controls.swings, controls.hit ? 1 : 0});
         }
+        controls.swings = 0;
+        controls.hit = false;
+        for (Iterator<int[]> clicks = uplink.iterator(); clicks.hasNext();) {
+            int[] click = clicks.next();
+            if (click[0] > 0) {
+                click[0]--;
+                continue;
+            }
+            clicks.remove();
+            controls.swings += click[1];
+            if (click[2] == 1 && sight.fighting
+                    && reach(sight.x, sight.y + EYES, sight.z, sight.tx, sight.ty, sight.tz) <= reachCap()) {
+                controls.hit = true;
+            }
+        }
+    }
+
+    /** Its reach at most: its skill's, never beyond vanilla's 3. */
+    double reachCap() {
+        return Math.min(skill.reach, MAX_REACH);
+    }
+
+    /** The share of its clicks with its aim on the other that land at this reach ({@link #REACH_LANDS}). */
+    static double lands(double reach) {
+        return Math.max(0, between(REACH_LANDS, reach, 1));
+    }
+
+    /** The value of this table of {x, y} rows at x, between its rows; before the first: before. */
+    static double between(double[][] table, double x, double before) {
+        if (x <= table[0][0]) {
+            return before;
+        }
+        for (int i = 1; i < table.length; i++) {
+            if (x <= table[i][0]) {
+                double part = (x - table[i - 1][0]) / (table[i][0] - table[i - 1][0]);
+                return table[i - 1][1] + (table[i][1] - table[i - 1][1]) * part;
+            }
+        }
+        return table[table.length - 1][1];
     }
 
     private Controls decide(Sight sight) {
@@ -330,12 +488,15 @@ final class BotBrain {
         if (placeWait > 0) {
             placeWait--;
         }
+        boolean pressedBefore = pressed;
+        pressed = false;
         if (!sight.fighting) {
             // nothing to fight (the lobby, a countdown, dead in a round): it stands, and forgets
             seenCount = 0;
             wTapTicks = 0;
             clicks = 0;
             forgetEdit();
+            forgetWay();
             return controls;
         }
         double[] target = believed();
@@ -345,11 +506,6 @@ final class BotBrain {
         double dx = target[0] - sight.x;
         double dz = target[2] - sight.z;
         double distance = Math.sqrt(dx * dx + dz * dz);
-
-        controls.yaw = turn(sight.yaw, yawTo(dx, dz), skill.turn);
-        double rise = target[1] + CHEST - (sight.y + EYES);
-        float pitch = (float) -Math.toDegrees(Math.atan2(rise, Math.max(distance, 0.05)));
-        controls.pitch = (float) clamp(turn(sight.pitch, pitch, skill.turn), -90, 90);
 
         boolean eating = sight.eating;
         if (eating) {
@@ -373,36 +529,104 @@ final class BotBrain {
             return controls;
         }
 
+        if (!eating && !onBlocks && sight.blocks && sight.ground != null && pillar(sight, controls, target, distance)) {
+            // the other above it, right there: up after them on a pillar of its blocks
+            return controls;
+        }
+        if (!eating && !onBlocks && clearing != null && sight.blocks && sight.ground != null) {
+            // the block in its way since it got stuck: dug out, as a player does
+            if (sight.ground.solid(clearing[0], clearing[1], clearing[2]) && breakBlock(sight, controls, clearing)) {
+                return controls;
+            }
+            clearing = null;
+        }
+
         if (--sideTicks <= 0) {
-            side = -side;
+            side = nextSide();
             sideTicks = nextSideTicks();
         }
-        if (wTapTicks > 0) {
-            wTapTicks--;
-            controls.forward = 0;
-            controls.strafe = side * skill.strafe;
-        } else if (distance > FAR) {
-            controls.forward = 1;
-        } else if (distance > CLOSE) {
-            controls.forward = 1;
-            controls.strafe = side * skill.strafe;
-        } else {
-            // too close for a sprint hit: a good player steps back a little
-            controls.forward = skill.wTap > 0.5 ? -0.5 : 0;
-            controls.strafe = side * skill.strafe;
-        }
+        boolean jumpReset = false;
         if (sight.knocked) {
-            if (sight.onGround && random.nextDouble() < skill.jumpReset) {
-                controls.jump = true;
-            }
-            if (random.nextDouble() < skill.strafe * 0.5) {
+            jumpReset = sight.onGround && random.nextDouble() < skill.jumpReset;
+            if (side != 0 && random.nextDouble() < skill.strafe * 0.5) {
                 side = -side;
+                lastSide = side;
                 sideTicks = nextSideTicks();
-                controls.strafe = -controls.strafe;
             }
         }
+        watchStuck(sight, pressedBefore);
+        Ground ground = sight.ground;
+        int feet = (int) Math.floor(sight.y + 0.01);
+        // the other in sight, and a straight walk at them on its feet: it fights in the open; else its way
+        boolean inSight = ground == null || distance <= STRAIGHT_MAX
+                && clear(ground, sight.x, sight.y + EYES, sight.z, target[0], target[1] + CHEST, target[2], null);
+        boolean straight = ground == null || distance < 1e-6
+                || inSight && walkable(ground, sight.x, sight.z, feet, target[0], target[2]);
+        double[] go;
+        if (straight) {
+            path = null;
+            go = distance < 1e-6 ? null : fightWay(dx / distance, dz / distance, distance);
+        } else {
+            go = follow(sight, target, feet);
+        }
+        boolean stuck = stuckTicks >= STUCK_TICKS;
+        if (stuck) {
+            // stuck: a jump first, then out to a side, then (a game of blocks) the block in its way dug
+            stuckTicks = 0;
+            stuckTimes++;
+            path = null;
+            int[] wall = ground == null || go == null ? null : inTheWay(sight, feet, go[0], go[1]);
+            if (stuckTimes >= 3 && wall != null && sight.blocks && sight.breakable != null
+                    && sight.breakable.tool(wall[0], wall[1], wall[2]) >= 0) {
+                clearing = wall;
+            } else if (stuckTimes >= 2 && ground != null) {
+                unstick = escape(sight, go, feet);
+                unstickTicks = unstick == null ? 0 : UNSTICK_TICKS;
+            }
+        }
+        boolean unsticking = unstickTicks > 0;
+        if (unsticking) {
+            unstickTicks--;
+            go = unstick;
+        }
+
+        if (!onBlocks) {
+            // its look: at the other, close and in sight (or with nowhere to go); else where it goes
+            boolean atThem = go == null || inSight && distance <= LOOK_AT && !unsticking
+                    && (straight || Math.abs(wrap(yawTo(go[0], go[1]) - yawTo(dx, dz))) <= 60);
+            if (atThem) {
+                controls.yaw = ease(sight.yaw, yawTo(dx, dz), skill.turn);
+                double rise = target[1] + CHEST - (sight.y + EYES);
+                float pitch = (float) -Math.toDegrees(Math.atan2(rise, Math.max(distance, 0.05)));
+                controls.pitch = (float) clamp(ease(sight.pitch, pitch, skill.turn), -90, 90);
+            } else {
+                controls.yaw = ease(sight.yaw, yawTo(go[0], go[1]), skill.turn);
+                controls.pitch = (float) clamp(ease(sight.pitch, (float) WALK_PITCH, skill.turn), -90, 90);
+            }
+        }
+        // its keys: those of a keyboard nearest to its way, for where it looks
+        press(sight, controls, go, feet);
+        if (go != null && controls.forward == 0 && controls.strafe == 0 && straight && !unsticking && side != 0
+                && distance <= FAR) {
+            // round the other the other way: that side goes off the ground or into a wall
+            side = -side;
+            lastSide = side;
+            press(sight, controls, fightWay(dx / distance, dz / distance, distance), feet);
+        }
+        if (wTapTicks > 0) {
+            // a w-tap: forward let go a few ticks, its strafe kept
+            wTapTicks--;
+            if (controls.forward > 0) {
+                controls.forward = 0;
+            }
+        }
+        controls.jump = jumpReset || stuck && sight.onGround;
         if (target[1] > sight.y + 0.6 && distance < 2.5 && sight.onGround) {
             // the other stands higher, right there: a step up
+            controls.jump = true;
+        }
+        if (sight.onGround && ground != null && stepAhead(sight, controls.yaw, controls.forward, controls.strafe)) {
+            // a step of one block on its way: a jump
             controls.jump = true;
         }
         if (eating) {
@@ -416,34 +640,402 @@ final class BotBrain {
             controls.strafe = 0;
             controls.jump = false;
         }
-        if (sight.onGround && sight.ground != null) {
-            keepOnGround(controls, sight);
-            if (sight.blocks && stepAhead(sight, controls.yaw, controls.forward, controls.strafe)) {
-                // a step of one block on its way (the hills of the block placement maps): a jump
-                controls.jump = true;
-            }
-        }
+        pressed = !eating && !onBlocks && (controls.forward != 0 || controls.strafe != 0);
         controls.sprint = !eating && !onBlocks && controls.forward >= 0.8;
 
-        int now = clicks();
-        if (!eating && !onBlocks && now > 0) {
-            controls.swings = now;
-            double ex = sight.x;
-            double ey = sight.y + EYES;
-            double ez = sight.z;
-            double real = reach(ex, ey, ez, sight.tx, sight.ty, sight.tz);
-            double off = Math.abs(wrap(controls.yaw - yawTo(sight.tx - sight.x, sight.tz - sight.z)));
-            // in a Bed Fight, never through a block, as a player's hits
-            boolean seen = !sight.bridge || sight.ground == null
-                    || clear(sight.ground, ex, ey, ez, sight.tx, sight.ty + CHEST, sight.tz, null);
-            if (real <= skill.reach && off <= AIM && seen && random.nextDouble() < skill.accuracy) {
-                controls.hit = true;
-                if (random.nextDouble() < skill.wTap) {
-                    wTapTicks = 2 + random.nextInt(3);
+        double ex = sight.x;
+        double ey = sight.y + EYES;
+        double ez = sight.z;
+        double real = reach(ex, ey, ez, sight.tx, sight.ty, sight.tz);
+        if (!eating && !onBlocks && real <= CLICK_FROM) {
+            int now = clicks();
+            if (now > 0) {
+                controls.swings = now;
+                double off = Math.abs(wrap(controls.yaw - yawTo(sight.tx - sight.x, sight.tz - sight.z)));
+                // in a Bed Fight, never through a block, as a player's hits
+                boolean seen = !sight.bridge || ground == null
+                        || clear(ground, ex, ey, ez, sight.tx, sight.ty + CHEST, sight.tz, null);
+                // its reach: 3 at most, fewer hits the further (as the real fights)
+                if (real <= reachCap() && off <= AIM && seen && random.nextDouble() < skill.accuracy * lands(real)) {
+                    controls.hit = true;
+                    if (random.nextDouble() < skill.wTap) {
+                        wTapTicks = 2 + random.nextInt(3);
+                    }
                 }
             }
         }
         return controls;
+    }
+
+    // --- Its way ----------------------------------------------------------------------------------
+
+    /**
+     * Up a pillar of its blocks after the other above it ({@link #PILLAR_RISE} or more, within
+     * {@link #PILLAR_NEAR}), as a player: its blocks in hand, it looks straight down, jumps, and at
+     * the top of its jump (its feet a block up) places a block on the top of the one it stood on,
+     * then lands on it; again until the other is no longer above it. True while it pillars.
+     */
+    private boolean pillar(Sight sight, Controls controls, double[] target, double distance) {
+        Ground ground = sight.ground;
+        int feet = (int) Math.floor(sight.y + 0.01);
+        int bx = (int) Math.floor(sight.x);
+        int bz = (int) Math.floor(sight.z);
+        boolean wants = sight.block >= 0 && target[1] - sight.y >= PILLAR_RISE && distance <= PILLAR_NEAR
+                && !ground.solid(bx, feet + 2, bz) && !ground.solid(bx, feet + 3, bz);
+        if (sight.onGround) {
+            pillarBase = wants && ground.solid(bx, feet - 1, bz) ? feet : NO_PILLAR;
+        }
+        if (pillarBase == NO_PILLAR) {
+            return false;
+        }
+        controls.slot = sight.held == sight.block ? -1 : sight.block;
+        controls.pitch = (float) clamp(turn(sight.pitch, 90, skill.turn), -90, 90);
+        controls.forward = 0;
+        controls.strafe = 0;
+        controls.sprint = false;
+        if (sight.onGround) {
+            controls.jump = sight.pitch >= PILLAR_PITCH;
+        } else if (sight.y >= pillarBase + 1.0 && placeWait == 0 && sight.held == sight.block) {
+            // against the block it stood on, still under it (knocked aside: no block in the air)
+            int[] under = {bx, pillarBase - 1, bz};
+            double[] hit = ground.solid(under[0], under[1], under[2]) && !ground.solid(bx, pillarBase, bz)
+                    ? rayHit(sight, controls.yaw, controls.pitch, under[0], under[1], under[2]) : null;
+            if (hit != null && (int) hit[0] == UP) {
+                controls.place = new int[] {under[0], under[1], under[2], UP};
+                controls.cursor = new float[] {(float) (hit[1] - under[0]), (float) (hit[2] - under[1]),
+                    (float) (hit[3] - under[2])};
+                placeWait = (int) Math.ceil(20 / Math.max(0.1, skill.blocksPerSecond));
+            }
+        }
+        return true;
+    }
+
+    /** Out of a fight: it forgets its way and that it was stuck. */
+    private void forgetWay() {
+        pillarBase = NO_PILLAR;
+        path = null;
+        pathGoal = null;
+        fromX = Double.NaN;
+        stuckTicks = 0;
+        stuckTimes = 0;
+        freeTicks = 0;
+        unstickTicks = 0;
+        clearing = null;
+    }
+
+    /**
+     * Its way (x, z, a length of 1) in a fight in the open, the other at this distance along (ux,
+     * uz): straight at them from afar; closer, round them to its side; too close for a sprint hit,
+     * back a little to its side (a good player), or only to its side. Null: it stands.
+     */
+    private double[] fightWay(double ux, double uz, double distance) {
+        // its side: 1 its left as it faces the other
+        double lx = uz * side;
+        double lz = -ux * side;
+        double x;
+        double z;
+        if (distance > FAR) {
+            x = ux;
+            z = uz;
+        } else if (distance > CLOSE) {
+            x = ux + lx;
+            z = uz + lz;
+        } else if (skill.wTap > 0.5) {
+            x = -0.5 * ux + lx;
+            z = -0.5 * uz + lz;
+        } else {
+            x = lx;
+            z = lz;
+        }
+        double length = Math.sqrt(x * x + z * z);
+        return length < 1e-9 ? null : new double[] {x / length, z / length};
+    }
+
+    /**
+     * Its way along its path to the other ({@link #findPath}, found again every {@link #REPATH_TICKS}
+     * or when they moved off its end): at the furthest of its next cells it walks straight to. Null:
+     * no way nearer to them (it stands).
+     */
+    private double[] follow(Sight sight, double[] target, int feet) {
+        Ground ground = sight.ground;
+        int gx = (int) Math.floor(target[0]);
+        int gy = (int) Math.floor(target[1] + 0.01);
+        int gz = (int) Math.floor(target[2]);
+        int bx = (int) Math.floor(sight.x);
+        int bz = (int) Math.floor(sight.z);
+        if (path == null || --pathAge <= 0 || Math.abs(gx - pathGoal[0]) + Math.abs(gz - pathGoal[2]) > 1
+                || Math.abs(gy - pathGoal[1]) > 1) {
+            path = findPath(ground, bx, feet, bz, gx, gy, gz);
+            pathAge = REPATH_TICKS;
+            pathGoal = new int[] {gx, gy, gz};
+        }
+        // the cells it is in, and those before, are behind it
+        for (int i = Math.min(path.size(), 2 * PATH_AHEAD) - 1; i >= 0; i--) {
+            int[] cell = path.get(i);
+            if (cell[0] == bx && cell[2] == bz && Math.abs(cell[1] - feet) <= 1) {
+                path.subList(0, i + 1).clear();
+                break;
+            }
+        }
+        if (path.isEmpty()) {
+            return null;
+        }
+        int[] aim = path.get(0);
+        for (int i = 1; i < Math.min(path.size(), PATH_AHEAD); i++) {
+            int[] cell = path.get(i);
+            if (aim[1] != feet || cell[1] != feet || !walkable(ground, sight.x, sight.z, feet, cell[0] + 0.5, cell[2] + 0.5)) {
+                break;
+            }
+            aim = cell;
+        }
+        double x = aim[0] + 0.5 - sight.x;
+        double z = aim[2] + 0.5 - sight.z;
+        double length = Math.sqrt(x * x + z * z);
+        return length < 1e-6 ? null : new double[] {x / length, z / length};
+    }
+
+    /** The eight ways from a cell: its sides, then its corners. */
+    private static final int[][] AROUND = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+
+    /** A cell of a search of its way: where it stands, the cost from the start, a guess of the rest. */
+    private static final class Cell {
+        final int x;
+        final int y;
+        final int z;
+        final double cost;
+        final double left;
+        final Cell from;
+
+        Cell(int x, int y, int z, double cost, double left, Cell from) {
+            this.x = x;
+            this.y = y;
+            this.z = z;
+            this.cost = cost;
+            this.left = left;
+            this.from = from;
+        }
+    }
+
+    /**
+     * Its way on foot from the cell of its feet (sx, sy, sz) to the other's (gx, gy, gz), as a
+     * player finds one: the cells it walks through {x, feet y, z}, the first the next one, to a cell
+     * by the other's, or to the one nearest to them it can reach (an A* search of at most
+     * {@link #PATH_NODES} cells, {@link #PATH_RANGE} blocks round it at most). A cell holds it: room
+     * for its body, a block under it. From a cell to the next: along a side, round a corner only
+     * with room at both sides of it, up a step of one block (a jump, room over its head), down a
+     * drop of two blocks at most. Empty: no cell nearer to them.
+     */
+    static List<int[]> findPath(Ground ground, int sx, int sy, int sz, int gx, int gy, int gz) {
+        PriorityQueue<Cell> open = new PriorityQueue<>(64, (a, b) -> Double.compare(a.cost + a.left, b.cost + b.left));
+        Map<Long, Double> costs = new HashMap<>();
+        Cell start = new Cell(sx, sy, sz, 0, left(sx, sy, sz, gx, gy, gz), null);
+        open.add(start);
+        costs.put(key(sx, sy, sz), 0.0);
+        Cell best = start;
+        int looked = 0;
+        while (!open.isEmpty() && looked < PATH_NODES) {
+            Cell cell = open.poll();
+            if (cell.cost > costs.get(key(cell.x, cell.y, cell.z))) {
+                continue;
+            }
+            looked++;
+            if (cell.left < best.left || cell.left == best.left && cell.cost < best.cost) {
+                best = cell;
+            }
+            if (Math.abs(cell.x - gx) <= 1 && Math.abs(cell.z - gz) <= 1 && Math.abs(cell.y - gy) <= 1) {
+                best = cell;
+                break;
+            }
+            for (int[] d : AROUND) {
+                int nx = cell.x + d[0];
+                int nz = cell.z + d[1];
+                if (Math.abs(nx - sx) > PATH_RANGE || Math.abs(nz - sz) > PATH_RANGE) {
+                    continue;
+                }
+                int y = cell.y;
+                int ny;
+                double step;
+                if (d[0] != 0 && d[1] != 0) {
+                    // round a corner: room at both its sides
+                    if (!room(ground, cell.x + d[0], y, cell.z) || !room(ground, cell.x, y, cell.z + d[1])
+                            || !standable(ground, nx, y, nz)) {
+                        continue;
+                    }
+                    ny = y;
+                    step = Math.sqrt(2);
+                } else if (standable(ground, nx, y, nz)) {
+                    ny = y;
+                    step = 1;
+                } else if (ground.solid(nx, y, nz)) {
+                    // a step: jumped, with room over it and over its head
+                    if (ground.solid(nx, y + 1, nz) || ground.solid(nx, y + 2, nz) || ground.solid(cell.x, y + 2, cell.z)) {
+                        continue;
+                    }
+                    ny = y + 1;
+                    step = 1.5;
+                } else if (!ground.solid(nx, y + 1, nz)) {
+                    // a drop of a block or two
+                    ny = Integer.MIN_VALUE;
+                    step = 0;
+                    for (int down = 1; down < DROP; down++) {
+                        if (ground.solid(nx, y - down - 1, nz)) {
+                            ny = y - down;
+                            step = 1 + 0.5 * down;
+                            break;
+                        }
+                    }
+                    if (ny == Integer.MIN_VALUE) {
+                        continue;
+                    }
+                } else {
+                    continue;
+                }
+                double cost = cell.cost + step;
+                long key = key(nx, ny, nz);
+                Double before = costs.get(key);
+                if (before != null && before <= cost) {
+                    continue;
+                }
+                costs.put(key, cost);
+                open.add(new Cell(nx, ny, nz, cost, left(nx, ny, nz, gx, gy, gz), cell));
+            }
+        }
+        List<int[]> way = new ArrayList<>();
+        for (Cell cell = best; cell != null && cell.from != null; cell = cell.from) {
+            way.add(new int[] {cell.x, cell.y, cell.z});
+        }
+        Collections.reverse(way);
+        return way;
+    }
+
+    /** A guess of the way left from a cell to the other's: the walk on a grid, and the climb. */
+    private static double left(int x, int y, int z, int gx, int gy, int gz) {
+        int dx = Math.abs(x - gx);
+        int dz = Math.abs(z - gz);
+        return Math.max(dx, dz) + (Math.sqrt(2) - 1) * Math.min(dx, dz) + Math.abs(y - gy);
+    }
+
+    private static long key(int x, int y, int z) {
+        return ((long) x & 0x3FFFFFFL) << 38 | ((long) z & 0x3FFFFFFL) << 12 | (y & 0xFFFL);
+    }
+
+    /** Room for a player whose feet are in the cell (x, y, z). */
+    static boolean room(Ground ground, int x, int y, int z) {
+        return !ground.solid(x, y, z) && !ground.solid(x, y + 1, z);
+    }
+
+    /** A cell a player stands in: room for it, a block under it. */
+    static boolean standable(Ground ground, int x, int y, int z) {
+        return room(ground, x, y, z) && ground.solid(x, y - 1, z);
+    }
+
+    /**
+     * True if it walks straight from (ax, az) to (bx, bz), its feet at feet: room for its body all
+     * the way (its width too), ground under it (a drop of two blocks at most), no step up.
+     */
+    static boolean walkable(Ground ground, double ax, double az, int feet, double bx, double bz) {
+        double dx = bx - ax;
+        double dz = bz - az;
+        double length = Math.sqrt(dx * dx + dz * dz);
+        if (length < 1e-6) {
+            return true;
+        }
+        double px = -dz / length * HALF_WIDTH;
+        double pz = dx / length * HALF_WIDTH;
+        int steps = (int) Math.ceil(length / 0.25);
+        for (int i = 1; i <= steps; i++) {
+            double t = (double) i / steps;
+            double x = ax + dx * t;
+            double z = az + dz * t;
+            if (!groundBelow(ground, (int) Math.floor(x), feet, (int) Math.floor(z))) {
+                return false;
+            }
+            for (int s = -1; s <= 1; s++) {
+                if (!room(ground, (int) Math.floor(x + px * s), feet, (int) Math.floor(z + pz * s))) {
+                    return false;
+                }
+            }
+        }
+        return true;
+    }
+
+    /**
+     * Each tick of a fight: it pressed its keys to go last tick and stands where it stood (not
+     * knocked): a tick more stuck. Walking freely a while, it forgets it was stuck.
+     */
+    private void watchStuck(Sight sight, boolean pressedBefore) {
+        boolean still = !Double.isNaN(fromX) && Math.hypot(sight.x - fromX, sight.z - fromZ) < STILL;
+        if (pressedBefore && still && !sight.knocked) {
+            stuckTicks++;
+            freeTicks = 0;
+        } else {
+            stuckTicks = 0;
+            if (!still && ++freeTicks >= FREE_TICKS) {
+                stuckTimes = 0;
+            }
+        }
+        fromX = sight.x;
+        fromZ = sight.z;
+    }
+
+    /**
+     * Its way out of where it got stuck (x, z): of the eight ways round it, one with ground on and
+     * no wall, the most across the way it wanted, to one side then the other each time. Null: none.
+     */
+    private double[] escape(Sight sight, double[] go, int feet) {
+        double[] best = null;
+        double bestScore = -Double.MAX_VALUE;
+        double prefer = stuckTimes % 2 == 0 ? 1 : -1;
+        for (int i = 0; i < 8; i++) {
+            double angle = Math.toRadians(i * 45);
+            double x = -Math.sin(angle);
+            double z = Math.cos(angle);
+            if (!safeWay(sight, x, z) || inTheWay(sight, feet, x, z) != null) {
+                continue;
+            }
+            double along = go == null ? 0 : x * go[0] + z * go[1];
+            double across = go == null ? 0 : x * go[1] - z * go[0];
+            double score = -Math.abs(along) + 0.2 * along + (across * prefer > 0 ? 0.3 : 0) + 0.1 * random.nextDouble();
+            if (score > bestScore) {
+                bestScore = score;
+                best = new double[] {x, z};
+            }
+        }
+        return best;
+    }
+
+    /**
+     * Its keys: of the eight ways the keys of a keyboard go for its yaw this tick, the nearest to
+     * go (x, z), within {@link #MAX_OFF}, that keeps it on the ground and out of a wall (on the
+     * ground); forward first between two as near. None (or go null): it stands.
+     */
+    private static void press(Sight sight, Controls controls, double[] go, int feet) {
+        controls.forward = 0;
+        controls.strafe = 0;
+        if (go == null) {
+            return;
+        }
+        double want = yawTo(go[0], go[1]);
+        double bestOff = MAX_OFF + 1e-3;
+        boolean careful = sight.onGround && sight.ground != null;
+        for (int forward = 1; forward >= -1; forward--) {
+            for (int strafe = -1; strafe <= 1; strafe++) {
+                if (forward == 0 && strafe == 0) {
+                    continue;
+                }
+                double[] way = way(controls.yaw, forward, strafe);
+                double off = Math.abs(wrap(yawTo(way[0], way[1]) - want));
+                if (off >= bestOff - 1e-3) {
+                    continue;
+                }
+                if (careful && (!safe(sight, controls.yaw, forward, strafe) || inTheWay(sight, feet, way[0], way[1]) != null)) {
+                    continue;
+                }
+                bestOff = off;
+                controls.forward = forward;
+                controls.strafe = strafe;
+            }
+        }
     }
 
     // --- Blocks ---------------------------------------------------------------------------------
@@ -1217,7 +1809,8 @@ final class BotBrain {
         }
         controls.swings = now;
         if (inHitsTicks > skill.reaction && looksAtTheOther(sight, controls.yaw, controls.pitch)
-                && random.nextDouble() < skill.accuracy) {
+                && random.nextDouble() < skill.accuracy * lands(reach(sight.x, sight.y + EYES, sight.z, sight.tx, sight.ty,
+                        sight.tz))) {
             controls.hit = true;
             lastHit = 1;
         }
@@ -1354,17 +1947,25 @@ final class BotBrain {
     }
 
     /**
-     * Where the other was its ping ago: between where they were at the ticks around then (40 ms,
-     * 0.8 of a tick, is mostly where they were the tick before).
+     * Where it sees the other: where they were {@link #lagTicks} ago, between where they were at
+     * the ticks around then.
      */
     double[] lagged() {
-        double back = skill.ping / 50.0;
+        double back = lagTicks();
         int whole = (int) Math.floor(back);
         double part = back - whole;
         double[] newer = seenBack(whole);
         double[] older = seenBack(whole + 1);
         return new double[] {newer[0] + (older[0] - newer[0]) * part, newer[1] + (older[1] - newer[1]) * part,
             newer[2] + (older[2] - newer[2]) * part};
+    }
+
+    /**
+     * How late it sees the other (ticks): half its ping (the server's news on its way to a client)
+     * and the client's smoothing of the others' moves ({@link #VIEW_DELAY}); none with no ping.
+     */
+    double lagTicks() {
+        return skill.ping <= 0 ? 0 : skill.ping / 2.0 / 50.0 + VIEW_DELAY;
     }
 
     /** Where the other was this many ticks ago, or the furthest back it saw them. */
@@ -1384,57 +1985,16 @@ final class BotBrain {
 
     // --- Edges ----------------------------------------------------------------------------------
 
-    /**
-     * On the ground, it steps only where the ground goes on: else the other side of its strafe, or
-     * no forward, or no strafe, or the same keys turned a little to one side ({@link #TURNS}), or it
-     * stands. The turn is for a path one block wide (the stairway of the Top Bridge) when it stands
-     * near its side and the other is a little to that side: every way at the other goes off the
-     * path, the one turned back towards its middle does not, and the next ticks it walks at them.
-     */
-    private void keepOnGround(Controls controls, Sight sight) {
-        if (controls.forward == 0 && controls.strafe == 0) {
-            return;
-        }
-        if (safe(sight, controls.yaw, controls.forward, controls.strafe)) {
-            return;
-        }
-        if (controls.strafe != 0 && safe(sight, controls.yaw, controls.forward, -controls.strafe)) {
-            controls.strafe = -controls.strafe;
-            side = -side;
-            sideTicks = nextSideTicks();
-            return;
-        }
-        if (controls.strafe != 0 && safe(sight, controls.yaw, 0, controls.strafe)) {
-            controls.forward = 0;
-            return;
-        }
-        if (controls.forward != 0 && safe(sight, controls.yaw, controls.forward, 0)) {
-            controls.strafe = 0;
-            return;
-        }
-        for (double turn : TURNS) {
-            for (int way = 1; way >= -1; way -= 2) {
-                double radians = Math.toRadians(turn * way);
-                double cos = Math.cos(radians);
-                double sin = Math.sin(radians);
-                double forward = controls.forward * cos - controls.strafe * sin;
-                double strafe = controls.forward * sin + controls.strafe * cos;
-                if (safe(sight, controls.yaw, forward, strafe)) {
-                    controls.forward = forward;
-                    controls.strafe = strafe;
-                    return;
-                }
-            }
-        }
-        controls.forward = 0;
-        controls.strafe = 0;
-    }
-
     /** True if the ground goes on where these keys take it. */
     static boolean safe(Sight sight, float yaw, double forward, double strafe) {
         double[] way = way(yaw, forward, strafe);
+        return safeWay(sight, way[0], way[1]);
+    }
+
+    /** True if the ground goes on along the way (x, z) of a length of 1. */
+    static boolean safeWay(Sight sight, double x, double z) {
         for (double ahead : AHEAD) {
-            if (!groundUnder(sight, sight.x + way[0] * ahead, sight.z + way[1] * ahead)) {
+            if (!groundUnder(sight, sight.x + x * ahead, sight.z + z * ahead)) {
                 return false;
             }
         }
@@ -1481,6 +2041,17 @@ final class BotBrain {
         return (float) (from + change);
     }
 
+    /**
+     * From this angle towards that one, a share of the way left ({@link #FOLLOW}, the last
+     * {@link #SNAP} degrees at once), by at most max degrees: a hand on a mouse.
+     */
+    static float ease(float from, float to, double max) {
+        double change = wrap(to - from);
+        double size = Math.abs(change);
+        double step = size <= SNAP ? size : Math.min(max, Math.max(SNAP, size * FOLLOW));
+        return (float) (from + Math.signum(change) * step);
+    }
+
     /** The angle in -180 to 180. */
     static double wrap(double degrees) {
         double angle = degrees % 360;
@@ -1500,8 +2071,21 @@ final class BotBrain {
         return now;
     }
 
+    /** How long its next strafe (or its walk straight at the other) lasts: {@link #STRAFE_RUNS}. */
     private int nextSideTicks() {
-        return 8 + random.nextInt(18);
+        return (int) Math.round(between(STRAFE_RUNS, random.nextDouble(), STRAFE_RUNS[0][1]));
+    }
+
+    /**
+     * Its side for its next run: the other side than its last strafe, or (its skill's strafe the
+     * share of its runs with one) none, straight at the other.
+     */
+    private int nextSide() {
+        if (random.nextDouble() < skill.strafe) {
+            lastSide = -lastSide;
+            return lastSide;
+        }
+        return 0;
     }
 
     /**

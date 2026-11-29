@@ -1265,21 +1265,25 @@ parties-privees-equipes:
 #           (1v1, 2v2, Red Rover) it uses the blocks of its kit as a player: knocked off over the
 #           void, it clutches (a block under its feet); the other on one block of theirs over the
 #           void, out of its hits, it breaks that block (shears on the wool, pickaxe on the end
-#           stone) and they fall; it jumps up the steps of the maps
+#           stone) and they fall; it jumps up the steps of the maps. Everywhere it walks its own way
+#           round the blocks, apart from where it looks (at the other only close and in sight),
+#           gets unstuck, and pillars up after the other above it in the games of blocks
 #   skill   its one skill, the same for every RagoBot (no levels), to set in game:
 #     cps         clicks a second (1 to 20)
 #     precision   the chance that a click with its aim on the other lands (0 to 1)
-#     portee      its reach, from its eyes to the other's box (1 to 3)
-#     strafe      how much it strafes around the other once close (0 to 1)
+#     portee      its reach, from its eyes to the other's box (1 to 3); its hits land fewer the
+#                 further from 2.5, as in real fights, and never beyond 3 where the server has them
+#     strafe      the share of its runs round the other once close with a strafe (0 to 1)
 #     w-tap       the chance of a w-tap after one of its hits (0 to 1)
 #     jump-reset  the chance of a jump reset when it is hit on the ground (0 to 1)
 #     reaction    how many ticks behind the other it steers (0 to 9)
 #     rotation    the degrees it turns its head a tick at most (5 to 180)
 #     soin-a      under this health (20 is full), it eats a golden apple of its kit (0 to 20)
 #     blocs-par-seconde  blocks it places a second at most (1 to 20)
-#     ping        its ping in milliseconds (0 to 300): its hits go by where the other was this long
-#                 ago, as a player's do (40, the owner's ask of 23/11: without, it had the first hit
-#                 every time)
+#     ping        its ping in milliseconds (0 to 300), shown in the tab list: it sees the other half
+#                 of it and 2 ticks late (a client's smoothing), its clicks reach the server half of
+#                 it later, as a player's (40, the owner's ask of 23/11: without, it had the first
+#                 hit every time)
 #   The values below: the "hard" level of the old combo bot, a turn of 30 degrees a tick, a golden
 #   apple under 10 health, 6 blocks a second, a ping of 40 ms, and 10 RagoBots at most; all to
 #   confirm in game.
