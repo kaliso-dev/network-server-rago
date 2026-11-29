@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [état, pilotage]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # État actuel (28/11/2026)
 
@@ -60,7 +60,8 @@ Rago Practice n'est **pas encore ouvert au public**. Tout le travail sur le jeu 
 3. Poser les **spawns de First Rush** : pas encore faits ; seules Nebuc et Gelato en ont d'après le vault ([[Bed Wars]]).
 4. Faire la **séance de mesure des boules de feu et de la TNT** avec kb-recorder 0.2.0 ([[Boules de feu et TNT]]).
 5. Block Method : les 4 « Pattern » solo de la vidéo sont trop rapides et floues pour être recopiées bloc par bloc : les construire sur une map (ou les décrire) pour qu'ils soient recopiés à l'identique ; et dire en jeu ce qu'il faut changer aux formes des 10 techniques de Block Pattern Practice ([[Questions ouvertes]]).
-6. Envoyer ce qu'il a fini (26/11) s'il ne l'a pas fait : la map de **Top Bed Fight 2v2** et **Attack and Defense**. (Sa liste de maps, modes et features est arrivée le 27/11.)
+6. Voir en jeu le **décor autour du lobby** posé le 29/11 (anges, tours, îles, temple) et dire ce qu'il faut changer ([[Lobby]]).
+7. Envoyer ce qu'il a fini (26/11) s'il ne l'a pas fait : la map de **Top Bed Fight 2v2** et **Attack and Defense**. (Sa liste de maps, modes et features est arrivée le 27/11.)
 
 ## Ce qui attend une décision ou un accord (Sofiene ou Abel)
 1. Fusionner la PR #53 (vault) dans `main`, puis la PR #59 (vault du 28/11).

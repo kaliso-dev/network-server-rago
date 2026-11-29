@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Décisions
 
@@ -103,6 +103,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 - 29/11 : « My profile » a **6 lignes** : Titles et Daily reward à part, sur la dernière ligne, sous une ligne vide (Abel : « il faut séparé Tiitle / daily reward des autres items », PR #79).
 - 29/11 : **plan d'Abel avant la release** : maps de Fun Practice, explication des modes Pattern Method, maps des modes à 3, finir RagoBot, lobby, fireballs de Hypixel, puis hébergement, nom de domaine, Discord et DA ; **Abel construit lui-même** les maps de Block Method 1v1, Block Pattern Practice, CTF, Parkour Duel, Fireball Fight, Chase Bedwars et Juggernaut ([[Plan de sortie publique]]).
 - 29/11 : Low Mid FFA Artemis : Mid seulement sur les 2 générateurs à émeraude du milieu, en diagonale (Abel s'était trompé en disant 4) ; Random tire donc parmi 6 points.
+- 29/11 : lobby (Abel : « Garde le lobby actuel ne touche a rien ne supprime rien mais build juste tout autour », thème vide, pierre, anges) : décor construit par Claude, seulement dans l'air et hors du centre, posé le 29/11 ([[Lobby]]). Pattern Method : attend l'explication d'Abel, qui refait ses maps et niveaux.
 - 27/11 : 2017 Bedwars (l'ancien Fast Bedwars) retiré des menus : remplacé par 2012 Bedwars (demande d'Abel) ; gardé caché seulement pour les bots de la CI.
 - 27/11 : la cage de verre du Block edit, remplacée par des blocs barrière (demande d'Abel).
 - 28/11 : Bow training (`bow-training`) et Block aim (`block-aim`) retirés des menus (liste d'Abel ; code et records gardés, hors de `/records`) ; Block aim remplacé par Block Method 1v1.

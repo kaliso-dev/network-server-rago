@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [fireball, tnt, explosions]
-maj: 2026-11-28
+maj: 2026-11-29
 code: bukkit/rago-bedwars (FireballBlast, BedwarsGame), bukkit/rago-practice (Fireballs, PracticeGame.tntBlast), bukkit/rago-lobby (api/FireballAim)
 ---
 # Boules de feu et TNT
@@ -19,7 +19,7 @@ Abel cherchait une piste provisoire (26/11 : « ça peut nous dépanner pour l'i
 - **« Fireball Launcher »** (builtbybit, ressource 64851) : page illisible (Cloudflare, erreur 403) : prix et versions **non vérifiés**.
 - Les deux feraient **doublon ou conflit** avec les boules de feu de RagoBedwars (`FireballBlast`) et du practice.
 
-**Avis : ne pas les installer.** La vraie solution reste la séance de mesure avec kb-recorder (ci-dessous). La règle « ne jamais inventer une valeur de knockback » vaut toujours ([[Règles de travail]]). Un plugin ajouté un jour se note dans `docs/compatibility.md` ([[Dépendances et compatibilité]]).
+**Avis : ne pas les installer.** Le 29/11, Abel a demandé s'ils étaient intégrés : **non**, et comment enregistrer le recul exact : réponse donnée, la séance ci-dessous (mettre `rago-kb-recorder-0.2.0.jar`, copié dans `Downloads\rago-kb-recorder-0.2.0\` sur son PC, dans son dossier `mods\1.8.9` de Forge à la place du 0.1.0). La vraie solution reste la séance de mesure avec kb-recorder (ci-dessous). La règle « ne jamais inventer une valeur de knockback » vaut toujours ([[Règles de travail]]). Un plugin ajouté un jour se note dans `docs/compatibility.md` ([[Dépendances et compatibilité]]).
 
 ## Ce qui manque : la mesure (BLOQUÉ, il faut une séance d'Abel)
 Les valeurs n'ont **jamais été mesurées sur Hypixel**. La séance de mesure est **à faire par Abel** (confirmé le 26/11, [[État actuel]]). Le protocole est écrit : `docs/combat/protocole-explosions.md`. Il demande le mod **kb-recorder 0.2.0** (artefact `rago-kb-recorder` de la CI ; le 0.1.0 n'enregistre pas les explosions), deux comptes (qRago, le compte d'Abel, et godemy) et une partie de Bed Wars : fireball jump (immobile, sprint, en l'air), boule de feu sur un autre joueur à 1, 2, 3 blocs et direct, blocs (laine, bois, argile, end stone, verre, obsidienne), TNT (jump et blocs), trajet. `/kbrec start explosions`, `/kbrec mark <texte>`, `/kbrec stop`, puis `kb-analyzer --explosions`. **Rien ne change dans le jeu sans ces mesures** ; elles iront dans `mesures-hypixel.md` comme mesure 3.

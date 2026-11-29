@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [maps, mondes, bedwars.yml]
-maj: 2026-11-28
+maj: 2026-11-29
 code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit/rago-practice (MapFinder, MapCopy, MapParts), tools/bedwars-maps, tools/build-tools
 ---
 # Maps et mondes
@@ -36,6 +36,9 @@ Une map absente est sautée (la console le dit). Une map sert à un mode si elle
 ## Régler une map de Bed Wars
 `/bw` (`rago.bedwars.admin`) écrit le `bedwars.yml` du dossier de la map : `/monde import <map>`, `/bw edit <map>`, puis par équipe `spawn`, `bed`, `generator`, `shop`, `upgrades` ; `diamond`, `emerald`, `spectators`, `height`, `void`, `floor`, `lobbyfight`, `info`, `enable`. Clés en plus à la main : `retirer:` (blocs enlevés de chaque copie, ex. la plateforme de laine d'Antenna), `attaquants:`, `bed-break:`, `iles:`, `apparitions:`, `classement:`, `hauteur-max`, `hauteur-min`.
 **`tools/bedwars-maps`** (Python, numpy/scipy/pillow) trouve tout seul ces points sur une map d'Hypixel et écrit le `bedwars.yml` (`bwsetup.py`, `runall.py`) ; essayé sur 54 maps solo/doubles et 4 équipes. Reste à vérifier en jeu.
+
+## Décor du lobby
+Le 29/11, un décor (127 971 blocs) a été posé autour du lobby, dans l'air seulement ; sauvegarde d'avant et outil de retour en arrière : `sauvegarde-avant-decor-lobby-2026-11-29` ([[Lobby]]).
 
 ## Copies
 `parties-max: 8` copies en même temps ; une copie libre d'une autre map est retirée pour faire de la place ; la première copie se fait quelques secondes après le démarrage. Les practice copient des morceaux de maps dans `arenes` (`MapCopy`, `MapParts`).

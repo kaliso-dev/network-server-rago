@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [ragobot, bot, party]
-maj: 2026-11-28
+maj: 2026-11-29
 code: bukkit/rago-lobby (RagoBots, BotBrain, BotBody, BotSettings)
 ---
 # RagoBot
@@ -24,6 +24,10 @@ Plan validé par Abel le 27/11 (« Oui je suis d'accord »), d'après sa vidéo 
 - **Block Pattern Practice** (Practice) : un niveau par technique, du plus simple au plus dur, les techniques avec lit à la fin ; le bot rejoue le trajet de l'adversaire de la vidéo ; réussi = niveau suivant, raté = le même ; un réglage coupe le passage automatique. **Les 10 premières techniques sont en place** (PR #58, fusionnée et installée le 28/11, pas encore jouée en jeu) ; là, « RagoBot » est un **bot d'entraînement** (zombie avec la tête de qRago, comme le Combo bot, mû par `PatternBot`), **pas ce vrai client RagoBot** ([[Entraînements]]).
 - **Block Method 1v1** (PR #61, installé le 28/11 ; dans Practice depuis le 28/11 au soir, PR #62) : un joueur **seul** dans la file ; RagoBot (le vrai client) vient pour lui, niveau **`SOLO`** (`ragobot.seul` du `config.yml` du lobby : bien moins fort que celui des parties). Il avance comme un joueur : pont en marche arrière, accroupi au bord (touches d'un client accroupi), bloc posé contre le côté du dernier ; il suit l'axe où le joueur est le plus loin, saute les marches, casse un bloc à hauteur de tête, et sort d'une **full box** en creusant du côté opposé au joueur. Pas de victoire : chaque mort recommence la manche ([[Entraînements]]). Il quitte le serveur quand le joueur revient au lobby. Testé en CI (`block-method-bots.mjs`) et en local sur GodMethod1 et GodMethod2 (28/11).
 - En attente d'Abel : les 4 « Pattern » solo de la fin de la vidéo ([[Questions ouvertes]]).
+
+## Demande d'Abel du 29/11 : un vrai joueur
+« Il faut qu'il soit le plus realiste possible, un vrai joueur, il peux bridge, monter en hauteur, bridhe fight, posé des blocks, blocker les enneme, casser le lit, block in, block placement les joueurs. Analyse des gameplay et reproduit les. Son plus gros probleme c'est sa reach trop élevé, son ping trop bas 0 ms mais surtout il avance la ou il regarde, et il ne fait que regarder le joueur resultat il se bloque dans des blocks, a un comportement pas normal. »
+Travail **en cours** (29/11, branche `claude/ragobot-realistic`) ; ce qui sera changé s'écrira ici avec sa PR.
 
 ## Limites
 Jamais en classé, jamais pour remplir une file, jamais chef de party (le chef qui part passe la main au joueur suivant ; sans autre joueur, la party est dissoute). Une partie avec lui compte dans les stats et l'XP des joueurs, **jamais dans l'ELO** ; lui n'a pas de stats. Il quitte le serveur une fois revenu au lobby sans party (`/p kick RagoBot`). `/duel RagoBot` renvoie vers la party. Il quitte une party tout de suite (pas les 60 s de grâce des joueurs).

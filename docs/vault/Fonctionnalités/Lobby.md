@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [lobby, ragolobby]
-maj: 2026-11-28
+maj: 2026-11-29
 code: bukkit/rago-lobby
 ---
 # Lobby
@@ -35,6 +35,15 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51 ; dep
 - **Podiums** et murs de classement (`classements:`), mur des records des entraînements (point `records`, [[Records des entraînements]]).
 - **Panneaux publicitaires** (`panneaux:`, PR #41) : des images du dossier `plugins/RagoLobby/panneaux/` dessinées sur des murs de cartes (cadres), comme sur Hypixel ; le serveur de test a 46 lignes de `panneaux:`. Testé avec un vrai client 1.8.9 en CI (PR #45).
 - Points prévus sans PNJ relié : `funmod2`, `fpsbenchmark` ([[Plan de sortie publique]]).
+
+## Le décor autour du lobby (29/11)
+Demande d'Abel du 29/11 : « Il faut que tu le build. Garde le lobby actuel ne touche a rien ne supprime rien mais build juste tout autour. Inspire toi dans le theme void, stone, angelic, dans le vide, Pilliar, tour de stone, Ange », avec une image (un grand ange blanc à genoux, ailes levées et lance, des îles de falaise blanche avec des bonsaïs, un temple grec blanc dans le ciel). Construit par Claude et **posé le 29/11 à 18h20** sur le serveur de test, monde `lobby` :
+- **Deux anges** de quartz et de diorite (environ 75 blocs de haut avec la lance), ailes levées, sur un socle, à l'ouest (x -84, z 28) et à l'est (x 90, z 28), tournés vers le lobby ; devant chacun, une porte de temple (deux colonnes et un linteau).
+- **Quatre tours de pierre** aux coins (x -80 et 86, z -42 et 90) : deux avec une flèche (verre, lanternes de mer), deux en ruine ; des **colonnes de quartz** le long du terrain (x -68 et 72), une sur deux cassée.
+- **14 piliers de roche** sur le bord, un bonsaï au sommet ; **14 îles flottantes** (y 96 à 132), dont une grande au sud (x 0, y 112, z 164) avec un **temple grec** blanc.
+- Règles suivies : **rien dans le centre** (x -62 à 64, z -64 à 128, à toute hauteur) et **seulement des cases d'air** : 127 971 blocs dans 127 chunks sur 1 270, **aucun bloc existant changé** (vérifié bloc par bloc sur une copie avant la pose ; l'outil réécrit à l'identique les 1 270 chunks d'origine). Aucun chunk créé.
+- L'éclairage enregistré n'est pas recalculé : le dessous des îles peut rester sans ombre (**à voir en jeu**). Le décor n'a été vu que dans des aperçus calculés, **pas encore en jeu** : l'avis d'Abel est attendu.
+- **Sauvegarde et retour en arrière** : `sauvegarde-avant-decor-lobby-2026-11-29` dans le dossier du serveur de test (le monde `lobby` et `plugins/` d'avant la pose ; `outils/` : les scripts, `decor.bin` et `placed.bin`, la liste des blocs posés). Pour retirer le décor, serveur arrêté : `python -I outils/lobby_apply.py <mondes/lobby/region> --undo outils/placed.bin` (n'enlève que les blocs encore identiques à ceux posés) ; ou remettre le monde sauvegardé (perd ce qui a changé depuis).
 
 ## Couleurs et textes
 Couleurs du logo : rouge, blanc, gris (`Brand`). Depuis le 22/11 (« moins de rouge ») : **rouge clair** `&c` pour la signature (RAGO PRACTICE, préfixe `&c&lRAGO &8» `), une erreur ou l'alerte d'un spectateur ; **jaune** `&e` pour ce qu'on peut faire (clics, commandes, liens, l'adresse `rago.gg` en bas du sidebar et du Tab) ; **or** `&6` pour les titres, les Rago Points ; **bleu** `&9` pour la party et les amis ; catégories : Practice `&b`, Bedwars Modes `&6`, Duels `&a`, Arenas `&c`, Fun Practice `&d`. Rangs : VIP `&b`, PREMIUM+ `&d`, Mod `&e`. Liste des serveurs (`motd:`) : « RAGO PRACTICE • Bed Wars Practice, Ranked & Duels » puis « NEW » et la nouveauté (aujourd'hui « Hypixel knockback, prestiges & season badges »), 270 pixels au plus par ligne. Icône : `server-icon.png` 64×64, le R blanc sur hexagone rouge.
