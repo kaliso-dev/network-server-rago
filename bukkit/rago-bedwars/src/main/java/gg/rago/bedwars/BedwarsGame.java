@@ -2153,7 +2153,23 @@ class BedwarsGame {
         }
         player.sendMessage(ChatColor.GREEN + "You purchased " + ChatColor.GOLD + bought.name());
         player.playSound(player.getLocation(), Sound.NOTE_PLING, 1f, 2f);
+        if (bought.material() == Material.OBSIDIAN) {
+            obsidianBought(gamer, bought);
+        }
         return true;
+    }
+
+    /**
+     * A player bought obsidian: the Rago Practice mods of the players of the other teams hear of it,
+     * if they may (see {@link PracticeModsChannel}). Nobody else is told.
+     */
+    private void obsidianBought(Gamer buyer, ShopItem bought) {
+        byte[] message = PracticeModsChannel.bought(bought.id(), buyer.coloured(), bought.amount());
+        for (Gamer other : gamers.values()) {
+            if (other.team != buyer.team) {
+                PracticeModsChannel.send(plugin, Bukkit.getPlayer(other.id), message);
+            }
+        }
     }
 
     /** The swords from the worst to the best. */
