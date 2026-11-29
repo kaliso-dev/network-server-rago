@@ -31,6 +31,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerVelocityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -138,6 +139,11 @@ abstract class PracticeGame implements Spectators.Watched {
         return round > 1 ? Math.min(first, NEXT_ROUND_COUNTDOWN) : first;
     }
 
+    /** The countdown before the round starting now: {@link #countdownOf} by default. */
+    int roundCountdown() {
+        return countdownOf(round, countdownSeconds());
+    }
+
     /** True if the players stand still during the countdown. */
     boolean freezes() {
         return true;
@@ -207,6 +213,13 @@ abstract class PracticeGame implements Spectators.Watched {
 
     /** The player moved (in the fight or not, not in the void). */
     void moved(Player player, Location from, Location to) {
+    }
+
+    /**
+     * A player of the game (not watching) pressed jump twice in the air, which starts a flight
+     * when they may fly: by default nothing more happens (a mode lets them fly, or not).
+     */
+    void toggledFlight(Player player, PlayerToggleFlightEvent event) {
     }
 
     /**
@@ -463,7 +476,7 @@ abstract class PracticeGame implements Spectators.Watched {
         for (Player player : online()) {
             placeAtStart(player);
         }
-        int count = countdownOf(round, countdownSeconds());
+        int count = roundCountdown();
         if (round == 1) {
             // just come from the lobby's world: a client sinks into the map while its chunks have
             // not come yet (down through the block under its start); during the countdown and a
@@ -671,6 +684,13 @@ abstract class PracticeGame implements Spectators.Watched {
                 }
             }
             plugin.lobby().recordMatch(mode.id(), winners, losers);
+        } else if (winner < 0 && sides.size() > 1 && counts()) {
+            // a draw is a game played for everyone in it
+            List<UUID> players = new ArrayList<>();
+            for (List<UUID> side : sides) {
+                players.addAll(side);
+            }
+            plugin.lobby().recordDraw(mode.id(), players);
         }
         for (Player player : online()) {
             if (winner < 0) {
@@ -682,6 +702,7 @@ abstract class PracticeGame implements Spectators.Watched {
                 player.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "Victory!" + ChatColor.GRAY + " " + result(winner)
                         + (why == null ? "" : " " + why));
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
+                ding(player);
             } else {
                 player.sendMessage(ChatColor.RED + "" + ChatColor.BOLD + "Defeat." + ChatColor.GRAY + " " + result(winner));
             }
@@ -833,6 +854,11 @@ abstract class PracticeGame implements Spectators.Watched {
         return new ArrayList<>(names.keySet());
     }
 
+    @Override
+    public List<Player> watchedPlayers() {
+        return online();
+    }
+
     /** The players still in this game, online. */
     List<Player> online() {
         List<Player> online = new ArrayList<>();
@@ -871,6 +897,22 @@ abstract class PracticeGame implements Spectators.Watched {
 
     boolean sameSide(UUID one, UUID other) {
         return sideOf(one) >= 0 && sideOf(one) == sideOf(other);
+    }
+
+    /**
+     * The same players on other sides (a 1v2 in turn: another one alone each round; its winners at
+     * the end): for the next round, or the result.
+     */
+    void resetSides(List<List<UUID>> newSides) {
+        sides.clear();
+        sideOf.clear();
+        for (List<UUID> side : newSides) {
+            List<UUID> copy = new ArrayList<>(side);
+            for (UUID id : copy) {
+                sideOf.put(id, sides.size());
+            }
+            sides.add(copy);
+        }
     }
 
     /** A player joins this game while it runs (an open arena), on a side of their own. */
@@ -1121,7 +1163,8 @@ abstract class PracticeGame implements Spectators.Watched {
             if (!Fireballs.reaches(at.getX() - centre.getX(), at.getY() - centre.getY(), at.getZ() - centre.getZ())) {
                 continue;
             }
-            double[] push = Fireballs.push(centre.getX(), centre.getY(), centre.getZ(), at.getX(), at.getY(), at.getZ());
+            double[] push = fireballPush(player, thrower,
+                    Fireballs.push(centre.getX(), centre.getY(), centre.getZ(), at.getX(), at.getY(), at.getZ()));
             player.setVelocity(new Vector(push[0], push[1], push[2]));
             double damage;
             if (thrower == null || thrower.equals(player)) {
@@ -1142,6 +1185,15 @@ abstract class PracticeGame implements Spectators.Watched {
                 entity.setVelocity(new Vector(push[0], push[1], push[2]));
             }
         }
+    }
+
+    /**
+     * The push of a fireball's blast on this player, from the one of Bed Wars ({@link Fireballs#push}):
+     * a mode may make it stronger (the Fireball Fight of FUN PRACTICE). Thrower: the player of the
+     * game who threw it, or null. Default: as it is.
+     */
+    double[] fireballPush(Player player, Player thrower, double[] push) {
+        return push;
     }
 
     /** True if the TNT of this mode hurts as the server's own does; false: it only pushes ({@link #tntBlast}). */
@@ -1209,6 +1261,14 @@ abstract class PracticeGame implements Spectators.Watched {
 
     static void sound(Player player, Sound sound, float pitch) {
         player.playSound(player.getLocation(), sound, 1f, pitch);
+    }
+
+    /**
+     * The ding (the owner's ask of 22/11), the sound of an XP orb: each round, point or game won
+     * rings it for those who won it (a point of a duel already rang it: {@link Duel#pointSound}).
+     */
+    static void ding(Player player) {
+        sound(player, Sound.ORB_PICKUP, 1f);
     }
 
     @SuppressWarnings("deprecation") // Player#sendTitle is marked "API subject to change" in 1.8.8

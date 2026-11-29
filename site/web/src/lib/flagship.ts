@@ -126,26 +126,29 @@ export const FLAGSHIPS: Flagship[] = [
     skin: null,
     category: 'entrainement',
     where: 'Compass, Practice, Block extend',
-    hook: 'Take the hit on the bridge. Turn, and save yourself.',
+    hook: 'Take the hit over the pit. Double extend, and save yourself.',
     summary:
-      'As in a real bed fight: you stand at an exact place of a bridge, frozen until the hit lands, then turn and save yourself with your wool. Three levels, each with its own hit and its own way back.',
+      'At the edge of a pit, RagoBot stands in front of you. A second after the start it hits you, always the same way, straight back over the pit: double extend with your wool and ladders, and stand on your own blocks.',
     steps: [
       {
-        title: 'Frozen until the hit',
-        text: 'You can neither move nor turn before it lands, and it always comes along the same line: as in a fight, you turn first.',
+        title: 'A second to get ready',
+        text: 'You stand a block behind the edge, facing RagoBot: it hits you a second after the start, always the same way.',
       },
-      { title: 'Gold', text: 'A big, high hit from the front throws you straight back: clutch.' },
-      { title: 'Diamond', text: 'A sprint hit from the right: turn to the bridge and extend along it.' },
+      { title: 'Double extend', text: 'Wool and ladders: catch yourself on your own blocks before the floor of the pit.' },
       {
-        title: 'Emerald',
-        text: 'From the end of the bridge, a long, low hit from the front: clutch on the blocks below.',
+        title: 'More knockback',
+        text: 'Five levels, from Very Easy to Impossible: Knockback I at the first, as a knockback stick, then one more at each level.',
+      },
+      {
+        title: 'Again at once',
+        text: 'Down on the floor of the pit, you are back at the start at once, and the next hit comes a second later.',
       },
     ],
     facts: [
       { label: 'Players', value: 'Solo' },
-      { label: 'Levels', value: 'Gold, Diamond, Emerald' },
+      { label: 'Levels', value: 'Very Easy, Easy, Medium, Hard, Impossible' },
       { label: 'Score', value: 'A streak for each level' },
-      { label: 'The kit', value: 'Wool, and ladders if you like' },
+      { label: 'The kit', value: 'Wool and ladders' },
     ],
     source: 'BlockExtendTraining',
   },
@@ -182,18 +185,18 @@ export const FLAGSHIPS: Flagship[] = [
   {
     slug: 'clutch-scenario',
     name: 'Clutch scenario',
-    modes: ['clutch-scenario-1v1', 'clutch-scenario-2v2', 'clutch-scenario-3v3', 'clutch-scenario-4v4'],
+    modes: ['clutch-scenario-1v1', 'clutch-scenario-1v2', 'clutch-scenario-1v3', 'clutch-scenario-1v4'],
     icon: 'IRON_CHESTPLATE',
     skin: 'clutch',
     category: 'ranked',
-    where: 'Compass, RBW Modes, Clutch scenario',
+    where: 'Compass, Bedwars Modes, Clutch scenario',
     hook: 'A Ranked game at 18 minutes. One team has no bed left.',
     summary:
-      'A real Ranked Bedwars game, already half played. One team, drawn at random, has lost its bed and each of its players has one life. The other keeps its bed under a defense already built. Clutch your way back, or close it out.',
+      'A real Ranked Bedwars game, already half played, from 1v1 to 1v4. One side has lost its bed and has one life: in 1v1 one of you, drawn at random, from 1v2 the player alone. The other side keeps its bed under a defense already built. Clutch your way back, or close it out.',
     steps: [
       {
         title: 'The draw',
-        text: 'The two teams start on opposite islands. One of them, drawn at random, has no bed: one life each.',
+        text: 'The two sides start on opposite islands. In 1v1, one of you, drawn at random, has no bed; from 1v2, the player alone, drawn at random: one life.',
       },
       {
         title: 'A mid-game kit',
@@ -209,9 +212,9 @@ export const FLAGSHIPS: Flagship[] = [
       },
     ],
     facts: [
-      { label: 'Formats', value: formats(['clutch-scenario-1v1', 'clutch-scenario-2v2', 'clutch-scenario-3v3', 'clutch-scenario-4v4']) },
+      { label: 'Formats', value: formats(['clutch-scenario-1v1', 'clutch-scenario-1v2', 'clutch-scenario-1v3', 'clutch-scenario-1v4']) },
       { label: 'Maps', value: 'Any RBW map' },
-      { label: 'Without a bed', value: 'One life each' },
+      { label: 'Without a bed', value: 'One life' },
       { label: 'With a bed', value: 'End stone, then wool' },
     ],
     source: 'ClutchScenarioGame',
@@ -223,7 +226,7 @@ export const FLAGSHIPS: Flagship[] = [
     icon: 'IRON_SWORD',
     skin: 'attaque',
     category: 'ranked',
-    where: 'Compass, RBW Modes, Attack and defense',
+    where: 'Compass, Bedwars Modes, Attack and defense',
     hook: 'One bridge, one bed, one life to break it.',
     summary:
       'On Bio Hazard, the attackers come by the pink bridge with one life. The defenders hold their base with its forge and its item shop, and come back while their bed stands. The roles swap every round.',

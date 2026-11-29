@@ -11,7 +11,7 @@ commands:
     aliases: [bedwars]
     usage: /bw help
   ffaspawn:
-    description: In the FFA, chooses where you spawn (Archway FFA - Top bridge, Low, Mid or Random).
+    description: In the FFA, chooses where you spawn (Top bridge, Low, Mid, Diamond, Base or Random).
     aliases: [spawnffa]
     usage: /ffaspawn
   kit:

@@ -16,7 +16,7 @@ import org.bukkit.configuration.ConfigurationSection;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
-/** The block placement on the owner's maps, and the block extend on BlockClutchExtend. */
+/** The block placement on the owner's maps, and the block extend on Double Block Ladder. */
 class BlockMapsTest {
 
     private static YamlConfiguration bundled() {
@@ -45,7 +45,17 @@ class BlockMapsTest {
         ConfigurationSection section = config.getConfigurationSection("block-extend");
         assertNotNull(section);
         assertNull(RagoPractice.checkBlockExtend(section, config.getInt("espacement")));
-        assertEquals(870604.589, section.getDoubleList("niveaux.or.depart").get(0), 1e-9, "the exact start of the screenshot");
+        // the owner's map Double Block Ladder (28/11, evening): its /tp and its zombie's /summon
+        assertEquals("Double Block Ladder", section.getString("monde"));
+        // the player a block behind the edge of the platform (the owner, 28/11, night)
+        assertEquals(java.util.Arrays.asList(0.5, 100, 1.5, 180, 0), section.getList("joueur"));
+        assertEquals(java.util.Arrays.asList(0.5, 100, -1.5, 0), section.getList("bot"));
+        assertEquals(87, section.getInt("sol"));
+        // the five levels: Knockback I (a knockback stick, the owner, 28/11, night), then one more each
+        assertEquals(java.util.Arrays.asList(1, 2, 3, 4, 5), section.getList("niveaux-knockback"));
+        assertArrayEquals(new int[] {1, 2, 3, 4, 5}, BlockExtendTraining.KNOCKBACKS);
+        assertArrayEquals(BlockExtendTraining.KNOCKBACKS, BlockExtendTraining.plainCourse().knockbacks);
+        assertEquals(1.5, BlockExtendTraining.plainCourse().start[2], 1e-9, "a block behind the edge");
     }
 
     @Test
@@ -53,80 +63,62 @@ class BlockMapsTest {
         YamlConfiguration config = bundled();
         int spacing = config.getInt("espacement");
         ConfigurationSection section = config.getConfigurationSection("block-extend");
-        section.set("niveaux.diamant.coup", "dessus");
-        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("niveaux.diamant.coup"));
-        section.set("niveaux.diamant.coup", "droite");
-        section.set("niveaux.or.depart", java.util.Arrays.asList(870604.589, 101, 870630.939));
-        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("niveaux.or.depart"));
-        section.set("niveaux.emeraude", null);
-        section.set("niveaux.or.depart", java.util.Arrays.asList(870604.589, 101, 870630.939, -179.9, 1.3));
-        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("niveaux.emeraude"));
+        section.set("joueur", java.util.Arrays.asList(0.5, 100, 0.5));
+        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("joueur"));
+        section.set("joueur", java.util.Arrays.asList(0.5, 100, 0.5, 180, 0));
+        section.set("bot", java.util.Arrays.asList(0.5, 100, -9.5, 0));
+        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("bot"), "out of reach");
+        section.set("bot", java.util.Arrays.asList(0.5, 100, -1.5, 0));
+        section.set("sol", 99);
+        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("sol"), "the floor under the start");
+        section.set("sol", 87);
+        assertNull(RagoPractice.checkBlockExtend(section, spacing));
+        section.set("niveaux-knockback", java.util.Arrays.asList(1, 2));
+        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("niveaux-knockback"), "five levels");
+        section.set("niveaux-knockback", java.util.Arrays.asList(1, 2, 3, 4, 11));
+        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("niveaux-knockback"), "0 to 10");
+        section.set("niveaux-knockback", java.util.Arrays.asList(1, 2, 3, 4, 4.5));
+        assertTrue(RagoPractice.checkBlockExtend(section, spacing).startsWith("niveaux-knockback"), "whole levels");
+        section.set("niveaux-knockback", java.util.Arrays.asList(0, 1, 1, 2, 2));
+        assertNull(RagoPractice.checkBlockExtend(section, spacing));
+        section.set("niveaux-knockback", null);
+        assertNull(RagoPractice.checkBlockExtend(section, spacing), "niveaux-knockback is optional");
     }
 
     @Test
-    void aHitThrowsAwayFromWhereItComes() {
-        // looking south (+z): the right hand is west (-x)
-        assertArrayEquals(new double[] {0, -1}, BlockExtendTraining.thrown(0f, BlockExtendTraining.From.FRONT), 1e-9);
-        assertArrayEquals(new double[] {0, 1}, BlockExtendTraining.thrown(0f, BlockExtendTraining.From.BACK), 1e-9);
-        assertArrayEquals(new double[] {1, 0}, BlockExtendTraining.thrown(0f, BlockExtendTraining.From.RIGHT), 1e-9);
-        assertArrayEquals(new double[] {-1, 0}, BlockExtendTraining.thrown(0f, BlockExtendTraining.From.LEFT), 1e-9);
-        // looking north (180), as on the levels of the map: a hit from the front throws south
-        assertArrayEquals(new double[] {0, 1}, BlockExtendTraining.thrown(180f, BlockExtendTraining.From.FRONT), 1e-9);
-    }
-
-    @Test
-    void theWordsOfTheHitAreFrenchOrEnglish() {
-        assertEquals(BlockExtendTraining.From.RIGHT, BlockExtendTraining.From.of("droite"));
-        assertEquals(BlockExtendTraining.From.FRONT, BlockExtendTraining.From.of(" Devant "));
-        assertEquals(BlockExtendTraining.From.BACK, BlockExtendTraining.From.of("derrière"));
-        assertEquals(BlockExtendTraining.From.LEFT, BlockExtendTraining.From.of("left"));
-        assertNull(BlockExtendTraining.From.of("dessus"));
-    }
-
-    @Test
-    void aHitTowardsAPointHasLengthOne() {
-        double[] start = {0, 10, 0, 180, 0};
-        assertArrayEquals(new double[] {0.6, 0.8}, BlockExtendTraining.towards(start, 3, 4), 1e-9);
-        // right under the start: straight back
-        assertArrayEquals(BlockExtendTraining.thrown(180f, BlockExtendTraining.From.FRONT),
-                BlockExtendTraining.towards(start, 0, 0), 1e-9);
-    }
-
-    @Test
-    void theLevelsLandBelowAndAwayFromTheirStart() {
-        for (BlockExtendTraining.Level level : BlockExtendTraining.plainLevels()) {
-            assertTrue(level.target[1] < level.start[1], level.id + ": the target is below the start");
-            assertEquals(1.0, Math.hypot(level.way[0], level.way[1]), 1e-9, level.id);
-            assertTrue(level.horizontal > 0 && level.vertical > 0, level.id);
+    void ragoBotHitsWithTheKnockbackOfTheLevel() {
+        // RagoBot facing south (yaw 0) at the player; level 1: a knockback stick, Knockback I
+        double[] stick = BlockExtendTraining.hitBy(0, -0.0784, 0, 0.5, -1.5, 0.5, 1.5, 0f, BlockExtendTraining.KNOCKBACKS[0]);
+        assertEquals(0.0, stick[0], 1e-9, "straight back: no side");
+        assertEquals(0.4 + 0.5, stick[2], 1e-9, "0.4 of any hit, 0.5 for Knockback I");
+        assertEquals(-0.0392 + 0.4 + 0.1, stick[1], 1e-9, "0.4 up at most, then 0.1 of the Knockback");
+        // more at each level: Knockback II (the map's zombie) pushes 0.5 more
+        double[] push = BlockExtendTraining.hitBy(0, -0.0784, 0, 0.5, -1.5, 0.5, 1.5, 0f, 2);
+        assertEquals(0.4 + 2 * 0.5, push[2], 1e-9, "0.5 for each level of Knockback");
+        double[] plain = BlockExtendTraining.hitBy(0, -0.0784, 0, 0.5, -1.5, 0.5, 1.5, 0f, 0);
+        assertEquals(0.4, plain[2], 1e-9, "without Knockback: a hit of a fight");
+        assertEquals(-0.0392 + 0.4, plain[1], 1e-9, "0.4 up at most");
+        // a second before the hit (the owner: "attend 1 seconde avant de le frapper")
+        assertEquals(20, BlockExtendTraining.WAIT_TICKS);
+        // the map's own leftovers (white wool, ladders) are left out; its coloured wool stays
+        MapCopy copy = MapCopy.of(0, 0, 0, 35, 0, 1, 0, 0, 35, 5, 2, 0, 0, 65, 3, 3, 0, 0, 1, 0);
+        List<int[]> out = BlockExtendTraining.leftovers(copy);
+        assertEquals(2, out.size());
+        assertArrayEquals(new int[] {0, 0, 0}, out.get(0));
+        assertArrayEquals(new int[] {2, 0, 0}, out.get(1));
+        // five levels on the green dye, the names of the map's signs, more Knockback at each
+        assertEquals(5, BlockExtendTraining.variants().length);
+        assertEquals("level-1", BlockExtendTraining.variants()[0].id);
+        assertEquals("Level 5: Impossible", BlockExtendTraining.variants()[4].label);
+        for (int k = 1; k < BlockExtendTraining.KNOCKBACKS.length; k++) {
+            assertTrue(BlockExtendTraining.KNOCKBACKS[k] > BlockExtendTraining.KNOCKBACKS[k - 1], "more at each level");
         }
-        BlockExtendTraining.Level gold = BlockExtendTraining.plainLevels()[0];
-        BlockExtendTraining.Level diamond = BlockExtendTraining.plainLevels()[1];
-        BlockExtendTraining.Level emerald = BlockExtendTraining.plainLevels()[2];
-        assertTrue(diamond.horizontal >= 0.8, "the diamond hit is a sprint hit, not a weak one");
-        assertTrue(emerald.horizontal > gold.horizontal && emerald.vertical < gold.vertical - 0.25,
-                "the emerald hit throws further and about a block lower than the gold one");
-    }
-
-    @Test
-    void theHitAlwaysComesAlongTheLineOfTheStartAndThePlayerIsFrozenUntilIt() {
-        BlockExtendTraining.Level gold = BlockExtendTraining.plainLevels()[0];
-        assertEquals(BlockExtendTraining.From.FRONT, gold.from);
-        // looking north at the start: always thrown south (the player cannot turn before the hit)
-        assertArrayEquals(new double[] {0, 1}, gold.way, 1e-2);
-        // the bundled levels: the gold hit is from the front, higher and stronger than a big hit
-        ConfigurationSection or = bundled().getConfigurationSection("block-extend.niveaux.or");
-        assertEquals("devant", or.getString("coup"));
-        assertTrue(!or.contains("vers"));
-        assertTrue(or.getDoubleList("force").get(0) > 0.68 && or.getDoubleList("force").get(1) > 0.40);
-        assertTrue(bundled().getDoubleList("block-extend.niveaux.diamant.force").get(0) >= 0.8);
-        // the emerald start: on the emerald block at the end of the bridge, a block nearer the island
-        assertEquals(870612.227, bundled().getDoubleList("block-extend.niveaux.emeraude.depart").get(2), 1e-9);
-        // frozen: a step or a turn is not still; the same place and look, a full turn apart, is
+        assertEquals("I", BlockExtendTraining.roman(1));
+        assertEquals("V", BlockExtendTraining.roman(5));
+        // the start of a frozen player: a step or a turn is not still
         org.bukkit.Location start = new org.bukkit.Location(null, 10.5, 64, 10.5, 179.4f, 1.4f);
         assertTrue(BlockExtendTraining.still(new org.bukkit.Location(null, 10.5, 64, 10.5, -180.6f, 1.4f), start));
         assertTrue(!BlockExtendTraining.still(new org.bukkit.Location(null, 10.5, 64, 10.6, 179.4f, 1.4f), start));
-        assertTrue(!BlockExtendTraining.still(new org.bukkit.Location(null, 10.5, 64, 10.5, 90f, 1.4f), start));
-        assertTrue(!BlockExtendTraining.still(new org.bukkit.Location(null, 10.5, 64, 10.5, 179.4f, 30f), start));
     }
 
     @Test
@@ -156,7 +148,7 @@ class BlockMapsTest {
                 9, 0, 9, 133, 0, // emerald, on red wool
                 9, -1, 9, 35, 14,
                 3, 0, 3, 1, 0); // stone stays
-        MapCopy played = copy.markersAsWool(BlockExtendTraining.MARKERS);
+        MapCopy played = copy.markersAsWool(41, 57, 133);
         assertEquals(35 << 4 | 11, played.blockAt(0, 0, 0));
         assertEquals(35 << 4, played.blockAt(5, 0, 5));
         assertEquals(35 << 4 | 14, played.blockAt(9, 0, 9));
