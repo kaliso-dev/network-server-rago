@@ -42,6 +42,7 @@ const ITEMS = {
   BLAZE_ROD: { item: 'items/blaze_rod.png' },
   BOOK: { item: 'items/book_normal.png' },
   BOW: { item: 'items/bow_standby.png' },
+  BRICK: { block: { top: 'blocks/brick.png', side: 'blocks/brick.png' } },
   COMPASS: { item: 'items/compass.png', frame: 2 },
   DIAMOND_BLOCK: { block: { top: 'blocks/diamond_block.png', side: 'blocks/diamond_block.png' } },
   DIAMOND_CHESTPLATE: { item: 'items/diamond_chestplate.png' },
@@ -57,6 +58,7 @@ const ITEMS = {
   GLOWSTONE_DUST: { item: 'items/glowstone_dust.png' },
   GOLD_AXE: { item: 'items/gold_axe.png' },
   GOLD_INGOT: { item: 'items/gold_ingot.png' },
+  GOLD_PICKAXE: { item: 'items/gold_pickaxe.png' },
   GOLD_SWORD: { item: 'items/gold_sword.png' },
   INK_SACK: { item: 'items/dye_powder_black.png' },
   IRON_BLOCK: { block: { top: 'blocks/iron_block.png', side: 'blocks/iron_block.png' } },
@@ -70,6 +72,7 @@ const ITEMS = {
   NAME_TAG: { item: 'items/name_tag.png' },
   NOTE_BLOCK: { block: { top: 'blocks/noteblock.png', side: 'blocks/noteblock.png' } },
   OBSIDIAN: { block: { top: 'blocks/obsidian.png', side: 'blocks/obsidian.png' } },
+  PISTON_BASE: { block: { top: 'blocks/piston_top_normal.png', side: 'blocks/piston_side.png' } },
   // a potion without data is the water bottle: its overlay tinted with the colour of water
   POTION: { item: 'items/potion_bottle_drinkable.png', under: 'items/potion_overlay.png', tint: 0x385dc6 },
   QUARTZ_BLOCK: { block: { top: 'blocks/quartz_block_top.png', side: 'blocks/quartz_block_side.png' } },
@@ -83,7 +86,10 @@ const ITEMS = {
   SNOW_BALL: { item: 'items/snowball.png' },
   STICK: { item: 'items/stick.png' },
   STONE_SWORD: { item: 'items/stone_sword.png' },
+  // red stained glass (icone: "STAINED_GLASS:14", Fast defense, the owner's list of 29/11)
+  'STAINED_GLASS:14': { block: { top: 'blocks/glass_red.png', side: 'blocks/glass_red.png' } },
   TNT: { block: { top: 'blocks/tnt_top.png', side: 'blocks/tnt_side.png' } },
+  WATCH: { item: 'items/clock.png', frame: 0 },
   WOOL: { block: { top: 'blocks/wool_colored_white.png', side: 'blocks/wool_colored_white.png' } },
   // the wools of a colour (icone: WOOL:14 in the lobby's config.yml, the owner's ask of 27/11)
   'WOOL:14': { block: { top: 'blocks/wool_colored_red.png', side: 'blocks/wool_colored_red.png' } },

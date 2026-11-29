@@ -174,7 +174,7 @@ class LobbySettingsTest {
             {"fireball", "fireball-knockback", "fireball-knockback-1v1", "fireball-knockback-1v1v1v1", "fireball-knockback-2v2",
                 "fireball-knockback-3v3"},
             {"clutch", "clutch-top-fight"},
-            {"bow-duel", "aim-trainer", "bow-practice"},
+            {"bow-duel", "bow-practice"},
         };
         for (String[] game : games) {
             Material first = settings.display(game[0]).icon();
@@ -187,6 +187,18 @@ class LobbySettingsTest {
         assertEquals(Material.BED, settings.group("ranked").icon(), "the group of Ranked Bedwars too");
         assertEquals(Material.ENDER_PEARL, settings.display("lobby-fight-ffa").icon(), "Lobby Fight: the pearl of its kit");
         assertEquals(Material.BOW, settings.display("bow-duel").icon());
+        // the owner's list of 29/11 (« Changer les item des menu pour les mods »): the aim trainer leaves the bow
+        assertEquals(Material.DIAMOND_SWORD, settings.display("aim-trainer").icon(), "Aim trainer: a diamond sword");
+        assertEquals(Material.DIAMOND_SWORD, settings.display("ffa").icon(), "FFA Ranked Bedwars: a diamond sword");
+        assertEquals(Material.GOLD_PICKAXE, settings.display("block-in").icon(), "Block in: a golden pickaxe...");
+        assertTrue(settings.display("block-in").shining(), "...enchanted");
+        assertFalse(settings.display("fast-defense").shining(), "the others do not shine");
+        assertEquals(Material.STAINED_GLASS, settings.display("fast-defense").icon(), "Fast defense: red stained glass");
+        assertEquals(14, settings.display("fast-defense").iconData());
+        assertEquals(Material.PISTON_BASE, settings.display("extend-practice").icon(), "Extend practice: a piston");
+        assertEquals(Material.REDSTONE, settings.display("block-pattern-practice").icon(), "Block Pattern Practice: redstone");
+        assertEquals(Material.WATCH, settings.display("bridge-chrono").icon(), "Timed bridge: a clock");
+        assertEquals(Material.BRICK, settings.display("block-method-1v1").icon(), "Block Method 1v1: bricks");
     }
 
     @Test

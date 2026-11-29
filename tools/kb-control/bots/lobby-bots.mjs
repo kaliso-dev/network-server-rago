@@ -238,13 +238,14 @@ function hotbarItem (bot, slot) {
 
 /**
  * A first arrival: "What do you want to do?" opens a moment after the welcome, with four ways to
- * play (the block clutch, Ranked Bedwars, the Duels, the FFA) and the book of Getting started.
+ * play (the block clutch, Ranked Bedwars, the Duels, the FFA: its diamond sword since the owner's list of
+ * 29/11) and the book of Getting started.
  * The bot closes it, as Esc does.
  */
 async function closeFirstMenu (bot) {
   await waitFor(() => bot.firstMenu != null, 8000, `${bot.username}: the menu of the first arrival`)
   const icons = [10, 12, 14, 16, 31].map((slot) => bot.firstMenu.slots[slot]?.name ?? null)
-  if (JSON.stringify(icons) !== JSON.stringify(['sandstone', 'bed', 'iron_sword', 'stone_sword', 'book'])) {
+  if (JSON.stringify(icons) !== JSON.stringify(['sandstone', 'bed', 'iron_sword', 'diamond_sword', 'book'])) {
     throw new Error(`${bot.username}: the menu of the first arrival holds ${JSON.stringify(icons)}`)
   }
   bot.closeWindow(bot.firstMenu)
