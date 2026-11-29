@@ -560,6 +560,15 @@ Dans `jeux:` du config.yml, un mode peut jouer autre chose qu'une partie classiq
   joueur à moins de 12 blocs, sinon le plus éloigné des autres. Ces points sont les `apparitions:`
   du `bedwars.yml` de la map (un nom, puis sa liste de points ; 8 au plus). Une map sans
   `apparitions:` fait revenir sur l'île la plus éloignée des autres.
+  **Low Mid FFA Artemis** (`ffa-low-mid-artemis`, ta demande du 29/11 : « le meme mod que FFA
+  Archway mais sur une differente map et sans top bridge ») : le même FFA, même kit (`kit-de: ffa`
+  dans le lobby, rangé comme celui du FFA), même armure, mêmes dégâts et mêmes règles, sur Low Mid
+  FFA Artemis (le dossier `LowMidArtemisFFA`) : l'Artemis du propriétaire avec des ponts de laine
+  entre la base nord, la base sud, les quatre îles à diamant et le milieu, et une défense d'end
+  stone et de verre sur les lits de ces deux bases ; pas de top bridge : le menu propose **Low**,
+  **Mid** ou **Random** (Low garde son icône d'herbe et Mid son émeraude). Son `bedwars.yml` ne
+  garde que les deux bases reliées (les bases est et ouest n'ont pas de pont), pour que Random n'y
+  fasse jamais apparaître.
   **Où poser des blocs** : sur Archway FFA, seulement sur les îles, jamais sur les ponts. Les îles
   sont les `iles:` du `bedwars.yml` de la map, chacune une boîte (`de:` et `a:`, deux coins, comme
   `retirer:`) ou un disque (`centre: {x, z}`, `rayon`, de y `bas` à y `haut`) : le milieu est un

@@ -20,9 +20,13 @@ import org.bukkit.inventory.meta.ItemMeta;
 final class FfaSpawnMenu {
 
     static final String TITLE = "Choose your spawn";
-    /** The icons of the spawns, in their order (a ladder for the first: the top bridge). */
+    /** The spawn of a map on its top bridge (Archway FFA); Low Mid FFA Artemis has none. */
+    static final String TOP_BRIDGE = "Top bridge";
+    /** The icons of the spawns, in their order (a ladder for the top bridge, grass for the low, an emerald for the mid). */
     private static final List<Material> ICONS = Arrays.asList(Material.LADDER, Material.GRASS, Material.EMERALD,
             Material.QUARTZ_BLOCK, Material.GOLD_BLOCK, Material.DIAMOND_BLOCK, Material.ENDER_STONE, Material.OBSIDIAN);
+    /** The names of the spawns of Archway FFA, in the order of their icons. */
+    private static final List<String> NAMED = Arrays.asList(TOP_BRIDGE, "Low", "Mid");
 
     private FfaSpawnMenu() {
     }
@@ -57,19 +61,29 @@ final class FfaSpawnMenu {
         for (int i = 0; i < all.size(); i++) {
             String name = all.get(i);
             boolean lit = name == null ? chosen == null : name.equals(chosen);
-            Material icon = name == null ? Material.ENDER_PEARL : ICONS.get(Math.min(i, ICONS.size() - 1));
+            Material icon = name == null ? Material.ENDER_PEARL : iconOf(name, i);
             ItemStack item = new ItemStack(icon);
             ItemMeta meta = item.getItemMeta();
             meta.setDisplayName((lit ? ChatColor.GREEN : ChatColor.YELLOW) + "" + ChatColor.BOLD + (name == null ? "Random" : name));
             meta.setLore(Arrays.asList(
                     ChatColor.GRAY + (name == null ? "Anywhere: a base, a diamond," : "You spawn here,"),
-                    ChatColor.GRAY + (name == null ? "the middle or the top bridge." : "away from the others."),
+                    ChatColor.GRAY + (name == null ? (names.contains(TOP_BRIDGE) ? "the middle or the top bridge." : "or the middle.")
+                            : "away from the others."),
                     "",
                     lit ? ChatColor.GREEN + "Your spawn" : ChatColor.YELLOW + "Click to spawn here"));
             item.setItemMeta(meta);
             inventory.setItem(slotOf(i, all.size()), item);
         }
         player.openInventory(inventory);
+    }
+
+    /**
+     * The icon of a spawn: the one of its name for those of Archway FFA (Top bridge, Low, Mid), so
+     * that Low and Mid keep theirs on a map without the top bridge; else the one of its place.
+     */
+    static Material iconOf(String name, int index) {
+        int named = NAMED.indexOf(name);
+        return ICONS.get(named >= 0 ? named : Math.min(index, ICONS.size() - 1));
     }
 
     static void click(Player player, Holder holder, int slot) {

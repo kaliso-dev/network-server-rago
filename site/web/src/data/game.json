@@ -108,9 +108,9 @@
           "colour": "#FF5555"
         }
       ],
-      "description": "No queue, come and go when you like: the FFA, Top Bridge FFA, Lobby Fight FFA, block placement arena and Arena Free. Someone to fight at once.",
+      "description": "No queue, come and go when you like: the FFA, Low Mid FFA Artemis, Top Bridge FFA, Lobby Fight FFA, block placement arena and Arena Free. Someone to fight at once.",
       "skin": "arena",
-      "modes": 5,
+      "modes": 6,
       "also": []
     },
     {
@@ -788,6 +788,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Free for all on Archway FFA, in diamond armour: spawn on the top bridge, low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ffa-low-mid-artemis",
+      "name": "Low Mid FFA Artemis",
+      "colour": "#FF5555",
+      "icon": "STONE_SWORD",
+      "category": "arenes",
+      "group": null,
+      "format": "FFA",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Free for all on Low Mid FFA Artemis, in diamond armour: spawn low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back.",
       "plugins": [
         "bedwars"
       ]
