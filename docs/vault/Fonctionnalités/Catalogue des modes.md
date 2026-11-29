@@ -116,6 +116,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 |---|---|---|---|---|
 | `top-bridge-ffa` | Top Bridge FFA | solo / ouvert | RagoBedwars | The top bridge of Invasion, free for all: come and go when you like, diamond armour, and back on top at each death. |
 | `ffa` | FFA Ranked Bedwars | solo / ouvert | RagoBedwars | Free for all on Archway FFA, in diamond armour: spawn on the top bridge, low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back. |
+| `ffa-low-mid-artemis` | Low Mid FFA Artemis | solo / ouvert | RagoBedwars | Free for all on Low Mid FFA Artemis, in diamond armour: spawn low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back. (29/11, PR #67) |
 | `lobby-fight-ffa` | Lobby Fight FFA | solo / ouvert | RagoBedwars | The FFA in the waiting lobby of Archway FFA, a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears: come and go when you like, fall out of it and you die. |
 | `free-ffa` | Arena Free | solo / ouvert | RagoPractice | Free for all in the arena, a sword only and Resistance: nobody dies, it is a practice. The slime of the black pit throws you out. |
 | `block-fight-arena` | Block placement arena | solo / ouvert | RagoPractice | Block placement in an arena, with everyone: wool and shears, no damage, knock them off. The blocks break after 15 seconds. |
