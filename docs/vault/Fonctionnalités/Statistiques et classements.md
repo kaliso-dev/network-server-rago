@@ -18,6 +18,7 @@ Retour à [[Lobby]]. Détail : `bukkit/rago-lobby/README.md` (« Les stats », �
 ## Où les voir
 - `/stats [joueur]`, `/top elo|level|wins|kills|fkdr|streak|games|points [mode]`.
 - **PNJ de stats** (`type: stats`, skin « l'analyste ») : au-dessus, le profil de celui qui regarde ; un clic ouvre « Your stats » par catégorie puis par mode.
+- **FUN PRACTICE hors des stats** (Abel, 29/11 : « retire FUN PRACTICE du pnj stats et leaderboard », PR #76) : la catégorie `fun` a `stats: false` : pas de bouton dans « Your stats », ses modes ne sont pas dans « Other modes », et ils ne comptent dans **aucun total** (murs de classements, sélecteur, classements de la semaine, tête des stats, `/stats`). Ses parties restent **enregistrées**, mode par mode : rien n'est effacé, `stats: true` les ramène.
 - **Murs de classements** (`classements:`) : 1 à 5 tableaux côte à côte, top 10 + place du joueur ; clic = période (jour, semaine, à vie) ou mode classé ; tableaux groupés (mur `top` : niveau, ELO, FKDR, kills, parties). **Podiums** (`podium:`, marches `top1`…`top3`) avec le skin des premiers.
 - **Sélecteur de leaderboards** (plan 3.1, PNJ `newleaderboardselector`) : menu des stats (meilleure série, niveau, ELO par mode classé, victoires, kills, FKDR, WLR, parties), affichées sur les trois murs Daily, Weekly et Lifetime ; FKDR/WLR du jour et de la semaine avec un minimum de parties (5 le jour, 15 la semaine).
 - Stats au-dessus du pseudo : `/display` ([[Progression et récompenses]]).

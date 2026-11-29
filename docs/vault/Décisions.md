@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-11-26
+maj: 2026-11-29
 ---
 # Décisions
 
@@ -66,6 +66,20 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 26/11 | **Fermer sans fusion** la PR #48 (events, teinture rouge : dépassée par #47) et la PR #10 (CI sous Java 25 : ne change pas le jeu) ; demande d'Abel (« Je valide »), conseil du Chef ; **fait le 26/11** | [[Branches et PR]] |
 | 26/11 | Les mises à jour du vault passent par une **petite PR vers `main`** (option A, « Go A ») : le vault n'existe pas sur la branche de la PR #47 | [[Branches et PR]] |
 
+## Liste et réponses d'Abel (27/11)
+| Date | Décision | Note |
+|---|---|---|
+| 27/11 | **Liste d'Abel pour le lobby et les menus** (détail dans la PR #54) : boussole de 5 lignes, tout centré ; le nombre de joueurs en partie sous chaque objet, comme sur Minemen ; Arenas en laine rouge, Block Placement en laine jaune, Sumo une laisse, Top BedFight un bloc de fer ; Practice et Duels dans son ordre (Block clutch en premier) ; **Bridge fight FFA retiré des Arenas** ; le Shop, les Leaderboards et le coffre du jour tournés vers le centre du lobby ; nouveau texte à gauche de la salle des remerciements, texte de RagoBot | [[Boussole et menus]], [[Lobby]] |
+| 27/11 | **2012 Bedwars à la place de 2017 Bedwars** : 4v4 sur sa propre map, lit caché dans la première minute, argile, pas d'améliorations, avec ou sans diamants et émeraudes | [[Bed Wars]], [[Fun Practice]] |
+| 27/11 | Demandes d'Abel : la cage du Block edit en blocs barrière ; un nouvel entraînement Hypixel Bow Practice sur sa map BowPractice ; un niveau RBW dans Block in sur sa map « Block In Practice RBW » (PR #55, #56, #57) | [[Entraînements]] |
+| 27/11 | Bow Practice : « 2 touche » (2 touches en l'air après la flèche qui fait tomber le zombie) ; niveaux : « Teinture oui comme les autres niveaux » | [[Entraînements]] |
+| 27/11 | Block in RBW : « Niveau » (un niveau de Block in, pas un mode à part) | [[Entraînements]] |
+| 27/11 | Block edit en barrière partout (entraînement, Block edit 1v1, Red Rover Block Edit) : « Oui » | [[Duels]], [[Red Rover et 3 Players]] |
+| 27/11 | Block Method : « Oui je suis d'accord » : d'abord 10 techniques, **Block Pattern Practice** dans Practice, **Block Method 1v1** dans Duels | [[Entraînements]], [[RagoBot]] |
+| 28/11 | Block Method 1v1 (Abel) : contre RagoBot « en beaucoup moins fort » qui avance « comme un vrai joueur » ; « On gagne pas, c'est du practice » : chaque kill recommence la manche, map remise comme au début, bâton de blaze pour recommencer ; 20 PV, dégâts et kit de Bed Fight 1v1 ; ses 4 maps, au choix ; « Bedfight Full Box oui mais rago bot doit pouvoir essayer de s'enfuir de la full box » ; les « Pattern » : oui | [[Duels]], [[RagoBot]] |
+| 28/11 | Liste d'Abel du soir : Block extend refait sur sa map **Double Block Ladder** (RagoBot frappe en Knockback II, double extend, « SAVED! » puis retour ; le sol = retour tout de suite, coup une seconde après) ; **2012 Bedwars en 1v1 et 2v2** ; **tous les modes Fun Practice en party** ; Hypixel Bow Practice : partout sauf sur les ponts, plus de recul, plus de temps dans le vide ; **Bow training retiré** ; **Block aim remplacé par Block Method 1v1**, déplacé de Duels dans Practice ; Fast defense RBW tournée de 90° ; Block in RBW : une seule couche de verre | [[Entraînements]], [[Fun Practice]], [[Bed Wars]] |
+| 29/11 | Modes « 2v2 à 3 » (Abel : « Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2 ») : Bed Fight 1v2 en rotation, Top BedFight 1v2 « en tenaille », Red Rover Top BedFight (PR #72), Block Placement 1v2, Block placement et Top Bridge Rotation 2v2 avec RagoBot (PR #73). Chacun est seul à son tour ; les valeurs sont des valeurs de départ, à régler en jeu ; Juggernaut attend sa réponse | [[Red Rover et 3 Players]] |
+
 ## Abandonné
 - 07/11 : ping simulé au corps à corps (PR #8 fermée) : injouable en jeu.
 - 22/11 : PNJ des modérateurs jncl (« directement ») et nativ (« woryes ») au lobby, retirés à la demande de Sofiene ; le rang Mod en jaune clair reste.
@@ -75,3 +89,24 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 - 23/11 : KB displace (1v1 et contre un bot), Pearl practice, Fireball practice, titre KB Displace retirés des menus (code et records gardés).
 - 23/11 : Private game qui envoie la party au lobby d'attente d'Archway dès le clic : remplacée le 25/11 (la map d'abord, au lobby).
 - 26/11 : CI sous Java 25 (PR #10 fermée sans fusion) : pas utile pour l'instant ; à refaire si l'hébergeur de production tourne sous Java 25. (La PR #48, fermée le même jour, n'abandonne rien : son contenu est dans la #47.)
+- 27/11 : Bridge fight FFA (`bridge-fight`) retiré des Arenas et du `config.yml` du lobby (code et records gardés, le mode reste fermé) : liste d'Abel ; les Bridge fight 1v1 et 2v2 restent.
+- 29/11 : Bridge fight 1v1 et 2v2 retirés des Duels (Abel : « Supprimer LE MOD BRIDGE FIGHT dans Duel », PR #65) : cachés, stats gardées ; le Ranked Bridge Fight 1v1 reste (il n'était pas nommé) ; puis, à la question, Abel : « Oui enleve le aussi » : Ranked Bridge Fight 1v1 retiré aussi (PR #66, son ELO gardé dans les stats).
+- 29/11 : Low Mid FFA Artemis ajouté aux Arenas (Abel : « Rajouter un nouveau mod FFA dans Arena : Low Mid Artemis […] C'est le meme mod que FFA Archway mais sur une differente map et sans top bridge », PR #67) : un mode à lui (ses stats, son mur des kills), le kit du FFA (`kit-de: ffa`) ; seules les deux bases reliées par des ponts sont des équipes de la map.
+- 29/11 : icônes des menus (Abel : « Changer les item des menu pour les mods », PR #69) ; l'Aim trainer prend l'épée en diamant demandée et quitte l'arc commun des jeux à l'arc (règle « un jeu, un objet » du 22/11 : la demande d'Abel, plus récente, passe devant).
+- 29/11 : spawns des FFA (Abel, PR #71) : plus d'`iles:` sur Archway FFA et LowMidArtemisFFA, blocs partout comme en partie (sa demande, plus récente, passe devant la règle « îles seulement, rien sur les ponts » du 10/11) ; Random tire parmi les `apparitions:` seulement ; 2 s de protection d'apparition dans ces FFA (Bed Fight garde ses 1,5 s, mesurées par le propriétaire).
+- 29/11 : Red Rover Boxing, Sumo 1v2 et Boxing 1v2, proposés pour les parties à 3 : refusés par Abel (« Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2. On oublie c'est 3 mods »), jamais codés.
+- 29/11 : Chase (idée d'Abel) : une manche dure 3 minutes au plus, puis le joueur seul la gagne ; cisailles, ni pioche ni hache (Abel : « 1. Oui limite de temps de 3 minutes, la personne solo gagne. 2. Cisaille pas de pioche ni de hache 3. Oui »). Juggernaut sera codé « a la toute fin », après Chase.
+- 29/11 : Juggernaut codé comme la proposition faite à Abel (« Code Juggernaut a la toute fin ») : maps et kit du Block placement, seul le Juggernaut marque (+1 par coup, +10 par chute d'un des deux), celui qui le fait tomber prend sa place, premier à 100 ou le plus de points à 10 minutes. Son stuff : le meilleur stuff du Bed Fight 1v2 (armure 2 = fer, déjà dans le kit, et épée en pierre) et son nom en rouge.
+- 29/11 : demandes d'Abel sur les menus : FUN PRACTICE **hors des stats** (pas de bouton au PNJ de stats, ses modes hors de tous les totaux et classements ; ses parties restent enregistrées, mode par mode) ; la boussole met ses rangées côte à côte au centre, Fun Practice à part à droite ; la catégorie **Double** (tous les 2v2) remplace la catégorie **Party** (une party fait la file depuis n'importe quel menu, la taille est vue automatiquement ; Party Duels reste sur `/duel` en party) ; l'éditeur de kit centre ses rangées.
+- 29/11 : 2e tour d'Abel : la ligne du haut de la boussole reste **une case entre chaque** (« ecarte les remet les comme avant ») ; seules la ligne du milieu et « Popular now » sont côte à côte au centre ; **Fun Practice est une catégorie à part** : aucun de ses modes dans Double ; la première page de l'éditeur de kit a une ligne vide au-dessus et au-dessous des catégories.
+- 29/11 : le **PNJ Shop ouvre la Rago Shop**, le même menu que l'émeraude de la barre (Abel : « Le PNJ shop doit afficher le Menu Shop comme dans L'emerald », PR #78) ; le menu du Starter Pack (« Rago Store ») reste derrière le coffre de la Rago Shop et `/pack`.
+- 29/11 : « My profile » a **6 lignes** : Titles et Daily reward à part, sur la dernière ligne, sous une ligne vide (Abel : « il faut séparé Tiitle / daily reward des autres items », PR #79).
+- 29/11 : **plan d'Abel avant la release** : maps de Fun Practice, explication des modes Pattern Method, maps des modes à 3, finir RagoBot, lobby, fireballs de Hypixel, puis hébergement, nom de domaine, Discord et DA ; **Abel construit lui-même** les maps de Block Method 1v1, Block Pattern Practice, CTF, Parkour Duel, Fireball Fight, Chase Bedwars et Juggernaut ([[Plan de sortie publique]]).
+- 29/11 : Low Mid FFA Artemis : Mid seulement sur les 2 générateurs à émeraude du milieu, en diagonale (Abel s'était trompé en disant 4) ; Random tire donc parmi 6 points.
+- 29/11 : lobby (Abel : « Garde le lobby actuel ne touche a rien ne supprime rien mais build juste tout autour », thème vide, pierre, anges) : décor construit par Claude, seulement dans l'air et hors du centre, posé le 29/11 ([[Lobby]]). Pattern Method : attend l'explication d'Abel, qui refait ses maps et niveaux.
+- 29/11 : lobby v2 (Abel : « Telecharge des model sur internet import les ») : seuls les modèles 3D dont la licence permet un usage commercial sont utilisés (CC BY, CC0, domaine public), avec leur crédit ; *Kiss of Victory* (CC BY-SA) écarté ([[Sources]]). `hauteur-vide` passe à 40 pour que personne ne reste sur le brouillard ([[Lobby]]).
+- 27/11 : 2017 Bedwars (l'ancien Fast Bedwars) retiré des menus : remplacé par 2012 Bedwars (demande d'Abel) ; gardé caché seulement pour les bots de la CI.
+- 27/11 : la cage de verre du Block edit, remplacée par des blocs barrière (demande d'Abel).
+- 28/11 : Bow training (`bow-training`) et Block aim (`block-aim`) retirés des menus (liste d'Abel ; code et records gardés, hors de `/records`) ; Block aim remplacé par Block Method 1v1.
+- 28/11 : les 3 niveaux de Block extend sur BlockClutchExtend (Gold, Diamond, Emerald : le coup vient du regard) : remplacés par la map Double Block Ladder d'Abel (un niveau).
+- 28/11 : Block Method 1v1 dans Duels : déplacé dans Practice (demande d'Abel).
