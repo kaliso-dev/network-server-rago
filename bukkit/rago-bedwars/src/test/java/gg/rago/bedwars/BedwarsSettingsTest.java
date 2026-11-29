@@ -82,7 +82,7 @@ class BedwarsSettingsTest {
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "block-method-1v1", "top-bed-fight-1v1",
-                "top-bed-fight-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
+                "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
                 "fast-bedwars-1v1", "fast-bedwars-2v2",
@@ -164,6 +164,19 @@ class BedwarsSettingsTest {
         assertEquals(settings.mapsOf("top-bridge-2v2"), settings.mapsOf("top-bridge-rotation-2v2"), "the maps of Top Bridge");
         assertTrue(settings.topBridge("top-bridge-rotation-2v2"), "on the top bridge of Top Bridge");
         assertEquals(6, settings.topBridgePairRounds(), "Top Bridge Rotation 2v2: each pairing twice (starting value)");
+        assertEquals(BedwarsSettings.Kind.CHASE, settings.kind("chase-1v2"));
+        assertEquals(settings.mapsOf("first-rush"), settings.mapsOf("chase-1v2"), "the Bed Wars maps of eight teams");
+        assertFalse(settings.topBridge("chase-1v2"));
+        BedwarsSettings.Chase chase = settings.chase();
+        assertEquals(3, chase.rounds.rounds, "Chase: each one alone once (starting value)");
+        assertEquals(180, chase.seconds, "Abel: 3 minutes, then the one alone wins");
+        assertEquals(5, chase.lead, "Abel: the one alone 5 blocks ahead");
+        assertEquals(1, chase.lockSeconds, "Abel: no item in the first second");
+        assertEquals(3, chase.armourAlone, "Abel: diamond armour alone");
+        assertEquals(2, chase.armourDuo, "iron for the two");
+        assertEquals(4, chase.protection, "Abel: P4");
+        assertEquals(1, chase.sharpness, "Abel: sharp 1");
+        assertEquals(BedwarsSettings.Chase.DEFAULT_ITEMS, chase.items, "the config gives the defaults");
         assertEquals(BedwarsSettings.Kind.FFA, settings.kind("ffa"));
         assertEquals(BedwarsSettings.Kind.ARENA, BedwarsSettings.Kind.of(" Arene "), "the kind stays for a mode that wants it");
         assertFalse(settings.modes().contains("free-ffa"), "Arena Free is on the owner's Arena, in the practice plugin");
@@ -433,6 +446,36 @@ class BedwarsSettingsTest {
     }
 
     @Test
+    void chaseIsSetInTheConfig() throws Exception {
+        BedwarsSettings.Chase byDefault = BedwarsSettings.read(new YamlConfiguration()).chase();
+        assertEquals(BedwarsSettings.Chase.DEFAULT.seconds, byDefault.seconds);
+        assertEquals(BedwarsSettings.Chase.DEFAULT_ITEMS, byDefault.items);
+        List<RoundKit.Entry> kit = byDefault.kit(ShopCatalog.standard());
+        assertEquals(BedwarsSettings.Chase.DEFAULT_ITEMS.size(), kit.size());
+        assertEquals(64, kit.get(2).amount, "wool 64");
+        for (RoundKit.Entry entry : kit) {
+            assertFalse(entry.item.material().name().endsWith("_PICKAXE") || entry.item.material().name().endsWith("_AXE"),
+                    "Abel: shears, no pickaxe nor axe");
+        }
+        YamlConfiguration config = new YamlConfiguration();
+        config.loadFromString("chase:\n  manches: 6\n  points-seul: 3\n  points-duo: 0\n  secondes: 120\n  avance: 8\n"
+                + "  objets-bloques-secondes: 2\n  armure-seul: 2\n  armure-duo: 1\n  protection: 2\n  tranchant: 0\n"
+                + "  objets: [stone_sword, \"wool 32\"]");
+        BedwarsSettings.Chase chase = BedwarsSettings.read(config).chase();
+        assertEquals(6, chase.rounds.rounds);
+        assertEquals(3, chase.rounds.pointsAlone);
+        assertEquals(0, chase.rounds.pointsDuo);
+        assertEquals(120, chase.seconds);
+        assertEquals(8, chase.lead);
+        assertEquals(2, chase.lockSeconds);
+        assertEquals(2, chase.armourAlone);
+        assertEquals(1, chase.armourDuo);
+        assertEquals(2, chase.protection);
+        assertEquals(0, chase.sharpness);
+        assertEquals(Arrays.asList("stone_sword", "wool 32"), chase.items);
+    }
+
+    @Test
     void modesTakeTheirMaps() throws Exception {
         YamlConfiguration config = new YamlConfiguration();
         config.loadFromString("modes:\n  ranked-1v1: toutes\n  first-rush: [Gelato, Nebuc]\n"
@@ -495,6 +538,17 @@ class BedwarsSettingsTest {
         assertProblem("fast-bedwars:\n  shop: wool", "fast-bedwars.shop");
         assertProblem("fast-bedwars:\n  evenements:\n    fin-des-lits: 1", "fast-bedwars.evenements.fin-des-lits");
         assertProblem("bed-break:\n  kits:\n    - {nom: X, icone: TNT, objets: [\"tnt 99\"]}", "bed-break.kits[1].objets");
+        assertProblem("chase:\n  manches: 0", "chase.manches");
+        assertProblem("chase:\n  points-seul: 11", "chase.points-seul");
+        assertProblem("chase:\n  secondes: 10", "chase.secondes");
+        assertProblem("chase:\n  avance: 21", "chase.avance");
+        assertProblem("chase:\n  objets-bloques-secondes: 11", "chase.objets-bloques-secondes");
+        assertProblem("chase:\n  armure-seul: 4", "chase.armure-seul");
+        assertProblem("chase:\n  protection: 5", "chase.protection");
+        assertProblem("chase:\n  tranchant: 6", "chase.tranchant");
+        assertProblem("chase:\n  objets: []", "chase.objets");
+        assertProblem("chase:\n  objets: [nothing_here]", "chase.objets");
+        assertProblem("chase:\n  objets: [\"wool 99\"]", "chase.objets");
     }
 
     private static void assertProblem(String yaml, String setting) {

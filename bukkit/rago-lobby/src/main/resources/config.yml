@@ -128,7 +128,7 @@ categories:
   # The games for three players (plan 6.6), in the compass only (the owner's choice, 21/11): no NPC.
   # aussi: the modes (or groups) of other categories it shows too, with the same queues: Red Rover
   # of the Duels, the 1v2 of the RBW modes and of the Duels (Abel, 29/11: « des mods 2v2 a 3 »:
-  # Bed Fight 1v2 and Top BedFight 1v2, each player alone in turn). Its name, slogan and
+  # Bed Fight 1v2 and Top BedFight 1v2, each player alone in turn; Chase, Abel's own). Its name, slogan and
   # description are to confirm.
   trois-joueurs:
     nom: "&e&l3 Players"
@@ -137,15 +137,15 @@ categories:
     description:
       - "Red Rover: 1v1 in turn, who"
       - "waits watches. Bed Fight, Top"
-      - "BedFight, Block Placement 1v2:"
-      - "each plays alone in turn."
-      - "Rotation 2v2 with RagoBot: each"
-      - "plays with each. Bed Break"
-      - "Simulator, Invis Practice,"
-      - "Clutch Scenario: one against"
-      - "two."
-    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, block-fight-rotation-2v2, top-bridge-rotation-2v2,
-      bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
+      - "BedFight, Block Placement 1v2,"
+      - "Chase: each plays alone in"
+      - "turn. Rotation 2v2 with"
+      - "RagoBot: each plays with each."
+      - "Bed Break Simulator, Invis"
+      - "Practice, Clutch Scenario: one"
+      - "against two."
+    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, chase-1v2, block-fight-rotation-2v2,
+      top-bridge-rotation-2v2, bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
   # PARTY (plan 3.7): no modes of its own (party: true). The compass shows there what the viewer's
   # party plays against itself, at its size: two players the 1v1s, three the 1v2s and Red Rover,
   # four the 2v2s... (a private game, in no stats). A party that fits in one team (two players in a
@@ -2168,6 +2168,23 @@ modes:
       - "One attacker against four"
       - "defenders: 5 players, each"
       - "attacks once, in turn."
+  # Chase (Abel, 29/11): one team of 3, split by the game, on a Bed Wars map of eight teams: one
+  # alone runs from the two others, one life each, no bed; each one alone in turn (chase: in the
+  # config.yml of rago-bedwars)
+  chase-1v2:
+    nom: "&6Chase"
+    categorie: ranked
+    icone: DIAMOND_CHESTPLATE
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    description:
+      - "One runs alone, two chase:"
+      - "one life each, no bed. Kill"
+      - "both or survive 3 minutes."
+      - "Each runs alone in turn, the"
+      - "most points win."
   # The Private games (the owner's answers of 22/11: they replace the Private game, RBW 1v1 to 4v4,
   # and the Private top bridge): Bedwars Normal, see parties-privees-equipes. Its two sizes below
   # are not in the selector (cache: true): the leader chooses one of their maps after the click.

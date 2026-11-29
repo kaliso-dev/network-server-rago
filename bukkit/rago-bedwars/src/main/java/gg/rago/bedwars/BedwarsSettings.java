@@ -207,6 +207,53 @@ final class BedwarsSettings {
     }
 
     /**
+     * Chase (chase: in config.yml, Abel's mode of 29/11): the rounds and their points (each player
+     * alone in turn), the seconds a round lasts (at the end the one alone has won it), the blocks the
+     * one alone starts ahead of the two others, the seconds nothing is thrown, eaten nor drunk at the
+     * start of a round, the armour of each side (0 leather to 3 diamond), the Protection on it, the
+     * Sharpness on the swords, and the items of everyone ("id" or "id amount" of the shop). Starting
+     * values, to set in game with Abel.
+     */
+    static final class Chase {
+        /** objets: by default (Abel: blocks, fireballs, a jump potion, golden apples, an iron sword, an ender pearl, shears). */
+        static final List<String> DEFAULT_ITEMS = Collections.unmodifiableList(Arrays.asList("iron_sword", "shears", "wool 64",
+                "wool 64", "fireball 3", "golden_apple 2", "jump", "ender_pearl"));
+        static final Chase DEFAULT = new Chase(new LoneRotation.Settings(3, 2, 1), 180, 5, 1, 3, 2, 4, 1, DEFAULT_ITEMS);
+
+        final LoneRotation.Settings rounds;
+        final int seconds;
+        final int lead;
+        final int lockSeconds;
+        final int armourAlone;
+        final int armourDuo;
+        final int protection;
+        final int sharpness;
+        final List<String> items;
+
+        Chase(LoneRotation.Settings rounds, int seconds, int lead, int lockSeconds, int armourAlone, int armourDuo,
+                int protection, int sharpness, List<String> items) {
+            this.rounds = rounds;
+            this.seconds = seconds;
+            this.lead = lead;
+            this.lockSeconds = lockSeconds;
+            this.armourAlone = armourAlone;
+            this.armourDuo = armourDuo;
+            this.protection = protection;
+            this.sharpness = sharpness;
+            this.items = Collections.unmodifiableList(new ArrayList<>(items));
+        }
+
+        /** The items of everyone, from the shop. */
+        List<RoundKit.Entry> kit(ShopCatalog catalog) {
+            List<RoundKit.Entry> kit = new ArrayList<>();
+            for (String item : items) {
+                kit.add(RoundKit.entry(catalog, item, "chase.objets"));
+            }
+            return kit;
+        }
+    }
+
+    /**
      * Capture the Flag (ctf: in config.yml): the captures that win, the minutes a game of The Bridge
      * and of the castles lasts at most, the seconds before a dropped flag goes back by itself.
      * Starting values, to set in game with the owner.
@@ -349,6 +396,12 @@ final class BedwarsSettings {
          */
         TOP_BED_FIGHT_1V2("top-bed-fight-1v2"),
         /**
+         * Chase (Abel, 29/11): on a Bed Wars map, one alone runs from the two others, one life each,
+         * no bed; the one alone wins the round by killing both or by staying alive to its end; each
+         * player alone in turn (chase:).
+         */
+        CHASE("chase"),
+        /**
          * Lobby Fight: Top Bridge's rounds of one life to 5 points in the waiting lobby of the map
          * (salle-attente: in its bedwars.yml), with the kit of the FFA.
          */
@@ -466,6 +519,8 @@ final class BedwarsSettings {
     private int privateFfaMinutes = 30;
     /** rotation-1v2: see {@link Rotation}. */
     private Rotation rotation = new Rotation(3, 6, 2, 1);
+    /** chase: see {@link Chase}. */
+    private Chase chase = Chase.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -603,6 +658,7 @@ final class BedwarsSettings {
         }
         settings.privateFfaMinutes = ffaMinutes;
         settings.rotation = rotation(config);
+        settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
             throw new IllegalArgumentException("rotation-2v2.manches-top-bridge: from 1 to " + PairRotation.MAX_ROUNDS);
@@ -706,6 +762,55 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("rotation-1v2.points-duo: from 0 to " + LoneRotation.MAX_POINTS);
         }
         return new Rotation(bedFight, topBedFight, alone, duo);
+    }
+
+    /** chase: the settings of Chase ({@link Chase#DEFAULT} for each one missing). */
+    static Chase chase(ConfigurationSection config) {
+        Chase base = Chase.DEFAULT;
+        int rounds = config.getInt("chase.manches", base.rounds.rounds);
+        int alone = config.getInt("chase.points-seul", base.rounds.pointsAlone);
+        int duo = config.getInt("chase.points-duo", base.rounds.pointsDuo);
+        if (rounds < 1 || rounds > LoneRotation.MAX_ROUNDS) {
+            throw new IllegalArgumentException("chase.manches: from 1 to " + LoneRotation.MAX_ROUNDS);
+        }
+        if (alone < 0 || alone > LoneRotation.MAX_POINTS) {
+            throw new IllegalArgumentException("chase.points-seul: from 0 to " + LoneRotation.MAX_POINTS);
+        }
+        if (duo < 0 || duo > LoneRotation.MAX_POINTS) {
+            throw new IllegalArgumentException("chase.points-duo: from 0 to " + LoneRotation.MAX_POINTS);
+        }
+        int seconds = range(config, "chase.secondes", base.seconds, 30, 1800);
+        int lead = range(config, "chase.avance", base.lead, 0, 20);
+        int lock = range(config, "chase.objets-bloques-secondes", base.lockSeconds, 0, 10);
+        int armourAlone = range(config, "chase.armure-seul", base.armourAlone, 0, 3);
+        int armourDuo = range(config, "chase.armure-duo", base.armourDuo, 0, 3);
+        int protection = range(config, "chase.protection", base.protection, 0, 4);
+        int sharpness = range(config, "chase.tranchant", base.sharpness, 0, 5);
+        List<String> items = base.items;
+        if (config.contains("chase.objets")) {
+            if (!config.isList("chase.objets") || config.getStringList("chase.objets").isEmpty()) {
+                throw new IllegalArgumentException("chase.objets: a list of the items of the shop, such as [iron_sword, \"wool 64\"]");
+            }
+            items = config.getStringList("chase.objets");
+            if (items.size() > 36) {
+                throw new IllegalArgumentException("chase.objets: 36 items at most");
+            }
+            ShopCatalog catalog = ShopCatalog.standard();
+            for (String item : items) {
+                RoundKit.entry(catalog, item, "chase.objets");
+            }
+        }
+        return new Chase(new LoneRotation.Settings(rounds, alone, duo), seconds, lead, lock, armourAlone, armourDuo, protection,
+                sharpness, items);
+    }
+
+    /** A whole number of config.yml, from min to max (the key and the range in the error). */
+    private static int range(ConfigurationSection config, String key, int byDefault, int min, int max) {
+        int value = config.getInt(key, byDefault);
+        if (value < min || value > max) {
+            throw new IllegalArgumentException(key + ": from " + min + " to " + max);
+        }
+        return value;
     }
 
     /** stuff-ameliore: the better stuff of the player alone of a Bed Fight 1v2 (iron, a stone sword, no Protection by default). */
@@ -1089,6 +1194,10 @@ final class BedwarsSettings {
 
     Rotation rotation() {
         return rotation;
+    }
+
+    Chase chase() {
+        return chase;
     }
 
     /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */
