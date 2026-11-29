@@ -392,7 +392,7 @@ public final class RagoPractice extends JavaPlugin {
         // Block Placement 1v2 (Abel, 29/11: « des mods 2v2 a 3 »): by the host of the 2v2, on its maps
         alsoSize(blockFight2v2, "block-fight-1v2");
         // the Rotation 2v2 (the same ask: a party of three with RagoBot), by the host of the 2v2 too
-        alsoSize(blockFight2v2, BlockFight.ROTATION_MODE);
+        alsoSize(blockFight2v2, "block-fight-rotation-2v2");
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */
