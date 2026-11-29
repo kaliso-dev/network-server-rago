@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(97, settings.modes().size(), "five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(98, settings.modes().size(), "five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -225,12 +225,16 @@ class LobbySettingsTest {
                 "bridge-fight-2v2", "block-fight-1v1", "block-fight-2v2", "sumo")) {
             assertEquals("duels", settings.display(duel).category(), duel + ": in the Duels NPC and compass");
         }
-        for (String arena : Arrays.asList("top-bridge-ffa", "ffa", "lobby-fight-ffa", "free-ffa", "block-fight-arena")) {
+        for (String arena : Arrays.asList("top-bridge-ffa", "ffa", "ffa-low-mid-artemis", "lobby-fight-ffa", "free-ffa", "block-fight-arena")) {
             assertEquals("arenes", settings.display(arena).category(), arena + ": no queue, in the Arenas");
             assertNull(settings.display(arena).group(), arena + ": one item each, side by side");
         }
-        assertEquals(Arrays.asList("top-bridge-ffa", "ffa", "lobby-fight-ffa", "free-ffa", "block-fight-arena"),
-                displayIds(settings.modesIn("arenes")), "the five arenas, nothing else: no bridge fight FFA (the owner, 27/11)");
+        assertEquals(Arrays.asList("top-bridge-ffa", "ffa", "ffa-low-mid-artemis", "lobby-fight-ffa", "free-ffa", "block-fight-arena"),
+                displayIds(settings.modesIn("arenes")), "the six arenas, nothing else: no bridge fight FFA (the owner, 27/11), Low Mid FFA"
+                + " Artemis after the FFA (the owner, 29/11)");
+        assertNull(settings.display("ffa-low-mid-artemis").kit(), "Low Mid FFA Artemis: no kit of its own...");
+        assertEquals("ffa", settings.kitMode("ffa-low-mid-artemis"), "...the FFA's, as each player arranged it");
+        assertEquals("§cLow Mid FFA Artemis", settings.display("ffa-low-mid-artemis").mode().name());
         assertEquals("duels", settings.display("lobby-fight-1v1").category(), "Lobby Fight 1v1: a duel");
         assertNull(settings.display("lobby-fight-1v1").kit(), "no kit of its own: Lobby Fight FFA's");
         assertEquals("lobby-fight-ffa", settings.kitMode("lobby-fight-1v1"), "one kit for both Lobby Fights (kit-de:)");
@@ -484,7 +488,7 @@ class LobbySettingsTest {
         LobbyNpc arenas = settings.npc("arenas");
         assertEquals("§c§lArenas", arenas.name());
         assertEquals("arena", arenas.skin());
-        assertEquals(displayIds(settings.modesIn("arenes")), arenas.modeIds(), "the Arenas NPC holds the five arenas");
+        assertEquals(displayIds(settings.modesIn("arenes")), arenas.modeIds(), "the Arenas NPC holds the six arenas");
         LobbyNpc duels = settings.npc("duels");
         assertEquals("duels", duels.category());
         assertEquals("§a§lDuels", duels.name());
