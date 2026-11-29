@@ -24,7 +24,10 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 11h50, serveur arrêté)
+## Dernière installation (29/11, 12h34, serveur arrêté)
+Commit `de429d0` (PR #74, Chase) : le serveur est toujours arrêté (demande d'Abel, 10h26), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-de429d0\plugins\`, identique à l'original. Aucune map ne change (Chase joue sur les maps de First Rush). Les jars rago-bedwars et rago-lobby sont construits depuis `de429d0` ; rago-practice n'a pas changé depuis `01225a5` (le même jar est remis). Les `config.yml` du lobby et de RagoBedwars reçoivent le diff `01225a5..de429d0` (`patch`) ; celui de RagoPractice ne change pas. Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
+
+## Installation de 11h50 (29/11, serveur arrêté)
 Commit `01225a5` (PR #72 et #73, modes à 3 joueurs) : le serveur était arrêté depuis 10h26 (demande d'Abel), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-01225a5\plugins\`, identique à l'original. Aucune map ne change. Les jars rago-bedwars, rago-lobby et rago-practice sont construits depuis `01225a5`. Le `config.yml` de RagoPractice était identique à celui de `f79dbc1` : il est remplacé par celui de `01225a5`. Ceux du lobby et de RagoBedwars sont mis à jour en appliquant le diff `f79dbc1..01225a5` (`patch`). Un bloc a été placé à la main dans chacun : le mode `top-bed-fight-1v2` (lobby) et un commentaire (RagoBedwars). Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
 
 ## Installation de 9h54 (29/11, personne connecté)

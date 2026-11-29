@@ -54,19 +54,13 @@ Abel, 29/11 : « c'est une bonne idée, mais concretement le mod, c'est quoi la 
 
 Valeurs de départ, **à confirmer avec Abel** : la map (Block placement ou Top Bridge), l'objectif et la durée.
 
-**Chase** (idée d'Abel, 29/11, rien n'est codé). Ses mots : « Ca ce passe dans une map double en bedwars [...] 2 joueur dans la meme équipe [...] contre 1 joueur tout seul [...] les 3 joueurs sont en final kill [...] le but tuer la team adverse. » Le joueur seul doit fuir et gagner le 1v2.
-- **Stuff du seul** : « plein de block », des fireballs, une potion de jump, des gapples, « p4 sharp 1 armure en diams épée fer et 1 pearl ». Les deux autres ont le même stuff, « sauf armure en fer ».
-- **Rotation** : chacun est seul à son tour, et à la fin le plus de manches gagnées gagne, « comme un clutch simulator ».
-- **Départ** : le seul apparaît 5 blocs devant le duo, et pendant la première seconde, personne ne peut utiliser d'objet (fireball, perle, etc.).
-
-Ce qui a été compris et proposé à Abel :
-- Les « maps doubles » sont les maps Bedwars à 8 équipes, celles du Bedwars Normal 2s.
-- Les quantités sont des valeurs de départ.
-- Le duo part d'une base, et chaque manche se joue sur une nouvelle map.
-
-**À VÉRIFIER avec Abel** :
-- Une limite de temps par manche, et qui gagne si elle est atteinte.
-- La pioche et les cisailles.
-- Les quantités : blocs, fireballs, gapples, potion de jump.
+**Chase** (idée d'Abel, 29/11) : **fusionné (PR #74) et installé** (serveur arrêté), pas encore essayé en jeu. Ses mots : « Ca ce passe dans une map double en bedwars [...] 2 joueur dans la meme équipe [...] contre 1 joueur tout seul [...] les 3 joueurs sont en final kill [...] le but tuer la team adverse. » Ses réponses : « 1. Oui limite de temps de 3 minutes, la personne solo gagne. 2. Cisaille pas de pioche ni de hache 3. Oui ».
+- **Mode** `chase-1v2` (une équipe de 3 du lobby, format 1v2), dans les Bedwars Modes (icône plastron en diamant) et dans 3 Players après Block Placement 1v2.
+- **Map** : les maps Bedwars à 8 équipes (« map double » : celles de First Rush, d'Acropolis à Nebuc). La partie garde sa map ; à chaque manche, la map est remise comme au départ et une base est tirée au sort : le duo part de son spawn, le seul **5 blocs devant** (vers où regarde le spawn ; sinon le premier bloc plus près où l'on tient debout).
+- **Une vie** : tous les lits de la map sont enlevés ; ni forge, ni shop, ni amélioration. Le seul gagne la manche s'il tue les deux **ou s'il est encore en vie au bout de 3 minutes** ; le duo, s'il le tue.
+- **Stuff** (le même pour tous) : épée en fer Sharpness I, cisailles, 2 × 64 laines, 3 fireballs, 2 gapples, une potion de jump, une ender pearl ; Protection IV ; armure en diamant pour le seul, en fer pour le duo.
+- **Départ** : pendant le compte à rebours et la **première seconde**, personne ne lance, ne mange ni ne boit rien (les blocs, l'épée et les cisailles marchent).
+- **Manches** : chacun est seul à son tour (3 manches) ; une manche gagnée seul vaut 2 points, gagnée à deux 1 chacun ; le plus de points gagne.
+- Réglages `chase:` du `config.yml` de RagoBedwars (manches, points, secondes, avance, objets-bloques-secondes, armures, protection, tranchant, objets) : **valeurs de départ à régler en jeu avec Abel**, surtout les quantités (blocs, fireballs, gapples). Le recul est celui du serveur, aucune valeur nouvelle.
 
 Voir aussi [[Boussole et menus]], [[Party, amis et messages]].
