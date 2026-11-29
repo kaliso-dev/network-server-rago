@@ -23,8 +23,12 @@ import org.bukkit.inventory.PlayerInventory;
  * for themselves, and come back at once after a death (in the arena, three seconds after it), on
  * the island farthest from the others. The beds stay as the map has them, unbreakable; the blocks placed go after a while (10
  * seconds in the FFA, 45 in the arena), so that the map never fills up, and only on the islands of
- * a map that lists them (iles:, Archway FFA): none on the bridges, nor up to the top bridge. No
- * block either near a place where the players spawn. The kills count in the stats of the mode.
+ * a map that lists them (iles:); the maps of the FFA list none since Abel's ask of 29/11: blocks
+ * everywhere as in a game, but over the build limit, in a base and beside a generator, and none on
+ * a place where the players spawn. FFA Ranked Bedwars and Low Mid FFA Artemis: the players spawn
+ * where their map says (apparitions:, on its generators, its bases and the top bridge: see {@link
+ * #spawnPool}), and nobody can hurt them for {@value #CHOSEN_SPAWN_PROTECTION_MILLIS} ms after a
+ * spawn, unless they hit someone first (as in Bed Fight). The kills count in the stats of the mode.
  *
  * <p>FFA: the mode's kit as each player arranged it (the lobby's kit editor), with its armour,
  * given back at each life; a kill heals the killer. Arena (Free FFA): the island forges, the
@@ -85,6 +89,12 @@ final class FfaGame extends BedwarsGame {
     static final long MOVE_AFTER_SPAWN_MS = 10_000L;
     /** A spawn with nobody this close is taken first, at random; else the one farthest from them. */
     static final double SAFE_DISTANCE = 12;
+    /**
+     * With spawns to choose (FFA Ranked Bedwars, Low Mid FFA Artemis), how long nobody can hurt a
+     * player after a spawn: Abel, 29/11, « 2s de spawn prot, des que le joueur engage un fight il
+     * perd sa spawn prot » (the protection of Bed Fight, {@link SpawnProtection}, which lasts 1.5 s there).
+     */
+    static final long CHOSEN_SPAWN_PROTECTION_MILLIS = 2_000L;
     /** How often the board of the most kills is read again from the lobby's stats. */
     static final int BOARD_SECONDS = 5;
     /** Top Bridge FFA: the board this far across the middle line of the platform (8 blocks past its edge)... */
@@ -180,6 +190,9 @@ final class FfaGame extends BedwarsGame {
         gamers.put(id, gamer);
         host.joined(id, this);
         place(player, gamer);
+        if (choosesSpawn()) {
+            gamer.protection.start(System.currentTimeMillis(), spawnProtectionMillis());
+        }
         welcome(player, gamer);
         broadcast(gamer.coloured() + ChatColor.GRAY + " joined the " + (arena ? "arena" : lobby != null ? "lobby fight"
                 : "FFA") + ".", null);
@@ -362,7 +375,7 @@ final class FfaGame extends BedwarsGame {
         return best;
     }
 
-    // --- The spawn to choose (Archway FFA: Top bridge, Low, Mid or Random) ----------------------
+    // --- The spawn to choose (FFA Ranked Bedwars: Top bridge, Low, Mid, Diamond, Base or Random) -
 
     /** The FFA (not the arena, nor the top bridge, nor the waiting lobby) on a map with spawns to choose from. */
     boolean choosesSpawn() {
@@ -371,30 +384,28 @@ final class FfaGame extends BedwarsGame {
 
     /**
      * Where a choice spawns: its points; Random (null, or a name the map no longer has): every
-     * one of them, the bases and the diamonds.
+     * point of the map's spawns (Abel, 29/11: the bases, the diamonds and the emeralds his map
+     * names, and the top bridge; not every island any more).
      */
     List<Location> spawnPool(String choice) {
         World world = instance.world();
         List<Location> pool = new ArrayList<>();
-        Map<String, List<MapPoint>> choices = instance.map().spawnChoices();
-        if (choice != null && choices.containsKey(choice)) {
-            for (MapPoint point : choices.get(choice)) {
-                pool.add(point.in(world));
-            }
-            return pool;
-        }
-        for (Team island : islands) {
-            pool.add(island.points.spawn.in(world));
-        }
-        for (MapPoint diamond : instance.map().diamonds()) {
-            pool.add(diamond.in(world));
-        }
-        for (List<MapPoint> points : choices.values()) {
-            for (MapPoint point : points) {
-                pool.add(point.in(world));
-            }
+        for (MapPoint point : pointsOf(instance.map().spawnChoices(), choice)) {
+            pool.add(point.in(world));
         }
         return pool;
+    }
+
+    /** The points of a choice; Random (null, or a name not in the map): all the points of all of them. */
+    static List<MapPoint> pointsOf(Map<String, List<MapPoint>> choices, String choice) {
+        if (choice != null && choices.containsKey(choice)) {
+            return new ArrayList<>(choices.get(choice));
+        }
+        List<MapPoint> all = new ArrayList<>();
+        for (List<MapPoint> points : choices.values()) {
+            all.addAll(points);
+        }
+        return all;
     }
 
     /** A spawn of the pool with nobody near it, at random; else the one farthest from the others. */
@@ -453,6 +464,7 @@ final class FfaGame extends BedwarsGame {
         if (at != null && System.currentTimeMillis() - at < MOVE_AFTER_SPAWN_MS && !gamer.respawning
                 && player.getHealth() >= player.getMaxHealth()) {
             player.teleport(spawnOf(gamer));
+            gamer.protection.start(System.currentTimeMillis(), spawnProtectionMillis());
             player.sendMessage(ChatColor.GREEN + "Your spawn: " + ChatColor.WHITE + name + ChatColor.GREEN + ".");
         } else {
             player.sendMessage(ChatColor.GREEN + "Your spawn: " + ChatColor.WHITE + name + ChatColor.GREEN
@@ -506,6 +518,8 @@ final class FfaGame extends BedwarsGame {
         }
         player.sendMessage(ChatColor.GRAY + "Your blocks go after " + decay.seconds() + " seconds"
                 + (instance.map().islands().isEmpty() ? "" : ", and only on the islands, not on the bridges")
+                + (choosesSpawn() ? ". Nobody can hurt you for " + CHOSEN_SPAWN_PROTECTION_MILLIS / 1000
+                        + " seconds after you spawn, until you hit someone" : "")
                 + ". /spawn takes you back to the lobby.");
     }
 
@@ -712,8 +726,9 @@ final class FfaGame extends BedwarsGame {
     }
 
     /**
-     * The FFA keeps the places where the players spawn free of blocks too, as the bases: the
-     * spawns to choose (apparitions:) and, when Random draws among them, the diamonds.
+     * The FFA keeps the places where the players spawn free of blocks, as a generator (the
+     * spawns of the map, apparitions:, most of them on a generator or in a base already: Abel,
+     * 29/11); everywhere else, the rules of a game (build limit, bases, generators).
      */
     @Override
     String cannotBuildAt(Block block) {
@@ -724,19 +739,24 @@ final class FfaGame extends BedwarsGame {
         if (refused != null || !choosesSpawn()) {
             return refused;
         }
-        for (List<MapPoint> points : instance.map().spawnChoices().values()) {
-            for (MapPoint point : points) {
-                if (near(point, block, SPAWN_PROTECTION, 3)) {
-                    return "You can't place blocks here!";
-                }
+        return onASpawn(instance.map().spawnChoices(), block.getX(), block.getY(), block.getZ())
+                ? "You can't place blocks here!" : null;
+    }
+
+    /** True if a block there would stand on a spawn of the FFA: as near it as next to a generator. */
+    static boolean onASpawn(Map<String, List<MapPoint>> choices, int x, int y, int z) {
+        for (MapPoint point : pointsOf(choices, null)) {
+            if (near(point, x, y, z, GENERATOR_PROTECTION, 2)) {
+                return true;
             }
         }
-        for (MapPoint point : instance.map().diamonds()) {
-            if (near(point, block, SPAWN_PROTECTION, 3)) {
-                return "You can't place blocks here!";
-            }
-        }
-        return null;
+        return false;
+    }
+
+    /** With spawns to choose, {@value #CHOSEN_SPAWN_PROTECTION_MILLIS} ms (Abel, 29/11); else as in every mode. */
+    @Override
+    long spawnProtectionMillis() {
+        return choosesSpawn() ? CHOSEN_SPAWN_PROTECTION_MILLIS : super.spawnProtectionMillis();
     }
 
     @Override

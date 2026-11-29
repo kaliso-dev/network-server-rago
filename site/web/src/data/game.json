@@ -787,7 +787,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Free for all on Archway FFA, in diamond armour: spawn on the top bridge, low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back.",
+      "description": "Free for all on Archway FFA, in diamond armour: spawn on the top bridge, the emeralds, the diamonds, a base or at random; come and go when you like. A kill heals you and gives your whole kit back.",
       "plugins": [
         "bedwars"
       ]
@@ -804,7 +804,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Free for all on Low Mid FFA Artemis, in diamond armour: spawn low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back.",
+      "description": "Free for all on Low Mid FFA Artemis, in diamond armour: spawn on the emeralds, the diamonds, a base or at random; come and go when you like. A kill heals you and gives your whole kit back.",
       "plugins": [
         "bedwars"
       ]
