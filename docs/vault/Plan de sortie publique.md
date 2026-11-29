@@ -19,8 +19,8 @@ Envoyé par Abel le 29/11 vers 16h30, après « C'est parfait tout marche » (PR
 Ce que chaque point attend (29/11) :
 - **Maps** (Fun Practice, modes à 3, et la liste ci-dessus) : Abel les construit ; le code des modes existe déjà ([[Catalogue des modes]], [[Red Rover et 3 Players]]). Chaque map envoyée est branchée puis installée comme les autres.
 - **Pattern Method Practice** : Abel explique les modes (« T'expliquer »), rien n'est codé avant son explication.
-- **Finir RagoBot** : Abel a précisé le 29/11 ce qu'il attend (un vrai joueur : pont, monter, bridge fight, bloquer, casser le lit, block in ; ses défauts : portée trop grande, ping de 0 ms, il avance où il regarde et se coince dans les blocs) : [[RagoBot]]. En cours.
-- **Build le Lobby** : par Claude, autour du lobby actuel sans rien y toucher (Abel, 29/11) ; le décor est **posé le 29/11** (anges, tours, piliers, îles, temple), avis d'Abel en jeu attendu ([[Lobby]]).
+- **Finir RagoBot** : Abel a précisé le 29/11 ce qu'il attend (un vrai joueur : pont, monter, bridge fight, bloquer, casser le lit, block in ; ses défauts : portée trop grande, ping de 0 ms, il avance où il regarde et se coince dans les blocs) : [[RagoBot]]. **PR #80 installée le 29/11** (chemin à lui, portée 3 au plus, vrai ping, pilier) : à essayer en jeu.
+- **Build le Lobby** : par Claude (Abel, 29/11) ; le **lobby v2** est **posé le 29/11 à 19h59** (seulement l'île, tours géantes, trois anges, nuages, brouillard), avis d'Abel en jeu attendu ([[Lobby]]). Avant la sortie : afficher le crédit du modèle des anges (CC BY, [[Sources]]).
 - **Hypixel Fireball** : demande la séance de mesure d'Abel avec kb-recorder 0.2.0 (aucune valeur de recul inventée, [[Boules de feu et TNT]]) ; les plugins qu'il avait envoyés **ne sont pas intégrés** (avis du 28/11, redit le 29/11).
 - **Pattern Method Practice** (29/11) : Abel reconstruit les maps et les niveaux, il expliquera après (« c'est un gros chantier ») ; rien n'est codé d'ici là.
 - **Hébergement, nom de domaine, Discord et DA** : la fin du plan, comme l'étape 9 ci-dessous ([[Hébergement et production]]).

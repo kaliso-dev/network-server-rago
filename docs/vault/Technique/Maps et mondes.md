@@ -38,7 +38,7 @@ Une map absente est sautée (la console le dit). Une map sert à un mode si elle
 **`tools/bedwars-maps`** (Python, numpy/scipy/pillow) trouve tout seul ces points sur une map d'Hypixel et écrit le `bedwars.yml` (`bwsetup.py`, `runall.py`) ; essayé sur 54 maps solo/doubles et 4 équipes. Reste à vérifier en jeu.
 
 ## Décor du lobby
-Le 29/11, un décor (127 971 blocs) a été posé autour du lobby, dans l'air seulement ; sauvegarde d'avant et outil de retour en arrière : `sauvegarde-avant-decor-lobby-2026-11-29` ([[Lobby]]).
+Le 29/11, un décor (127 971 blocs) a été posé autour du lobby, dans l'air seulement ; sauvegarde d'avant et outil de retour en arrière : `sauvegarde-avant-decor-lobby-2026-11-29` ([[Lobby]]). Le 29/11 à 19h59, il est remplacé par le **lobby v2** (seulement l'île, tours de y 1 à 252, anges, nuages, brouillard ; 1 055 804 blocs posés, 184 042 enlevés) ; sauvegarde `sauvegarde-avant-lobby-v2-2026-11-29`. Monde `lobby` : distance de vue 10 (`spigot.yml`), `hauteur-vide` 40.
 
 ## Copies
 `parties-max: 8` copies en même temps ; une copie libre d'une autre map est retirée pour faire de la place ; la première copie se fait quelques secondes après le démarrage. Les practice copient des morceaux de maps dans `arenes` (`MapCopy`, `MapParts`).
