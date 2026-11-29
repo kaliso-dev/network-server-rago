@@ -1,11 +1,11 @@
 // Party duel test bots for RagoLobby (see tools/lobby-check/README.md, run-arena-test.sh): the
-// duels between parties (the owner's ask of 25/11: from the Party category, or /duel as the leader
-// of a party of two or more, the parties of the server, challenged in a mode of the Duels by the
+// duels between parties (the owner's ask of 25/11: /duel as the leader of a party of two or more;
+// the Party category is gone since 29/11, Double in its place), the parties of the server, challenged in a mode of the Duels by the
 // number of players). Four bots make two parties of two: RagoDuoUn leads RagoDuoDeux, RagoDuoTrois
 // leads RagoDuoQuatre.
 //   1. RagoDuoDeux, not a leader: /duel tells it that only the leader challenges another party;
-//   2. RagoDuoUn opens the Party category of the compass (/play party): Party Duels in its last
-//      slot; a click opens the parties of the server: the other one, its leader's head with its two
+//   2. RagoDuoUn opens the Double category of the compass (/play double: every 2v2, Abel 29/11),
+//      then /duel: the parties of the server: the other one, its leader's head with its two
 //      players; a click on it opens the modes of the Duels for two parties of two: Top Bridge 2v2
 //      among them, only 2v2s; a click on Top Bridge 2v2 sends the challenge: RagoDuoTrois reads it
 //      with [Accept] [Deny], the two others are told; /duel deny RagoDuoUn refuses it;
@@ -200,22 +200,21 @@ async function main () {
   await chatLine(two, /Only the party leader can challenge another party\./, 5000, from)
   log('/duel of RagoDuoDeux, not a leader: refused')
 
-  // 2. from the Party category of the compass, then denied
+  // 2. the Double category (Abel, 29/11: every 2v2, in place of the Party category), then /duel, denied
   let count = one.windows.length
-  one.chat('/play party')
-  const category = await windowAfter(one, count, 'Party', 'the Party category')
-  const last = category.inventoryStart - 1
-  await waitFor(() => category.slots[last] != null, 5000, 'the last slot of the Party category')
-  if (category.slots[last].name !== 'iron_sword' || !text(category.slots[last]).includes('Party Duels')
-      || !text(category.slots[last]).includes('Click to see the parties')) {
-    throw new Error(`Party Duels in the last slot of the Party category: ${category.slots[last].name} ${text(category.slots[last])}`)
-  }
+  one.chat('/play double')
+  const doubles = await windowAfter(one, count, 'Double', 'the Double category')
+  // its 13 games in 2v2 and the back button
+  await waitFor(() => new Set([...chestSlots(doubles, '2v2'), ...chestSlots(doubles, 'duo')]).size >= 13, 5000,
+    () => `the 2v2s of Double: ${JSON.stringify(doubles.slots.slice(0, doubles.inventoryStart).map((item) => item?.name ?? null))}`)
+  one.closeWindow(doubles)
+  log('Double category: its games in 2v2')
   count = one.windows.length
-  one.clickWindow(last, 0, 0).catch(() => {})
-  let parties = await windowAfter(one, count, 'Party Duels', 'the parties of the server, from the compass')
+  one.chat('/duel')
+  let parties = await windowAfter(one, count, 'Party Duels', 'the parties of the server, from /duel')
   let modes = await chooseTheOtherParty(one, parties, three, four)
   await challengeTopBridge(one, two, three, four, modes)
-  log('Party category: Party Duels, the party of RagoDuoTrois with its two players, Top Bridge 2v2 and only 2v2s, the challenge read by the four')
+  log('/duel: the party of RagoDuoTrois with its two players, Top Bridge 2v2 and only 2v2s, the challenge read by the four')
   from = mark(one)
   const fromThree = mark(three)
   three.chat(`/duel deny ${one.username}`)
@@ -253,7 +252,7 @@ async function main () {
   log('the party of RagoDuoTrois left with /spawn: all four back in the lobby')
 
   finishing = true
-  log('PASSED: party duels: only the leader; Party Duels in the Party category and /duel, the other party with its players,'
+  log('PASSED: party duels: only the leader; the Double category; /duel, the other party with its players,'
     + ' the modes of the Duels for two parties of two (Top Bridge 2v2, only 2v2s), the challenge, denied, then accepted:'
     + ' Top Bridge 2v2, a party a team')
   for (const bot of bots) bot.quit()

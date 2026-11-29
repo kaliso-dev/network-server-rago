@@ -102,7 +102,7 @@ class StatsMenuTest {
         for (ModeCategory category : settings.categories()) {
             categories.add(category.id());
         }
-        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "fun", "trois-joueurs", "party", "classe"),
+        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "fun", "trois-joueurs", "double", "classe"),
                 categories);
         assertTrue(StatsMenu.modesOf(settings.modes(), "trois-joueurs", categories).isEmpty(),
                 "3 Players shows modes of the Duels and the RBW modes (aussi:), none of its own");
@@ -110,10 +110,15 @@ class StatsMenuTest {
         for (ModeCategory category : StatsMenu.withModes(settings.categories(), settings.modes())) {
             buttons.add(category.id());
         }
-        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "fun", "classe"), buttons,
-                "no button for 3 Players nor Party: the stats of their modes are in their categories; Ranked (plan 3.7)"
-                + " holds the ranked modes");
-        assertTrue(StatsMenu.modesOf(settings.modes(), "party", categories).isEmpty(), "Party has no modes of its own");
+        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "classe"), buttons,
+                "no button for 3 Players nor Double: the stats of their modes are in their categories; Ranked (plan 3.7)"
+                + " holds the ranked modes; none for FUN PRACTICE, out of the stats (Abel, 29/11)");
+        assertTrue(StatsMenu.modesOf(settings.modes(), "double", categories).isEmpty(), "Double has no modes of its own");
+        assertTrue(StatsMenu.modesOf(settings.modes(), StatsMenu.OTHER, categories).stream()
+                .noneMatch(display -> "fun".equals(display.category())), "nor are its modes in Other modes");
+        java.util.Set<String> out = settings.outOfStats();
+        assertTrue(out.contains("fireball-knockback") && out.contains("ctf-bridge-2v2") && out.contains("parkour-duel"), out.toString());
+        assertFalse(out.contains("sumo") || out.contains("bed-fight-2v2"), out.toString());
         List<String> ranked = ids(StatsMenu.modesOf(settings.modes(), "classe", categories));
         assertTrue(ranked.containsAll(Arrays.asList("ranked-1v1", "ranked-sumo", "ranked-bed-fight-1v1")), ranked.toString());
         assertFalse(ids(StatsMenu.modesOf(settings.modes(), "ranked", categories)).contains("ranked-1v1"),

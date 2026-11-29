@@ -145,6 +145,11 @@ describe('the game data', () => {
       'red-rover-top-bed-fight', 'bed-fight-1v2', 'top-bed-fight-1v2', 'block-fight-1v2', 'chase-1v2', 'juggernaut',
       'block-fight-rotation-2v2', 'top-bridge-rotation-2v2', 'bed-break-simulator-1v2', 'invis-practice-1v2',
       'clutch-scenario-1v2']);
+    // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party)
+    expect(categoryOf('double').also).toEqual(['ranked-2v2', 'skyrise-2v2', 'skyrise-resources-2v2', 'first-rush-duo',
+      'first-rush-full-duo', 'attack-defense-2v2', 'bed-fight-2v2', 'top-bridge-2v2', 'block-fight-2v2', 'fireball-knockback-2v2',
+      'ctf-bridge-2v2', 'ctf-castle-2v2', 'bedwars-2012-2v2']);
+    expect(game.categories.map((category) => category.id)).not.toContain('party');
     const events = game.modes.filter((mode) => mode.event);
     expect(events.every((mode) => lobby.modes[mode.id].cache === true)).toBe(true);
     // the events are those of /host only; a mode out of the selector for good is not on the site
@@ -164,8 +169,9 @@ describe('the game data', () => {
 
   it('gives each category the skin of its NPC in the lobby, and the skin is rendered', () => {
     // the NPC of FUN PRACTICE has its own skin since 22/11 (fun), Ranked has its NPC since 23/11
-    // (ranked); 3 Players is in the compass only, without NPC (the owner's choice, 21/11): no picture
-    const withoutSkinYet = ['trois-joueurs'];
+    // (ranked); 3 Players is in the compass only, without NPC (the owner's choice, 21/11): no picture;
+    // nor Double (Abel, 29/11: every game in 2v2, in place of Party)
+    const withoutSkinYet = ['trois-joueurs', 'double'];
     for (const category of game.categories) {
       if (withoutSkinYet.includes(category.id)) {
         expect(category.skin, category.id).toBeNull();

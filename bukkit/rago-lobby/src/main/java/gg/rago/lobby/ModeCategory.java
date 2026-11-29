@@ -24,6 +24,8 @@ final class ModeCategory {
     private final List<String> also;
     /** True for the category of the parties: its modes follow the size of the viewer's party. */
     private final boolean party;
+    /** False for a category out of the stats (stats: false in config.yml, FUN PRACTICE: Abel, 29/11). */
+    private boolean stats = true;
 
     ModeCategory(String id, String name, Material icon, List<String> description) {
         this(id, name, icon, description, null);
@@ -70,6 +72,21 @@ final class ModeCategory {
     ModeCategory withIconData(short data) {
         this.iconData = data;
         return this;
+    }
+
+    /** In the stats or not (stats: in config.yml); the same object. */
+    ModeCategory withStats(boolean stats) {
+        this.stats = stats;
+        return this;
+    }
+
+    /**
+     * False for a category out of the stats (FUN PRACTICE, Abel 29/11: « retire FUN PRACTICE du pnj
+     * stats et leaderboard »): no button in the stats menu, and its modes count in no total (the
+     * leaderboards, the head of the stats). Their games stay recorded.
+     */
+    boolean stats() {
+        return stats;
     }
 
     /** Lines already coloured. */

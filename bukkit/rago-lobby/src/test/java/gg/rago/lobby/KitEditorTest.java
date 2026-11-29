@@ -68,24 +68,39 @@ class KitEditorTest {
 
     @Test
     void theKitsOfACategoryAreLaidAsInTheMenusOfTheCompass() {
-        // seven a row under an empty row, the bottom row for the back button
-        assertEquals(ModeMenu.slotOf(0), KitEditor.kitSlot(0, 3));
+        // seven a row under an empty row, the bottom row for the back button; each row in the centre
+        // (Abel, 29/11: « les item ne sont pas centre »)
+        assertEquals(12, KitEditor.kitSlot(0, 3), "three kits: columns 3 to 5");
+        assertEquals(14, KitEditor.kitSlot(2, 3));
+        assertEquals(13, KitEditor.kitSlot(0, 1), "one kit: the middle");
         assertEquals(10, KitEditor.kitSlot(0, 14));
         assertEquals(19, KitEditor.kitSlot(7, 14), "the eighth kit on the next row");
+        assertEquals(21, KitEditor.kitSlot(7, 10), "the last three in the centre of their row: columns 3 to 5");
+        assertEquals(23, KitEditor.kitSlot(9, 10));
         assertEquals(3, KitEditor.kitRows(1));
         assertEquals(3, KitEditor.kitRows(7));
         assertEquals(4, KitEditor.kitRows(14), "the 14 kits of Duels: two rows");
         assertEquals(6, KitEditor.kitRows(KitEditor.FRAMED_KITS));
         // beyond, nine a row from the top, five rows at most
-        assertEquals(KitEditor.FRAMED_KITS, KitEditor.kitSlot(KitEditor.FRAMED_KITS, KitEditor.FRAMED_KITS + 1));
+        assertEquals(0, KitEditor.kitSlot(0, KitEditor.FRAMED_KITS + 1));
+        assertEquals(31, KitEditor.kitSlot(KitEditor.FRAMED_KITS, KitEditor.FRAMED_KITS + 1),
+                "the last two of 29 in the centre of the fourth row: columns 3 and 4");
         assertEquals(5, KitEditor.kitRows(KitEditor.FRAMED_KITS + 1));
         assertEquals(6, KitEditor.kitRows(KitEditor.MAX_KITS));
         assertEquals(6, KitEditor.kitRows(KitEditor.MAX_KITS + 10));
         for (int count = 1; count <= KitEditor.MAX_KITS; count++) {
             int size = 9 * KitEditor.kitRows(count);
             assertTrue(size <= 54, "a chest has six rows at most: " + count);
+            java.util.Set<Integer> slots = new java.util.HashSet<>();
             for (int i = 0; i < count; i++) {
-                assertTrue(KitEditor.kitSlot(i, count) < size - 9, "above the bottom row: kit " + i + " of " + count);
+                int slot = KitEditor.kitSlot(i, count);
+                assertTrue(slot < size - 9, "above the bottom row: kit " + i + " of " + count);
+                assertTrue(slots.add(slot), "one slot each: kit " + i + " of " + count);
+                int column = slot % 9;
+                int perRow = count <= KitEditor.FRAMED_KITS ? 7 : 9;
+                int inRow = Math.min(perRow, count - i / perRow * perRow);
+                int first = (9 - inRow) / 2;
+                assertTrue(column >= first && column < first + inRow, "in the centre of its row: kit " + i + " of " + count);
             }
         }
     }

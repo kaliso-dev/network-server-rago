@@ -113,6 +113,8 @@ final class StatsBook {
      * against it, never for itself (nor in the leaderboards).
      */
     private java.util.function.Predicate<UUID> counted = player -> true;
+    /** The modes in the totals of every player ({@link PlayerStats#setInTotals}): all by default. */
+    private java.util.function.Predicate<String> inTotals = mode -> true;
 
     StatsBook(int defaultRating, NetworkLevel levels) {
         this(defaultRating, levels, EloLadder.DEFAULT);
@@ -130,6 +132,18 @@ final class StatsBook {
 
     void setBoost(java.util.function.ToDoubleFunction<UUID> boost) {
         this.boost = boost;
+    }
+
+    /**
+     * The modes in the totals (every mode together) of every player, from now on: not those of a
+     * category out of the stats (FUN PRACTICE, Abel 29/11). The rankings are made again.
+     */
+    void setInTotals(java.util.function.Predicate<String> inTotals) {
+        this.inTotals = inTotals;
+        for (PlayerStats stats : players.values()) {
+            stats.setInTotals(inTotals);
+        }
+        forgetRankings();
     }
 
     /** Who has stats (see {@link #counted}). */
@@ -156,6 +170,7 @@ final class StatsBook {
         PlayerStats stats = players.get(player);
         if (stats == null) {
             stats = new PlayerStats(player, name);
+            stats.setInTotals(inTotals);
             players.put(player, stats);
         }
         return stats;
@@ -194,6 +209,7 @@ final class StatsBook {
      * Returns true if they took the place of such a profile.
      */
     boolean load(PlayerStats stats) {
+        stats.setInTotals(inTotals);
         boolean replaced = players.put(stats.id(), stats) != null;
         forgetRankings();
         return replaced;
@@ -508,6 +524,7 @@ final class StatsBook {
         PlayerStats stats = players.get(id);
         if (stats == null) {
             stats = new PlayerStats(id, names.of(id));
+            stats.setInTotals(inTotals);
             players.put(id, stats);
         }
         return stats;

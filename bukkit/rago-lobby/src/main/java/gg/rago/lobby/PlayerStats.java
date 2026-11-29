@@ -1,9 +1,11 @@
 package gg.rago.lobby;
 
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
@@ -17,6 +19,12 @@ final class PlayerStats {
     private final UUID id;
     private String name;
     private final Map<String, ModeStats> modes = new LinkedHashMap<>();
+    /**
+     * The modes in the totals (every mode together: the leaderboards, the stats NPC, the head of
+     * the stats): all but those of a category out of the stats (stats: false, FUN PRACTICE: Abel,
+     * 29/11). Their games stay recorded, mode by mode.
+     */
+    private java.util.function.Predicate<String> inTotals = mode -> true;
     /** Network XP, every mode together (see {@link NetworkLevel}). */
     private int xp;
     /**
@@ -595,6 +603,22 @@ final class PlayerStats {
         return Collections.unmodifiableMap(quests);
     }
 
+    /** The modes in the totals from now on (see {@link #inTotals}). */
+    void setInTotals(java.util.function.Predicate<String> inTotals) {
+        this.inTotals = inTotals;
+    }
+
+    /** The stats of the modes in the totals. */
+    private List<ModeStats> totalled() {
+        List<ModeStats> totalled = new ArrayList<>();
+        for (Map.Entry<String, ModeStats> entry : modes.entrySet()) {
+            if (inTotals.test(entry.getKey())) {
+                totalled.add(entry.getValue());
+            }
+        }
+        return totalled;
+    }
+
     /** The stats of this mode, or null if the player never played it. */
     ModeStats mode(String modeId) {
         return modes.get(modeId);
@@ -603,7 +627,7 @@ final class PlayerStats {
     /** The final kills of the player, every mode together. */
     int finalKills() {
         int total = 0;
-        for (ModeStats mode : modes.values()) {
+        for (ModeStats mode : totalled()) {
             total += mode.finalKills;
         }
         return total;
@@ -612,7 +636,7 @@ final class PlayerStats {
     /** The final deaths of the player (out of a Bed Wars game, the bed gone), every mode together. */
     int finalDeaths() {
         int total = 0;
-        for (ModeStats mode : modes.values()) {
+        for (ModeStats mode : totalled()) {
             total += mode.finalDeaths;
         }
         return total;
@@ -621,7 +645,7 @@ final class PlayerStats {
     /** The games played (won or lost), every mode together. */
     int games() {
         int total = 0;
-        for (ModeStats mode : modes.values()) {
+        for (ModeStats mode : totalled()) {
             total += mode.games();
         }
         return total;
@@ -630,7 +654,7 @@ final class PlayerStats {
     /** The beds the player broke, every mode together. */
     int beds() {
         int total = 0;
-        for (ModeStats mode : modes.values()) {
+        for (ModeStats mode : totalled()) {
             total += mode.beds;
         }
         return total;
@@ -658,7 +682,7 @@ final class PlayerStats {
     int wins(StatsPeriod period, String modeId, String day, String week) {
         int total = 0;
         for (Map.Entry<String, ModeStats> entry : modes.entrySet()) {
-            if (modeId == null || modeId.equals(entry.getKey())) {
+            if (modeId == null ? inTotals.test(entry.getKey()) : modeId.equals(entry.getKey())) {
                 total += entry.getValue().wins(period, day, week);
             }
         }
@@ -668,7 +692,7 @@ final class PlayerStats {
     int games(StatsPeriod period, String modeId, String day, String week) {
         int total = 0;
         for (Map.Entry<String, ModeStats> entry : modes.entrySet()) {
-            if (modeId == null || modeId.equals(entry.getKey())) {
+            if (modeId == null ? inTotals.test(entry.getKey()) : modeId.equals(entry.getKey())) {
                 total += entry.getValue().games(period, day, week);
             }
         }
@@ -679,7 +703,7 @@ final class PlayerStats {
     int best(StatsPeriod period, String modeId, String day, String week) {
         int best = 0;
         for (Map.Entry<String, ModeStats> entry : modes.entrySet()) {
-            if (modeId == null || modeId.equals(entry.getKey())) {
+            if (modeId == null ? inTotals.test(entry.getKey()) : modeId.equals(entry.getKey())) {
                 best = Math.max(best, entry.getValue().best(period, day, week));
             }
         }
@@ -690,7 +714,7 @@ final class PlayerStats {
     int kills(StatsPeriod period, String modeId, String day, String week) {
         int total = 0;
         for (Map.Entry<String, ModeStats> entry : modes.entrySet()) {
-            if (modeId == null || modeId.equals(entry.getKey())) {
+            if (modeId == null ? inTotals.test(entry.getKey()) : modeId.equals(entry.getKey())) {
                 total += entry.getValue().kills(period, day, week);
             }
         }
@@ -699,7 +723,7 @@ final class PlayerStats {
 
     int deaths() {
         int total = 0;
-        for (ModeStats stats : modes.values()) {
+        for (ModeStats stats : totalled()) {
             total += stats.deaths;
         }
         return total;
@@ -707,7 +731,7 @@ final class PlayerStats {
 
     int losses() {
         int total = 0;
-        for (ModeStats stats : modes.values()) {
+        for (ModeStats stats : totalled()) {
             total += stats.losses;
         }
         return total;
@@ -716,7 +740,7 @@ final class PlayerStats {
     /** The losses over a period, every mode together. */
     int losses(StatsPeriod period, String day, String week) {
         int total = 0;
-        for (ModeStats stats : modes.values()) {
+        for (ModeStats stats : totalled()) {
             total += stats.losses(period, day, week);
         }
         return total;
@@ -725,7 +749,7 @@ final class PlayerStats {
     /** The final kills over a period, every mode together. */
     int finalKills(StatsPeriod period, String day, String week) {
         int total = 0;
-        for (ModeStats stats : modes.values()) {
+        for (ModeStats stats : totalled()) {
             total += stats.finalKills(period, day, week);
         }
         return total;
@@ -734,7 +758,7 @@ final class PlayerStats {
     /** The final deaths over a period, every mode together. */
     int finalDeaths(StatsPeriod period, String day, String week) {
         int total = 0;
-        for (ModeStats stats : modes.values()) {
+        for (ModeStats stats : totalled()) {
             total += stats.finalDeaths(period, day, week);
         }
         return total;

@@ -35,8 +35,8 @@
 # Instabreak), the map, the team of each (one full), /pg team, the countdown, the game on that copy
 # with the teams chosen and the settings, in no stats; then FFA Archway, the FFA of the party alone
 # (1 minute here), a death, its end and its kills leaderboard.
-# Then two parties of two duel (tools/kb-control/bots/party-duel-bots.mjs): Party Duels in the Party
-# category and /duel show the other party, the modes of the Duels for two parties of two (Top
+# Then two parties of two duel (tools/kb-control/bots/party-duel-bots.mjs): the Double category, then
+# /duel shows the other party, the modes of the Duels for two parties of two (Top
 # Bridge 2v2), the challenge, denied, then accepted: Top Bridge 2v2, a party a team.
 # Then a bot invites RagoBot into its party (tools/kb-control/bots/ragobot-bots.mjs): RagoBot refuses
 # ranked and the modes it does not play, wins a Sumo duel, a Boxing, a round of Top Bridge 1v1 and

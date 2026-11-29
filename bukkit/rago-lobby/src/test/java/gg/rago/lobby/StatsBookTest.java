@@ -80,6 +80,28 @@ class StatsBookTest {
     }
 
     @Test
+    void theModesOutOfTheStatsCountInNoTotal() {
+        // FUN PRACTICE out of the stats NPC and the leaderboards (Abel, 29/11); its games stay recorded
+        GameMode fun = new GameMode("fireball-knockback", "Fireball Fight", 2, 1, false);
+        StatsBook book = new StatsBook(1000, NetworkLevel.DEFAULT);
+        win(book, fun, ALICE, BOB, SUNDAY);
+        win(book, fun, ALICE, BOB, SUNDAY);
+        win(book, SUMO, BOB, ALICE, SUNDAY);
+        assertEquals(Arrays.asList("Alice", "Bob"), names(book.ranking(BoardStat.WINS, StatsPeriod.ALL, null, SUNDAY).rows()));
+        book.setInTotals(mode -> !mode.equals("fireball-knockback"));
+        assertEquals(Collections.singletonList("Bob"), names(book.ranking(BoardStat.WINS, StatsPeriod.ALL, null, SUNDAY).rows()),
+                "the rankings are made again without it");
+        assertEquals(0, book.get(ALICE).wins(StatsPeriod.ALL, null, "", ""));
+        assertEquals(1, book.get(ALICE).games(StatsPeriod.ALL, null, "", ""), "the sumo only");
+        assertEquals(2, book.get(ALICE).wins(StatsPeriod.ALL, "fireball-knockback", "", ""), "recorded, mode by mode");
+        assertEquals(2, book.get(ALICE).mode("fireball-knockback").wins);
+        // a player who comes later has the same totals
+        win(book, fun, CARL, DAVE, SUNDAY);
+        assertEquals(0, book.get(CARL).wins(StatsPeriod.ALL, null, "", ""));
+        assertEquals(0, book.get(CARL).games(StatsPeriod.ALL, null, "", ""));
+    }
+
+    @Test
     void ranksBestFirstAndLeavesZerosOut() {
         StatsBook book = new StatsBook(1000, NetworkLevel.DEFAULT);
         win(book, SUMO, BOB, CARL, SUNDAY);

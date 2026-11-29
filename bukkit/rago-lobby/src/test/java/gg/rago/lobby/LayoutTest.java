@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 
 class LayoutTest {
@@ -43,23 +44,48 @@ class LayoutTest {
     }
 
     @Test
-    void theRowsOfTheCompassAreCentredAndOneSlotApartUpToFive() {
-        // the owner's ask of 22/11 (17h54): Red Rover, Party, 3 Players and Ranked on top, the five others under them
-        assertEquals(Arrays.asList(1, 3, 5, 7), columns(4), "the top row");
-        assertEquals(Arrays.asList(0, 2, 4, 6, 8), columns(5), "the middle row: Duels in the middle (column 4, slot 13)");
+    void theRowsOfTheCompassAreSideBySideInTheCentre() {
+        // Abel, 29/11: « centre et reunit les item au centre »: Ranked, Double, Red Rover and 3 Players on top
+        assertEquals(Arrays.asList(2, 3, 4, 5), columns(4), "the top row");
         assertEquals(Collections.singletonList(4), columns(1));
-        assertEquals(Arrays.asList(3, 5), columns(2));
-        assertEquals(Arrays.asList(1, 2, 3, 4, 5, 6), columns(6), "side by side beyond five");
+        assertEquals(Arrays.asList(3, 4, 5), columns(3));
         assertEquals(Arrays.asList(0, 1, 2, 3, 4, 5, 6, 7, 8), columns(9));
         for (int count = 1; count <= 9; count++) {
-            assertEquals(count, new java.util.HashSet<>(columns(count)).size(), count + ": one column each");
+            List<Integer> columns = columns(count);
+            assertEquals(count, new java.util.HashSet<>(columns).size(), count + ": one column each");
+            for (int i = 1; i < count; i++) {
+                assertEquals(columns.get(i - 1) + 1, (int) columns.get(i), count + ": side by side");
+            }
+            assertTrue(Math.abs(columns.get(0) - (8 - columns.get(count - 1))) <= 1, count + ": in the centre");
         }
     }
 
-    private static java.util.List<Integer> columns(int count) {
-        java.util.List<Integer> columns = new java.util.ArrayList<>();
+    @Test
+    void funPracticeStaysApartOnTheRightOfTheMiddleRow() {
+        // Abel, 29/11: « fun practice laise le ecarte a droite »: Practice, RBW Modes, Duels and Arenas in the centre
+        assertEquals(Arrays.asList(2, 3, 4, 5, 8), list(ModeMenu.middleColumns(5, 1)));
+        assertEquals(Arrays.asList(2, 3, 4, 5), list(ModeMenu.middleColumns(4, 0)), "none on the right: as the top row");
+        assertEquals(Arrays.asList(1, 2, 3, 4, 5, 6, 8), list(ModeMenu.middleColumns(7, 1)), "a free column still");
+        assertEquals(Arrays.asList(0, 1, 2, 3, 4, 5, 6, 8), list(ModeMenu.middleColumns(8, 1)));
+        assertEquals(Arrays.asList(0, 1, 2, 3, 4, 5, 6, 7, 8), list(ModeMenu.middleColumns(9, 1)), "no room: side by side");
+        assertEquals(Arrays.asList(3, 4, 5, 7, 8), list(ModeMenu.middleColumns(5, 2)));
+        assertEquals(Arrays.asList("entrainement", "duels", "arenes", "fun"),
+                ModeMenu.rightLast(Arrays.asList("entrainement", "fun", "duels", "arenes"), Collections.singletonList("fun")));
+        assertEquals(1, ModeMenu.countIn(Arrays.asList("entrainement", "fun"), Arrays.asList("fun", "other")));
+    }
+
+    private static List<Integer> list(int[] columns) {
+        List<Integer> list = new java.util.ArrayList<>();
+        for (int column : columns) {
+            list.add(column);
+        }
+        return list;
+    }
+
+    private static List<Integer> columns(int count) {
+        List<Integer> columns = new java.util.ArrayList<>();
         for (int i = 0; i < count; i++) {
-            int column = ModeMenu.compassColumn(i, count);
+            int column = ModeMenu.rowColumn(i, count);
             assertTrue(column >= 0 && column < 9, count + ": column " + column);
             columns.add(column);
         }
@@ -69,10 +95,10 @@ class LayoutTest {
     @Test
     void popularNowIsTheTopRowAboveTheCategories() {
         assertEquals(4, ModeMenu.popularSlot(0, 1), "one item: the middle of the top row");
-        assertEquals(2, ModeMenu.popularSlot(0, 3));
-        assertEquals(6, ModeMenu.popularSlot(2, 3));
-        assertEquals(1, ModeMenu.popularSlot(0, 4), "three modes and the challenge of the day");
-        assertEquals(7, ModeMenu.popularSlot(3, 4));
+        assertEquals(3, ModeMenu.popularSlot(0, 3), "side by side in the centre (Abel, 29/11)");
+        assertEquals(5, ModeMenu.popularSlot(2, 3));
+        assertEquals(2, ModeMenu.popularSlot(0, 4), "three modes and the challenge of the day");
+        assertEquals(5, ModeMenu.popularSlot(3, 4));
         for (int count = 1; count <= ModeMenu.MAX_POPULAR + 1; count++) {
             for (int i = 0; i < count; i++) {
                 int slot = ModeMenu.popularSlot(i, count);
