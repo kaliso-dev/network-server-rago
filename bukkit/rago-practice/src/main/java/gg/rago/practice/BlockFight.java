@@ -1,7 +1,12 @@
 package gg.rago.practice;
 
 import gg.rago.game.GameMode;
+import gg.rago.game.LoneRotation;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
+import java.util.Random;
 import java.util.UUID;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -31,6 +36,13 @@ import org.bukkit.inventory.ItemStack;
  * the target (see {@link #healthFor}), and none comes back by itself. As a Red Rover
  * (red-rover-block-placement), the first to red-rover.points-par-1v1-block-placement wins the
  * 1v1, and the next one starts on the map as built.
+ *
+ * <p>In 1v2 (block-fight-1v2, Abel's ask of 29/11: « des mods 2v2 a 3 »), the lobby brings the
+ * three players as one team: the one alone (red) plays to block-fight-1v2.objectif-seul, the two
+ * others (blue) share one score to the target of the block placement. When each of the three may
+ * play alone (a party of 3, three strangers), the game is played in rounds, each one alone in turn
+ * ({@link BlockFightTurns}): the map is rebuilt for each round, the most points win. A party of two
+ * with a stranger: one game, the stranger alone.
  */
 final class BlockFight extends Duel {
 
@@ -41,8 +53,50 @@ final class BlockFight extends Duel {
     /** The least health shown, half a heart: the score never kills. */
     static final double LEAST_HEALTH = 1.0;
 
+    /** The target of the one alone of a 1v2 (block-fight-1v2); 0 for a duel of two sides of the same size. */
+    private int loneTarget;
+    /** The rounds of a 1v2 in turn, or null. */
+    private BlockFightTurns turns;
+
     BlockFight(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, int target) {
         super(host, mode, arena, teams, target);
+    }
+
+    /**
+     * A game of the block placement: as the lobby made its sides, or, for three players brought as
+     * one team (block-fight-1v2), the one alone against the two others; in turn when each of them
+     * may play alone ({@link LoneRotation#order}).
+     */
+    static BlockFight create(PracticeHost host, GameMode mode, Arena arena, List<List<Player>> teams, int target,
+            BlockFightTurns.Settings lone) {
+        if (teams.size() != 1 || teams.get(0).size() < 3 || lone == null) {
+            return new BlockFight(host, mode, arena, teams, target);
+        }
+        List<Player> players = teams.get(0);
+        List<Player> order = LoneRotation.order(players,
+                (one, other) -> host.plugin().lobby().sameParty(one.getUniqueId(), other.getUniqueId()), new Random());
+        List<Player> others = new ArrayList<>(players);
+        others.remove(order.get(0));
+        BlockFight game = new BlockFight(host, mode, arena, Arrays.asList(Collections.singletonList(order.get(0)), others),
+                target);
+        game.loneTarget = lone.target;
+        if (order.size() > 1 && lone.rounds.rounds > 1) {
+            game.turns = new BlockFightTurns(game, ids(players), ids(order), lone.rounds);
+        }
+        return game;
+    }
+
+    private static List<UUID> ids(List<Player> players) {
+        List<UUID> ids = new ArrayList<>();
+        for (Player player : players) {
+            ids.add(player.getUniqueId());
+        }
+        return ids;
+    }
+
+    /** The points that win for this side: in 1v2, fewer for the one alone (red). */
+    int targetOf(int side) {
+        return loneTarget > 0 && side == 0 ? loneTarget : target;
     }
 
     /** The score of the other side after a fall of a player: the bonus of the void. */
@@ -68,17 +122,85 @@ final class BlockFight extends Duel {
         for (Player player : online()) {
             int side = slotOf(player.getUniqueId());
             if (side >= 0 && side < points.length && !player.isDead()) {
-                player.setHealth(Math.min(player.getMaxHealth(), healthFor(points[1 - side], target)));
+                player.setHealth(Math.min(player.getMaxHealth(), healthFor(points[1 - side], targetOf(1 - side))));
             }
         }
     }
 
-    /** At the start, the hearts the score leaves (all of them at 0 - 0); the start cleared first. */
+    /**
+     * At the start, the hearts the score leaves (all of them at 0 - 0); the start cleared first. In
+     * a 1v2 in turn, the colour of this round's side on the name, and who plays alone.
+     */
     @Override
     void placeAtStart(Player player) {
         clearStart(player.getUniqueId());
         super.placeAtStart(player);
         showHealth();
+        if (turns != null) {
+            plugin.lobby().setGameNameTag(player, CHAT[Math.max(0, sideOf(player.getUniqueId()))].toString());
+            turns.roundTitle(player);
+        }
+    }
+
+    /** In a 1v2 in turn, the full countdown before each round: the sides have changed. */
+    @Override
+    int roundCountdown() {
+        return turns != null ? countdownSeconds() : super.roundCountdown();
+    }
+
+    /** In 1v2: "50 alone, 100 for two". */
+    @Override
+    String goal() {
+        return loneTarget > 0 ? loneTarget + " alone, " + target + " for two" : super.goal();
+    }
+
+    @Override
+    String score(int side) {
+        return loneTarget > 0 ? points[side] + "/" + targetOf(side) : super.score(side);
+    }
+
+    @Override
+    void intro(Player player) {
+        super.intro(player);
+        if (turns != null) {
+            player.sendMessage(ChatColor.YELLOW + turns.rule());
+        }
+    }
+
+    /** This side reached its target: in a 1v2 in turn, the round is theirs. */
+    @Override
+    void wonBy(int side) {
+        if (turns != null) {
+            turns.roundWon(side == 0);
+            return;
+        }
+        super.wonBy(side);
+    }
+
+    /** A player gone from a 1v2 in turn ends it on the points (they lose). */
+    @Override
+    void leave(Player player, boolean toLobby) {
+        if (turns != null && phase != Phase.ENDED && !turns.over()) {
+            turns.left(player, toLobby);
+            return;
+        }
+        super.leave(player, toLobby);
+    }
+
+    @Override
+    String result(int winner) {
+        return turns != null ? turns.result() : super.result(winner);
+    }
+
+    @Override
+    List<String> sidebar(UUID viewer) {
+        if (turns == null) {
+            return super.sidebar(viewer);
+        }
+        List<String> lines = turns.sidebar(viewer);
+        extraLines(viewer, lines);
+        lines.add(ChatColor.WHITE + "Time: " + ChatColor.GREEN + clock(seconds));
+        return lines;
     }
 
     /**
@@ -208,7 +330,7 @@ final class BlockFight extends Duel {
         }
         points[side]++;
         showHealth();
-        if (points[side] >= target) {
+        if (points[side] >= targetOf(side)) {
             wonBy(side);
         }
     }
@@ -242,7 +364,7 @@ final class BlockFight extends Duel {
                     + points[1 - Math.max(0, mine)] + ")");
             each.playSound(each.getLocation(), mine == other ? Sound.ORB_PICKUP : Sound.NOTE_BASS, 1f, 1f);
         }
-        if (points[other] >= target) {
+        if (points[other] >= targetOf(other)) {
             wonBy(other);
             return;
         }

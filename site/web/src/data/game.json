@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 20,
+      "modes": 21,
       "also": []
     },
     {
@@ -156,9 +156,9 @@
           "colour": "#FFFF55"
         }
       ],
-      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight and Top BedFight 1v2: each plays alone in turn. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
+      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2: each plays alone in turn. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
       "skin": null,
-      "modes": 10,
+      "modes": 11,
       "also": [
         "red-rover-sumo",
         "red-rover-block-edit",
@@ -167,6 +167,7 @@
         "red-rover-top-bed-fight",
         "bed-fight-1v2",
         "top-bed-fight-1v2",
+        "block-fight-1v2",
         "bed-break-simulator-1v2",
         "invis-practice-1v2",
         "clutch-scenario-1v2"
@@ -281,10 +282,11 @@
     {
       "id": "block-placement",
       "name": "Block placement",
-      "description": "Build, clutch and fight on the block placement maps: 1v1 or 2v2.",
+      "description": "Build, clutch and fight on the block placement maps: 1v1, 2v2 or 1v2.",
       "modes": [
         "block-fight-1v1",
-        "block-fight-2v2"
+        "block-fight-2v2",
+        "block-fight-1v2"
       ]
     },
     {
@@ -783,6 +785,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Block placement, two against two: each hit is a point, the void costs 10. First to 100.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "block-fight-1v2",
+      "name": "Block placement 1v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "1v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One against two: the one alone to 50, the two others share one score to 100. In a party of 3, each plays alone in turn, 3 rounds: the most points win.",
       "plugins": [
         "practice"
       ]

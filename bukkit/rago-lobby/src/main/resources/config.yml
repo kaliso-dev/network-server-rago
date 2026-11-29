@@ -136,13 +136,13 @@ categories:
     slogan: "&eThree friends&7? Play &etogether"
     description:
       - "Red Rover: 1v1 in turn, who"
-      - "waits watches. Bed Fight and"
-      - "Top BedFight 1v2: each plays"
-      - "alone in turn. Bed Break"
-      - "Simulator, Invis Practice,"
-      - "Clutch Scenario: one against"
-      - "two."
-    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, bed-break-simulator-1v2, invis-practice-1v2,
+      - "waits watches. Bed Fight, Top"
+      - "BedFight, Block Placement 1v2:"
+      - "each plays alone in turn. Bed"
+      - "Break Simulator, Invis"
+      - "Practice, Clutch Scenario: one"
+      - "against two."
+    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, bed-break-simulator-1v2, invis-practice-1v2,
       clutch-scenario-1v2]
   # PARTY (plan 3.7): no modes of its own (party: true). The compass shows there what the viewer's
   # party plays against itself, at its size: two players the 1v1s, three the 1v2s and Red Rover,
@@ -291,8 +291,8 @@ groupes:
     icone: "WOOL:4"
     description:
       - "Build, clutch and fight on the"
-      - "block placement maps: 1v1"
-      - "or 2v2."
+      - "block placement maps: 1v1,"
+      - "2v2 or 1v2."
   prive:
     nom: "&6Private games"
     icone: NAME_TAG
@@ -1187,7 +1187,7 @@ titres:
       bed-break-simulator-1v3, bed-break-simulator-1v4]}
     sumo: {nom: "Sumo", modes: [sumo]}
     boxing: {nom: "Boxing", modes: [boxing]}
-    block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2]}
+    block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2, block-fight-1v2]}
     bridge-fight: {nom: "Bridge Fight", modes: [bridge-fight-1v1, bridge-fight-2v2]}
     block-edit: {nom: "Block Edit", modes: [block-edit-duel]}
     fireball: {nom: "Fireball Fight", modes: [fireball]}
@@ -1684,6 +1684,26 @@ modes:
       - "Block placement, two against"
       - "two: each hit is a point,"
       - "the void costs 10. First to 100."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): one team of 3, split by RagoPractice: the one alone to 50,
+  # the two others share one score to 100; in a party of 3, each one alone in turn (block-fight-1v2
+  # in the config.yml of rago-practice)
+  block-fight-1v2:
+    nom: "&aBlock placement 1v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of the block placement 1v1, as each player arranged it
+    kit-de: block-fight-1v1
+    description:
+      - "One against two: the one alone"
+      - "to 50, the two others share"
+      - "one score to 100. In a party"
+      - "of 3, each plays alone in turn,"
+      - "3 rounds: the most points win."
   top-bridge-ffa:
     nom: "&cTop Bridge FFA"
     categorie: arenes

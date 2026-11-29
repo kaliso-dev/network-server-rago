@@ -5,6 +5,8 @@ import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
+import java.util.function.BiPredicate;
 
 /**
  * A 1v2 in turn (Abel, 29/11: « des mods 2v2 a 3 »): rounds where one player plays alone against
@@ -60,6 +62,29 @@ public final class LoneRotation<T> {
     private final Map<T, Integer> winsAlone = new LinkedHashMap<>();
     /** The round being played, from 1; past the last once the game is over. */
     private int round = 1;
+
+    /**
+     * Who may play alone, in the order they do: those without a friend of their party among the
+     * players, all of them when each has one (a party of 3: friends play together, as in Clutch
+     * Scenario, the owner's choice of 22/11), in an order drawn at random.
+     */
+    public static <T> List<T> order(List<T> players, BiPredicate<T, T> sameParty, Random random) {
+        List<T> free = new ArrayList<>();
+        for (int i = 0; i < players.size(); i++) {
+            boolean friend = false;
+            for (int j = 0; j < players.size() && !friend; j++) {
+                friend = i != j && sameParty.test(players.get(i), players.get(j));
+            }
+            if (!friend) {
+                free.add(players.get(i));
+            }
+        }
+        if (free.isEmpty()) {
+            free.addAll(players);
+        }
+        Collections.shuffle(free, random);
+        return free;
+    }
 
     /**
      * The players of the game, in their order; who may play alone, in the order they do (each one

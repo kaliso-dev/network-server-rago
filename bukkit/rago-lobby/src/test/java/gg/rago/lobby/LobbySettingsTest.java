@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(100, settings.modes().size(), "Top BedFight 1v2 and Red Rover Top BedFight (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(101, settings.modes().size(), "Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2 (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -99,6 +99,11 @@ class LobbySettingsTest {
         assertEquals(3, lone.playersPerTeam());
         assertEquals("1v2", settings.display("top-bed-fight-1v2").format());
         assertEquals("top-bed-fight-1v1", settings.kitMode("top-bed-fight-1v2"), "the kit of Top BedFight 1v1");
+        GameMode blocks = settings.catalog().get("block-fight-1v2");
+        assertEquals(1, blocks.teams(), "Block placement 1v2: one team of three, split by RagoPractice (Abel, 29/11)");
+        assertEquals(3, blocks.playersPerTeam());
+        assertEquals("1v2", settings.display("block-fight-1v2").format());
+        assertEquals("block-fight-1v1", settings.kitMode("block-fight-1v2"), "the kit of the block placement 1v1");
         assertEquals("fun", settings.display("fireball-knockback").category(), "the Fireball Fight of FUN PRACTICE");
         GameMode fireball = settings.catalog().get("fireball-knockback");
         assertEquals(1, fireball.teams(), "the Fireball Fight: three players each for themselves (the owner, 22/11, 19h55)");
@@ -172,7 +177,8 @@ class LobbySettingsTest {
             {"bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "ranked-bed-fight-1v1"},
             {"top-bridge-1v1", "top-bridge-2v2", "top-bridge-ffa", "ranked-top-bridge-1v1", "red-rover-top-bridge"},
             {"bridge-fight-1v1", "bridge-fight-2v2"},
-            {"block-fight-1v1", "block-fight-2v2", "block-fight-arena", "ranked-block-fight-1v1", "red-rover-block-placement"},
+            {"block-fight-1v1", "block-fight-2v2", "block-fight-1v2", "block-fight-arena", "ranked-block-fight-1v1",
+                "red-rover-block-placement"},
             {"lobby-fight-ffa", "lobby-fight-1v1"},
             {"sumo", "ranked-sumo", "red-rover-sumo", "event-sumo"},
             {"boxing", "ranked-boxing"},
@@ -319,7 +325,8 @@ class LobbySettingsTest {
         assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"),
                 displayIds(settings.modesOfGroup("ranked")));
         assertEquals(Arrays.asList("top-bridge-1v1", "top-bridge-2v2"), displayIds(settings.modesOfGroup("top-bridge")));
-        assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2"), displayIds(settings.modesOfGroup("block-placement")));
+        assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2", "block-fight-1v2"),
+                displayIds(settings.modesOfGroup("block-placement")));
         assertEquals(Collections.emptyList(), displayIds(settings.modesOfGroup("bridge-fight")),
                 "the Bridge fight left the Duels (the owner, 29/11: \"Supprimer LE MOD BRIDGE FIGHT dans Duel\")");
         for (String hidden : Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2")) {
@@ -695,16 +702,17 @@ class LobbySettingsTest {
         assertEquals("§e§l3 Players", three.name());
         assertEquals(Material.SKULL_ITEM, three.icon());
         List<LobbySettings.Entry> entries = settings.entriesIn("trois-joueurs");
-        assertEquals(6, entries.size(), "Red Rover as one item, then the five 1v2");
+        assertEquals(7, entries.size(), "Red Rover as one item, then the six 1v2");
         assertEquals("red-rover", entries.get(0).group.id());
         assertEquals("bed-fight-1v2", entries.get(1).mode.mode().id(), "the 1v2 in turn first (Abel, 29/11)");
         assertEquals("top-bed-fight-1v2", entries.get(2).mode.mode().id());
-        assertEquals("bed-break-simulator-1v2", entries.get(3).mode.mode().id());
-        assertEquals("invis-practice-1v2", entries.get(4).mode.mode().id());
-        assertEquals("clutch-scenario-1v2", entries.get(5).mode.mode().id());
+        assertEquals("block-fight-1v2", entries.get(3).mode.mode().id());
+        assertEquals("bed-break-simulator-1v2", entries.get(4).mode.mode().id());
+        assertEquals("invis-practice-1v2", entries.get(5).mode.mode().id());
+        assertEquals("clutch-scenario-1v2", entries.get(6).mode.mode().id());
         assertEquals(Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement", "red-rover-top-bridge",
-                "red-rover-top-bed-fight", "bed-fight-1v2", "top-bed-fight-1v2", "bed-break-simulator-1v2", "invis-practice-1v2",
-                "clutch-scenario-1v2"), displayIds(settings.modesIn("trois-joueurs")));
+                "red-rover-top-bed-fight", "bed-fight-1v2", "top-bed-fight-1v2", "block-fight-1v2", "bed-break-simulator-1v2",
+                "invis-practice-1v2", "clutch-scenario-1v2"), displayIds(settings.modesIn("trois-joueurs")));
         // the same modes and queues: they stay in their categories
         assertEquals("duels", settings.display("red-rover-sumo").category());
         assertEquals("ranked", settings.display("bed-break-simulator-1v2").category());

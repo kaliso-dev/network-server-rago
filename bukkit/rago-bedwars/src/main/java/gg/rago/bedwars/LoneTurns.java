@@ -37,29 +37,14 @@ final class LoneTurns {
 
     /**
      * The sides of a game, a 1v2 coming as one side of three (the lobby's one team): who may play
-     * alone, those without a friend of their party in the game, all of them when each has one (a
-     * party of 3: friends play together, as in Clutch Scenario, the owner's choice of 22/11), in an
-     * order drawn at random; the first one alone in the first side, the others together.
+     * alone ({@link LoneRotation#order}), the first one alone in the first side, the others together.
      */
     static <T> Draw<T> draw(List<List<T>> sides, BiPredicate<T, T> sameParty, Random random) {
         if (sides.size() != 1 || sides.get(0).size() < 2) {
             return new Draw<>(sides, Collections.<T>emptyList());
         }
         List<T> players = sides.get(0);
-        List<T> free = new ArrayList<>();
-        for (int i = 0; i < players.size(); i++) {
-            boolean friend = false;
-            for (int j = 0; j < players.size() && !friend; j++) {
-                friend = i != j && sameParty.test(players.get(i), players.get(j));
-            }
-            if (!friend) {
-                free.add(players.get(i));
-            }
-        }
-        if (free.isEmpty()) {
-            free.addAll(players);
-        }
-        Collections.shuffle(free, random);
+        List<T> free = LoneRotation.order(players, sameParty, random);
         return new Draw<>(ClutchScenarioGame.alone(sides, players.indexOf(free.get(0))), free);
     }
 
