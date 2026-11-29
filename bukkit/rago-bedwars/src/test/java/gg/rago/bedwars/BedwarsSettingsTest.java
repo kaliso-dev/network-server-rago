@@ -82,8 +82,8 @@ class BedwarsSettingsTest {
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "block-method-1v1", "top-bed-fight-1v1",
-                "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
-                "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bridge", "ctf-bridge-1v1",
+                "top-bed-fight-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
+                "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
                 "fast-bedwars-1v1", "fast-bedwars-2v2",
                 "ranked-bed-fight-1v1", "ranked-top-bridge-1v1", "bedwars-normal-4s", "bedwars-normal-2s",
@@ -151,6 +151,15 @@ class BedwarsSettingsTest {
         assertEquals(BedwarsSettings.Kind.CLASSIC, settings.kind("ranked-1v1"));
         assertEquals(BedwarsSettings.Kind.TOP_BED_FIGHT, settings.kind("top-bed-fight-1v1"));
         assertFalse(settings.topBridge("top-bed-fight-1v1"), "no platform: the map has its bridge");
+        assertEquals(BedwarsSettings.Kind.TOP_BED_FIGHT_1V2, settings.kind("top-bed-fight-1v2"));
+        assertEquals(BedwarsSettings.Kind.RED_ROVER_TOP_BED_FIGHT, settings.kind("red-rover-top-bed-fight"));
+        assertEquals(settings.mapsOf("top-bed-fight-1v1"), settings.mapsOf("top-bed-fight-1v2"), "the bridge of Top BedFight");
+        assertEquals(settings.mapsOf("top-bed-fight-1v1"), settings.mapsOf("red-rover-top-bed-fight"));
+        BedwarsSettings.Rotation rotation = settings.rotation();
+        assertEquals(3, rotation.bedFightRounds, "Bed Fight 1v2 in turn: each one alone once (starting value)");
+        assertEquals(6, rotation.topBedFightRounds, "Top BedFight 1v2: each one alone twice (starting value)");
+        assertEquals(2, rotation.pointsAlone);
+        assertEquals(1, rotation.pointsDuo);
         assertEquals(BedwarsSettings.Kind.FFA, settings.kind("ffa"));
         assertEquals(BedwarsSettings.Kind.ARENA, BedwarsSettings.Kind.of(" Arene "), "the kind stays for a mode that wants it");
         assertFalse(settings.modes().contains("free-ffa"), "Arena Free is on the owner's Arena, in the practice plugin");

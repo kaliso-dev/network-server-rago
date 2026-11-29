@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(98, settings.modes().size(), "five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(100, settings.modes().size(), "Top BedFight 1v2 and Red Rover Top BedFight (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -79,7 +79,7 @@ class LobbySettingsTest {
         assertNull(settings.display("bow-training"), "no Bow training in the menus (the owner, 28/11)");
         assertEquals("entrainement", settings.display("block-method-1v1").category(), "Block Method 1v1 in the Practice, out of the Duels");
         for (String id : Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement",
-                "red-rover-top-bridge")) {
+                "red-rover-top-bridge", "red-rover-top-bed-fight")) {
             GameMode rover = settings.catalog().get(id);
             assertEquals(1, rover.teams(), id + ": one team of three, a party of three joins it together");
             assertEquals(3, rover.playersPerTeam(), id);
@@ -93,6 +93,12 @@ class LobbySettingsTest {
         assertEquals("block-edit-duel", settings.kitMode("red-rover-block-edit"), "the kit of the block edit");
         assertEquals("red-rover-sumo", settings.kitMode("red-rover-sumo"), "the sumo's own (none: the hand)");
         assertEquals("top-bridge-1v1", settings.kitMode("red-rover-top-bridge"), "the kit of Top Bridge 1v1");
+        assertEquals("top-bed-fight-1v1", settings.kitMode("red-rover-top-bed-fight"), "the kit of Top BedFight 1v1");
+        GameMode lone = settings.catalog().get("top-bed-fight-1v2");
+        assertEquals(1, lone.teams(), "Top BedFight 1v2: one team of three, split by the game (Abel, 29/11)");
+        assertEquals(3, lone.playersPerTeam());
+        assertEquals("1v2", settings.display("top-bed-fight-1v2").format());
+        assertEquals("top-bed-fight-1v1", settings.kitMode("top-bed-fight-1v2"), "the kit of Top BedFight 1v1");
         assertEquals("fun", settings.display("fireball-knockback").category(), "the Fireball Fight of FUN PRACTICE");
         GameMode fireball = settings.catalog().get("fireball-knockback");
         assertEquals(1, fireball.teams(), "the Fireball Fight: three players each for themselves (the owner, 22/11, 19h55)");
@@ -328,10 +334,13 @@ class LobbySettingsTest {
         assertEquals(Arrays.asList("bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2"),
                 displayIds(settings.modesOfGroup("bed-fight")), "the 1v2 with them, its player alone with a better stuff");
         assertEquals(Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement",
-                "red-rover-top-bridge"), displayIds(settings.modesOfGroup("red-rover")), "the Red Rovers as one item of the Duels");
+                "red-rover-top-bridge", "red-rover-top-bed-fight"), displayIds(settings.modesOfGroup("red-rover")),
+                "the Red Rovers as one item of the Duels");
+        assertEquals(Arrays.asList("top-bed-fight-1v1", "top-bed-fight-1v2"), displayIds(settings.modesOfGroup("top-bed-fight")),
+                "Top BedFight in 1v1 or 1v2 (Abel, 29/11)");
         List<LobbySettings.Entry> duels = settings.entriesIn("duels");
         assertEquals("bed-fight", duels.get(0).group.id(), "the duels: 1v1 or 2v2 in one item each");
-        assertEquals("top-bed-fight-1v1", duels.get(1).mode.mode().id(), "Top BedFight next to the bed fight, in 1v1 only");
+        assertEquals("top-bed-fight", duels.get(1).group.id(), "Top BedFight next to the bed fight, in 1v1 or 1v2");
         assertEquals("bed-fight-1v1", settings.kitMode("block-method-1v1"), "the kit of the bed fight");
         // the order of the owner (27/11): our own modes and the most played first, the known ones last
         assertEquals("block-placement", duels.get(2).group.id());
@@ -686,15 +695,16 @@ class LobbySettingsTest {
         assertEquals("§e§l3 Players", three.name());
         assertEquals(Material.SKULL_ITEM, three.icon());
         List<LobbySettings.Entry> entries = settings.entriesIn("trois-joueurs");
-        assertEquals(5, entries.size(), "Red Rover as one item, then the four 1v2");
+        assertEquals(6, entries.size(), "Red Rover as one item, then the five 1v2");
         assertEquals("red-rover", entries.get(0).group.id());
-        assertEquals("bed-break-simulator-1v2", entries.get(1).mode.mode().id());
-        assertEquals("invis-practice-1v2", entries.get(2).mode.mode().id());
-        assertEquals("clutch-scenario-1v2", entries.get(3).mode.mode().id());
-        assertEquals("bed-fight-1v2", entries.get(4).mode.mode().id());
+        assertEquals("bed-fight-1v2", entries.get(1).mode.mode().id(), "the 1v2 in turn first (Abel, 29/11)");
+        assertEquals("top-bed-fight-1v2", entries.get(2).mode.mode().id());
+        assertEquals("bed-break-simulator-1v2", entries.get(3).mode.mode().id());
+        assertEquals("invis-practice-1v2", entries.get(4).mode.mode().id());
+        assertEquals("clutch-scenario-1v2", entries.get(5).mode.mode().id());
         assertEquals(Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement", "red-rover-top-bridge",
-                "bed-break-simulator-1v2", "invis-practice-1v2", "clutch-scenario-1v2", "bed-fight-1v2"),
-                displayIds(settings.modesIn("trois-joueurs")));
+                "red-rover-top-bed-fight", "bed-fight-1v2", "top-bed-fight-1v2", "bed-break-simulator-1v2", "invis-practice-1v2",
+                "clutch-scenario-1v2"), displayIds(settings.modesIn("trois-joueurs")));
         // the same modes and queues: they stay in their categories
         assertEquals("duels", settings.display("red-rover-sumo").category());
         assertEquals("ranked", settings.display("bed-break-simulator-1v2").category());

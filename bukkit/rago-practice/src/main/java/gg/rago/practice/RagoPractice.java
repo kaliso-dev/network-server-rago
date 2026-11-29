@@ -1369,6 +1369,7 @@ public final class RagoPractice extends JavaPlugin {
             {"red-rover.points-par-1v1-block-placement", "10", "1", "500"},
             // read by RagoBedwars (Red Rover Top Bridge), checked here with the other Red Rover settings
             {"red-rover.points-par-1v1-top-bridge", "1", "1", "5"},
+            {"red-rover.points-par-1v1-top-bed-fight", "1", "1", "5"},
         };
         for (String[] range : ranges) {
             int value = config.getInt(range[0], Integer.parseInt(range[1]));

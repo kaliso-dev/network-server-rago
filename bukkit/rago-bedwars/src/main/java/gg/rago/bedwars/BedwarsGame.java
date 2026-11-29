@@ -1540,6 +1540,11 @@ class BedwarsGame {
                 + ChatColor.RED + " has been eliminated!", null);
     }
 
+    /** A new round of the same game (a 1v2 in turn): each team may be announced out again. */
+    void teamsBackIn() {
+        teamsOut.clear();
+    }
+
     /** The victim's iron, gold, diamonds and emeralds go to the killer. */
     void loot(Player victim, Player killer) {
         List<String> got = new ArrayList<>();

@@ -1,5 +1,6 @@
 package gg.rago.bedwars;
 
+import gg.rago.game.LoneRotation;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -9,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -18,6 +20,7 @@ import org.bukkit.enchantments.Enchantment;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
+import org.bukkit.scheduler.BukkitTask;
 
 /**
  * Bed Fight, 1v1 or 2v2, as on Minemen: two islands face to face, each with its bed under the
@@ -35,7 +38,15 @@ import org.bukkit.inventory.PlayerInventory;
  * one side, the one who plays alone is drawn at random among them (not one of a party: friends play
  * together, as in Clutch Scenario), and has a better stuff than the two others, at each life: the
  * leggings and boots, the sword and the Protection of stuff-ameliore: in config.yml (iron, a stone
- * sword, no Protection to start: the gap is to be set in game with the owner). Main thread only.
+ * sword, no Protection to start: the gap is to be set in game with the owner).
+ *
+ * <p>In turn (Abel, 29/11: « des mods 2v2 a 3 »): when each of the three may play alone (a party
+ * of 3, or three strangers; not a party of two with a stranger, who plays alone as before), the
+ * 1v2 is rotation-1v2.manches-bed-fight rounds in the same copy of the map, each player alone in
+ * turn ({@link LoneTurns}): a round ends as a game would (the last team standing, or nobody at
+ * {@value #GAME_END_SECONDS} seconds of the round), then the map is made as it was, the beds and
+ * their defense back, and the next round starts after a countdown; the most points win the game.
+ * Main thread only.
  */
 class BedFightGame extends BedwarsGame {
 
@@ -53,15 +64,38 @@ class BedFightGame extends BedwarsGame {
     private final Map<UUID, Material[]> layouts = new HashMap<>();
     /** The team of the player alone of a 1v2, with the better stuff; null in a 1v1 or 2v2. */
     private final Team strong;
+    /** The rounds of a 1v2 in turn; null in a 1v1, a 2v2, or a 1v2 with a party of two. */
+    private final LoneTurns turns;
+    /** The countdown before a round after the first. */
+    static final int ROUND_COUNTDOWN = 3;
+    /** Between the end of a round and the map made again for the next one. */
+    static final long BETWEEN_ROUNDS_TICKS = 60L;
+    private boolean roundOver;
+    /** Once the last round is over: nothing changes any more until the end. */
+    private boolean over;
+    private BukkitTask roundCountdown;
 
     BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
-        super(plugin, host, instance, modeId, modeName, ClutchScenarioGame.alone(sides, sides.size() != 1 ? 0
-                : ClutchScenarioGame.drawAlone(sides.get(0),
-                        (one, other) -> plugin.lobby().sameParty(one.getUniqueId(), other.getUniqueId()),
-                        ThreadLocalRandom.current())));
+        this(plugin, host, instance, modeId, modeName, sides, LoneTurns.draw(sides,
+                (one, other) -> plugin.lobby().sameParty(one.getUniqueId(), other.getUniqueId()), ThreadLocalRandom.current()));
+    }
+
+    private BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
+            List<List<Player>> sides, LoneTurns.Draw<Player> draw) {
+        super(plugin, host, instance, modeId, modeName, draw.sides);
         // a 1v2 comes as one side, split: the player alone is the first team
         strong = sides.size() == 1 && sides.get(0).size() >= 2 ? teams.get(0) : null;
+        LoneRotation.Settings settings = plugin.settings().rotation().bedFight();
+        if (strong != null && draw.turns.size() > 1 && settings.rounds > 1 && teams.size() == 2) {
+            List<UUID> order = new ArrayList<>();
+            for (Player player : draw.turns) {
+                order.add(player.getUniqueId());
+            }
+            turns = new LoneTurns(this, order, settings);
+        } else {
+            turns = null;
+        }
     }
 
     @Override
@@ -281,9 +315,12 @@ class BedFightGame extends BedwarsGame {
         return items;
     }
 
-    /** No generator to upgrade: the end of the beds, then the end of the game. */
+    /** No generator to upgrade: the end of the beds, then the end of the game (of the round, in turn). */
     @Override
     void events() {
+        if (turns != null && (over || roundOver)) {
+            return;
+        }
         if (seconds == BEDS_GONE_SECONDS) {
             for (Team team : teams) {
                 if (team.bed) {
@@ -293,9 +330,130 @@ class BedFightGame extends BedwarsGame {
             broadcast(ChatColor.RED + "" + ChatColor.BOLD + "All beds have been destroyed!", Sound.ENDERDRAGON_GROWL);
             title(ChatColor.RED + "" + ChatColor.BOLD + "BEDS DESTROYED", ChatColor.WHITE + "Nobody respawns any more!");
         } else if (seconds >= GAME_END_SECONDS) {
+            if (turns != null) {
+                broadcast(ChatColor.YELLOW + "Time is up: nobody wins the round.", Sound.NOTE_BASS);
+                roundOver(null);
+                return;
+            }
             broadcast(ChatColor.YELLOW + "Time is up: the game ends in a draw.", Sound.NOTE_BASS);
             end(null);
         }
+    }
+
+    // --- The 1v2 in turn ------------------------------------------------------------------------
+
+    /**
+     * In turn: a player gone ends the game at once (a 1v2 needs the three), on the points; the
+     * last team standing wins the round, not the game. Else the game's own end.
+     */
+    @Override
+    void checkEnd() {
+        if (turns == null) {
+            super.checkEnd();
+            return;
+        }
+        if (phase == Phase.ENDED || over) {
+            return;
+        }
+        if (present().size() < gamers.size()) {
+            over = true;
+            broadcast(ChatColor.GRAY + "A player left: the game ends on the points.", null);
+            turns.finish();
+            return;
+        }
+        if (phase != Phase.PLAYING || roundOver) {
+            return;
+        }
+        List<Team> alive = new ArrayList<>();
+        for (Team team : teams) {
+            for (UUID member : team.members) {
+                if (!gamers.get(member).eliminated) {
+                    alive.add(team);
+                    break;
+                }
+            }
+        }
+        if (alive.size() <= 1) {
+            roundOver(alive.isEmpty() ? null : alive.get(0));
+        }
+    }
+
+    /** The round is over: its points, then the next round a moment later, or the end of the game. */
+    private void roundOver(Team winner) {
+        roundOver = true;
+        // nobody fights or builds any more, but everyone moves as they like
+        phase = Phase.WAITING;
+        boolean last = turns.roundWon(winner);
+        sidebars();
+        if (last) {
+            over = true;
+            later(BETWEEN_ROUNDS_TICKS, turns::finish);
+            return;
+        }
+        later(BETWEEN_ROUNDS_TICKS, this::nextRound);
+    }
+
+    /**
+     * The map as it was (no block placed, the beds and their defense back, nothing on the ground),
+     * the next player alone in the first team, everyone on their spawn with their kit, a countdown,
+     * and the round, its clock from 0 (the beds go again at {@value #BEDS_GONE_SECONDS} seconds).
+     */
+    private void nextRound() {
+        if (phase == Phase.ENDED || over) {
+            return;
+        }
+        seconds = 0;
+        instance.rollback();
+        utilities.clear();
+        removeUnusedBeds();
+        for (Team team : teams) {
+            team.bed = true;
+        }
+        setUp();
+        teamsBackIn();
+        turns.assignTeams();
+        roundOver = false;
+        phase = Phase.STARTING;
+        String alone = turns.nameOf(turns.rotation.alone());
+        for (Gamer gamer : gamers.values()) {
+            cancel(gamer.respawn);
+            gamer.respawn = null;
+            gamer.respawning = false;
+            gamer.eliminated = false;
+            gamer.lastDamager = null;
+            Player player = Bukkit.getPlayer(gamer.id);
+            if (player == null || !present(gamer)) {
+                continue;
+            }
+            place(player, gamer);
+            if (teamNameTags()) {
+                plugin.lobby().setGameNameTag(player, gamer.team.color.letter() + " " + gamer.team.color.chat());
+            }
+            player.sendTitle(ChatColor.YELLOW + "" + ChatColor.BOLD + "ROUND " + turns.rotation.round(), gamer.team == strong
+                    ? ChatColor.GOLD + "You play alone, with the better stuff" : ChatColor.WHITE + alone + ChatColor.GRAY
+                    + " plays alone: you are together");
+        }
+        sidebars();
+        cancel(roundCountdown);
+        final int[] left = {ROUND_COUNTDOWN};
+        roundCountdown = repeat(20L, 20L, () -> {
+            if (phase == Phase.ENDED) {
+                cancel(roundCountdown);
+                return;
+            }
+            if (left[0] > 0) {
+                broadcast(ChatColor.YELLOW + "Round " + turns.rotation.round() + " starts in " + ChatColor.RED + left[0]
+                        + ChatColor.YELLOW + "...", Sound.NOTE_STICKS);
+                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], "");
+                left[0]--;
+                return;
+            }
+            cancel(roundCountdown);
+            roundCountdown = null;
+            phase = Phase.PLAYING;
+            title(ChatColor.GREEN + "" + ChatColor.BOLD + "FIGHT!", "");
+            sidebars();
+        });
     }
 
     /** The sidebar of a game, with the bed fight's own clock on top. */
@@ -304,6 +462,13 @@ class BedFightGame extends BedwarsGame {
         List<String> lines = super.lines(viewer);
         if (phase != Phase.STARTING && !lines.isEmpty()) {
             lines.set(0, nextEvent(seconds));
+        }
+        if (turns != null) {
+            // the clock and the teams, then the rounds and the points, in place of the kills
+            List<String> rounds = new ArrayList<>(lines.subList(0, Math.min(lines.size(), 2 + teams.size())));
+            rounds.add(" ");
+            rounds.addAll(turns.lines(viewer));
+            return rounds;
         }
         return lines;
     }
@@ -332,6 +497,9 @@ class BedFightGame extends BedwarsGame {
             player.sendMessage(ChatColor.GOLD + (gamer.team == strong
                     ? "You play alone against two, with a better stuff at each life: " + stuff + "."
                     : "The player alone has a better stuff at each life: " + stuff + "."));
+        }
+        if (turns != null) {
+            player.sendMessage(ChatColor.YELLOW + turns.rule());
         }
     }
 

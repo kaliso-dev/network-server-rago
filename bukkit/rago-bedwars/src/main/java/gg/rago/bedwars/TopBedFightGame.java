@@ -21,9 +21,13 @@ import org.bukkit.inventory.PlayerInventory;
  * the blocks placed do, and the rollback of each round makes it whole again. The players start on
  * the spawns of the map, in front of the block at each end, and nobody goes behind that block,
  * builds there nor breaks it: they stay on the bridge. Nobody builds more than {@value #SIDE}
- * blocks beside it either. The beds stay where they are, below, out of the game. Main thread only.
+ * blocks beside it either. The beds stay where they are, below, out of the game.
+ *
+ * <p>The rules of the map's bridge are static ({@link #cannotBuildAt(BedwarsGame, Block)} and the
+ * others): the Top BedFight 1v2 ({@link TopBedFightLoneGame}) and the Red Rover Top BedFight
+ * ({@link RedRoverTopBedFightGame}) play on the same bridge. Main thread only.
  */
-final class TopBedFightGame extends TopBridgeGame {
+class TopBedFightGame extends TopBridgeGame {
 
     /** The kit when the lobby has none for the mode: the materials, with their amount. */
     static final String[] KIT = {"WOOD_SWORD", "WOOL 64", "SHEARS"};
@@ -70,7 +74,12 @@ final class TopBedFightGame extends TopBridgeGame {
     /** The beds stay on the map, below the bridge, and nobody comes back with them. */
     @Override
     void removeUnusedBeds() {
-        for (Team team : teams) {
+        bedsStay(this);
+    }
+
+    /** The beds of the map stay where they are, out of the game: nobody comes back with them. */
+    static void bedsStay(BedwarsGame game) {
+        for (Team team : game.teams) {
             team.bed = false;
         }
     }
@@ -78,11 +87,19 @@ final class TopBedFightGame extends TopBridgeGame {
     /** Leather armour of the team's colour and the mode's kit, at each round. */
     @Override
     void giveKit(Player player, Gamer gamer) {
+        giveKit(this, player, gamer, null);
+    }
+
+    /**
+     * Leather armour of the team's colour and the mode's kit; with a better stuff (the player alone
+     * of a 1v2), its leggings and boots and its sword in place of the kit's.
+     */
+    static void giveKit(BedwarsGame game, Player player, Gamer gamer, BedwarsSettings.Stuff stuff) {
         PlayerInventory inventory = player.getInventory();
         inventory.clear();
-        gamer.armor = 0;
-        wearArmor(player, gamer);
-        ItemStack[] kit = lobbyKit(player, gamer);
+        gamer.armor = stuff == null ? 0 : stuff.armour;
+        game.wearArmor(player, gamer);
+        ItemStack[] kit = game.lobbyKit(player, gamer);
         if (kit != null) {
             inventory.setContents(kit);
         } else {
@@ -90,7 +107,19 @@ final class TopBedFightGame extends TopBridgeGame {
                 inventory.addItem(kitItem(item, gamer));
             }
         }
+        if (stuff != null) {
+            ItemStack[] contents = inventory.getContents();
+            for (int slot : BedFightGame.swordsAs(contents, stuff.sword)) {
+                contents[slot] = kitItem(contents[slot], gamer);
+            }
+            inventory.setContents(contents);
+        }
         player.updateInventory();
+    }
+
+    @Override
+    String cannotBuildAt(Block block) {
+        return cannotBuildAt(this, block);
     }
 
     /**
@@ -98,12 +127,11 @@ final class TopBedFightGame extends TopBridgeGame {
      * other's way is the game), but not behind the block at either end, nor more than
      * {@value #SIDE} blocks beside the bridge.
      */
-    @Override
-    String cannotBuildAt(Block block) {
-        if (block.getY() > instance.map().buildLimit()) {
+    static String cannotBuildAt(BedwarsGame game, Block block) {
+        if (block.getY() > game.instance.map().buildLimit()) {
             return "Build height limit reached!";
         }
-        double[] ends = ends();
+        double[] ends = ends(game);
         if (ends != null && behind(ends, block.getX() + 0.5, block.getZ() + 0.5, BEHIND)) {
             return "You can't place blocks behind the bridge!";
         }
@@ -113,28 +141,36 @@ final class TopBedFightGame extends TopBridgeGame {
         return null;
     }
 
+    @Override
+    boolean breaksMap(Block block) {
+        return breaksMap(this, block);
+    }
+
     /**
      * The map's bridge breaks, to make the other player fall: its blocks on top (from hauteur-vide
      * up) where a block may be placed, so neither the block at either end nor what is behind it.
      */
+    static boolean breaksMap(BedwarsGame game, Block block) {
+        return ends(game) != null && block.getY() >= game.instance.map().voidY() && game.cannotBuildAt(block) == null;
+    }
+
     @Override
-    boolean breaksMap(Block block) {
-        return ends() != null && block.getY() >= instance.map().voidY() && cannotBuildAt(block) == null;
+    Location keepIn(Player player, Location from, Location to) {
+        return keepIn(this, player, from, to);
     }
 
     /**
      * A player going behind the block at either end stays where they were; one already there (a
      * long knockback, a teleport) goes back to their spawn. Spectators go where they like.
      */
-    @Override
-    Location keepIn(Player player, Location from, Location to) {
-        double[] ends = ends();
+    static Location keepIn(BedwarsGame game, Player player, Location from, Location to) {
+        double[] ends = ends(game);
         if (ends == null || player.getGameMode() == GameMode.SPECTATOR || !behind(ends, to.getX(), to.getZ(), BEHIND)) {
             return null;
         }
         if (behind(ends, from.getX(), from.getZ(), BEHIND)) {
-            Gamer gamer = gamers.get(player.getUniqueId());
-            return gamer == null ? null : spawnOf(gamer);
+            Gamer gamer = game.gamers.get(player.getUniqueId());
+            return gamer == null ? null : game.spawnOf(gamer);
         }
         Location back = from.clone();
         back.setYaw(to.getYaw());
@@ -143,7 +179,8 @@ final class TopBedFightGame extends TopBridgeGame {
     }
 
     /** The spawns of the first two teams (x, z, x, z): the ends of the bridge; null without them. */
-    private double[] ends() {
+    static double[] ends(BedwarsGame game) {
+        List<Team> teams = game.teams;
         if (teams.size() < 2 || teams.get(0).points == null || teams.get(1).points == null) {
             return null;
         }

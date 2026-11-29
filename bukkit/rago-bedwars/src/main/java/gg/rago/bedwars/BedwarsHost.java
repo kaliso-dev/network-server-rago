@@ -352,6 +352,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new BlockMethodGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT:
                 return new TopBedFightGame(plugin, this, instance, mode.id(), name, sides);
+            case TOP_BED_FIGHT_1V2:
+                return new TopBedFightLoneGame(plugin, this, instance, mode.id(), name, sides);
             case LOBBY_FIGHT:
                 return new LobbyFightGame(plugin, this, instance, mode.id(), name, sides);
             case LOBBY_FIGHT_FFA:
@@ -361,6 +363,9 @@ final class BedwarsHost implements MatchHost, Listener {
             case RED_ROVER_TOP_BRIDGE:
                 return new RedRoverTopBridgeGame(plugin, this, instance, mode.id(), name, sides, plugin.redRover(),
                         plugin.redRoverRounds(), new Random());
+            case RED_ROVER_TOP_BED_FIGHT:
+                return new RedRoverTopBedFightGame(plugin, this, instance, mode.id(), name, sides, plugin.redRover(),
+                        plugin.redRoverRounds(RedRoverTopBedFightGame.ROUNDS_KEY), new Random());
             case CTF_BRIDGE:
                 return new CaptureTheFlagGame(plugin, this, instance, mode.id(), name, sides, true);
             case CTF_CASTLE:

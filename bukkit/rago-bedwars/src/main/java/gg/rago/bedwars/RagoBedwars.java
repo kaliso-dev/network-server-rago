@@ -279,10 +279,18 @@ public final class RagoBedwars extends JavaPlugin {
 
     /** The rounds that win a 1v1 of Red Rover Top Bridge (red-rover.points-par-1v1-top-bridge of RagoPractice). */
     int redRoverRounds() {
+        return redRoverRounds(RedRoverTopBridgeGame.TOP_BRIDGE_ROUNDS);
+    }
+
+    /**
+     * The rounds that win a 1v1 of a Red Rover of Bed Wars under this key of red-rover in RagoPractice
+     * (points-par-1v1-top-bridge, points-par-1v1-top-bed-fight); one when missing or wrong.
+     */
+    int redRoverRounds(String key) {
         ConfigurationSection section = redRoverSection();
-        int rounds = section == null ? RedRoverTopBridgeGame.ROUNDS_PER_1V1 : RedRoverTopBridgeGame.roundsOf(section);
+        int rounds = section == null ? RedRoverTopBridgeGame.ROUNDS_PER_1V1 : RedRoverTopBridgeGame.roundsOf(section, key);
         if (rounds < 0) {
-            warnRedRover("points-par-1v1-top-bridge must be from 1 to " + RedRoverTopBridgeGame.MAX_ROUNDS_PER_1V1);
+            warnRedRover(key + " must be from 1 to " + RedRoverTopBridgeGame.MAX_ROUNDS_PER_1V1);
             return RedRoverTopBridgeGame.ROUNDS_PER_1V1;
         }
         return rounds;
