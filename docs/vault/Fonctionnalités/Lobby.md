@@ -29,9 +29,9 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51) : le
 - **Stats** (le profil du joueur au-dessus de la tête, [[Statistiques et classements]]), **Shop** (point `newshop`), **quêtes** (point `newquest`, `point-pnj-quetes:`), **Daily Chest** (point `newdailychest`, `point-coffre-du-jour:`), **sélecteur de leaderboard** (point `newleaderboardselector`).
 - **OUR OTHER PRODUCTS** : PNJ « Rago Client » et « Rago Optimizer » (`type: produit`, points `ragoclient` et `ragooptimizer`, skin de qRago), un clic écrit `rago-optimizer.com` et `discord.gg/ragooptimizer` dans le chat ; derrière eux, les panneaux `rago-client` et `rago-optimizer`.
 - **Personnes** : « [OWNER] qRago » et « [DEV] kaliso_dev » (`type: personne`, points `qrago` et `kalisodev`, skin lu chez Mojang par `skin-joueur:`, pas encore vu en jeu). Les modérateurs jncl et nativ ont été retirés le 22/11.
-- **Salle des remerciements** (point `textremerciement`, `textes:`) : le texte de remerciement en anglais (validé le 22/11 : « Le texte est parfait »), avec qRago et kaliso_dev ; sur les côtés, deux blocs « INFORMATION : » de quatre lignes (23/11, mots « à confirmer »).
+- **Salle des remerciements** (point `textremerciement`, `textes:`) : le texte de remerciement en anglais (validé le 22/11 : « Le texte est parfait »), avec qRago et kaliso_dev ; sur les côtés, deux blocs « INFORMATION : » de quatre lignes (23/11, mots « à confirmer »). Près de la porte, 3 panneaux donnent le crédit du modèle des anges (30/11, voir [[Décor du lobby (v7)]]).
 - **Podiums** et murs de classement (`classements:`), mur des records des entraînements (point `records`, [[Records des entraînements]]).
-- **Décor du monde** (blocs seulement) : [[Décor du lobby (v7)]]. Le serveur de test a la v6 depuis le 30/11 ; la v7 est prête, pas encore installée (un joueur était connecté).
+- **Décor du monde** (blocs seulement, v7 sur le serveur de test depuis le 30/11 à 17h13) : [[Décor du lobby (v7)]].
 - **Panneaux publicitaires** (`panneaux:`, PR #41) : des images du dossier `plugins/RagoLobby/panneaux/` dessinées sur des murs de cartes (cadres), comme sur Hypixel ; le serveur de test a 46 lignes de `panneaux:`. Testé avec un vrai client 1.8.9 en CI (PR #45).
 - Points prévus sans PNJ relié : `funmod2`, `fpsbenchmark` ([[Plan de sortie publique]]).
 

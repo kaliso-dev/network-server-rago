@@ -75,21 +75,34 @@ Le modèle n'a pas changé depuis la v6.
 - Licence : **Creative Commons BY**. L'usage commercial est permis, mais le **crédit est obligatoire**.
 - Copie utilisée : archive.org (`thingiverse-3153941`).
 
+## Crédit du modèle dans la salle des remerciements
+Abel a choisi le 30/11 : « Affiche le crédit sur un panneau dans la salle de remerciement ».
+- 3 panneaux muraux sur la face intérieure du mur sud, juste à droite de la porte quand on entre (x 4, 3, 2 ; y 70 ; z -26), tournés vers l'intérieur.
+- Texte, de gauche à droite en regardant le mur :
+  - « Angel statues / made from / Gerard Hyland's / 3D model » ;
+  - « Cemetery Angel / (GSV_NFA on / Thingiverse, / thing:3153941) » ;
+  - « License: / CC BY / Changes: / made of blocks ».
+- Posés par `credit_sign.py`, lancé par `install_v7.sh` après la vérification. Les scripts du décor partent des blocs du lobby d'origine, où ces panneaux n'existent pas : il faudra relancer `credit_sign.py` après chaque nouvelle version.
+
 ## Installation sur le serveur de test
-- **Pas encore installée** : un joueur est resté connecté le 30/11 de 13h42 à au moins 15h26. Le serveur de test a donc toujours la v6. Tout est prêt (`install_v7.sh`).
-- La sauvegarde prévue, dans le dossier du serveur de test, s'appelle `sauvegarde-avant-lobby-v7-2026-11-30`. Elle contiendra :
+- 30/11 : un joueur est resté connecté de 13h42 à 17h08. Ensuite, Abel a écrit « Tu peux installer et redemarrer ».
+- Vers 17h11, personne connecté :
+  - le serveur de test a été arrêté proprement (`stop`) ;
+  - la v7 a été installée (`install_v7.sh`) : construite et vérifiée sur une copie, panneaux de crédit posés, puis copie remise en place (« INSTALL OK ») ;
+  - le serveur a redémarré à 17h13 : « Done » en 5,5 s, seulement les avertissements connus.
+- Sauvegarde dans le dossier du serveur de test : `sauvegarde-avant-lobby-v7-2026-11-30`. Elle contient :
   - le monde `lobby` avec la v6 ;
   - `plugins/` ;
   - les scripts dans `outils/`.
 - Les sauvegardes des versions d'avant restent à côté.
 - **Revenir en arrière** : arrêter le serveur, puis remettre `lobby/region/*.mca` d'une sauvegarde dans `Rago/mondes/lobby/`.
-- Les scripts (Python, hors du dépôt) iront dans `outils/` de la sauvegarde :
-  - `lobby_v7.py`, `world7.py`, `v6_check.py`, `install_v7.sh` ;
+- Les scripts (Python, hors du dépôt) sont dans `outils/` de la sauvegarde :
+  - `lobby_v7.py`, `world7.py`, `v6_check.py`, `credit_sign.py`, `install_v7.sh` ;
   - les anges en blocs (`angels/angel_*.bin`) ;
   - les scripts de la v3 à la v6 qu'ils utilisent.
 
 ## À vérifier
-- Pas encore vu en jeu par Abel : rendu réel et fluidité (le décor est très grand). **À VÉRIFIER**.
-- Où afficher le crédit CC BY du modèle d'ange (site, page du serveur, commande) : question posée à Abel. **À VÉRIFIER**.
+- Pas encore vu en jeu par Abel : rendu réel, fluidité (le décor est très grand), panneaux lisibles. **À VÉRIFIER**.
+- Version de la licence CC BY : 4.0 selon archive.org, 3.0 selon le fichier de licence du zip. Le panneau dit seulement « CC BY ». **À VÉRIFIER**.
 - Le scan d'ange CC BY de la v2 n'est plus utilisé. Son crédit dans les sources pourra être retiré après la fusion de la PR #59. **À VÉRIFIER**.
 - Pourquoi le serveur de test ne tournait plus après la déconnexion d'Abel à 12h32 (aucune ligne d'arrêt dans le journal). **À VÉRIFIER**.
