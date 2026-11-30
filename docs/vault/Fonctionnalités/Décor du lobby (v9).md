@@ -65,7 +65,7 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
   - `world9.py`, `prot6.py`, `abel_diff.py`, `v9_check.py`, `credit_sign.py`, `install_v9.sh` ;
   - `abel.txt` : la liste des blocs modifiés par Abel ;
   - les anges en blocs (`angels/angel_*.bin`) et les scripts des versions d'avant qu'ils utilisent.
-- `pk_verify.py` (vérification du parkour) est resté dans le dossier de travail, pas dans la sauvegarde. **À VÉRIFIER** si on veut l'y ajouter.
+- `pk_verify.py` (vérification du parkour) et les autres scripts de travail ont été perdus : le dossier temporaire a été vidé au redémarrage du PC le 30/11 à 22h43. Les scripts du décor restent dans `sauvegarde-avant-lobby-v9-2026-11-30/outils`. Le serveur de test a été relancé à 22h46 (démarrage normal).
 
 ## Après l'installation : Abel a nettoyé le lobby (30/11, soir)
 - Abel a retouché le lobby à la main sur le serveur de test après la v9, puis a demandé de l'enregistrer.
