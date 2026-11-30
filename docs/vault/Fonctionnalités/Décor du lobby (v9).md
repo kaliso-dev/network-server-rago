@@ -82,3 +82,21 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
 ## À vérifier
 - Pas encore vu en jeu par Abel : rendu réel, parkour faisable de bout en bout. **À VÉRIFIER**.
 - Les feux (braseros) ont maintenant de la laine rouge à côté. Le lobby a `doFireTick` à false (relevé en v4) : le feu ne doit pas se propager. **À VÉRIFIER** en jeu.
+
+## Deuxième retouche d'Abel, puis sol du Shop et du Daily Reward (30/11, nuit)
+- Abel a de nouveau construit à la main, puis enregistré, vers 22h50. Copie du monde : `sauvegarde-lobby-abel-2-2026-11-30-2300` (dossier du serveur de test). Changements par rapport à 20h03 : 268 blocs (surtout des blocs retirés en hauteur, y 116 à 135, et quelques blocs du sol).
+- Sa demande suivante :
+  - « Améliorer le sol de Daily Reward et Shop, il faut que ce soit plus beau et que ça respecte les patterns du sol » ;
+  - déplacer le PNJ des quêtes (point `newquest`) et le texte RagoBot (point `ragobot`) à des endroits montrés sur deux images. **À VÉRIFIER** : les images ne sont pas arrivées, les endroits sont demandés à Abel.
+- Le sol (installé le 30/11 à 23h06, personne connecté, serveur arrêté puis relancé, démarrage normal à 23h06) :
+  - avant : un rectangle de quartz blanc (x 10 à 16, z 16 à 26, y 64) qui coupait le motif du sol ;
+  - le motif du sol autour : des dalles de pierre taillée séparées par des lignes d'andésite polie, et des lignes de diorite polie qui relient les grandes parties de la cour ;
+  - après : un cadre de diorite polie (x 10 et 16, z 16 et 26) relié aux lignes de diorite qui arrivaient déjà sur le Shop, une ligne de diorite entre le Shop et le Daily Reward (z 21), du quartz ciselé aux 4 coins du cadre et aux 2 bouts de la ligne du milieu, de la pierre taillée entre le cadre et les deux dalles ;
+  - les deux dalles sous les PNJ ne changent pas : quartz ciselé autour de l'émeraude sous le Shop, socle du coffre du Daily Reward. Rien ne change au-dessus de y 64 ;
+  - autour du cadre (x 9 et 17, z 15 et 27) : la pierre taillée et les lignes d'andésite continuent celles de la cour ; les blocs de diorite qu'Abel avait posés restent ;
+  - 70 blocs changés, tous à y 64, entre x 9 et 17 et z 16 et 27.
+- Sauvegarde avant : `sauvegarde-avant-lobby-v10-sol-2026-11-30` (le monde `lobby` et `plugins/`).
+- Les outils sont désormais dans `C:\Users\rgabe\rago-outils` (dossier durable, hors du dossier temporaire) :
+  - `serveur.ps1` pour lancer le serveur sans fenêtre, `commandes.txt` pour lui envoyer des commandes ;
+  - dans `lobby/` : les scripts du décor, plus `shop_floor_v10.py` (le sol), `apply_cells.py` (écrit une liste de blocs dans les fichiers du monde), `topview.py` (vue de dessus en image) et `install_v10_sol.sh`.
+- **À VÉRIFIER** : l'avis d'Abel sur le nouveau sol en jeu.
