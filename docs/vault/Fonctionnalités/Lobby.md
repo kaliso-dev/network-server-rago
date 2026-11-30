@@ -31,6 +31,7 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51) : le
 - **Personnes** : « [OWNER] qRago » et « [DEV] kaliso_dev » (`type: personne`, points `qrago` et `kalisodev`, skin lu chez Mojang par `skin-joueur:`, pas encore vu en jeu). Les modérateurs jncl et nativ ont été retirés le 22/11.
 - **Salle des remerciements** (point `textremerciement`, `textes:`) : le texte de remerciement en anglais (validé le 22/11 : « Le texte est parfait »), avec qRago et kaliso_dev ; sur les côtés, deux blocs « INFORMATION : » de quatre lignes (23/11, mots « à confirmer »).
 - **Podiums** et murs de classement (`classements:`), mur des records des entraînements (point `records`, [[Records des entraînements]]).
+- **Décor du monde** (blocs seulement, sur le serveur de test depuis le 30/11) : [[Décor du lobby (v4)]].
 - **Panneaux publicitaires** (`panneaux:`, PR #41) : des images du dossier `plugins/RagoLobby/panneaux/` dessinées sur des murs de cartes (cadres), comme sur Hypixel ; le serveur de test a 46 lignes de `panneaux:`. Testé avec un vrai client 1.8.9 en CI (PR #45).
 - Points prévus sans PNJ relié : `funmod2`, `fpsbenchmark` ([[Plan de sortie publique]]).
 
