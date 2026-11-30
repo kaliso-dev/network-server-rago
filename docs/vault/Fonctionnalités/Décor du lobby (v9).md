@@ -67,6 +67,18 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
   - les anges en blocs (`angels/angel_*.bin`) et les scripts des versions d'avant qu'ils utilisent.
 - `pk_verify.py` (vérification du parkour) est resté dans le dossier de travail, pas dans la sauvegarde. **À VÉRIFIER** si on veut l'y ajouter.
 
+## Après l'installation : Abel a nettoyé le lobby (30/11, soir)
+- Abel a retouché le lobby à la main sur le serveur de test après la v9, puis a demandé de l'enregistrer.
+- 30/11 à 20h03, personne connecté : le monde a été enregistré par le serveur (`save-off`, `save-all`), copié, puis l'enregistrement automatique a été remis (`save-on`). Pas d'arrêt du serveur.
+- Copie : `sauvegarde-lobby-nettoye-par-abel-2026-11-30` dans le dossier du serveur de test (le monde `lobby` tel qu'Abel l'a laissé).
+- Ses changements par rapport à la v9 installée : 1 291 blocs (sans l'eau et l'herbe que le jeu change tout seul) :
+  - environ 1 000 dans la cour ;
+  - 82 sur la plateforme du spawn ;
+  - 11 sur la terrasse de départ du parkour ;
+  - 6 dans la salle des remerciements ;
+  - 189 ailleurs (x -53 à 69, y 63 à 79, z -11 à 89).
+- La liste est dans la copie (`modifs-abel-apres-v9.txt`, une ligne par bloc : x y z, nouveau bloc, ancien bloc). Une prochaine version du décor doit la reprendre (comme `abel.txt` en v9) pour ne rien défaire.
+
 ## À vérifier
 - Pas encore vu en jeu par Abel : rendu réel, parkour faisable de bout en bout. **À VÉRIFIER**.
 - Les feux (braseros) ont maintenant de la laine rouge à côté. Le lobby a `doFireTick` à false (relevé en v4) : le feu ne doit pas se propager. **À VÉRIFIER** en jeu.
