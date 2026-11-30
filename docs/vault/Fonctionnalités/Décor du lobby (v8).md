@@ -7,6 +7,8 @@ maj: 2026-11-30
 
 Huitième version du décor du monde `lobby` (thème ange et vide). Abel l'a demandée le 30/11 après avoir vu la v7 (« C'est incroyable voici les améliorations »), avec 3 images. Elle reprend la v7 (voir [[Décor du lobby (v7)]]) et remplace les décors v1 à v7. Seuls les blocs du monde changent : aucun plugin, aucun jar, `points.yml` inchangé. Retour à [[Lobby]].
 
+**Remplacée** sur le serveur de test par la v9 le 30/11 à 19h15 : voir [[Décor du lobby (v9)]].
+
 ## Ce qu'Abel a demandé après la v7 (30/11)
 1. Rapprocher les 2 gros piliers à côté de l'ange pour qu'il soit visible.
 2. Agrandir le texte RAGO PRACTICE.

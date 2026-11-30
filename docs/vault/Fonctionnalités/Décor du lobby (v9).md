@@ -1,0 +1,72 @@
+---
+type: fonctionnalité
+tags: [lobby, décor, serveur-de-test]
+maj: 2026-11-30
+---
+# Décor du lobby (v9)
+
+Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a demandée le 30/11 au soir après avoir vu la v8, avec 4 images. Elle reprend la v8 (voir [[Décor du lobby (v8)]]) et la remplace. Seuls les blocs du monde changent : aucun plugin, aucun jar, `points.yml` inchangé. Retour à [[Lobby]].
+
+## Ce qu'Abel a demandé après la v8 (30/11)
+1. Le shop et la récompense du jour (image 2) : moins gros, moins imposant, mais toujours impressionnant et dans la DA.
+2. Il a arrangé lui-même le sol vers le spawn et cassé un coffre inutile sur le serveur : ne pas y toucher.
+3. Enlever les contours en quartz avec les piliers autour du centre (image 1).
+4. Le parkour : ne pas passer devant le drapeau ; il était buggé ; pas de piliers mais des petites îles de 3 sur 3 ; il doit passer derrière les drapeaux et faire le tour du monde : départ à droite du spawn, grand tour derrière le drapeau, retour par la droite.
+5. Plus de rouge : le toit des châteaux, un habit ou une écharpe rouge sur l'ange.
+6. Enlever tous les nuages (certains étaient coupés en deux, image 3).
+7. Le centre n'était pas centré (image 4) : le recentrer.
+8. Moins d'or, plus de rouge.
+9. Enlever les mini anges et les mini nuages.
+
+## Ce qui change
+- **Shop et récompense du jour** : plus de colonnes, de toit, de dômes ni de braseros. Derrière les deux PNJ, un fond bas en quartz (x 16, jusqu'à y 72) :
+  - 3 pilastres ;
+  - un panneau avec un losange d'émeraude sur argile verte derrière le shop ;
+  - un panneau avec un cadeau rouge noué de quartz derrière la récompense du jour ;
+  - un petit fronton au-dessus de chaque panneau (clé émeraude ou rouge), des lampes dans le cadre.
+  - Le sol de la v8 reste : quartz, émeraude sous le shop, rouge (avant : or) sous la récompense.
+- **Cour** : plus de bordure en quartz, plus de poteaux à lanterne, plus d'anneau de dalles. Le dessin du sol (rose octogonale) reste.
+- **Sol du spawn** (image 4) : la rose est maintenant centrée sur la lanterne du spawn (x 0, z -13) ; avant, elle était 2 blocs plus au nord.
+- **Parkour** (remplace celui de la v8) :
+  - départ et arrivée : une terrasse de quartz avec une ligne de laine rouge, à droite du spawn (ouest, x -31 à -26, z -15 à -9, au niveau du spawn) ;
+  - 161 petites îles de 3 sur 3 (pas de colonne dessous : 2 ou 3 blocs taillés), en 5 styles (briques de pierre, quartz, herbe, rouge, mousse), une île « palier » (centre rouge) toutes les 16 ;
+  - le tour : ouest, puis un grand tour derrière le drapeau Rago (autour du château du sud, jusqu'à z 212), côté est, derrière le drapeau français (nord), retour à la terrasse par la droite. Jamais entre les deux arches ;
+  - hauteur y 69 à 91 ; chaque saut vérifié sur le monde construit : 1 à 3 blocs à plat, 2 en montant d'un bloc, 3,2 en descendant d'un bloc, de l'air au-dessus de chaque île et sur le chemin de chaque saut (`pk_verify.py` : 0 erreur) ;
+  - toujours des blocs seulement : pas de chrono, pas de retour au dernier palier ; une chute renvoie au spawn (sous y 40).
+- **Rouge** :
+  - toits des châteaux en argile rouge avec des bandes de laine rouge ;
+  - une écharpe rouge en diagonale sur chaque ange géant (épaule vers la hanche), laine rouge, argile rouge dans la demi-ombre, brique du Nether dans les plis ; plus d'or sur leurs ailes ;
+  - tout l'or posé par le décor devient de la laine rouge (le rouge du drapeau), sauf les auréoles (anges géants et tours) ; le minerai d'or dans la roche devient du minerai de redstone. Or : environ 5 750 blocs en v8, environ 420 en v9.
+- **Enlevé** : tous les nuages, les morceaux de verre flottants au-dessus de la mer de brume, les petits anges (sur les îles, dans les airs, sur l'arche nord).
+- **Gardé** : la mer de brume, les ailes de l'arche du drapeau Rago, les anges géants et les tours, les piliers de pierre et les lianes géantes de la v8.
+
+## Ce qui n'est pas touché
+- Les modifications d'Abel faites à la main sur le serveur après la v8 restent exactement comme il les a laissées (434 blocs) :
+  - le sol en y 68 de la salle des remerciements et juste devant, côté spawn (x -25 à 25, z -49 à -24) ;
+  - le coffre cassé en (0, 65, 18) et (1, 65, 18).
+- Elles sont relevées par `abel_diff.py` (le monde du serveur comparé aux fichiers posés par l'installation de la v8, sans ce que le jeu change tout seul : eau, herbe devenue terre).
+- Comme en v8 : les PNJ et leur bloc, le spawn et ses tremplins, le podium, les deux panneaux d'images, la salle des remerciements.
+- Vérification bloc par bloc contre le lobby d'origine et les modifications d'Abel (`v9_check.py`, `prot6.py`) : **0 erreur**.
+
+## Installation sur le serveur de test
+- 30/11 vers 19h13, personne connecté : le serveur de test a été arrêté proprement (`stop`).
+- La v9 a été installée (`install_v9.sh`) :
+  - modifications d'Abel relevées juste avant (434 blocs, les mêmes que vus à 18h38) ;
+  - construite et vérifiée sur une copie : `v9_check.py` 0 erreur, `pk_verify.py` 0 erreur ;
+  - panneaux de crédit posés, puis copie remise en place (« INSTALL OK »).
+- Le serveur a redémarré à 19h15 : « Done » en 5,4 s, seulement les avertissements connus.
+- Sauvegarde dans le dossier du serveur de test : `sauvegarde-avant-lobby-v9-2026-11-30`. Elle contient :
+  - le monde `lobby` avec la v8 et les modifications d'Abel ;
+  - `plugins/` ;
+  - les scripts dans `outils/`.
+- **Revenir en arrière** : arrêter le serveur, puis remettre `lobby/region/*.mca` d'une sauvegarde dans `Rago/mondes/lobby/`.
+- Les scripts (Python, hors du dépôt) sont dans `outils/` de la sauvegarde :
+  - `lobby_v9.py` (construit par `splice_v9.py` à partir de `lobby_v8.py` et de `v9parts/`) ;
+  - `world9.py`, `prot6.py`, `abel_diff.py`, `v9_check.py`, `credit_sign.py`, `install_v9.sh` ;
+  - `abel.txt` : la liste des blocs modifiés par Abel ;
+  - les anges en blocs (`angels/angel_*.bin`) et les scripts des versions d'avant qu'ils utilisent.
+- `pk_verify.py` (vérification du parkour) est resté dans le dossier de travail, pas dans la sauvegarde. **À VÉRIFIER** si on veut l'y ajouter.
+
+## À vérifier
+- Pas encore vu en jeu par Abel : rendu réel, parkour faisable de bout en bout. **À VÉRIFIER**.
+- Les feux (braseros) ont maintenant de la laine rouge à côté. Le lobby a `doFireTick` à false (relevé en v4) : le feu ne doit pas se propager. **À VÉRIFIER** en jeu.
