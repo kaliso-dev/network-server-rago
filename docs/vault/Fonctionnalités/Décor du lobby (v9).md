@@ -129,5 +129,5 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
   - 99 blocs changés, tous entre x 9 et 18, z 15 et 29 (`shop_move_v10.py`, `apply_cells.py`, `move_points.py` dans `rago-outils/lobby`).
 - Installé le 1/12 vers 10h, serveur déjà arrêté (arrêté à 9h54, personne connecté). Le monde n'avait pas bougé depuis la sauvegarde de 9h36. Sauvegarde avant : `sauvegarde-avant-lobby-v10-deplacement-2026-12-01` (le monde `lobby` et `plugins/`).
 - Le jar `rago-lobby` de la PR #82 (commit `0217d98`, CI verte, 14 vérifications) est copié dans `plugins/` vers 10h10, serveur arrêté. Le PNJ garde un pitch de 0 (tête droite) : seul le yaw du point compte.
-- **Le serveur de test n'est pas relancé** : Abel ne veut plus qu'il tourne sur son PC pour l'instant. Tout prendra effet au prochain démarrage.
-- **À VÉRIFIER** au prochain démarrage : le coffre posé sur son nouveau point, le Shop debout sur son émeraude, la direction du PNJ des quêtes, l'avis d'Abel.
+- Le serveur n'a pas été relancé tout de suite (Abel ne voulait plus qu'il tourne sur son PC) ; relancé à 15h43 à sa demande, démarrage normal (seulement les avertissements connus).
+- **À VÉRIFIER** en jeu : le coffre posé sur son nouveau point, le Shop debout sur son émeraude, la direction du PNJ des quêtes, l'avis d'Abel.
