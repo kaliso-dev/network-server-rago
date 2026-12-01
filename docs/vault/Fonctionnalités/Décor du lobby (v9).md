@@ -131,3 +131,24 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
 - Le jar `rago-lobby` de la PR #82 (commit `0217d98`, CI verte, 14 vérifications) est copié dans `plugins/` vers 10h10, serveur arrêté. Le PNJ garde un pitch de 0 (tête droite) : seul le yaw du point compte.
 - Le serveur n'a pas été relancé tout de suite (Abel ne voulait plus qu'il tourne sur son PC) ; relancé à 15h43 à sa demande, démarrage normal (seulement les avertissements connus).
 - **À VÉRIFIER** en jeu : le coffre posé sur son nouveau point, le Shop debout sur son émeraude, la direction du PNJ des quêtes, l'avis d'Abel.
+
+## Retour au lobby, ancien nom du Shop, coffre, Shop et Daily encore décalés (1/12, après-midi)
+- Serveur relancé à 15h43 à la demande d'Abel. Abel, en jeu, a ensuite demandé :
+  - « Sans faire exprès j'ai cassé le coffre daily reward, remets-le » ;
+  - « tu as oublié d'enlever le name tag de l'ancien PNJ shop » (son image 1, la même vue qu'avant) ;
+  - le spawn : à la connexion, celui d'avant ; après une partie (gagnée ou perdue), `/l` et `/spawn`, ses nouvelles coordonnées (image 2 : 0,377 66 25,435, face au sud -0,8 / -0,3) ;
+  - « Shop et Daily reward décale les 3 blocks vers la droite encore ».
+- Cause du nom resté : les deux lignes du nom d'un PNJ (SHOP, Starter Pack · VIP) sont de vrais porte-armures enregistrés dans le monde. Le plugin ne retirait les anciens qu'autour du point actuel ; ceux de l'ancien point (13,7 19,5), déplacé serveur arrêté, sont restés.
+- PR #83 (empilée sur la PR #82, CI verte, 14 vérifications) :
+  - point de retour `retour` (`point-retour:`) pour la fin de partie, `/spawn` et `/l` ; la connexion garde le spawn ;
+  - les noms de PNJ laissés par une autre exécution sont retirés au démarrage et quand leur chunk se charge ;
+  - le coffre du Daily Reward ne se casse plus, même en mode build.
+- Shop et Daily : encore 3 blocs vers la droite de l'image d'Abel (+3 en z) :
+  - cadre de x 12 à 18, z 22 à 32 (avant z 19 à 29) ; il coupe maintenant la bande z 29 à 31 de la cour, qui s'arrête sur ses côtés ;
+  - émeraude 15 65 25, socle du coffre autour du bloc de diamant 15 65 29 ;
+  - points : `newshop` **15,70 66 25,50**, `newdailychest` **15,47 66 29,51** ; nouveau point `retour` 0,377 66 25,435 (yaw -0,8, pitch -0,3) ;
+  - la place laissée (z 19 à 21) reprend le quadrillage de la cour (lignes d'andésite x 14, x 18, z 20) ; la diagonale du nord-est va jusqu'au coin haut droit du cadre (18 22) ;
+  - 95 blocs changés (`shop_move_v10b.py`, `apply_cells.py`, `move_points.py`, qui sait maintenant ajouter un point ; script `install_v10_retour.sh`).
+- Abel avait retiré à la main ses dalles x 11, z 27 à 33 avant l'installation (il en reste en 11 65 34, 11 65 35 et 10 65 36) : non touché.
+- Installé le 1/12 à 16h12, personne connecté : serveur arrêté, sauvegarde `sauvegarde-avant-lobby-v10-retour-2026-12-01` (le monde `lobby` et `plugins/`), monde, points et jar `rago-lobby` (commit `527773c`), redémarrage normal à 16h13 (seulement les avertissements connus). Vérifié après la sauvegarde automatique de 16h15 : le coffre est sur son nouveau point (15 66 29), seules les deux lignes du nouveau nom du Shop restent (15,7 25,5) ; celles des anciens points ont disparu.
+- **À VÉRIFIER** en jeu : le retour après une partie, `/l` et `/spawn` ; l'avis d'Abel sur la nouvelle place du Shop et du Daily.
