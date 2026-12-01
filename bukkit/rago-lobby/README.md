@@ -558,8 +558,9 @@ dans les files d'attente des modes de jeu.
   avec au-dessus « QUESTS », où en est chacun (« Daily 2/4 · Weekly 0/4 »,
   avec « Start 1/5 » devant tant que Getting started n'est pas fini) et « Click to see them ». Un clic dessus (ou sur ses lignes) ouvre les quêtes du jour et de la
   semaine, comme `/quests`. `/lobby point quests` le place ailleurs (`point-pnj-quetes:` dans
-  config.yml lui donne un autre point : `newquest` sur le serveur de test) ; sans coffre ni ce point, il
-  n'y en a pas.
+  config.yml lui donne un autre point : `newquest` sur le serveur de test) ; sur son point, il regarde
+  dans la direction où le point a été placé (celle du joueur qui l'a placé), et non plus vers le spawn ; sans
+  coffre ni ce point, il n'y en a pas.
 - **Le clic sur un joueur.** Un clic droit sur un joueur du lobby ouvre son menu : sa tête avec
   son rang, son niveau et ses divisions, un duel (le choix du mode), ses stats (par catégorie, puis mode par mode), une
   invitation dans sa party, une demande d'ami et un rang à lui offrir.
