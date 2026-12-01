@@ -191,7 +191,7 @@ class LobbySettingsTest {
             {"block-edit", "block-edit-duel", "red-rover-block-edit"},
             {"fireball", "fireball-knockback", "fireball-knockback-1v1", "fireball-knockback-1v1v1v1", "fireball-knockback-2v2",
                 "fireball-knockback-3v3"},
-            {"clutch", "clutch-top-fight"},
+            // not Block clutch and its top fight any more: the top fight is a red wool again (the owner, 1/12)
             {"bow-duel", "bow-practice"},
         };
         for (String[] game : games) {
@@ -368,8 +368,9 @@ class LobbySettingsTest {
                 duels.get(8).mode.mode().id(), duels.get(9).mode.mode().id(), duels.get(10).mode.mode().id()));
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
-        assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch and its top fight: a sandstone (the owner, 27/11)");
-        assertEquals(Material.SANDSTONE, settings.display("clutch-top-fight").icon());
+        assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch: a sandstone (the owner, 27/11)");
+        assertEquals(Material.WOOL, settings.display("clutch-top-fight").icon(), "the top fight: a red wool again (the owner, 1/12)");
+        assertEquals(14, settings.display("clutch-top-fight").iconData());
         assertEquals("fast-defense", practice.get(1).mode.mode().id());
         assertEquals("bow-practice", practice.get(practice.size() - 1).mode.mode().id(), "the bow last: known everywhere");
         assertEquals("block-method-1v1", practice.get(practice.size() - 3).mode.mode().id(),
