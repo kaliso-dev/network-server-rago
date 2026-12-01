@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 1/12 | Recherche sur les modes populaires (Minemen, Hypixel, Ranked Bedwars, autres serveurs practice) et 12 idées de nouveaux modes pour Abel ; Top fight du Block clutch de nouveau en laine rouge (PR #84) | [[Idées de nouveaux modes]] |
 | 25/11 | Vault créé (`docs/vault/`) pour reprendre le projet sur un nouveau compte Claude ; 6 questions posées (q122 à q127) | [[Mettre à jour le vault]] |
 | 25/11 | `2de1bca` installé sur le serveur de test (lobby et bedwars changent), serveur arrêté, pas joué | [[Installer une version sur le serveur de test]] |
 | 25/11 | Liste de 9h19 : Private game refaite, party 60 s après déconnexion, duels entre parties 2v2 ; CI 14/14 | [[Parties privées]], [[Party, amis et messages]] |

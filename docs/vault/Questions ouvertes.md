@@ -33,6 +33,7 @@ Ces questions sont dans des documents de proposition ; leurs réponses arrivent 
 Beaucoup de réglages ont été choisis par Claude en attendant l'avis de Sofiene en jeu : rayon et étages du Snowball Spleef, valeurs du Fireball Fight, durée et forges de 2017 Bedwars, captures et durées des CTF, écart de stuff du Bed Fight 1v2, temps de RagoBot (`ragobot.skill`), skin du PNJ Ranked, noms des catégories Fun Practice et 3 Players. Chaque note de mode les liste.
 
 ## À vérifier (sans question posée)
+- Nouveaux modes (1/12) : quelles idées garder parmi les 12 de [[Idées de nouveaux modes]] (conseil : MLG Rush, Fireball Lab, Battle Rush, Bed Fight à trois, Pearl Fight) : avis d'Abel **À VÉRIFIER**.
 - Le skin des PNJ lu chez Mojang (`skin-joueur:`) n'a pas été vu en jeu ([[Lobby]]).
 - Le domaine `discord.gg/ragooptimizer` sert à Rago Practice et à Rago Optimizer (choix de Sofiene du 22/11 : ce sont les liens officiels) ; le site utilise par défaut une autre invitation (`discord.gg/FXcvN7mWX`) : laquelle garder au lancement ? ([[Site]])
 - `/speed` est déclaré par RagoPractice (Boxing) et comme alias de `/vitesse` par RagoBuildTools : lequel répond sur le serveur de test ? ([[Commandes et permissions]])
