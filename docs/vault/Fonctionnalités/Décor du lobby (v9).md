@@ -151,4 +151,5 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
   - 95 blocs changés (`shop_move_v10b.py`, `apply_cells.py`, `move_points.py`, qui sait maintenant ajouter un point ; script `install_v10_retour.sh`).
 - Abel avait retiré à la main ses dalles x 11, z 27 à 33 avant l'installation (il en reste en 11 65 34, 11 65 35 et 10 65 36) : non touché.
 - Installé le 1/12 à 16h12, personne connecté : serveur arrêté, sauvegarde `sauvegarde-avant-lobby-v10-retour-2026-12-01` (le monde `lobby` et `plugins/`), monde, points et jar `rago-lobby` (commit `527773c`), redémarrage normal à 16h13 (seulement les avertissements connus). Vérifié après la sauvegarde automatique de 16h15 : le coffre est sur son nouveau point (15 66 29), seules les deux lignes du nouveau nom du Shop restent (15,7 25,5) ; celles des anciens points ont disparu.
+- Serveur arrêté à 16h28 à la demande d'Abel, qui testera le soir.
 - **À VÉRIFIER** en jeu : le retour après une partie, `/l` et `/spawn` ; l'avis d'Abel sur la nouvelle place du Shop et du Daily.
