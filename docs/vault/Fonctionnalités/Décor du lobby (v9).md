@@ -87,7 +87,7 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
 - Abel a de nouveau construit à la main, puis enregistré, vers 22h50. Copie du monde : `sauvegarde-lobby-abel-2-2026-11-30-2300` (dossier du serveur de test). Changements par rapport à 20h03 : 268 blocs (surtout des blocs retirés en hauteur, y 116 à 135, et quelques blocs du sol).
 - Sa demande suivante :
   - « Améliorer le sol de Daily Reward et Shop, il faut que ce soit plus beau et que ça respecte les patterns du sol » ;
-  - déplacer le PNJ des quêtes (point `newquest`) et le texte RagoBot (point `ragobot`) à des endroits montrés sur deux images. **À VÉRIFIER** : les images ne sont pas arrivées, les endroits sont demandés à Abel.
+  - déplacer le PNJ des quêtes (point `newquest`) et le texte RagoBot (point `ragobot`) aux endroits montrés sur deux images (reçues le 1/12 au matin, avec les coordonnées F3 d'Abel).
 - Le sol (installé le 30/11 à 23h06, personne connecté, serveur arrêté puis relancé, démarrage normal à 23h06) :
   - avant : un rectangle de quartz blanc (x 10 à 16, z 16 à 26, y 64) qui coupait le motif du sol ;
   - le motif du sol autour : des dalles de pierre taillée séparées par des lignes d'andésite polie, et des lignes de diorite polie qui relient les grandes parties de la cour ;
@@ -100,3 +100,15 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
   - `serveur.ps1` pour lancer le serveur sans fenêtre, `commandes.txt` pour lui envoyer des commandes ;
   - dans `lobby/` : les scripts du décor, plus `shop_floor_v10.py` (le sol), `apply_cells.py` (écrit une liste de blocs dans les fichiers du monde), `topview.py` (vue de dessus en image) et `install_v10_sol.sh`.
 - **À VÉRIFIER** : l'avis d'Abel sur le nouveau sol en jeu.
+
+## PNJ des quêtes et texte RagoBot déplacés (1/12)
+- Image 2 d'Abel : il se tient en 5,0 65 20,6 (face au sud, vers la rangée des PNJ) : le PNJ des quêtes va là.
+- Image 3 : il se tient en -3,6 65 20,7 : le texte RagoBot va là.
+- Les deux points sont mis de part et d'autre de la ligne du milieu de la cour (x 0,5, la ligne de symétrie de la rangée des PNJ), à 4,5 blocs chacun :
+  - `newquest` : de 7,54 65 10,64 à **5,0 65 20,6** ;
+  - `ragobot` : de -2,5 65 10,5 à **-4,0 65 20,6** (0,4 bloc à côté de l'endroit d'Abel, pour la symétrie).
+- Seul `points.yml` du monde `lobby` change (`move_points.py` dans `rago-outils/lobby`, les autres points restent à l'identique). Le PNJ des quêtes regarde toujours le spawn.
+- Installé le 1/12 à 9h36 : personne connecté ; sauvegarde `sauvegarde-avant-lobby-v10-pnj-2026-12-01` (le monde `lobby` et `plugins/`) ; serveur relancé, démarrage normal à 9h36 (seulement les avertissements connus).
+- Le PC a été éteint le 1/12 à 0h33 et rallumé à 9h15 : le serveur de test s'est arrêté avec lui. Il ne redémarre pas tout seul quand le PC s'allume.
+- Pour déplacer à nouveau un des deux en jeu, sans redémarrer : se placer à l'endroit voulu puis `/lobby point newquest` ou `/lobby point ragobot`.
+- **À VÉRIFIER** : l'avis d'Abel sur les nouveaux emplacements en jeu.
