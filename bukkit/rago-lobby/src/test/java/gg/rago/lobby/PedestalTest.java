@@ -62,6 +62,7 @@ class PedestalTest {
         assertEquals(Pedestal.ANDESITE, settings.pedestal("newleaderboardselector"), "no bloc: polished andesite");
         assertEquals("daily", settings.dailyPoint());
         assertEquals("quests", settings.questsPoint());
+        assertEquals("retour", settings.returnPoint());
     }
 
     @Test
@@ -72,6 +73,8 @@ class PedestalTest {
         LobbySettings settings = LobbySettings.load(yaml);
         assertEquals("newdailychest", settings.dailyPoint());
         assertEquals("newquest", settings.questsPoint());
+        yaml.set("point-retour", "backhere");
+        assertEquals("backhere", LobbySettings.load(yaml).returnPoint());
         yaml.set("point-pnj-quetes", "not a point");
         assertThrows(IllegalArgumentException.class, () -> LobbySettings.load(yaml));
         YamlConfiguration wrong = LobbySettingsTest.bundledConfig();

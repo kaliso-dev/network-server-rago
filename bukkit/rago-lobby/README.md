@@ -6,7 +6,10 @@ dans les files d'attente des modes de jeu.
 ## Ce qu'il fait
 
 - **Le spawn.** Chaque joueur qui se connecte arrive au spawn du lobby, en aventure, avec sa vie
-  et sa faim pleines. Tomber dans le vide (sous `hauteur-vide`) ramène au spawn.
+  et sa faim pleines. Tomber dans le vide (sous `hauteur-vide`) ramène au spawn. Après une partie
+  (gagnée ou perdue), `/spawn` et `/l`, le joueur revient au point de retour (`point-retour:`,
+  `retour` par défaut, `/lobby point retour`) ; sans ce point, au spawn (Abel, 1/12). Les noms
+  laissés par un PNJ dont le point a bougé serveur arrêté sont retirés au démarrage.
 - **L'accueil : quatre façons de jouer.** À chaque arrivée, le chat montre les catégories de la
   boussole, une ligne chacune avec son nom et son slogan : « Practice : Train alone, at your own
   pace », « RBW Modes : Ranked and RBW situations », « Duels : Duel your friends or anyone »,
@@ -519,7 +522,8 @@ dans les files d'attente des modes de jeu.
   spawn), avec au-dessus « DAILY REWARD », si la récompense attend ou dans combien de temps vient
   la suivante, et la série de jours. Un clic dessus l'ouvre, comme `/daily`, le profil et la
   boutique. `point-coffre-du-jour:` dans config.yml lui donne un autre point (`newdailychest` sur
-  le serveur de test, posé sur un bloc de diamant).
+  le serveur de test, posé sur un bloc de diamant). Personne ne peut le casser, même en mode construction : il se
+  déplace avec son point.
 - **Le Daily Chest** (ta demande du 22/11, 18h22 : « je veux quelque chose d'impressionnant »).
   Une fois par jour, un menu « Daily Chest » s'ouvre : au milieu, une bande de récompenses défile
   entre des vitres qui changent de couleur à chaque pas, sur une note qui monte, de plus en plus

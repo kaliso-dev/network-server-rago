@@ -22,6 +22,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.player.PlayerArmorStandManipulateEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
+import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
 
 /**
@@ -221,6 +222,7 @@ final class LobbyNpcs implements Listener {
             }
             placed++;
         }
+        removeStrays(world.getEntities());
         return placed;
     }
 
@@ -353,6 +355,27 @@ final class LobbyNpcs implements Listener {
         stand.setRemoveWhenFarAway(false);
         stands.put(stand.getUniqueId(), npc.point());
         return stand;
+    }
+
+    /**
+     * Our stands that are not of this run, anywhere: left at a point that moved while the server
+     * was stopped (the old Shop name, Abel 1/12), or by a crash.
+     */
+    private void removeStrays(Iterable<Entity> entities) {
+        for (Entity entity : entities) {
+            if (entity instanceof ArmorStand && entity.getCustomName() != null
+                    && entity.getCustomName().startsWith(MARKER) && !stands.containsKey(entity.getUniqueId())) {
+                entity.remove();
+            }
+        }
+    }
+
+    /** The same in a chunk of the lobby loaded later. */
+    @EventHandler
+    public void onChunkLoad(ChunkLoadEvent event) {
+        if (event.getWorld().equals(state.world())) {
+            removeStrays(java.util.Arrays.asList(event.getChunk().getEntities()));
+        }
     }
 
     /** Stands left by an earlier run (a crash skips onDisable): ours start with the marker. */

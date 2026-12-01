@@ -471,7 +471,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             hypixel.load(player.getUniqueId());
             profiles.apply(player);
             arrivedOnce.add(player.getUniqueId());
-            sendToLobby(player);
+            sendToLobby(player, true);
         }
         getLogger().info("Lobby in the world " + world.getName() + ", " + settings.modes().size() + " modes: "
                 + settings.catalog().all());
@@ -592,8 +592,17 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     // --- Players --------------------------------------------------------------------------------
 
+    /** Back from a game, /spawn or /l: to the point of point-retour: (the spawn without it). */
     @Override
     public void sendToLobby(Player player) {
+        sendToLobby(player, false);
+    }
+
+    /**
+     * Into the lobby: on joining the server, to the spawn; else (back from a game, /spawn, /l) to
+     * the return point when it is placed (Abel, 1/12), the spawn without it.
+     */
+    void sendToLobby(Player player, boolean joining) {
         UUID id = player.getUniqueId();
         final String lastMode = state.gameOf(id);
         final List<UUID> lastOpponents = new ArrayList<>(state.opponentsOf(id));
@@ -610,7 +619,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (state.isBuilding(player)) {
             state.toggleBuilding(player.getUniqueId());
         }
-        player.teleport(state.spawn());
+        player.teleport(joining ? state.spawn() : returnSpot());
         resetForLobby(player);
         if (fromGame || !arrivedOnce.contains(player.getUniqueId())) {
             arrivedOnce.add(player.getUniqueId());
@@ -624,6 +633,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             // the [REPLAY] clicked at the end of the game
             replays.backInLobby(player);
         }
+    }
+
+    /** Where players come back to the lobby: the return point, else the spawn. */
+    private Location returnSpot() {
+        SpawnPoint back = points.get(settings.returnPoint());
+        return back == null ? state.spawn() : back.in(state.world());
     }
 
     /** The player's own sky (/settings): the server's noon, a sunset or the night. */
