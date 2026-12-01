@@ -120,6 +120,7 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
   - puis fermer le serveur : il ne veut plus qu'il soit lancé sur son PC pour l'instant.
 - PNJ des quêtes : le plugin le tournait toujours vers le spawn. Désormais, sur son point, il regarde dans la direction de ce point (PR #82, `QuestsNpc`) ; sans son point (à côté du coffre), il regarde toujours le spawn. Le point `newquest` a la direction d'Abel : yaw 28,6, pitch 1,0.
 - Shop et Daily Reward : 3 blocs vers la droite de l'image d'Abel (+3 en z, l'image regarde vers l'est) et 2 blocs plus loin du spawn (+2 en x) :
+  - l'image dont parlait Abel est arrivée après l'installation (« screen de où déplacer shop et daily ») : une vue prise vers 2 66 26, face à l'est (le Shop à gauche du coffre, ses dalles x 11 devant à droite) ; sa droite est bien +z, le déplacement fait lui correspond ;
   - le cadre de diorite passe de x 10 à 16, z 16 à 26 à **x 12 à 18, z 19 à 29** : il est maintenant posé sur la ligne de diorite x 18 et sur la bande z 29 de la cour ; quartz ciselé aux 4 coins et aux 2 bouts de la ligne du milieu (z 24) ;
   - les deux dalles, l'émeraude sous le Shop (13 65 19 → 15 65 22) et le socle d'Abel sous le coffre (3 × 3 autour du bloc de diamant, 13 65 23 → 15 65 26) bougent avec lui ;
   - le coffre est retiré de l'ancienne place ; le plugin le pose sur le point déplacé au démarrage ;
