@@ -56,4 +56,4 @@ Chaque mode : la catégorie, les règles en bref, l'effort pour le coder et ce q
 Conseil : commencer par **1, 2, 3, 5 et 6** : peu de travail sur ce qui existe déjà, et ils couvrent les compétences RBW, les parties à 3 et les modes Minemen qui manquent.
 
 ## Item corrigé le même soir
-Practice, Block clutch, « Block clutch: top fight » : de nouveau une **laine rouge** (Abel : « remet la laine rouge ») ; Block clutch garde son grès. PR #84 (`claude/clutch-top-fight-red-wool`, au-dessus de la PR #83).
+Practice, Block clutch, « Block clutch: top fight » : de nouveau une **laine rouge** (Abel : « remet la laine rouge ») ; Block clutch garde son grès. PR #84 (`claude/clutch-top-fight-red-wool`, au-dessus de la PR #83), CI verte (`e9aa9ec`). Le test « un jeu, un seul objet » ne lie plus Block clutch et son Top fight ; les données du site sont régénérées. Installé sur le serveur de test le 1/12 à 23h36, personne connecté : seule la ligne `icone:` de `clutch-top-fight` change dans `plugins/RagoLobby/config.yml` (le jar n'est pas remplacé : son code est le même) ; sauvegarde `sauvegarde-avant-maj-e9aa9ec` ; redémarrage normal. **À VÉRIFIER** en jeu par Abel.
