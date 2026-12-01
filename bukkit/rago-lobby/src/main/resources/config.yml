@@ -2693,7 +2693,7 @@ modes:
     nom: "&bBlock clutch: top fight"
     categorie: entrainement
     groupe: clutch
-    icone: SANDSTONE
+    icone: "WOOL:14"   # a red wool again (the owner, 1/12)
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
