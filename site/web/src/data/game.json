@@ -1820,7 +1820,7 @@
       "id": "clutch-top-fight",
       "name": "Block clutch: top fight",
       "colour": "#55FFFF",
-      "icon": "SANDSTONE",
+      "icon": "WOOL:14",
       "category": "entrainement",
       "group": "clutch",
       "format": "Solo",

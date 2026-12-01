@@ -191,7 +191,7 @@ class LobbySettingsTest {
             {"block-edit", "block-edit-duel", "red-rover-block-edit"},
             {"fireball", "fireball-knockback", "fireball-knockback-1v1", "fireball-knockback-1v1v1v1", "fireball-knockback-2v2",
                 "fireball-knockback-3v3"},
-            {"clutch", "clutch-top-fight"},
+            // not Block clutch and its top fight any more: the top fight is a red wool again (the owner, 1/12)
             {"bow-duel", "bow-practice"},
         };
         for (String[] game : games) {
