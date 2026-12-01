@@ -153,3 +153,24 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
 - Installé le 1/12 à 16h12, personne connecté : serveur arrêté, sauvegarde `sauvegarde-avant-lobby-v10-retour-2026-12-01` (le monde `lobby` et `plugins/`), monde, points et jar `rago-lobby` (commit `527773c`), redémarrage normal à 16h13 (seulement les avertissements connus). Vérifié après la sauvegarde automatique de 16h15 : le coffre est sur son nouveau point (15 66 29), seules les deux lignes du nouveau nom du Shop restent (15,7 25,5) ; celles des anciens points ont disparu.
 - Serveur arrêté à 16h28 à la demande d'Abel, qui testera le soir.
 - **À VÉRIFIER** en jeu : le retour après une partie, `/l` et `/spawn` ; l'avis d'Abel sur la nouvelle place du Shop et du Daily.
+
+## Bloc cassé par Abel, Shop et Daily encore décalés, bâtiment des leaderboards déplacé (1/12, soir)
+- Serveur relancé à 18h16 à la demande d'Abel (« Install et lance le serveur » : rien de neuf à installer). Abel, en jeu, a ensuite demandé :
+  - « J'ai cassé un block, enregistre » ;
+  - « Déplace encore SHOP et DAILY de 3 blocks à droite » ;
+  - « Déplace le Leaderboard (tout le build, les 3 leaderboards et le PNJ selector) de 5 blocks à droite et 6 blocks derrière » (son image : vue vers l'ouest, face au bâtiment, donc à droite = -z, derrière = -x).
+- Ses changements depuis l'installation de 16h12 (`abel_diff.py` contre la sauvegarde de 16h12 plus les blocs de cette installation), gardés tels quels :
+  - le bloc cassé : le quartz sculpté 0 65 25, celui où il se tenait pour le point `retour` ; le point `retour` descend donc sur le sol (**0,377 65 25,435**, même regard) ;
+  - 4 nouvelles dalles de pierre (9 65 23, 10 65 24, 11 65 25, 11 65 26), à côté du cadre du Shop.
+- Shop et Daily : encore +3 en z, comme avant :
+  - cadre de x 12 à 18, z 25 à 35 ; émeraude 15 65 28, socle du coffre autour du bloc de diamant 15 65 32 ;
+  - points : `newshop` **15,70 66 28,50**, `newdailychest` **15,47 66 32,51** ;
+  - la place laissée (z 22 à 24) reprend le quadrillage (lignes d'andésite x 14, x 18, z 24) ; la diagonale du nord-est rejoint la ligne x 18, qui mène au coin haut droit du cadre ;
+  - 90 blocs changés (`shop_move_v10c.py`).
+- Bâtiment des leaderboards (les trois murs Daily, Weekly, Lifetime et le PNJ sélecteur) : déplacé de (-6, 0, -5) :
+  - le bâtiment (1 032 blocs, x -18 à -13, y 65 à 81, z 6 à 28) va en x -24 à -19, z 1 à 23, avec la bande de verre gris clair devant lui (x -19, y 64) et les lanternes de mer dessous ;
+  - points : `leaderboards` (Daily) **-18,41 65 19,43**, `joueurs` (Weekly) **-18,68 65 14,54**, `semaine` (Lifetime) **-18,32 65 9,34**, `newleaderboardselector` **-18,70 65,64 5,55** (même regard) ;
+  - à l'ancienne place, le sol qui était sous le bâtiment se voit : l'étoile de diorite de la cour, entière ; le verre devient son axe en diorite (x -13), les lanternes de la pierre, et les lignes d'andésite x -15, z 9 et z 15 du quadrillage ouest vont jusqu'à elle ;
+  - 2 152 blocs changés (`lb_move_v10.py`).
+- Installé le 1/12 à 18h44, personne connecté : serveur arrêté (`save-all` puis `stop`), sauvegarde `sauvegarde-avant-lobby-v10-leaderboard-2026-12-01` (le monde `lobby` et `plugins/`), monde et points (script `install_v10_leaderboard.sh`), pas de nouveau jar ; redémarrage normal à 18h45 (seulement les avertissements connus).
+- **À VÉRIFIER** en jeu : l'avis d'Abel sur la nouvelle place du bâtiment des leaderboards, du Shop et du Daily, et sur le sol laissé (étoile) ; le retour après une partie, `/l` et `/spawn`.

@@ -10,7 +10,7 @@ Le lobby principal de Rago Practice, joué par le plugin **RagoLobby** (`bukkit/
 
 ## Arrivée
 - Au spawn du lobby (monde `lobby`, spawn dans `spawn.yml` du monde, posé par `/lobby setspawn`), en **aventure**, vie et faim pleines. Un titre resté d'un autre serveur est effacé.
-- **Point de retour** (PR #83, 1/12, demande d'Abel) : après une partie (gagnée ou perdue), `/spawn` et `/l`, le joueur revient au point `point-retour:` (`retour` par défaut, `/lobby point retour`) ; seule la connexion au serveur passe par le spawn. Sans ce point, le spawn pour tout. Sur le serveur de test : 0,377 66 25,435, face au sud, devant la rangée des PNJ.
+- **Point de retour** (PR #83, 1/12, demande d'Abel) : après une partie (gagnée ou perdue), `/spawn` et `/l`, le joueur revient au point `point-retour:` (`retour` par défaut, `/lobby point retour`) ; seule la connexion au serveur passe par le spawn. Sans ce point, le spawn pour tout. Sur le serveur de test : 0,377 65 25,435 (sur le sol depuis qu'Abel a cassé le bloc de quartz où il se tenait, 1/12 au soir), face au sud, devant la rangée des PNJ.
 - **Accueil** à chaque arrivée : le nom et le slogan « Train. Clutch. Climb. », puis les façons de jouer, une ligne par catégorie, cliquables (`accueil: true`).
 - **Première venue** : deux secondes après, le menu « What do you want to do? » (`premiere-venue:`), quelques choix à un clic de jouer, et le livre « Getting started » ([[Progression et récompenses]]).
 - L'arrivée de chacun s'annonce au lobby ; les rangs payants l'annoncent avec un feu d'artifice (`rago.perk.join`).
