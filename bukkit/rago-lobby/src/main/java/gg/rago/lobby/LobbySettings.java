@@ -50,6 +50,9 @@ final class LobbySettings {
     /** The points of the daily reward chest and of the quests NPC. */
     private String dailyPoint = DailyChest.POINT;
     private String questsPoint = QuestsNpc.POINT;
+    /** The point where players come back to the lobby (after a game, /spawn, /l). */
+    private String returnPoint = RETURN_POINT;
+    static final String RETURN_POINT = "retour";
     private final String title;
     private final String address;
     private final int defaultRating;
@@ -218,6 +221,7 @@ final class LobbySettings {
         Set<String> ownWay = readOwnWay(config.getConfigurationSection("pnj"));
         String dailyPoint = pointName(config, "point-coffre-du-jour", DailyChest.POINT);
         String questsPoint = pointName(config, "point-pnj-quetes", QuestsNpc.POINT);
+        String returnPoint = pointName(config, "point-retour", RETURN_POINT);
         try {
             LobbySettings settings = new LobbySettings(world, voidHeight, title, address, defaultRating, window, categories,
                     groups, modes, npcs, levels, hypixelKey, privateRoutes);
@@ -235,6 +239,7 @@ final class LobbySettings {
             settings.ownWay = Collections.unmodifiableSet(ownWay);
             settings.dailyPoint = dailyPoint;
             settings.questsPoint = questsPoint;
+            settings.returnPoint = returnPoint;
             settings.teamRooms = Collections.unmodifiableMap(teamRooms);
             return settings;
         } catch (IllegalArgumentException e) {
@@ -1165,6 +1170,14 @@ final class LobbySettings {
     /** The point of the quests NPC (point-pnj-quetes:, quests without it). */
     String questsPoint() {
         return questsPoint;
+    }
+
+    /**
+     * The point where players come back to the lobby after a game, /spawn and /l (point-retour:,
+     * retour without it); joining the server still brings them to the spawn (Abel, 1/12).
+     */
+    String returnPoint() {
+        return returnPoint;
     }
 
     /** Refuses a person (type: personne) whose rang: is not a rank of rangs:. */

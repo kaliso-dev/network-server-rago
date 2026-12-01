@@ -88,11 +88,11 @@ final class LobbyListener implements Listener {
         event.setJoinMessage(null);
         if (RagoBots.isBot(event.getPlayer())) {
             // RagoBot: in the lobby state, without a player's welcome, stats nor Hypixel profile
-            lobby.sendToLobby(event.getPlayer());
+            lobby.sendToLobby(event.getPlayer(), true);
             return;
         }
         lobby.joined(event.getPlayer());
-        lobby.sendToLobby(event.getPlayer());
+        lobby.sendToLobby(event.getPlayer(), true);
     }
 
     /** MONITOR: the game plugins see the player leave their game first, at the normal priority. */
@@ -301,6 +301,13 @@ final class LobbyListener implements Listener {
 
     @EventHandler(priority = EventPriority.LOW, ignoreCancelled = true)
     public void onBreak(BlockBreakEvent event) {
+        if (lobby.daily() != null && lobby.daily().isChest(event.getBlock())) {
+            // Even in build mode (Abel broke it by accident, 1/12): it moves with its point.
+            event.setCancelled(true);
+            event.getPlayer().sendMessage(ChatColor.GRAY + "The daily reward chest stays: move it with /lobby point "
+                    + lobby.settings().dailyPoint() + ".");
+            return;
+        }
         guard(event.getPlayer(), event);
     }
 

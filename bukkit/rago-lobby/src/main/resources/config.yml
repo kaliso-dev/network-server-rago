@@ -631,6 +631,11 @@ textes:
 point-coffre-du-jour: daily
 point-pnj-quetes: quests
 
+# The point where players come back to the lobby after a game (won or lost), /spawn and /l
+# (/lobby point <name>): retour when left out. Joining the server still brings them to the spawn
+# (/lobby setspawn). Without the point, the spawn for both.
+point-retour: retour
+
 # A MineSkin API key (free, https://account.mineskin.org/keys), only if MineSkin refuses to sign
 # the skins of the NPCs without one (the log says so). "" asks without a key.
 cle-mineskin: ""
