@@ -91,7 +91,7 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
 - Le sol (installé le 30/11 à 23h06, personne connecté, serveur arrêté puis relancé, démarrage normal à 23h06) :
   - avant : un rectangle de quartz blanc (x 10 à 16, z 16 à 26, y 64) qui coupait le motif du sol ;
   - le motif du sol autour : des dalles de pierre taillée séparées par des lignes d'andésite polie, et des lignes de diorite polie qui relient les grandes parties de la cour ;
-  - après : un cadre de diorite polie (x 10 et 16, z 16 et 26) relié aux lignes de diorite qui arrivaient déjà sur le Shop, une ligne de diorite entre le Shop et le Daily Reward (z 21), du quartz ciselé aux 4 coins du cadre et aux 2 bouts de la ligne du milieu, de la pierre taillée entre le cadre et les deux dalles ;
+  - après : un cadre de diorite polie (x 10 et 16, z 16 et 26 ; déplacé le 1/12, voir plus bas) relié aux lignes de diorite qui arrivaient déjà sur le Shop, une ligne de diorite entre le Shop et le Daily Reward (z 21), du quartz ciselé aux 4 coins du cadre et aux 2 bouts de la ligne du milieu, de la pierre taillée entre le cadre et les deux dalles ;
   - les deux dalles sous les PNJ ne changent pas : quartz ciselé autour de l'émeraude sous le Shop, socle du coffre du Daily Reward. Rien ne change au-dessus de y 64 ;
   - autour du cadre (x 9 et 17, z 15 et 27) : la pierre taillée et les lignes d'andésite continuent celles de la cour ; les blocs de diorite qu'Abel avait posés restent ;
   - 70 blocs changés, tous à y 64, entre x 9 et 17 et z 16 et 27.
@@ -107,8 +107,26 @@ Neuvième version du décor du monde `lobby` (thème ange et vide). Abel l'a dem
 - Les deux points sont mis de part et d'autre de la ligne du milieu de la cour (x 0,5, la ligne de symétrie de la rangée des PNJ), à 4,5 blocs chacun :
   - `newquest` : de 7,54 65 10,64 à **5,0 65 20,6** ;
   - `ragobot` : de -2,5 65 10,5 à **-4,0 65 20,6** (0,4 bloc à côté de l'endroit d'Abel, pour la symétrie).
-- Seul `points.yml` du monde `lobby` change (`move_points.py` dans `rago-outils/lobby`, les autres points restent à l'identique). Le PNJ des quêtes regarde toujours le spawn.
+- Seul `points.yml` du monde `lobby` change (`move_points.py` dans `rago-outils/lobby`, les autres points restent à l'identique). Le PNJ des quêtes regardait encore le spawn (corrigé le 1/12, voir plus bas).
 - Installé le 1/12 à 9h36 : personne connecté ; sauvegarde `sauvegarde-avant-lobby-v10-pnj-2026-12-01` (le monde `lobby` et `plugins/`) ; serveur relancé, démarrage normal à 9h36 (seulement les avertissements connus).
 - Le PC a été éteint le 1/12 à 0h33 et rallumé à 9h15 : le serveur de test s'est arrêté avec lui. Il ne redémarre pas tout seul quand le PC s'allume.
 - Pour déplacer à nouveau un des deux en jeu, sans redémarrer : se placer à l'endroit voulu puis `/lobby point newquest` ou `/lobby point ragobot`.
 - **À VÉRIFIER** : l'avis d'Abel sur les nouveaux emplacements en jeu.
+
+## Shop et Daily Reward déplacés, PNJ des quêtes tourné (1/12)
+- Demande d'Abel (1/12) :
+  - « PNJ QUEST n'a pas le bon facing » : sur son image, F3 « South 28,6 1,0 » ;
+  - « déplace Daily Reward et le SHOP de 3 blocks vers la droite sur mon image pour qu'il soit plus centré, et éloigne-les légèrement du spawn central » ;
+  - puis fermer le serveur : il ne veut plus qu'il soit lancé sur son PC pour l'instant.
+- PNJ des quêtes : le plugin le tournait toujours vers le spawn. Désormais, sur son point, il regarde dans la direction de ce point (PR #82, `QuestsNpc`) ; sans son point (à côté du coffre), il regarde toujours le spawn. Le point `newquest` a la direction d'Abel : yaw 28,6, pitch 1,0.
+- Shop et Daily Reward : 3 blocs vers la droite de l'image d'Abel (+3 en z, l'image regarde vers l'est) et 2 blocs plus loin du spawn (+2 en x) :
+  - le cadre de diorite passe de x 10 à 16, z 16 à 26 à **x 12 à 18, z 19 à 29** : il est maintenant posé sur la ligne de diorite x 18 et sur la bande z 29 de la cour ; quartz ciselé aux 4 coins et aux 2 bouts de la ligne du milieu (z 24) ;
+  - les deux dalles, l'émeraude sous le Shop (13 65 19 → 15 65 22) et le socle d'Abel sous le coffre (3 × 3 autour du bloc de diamant, 13 65 23 → 15 65 26) bougent avec lui ;
+  - le coffre est retiré de l'ancienne place ; le plugin le pose sur le point déplacé au démarrage ;
+  - points : `newshop` 13,70 66 19,50 → **15,70 66 22,50** ; `newdailychest` 13,47 66 23,51 → **15,47 66 26,51** ;
+  - l'ancienne place reprend le quadrillage de la cour (dalles de pierre taillée, lignes d'andésite x 10, x 14, z 16, z 20, z 24, z 28) ; la diagonale de diorite qui arrivait sur l'ancien cadre est prolongée jusqu'au haut du nouveau ; celle du sud-ouest continue par la ligne x 10 jusqu'à la bande z 29 ; les dalles posées par Abel (x 11, z 27 à 34, et ses repères) restent ;
+  - 99 blocs changés, tous entre x 9 et 18, z 15 et 29 (`shop_move_v10.py`, `apply_cells.py`, `move_points.py` dans `rago-outils/lobby`).
+- Installé le 1/12 vers 10h, serveur déjà arrêté (arrêté à 9h54, personne connecté). Le monde n'avait pas bougé depuis la sauvegarde de 9h36. Sauvegarde avant : `sauvegarde-avant-lobby-v10-deplacement-2026-12-01` (le monde `lobby` et `plugins/`).
+- Le jar `rago-lobby` de la PR #82 (commit `0217d98`, CI verte, 14 vérifications) est copié dans `plugins/` vers 10h10, serveur arrêté. Le PNJ garde un pitch de 0 (tête droite) : seul le yaw du point compte.
+- **Le serveur de test n'est pas relancé** : Abel ne veut plus qu'il tourne sur son PC pour l'instant. Tout prendra effet au prochain démarrage.
+- **À VÉRIFIER** au prochain démarrage : le coffre posé sur son nouveau point, le Shop debout sur son émeraude, la direction du PNJ des quêtes, l'avis d'Abel.

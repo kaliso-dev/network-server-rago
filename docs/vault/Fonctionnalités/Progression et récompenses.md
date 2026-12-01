@@ -19,7 +19,7 @@ Retour à [[Lobby]]. Détail : `bukkit/rago-lobby/README.md`.
 - **Du jour** : 3 tirées parmi 8, les mêmes pour tous (jouer 5 parties, en gagner 3, 15 kills, gagner une classée, 25 clutchs, battre un record, jouer le défi du jour, s'entraîner 15 minutes ; 500 à 750 XP).
 - **De la semaine** : 5 (40 parties, 25 victoires, 100 kills, 10 classées, 2 h d'entraînement ; 3 000 à 5 000 XP).
 - **Getting started** (nouveau joueur, `quetes.debut`) : jouer un entraînement, battre un record, jouer un duel, importer son quick buy Hypixel, trouver le Discord ; 100 à 150 points chacune (600 en tout), puis la traînée Emerald sparks.
-- PNJ des quêtes (skin « l'explorateur », point `point-pnj-quetes`, `newquest` sur le serveur de test).
+- PNJ des quêtes (skin « l'explorateur », point `point-pnj-quetes`, `newquest` sur le serveur de test) ; sur son point, il regarde dans la direction du point (PR #82, 1/12), sinon vers le spawn.
 
 ## Le Daily Chest (`/daily`, demande du 22/11 « quelque chose d'impressionnant »)
 Coffre au spawn (point `point-coffre-du-jour`, `newdailychest` sur le serveur de test). Une bande de 64 récompenses défile en 4,5 s (23/11), s'arrête sur celle du joueur ; effets selon la rareté. Récompenses (`coffre-du-jour.recompenses`, choix de Claude modifiables) :
