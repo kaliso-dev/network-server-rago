@@ -17,9 +17,9 @@ import org.bukkit.entity.Player;
 
 /**
  * The quests NPC of the spawn: a figure in the skin quetes beside the daily reward chest, facing
- * the spawn, with lines above its head that tell each player how many of
- * the daily and weekly quests they have done. A click on it or on its lines opens the quests (the
- * page of /quests). It stands on its point once one is placed ("quests", /lobby point quests;
+ * the spawn (on its own point, the way that point was placed), with lines above its head that
+ * tell each player how many of the daily and weekly quests they have done. A click on it or on
+ * its lines opens the quests (the page of /quests). It stands on its point once one is placed ("quests", /lobby point quests;
  * point-pnj-quetes: in config.yml names another one); else two blocks beside the daily chest
  * (three if that spot is taken), on the side away from the other figures. Without either point,
  * there is none. Main thread only.
@@ -72,7 +72,10 @@ final class QuestsNpc {
         return at;
     }
 
-    /** Its point, else beside the daily chest; facing the spawn. Null without a spot. */
+    /**
+     * Its point, looking the way the point was placed (Abel, 1/12: its yaw on the courtyard), else
+     * beside the daily chest, facing the spawn. Null without a spot.
+     */
     private static Location spot(LobbyPoints points, String ownPoint, String chestPoint, World world, Location spawn) {
         SpawnPoint own = points.get(ownPoint);
         Location at;
@@ -97,8 +100,8 @@ final class QuestsNpc {
                 return null;
             }
             at = new Location(world, xz[0] + 0.5, block.getY(), xz[1] + 0.5);
+            at.setYaw(LobbyNpcs.yawTowards(at.getX(), at.getZ(), spawn.getX(), spawn.getZ()));
         }
-        at.setYaw(LobbyNpcs.yawTowards(at.getX(), at.getZ(), spawn.getX(), spawn.getZ()));
         at.setPitch(0f);
         return at;
     }
