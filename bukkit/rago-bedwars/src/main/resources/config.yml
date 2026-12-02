@@ -43,6 +43,10 @@ modes:
   bed-fight-1v1: [BedFight]
   bed-fight-2v2: [BedFight]
   bed-fight-1v2: [BedFight]
+  # Swap Bed Fight (Abel, 2/12): the Bed Fight map
+  swap-bed-fight-1v3: [BedFight]
+  swap-bed-fight-2v2: [BedFight]
+  swap-bed-fight-3v3: [BedFight]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
@@ -135,6 +139,12 @@ modes:
 #              player alone is drawn at random (not one of a party) and has the better stuff of
 #              stuff-ameliore: below; when each of the three may play alone (a party of 3, or three
 #              strangers), the 1v2 is played in rounds, each player alone in turn: rotation-1v2
+#   swap-bed-fight  Swap Bed Fight (Abel, 2/12): Bed Fight with one player of each team on the map at
+#              a time, the others watching through their eyes; every swap-bed-fight.secondes-tour
+#              seconds (below) the next one takes over where the other stood, with the same items,
+#              armour and health. Each team plays as one player: back while its bed stands, then out
+#              at its next death. In a 1v3 (one team of 4 in the lobby's config.yml), one plays alone
+#              all the game (not one of a party), the three others in turn
 #   block-method  Block Method 1v1: Bed Fight as a practice, the player alone against a RagoBot that
 #              comes for them (ragobot.seul in the lobby's config.yml), much weaker than the one of
 #              the parties; no clock, no result: each death starts the round again, the map as at the
@@ -240,6 +250,9 @@ jeux:
   bed-fight-1v1: bed-fight
   bed-fight-2v2: bed-fight
   bed-fight-1v2: bed-fight
+  swap-bed-fight-1v3: swap-bed-fight
+  swap-bed-fight-2v2: swap-bed-fight
+  swap-bed-fight-3v3: swap-bed-fight
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
@@ -350,6 +363,12 @@ rotation-1v2:
   manches-top-bed-fight: 6
   points-seul: 2
   points-duo: 1
+
+# Swap Bed Fight (Abel, 2/12: « ça swap de joueur toutes les 20 secondes (a determiner) »):
+# secondes-tour, the seconds one player of a team stays on the map before the next one takes over
+# (5 to 120). To set in game with Abel.
+swap-bed-fight:
+  secondes-tour: 20
 
 # The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
 # each round so that each plays with each of the three others in turn. manches-top-bridge: the

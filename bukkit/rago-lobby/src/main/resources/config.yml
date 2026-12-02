@@ -99,11 +99,12 @@ categories:
     icone: IRON_SWORD
     slogan: "&aDuel your friends &7or &aanyone"
     description:
-      - "Bed fight, Top BedFight, top"
-      - "bridge, block placement in"
-      - "1v1 or 2v2; Lobby Fight, sumo,"
-      - "boxing, fireball fight, bow."
-      - "/duel a player to challenge them."
+      - "Bed fight, Swap Bed fight, Top"
+      - "BedFight, top bridge, block"
+      - "placement in 1v1 or 2v2; Lobby"
+      - "Fight, sumo, boxing, fireball"
+      - "fight, bow. /duel a player to"
+      - "challenge them."
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -169,7 +170,7 @@ categories:
       - "Bed fight, Top Bridge, Block"
       - "placement..."
     aussi: [ranked-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo, first-rush-full-duo, attack-defense-2v2,
-      bed-fight-2v2, top-bridge-2v2, block-fight-2v2]
+      bed-fight-2v2, swap-bed-fight-2v2, top-bridge-2v2, block-fight-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -267,6 +268,15 @@ groupes:
       - "On the bridge at the top of"
       - "Bed fight: rounds of one life,"
       - "in 1v1, or one against two."
+  # Swap Bed Fight (Abel, 2/12): a clock, the swap every 20 seconds
+  swap-bed-fight:
+    nom: "&aSwap Bed fight"
+    icone: WATCH
+    description:
+      - "Bed fight, one of each team on"
+      - "the map: every 20 seconds the"
+      - "next one takes over, right"
+      - "where the other stood."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -1681,6 +1691,55 @@ modes:
       - "from both ends: rounds of one"
       - "life, each plays alone in turn."
       - "The most points win."
+  # Swap Bed Fight (Abel, 2/12: « Une partie de bedfight classique 1v1, sauf que ça swap de joueur
+  # toutes les 20 secondes : comme ça tous les joueurs de la party jouent »): one of each team on the
+  # map at a time, the next one takes over every swap-bed-fight.secondes-tour seconds (config.yml of
+  # rago-bedwars); each team plays as one player. The 1v3: one team of 4 here, split by the game,
+  # one alone (not one of a party) against the three others in turn.
+  swap-bed-fight-1v3:
+    nom: "&aSwap Bed fight 1v3"
+    categorie: duels
+    groupe: swap-bed-fight
+    icone: WATCH
+    equipes: 1
+    joueurs-par-equipe: 4
+    format: 1v3
+    classe: false
+    # the kit of the bed fight, as each player arranged it
+    kit-de: bed-fight-1v1
+    description:
+      - "One alone against three who"
+      - "take turns on the map: every"
+      - "20 seconds the next one takes"
+      - "over where the other stood."
+  swap-bed-fight-2v2:
+    nom: "&aSwap Bed fight 2v2"
+    categorie: duels
+    groupe: swap-bed-fight
+    icone: WATCH
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "A bed fight 1v1 on the map, two"
+      - "in each team: every 20 seconds"
+      - "your teammate takes over where"
+      - "you stood, with your stuff."
+  swap-bed-fight-3v3:
+    nom: "&aSwap Bed fight 3v3"
+    categorie: duels
+    groupe: swap-bed-fight
+    icone: WATCH
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "A bed fight 1v1 on the map,"
+      - "three in each team: every 20"
+      - "seconds the next one takes"
+      - "over where the other stood."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels

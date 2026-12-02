@@ -385,6 +385,11 @@ final class BedwarsSettings {
          */
         BLOCK_METHOD("block-method"),
         /**
+         * Swap Bed Fight (Abel, 2/12): Bed Fight with one player of each team on the map at a time,
+         * the next one taking over every swap-bed-fight.secondes-tour seconds where the other stood.
+         */
+        SWAP_BED_FIGHT("swap-bed-fight"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -521,6 +526,8 @@ final class BedwarsSettings {
     private Rotation rotation = new Rotation(3, 6, 2, 1);
     /** chase: see {@link Chase}. */
     private Chase chase = Chase.DEFAULT;
+    /** swap-bed-fight.secondes-tour: see {@link #swapSeconds}. */
+    private int swapSeconds = 20;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -658,6 +665,7 @@ final class BedwarsSettings {
         }
         settings.privateFfaMinutes = ffaMinutes;
         settings.rotation = rotation(config);
+        settings.swapSeconds = swapSeconds(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -762,6 +770,19 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("rotation-1v2.points-duo: from 0 to " + LoneRotation.MAX_POINTS);
         }
         return new Rotation(bedFight, topBedFight, alone, duo);
+    }
+
+    /** The longest and shortest turn of Swap Bed Fight. */
+    static final int MIN_SWAP_SECONDS = 5;
+    static final int MAX_SWAP_SECONDS = 120;
+
+    /** swap-bed-fight.secondes-tour: the seconds of a turn on the map in Swap Bed Fight (20 by default). */
+    private static int swapSeconds(ConfigurationSection config) {
+        int seconds = config.getInt("swap-bed-fight.secondes-tour", 20);
+        if (seconds < MIN_SWAP_SECONDS || seconds > MAX_SWAP_SECONDS) {
+            throw new IllegalArgumentException("swap-bed-fight.secondes-tour: from " + MIN_SWAP_SECONDS + " to " + MAX_SWAP_SECONDS);
+        }
+        return seconds;
     }
 
     /** chase: the settings of Chase ({@link Chase#DEFAULT} for each one missing). */
@@ -1194,6 +1215,11 @@ final class BedwarsSettings {
 
     Rotation rotation() {
         return rotation;
+    }
+
+    /** The seconds of a turn on the map in Swap Bed Fight, before the next one of the team takes over. */
+    int swapSeconds() {
+        return swapSeconds;
     }
 
     Chase chase() {

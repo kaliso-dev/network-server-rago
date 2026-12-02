@@ -348,6 +348,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new ClutchScenarioGame(plugin, this, instance, mode.id(), name, sides);
             case BED_FIGHT:
                 return new BedFightGame(plugin, this, instance, mode.id(), name, sides);
+            case SWAP_BED_FIGHT:
+                return new SwapBedFightGame(plugin, this, instance, mode.id(), name, sides);
             case BLOCK_METHOD:
                 return new BlockMethodGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT:
