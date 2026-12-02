@@ -211,7 +211,9 @@ public final class RagoBedwars extends JavaPlugin {
         BedwarsMap map = maps.getOrCreate(name);
         layout.accept(map);
         maps.save(map);
-        getLogger().info("Map " + name + " created by the plugin");
+        // the line of the CI for the maps of Capture the Flag, kept as it was
+        getLogger().info((CtfMaps.isCtfMap(name) ? "Capture the Flag map " + name + " created"
+                : "Map " + name + " created by the plugin"));
     }
 
     @Override
