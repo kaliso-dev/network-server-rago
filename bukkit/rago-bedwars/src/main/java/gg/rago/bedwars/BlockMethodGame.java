@@ -252,6 +252,7 @@ final class BlockMethodGame extends BedFightGame {
     }
 
     /** A right click with this item: true if it was the blaze rod or the map (the click goes no further). */
+    @Override
     boolean use(Player clicker, ItemStack item) {
         if (item == null || !isTool(item.getType())) {
             return false;

@@ -390,6 +390,14 @@ final class BedwarsSettings {
          */
         SWAP_BED_FIGHT("swap-bed-fight"),
         /**
+         * Bed Fight Handicap (Abel, 2/12): Bed Fight in rounds; the winner of a round chooses a
+         * handicap (no pickaxe, half the wool...), and wins the game by winning a round with
+         * handicap-bed-fight.handicaps-pour-gagner of them.
+         */
+        HANDICAP_BED_FIGHT("handicap-bed-fight"),
+        /** Bed Fight Handicap, Draft: the same, but the loser of the round chooses the winner's handicap. */
+        HANDICAP_DRAFT("handicap-draft-bed-fight"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -528,6 +536,8 @@ final class BedwarsSettings {
     private Chase chase = Chase.DEFAULT;
     /** swap-bed-fight.secondes-tour: see {@link #swapSeconds}. */
     private int swapSeconds = 20;
+    /** handicap-bed-fight: see {@link HandicapRules}. */
+    private HandicapRules handicap = HandicapRules.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -666,6 +676,7 @@ final class BedwarsSettings {
         settings.privateFfaMinutes = ffaMinutes;
         settings.rotation = rotation(config);
         settings.swapSeconds = swapSeconds(config);
+        settings.handicap = handicap(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -783,6 +794,66 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("swap-bed-fight.secondes-tour: from " + MIN_SWAP_SECONDS + " to " + MAX_SWAP_SECONDS);
         }
         return seconds;
+    }
+
+    /** A whole number of the config, from min to max; the default when it is missing. */
+    static int bounded(ConfigurationSection config, String path, int otherwise, int min, int max) {
+        int value = config.getInt(path, otherwise);
+        if (value < min || value > max) {
+            throw new IllegalArgumentException(path + ": from " + min + " to " + max);
+        }
+        return value;
+    }
+
+    /** The rounds of a Bed Fight in rounds: the sudden death and the end of a round, the most rounds. */
+    static final class Rounds {
+        /** When the beds go, in seconds from the start of a round. */
+        final int bedsGone;
+        /** When a round ends with no winner. */
+        final int end;
+        /** The most rounds a game plays. */
+        final int max;
+
+        Rounds(int bedsGone, int end, int max) {
+            this.bedsGone = bedsGone;
+            this.end = end;
+            this.max = max;
+        }
+
+        /** From the section of a mode (lits-detruits, fin-manche, manches-max), these values for each one missing. */
+        static Rounds of(ConfigurationSection config, String section, Rounds otherwise) {
+            int bedsGone = bounded(config, section + ".lits-detruits", otherwise.bedsGone, 10, 1800);
+            int end = bounded(config, section + ".fin-manche", otherwise.end, 20, 3600);
+            if (end <= bedsGone) {
+                throw new IllegalArgumentException(section + ".fin-manche: after " + section + ".lits-detruits");
+            }
+            return new Rounds(bedsGone, end, bounded(config, section + ".manches-max", otherwise.max, 1, 30));
+        }
+    }
+
+    /** handicap-bed-fight: the settings of Bed Fight Handicap. */
+    static final class HandicapRules {
+        static final HandicapRules DEFAULT = new HandicapRules(new Rounds(180, 300, 12), 3, 10);
+
+        final Rounds rounds;
+        /** The handicaps a team must have when it wins a round to win the game. */
+        final int toWin;
+        /** How long the choice of a handicap lasts before one is drawn at random. */
+        final int choiceSeconds;
+
+        HandicapRules(Rounds rounds, int toWin, int choiceSeconds) {
+            this.rounds = rounds;
+            this.toWin = toWin;
+            this.choiceSeconds = choiceSeconds;
+        }
+    }
+
+    /** handicap-bed-fight: see {@link HandicapRules} ({@link HandicapRules#DEFAULT} for each one missing). */
+    static HandicapRules handicap(ConfigurationSection config) {
+        HandicapRules base = HandicapRules.DEFAULT;
+        return new HandicapRules(Rounds.of(config, "handicap-bed-fight", base.rounds),
+                bounded(config, "handicap-bed-fight.handicaps-pour-gagner", base.toWin, 1, Handicap.values().length),
+                bounded(config, "handicap-bed-fight.secondes-choix", base.choiceSeconds, 3, 60));
     }
 
     /** chase: the settings of Chase ({@link Chase#DEFAULT} for each one missing). */
@@ -1224,6 +1295,10 @@ final class BedwarsSettings {
 
     Chase chase() {
         return chase;
+    }
+
+    HandicapRules handicap() {
+        return handicap;
     }
 
     /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */

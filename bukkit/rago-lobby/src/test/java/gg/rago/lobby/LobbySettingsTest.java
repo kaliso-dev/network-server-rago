@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(108, settings.modes().size(), "Swap Bed fight in 1v3, 2v2 and 3v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(111, settings.modes().size(), "Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3, 2v2 and 3v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -365,16 +365,23 @@ class LobbySettingsTest {
         for (String swap : Arrays.asList("swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3")) {
             assertEquals("bed-fight-1v1", settings.kitMode(swap), swap + ": the kit of the bed fight");
         }
+        assertEquals("handicap-bed-fight", duels.get(3).group.id(), "Bed fight Handicap after them (Abel, 2/12)");
+        assertEquals(Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2", "handicap-draft-bed-fight-1v1"),
+                displayIds(settings.modesOfGroup("handicap-bed-fight")), "Bed fight Handicap in 1v1, 2v2, and its Draft in 1v1");
+        assertEquals(Material.ANVIL, settings.group("handicap-bed-fight").icon(), "an anvil: the weight of the handicaps");
+        for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2", "handicap-draft-bed-fight-1v1")) {
+            assertEquals("bed-fight-1v1", settings.kitMode(handicap), handicap + ": the kit of the bed fight");
+        }
         assertEquals("bed-fight-1v1", settings.kitMode("block-method-1v1"), "the kit of the bed fight");
         // the order of the owner (27/11): our own modes and the most played first, the known ones last
-        // (Swap Bed fight, our own, third: see above)
-        assertEquals("block-placement", duels.get(3).group.id());
-        assertEquals("top-bridge", duels.get(4).group.id(), "no Bridge fight any more (the owner, 29/11)");
-        assertEquals("block-edit-duel", duels.get(5).mode.mode().id());
-        assertEquals("lobby-fight-1v1", duels.get(6).mode.mode().id());
-        assertEquals("red-rover", duels.get(7).group.id());
-        assertEquals(Arrays.asList("boxing", "sumo", "fireball", "bow-duel"), Arrays.asList(duels.get(8).mode.mode().id(),
-                duels.get(9).mode.mode().id(), duels.get(10).mode.mode().id(), duels.get(11).mode.mode().id()));
+        // (Swap Bed fight and Bed fight Handicap, our own, third and fourth: see above)
+        assertEquals("block-placement", duels.get(4).group.id());
+        assertEquals("top-bridge", duels.get(5).group.id(), "no Bridge fight any more (the owner, 29/11)");
+        assertEquals("block-edit-duel", duels.get(6).mode.mode().id());
+        assertEquals("lobby-fight-1v1", duels.get(7).mode.mode().id());
+        assertEquals("red-rover", duels.get(8).group.id());
+        assertEquals(Arrays.asList("boxing", "sumo", "fireball", "bow-duel"), Arrays.asList(duels.get(9).mode.mode().id(),
+                duels.get(10).mode.mode().id(), duels.get(11).mode.mode().id(), duels.get(12).mode.mode().id()));
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch: a sandstone (the owner, 27/11)");
@@ -832,8 +839,8 @@ class LobbySettingsTest {
             assertFalse("double".equals(display.category()), display.mode().id() + ": still in its own category");
         }
         assertEquals(Arrays.asList("ranked-2v2", "skyrise-2v2", "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo",
-                "attack-defense-2v2", "bed-fight-2v2", "swap-bed-fight-2v2", "top-bridge-2v2", "block-fight-2v2"), doubles.also(),
-                "no mode of FUN PRACTICE, a category apart (Abel, 29/11); Swap Bed fight 2v2 (Abel, 2/12)");
+                "attack-defense-2v2", "bed-fight-2v2", "swap-bed-fight-2v2", "handicap-bed-fight-2v2", "top-bridge-2v2", "block-fight-2v2"), doubles.also(),
+                "no mode of FUN PRACTICE, a category apart (Abel, 29/11); Swap Bed fight 2v2 and Bed fight Handicap 2v2 (Abel, 2/12)");
         for (ModeDisplay display : settings.modes()) {
             String id = display.mode().id();
             boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;

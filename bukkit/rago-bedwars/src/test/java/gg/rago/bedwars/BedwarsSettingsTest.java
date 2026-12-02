@@ -82,7 +82,8 @@ class BedwarsSettingsTest {
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
-                "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "block-method-1v1", "top-bed-fight-1v1",
+                "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
+                "handicap-draft-bed-fight-1v1", "block-method-1v1", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
@@ -222,6 +223,18 @@ class BedwarsSettingsTest {
             assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(swap), swap + ": the map of the bed fight");
         }
         assertEquals(20, settings.swapSeconds(), "Swap Bed Fight: a swap every 20 seconds (Abel, 2/12)");
+        for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2")) {
+            assertEquals(BedwarsSettings.Kind.HANDICAP_BED_FIGHT, settings.kind(handicap), handicap);
+            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(handicap), handicap + ": the map of the bed fight");
+        }
+        assertEquals(BedwarsSettings.Kind.HANDICAP_DRAFT, settings.kind("handicap-draft-bed-fight-1v1"));
+        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("handicap-draft-bed-fight-1v1"));
+        BedwarsSettings.HandicapRules handicap = settings.handicap();
+        assertEquals(180, handicap.rounds.bedsGone, "Bed Fight Handicap: sudden death at 3:00 in a round");
+        assertEquals(300, handicap.rounds.end);
+        assertEquals(12, handicap.rounds.max);
+        assertEquals(3, handicap.toWin, "a round won with 3 handicaps wins the game");
+        assertEquals(10, handicap.choiceSeconds);
         assertEquals(BedwarsSettings.Kind.BLOCK_METHOD, settings.kind("block-method-1v1"));
         assertEquals(Arrays.asList("GodMethod1", "GodMethod2", "MapV2", "MinemenBedFight"), settings.mapsOf("block-method-1v1"),
                 "the four maps of the owner (28/11), the player chooses among them");
