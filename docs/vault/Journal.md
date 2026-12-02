@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 2/12 | Abel : **podium rapproché** « juste derrière les PNJ des modes de jeux » ; piliers, marches et tapis avancés de 11 blocs, PNJ de stats et mur « Top players » sur la ligne d'Abel (z 41.7), podium 5 blocs derrière ; installé sur le serveur de test à 17:04 (monde et points, pas de jar) | [[Lobby]] |
 | 2/12 | Abel : un **mur des liens** au lobby, à gauche du spawn, image miroir du bâtiment du leaderboard, trois PNJ (Rago Optimizer, Rago Client, Rago Practice) ; PR #93 (CI verte 14/14 sur `840193f`), installé sur le serveur de test à 16:52 (sauvegarde `sauvegarde-avant-mur-liens-2026-12-02`) ; liens YouTube demandés à Abel | [[Lobby]] |
 | 2/12 | Abel : Swap Bed Fight en **1v3 seulement** ; 2v2 et 3v3 retirés, PR #92 (CI verte 14/14 sur `f1beaab`), installé sur le serveur de test à 16:27 | [[Idées de nouveaux modes]] |
 | 2/12 | Abel : « code tout » ; cinq modes codés, une PR chacun : **Bed Fight Handicap** #87, **Eco Rounds** #88, **Rising Void** #89, **Emerald Rush+** #90, **Rush Defense** (seul contre RagoBot) #91 ; CI verte, installés sur le serveur de test (11:13), pas encore joués | [[Idées de nouveaux modes]] |
