@@ -57,3 +57,16 @@ Conseil : commencer par **1, 2, 3, 5 et 6** : peu de travail sur ce qui existe d
 
 ## Item corrigé le même soir
 Practice, Block clutch, « Block clutch: top fight » : de nouveau une **laine rouge** (Abel : « remet la laine rouge ») ; Block clutch garde son grès. PR #84 (`claude/clutch-top-fight-red-wool`, au-dessus de la PR #83), CI verte (`e9aa9ec`). Le test « un jeu, un seul objet » ne lie plus Block clutch et son Top fight ; les données du site sont régénérées. Installé sur le serveur de test le 1/12 à 23h36, personne connecté : seule la ligne `icone:` de `clutch-top-fight` change dans `plugins/RagoLobby/config.yml` (le jar n'est pas remplacé : son code est le même) ; sauvegarde `sauvegarde-avant-maj-e9aa9ec` ; redémarrage normal. **À VÉRIFIER** en jeu par Abel.
+
+## Réponse d'Abel et modes inventés (2/12)
+Abel, 2/12 : « Aucun. Ça sert à rien de refaire des modes déjà existants, go en créer : des modes axés sur le bedwars, le ranked bedwars, le game sense, le block placement, le PvP. Ce qui marche le plus : BedFight, Block Placement et les modes practice RBW. » Les 12 propositions plus haut sont donc **écartées**.
+
+Modes inventés pour Rago (proposés à Abel le 2/12, rien n'est codé). Trois recherches web le 2/12 (manches avec achats en Bed Fight, vide qui monte en PvP, duel « construire puis casser la défense ») n'ont rien trouvé d'identique sur un serveur ; ça ne prouve pas qu'aucun serveur ne les a.
+1. **Bed Fight Economy** (duel 1v1, 2v2) : chaque manche commence par 15 s d'achats avec des pièces (prix de la boutique Bedwars) puis 10 s pour construire sa défense, puis Bed Fight ; le perdant de la manche reçoit plus de pièces que le gagnant ; premier à 5 manches. Entraîne les choix de boutique et de défense du RBW.
+2. **Build & Break** (duel 1v1) : 30 s pour défendre son lit avec un budget de blocs RBW (laine, end stone, bois, verre) sur deux îles identiques, puis on échange d'île : le plus rapide à casser le lit de l'autre gagne la manche ; au meilleur des 3.
+3. **Rising Void** (duel 1v1, 2v2, kit du Block placement) : le vide monte d'un bloc toutes les 10 s et détruit ce qu'il touche ; il faut monter en posant des blocs tout en se battant ; le dernier debout gagne.
+4. **Bed Fight Handicap** (duel 1v1) : chaque manche gagnée affaiblit son propre stuff (armure, épée, blocs) ; pour gagner le match, il faut gagner une manche avec le stuff le plus faible.
+5. **Rush Defense** (practice RBW contre RagoBot) : défendre son lit sur une île RBW pendant que des RagoBots arrivent par vagues de 2 ou 3 côtés (certains invisibles, certains avec fireballs) ; score = vagues tenues. Dépend de RagoBot (pont, blocs).
+6. **Mid Control** (duel 2v2) : deux îles avec lit et une île du milieu ; tenir le milieu donne des émeraudes toutes les 10 s, qui achètent des améliorations rapides ; les lits cassent seuls à 4 min. Entraîne la décision « aller au milieu ou rester défendre ».
+
+Conseil : commencer par 1, 2 et 3 (cartes et kits déjà là). Choix d'Abel : **À VÉRIFIER**.
