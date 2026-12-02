@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-11-25
+maj: 2026-12-02
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -37,6 +37,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `clutch-top-fight` | Block clutch: top fight | solo / ouvert ; groupe `clutch` | RagoPractice | The block clutch on a top fight platform, at the build limit: no block above it. |
 | `block-in` | Block in practice | solo / ouvert | RagoPractice | Drop on a bed defense, block yourself in and dig to the bed: the time of each layer. |
 | `fast-defense` | Fast defense | solo / ouvert | RagoPractice | Build a bed defense as fast as you can: Ranked (end stone, glass) or duo (end stone, wool). |
+| `rush-defense-solo` | Rush Defense | seul contre RagoBot (`ragobot.seul`) ; PR #91 | RagoBedwars | Defend your bed on a Ranked Bed Wars island: RagoBot rushes it in waves, a trick more each wave. Score: the waves held. |
 | `block-edit` | Block edit | solo / ouvert | RagoPractice | Break a block of the wall, hit the bot behind it, put the block back before it hits you. |
 | `extend-practice` | Extend practice | solo / ouvert | RagoPractice | Double and triple extends: jump a gap too long, extend your wool in the air (5+1, 6+0, 6+1, 7+0, 7-1, 7-2). Chain: 10 pads in a row, no stop. Ladders included. |
 | `block-extend` | Block extend | solo / ouvert | RagoPractice | As in a real bed fight: take a hit on the bridge, save yourself with your wool. Gold, Diamond, Emerald: the hit comes from your look. Wool and ladders. |
@@ -91,6 +92,18 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `swap-bed-fight-1v3` | Swap Bed fight 1v3 | 1v3 ; groupe `swap-bed-fight` (PR #86) | RagoBedwars | One alone against three who take turns on the map: every 20 seconds the next one takes over where the other stood. |
 | `swap-bed-fight-2v2` | Swap Bed fight 2v2 | 2v2 ; groupe `swap-bed-fight` (PR #86) | RagoBedwars | A bed fight 1v1 on the map, two in each team: every 20 seconds your teammate takes over where you stood, with your stuff. |
 | `swap-bed-fight-3v3` | Swap Bed fight 3v3 | 3v3 ; groupe `swap-bed-fight` (PR #86) | RagoBedwars | A bed fight 1v1 on the map, three in each team: every 20 seconds the next one takes over where the other stood. |
+| `handicap-bed-fight-1v1` | Bed fight Handicap 1v1 | 1v1 ; groupe `handicap-bed-fight` (PR #87) | RagoBedwars | Bed fight in rounds: each round you win, you take a handicap (no pickaxe, half the wool...). Win one with 3 handicaps. |
+| `handicap-bed-fight-2v2` | Bed fight Handicap 2v2 | 2v2 ; groupe `handicap-bed-fight` (PR #87) | RagoBedwars | Bed fight Handicap, two against two: each round won costs your team a handicap. |
+| `handicap-draft-bed-fight-1v1` | Bed fight Handicap Draft 1v1 | 1v1 ; groupe `handicap-bed-fight` (PR #87) | RagoBedwars | Bed fight Handicap, but the loser of each round chooses the handicap of the winner. |
+| `eco-rounds-1v1` | Eco Rounds 1v1 | 1v1 ; groupe `eco-rounds` (PR #88) | RagoBedwars | Bed fight in rounds: before each one, buy with your bank. Survive and keep what you did not use. First to 4 rounds. |
+| `eco-rounds-2v2` | Eco Rounds 2v2 | 2v2 ; groupe `eco-rounds` (PR #88) | RagoBedwars | Eco Rounds, two against two: buy for the rush or save for the next round. |
+| `eco-fixed-budget-1v1` | Eco Rounds Fixed Budget 1v1 | 1v1 ; groupe `eco-rounds` (PR #88) | RagoBedwars | Eco Rounds with the same budget for both at each round: only what you buy counts. |
+| `rising-void-1v1` | Rising Void 1v1 | 1v1 ; groupe `rising-void` (PR #89) | RagoBedwars | One life on an island: the void rises a block at a time. Climb with your wool, take the supply chests. Last one wins. |
+| `rising-void-2v2` | Rising Void 2v2 | 2v2 ; groupe `rising-void` (PR #89) | RagoBedwars | Rising Void, two against two: the last team above the void wins. |
+| `rising-void-1v1v1v1` | Rising Void 1v1v1v1 | 1v1v1v1 ; groupe `rising-void` (PR #89) | RagoBedwars | Rising Void, four players, each for themselves: the last one above the void wins. |
+| `emerald-rush-1v1` | Emerald Rush+ 1v1 | 1v1 ; groupe `emerald-rush` (PR #90) | RagoBedwars | Bring emeralds back to your base for lives; lives pay the shop. Defend your emerald block as a bed. |
+| `emerald-rush-2v2` | Emerald Rush+ 2v2 | 2v2 ; groupe `emerald-rush` (PR #90) | RagoBedwars | Emerald Rush+, two against two: the lives are the team's. |
+| `emerald-rush-3v3` | Emerald Rush+ 3v3 | 3v3 ; groupe `emerald-rush` (PR #90) | RagoBedwars | Emerald Rush+, three against three: rotate, defend, rush. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `top-bridge-1v1` | Top Bridge 1v1 | 1v1 ; groupe `top-bridge` | RagoBedwars | On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, the first to 5 points wins. |
 | `top-bridge-2v2` | Top Bridge 2v2 | 2v2 ; groupe `top-bridge` | RagoBedwars | Top Bridge, two against two: the first team to 5 points. |

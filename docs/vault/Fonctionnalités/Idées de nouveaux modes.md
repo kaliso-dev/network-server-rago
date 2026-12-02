@@ -81,7 +81,7 @@ Conseil : commencer par 1, 2 et 3 (cartes et kits déjà là).
 - **Rush Defense** : « si c'est bien fait c'est excellent » : un RagoBot comme un vrai joueur (jump boost, invisibilité, block-in, il frappe, fireball, TNT).
 - **Mid Control** : lui rappelle l'Emerald Rush de Minemen : s'en inspirer et faire mieux, plus Bedwars, plus game sense, plus de block placement. Abel en a donné les règles le 2/12 (voir « Emerald Rush+ » plus bas).
 
-## Versions affinées (proposées à Abel le 2/12, rien n'est codé)
+## Versions affinées (proposées à Abel le 2/12 ; toutes codées le 2/12 sur « code tout » d'Abel, voir « Les cinq modes codés » plus bas)
 Aucune valeur de knockback n'est changée : le KB mesuré du serveur reste partout.
 
 **Bed Fight Economy, refait : « Eco Rounds »** (1v1, 2v2)
@@ -120,7 +120,7 @@ Aucune valeur de knockback n'est changée : le KB mesuré du serveur reste parto
   - Shop de la base payé en vies : blocs, pioche, épée, armure, pearl, fireball, TNT, jump boost, et améliorations d'équipe (Sharpness, Protection, piège sur le bloc). Acheter rend plus fort mais plus fragile.
   - Vies partagées par l'équipe en 2v2 et 3v3. Overtime (vers 10 min) : plus d'achats, un bloc cassé coûte 2 vies.
 - Entraîne : rotations, défendre et casser une défense RBW, block placement, gestion du risque.
-- Vies de départ, vies par émeraude, prix, temps : à régler en jeu avec Abel, **À VÉRIFIER**. Rien n'est codé.
+- Vies de départ, vies par émeraude, prix, temps : à régler en jeu avec Abel, **À VÉRIFIER**. Codé le 2/12 (PR #90), voir plus bas.
 
 ## Swap Bed Fight (codé le 2/12, PR #86)
 Idée d'Abel : « Une partie de bedfight classique 1v1, sauf que ça swap de joueur toutes les 20 secondes (à déterminer) : comme ça tous les joueurs de la party jouent ».
@@ -131,3 +131,42 @@ Idée d'Abel : « Une partie de bedfight classique 1v1, sauf que ça swap de jou
 - Modes (groupe **Swap Bed fight**, objet montre, dans Duels, 3e objet après Bed fight et Top BedFight) : `swap-bed-fight-1v3` (une équipe de 4 dans le lobby, coupée par le jeu : un seul joueur, tiré au sort hors party, contre les trois autres qui se relaient), `swap-bed-fight-2v2`, `swap-bed-fight-3v3` ; aussi le 2v2 dans **Double**. Carte BedFight, kit du Bed fight (`kit-de: bed-fight-1v1`).
 - « 1v3 » = un joueur seul contre trois qui se relaient : confirmé par Abel le 2/12 (« Oui »). Durée de 20 s : **À VÉRIFIER** en jeu (Abel : « à déterminer »).
 - PR #86 (`claude/swap-bed-fight`, au-dessus de la PR #84), commit `a9ce673` ; tests ajoutés (`SwapBedFightGameTest`, réglages, menus, site) ; CI verte sur `2c6a773` (14/14). Installé sur le serveur de test le 2/12 à 9h43, personne connecté ([[Serveur de test]]) ; pas encore joué : **À VÉRIFIER** en jeu (le swap, la caméra sur le coéquipier).
+
+## Les cinq modes codés (2/12, « code tout » d'Abel)
+Une PR par mode, chacune au-dessus de la précédente : #87 → #88 → #89 → #90 → #91 (au-dessus de #86, Swap Bed Fight). Aucune valeur de knockback changée, Java 8. Tous les chiffres sont dans le `config.yml` de rago-bedwars et restent **À VÉRIFIER** en jeu avec Abel. Installation sur le serveur de test : **À VÉRIFIER** (voir [[Journal]]).
+
+**Bed Fight Handicap** (PR #87, CI verte 14/14 sur `f44a144`)
+- Bed Fight en manches sur la même copie de la carte BedFight (mort subite à 3:00, pas de gagnant à 5:00, 12 manches au plus ; carte remise à zéro entre deux manches).
+- Chaque manche gagnée donne un handicap à son gagnant, gardé jusqu'au bout : pas de plastron, moitié de la laine, pas de pioche, pas de hache, pas de cisailles, réapparition lente (6 s), défense du lit plus fine (la couche extérieure enlevée). Une manche gagnée avec 3 handicaps gagne la partie.
+- Le gagnant choisit dans un menu (10 s, sinon au hasard) ; en **Draft**, c'est le perdant qui choisit.
+- Modes `handicap-bed-fight-1v1`, `handicap-bed-fight-2v2`, `handicap-draft-bed-fight-1v1` (groupe « Bed fight Handicap », icône obsidienne : le site n'a pas la texture de l'enclume), dans Duels ; le 2v2 aussi dans Double. Réglages `handicap-bed-fight:`.
+- Pas fait : 3 cœurs de moins et la variante Coach (handicaps selon l'écart d'ELO) de la version affinée.
+
+**Eco Rounds** (PR #88, CI verte 14/14 sur `f3052dd`)
+- Bed Fight en manches avec le kit de Bed Wars ; mort subite à 1:30, premier à 4 manches. Avant chaque manche, 10 s de shop (le shop d'un premier rush RBW à ses prix).
+- Banque de chaque joueur (fer, or, émeraudes) : 32 fer 4 or au départ ; après chaque manche 24 fer 3 or, plus 8 fer 1 or au gagnant, ou 16 fer 2 or par manche perdue d'affilée (3 au plus) au perdant ; 4 fer par kill, 2 or 1 émeraude par lit. Celui qui survit garde ce qu'il n'a pas utilisé.
+- **Fixed Budget** : le même budget pour tous à chaque manche (64 fer, 8 or, 1 émeraude), rien de gardé.
+- Modes `eco-rounds-1v1`, `eco-rounds-2v2`, `eco-fixed-budget-1v1` (groupe « Eco Rounds », lingot d'or), Duels ; le 2v2 aussi dans Double. Réglages `eco-rounds:`.
+- Pas fait : la variante **Rush Eco** (une forge sur chaque île), il faut des forges sur la carte Bed Fight.
+
+**Rising Void** (PR #89 ; CI : **À VÉRIFIER**, le 1er passage a échoué sur les lignes attendues du log, corrigé par `fe1389c` et `f357eae`)
+- Nouvelle carte faite par le plugin au premier passage (comme les cartes CTF) : `RisingVoid`, une île ronde de 12 blocs au-dessus du vide, un spawn par couleur. Pas de lit, pas de générateur, pas de shop.
+- Une vie. 30 s de calme, puis le vide monte d'un bloc toutes les 8 s ; la couche suivante passe en verre rouge 3 s avant.
+- Kit : épée en bois, cisailles, armure en cuir, 32 laines ; +16 toutes les 10 s, 64 au plus. Toutes les 30 s un coffre sur une plateforme au-dessus du joueur le plus haut (pearl, fireball ou potion de Jump, et 16 laines). Toutes les 15 s, un point au joueur le plus haut ; dernier debout, sinon le plus de points à 6:00.
+- Modes `rising-void-1v1`, `rising-void-2v2`, `rising-void-1v1v1v1` (groupe « Rising Void », œil de l'Ender), Duels ; le 2v2 aussi dans Double. Réglages `rising-void:`.
+- Pas fait : la party jusqu'à 8 (une partie privée joue le 2v2 ou le 1v1v1v1).
+
+**Emerald Rush+** (PR #90 ; CI : **À VÉRIFIER**)
+- Sur les 20 cartes RBW, 1v1, 2v2, 3v3. Vies partagées par l'équipe (5 au départ). Le lit devient un **bloc d'émeraude** : cassé, -1 vie (2 en overtime), il revient nu 20 s plus tard.
+- Émeraudes du milieu (une toutes les 10 s) et des îles à diamant (toutes les 20 s) ; rapportées à 3,5 blocs du bloc d'émeraude : 2 émeraudes = 1 vie. Une mort coûte une vie, le tueur prend les émeraudes. Porteur visible de loin (étincelles vertes).
+- Shop de l'île payé en vies (laine, end stone, bois, verre, épées, armure, pioche, pearl, fireball, TNT, potion de Jump ; 1 ou 2 vies). Équipe sans vie : sa prochaine mort est finale. Overtime à 10:00 (shop fermé), fin à 15:00 (le plus de vies gagne).
+- Modes `emerald-rush-1v1`, `emerald-rush-2v2`, `emerald-rush-3v3` (groupe « Emerald Rush+ », émeraude), Duels ; le 2v2 aussi dans Double. Réglages `emerald-rush:`.
+- Pas fait : les améliorations d'équipe payées en vies (Sharpness, Protection, piège sur le bloc) ; le nom du porteur en vert (des étincelles vertes à la place).
+
+**Rush Defense** (PR #91 ; CI : **À VÉRIFIER**)
+- Practice seul contre RagoBot (`rush-defense-solo`, dans Practice, icône end stone, juste avant Block Method 1v1 ; RagoBot vient seul, `ragobot.seul.modes`). Sur une île RBW (les 20 cartes). Pas de stats, pas de replay.
+- 30 s et un budget de blocs (laine 32, bois 16, end stone 24, verre 8) pour défendre le lit, avec cisailles, pioche et hache en bois. Puis des vagues : RagoBot part d'une plateforme que le jeu construit après le bord de l'île (10 blocs de vide), dans une cage de verre jusqu'à la vague. Il fait son pont vers le lit, frappe le joueur qui s'approche (6 blocs), et creuse la défense à la vitesse de ses outils (règle de Minecraft 1.8).
+- Une technique de plus à chaque vague : 1 pont, 2 invisible (empreintes, armure cachée), 3 Jump Boost II, 4 block-in sur le lit, 5 fireballs, 6 TNT sur la défense ; à partir de 7, deux au hasard et Speed. Son épée, son armure et ses outils montent aux vagues 3 et 5.
+- Sa mort, ou 90 s sans casser le lit, = vague tenue : 10 s de pause, blocs rechargés. Lit cassé = fin ; score = vagues tenues. Réglages `rush-defense:`.
+- Écarts avec la version affinée : solo seulement (pas de duo) ; un seul RagoBot (pas deux par deux côtés à partir de la vague 5) ; pas de classement ; pas d'animation de fissure quand il creuse (sons et particules) ; la TNT peut le blesser. **À VÉRIFIER** en jeu : comment il joue (pont vers le lit, block-in, TNT).
+- Nouveau pour RagoBot : `LobbyService.botGoal` (un jeu l'envoie vers un point, ici le lit, tant que le joueur est loin) ; voir [[RagoBot]].
