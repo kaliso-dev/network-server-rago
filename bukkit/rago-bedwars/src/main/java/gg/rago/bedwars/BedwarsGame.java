@@ -1580,7 +1580,7 @@ class BedwarsGame {
         }
     }
 
-    private void respawnLater(final Player victim, final Gamer gamer) {
+    void respawnLater(final Player victim, final Gamer gamer) {
         respawnLater(victim, gamer, respawnSeconds(gamer), ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!", false);
     }
 
@@ -1857,10 +1857,17 @@ class BedwarsGame {
 
     // --- End ------------------------------------------------------------------------------------
 
+    /** True if the end of the game counts in the stats (a win, a loss, a draw); false: a practice. */
+    boolean recordsResult() {
+        return true;
+    }
+
     void end(Team winner) {
         phase = Phase.ENDED;
         stopTasks();
-        if (winner != null) {
+        if (!recordsResult()) {
+            // a practice (Rush Defense): no game in the stats
+        } else if (winner != null) {
             List<UUID> winners = new ArrayList<>(winner.members);
             List<UUID> losers = new ArrayList<>();
             for (Team team : teams) {

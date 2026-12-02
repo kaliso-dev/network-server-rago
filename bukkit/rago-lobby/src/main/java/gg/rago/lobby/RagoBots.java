@@ -64,6 +64,8 @@ final class RagoBots implements Listener {
         final long since = System.currentTimeMillis();
         /** It was in a game (the one of the player alone it came for). */
         boolean played;
+        /** Where a game sends it while the player it fights is far (Rush Defense: the bed), or null. */
+        Location goal;
 
         Bot(BotBody body, BotBrain brain, UUID owner) {
             this.body = body;
@@ -237,7 +239,26 @@ final class RagoBots implements Listener {
         Player target = target(player);
         String game = state.gameOf(player.getUniqueId());
         boolean edit = BotSettings.EDIT_MODES.contains(game);
+        Location goal = bot.goal;
+        if (goal != null && (game == null || !goal.getWorld().equals(player.getWorld()))) {
+            // back in the lobby, or in another game: the player again
+            bot.goal = null;
+            goal = null;
+        }
+        // Rush Defense: to its goal (the bed) unless the player comes near; then it fights them
+        boolean rushing = goal != null && (target == null
+                || target.getLocation().distanceSquared(player.getLocation()) > GOAL_FIGHT * GOAL_FIGHT);
+        if (rushing) {
+            target = null;
+        }
         BotBrain.Sight sight = sight(player, body, knocked, target, edit);
+        if (rushing) {
+            sight.fighting = true;
+            sight.tx = goal.getX();
+            sight.ty = goal.getY();
+            sight.tz = goal.getZ();
+            sight.targetOnGround = true;
+        }
         sight.edit = edit;
         // Block Method 1v1 (a player alone against it): a Bed Fight, its bridge to the other
         sight.bridge = game != null && settings.solo(game);
@@ -255,6 +276,20 @@ final class RagoBots implements Listener {
             }
         }
         body.move(controls);
+    }
+
+    /** A RagoBot sent towards its goal fights the player it would fight once they are this near, in blocks. */
+    static final double GOAL_FIGHT = 6.0;
+
+    /**
+     * A game sends this RagoBot towards a point (the bed of Rush Defense) while the player it fights
+     * is farther than {@link #GOAL_FIGHT}; null: the player again. Forgotten in the lobby.
+     */
+    void goal(UUID id, Location goal) {
+        Bot bot = bots.get(id);
+        if (bot != null) {
+            bot.goal = goal == null ? null : goal.clone();
+        }
     }
 
     /**

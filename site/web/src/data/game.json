@@ -42,7 +42,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 14,
+      "modes": 15,
       "also": []
     },
     {
@@ -2294,6 +2294,23 @@
       "description": "Bridge 16, 32 or 64 blocks against the clock, with any technique: straight or diagonal, flat or uphill, or with a turn. A record for each course.",
       "plugins": [
         "practice"
+      ]
+    },
+    {
+      "id": "rush-defense-solo",
+      "name": "Rush Defense",
+      "colour": "#55FF55",
+      "icon": "ENDER_STONE",
+      "category": "entrainement",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Defend your bed on a Ranked Bed Wars island: RagoBot rushes it in waves, a trick more each wave. Score: the waves held.",
+      "plugins": [
+        "bedwars"
       ]
     },
     {

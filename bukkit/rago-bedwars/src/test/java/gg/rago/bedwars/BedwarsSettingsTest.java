@@ -85,7 +85,7 @@ class BedwarsSettingsTest {
                 "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
                 "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1",
-                "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "block-method-1v1",
+                "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
@@ -266,6 +266,11 @@ class BedwarsSettingsTest {
         assertEquals(5, rush.startLives, "Emerald Rush+: 5 lives a team to start (to set with Abel)");
         assertEquals(BedwarsSettings.EmeraldRushRules.DEFAULT_SHOP, rush.shop);
         assertEquals(600, rush.overtime, "overtime at 10 minutes (the vault, 2/12)");
+        assertEquals(BedwarsSettings.Kind.RUSH_DEFENSE, settings.kind("rush-defense-solo"));
+        assertEquals(settings.mapsOf("ranked-2v2"), settings.mapsOf("rush-defense-solo"), "Rush Defense: the islands of Ranked Bed Wars");
+        BedwarsSettings.RushDefenseRules defense = settings.rushDefense();
+        assertEquals(30, defense.build, "Rush Defense: 30 seconds to defend the bed (the vault, 2/12)");
+        assertEquals(BedwarsSettings.RushDefenseRules.DEFAULT_BLOCKS, defense.blocks);
         assertEquals(BedwarsSettings.Kind.BLOCK_METHOD, settings.kind("block-method-1v1"));
         assertEquals(Arrays.asList("GodMethod1", "GodMethod2", "MapV2", "MinemenBedFight"), settings.mapsOf("block-method-1v1"),
                 "the four maps of the owner (28/11), the player chooses among them");

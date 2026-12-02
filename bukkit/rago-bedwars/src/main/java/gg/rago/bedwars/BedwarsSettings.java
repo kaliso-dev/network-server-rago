@@ -421,6 +421,12 @@ final class BedwarsSettings {
          */
         EMERALD_RUSH("emerald-rush"),
         /**
+         * Rush Defense (Abel, 2/12): a practice alone on an island of Ranked Bed Wars; a budget of
+         * blocks to defend the bed, then waves of a RagoBot that rushes it, a technique more each wave
+         * (rush-defense:); the score is the waves held.
+         */
+        RUSH_DEFENSE("rush-defense"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -567,6 +573,8 @@ final class BedwarsSettings {
     private RisingVoidRules risingVoid = RisingVoidRules.DEFAULT;
     /** emerald-rush: see {@link EmeraldRushRules}. */
     private EmeraldRushRules emeraldRush = EmeraldRushRules.DEFAULT;
+    /** rush-defense: see {@link RushDefenseRules}. */
+    private RushDefenseRules rushDefense = RushDefenseRules.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -709,6 +717,7 @@ final class BedwarsSettings {
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
         settings.emeraldRush = emeraldRush(config);
+        settings.rushDefense = rushDefense(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -1087,6 +1096,68 @@ final class BedwarsSettings {
                 bounded(config, at + ".retour-bloc-secondes", base.blockBack, 5, 300), overtime,
                 bounded(config, at + ".fin-secondes", base.end, overtime, 7200),
                 bounded(config, at + ".laine-depart", base.startWool, 0, 64), shop);
+    }
+
+    /** rush-defense: the settings of Rush Defense, times in seconds. */
+    static final class RushDefenseRules {
+        /** The blocks of the defender, refilled between the waves: ids of the shop, and how many. */
+        static final Map<String, Integer> DEFAULT_BLOCKS;
+
+        static {
+            Map<String, Integer> blocks = new LinkedHashMap<>();
+            blocks.put("wool", 32);
+            blocks.put("plank", 16);
+            blocks.put("end_stone", 24);
+            blocks.put("glass", 8);
+            DEFAULT_BLOCKS = Collections.unmodifiableMap(blocks);
+        }
+
+        static final RushDefenseRules DEFAULT = new RushDefenseRules(30, 90, 10, 10, 6, DEFAULT_BLOCKS);
+
+        /** The time to defend the bed before the first wave. */
+        final int build;
+        /** A wave the RagoBot has not won by then is held. */
+        final int wave;
+        /** The pause between two waves (the blocks refilled), the RagoBot back on its platform. */
+        final int pause;
+        /** The void between the edge of the island and the platform of the RagoBot, in blocks: its bridge. */
+        final int gap;
+        /** With the fireballs, the RagoBot throws one at most this often. */
+        final int fireball;
+        /** The blocks of the defender: ids of the shop and how many, in this order. */
+        final Map<String, Integer> blocks;
+
+        RushDefenseRules(int build, int wave, int pause, int gap, int fireball, Map<String, Integer> blocks) {
+            this.build = build;
+            this.wave = wave;
+            this.pause = pause;
+            this.gap = gap;
+            this.fireball = fireball;
+            this.blocks = blocks;
+        }
+    }
+
+    /** rush-defense: see {@link RushDefenseRules} ({@link RushDefenseRules#DEFAULT} for each one missing). */
+    static RushDefenseRules rushDefense(ConfigurationSection config) {
+        RushDefenseRules base = RushDefenseRules.DEFAULT;
+        String at = "rush-defense";
+        Map<String, Integer> blocks = base.blocks;
+        ConfigurationSection budget = config.getConfigurationSection(at + ".blocs");
+        if (budget != null) {
+            Map<String, Integer> read = new LinkedHashMap<>();
+            for (String id : budget.getKeys(false)) {
+                read.put(id, bounded(budget, id, 16, 1, 64));
+            }
+            if (read.isEmpty()) {
+                throw new IllegalArgumentException(at + ".blocs: at least one block");
+            }
+            blocks = Collections.unmodifiableMap(read);
+        }
+        return new RushDefenseRules(bounded(config, at + ".defense-secondes", base.build, 5, 300),
+                bounded(config, at + ".vague-secondes", base.wave, 20, 600),
+                bounded(config, at + ".pause-secondes", base.pause, 3, 120),
+                bounded(config, at + ".vide-blocs", base.gap, 2, 40),
+                bounded(config, at + ".fireball-secondes", base.fireball, 2, 60), blocks);
     }
 
     /** Coins of the config: [iron, gold, emeralds], from 0 to 999 each; the default when missing. */
@@ -1563,6 +1634,10 @@ final class BedwarsSettings {
 
     EmeraldRushRules emeraldRush() {
         return emeraldRush;
+    }
+
+    RushDefenseRules rushDefense() {
+        return rushDefense;
     }
 
     /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */

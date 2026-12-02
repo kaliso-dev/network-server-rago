@@ -49,9 +49,10 @@ final class BotSettings {
     static final int MAX_BOTS = 50;
     /**
      * The modes a player alone plays against a RagoBot that comes by itself (the owner's ask of
-     * 28/11: Block Method 1v1, against a RagoBot much weaker than the one of the parties).
+     * 28/11: Block Method 1v1, against a RagoBot much weaker than the one of the parties; Abel, 2/12:
+     * Rush Defense, where it rushes the player's bed in waves).
      */
-    static final List<String> DEFAULT_SOLO_MODES = Collections.unmodifiableList(Arrays.asList("block-method-1v1"));
+    static final List<String> DEFAULT_SOLO_MODES = Collections.unmodifiableList(Arrays.asList("block-method-1v1", "rush-defense-solo"));
 
     /** False: /p invite RagoBot finds nobody. */
     final boolean enabled;
@@ -147,8 +148,8 @@ final class BotSettings {
         for (String id : soloListed) {
             GameMode mode = byId.get(id);
             if (mode == null) {
-                if (solo == null) {
-                    // the bundled mode, in a config without it
+                if (soloListed == DEFAULT_SOLO_MODES) {
+                    // the bundled modes, in a config without them
                     continue;
                 }
                 throw new IllegalArgumentException("ragobot.seul.modes: no mode " + id + " in modes");

@@ -1733,6 +1733,13 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public void botGoal(UUID bot, Location goal) {
+        if (bots != null) {
+            bots.goal(bot, goal);
+        }
+    }
+
+    @Override
     public void teamsChanged(List<List<UUID>> teams) {
         for (Map.Entry<UUID, List<UUID>> opponents : opponentsOf(teams).entrySet()) {
             if (state.gameOf(opponents.getKey()) != null) {
