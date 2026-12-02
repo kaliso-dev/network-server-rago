@@ -10,12 +10,13 @@ Le lobby principal de Rago Practice, joué par le plugin **RagoLobby** (`bukkit/
 
 ## Arrivée
 - Au spawn du lobby (monde `lobby`, spawn dans `spawn.yml` du monde, posé par `/lobby setspawn`), en **aventure**, vie et faim pleines. Un titre resté d'un autre serveur est effacé.
+- **Point de retour** (PR #83, 1/12, demande d'Abel) : après une partie (gagnée ou perdue), `/spawn` et `/l`, le joueur revient au point `point-retour:` (`retour` par défaut, `/lobby point retour`) ; seule la connexion au serveur passe par le spawn. Sans ce point, le spawn pour tout. Sur le serveur de test : 0,377 65 25,435 (sur le sol depuis qu'Abel a cassé le bloc de quartz où il se tenait, 1/12 au soir), face au sud, devant la rangée des PNJ.
 - **Accueil** à chaque arrivée : le nom et le slogan « Train. Clutch. Climb. », puis les façons de jouer, une ligne par catégorie, cliquables (`accueil: true`).
 - **Première venue** : deux secondes après, le menu « What do you want to do? » (`premiere-venue:`), quelques choix à un clic de jouer, et le livre « Getting started » ([[Progression et récompenses]]).
 - L'arrivée de chacun s'annonce au lobby ; les rangs payants l'annoncent avec un feu d'artifice (`rago.perk.join`).
 
 ## Règles du lobby
-Pas de dégâts, pas de faim, rien à poser ou casser (sauf en mode build du staff, `/lobby build`) ; ciel clair à midi dans tous les mondes du serveur (chacun garde l'heure de ses réglages, « Time of day ») ; chute dans le vide = retour au spawn (`hauteur-vide`). Les **slimes** sont des tremplins (`slime: {avant: 3.5, haut: 1.3}`, environ 30 blocs loin et 9 de haut). Vitesse du lobby Speed I à III pour PREMIUM et VIP (réglages).
+Pas de dégâts, pas de faim, rien à poser ou casser (sauf en mode build du staff, `/lobby build` ; le coffre du Daily Reward ne se casse jamais, même en mode build, PR #83) ; ciel clair à midi dans tous les mondes du serveur (chacun garde l'heure de ses réglages, « Time of day ») ; chute dans le vide = retour au spawn (`hauteur-vide`). Les **slimes** sont des tremplins (`slime: {avant: 3.5, haut: 1.3}`, environ 30 blocs loin et 9 de haut). Vitesse du lobby Speed I à III pour PREMIUM et VIP (réglages).
 
 ## La barre d'objets
 Dans l'ordre : **boussole** (sélecteur des modes, [[Boussole et menus]]), **livre** (éditeur de kit), une case libre, **gadget** (bâton de téléportation à 20 blocs par défaut ; aussi grappin, pistolet à chauve-souris, mouton explosif, boule disco, plume de saut…), **fireball** (fireball jump, ne blesse personne, une par demi-seconde), une case libre, **colorant rouge** (quitter la file) ou **papier Play again** en 7e case, **émeraude** (boutique) et **tête** (profil, niveau, quêtes). Classe : `HotbarItem`, `LobbyGadgets`.
@@ -29,8 +30,9 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51) : le
 - **Stats** (le profil du joueur au-dessus de la tête, [[Statistiques et classements]]), **Shop** (point `newshop`), **quêtes** (point `newquest`, `point-pnj-quetes:`), **Daily Chest** (point `newdailychest`, `point-coffre-du-jour:`), **sélecteur de leaderboard** (point `newleaderboardselector`).
 - **OUR OTHER PRODUCTS** : PNJ « Rago Client » et « Rago Optimizer » (`type: produit`, points `ragoclient` et `ragooptimizer`, skin de qRago), un clic écrit `rago-optimizer.com` et `discord.gg/ragooptimizer` dans le chat ; derrière eux, les panneaux `rago-client` et `rago-optimizer`.
 - **Personnes** : « [OWNER] qRago » et « [DEV] kaliso_dev » (`type: personne`, points `qrago` et `kalisodev`, skin lu chez Mojang par `skin-joueur:`, pas encore vu en jeu). Les modérateurs jncl et nativ ont été retirés le 22/11.
-- **Salle des remerciements** (point `textremerciement`, `textes:`) : le texte de remerciement en anglais (validé le 22/11 : « Le texte est parfait »), avec qRago et kaliso_dev ; sur les côtés, deux blocs « INFORMATION : » de quatre lignes (23/11, mots « à confirmer »).
+- **Salle des remerciements** (point `textremerciement`, `textes:`) : le texte de remerciement en anglais (validé le 22/11 : « Le texte est parfait »), avec qRago et kaliso_dev ; sur les côtés, deux blocs « INFORMATION : » de quatre lignes (23/11, mots « à confirmer »). Près de la porte, 3 panneaux donnent le crédit du modèle des anges (30/11, voir [[Décor du lobby (v7)]]).
 - **Podiums** et murs de classement (`classements:`), mur des records des entraînements (point `records`, [[Records des entraînements]]).
+- **Décor du monde** (blocs seulement, v9 sur le serveur de test depuis le 30/11 à 19h15, puis nettoyé à la main par Abel et enregistré à 20h03) : [[Décor du lobby (v9)]] (version d'avant : [[Décor du lobby (v8)]]).
 - **Panneaux publicitaires** (`panneaux:`, PR #41) : des images du dossier `plugins/RagoLobby/panneaux/` dessinées sur des murs de cartes (cadres), comme sur Hypixel ; le serveur de test a 46 lignes de `panneaux:`. Testé avec un vrai client 1.8.9 en CI (PR #45).
 - Points prévus sans PNJ relié : `funmod2`, `fpsbenchmark` ([[Plan de sortie publique]]).
 
