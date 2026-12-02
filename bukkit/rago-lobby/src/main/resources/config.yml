@@ -553,11 +553,15 @@ pnj:
     type: stats
     skin: stats
     bloc: IRON_BLOCK
+  # The stats NPC of the podium, moved right of the mode NPCs where Abel stood, on the iron block
+  # he put there (Abel, 2/12): looking the way he looked (regard: point). Its point: /lobby point
+  # profil2.
   profil2:
     nom: "&6&lYour Rago profile"
     type: stats
     skin: stats
     bloc: IRON_BLOCK
+    regard: point
   # The stats NPC of the links wall (Abel, 2/12: "ajoute un PNJ STATS comme le PNJ à côté du
   # podium", in its narrow bay, where he stood): looking the way he looked (regard: point), on the
   # polished andesite he put there. Its point: /lobby point profil3.
@@ -1205,6 +1209,9 @@ panneaux: {}
 #   selecteur the point of a leaderboard selector (pnj:, type: selecteur): the wall has one board,
 #             with the stat each player chose at the selector, on its periode (needed), and no
 #             tableaux. A click on it goes to the next stat on every wall of the selector.
+#   selecteur-podium the point of the podium's own selector (optional, with a podium): the line
+#             "Change Top: Kills" there; a click shows the next stat of the first board on the
+#             podium, lifetime, whatever the player reads on the board.
 # A board of the week says, under the player's place, what its top wins on Monday (semaine:).
 classements:
   top:
@@ -1215,6 +1222,10 @@ classements:
     # The podium: the top 3 of the board, in their skin. Stand on each step and type /lobby point
     # top1 (the first), top2, then top3.
     podium: [top1, top2, top3]
+    # The podium's own selector (Abel, 2/12: the board went right of the mode NPCs): on its point,
+    # "Change Top: Network level"; a click shows the next stat of the board on the podium, lifetime.
+    # Its point: /lobby point podiumselector.
+    selecteur-podium: podiumselector
   leaderboards:
     nom: "&6&lLeaderboards"
     tableaux: [victoires, series, parties]

@@ -581,6 +581,18 @@ final class LobbySettings {
                     }
                 }
                 LobbyNpc wall = LobbyNpc.leaderboards(point, colour(name), stats, podium).withPeriod(period);
+                // the podium's own selector (Abel, 2/12): "Change Top: Kills", away from the wall
+                if (board != null && board.isSet("selecteur-podium")) {
+                    String at = board.getString("selecteur-podium", "").trim();
+                    if (podium.isEmpty()) {
+                        throw new IllegalArgumentException(where + ".selecteur-podium: the wall has no podium");
+                    }
+                    if (!LobbyPoints.validName(at) || !points.add(at)) {
+                        throw new IllegalArgumentException(where + ".selecteur-podium: \"" + at + "\" is an invalid point"
+                                + " name, or a point an NPC already has");
+                    }
+                    wall = wall.withPodiumSelector(at);
+                }
                 npcs.add(chooser == null ? wall : wall.following(chooser));
             }
         }

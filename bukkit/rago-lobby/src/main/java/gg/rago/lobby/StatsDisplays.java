@@ -355,7 +355,10 @@ final class StatsDisplays {
      */
     void addPodium(LobbyNpc wall, List<Location> steps) {
         final List<BoardStat> stats = wall.boards().get(0);
-        final String key = wall.point() + "#0";
+        final String key = podiumKey(wall);
+        if (wall.podiumSelector() != null) {
+            fixed.put(key, StatsPeriod.ALL);
+        }
         for (int i = 0; i < steps.size(); i++) {
             final int place = i;
             final PodiumPlace.Holder holder = viewer -> holder(stats, key, viewer.getUniqueId(), place, System.currentTimeMillis());
@@ -370,6 +373,65 @@ final class StatsDisplays {
             fakes.add(new FakeHologram(step.clone().add(0, LobbyNpcs.ABOVE_HEAD, 0), 2,
                     viewer -> podiumLines(stats, key, viewer.getUniqueId(), place, System.currentTimeMillis()), open));
         }
+    }
+
+    /**
+     * What a podium reads: the wall's first board (what the player reads on it), or, with its own
+     * selector (selecteur-podium:), the stat chosen there, lifetime.
+     */
+    static String podiumKey(LobbyNpc wall) {
+        return wall.point() + (wall.podiumSelector() == null ? "#0" : "#podium");
+    }
+
+    /**
+     * The podium's own selector (Abel, 2/12: "un selector simple avec marqué Change Top: Kills"):
+     * above its point, the stat the podium shows and what a click does; a click shows the next stat
+     * of the wall's first board on the podium (the Elo of each ranked mode in turn), for the one who
+     * clicks.
+     */
+    void addPodiumSelector(LobbyNpc wall, Location base) {
+        final List<BoardStat> stats = wall.boards().get(0);
+        final String key = podiumKey(wall);
+        Location bottom = base.clone().add(0, BOARD_BOTTOM, 0);
+        fakes.add(new FakeHologram(bottom, 2, viewer -> podiumSelectorLines(stats, key, viewer.getUniqueId()),
+                (player, left) -> {
+                    if (cooled(player)) {
+                        nextOnPodium(player.getUniqueId(), stats, key);
+                    }
+                }));
+    }
+
+    /** "Change Top: Kills" (or "Change Top: Elo: Ranked Bedwars 1v1"), then what a click does. */
+    List<String> podiumSelectorLines(List<BoardStat> stats, String key, UUID viewer) {
+        Choice choice = choice(viewer, key);
+        BoardStat stat = stats.get(choice.stat % stats.size());
+        String shown = stat.title();
+        if (stat.choice() == BoardStat.Choice.RANKED_MODE && !ranked.isEmpty()) {
+            shown = "Elo: " + ChatColor.stripColor(ranked.get(choice.option % ranked.size()).name());
+        }
+        return java.util.Arrays.asList(ChatColor.GOLD + "" + ChatColor.BOLD + "Change Top: " + ChatColor.AQUA + ChatColor.BOLD
+                + shown, ChatColor.YELLOW + "Click to change");
+    }
+
+    /** A click on the podium's selector: the next stat of its board, the Elo of each ranked mode in turn. */
+    void nextOnPodium(UUID player, List<BoardStat> stats, String key) {
+        List<int[]> items = selectorItems(stats, ranked.size());
+        if (items.isEmpty()) {
+            return;
+        }
+        Choice choice = choice(player, key);
+        int now = 0;
+        for (int i = 0; i < items.size(); i++) {
+            int[] item = items.get(i);
+            boolean ranks = stats.get(item[0]).choice() == BoardStat.Choice.RANKED_MODE;
+            if (item[0] == choice.stat % stats.size() && (!ranks || item[1] == choice.option % ranked.size())) {
+                now = i;
+                break;
+            }
+        }
+        int[] next = items.get((now + 1) % items.size());
+        choice.stat = next[0];
+        choice.option = next[1];
     }
 
     /** The player at this place (0 for the first) of the board for this viewer, or null. */

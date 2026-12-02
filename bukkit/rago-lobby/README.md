@@ -895,7 +895,11 @@ signature, pas la couleur de tout :
   score (« Gold 245 »). Chaque joueur voit le top de ce qu'il lit sur le tableau : ELO, kills
   ou niveau, la période, le mode classé. Une marche est un point `/lobby point`, ou `"x y z"` (là où
   vont les pieds). Un clic sur une marche ouvre les stats de ce joueur. Celui du mur `top` est sur
-  les points `top1`, `top2` et `top3`. Le skin d'un
+  les points `top1`, `top2` et `top3`.
+  Avec `selecteur-podium: <point>` (Abel, 2/12 ; celui du mur `top` est `podiumselector`), le
+  podium a son propre sélecteur : sur ce point, la ligne « Change Top: Network level » ; un clic
+  passe au classement suivant du premier tableau (l'ELO de chaque mode classé à son tour), et le
+  podium montre ce top-là, à vie, quoi que le joueur lise sur le tableau. Le skin d'un
   joueur est gardé dans ses stats à chaque connexion ; pour un joueur pas revenu depuis, le lobby
   le demande une fois aux serveurs de Mojang (serveur en online-mode ou derrière BungeeCord).
 
