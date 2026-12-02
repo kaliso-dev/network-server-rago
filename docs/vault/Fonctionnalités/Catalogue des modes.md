@@ -88,6 +88,9 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `bed-fight-1v1` | Bed fight 1v1 | 1v1 ; groupe `bed-fight` | RagoBedwars | Two islands face to face, a bed on each: bridge over, break their bed and kill them. You come back while yours stands. |
 | `bed-fight-2v2` | Bed fight 2v2 | 2v2 ; groupe `bed-fight` | RagoBedwars | Bed fight, two against two: break their bed, then the last team standing wins. |
 | `bed-fight-1v2` | Bed fight 1v2 | 1v2 ; groupe `bed-fight` | RagoBedwars | Bed fight, one against two: the player alone, drawn at random, has a better stuff than the two others. |
+| `swap-bed-fight-1v3` | Swap Bed fight 1v3 | 1v3 ; groupe `swap-bed-fight` (PR #86) | RagoBedwars | One alone against three who take turns on the map: every 20 seconds the next one takes over where the other stood. |
+| `swap-bed-fight-2v2` | Swap Bed fight 2v2 | 2v2 ; groupe `swap-bed-fight` (PR #86) | RagoBedwars | A bed fight 1v1 on the map, two in each team: every 20 seconds your teammate takes over where you stood, with your stuff. |
+| `swap-bed-fight-3v3` | Swap Bed fight 3v3 | 3v3 ; groupe `swap-bed-fight` (PR #86) | RagoBedwars | A bed fight 1v1 on the map, three in each team: every 20 seconds the next one takes over where the other stood. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `top-bridge-1v1` | Top Bridge 1v1 | 1v1 ; groupe `top-bridge` | RagoBedwars | On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, the first to 5 points wins. |
 | `top-bridge-2v2` | Top Bridge 2v2 | 2v2 ; groupe `top-bridge` | RagoBedwars | Top Bridge, two against two: the first team to 5 points. |

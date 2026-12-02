@@ -69,4 +69,61 @@ Modes inventés pour Rago (proposés à Abel le 2/12, rien n'est codé). Trois r
 5. **Rush Defense** (practice RBW contre RagoBot) : défendre son lit sur une île RBW pendant que des RagoBots arrivent par vagues de 2 ou 3 côtés (certains invisibles, certains avec fireballs) ; score = vagues tenues. Dépend de RagoBot (pont, blocs).
 6. **Mid Control** (duel 2v2) : deux îles avec lit et une île du milieu ; tenir le milieu donne des émeraudes toutes les 10 s, qui achètent des améliorations rapides ; les lits cassent seuls à 4 min. Entraîne la décision « aller au milieu ou rester défendre ».
 
-Conseil : commencer par 1, 2 et 3 (cartes et kits déjà là). Choix d'Abel : **À VÉRIFIER**.
+Conseil : commencer par 1, 2 et 3 (cartes et kits déjà là).
+
+## Choix d'Abel (2/12)
+- **Swap 1v3 Bedfight** (son idée) : « Premier mod à rajouter » : codé, voir plus bas.
+- **Mode game sense et stratégie type Bedwars** : « vraiment pas mal ».
+- **Bed Fight Economy** : « pas mal mais faudrait revoir » : proposer des variantes, d'autres features, des actions intéressantes, un vrai objectif, une vraie condition de jeu et d'entraînement.
+- **Build & Break** : **non**.
+- **Rising Void** : « très bien », thème bon : à peaufiner, ajouter des possibilités.
+- **Bed Fight Handicap** : « vraiment bien », thème bon : à peaufiner, ajouter des possibilités.
+- **Rush Defense** : « si c'est bien fait c'est excellent » : un RagoBot comme un vrai joueur (jump boost, invisibilité, block-in, il frappe, fireball, TNT).
+- **Mid Control** : lui rappelle l'Emerald Rush de Minemen : s'en inspirer et faire mieux, plus Bedwars, plus game sense, plus de block placement. Les règles de l'Emerald Rush de Minemen n'ont pas été trouvées par recherche web : **À VÉRIFIER** (demander à Abel).
+
+## Versions affinées (proposées à Abel le 2/12, rien n'est codé)
+Aucune valeur de knockback n'est changée : le KB mesuré du serveur reste partout.
+
+**Bed Fight Economy, refait : « Eco Rounds »** (1v1, 2v2)
+- Objectif : premier à 4 manches. Une manche = Bed Fight court : lit cassé puis kill final, ou les deux à 90 s (mort subite : les lits tombent).
+- Avant chaque manche, 10 s d'achats dans un mini-shop aux prix RBW (laine, end stone, bois, épée pierre/fer, armure, pioche, pearl, fireball, TNT). Les pièces : victoire de manche, kills, lit cassé, et un bonus de défaite qui grandit à chaque manche perdue (pour revenir).
+- Ce qu'on garde : celui qui survit à la manche garde ce qu'il n'a pas utilisé. Vraie décision à chaque manche : tout acheter, ou économiser pour la suivante.
+- Variantes : **Rush Eco** (une vraie forge fer/or sur chaque île au rythme RBW, une île du milieu avec diamant ; 5 min : premier rush contre éco) ; **Fixed Budget** (même budget pour les deux à chaque manche : seul le choix des achats compte).
+- Entraîne : les achats du premier rush RBW, quand défendre ou attaquer.
+
+**Rising Void, peaufiné** (1v1, 2v2, party jusqu'à 8)
+- 30 s de calme, puis le vide monte d'un bloc toutes les 8 s ; la couche qui va disparaître clignote en verre rouge 3 s avant.
+- Objectifs en hauteur : toutes les 30 s, un coffre apparaît sur une plateforme plus haute (pearl, fireball, potion de jump boost, laine en plus).
+- Laine limitée : +16 laines toutes les 10 s, pas de stack infini : il faut poser juste.
+- Points : le joueur le plus haut gagne un point toutes les 15 s ; dernier debout ou plus de points à la fin.
+- Entraîne : monter en posant des blocs sous la pression, clutch, combat pendant qu'on construit.
+
+**Bed Fight Handicap, peaufiné** (1v1, 2v2)
+- Chaque manche gagnée donne un handicap à son gagnant ; pour gagner le match, il faut gagner une manche avec 3 handicaps.
+- Handicaps (au choix ou au hasard) : une armure de moins, épée en bois, moitié de laine, pas de pioche, 3 cœurs de moins, défense du lit plus fine, pas de cisailles, réapparition plus longue.
+- Variante **Draft** : c'est le perdant qui choisit le handicap du gagnant (jeu d'esprit).
+- Variante **Coach** : un écart d'ELO donne tout seul des handicaps au plus fort : un pro et un débutant peuvent jouer un vrai match.
+- Entraîne : jouer avec un mauvais stuff, revenir dans une partie perdue.
+
+**Rush Defense, avec un RagoBot réaliste** (solo, duo)
+- 30 s pour défendre son lit sur une île RBW avec un budget de blocs RBW, puis des vagues de RagoBots.
+- Le RagoBot joue comme un vrai joueur, une technique de plus à chaque vague : rush en pont, rush invisible (empreintes de pas, armure cachée), jump boost pour sauter sur la défense, block-in sur le lit pour le casser à l'abri, il frappe le défenseur, fireballs, TNT sur la défense ; à partir de la vague 5, deux bots par deux côtés.
+- Score : vagues tenues ; classement. Recharge des blocs entre les vagues.
+- Travail : RagoBot sait déjà faire des ponts et combattre ; il lui faut l'invisibilité, le jump boost, le block-in, la TNT et les fireballs (le plus gros chantier des cinq).
+
+**Mid Control, une meilleure Emerald Rush** (2v2, 3v3)
+- Deux îles avec lit, une île du milieu avec un générateur d'émeraudes qui ne produit que si une seule équipe est dessus (zone de capture).
+- Les émeraudes s'achètent au shop du milieu : pearl, fireball, TNT, jump boost, invisibilité 10 s, épée en diamant.
+- Le milieu se casse en partie : on le défend en posant des blocs ; ponts à construire jusqu'au milieu.
+- Victoire : lit + kill final, ou premier à 30 émeraudes gagnées. Vraie décision : tenir le milieu ou rusher le lit.
+- Les règles exactes de l'Emerald Rush de Minemen sont inconnues : **À VÉRIFIER** avec Abel avant de coder (pour faire mieux sans copier).
+
+## Swap Bed Fight (codé le 2/12, PR #86)
+Idée d'Abel : « Une partie de bedfight classique 1v1, sauf que ça swap de joueur toutes les 20 secondes (à déterminer) : comme ça tous les joueurs de la party jouent ».
+- Un seul joueur de chaque équipe sur la carte ; les autres sont spectateurs et voient par ses yeux.
+- Toutes les **20 s** (`swap-bed-fight.secondes-tour` dans le `config.yml` de rago-bedwars, de 5 à 120), le suivant de chaque équipe prend la relève **à l'endroit exact** du précédent, avec ses objets (rangés selon sa propre hotbar), son armure, sa vie, sa faim, ses effets et sa vitesse. Décompte 3-2-1, barre d'XP = secondes avant le swap, sidebar « Swap in » et « On the map ».
+- Swap pendant que le joueur est mort : le suivant réapparaît à sa place. Le joueur sur la carte qui part (déconnexion, /spawn) : le suivant prend la relève tout de suite.
+- **Chaque équipe joue comme un seul joueur** d'un Bed Fight classique : elle revient tant que son lit tient ; lit cassé, une mort et toute l'équipe est éliminée (choix fait pour coller à « bedfight classique 1v1 ») : **À VÉRIFIER** avec Abel.
+- Modes (groupe **Swap Bed fight**, objet montre, dans Duels, 3e objet après Bed fight et Top BedFight) : `swap-bed-fight-1v3` (une équipe de 4 dans le lobby, coupée par le jeu : un seul joueur, tiré au sort hors party, contre les trois autres qui se relaient), `swap-bed-fight-2v2`, `swap-bed-fight-3v3` ; aussi le 2v2 dans **Double**. Carte BedFight, kit du Bed fight (`kit-de: bed-fight-1v1`).
+- Sens de « 1v3 » pour Abel et durée de 20 s : **À VÉRIFIER** (question posée à Abel le 2/12, pas de réponse).
+- PR #86 (`claude/swap-bed-fight`, au-dessus de la PR #84), commit `a9ce673` ; tests ajoutés (`SwapBedFightGameTest`, réglages, menus) ; build local vert. CI et installation : voir [[Serveur de test]].
