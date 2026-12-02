@@ -55,6 +55,10 @@ modes:
   eco-rounds-1v1: [BedFight]
   eco-rounds-2v2: [BedFight]
   eco-fixed-budget-1v1: [BedFight]
+  # Rising Void (Abel, 2/12): its own island, made by the plugin the first time it is played
+  rising-void-1v1: [RisingVoid]
+  rising-void-2v2: [RisingVoid]
+  rising-void-1v1v1v1: [RisingVoid]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
@@ -167,6 +171,10 @@ modes:
 #              with the player's bank, filled by the rounds, kills, beds and rounds lost; who
 #              survives a round keeps what they did not use
 #   eco-fixed-budget  the same, with the same budget for everyone at each round, nothing kept
+#   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
+#              one layer at a time (rising-void: below), the players climb with their wool, given
+#              a little at a time; supply chests higher and higher; a point to the highest player
+#              now and then; the last team standing wins, or the most points at the end
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -277,6 +285,9 @@ jeux:
   eco-rounds-1v1: eco-rounds
   eco-rounds-2v2: eco-rounds
   eco-fixed-budget-1v1: eco-fixed-budget
+  rising-void-1v1: rising-void
+  rising-void-2v2: rising-void
+  rising-void-1v1v1v1: rising-void
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
@@ -430,6 +441,25 @@ eco-rounds:
   budget-fixe: [64, 8, 1]
   boutique: [wool, end_stone, plank, stone_sword, iron_sword, chainmail, iron_boots, diamond_boots, pickaxe,
     ender_pearl, fireball, tnt]
+
+# Rising Void (Abel, 2/12), in seconds: a calm at the start (calme-secondes, 0 to 300), then the
+# void rises one block every montee-secondes (2 to 60); the layer it eats next turns to red glass
+# alerte-secondes before (0: no warning). A supply chest every coffre-secondes (an ender pearl, a
+# fireball or a Jump potion, and wool), above the highest player. Wool: laine-depart at the start,
+# laine-donnee more every laine-secondes, laine-max at most in the inventory. A point to the
+# highest player every point-secondes; at duree-secondes (60 to 3600), the most points win. To set
+# in game with Abel.
+rising-void:
+  calme-secondes: 30
+  montee-secondes: 8
+  alerte-secondes: 3
+  coffre-secondes: 30
+  laine-secondes: 10
+  laine-donnee: 16
+  laine-depart: 32
+  laine-max: 64
+  point-secondes: 15
+  duree-secondes: 360
 
 # The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
 # each round so that each plays with each of the three others in turn. manches-top-bridge: the

@@ -83,7 +83,8 @@ class BedwarsSettingsTest {
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
                 "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
-                "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1", "block-method-1v1",
+                "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1",
+                "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "block-method-1v1",
                 "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
@@ -248,6 +249,14 @@ class BedwarsSettingsTest {
         assertEquals(10, eco.buySeconds, "10 seconds in the shop");
         assertEquals(Arrays.asList(32, 4, 0), Arrays.asList(eco.start[0], eco.start[1], eco.start[2]));
         assertEquals(BedwarsSettings.EcoRules.DEFAULT_SHOP, eco.shop);
+        for (String rising : Arrays.asList("rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1")) {
+            assertEquals(BedwarsSettings.Kind.RISING_VOID, settings.kind(rising), rising);
+            assertEquals(Collections.singletonList(RisingVoidMap.WORLD), settings.mapsOf(rising), rising + ": its own island");
+        }
+        BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
+        assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
+        assertEquals(8, rising.rise, "then a layer every 8 seconds");
+        assertEquals(64, rising.woolMax, "64 wool at most");
         assertEquals(BedwarsSettings.Kind.BLOCK_METHOD, settings.kind("block-method-1v1"));
         assertEquals(Arrays.asList("GodMethod1", "GodMethod2", "MapV2", "MinemenBedFight"), settings.mapsOf("block-method-1v1"),
                 "the four maps of the owner (28/11), the player chooses among them");

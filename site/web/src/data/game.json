@@ -84,9 +84,9 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 33,
+      "modes": 36,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 12,
+      "modes": 13,
       "also": [
         "ranked-2v2",
         "skyrise-2v2",
@@ -210,6 +210,7 @@
         "swap-bed-fight-2v2",
         "handicap-bed-fight-2v2",
         "eco-rounds-2v2",
+        "rising-void-2v2",
         "top-bridge-2v2",
         "block-fight-2v2"
       ]
@@ -316,6 +317,16 @@
         "eco-rounds-1v1",
         "eco-rounds-2v2",
         "eco-fixed-budget-1v1"
+      ]
+    },
+    {
+      "id": "rising-void",
+      "name": "Rising Void",
+      "description": "One life while the void rises: climb with your wool, the last one above it wins.",
+      "modes": [
+        "rising-void-1v1",
+        "rising-void-2v2",
+        "rising-void-1v1v1v1"
       ]
     },
     {
@@ -978,6 +989,57 @@
       "event": false,
       "sizeOf": null,
       "description": "Eco Rounds with the same budget for both at each round: only what you buy counts.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rising-void-1v1",
+      "name": "Rising Void 1v1",
+      "colour": "#55FF55",
+      "icon": "EYE_OF_ENDER",
+      "category": "duels",
+      "group": "rising-void",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One life on an island: the void rises a block at a time. Climb with your wool, take the supply chests. Last one wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rising-void-2v2",
+      "name": "Rising Void 2v2",
+      "colour": "#55FF55",
+      "icon": "EYE_OF_ENDER",
+      "category": "duels",
+      "group": "rising-void",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rising Void, two against two: the last team above the void wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rising-void-1v1v1v1",
+      "name": "Rising Void 1v1v1v1",
+      "colour": "#55FF55",
+      "icon": "EYE_OF_ENDER",
+      "category": "duels",
+      "group": "rising-void",
+      "format": "1v1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rising Void, four players, each for themselves: the last one above the void wins.",
       "plugins": [
         "bedwars"
       ]

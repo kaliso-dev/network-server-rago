@@ -82,6 +82,14 @@ final class MapStore {
     }
 
     /**
+     * True for a map made for its own modes, with no bed (Capture the Flag, Rising Void): only the
+     * modes that name it play on it, never a game of Bed Wars.
+     */
+    static boolean ownModesOnly(String world) {
+        return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world);
+    }
+
+    /**
      * Among these maps, those of these names (in their order; empty: all of them but the maps of
      * Capture the Flag) that a game of this many teams can be played on (see {@link #choose}). The
      * demo map stands in when none of them can.
@@ -91,7 +99,7 @@ final class MapStore {
             // every map, but those of Capture the Flag (no bed): only the modes that name them play them
             List<BedwarsMap> every = new ArrayList<>();
             for (BedwarsMap map : maps) {
-                if (!CtfMaps.isCtfMap(map.world())) {
+                if (!ownModesOnly(map.world())) {
                     every.add(map);
                 }
             }
@@ -139,7 +147,7 @@ final class MapStore {
         List<BedwarsMap> real = new ArrayList<>();
         List<BedwarsMap> bedWars = new ArrayList<>();
         for (BedwarsMap map : playable) {
-            if (CtfMaps.isCtfMap(map.world())) {
+            if (ownModesOnly(map.world())) {
                 continue;
             }
             bedWars.add(map);
