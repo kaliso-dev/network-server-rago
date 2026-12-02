@@ -64,6 +64,19 @@ class ProductNpcTest {
     }
 
     @Test
+    void theStatsNpcOfTheLinksWall() throws Exception {
+        // Abel, 2/12: "ajoute un PNJ STATS comme le PNJ à côté du podium", in the narrow bay of the links wall,
+        // looking the way he looked, on the polished andesite he put there
+        LobbySettings settings = LobbySettings.load(LobbySettingsTest.bundledConfig());
+        LobbyNpc stats = settings.npc("profil3");
+        LobbyNpc podium = settings.npc("profil2");
+        assertEquals(LobbyNpc.Kind.STATS, stats.kind(), "it opens the stats of the player, as the one by the podium");
+        assertEquals(podium.name(), stats.name());
+        assertTrue(settings.facesItsPoint("profil3"), "it looks the way Abel looked");
+        assertSame(Pedestal.ANDESITE, settings.pedestal("profil3"), "on polished andesite, not iron");
+    }
+
+    @Test
     void aProductKeepsItsLinksThroughItsSkinAndItsLine() throws Exception {
         YamlConfiguration yaml = LobbySettingsTest.bundledConfig();
         yaml.set("pnj.ragoclient.sous-titre", "&7Click for the links");

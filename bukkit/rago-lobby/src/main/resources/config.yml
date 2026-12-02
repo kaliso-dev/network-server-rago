@@ -558,6 +558,14 @@ pnj:
     type: stats
     skin: stats
     bloc: IRON_BLOCK
+  # The stats NPC of the links wall (Abel, 2/12: "ajoute un PNJ STATS comme le PNJ à côté du
+  # podium", in its narrow bay, where he stood): looking the way he looked (regard: point), on the
+  # polished andesite he put there. Its point: /lobby point profil3.
+  profil3:
+    nom: "&6&lYour Rago profile"
+    type: stats
+    skin: stats
+    regard: point
   # The leaderboard selector (type: selecteur): a click opens the menu of its stats, and the one
   # chosen shows at once on the three walls that follow it (selecteur: in classements:), Daily,
   # Weekly and Lifetime, for the one who chose. Its point: /lobby point newleaderboardselector.
