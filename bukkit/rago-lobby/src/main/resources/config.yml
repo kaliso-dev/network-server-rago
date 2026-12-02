@@ -101,12 +101,12 @@ categories:
     description:
       - "Bed fight, Swap Bed fight, Bed"
       - "fight Handicap, Eco Rounds,"
-      - "Rising Void, Top BedFight, top"
-      - "bridge, block placement in 1v1"
-      - "or 2v2; Lobby Fight, sumo,"
-      - "boxing, fireball fight, bow."
-      - "/duel a player to challenge"
-      - "them."
+      - "Rising Void, Emerald Rush+, Top"
+      - "BedFight, top bridge, block"
+      - "placement in 1v1 or 2v2; Lobby"
+      - "Fight, sumo, boxing, fireball"
+      - "fight, bow. /duel a player to"
+      - "challenge them."
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -172,7 +172,7 @@ categories:
       - "Bed fight, Top Bridge, Block"
       - "placement..."
     aussi: [ranked-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo, first-rush-full-duo, attack-defense-2v2,
-      bed-fight-2v2, swap-bed-fight-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, top-bridge-2v2, block-fight-2v2]
+      bed-fight-2v2, swap-bed-fight-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2, top-bridge-2v2, block-fight-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -303,6 +303,14 @@ groupes:
       - "One life while the void rises:"
       - "climb with your wool, the last"
       - "one above it wins."
+  # Emerald Rush+ (Abel, 2/12): an emerald
+  emerald-rush:
+    nom: "&aEmerald Rush+"
+    icone: EMERALD
+    description:
+      - "Bring emeralds back for lives;"
+      - "lives pay the shop. Defend"
+      - "your emerald block."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -1888,6 +1896,44 @@ modes:
       - "Rising Void, four players,"
       - "each for themselves: the last"
       - "one above the void wins."
+  # Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): emeralds brought back
+  # to the team's emerald block give lives, which pay the shop (emerald-rush: in config.yml of
+  # rago-bedwars); a death or the block broken costs one.
+  emerald-rush-1v1:
+    nom: "&aEmerald Rush+ 1v1"
+    categorie: duels
+    groupe: emerald-rush
+    icone: EMERALD
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Bring emeralds back to your"
+      - "base for lives; lives pay the"
+      - "shop. Defend your emerald"
+      - "block as a bed."
+  emerald-rush-2v2:
+    nom: "&aEmerald Rush+ 2v2"
+    categorie: duels
+    groupe: emerald-rush
+    icone: EMERALD
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Emerald Rush+, two against two:"
+      - "the lives are the team's."
+  emerald-rush-3v3:
+    nom: "&aEmerald Rush+ 3v3"
+    categorie: duels
+    groupe: emerald-rush
+    icone: EMERALD
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Emerald Rush+, three against"
+      - "three: rotate, defend, rush."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels

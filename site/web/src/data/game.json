@@ -84,9 +84,9 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 36,
+      "modes": 39,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 13,
+      "modes": 14,
       "also": [
         "ranked-2v2",
         "skyrise-2v2",
@@ -211,6 +211,7 @@
         "handicap-bed-fight-2v2",
         "eco-rounds-2v2",
         "rising-void-2v2",
+        "emerald-rush-2v2",
         "top-bridge-2v2",
         "block-fight-2v2"
       ]
@@ -327,6 +328,16 @@
         "rising-void-1v1",
         "rising-void-2v2",
         "rising-void-1v1v1v1"
+      ]
+    },
+    {
+      "id": "emerald-rush",
+      "name": "Emerald Rush+",
+      "description": "Bring emeralds back for lives; lives pay the shop. Defend your emerald block.",
+      "modes": [
+        "emerald-rush-1v1",
+        "emerald-rush-2v2",
+        "emerald-rush-3v3"
       ]
     },
     {
@@ -1040,6 +1051,57 @@
       "event": false,
       "sizeOf": null,
       "description": "Rising Void, four players, each for themselves: the last one above the void wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "emerald-rush-1v1",
+      "name": "Emerald Rush+ 1v1",
+      "colour": "#55FF55",
+      "icon": "EMERALD",
+      "category": "duels",
+      "group": "emerald-rush",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bring emeralds back to your base for lives; lives pay the shop. Defend your emerald block as a bed.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "emerald-rush-2v2",
+      "name": "Emerald Rush+ 2v2",
+      "colour": "#55FF55",
+      "icon": "EMERALD",
+      "category": "duels",
+      "group": "emerald-rush",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Emerald Rush+, two against two: the lives are the team's.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "emerald-rush-3v3",
+      "name": "Emerald Rush+ 3v3",
+      "colour": "#55FF55",
+      "icon": "EMERALD",
+      "category": "duels",
+      "group": "emerald-rush",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Emerald Rush+, three against three: rotate, defend, rush.",
       "plugins": [
         "bedwars"
       ]

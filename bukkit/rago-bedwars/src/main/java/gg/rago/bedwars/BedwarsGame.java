@@ -2114,6 +2114,29 @@ class BedwarsGame {
         }
     }
 
+    /** The price of an item of the shop as the menu shows it ("4 Iron"); a mode may sell in its own way. */
+    String priceText(ShopItem item) {
+        return item.currency().amount(item.price());
+    }
+
+    /** True if the player has the price of this item of the shop. */
+    boolean affords(Player player, Gamer gamer, ShopItem item) {
+        return count(player, item.currency()) >= item.price();
+    }
+
+    /** The player pays this item of the shop: true if they did, else they hear why not. */
+    boolean pay(Player player, Gamer gamer, ShopItem item) {
+        int have = count(player, item.currency());
+        if (have < item.price()) {
+            player.sendMessage(ChatColor.RED + "You don't have enough " + item.currency().displayName() + "! Need "
+                    + (item.price() - have) + " more!");
+            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+            return false;
+        }
+        player.getInventory().removeItem(new ItemStack(item.currency().material(), item.price()));
+        return true;
+    }
+
     /** The player buys this item of the shop. True if they did. */
     boolean buy(Player player, ShopItem item) {
         Gamer gamer = gamers.get(player.getUniqueId());
@@ -2127,14 +2150,9 @@ class BedwarsGame {
             player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
             return false;
         }
-        int have = count(player, bought.currency());
-        if (have < bought.price()) {
-            player.sendMessage(ChatColor.RED + "You don't have enough " + bought.currency().displayName() + "! Need "
-                    + (bought.price() - have) + " more!");
-            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+        if (!pay(player, gamer, bought)) {
             return false;
         }
-        player.getInventory().removeItem(new ItemStack(bought.currency().material(), bought.price()));
         PlayerInventory inventory = player.getInventory();
         switch (bought.kind()) {
             case SWORD: {
