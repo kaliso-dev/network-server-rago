@@ -414,6 +414,13 @@ final class BedwarsSettings {
          */
         RISING_VOID("rising-void"),
         /**
+         * Emerald Rush+ (Abel, 2/12): on a map of Ranked Bed Wars, emeralds from the middle (fast) and
+         * the diamond islands (slower) brought back to the team's emerald block give lives; the lives
+         * pay the shop; a death or the emerald block broken costs one (emerald-rush:); a team with
+         * no life left is out at its next death.
+         */
+        EMERALD_RUSH("emerald-rush"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -558,6 +565,8 @@ final class BedwarsSettings {
     private EcoRules eco = EcoRules.DEFAULT;
     /** rising-void: see {@link RisingVoidRules}. */
     private RisingVoidRules risingVoid = RisingVoidRules.DEFAULT;
+    /** emerald-rush: see {@link EmeraldRushRules}. */
+    private EmeraldRushRules emeraldRush = EmeraldRushRules.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -699,6 +708,7 @@ final class BedwarsSettings {
         settings.handicap = handicap(config);
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
+        settings.emeraldRush = emeraldRush(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -1000,6 +1010,83 @@ final class BedwarsSettings {
                 bounded(config, at + ".laine-depart", base.woolStart, 0, woolMax), woolMax,
                 bounded(config, at + ".point-secondes", base.point, 1, 300),
                 bounded(config, at + ".duree-secondes", base.duration, 60, 3600));
+    }
+
+    /** emerald-rush: the settings of Emerald Rush+, times in seconds. */
+    static final class EmeraldRushRules {
+        /** The shop of Emerald Rush+: ids of the shop, and their price in lives. */
+        static final Map<String, Integer> DEFAULT_SHOP;
+
+        static {
+            Map<String, Integer> shop = new LinkedHashMap<>();
+            String[] ids = {"wool", "end_stone", "plank", "glass", "stone_sword", "iron_sword", "chainmail", "iron_boots",
+                "pickaxe", "ender_pearl", "fireball", "tnt", "jump"};
+            int[] lives = {1, 1, 1, 1, 1, 2, 1, 2, 1, 2, 1, 2, 1};
+            for (int i = 0; i < ids.length; i++) {
+                shop.put(ids[i], lives[i]);
+            }
+            DEFAULT_SHOP = Collections.unmodifiableMap(shop);
+        }
+
+        static final EmeraldRushRules DEFAULT = new EmeraldRushRules(5, 2, 10, 20, 20, 600, 900, 32, DEFAULT_SHOP);
+
+        /** The lives of each team at the start. */
+        final int startLives;
+        /** The emeralds brought back for one life. */
+        final int emeraldsPerLife;
+        /** An emerald every this many seconds at each generator of the middle... */
+        final int midSeconds;
+        /** ...and at each diamond island. */
+        final int sideSeconds;
+        /** A broken emerald block comes back (bare) after this long. */
+        final int blockBack;
+        /** Overtime from then: no more buying, an emerald block broken costs two lives. */
+        final int overtime;
+        /** The end: the team with the most lives wins. */
+        final int end;
+        /** The wool of each player at the start. */
+        final int startWool;
+        /** The shop: ids of the shop and their price in lives, in this order. */
+        final Map<String, Integer> shop;
+
+        EmeraldRushRules(int startLives, int emeraldsPerLife, int midSeconds, int sideSeconds, int blockBack, int overtime,
+                int end, int startWool, Map<String, Integer> shop) {
+            this.startLives = startLives;
+            this.emeraldsPerLife = emeraldsPerLife;
+            this.midSeconds = midSeconds;
+            this.sideSeconds = sideSeconds;
+            this.blockBack = blockBack;
+            this.overtime = overtime;
+            this.end = end;
+            this.startWool = startWool;
+            this.shop = shop;
+        }
+    }
+
+    /** emerald-rush: see {@link EmeraldRushRules} ({@link EmeraldRushRules#DEFAULT} for each one missing). */
+    static EmeraldRushRules emeraldRush(ConfigurationSection config) {
+        EmeraldRushRules base = EmeraldRushRules.DEFAULT;
+        String at = "emerald-rush";
+        int overtime = bounded(config, at + ".overtime-secondes", base.overtime, 60, 3600);
+        Map<String, Integer> shop = base.shop;
+        ConfigurationSection prices = config.getConfigurationSection(at + ".boutique");
+        if (prices != null) {
+            Map<String, Integer> read = new LinkedHashMap<>();
+            for (String id : prices.getKeys(false)) {
+                read.put(id, bounded(prices, id, 1, 0, 50));
+            }
+            if (read.isEmpty()) {
+                throw new IllegalArgumentException(at + ".boutique: at least one item");
+            }
+            shop = Collections.unmodifiableMap(read);
+        }
+        return new EmeraldRushRules(bounded(config, at + ".vies-depart", base.startLives, 1, 50),
+                bounded(config, at + ".emeraudes-par-vie", base.emeraldsPerLife, 1, 64),
+                bounded(config, at + ".milieu-secondes", base.midSeconds, 1, 120),
+                bounded(config, at + ".cote-secondes", base.sideSeconds, 1, 300),
+                bounded(config, at + ".retour-bloc-secondes", base.blockBack, 5, 300), overtime,
+                bounded(config, at + ".fin-secondes", base.end, overtime, 7200),
+                bounded(config, at + ".laine-depart", base.startWool, 0, 64), shop);
     }
 
     /** Coins of the config: [iron, gold, emeralds], from 0 to 999 each; the default when missing. */
@@ -1472,6 +1559,10 @@ final class BedwarsSettings {
 
     RisingVoidRules risingVoid() {
         return risingVoid;
+    }
+
+    EmeraldRushRules emeraldRush() {
+        return emeraldRush;
     }
 
     /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */

@@ -59,6 +59,10 @@ modes:
   rising-void-1v1: [RisingVoid]
   rising-void-2v2: [RisingVoid]
   rising-void-1v1v1v1: [RisingVoid]
+  # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
+  emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  emerald-rush-3v3: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
@@ -175,6 +179,10 @@ modes:
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
 #              now and then; the last team standing wins, or the most points at the end
+#   emerald-rush  Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): lives for
+#              each team (emerald-rush: below), an emerald block in the place of the bed; the
+#              emeralds of the middle and of the diamond islands brought back next to it give
+#              lives; a death or the block broken costs one; the shop is paid in lives
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -288,6 +296,9 @@ jeux:
   rising-void-1v1: rising-void
   rising-void-2v2: rising-void
   rising-void-1v1v1v1: rising-void
+  emerald-rush-1v1: emerald-rush
+  emerald-rush-2v2: emerald-rush
+  emerald-rush-3v3: emerald-rush
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
@@ -460,6 +471,37 @@ rising-void:
   laine-max: 64
   point-secondes: 15
   duree-secondes: 360
+
+# Emerald Rush+ (Abel, 2/12), times in seconds: vies-depart lives for each team (1 to 50), shared by
+# its players; an emerald every milieu-secondes at each generator of the middle, every cote-secondes
+# at each diamond island; emeraudes-par-vie emeralds brought back next to the emerald block of the
+# team make a life. A death costs a life, the emerald block broken too (2 in the overtime), and it
+# comes back bare retour-bloc-secondes later. From overtime-secondes no more shop; at fin-secondes
+# the team with the most lives wins. laine-depart: the wool of each player at the start. boutique:
+# the ids of the shop sold, and their price in lives. To set in game with Abel.
+emerald-rush:
+  vies-depart: 5
+  emeraudes-par-vie: 2
+  milieu-secondes: 10
+  cote-secondes: 20
+  retour-bloc-secondes: 20
+  overtime-secondes: 600
+  fin-secondes: 900
+  laine-depart: 32
+  boutique:
+    wool: 1
+    end_stone: 1
+    plank: 1
+    glass: 1
+    stone_sword: 1
+    iron_sword: 2
+    chainmail: 1
+    iron_boots: 2
+    pickaxe: 1
+    ender_pearl: 2
+    fireball: 1
+    tnt: 2
+    jump: 1
 
 # The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
 # each round so that each plays with each of the three others in turn. manches-top-bridge: the

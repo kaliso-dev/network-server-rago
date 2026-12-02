@@ -126,10 +126,10 @@ final class ShopMenu {
         ShopItem item = game.shown(gamer, sold);
         ItemStack stack = game.stack(item, gamer);
         String refused = game.cannotBuy(gamer, item);
-        boolean affordable = BedwarsGame.count(player, item.currency()) >= item.price();
+        boolean affordable = game.affords(player, gamer, item);
         ItemMeta meta = stack.getItemMeta();
         List<String> lore = new ArrayList<>();
-        lore.add(ChatColor.GRAY + "Cost: " + item.currency().amount(item.price()));
+        lore.add(ChatColor.GRAY + "Cost: " + game.priceText(item));
         if (item.amount() > 1) {
             lore.add(ChatColor.GRAY + "Amount: " + ChatColor.WHITE + item.amount());
         }
