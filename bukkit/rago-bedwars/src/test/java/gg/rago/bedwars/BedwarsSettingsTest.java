@@ -82,7 +82,7 @@ class BedwarsSettingsTest {
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
-                "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
+                "swap-bed-fight-1v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
                 "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
@@ -221,9 +221,10 @@ class BedwarsSettingsTest {
         assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("bed-fight-2v2"), "the owner's Bed Fight map");
         assertEquals(BedwarsSettings.Kind.BED_FIGHT, settings.kind("bed-fight-1v2"));
         assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("bed-fight-1v2"), "the 1v2 on the same map");
-        for (String swap : Arrays.asList("swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3")) {
-            assertEquals(BedwarsSettings.Kind.SWAP_BED_FIGHT, settings.kind(swap), swap);
-            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(swap), swap + ": the map of the bed fight");
+        assertEquals(BedwarsSettings.Kind.SWAP_BED_FIGHT, settings.kind("swap-bed-fight-1v3"));
+        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("swap-bed-fight-1v3"), "the map of the bed fight");
+        for (String gone : Arrays.asList("swap-bed-fight-2v2", "swap-bed-fight-3v3")) {
+            assertTrue(settings.mapsOf(gone).isEmpty(), gone + ": Swap Bed Fight in 1v3 only (Abel, 2/12)");
         }
         assertEquals(20, settings.swapSeconds(), "Swap Bed Fight: a swap every 20 seconds (Abel, 2/12)");
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2")) {
