@@ -1364,7 +1364,7 @@ ragobot:
   # player does (backwards, sneaking at the edge), breaks the blocks of the player in its way and
   # gets out of a full box. 1v1 modes out of the ranked only.
   seul:
-    modes: [block-method-1v1]
+    modes: [block-method-1v1, rush-defense-solo]
     skill:
       cps: 7
       precision: 0.65
@@ -3077,6 +3077,21 @@ modes:
       - "each course."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
+  # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot
+  # (ragobot.seul: above) on an island of Ranked Bed Wars (rush-defense: in config.yml of
+  # rago-bedwars); RagoBot rushes the bed in waves, a technique more each wave; no stats
+  rush-defense-solo:
+    nom: "&aRush Defense"
+    categorie: entrainement
+    icone: ENDER_STONE
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Defend your bed on a Ranked"
+      - "Bed Wars island: RagoBot rushes"
+      - "it in waves, a trick more each"
+      - "wave. Score: the waves held."
   # Block Method 1v1 (the owner's ask of 28/11): alone against RagoBot (ragobot.seul: above), on
   # the owner's four Bed Fight maps, chosen when joining and changed in game; the kit of Bed Fight
   # (as each player arranged it), RagoBot too; nobody wins: each death and the blaze rod start

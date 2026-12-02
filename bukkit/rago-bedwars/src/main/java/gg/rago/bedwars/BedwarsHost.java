@@ -362,6 +362,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new RisingVoidGame(plugin, this, instance, mode.id(), name, sides);
             case EMERALD_RUSH:
                 return new EmeraldRushGame(plugin, this, instance, mode.id(), name, sides);
+            case RUSH_DEFENSE:
+                return new RushDefenseGame(plugin, this, instance, mode.id(), name, sides);
             case BLOCK_METHOD:
                 return new BlockMethodGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT:
@@ -1276,6 +1278,15 @@ final class BedwarsHost implements MatchHost, Listener {
 
     // --- Blocks ---------------------------------------------------------------------------------
 
+    /** A lit TNT here, of this player (or null): its blast hurts and breaks as theirs. */
+    void primeTnt(Location at, UUID owner) {
+        TNTPrimed tnt = at.getWorld().spawn(at, TNTPrimed.class);
+        tnt.setFuseTicks(BedwarsGame.TNT_FUSE_TICKS);
+        if (owner != null) {
+            tntOwners.put(tnt, owner);
+        }
+    }
+
     @SuppressWarnings("deprecation") // BlockState#getTypeId and getRawData: the 1.8 block id and data
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onPlace(BlockPlaceEvent event) {
@@ -1305,9 +1316,7 @@ final class BedwarsHost implements MatchHost, Listener {
             } else {
                 player.setItemInHand(null);
             }
-            TNTPrimed tnt = block.getWorld().spawn(block.getLocation().add(0.5, 0, 0.5), TNTPrimed.class);
-            tnt.setFuseTicks(BedwarsGame.TNT_FUSE_TICKS);
-            tntOwners.put(tnt, player.getUniqueId());
+            primeTnt(block.getLocation().add(0.5, 0, 0.5), player.getUniqueId());
             return;
         }
         if (block.getType() == Material.CHEST) {

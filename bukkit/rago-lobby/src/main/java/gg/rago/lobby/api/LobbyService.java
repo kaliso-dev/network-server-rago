@@ -9,6 +9,7 @@ import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
 import java.util.function.Function;
+import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.plugin.Plugin;
@@ -245,6 +246,15 @@ public interface LobbyService {
      * without it ignores it.
      */
     default void teamsChanged(List<List<UUID>> teams) {
+    }
+
+    /**
+     * A game sends this RagoBot towards a point (Rush Defense: the bed it rushes) while the player
+     * it fights is not close: it bridges there as to a player, and fights the player once they come
+     * near. Null: it goes back to the player. A lobby without RagoBot, or a player who is not one,
+     * ignores it.
+     */
+    default void botGoal(UUID bot, Location goal) {
     }
 
     /**

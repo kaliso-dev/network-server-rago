@@ -63,6 +63,8 @@ modes:
   emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-3v3: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  # Rush Defense (Abel, 2/12): alone on an island of Ranked Bed Wars against RagoBot
+  rush-defense-solo: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
@@ -183,6 +185,11 @@ modes:
 #              each team (emerald-rush: below), an emerald block in the place of the bed; the
 #              emeralds of the middle and of the diamond islands brought back next to it give
 #              lives; a death or the block broken costs one; the shop is paid in lives
+#   rush-defense  Rush Defense (Abel, 2/12): a practice alone against RagoBot (ragobot.seul in the
+#              lobby's config.yml), on an island of Ranked Bed Wars: a budget of blocks to defend
+#              the bed, then RagoBot rushes it in waves, a technique more each wave (rush-defense:
+#              below); its death or the time of the wave run out holds the wave; the bed broken
+#              ends the game, the score is the waves held. No stats
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -299,6 +306,7 @@ jeux:
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
+  rush-defense-solo: rush-defense
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
@@ -502,6 +510,24 @@ emerald-rush:
     fireball: 1
     tnt: 2
     jump: 1
+
+# Rush Defense (Abel, 2/12), times in seconds: defense-secondes to defend the bed before the first
+# wave (5 to 300); a wave RagoBot has not won after vague-secondes (20 to 600) is held, as when it
+# dies; then pause-secondes (3 to 120) with the blocks refilled. vide-blocs (2 to 40): the void between
+# the edge of the island and RagoBot's platform, its bridge. fireball-secondes (2 to 60): with the
+# fireballs, one at most this often. blocs: the defender's blocks, ids of the shop and how many (1
+# to 64), refilled between the waves. To set in game with Abel.
+rush-defense:
+  defense-secondes: 30
+  vague-secondes: 90
+  pause-secondes: 10
+  vide-blocs: 10
+  fireball-secondes: 6
+  blocs:
+    wool: 32
+    plank: 16
+    end_stone: 24
+    glass: 8
 
 # The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
 # each round so that each plays with each of the three others in turn. manches-top-bridge: the
