@@ -114,6 +114,66 @@ class PodiumTest {
     }
 
     @Test
+    void thePodiumOfTheTopHasItsOwnSelector() throws Exception {
+        LobbySettings settings = bundledSettings();
+        LobbyNpc wall = settings.npc("top");
+        assertEquals("podiumselector", wall.podiumSelector(), "Abel, 2/12: a simple selector, the board went elsewhere");
+        assertEquals("top#podium", StatsDisplays.podiumKey(wall));
+        assertNull(settings.npc("semaine").podiumSelector(), "the podium of the week follows its board");
+        assertEquals("semaine#0", StatsDisplays.podiumKey(settings.npc("semaine")));
+        assertTrue(settings.facesItsPoint("profil2"), "the stats NPC looks the way Abel looked");
+
+        StatsBook book = new StatsBook(1000, settings.levels());
+        book.record(settings.catalog().get("sumo"), Collections.singletonList(ALICE), Collections.singletonList(BOB),
+                NAMES, SUNDAY);
+        book.kill("sumo", BOB, ALICE, NAMES, SUNDAY);
+        StatsDisplays displays = new StatsDisplays(settings, book, new StatsMenu(settings, book), new FakeEntities(null, null));
+        List<BoardStat> stats = wall.boards().get(0);
+        String podium = StatsDisplays.podiumKey(wall);
+        displays.addPodium(wall, Arrays.asList(new org.bukkit.Location(null, 0.5, 67, 46.5)));
+        assertEquals(Arrays.asList("Change Top: Network level", "Click to change"),
+                plain(displays.podiumSelectorLines(stats, podium, ALICE)));
+        assertEquals(ALICE, displays.holder(stats, podium, ALICE, 0, SUNDAY).id(), "Alice won: more XP");
+
+        // a click on the board does not move the podium any more
+        displays.next(ALICE, stats, "top#0", false);
+        assertEquals(ALICE, displays.holder(stats, podium, ALICE, 0, SUNDAY).id());
+        // the selector goes through the stats of the board, the Elo of each ranked mode in turn
+        List<int[]> items = StatsDisplays.selectorItems(stats, StatsMenu.rankedModes(settings).size());
+        List<String> seen = new java.util.ArrayList<>();
+        for (int i = 0; i < items.size(); i++) {
+            seen.add(plain(displays.podiumSelectorLines(stats, podium, ALICE)).get(0));
+            displays.nextOnPodium(ALICE, stats, podium);
+        }
+        assertEquals("Change Top: Network level", plain(displays.podiumSelectorLines(stats, podium, ALICE)).get(0),
+                "back to the first after them all");
+        assertEquals(items.size(), new java.util.HashSet<>(seen).size(), "each one once: " + seen);
+        assertTrue(seen.contains("Change Top: Kills"), seen.toString());
+        assertTrue(seen.get(1).startsWith("Change Top: Elo: "), seen.toString());
+        while (!plain(displays.podiumSelectorLines(stats, podium, ALICE)).get(0).equals("Change Top: Kills")) {
+            displays.nextOnPodium(ALICE, stats, podium);
+        }
+        assertEquals(Arrays.asList("#1 Bob", "1 kills"), plain(displays.podiumLines(stats, podium, ALICE, 0, SUNDAY)),
+                "the lifetime kills");
+        assertEquals("Change Top: Network level", plain(displays.podiumSelectorLines(stats, podium, BOB)).get(0),
+                "each player chooses their own");
+    }
+
+    @Test
+    void thePodiumSelectorNeedsAPodiumAndAFreePoint() throws Exception {
+        LobbySettings ok = settings("classements:\n  mur:\n    tableaux: [kills]\n    podium: [p1]\n"
+                + "    selecteur-podium: choix\nmodes:\n  sumo: {}\n");
+        assertEquals("choix", ok.npc("mur").podiumSelector());
+        IllegalArgumentException none = assertThrows(IllegalArgumentException.class,
+                () -> settings("classements:\n  mur:\n    tableaux: [kills]\n    selecteur-podium: choix\nmodes:\n  sumo: {}\n"));
+        assertTrue(none.getMessage().startsWith("classements.mur.selecteur-podium"), none.getMessage());
+        IllegalArgumentException taken = assertThrows(IllegalArgumentException.class,
+                () -> settings("classements:\n  mur:\n    tableaux: [kills]\n    podium: [p1]\n    selecteur-podium: mur\n"
+                        + "modes:\n  sumo: {}\n"));
+        assertTrue(taken.getMessage().startsWith("classements.mur.selecteur-podium"), taken.getMessage());
+    }
+
+    @Test
     void aSkinComesFromMojangOrTheStats() throws Exception {
         String json = "{\"id\":\"00000000000000000000000000000001\",\"name\":\"Alice\",\"properties\":[{\"name\":\"textures\","
                 + "\"value\":\"dGV4dHVyZXM=\",\"signature\":\"c2lnbmVk\"}]}";

@@ -45,7 +45,7 @@ class LobbyTextTest {
         assertEquals("§fJoin our Discord: §ediscord.gg/ragooptimizer", right.lines.get(right.lines.size() - 1),
                 "the Discord, as on the products");
         assertTrue(left.lines.size() <= 5 && right.lines.size() <= 5, "short: people do not read long texts (21 lines before)");
-        assertEquals(3, settings.texts().size(), "and RagoBot's (the owner, 27/11)");
+        assertEquals(6, settings.texts().size(), "and RagoBot's (the owner, 27/11), and the three bays of the links wall (Abel, 2/12)");
         assertEquals("§b§l/p invite RagoBot", settings.text("ragobot").lines.get(0));
         assertNull(settings.npc("textremerciement"), "a text, not an NPC");
         assertNull(settings.npc("textremerciement2"));

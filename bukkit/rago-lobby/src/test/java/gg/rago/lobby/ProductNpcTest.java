@@ -2,6 +2,7 @@ package gg.rago.lobby;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -37,6 +38,42 @@ class ProductNpcTest {
                     "§c§lRAGO §8» §fJoin our Discord: §ediscord.gg/ragooptimizer"), npc.links(),
                     "a click shows the website and the Discord");
         }
+    }
+
+    @Test
+    void theLinksWallOfTheBundledConfig() throws Exception {
+        // Abel, 2/12: a second wall as the leaderboard one, for the links of Rago Optimizer, Rago Client and Rago Practice
+        LobbySettings settings = LobbySettings.load(LobbySettingsTest.bundledConfig());
+        for (String[] product : new String[][] {{"liens-optimizer", "Rago Optimizer", "RAGO OPTIMIZER"},
+                {"liens-client", "Rago Client", "RAGO CLIENT"}, {"liens-practice", "Rago Practice", "RAGO PRACTICE"}}) {
+            LobbyNpc npc = settings.npc(product[0]);
+            assertEquals(LobbyNpc.Kind.PRODUCT, npc.kind(), product[0]);
+            assertEquals("§b§l" + product[1], npc.name());
+            assertEquals("§7Click for the links", npc.subtitle());
+            assertNull(npc.title());
+            assertEquals("qRago", npc.account());
+            assertTrue(settings.facesItsPoint(product[0]), "it looks out of the wall, the way its point was placed");
+            assertSame(Pedestal.ANDESITE, settings.pedestal(product[0]), "on polished andesite, as the leaderboard selector");
+            assertEquals(Arrays.asList("§c§lRAGO §8» §f" + product[1] + ": §erago-optimizer.com",
+                    "§c§lRAGO §8» §fDiscord: §ediscord.gg/ragooptimizer"), npc.links());
+            LobbyText bay = settings.text(product[0] + "-texte");
+            assertEquals(Arrays.asList("§6§l" + product[2], "§fWebsite: §erago-optimizer.com", "§fDiscord: §ediscord.gg/ragooptimizer"),
+                    bay.lines, "the text of its bay");
+            assertNull(settings.npc(product[0] + "-texte"));
+        }
+    }
+
+    @Test
+    void theStatsNpcOfTheLinksWall() throws Exception {
+        // Abel, 2/12: "ajoute un PNJ STATS comme le PNJ à côté du podium", in the narrow bay of the links wall,
+        // looking the way he looked, on the polished andesite he put there
+        LobbySettings settings = LobbySettings.load(LobbySettingsTest.bundledConfig());
+        LobbyNpc stats = settings.npc("profil3");
+        LobbyNpc podium = settings.npc("profil2");
+        assertEquals(LobbyNpc.Kind.STATS, stats.kind(), "it opens the stats of the player, as the one by the podium");
+        assertEquals(podium.name(), stats.name());
+        assertTrue(settings.facesItsPoint("profil3"), "it looks the way Abel looked");
+        assertSame(Pedestal.ANDESITE, settings.pedestal("profil3"), "on polished andesite, not iron");
     }
 
     @Test

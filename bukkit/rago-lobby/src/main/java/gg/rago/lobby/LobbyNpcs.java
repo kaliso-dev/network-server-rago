@@ -161,6 +161,10 @@ final class LobbyNpcs implements Listener {
                 List<Location> steps = steps(npc, world, spawn);
                 if (!steps.isEmpty()) {
                     displays.addPodium(npc, steps);
+                    SpawnPoint chooser = npc.podiumSelector() == null ? null : points.get(npc.podiumSelector());
+                    if (chooser != null) {
+                        displays.addPodiumSelector(npc, chooser.in(world));
+                    }
                 }
             } else if (npc.kind() == LobbyNpc.Kind.STATS) {
                 displays.addStatsNpc(npc, bodyName(index), skinOf(npc), base);
@@ -483,6 +487,9 @@ final class LobbyNpcs implements Listener {
         for (LobbyNpc npc : settings.npcs()) {
             if (points.get(npc.point()) == null) {
                 missing.add(npc.point());
+            }
+            if (npc.podiumSelector() != null && points.get(npc.podiumSelector()) == null) {
+                missing.add(npc.podiumSelector());
             }
         }
         return missing;

@@ -60,6 +60,11 @@ final class LobbyNpc {
     private final String title;
     /** What a click on a product shows in the chat, line by line (liens:); empty otherwise. */
     private final List<String> links;
+    /**
+     * The point of the podium's own selector (selecteur-podium:), or null: the podium shows the top
+     * of what each player reads on the wall's first board.
+     */
+    private final String podiumSelector;
 
     private LobbyNpc(String point, String name, Kind kind, List<String> modeIds, String category,
             List<List<BoardStat>> boards, List<String> podium) {
@@ -82,6 +87,15 @@ final class LobbyNpc {
             List<List<BoardStat>> boards, List<String> podium, String subtitle, String skin, StatsPeriod period,
             String selector, int minimumDay, int minimumWeek, String account, String rank, String title,
             List<String> links) {
+        this(point, name, kind, modeIds, category, boards, podium, subtitle, skin, period, selector, minimumDay,
+                minimumWeek, account, rank, title, links, null);
+    }
+
+    private LobbyNpc(String point, String name, Kind kind, List<String> modeIds, String category,
+            List<List<BoardStat>> boards, List<String> podium, String subtitle, String skin, StatsPeriod period,
+            String selector, int minimumDay, int minimumWeek, String account, String rank, String title,
+            List<String> links, String podiumSelector) {
+        this.podiumSelector = podiumSelector;
         this.title = title;
         this.links = Collections.unmodifiableList(links);
         this.account = account;
@@ -143,25 +157,25 @@ final class LobbyNpc {
     /** The same NPC in the skin of this id ({@link NpcSkins}), or in Steve's for null. */
     LobbyNpc withSkin(String skin) {
         return new LobbyNpc(point, name, kind, modeIds, category, boards, podium, subtitle, skin, period, selector,
-                minimumDay, minimumWeek, account, rank, title, links);
+                minimumDay, minimumWeek, account, rank, title, links, podiumSelector);
     }
 
     /** The same NPC in the skin of this Minecraft account (skin-joueur:, {@link AccountSkins}); null: none. */
     LobbyNpc withAccount(String player) {
         return new LobbyNpc(point, name, kind, modeIds, category, boards, podium, subtitle, skin, period, selector,
-                minimumDay, minimumWeek, player, rank, title, links);
+                minimumDay, minimumWeek, player, rank, title, links, podiumSelector);
     }
 
     /** The same NPC with this line under its name (null: none). */
     LobbyNpc withSubtitle(String line) {
         return new LobbyNpc(point, name, kind, modeIds, category, boards, podium, line, skin, period, selector,
-                minimumDay, minimumWeek, account, rank, title, links);
+                minimumDay, minimumWeek, account, rank, title, links, podiumSelector);
     }
 
     /** The same wall with the period of its boards fixed (the wall of the week), or chosen by each player (null). */
     LobbyNpc withPeriod(StatsPeriod fixed) {
         return new LobbyNpc(point, name, kind, modeIds, category, boards, podium, subtitle, skin, fixed, selector,
-                minimumDay, minimumWeek, account, rank, title, links);
+                minimumDay, minimumWeek, account, rank, title, links, podiumSelector);
     }
 
     /**
@@ -170,7 +184,22 @@ final class LobbyNpc {
      */
     LobbyNpc following(LobbyNpc chooser) {
         return new LobbyNpc(point, name, kind, modeIds, category, chooser.boards, podium, subtitle, skin, period,
-                chooser.point, chooser.minimumDay, chooser.minimumWeek, account, rank, title, links);
+                chooser.point, chooser.minimumDay, chooser.minimumWeek, account, rank, title, links, podiumSelector);
+    }
+
+    /**
+     * The same wall whose podium has its own selector, on this point: a line "Change Top: Kills" that
+     * a click sets to the next stat of the wall's first board; the podium then shows its lifetime
+     * top, whatever the player reads on the board.
+     */
+    LobbyNpc withPodiumSelector(String selectorPoint) {
+        return new LobbyNpc(point, name, kind, modeIds, category, boards, podium, subtitle, skin, period, selector,
+                minimumDay, minimumWeek, account, rank, title, links, selectorPoint);
+    }
+
+    /** The point of the podium's own selector (selecteur-podium:), or null. */
+    String podiumSelector() {
+        return podiumSelector;
     }
 
     /** The line above the name of a product (titre:), or null. */

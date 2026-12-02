@@ -553,11 +553,23 @@ pnj:
     type: stats
     skin: stats
     bloc: IRON_BLOCK
+  # The stats NPC of the podium, moved right of the mode NPCs where Abel stood, on the iron block
+  # he put there (Abel, 2/12): looking the way he looked (regard: point). Its point: /lobby point
+  # profil2.
   profil2:
     nom: "&6&lYour Rago profile"
     type: stats
     skin: stats
     bloc: IRON_BLOCK
+    regard: point
+  # The stats NPC of the links wall (Abel, 2/12: "ajoute un PNJ STATS comme le PNJ à côté du
+  # podium", in its narrow bay, where he stood): looking the way he looked (regard: point), on the
+  # polished andesite he put there. Its point: /lobby point profil3.
+  profil3:
+    nom: "&6&lYour Rago profile"
+    type: stats
+    skin: stats
+    regard: point
   # The leaderboard selector (type: selecteur): a click opens the menu of its stats, and the one
   # chosen shows at once on the three walls that follow it (selecteur: in classements:), Daily,
   # Weekly and Lifetime, for the one who chose. Its point: /lobby point newleaderboardselector.
@@ -627,6 +639,40 @@ pnj:
     liens:
       - "&c&lRAGO &8» &fRago Optimizer: &erago-optimizer.com"
       - "&c&lRAGO &8» &fJoin our Discord: &ediscord.gg/ragooptimizer"
+  # THE LINKS WALL (Abel, 2/12: « un deuxième mur comme celui du leaderboard, pour les liens Rago
+  # Optimizer, Rago Client et le discord du serveur Rago Practice »), left of the spawn, the mirror
+  # image of the leaderboard build: in front of each of its three bays, an NPC of the product (type
+  # produit: a click writes its links in the chat), looking out of the wall (regard: point), on
+  # polished andesite as the leaderboard selector. Their points: /lobby point liens-optimizer,
+  # liens-client, liens-practice. The links: website and Discord as /site and /discord; the YouTube
+  # channels and a website of each product are to come from Abel.
+  liens-optimizer:
+    nom: "&b&lRago Optimizer"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &fRago Optimizer: &erago-optimizer.com"
+      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+  liens-client:
+    nom: "&b&lRago Client"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &fRago Client: &erago-optimizer.com"
+      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+  liens-practice:
+    nom: "&b&lRago Practice"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &fRago Practice: &erago-optimizer.com"
+      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
 
 # The texts of the lobby (textes:), each on its own point (/lobby point <name>), the same for
 # everyone; a click does nothing. Its lines (lignes:, from 1 to 30, top to bottom, colours with &)
@@ -659,6 +705,23 @@ textes:
       - "&fNo friends online? &eRagoBot &fplays with you, any time."
       - "&fEvery mode, like a real player, &e40 ms &fping."
       - "&eWarm up before Ranked&f, or learn with &eno pressure&f."
+  # The bays of the links wall (Abel, 2/12), above the NPC of each product (points liens-optimizer-texte,
+  # liens-client-texte, liens-practice-texte, in front of the andesite of the bay)
+  liens-optimizer-texte:
+    lignes:
+      - "&6&lRAGO OPTIMIZER"
+      - "&fWebsite: &erago-optimizer.com"
+      - "&fDiscord: &ediscord.gg/ragooptimizer"
+  liens-client-texte:
+    lignes:
+      - "&6&lRAGO CLIENT"
+      - "&fWebsite: &erago-optimizer.com"
+      - "&fDiscord: &ediscord.gg/ragooptimizer"
+  liens-practice-texte:
+    lignes:
+      - "&6&lRAGO PRACTICE"
+      - "&fWebsite: &erago-optimizer.com"
+      - "&fDiscord: &ediscord.gg/ragooptimizer"
 
 # The points of the daily reward chest (DAILY REWARD above it, a click opens the Daily Chest)
 # and of the quests NPC (/lobby point <name>): daily and quests when left out. The chest stands on
@@ -1146,6 +1209,9 @@ panneaux: {}
 #   selecteur the point of a leaderboard selector (pnj:, type: selecteur): the wall has one board,
 #             with the stat each player chose at the selector, on its periode (needed), and no
 #             tableaux. A click on it goes to the next stat on every wall of the selector.
+#   selecteur-podium the point of the podium's own selector (optional, with a podium): the line
+#             "Change Top: Kills" there; a click shows the next stat of the first board on the
+#             podium, lifetime, whatever the player reads on the board.
 # A board of the week says, under the player's place, what its top wins on Monday (semaine:).
 classements:
   top:
@@ -1156,6 +1222,10 @@ classements:
     # The podium: the top 3 of the board, in their skin. Stand on each step and type /lobby point
     # top1 (the first), top2, then top3.
     podium: [top1, top2, top3]
+    # The podium's own selector (Abel, 2/12: the board went right of the mode NPCs): on its point,
+    # "Change Top: Network level"; a click shows the next stat of the board on the podium, lifetime.
+    # Its point: /lobby point podiumselector.
+    selecteur-podium: podiumselector
   leaderboards:
     nom: "&6&lLeaderboards"
     tableaux: [victoires, series, parties]
