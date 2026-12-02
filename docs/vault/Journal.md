@@ -9,7 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
-| 2/12 | Abel choisit parmi les modes inventés (Build & Break refusé) ; **Swap Bed Fight** codé (1v3, 2v2, 3v3 ; swap toutes les 20 s), PR #86 | [[Idées de nouveaux modes]] |
+| 2/12 | Abel choisit parmi les modes inventés (Build & Break refusé) ; **Swap Bed Fight** codé (1v3, 2v2, 3v3 ; swap toutes les 20 s), PR #86, installé sur le serveur de test ; Abel confirme le 1v3 et l'élimination d'équipe, donne les règles de l'Emerald Rush : idée « Emerald Rush+ » | [[Idées de nouveaux modes]] |
 | 1/12 | Recherche sur les modes populaires (Minemen, Hypixel, Ranked Bedwars, autres serveurs practice) et 12 idées de nouveaux modes pour Abel ; Top fight du Block clutch de nouveau en laine rouge (PR #84) | [[Idées de nouveaux modes]] |
 | 25/11 | Vault créé (`docs/vault/`) pour reprendre le projet sur un nouveau compte Claude ; 6 questions posées (q122 à q127) | [[Mettre à jour le vault]] |
 | 25/11 | `2de1bca` installé sur le serveur de test (lobby et bedwars changent), serveur arrêté, pas joué | [[Installer une version sur le serveur de test]] |

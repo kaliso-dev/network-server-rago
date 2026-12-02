@@ -79,7 +79,7 @@ Conseil : commencer par 1, 2 et 3 (cartes et kits déjà là).
 - **Rising Void** : « très bien », thème bon : à peaufiner, ajouter des possibilités.
 - **Bed Fight Handicap** : « vraiment bien », thème bon : à peaufiner, ajouter des possibilités.
 - **Rush Defense** : « si c'est bien fait c'est excellent » : un RagoBot comme un vrai joueur (jump boost, invisibilité, block-in, il frappe, fireball, TNT).
-- **Mid Control** : lui rappelle l'Emerald Rush de Minemen : s'en inspirer et faire mieux, plus Bedwars, plus game sense, plus de block placement. Les règles de l'Emerald Rush de Minemen n'ont pas été trouvées par recherche web : **À VÉRIFIER** (demander à Abel).
+- **Mid Control** : lui rappelle l'Emerald Rush de Minemen : s'en inspirer et faire mieux, plus Bedwars, plus game sense, plus de block placement. Abel en a donné les règles le 2/12 (voir « Emerald Rush+ » plus bas).
 
 ## Versions affinées (proposées à Abel le 2/12, rien n'est codé)
 Aucune valeur de knockback n'est changée : le KB mesuré du serveur reste partout.
@@ -111,19 +111,23 @@ Aucune valeur de knockback n'est changée : le KB mesuré du serveur reste parto
 - Score : vagues tenues ; classement. Recharge des blocs entre les vagues.
 - Travail : RagoBot sait déjà faire des ponts et combattre ; il lui faut l'invisibilité, le jump boost, le block-in, la TNT et les fireballs (le plus gros chantier des cinq).
 
-**Mid Control, une meilleure Emerald Rush** (2v2, 3v3)
-- Deux îles avec lit, une île du milieu avec un générateur d'émeraudes qui ne produit que si une seule équipe est dessus (zone de capture).
-- Les émeraudes s'achètent au shop du milieu : pearl, fireball, TNT, jump boost, invisibilité 10 s, épée en diamant.
-- Le milieu se casse en partie : on le défend en posant des blocs ; ponts à construire jusqu'au milieu.
-- Victoire : lit + kill final, ou premier à 30 émeraudes gagnées. Vraie décision : tenir le milieu ou rusher le lit.
-- Les règles exactes de l'Emerald Rush de Minemen sont inconnues : **À VÉRIFIER** avec Abel avant de coder (pour faire mieux sans copier).
+**Emerald Rush+, une meilleure Emerald Rush** (1v1, 2v2, 3v3 ; remplace l'idée « Mid Control », proposée à Abel le 2/12)
+- Règles de l'Emerald Rush de Minemen, données par Abel le 2/12 : récupérer des émeraudes et les rapporter à sa base ; rapporter des émeraudes donne des vies, qui servent aussi à acheter objets et améliorations ; on perd une vie quand on est éliminé ou quand son bloc d'émeraude est cassé ; on gagne en éliminant un adversaire qui n'a plus aucune vie.
+- Ajouts pour faire plus Bedwars :
+  - Carte RBW : une île par équipe, un générateur d'émeraudes rapide au milieu, deux îles de côté plus lentes ; ponts à construire.
+  - Le bloc d'émeraude de la base joue le rôle du lit : chaque équipe construit sa propre défense dessus (laine, bois, end stone, verre). Cassé : une vie de moins, il revient un peu plus tard **sans** défense : il faut la refaire.
+  - Émeraudes portées : le porteur se voit (nom en vert) ; à sa mort elles tombent au sol pour le tueur. Vraie décision : rentrer les déposer ou continuer à farmer.
+  - Shop de la base payé en vies : blocs, pioche, épée, armure, pearl, fireball, TNT, jump boost, et améliorations d'équipe (Sharpness, Protection, piège sur le bloc). Acheter rend plus fort mais plus fragile.
+  - Vies partagées par l'équipe en 2v2 et 3v3. Overtime (vers 10 min) : plus d'achats, un bloc cassé coûte 2 vies.
+- Entraîne : rotations, défendre et casser une défense RBW, block placement, gestion du risque.
+- Vies de départ, vies par émeraude, prix, temps : à régler en jeu avec Abel, **À VÉRIFIER**. Rien n'est codé.
 
 ## Swap Bed Fight (codé le 2/12, PR #86)
 Idée d'Abel : « Une partie de bedfight classique 1v1, sauf que ça swap de joueur toutes les 20 secondes (à déterminer) : comme ça tous les joueurs de la party jouent ».
 - Un seul joueur de chaque équipe sur la carte ; les autres sont spectateurs et voient par ses yeux.
 - Toutes les **20 s** (`swap-bed-fight.secondes-tour` dans le `config.yml` de rago-bedwars, de 5 à 120), le suivant de chaque équipe prend la relève **à l'endroit exact** du précédent, avec ses objets (rangés selon sa propre hotbar), son armure, sa vie, sa faim, ses effets et sa vitesse. Décompte 3-2-1, barre d'XP = secondes avant le swap, sidebar « Swap in » et « On the map ».
 - Swap pendant que le joueur est mort : le suivant réapparaît à sa place. Le joueur sur la carte qui part (déconnexion, /spawn) : le suivant prend la relève tout de suite.
-- **Chaque équipe joue comme un seul joueur** d'un Bed Fight classique : elle revient tant que son lit tient ; lit cassé, une mort et toute l'équipe est éliminée (choix fait pour coller à « bedfight classique 1v1 ») : **À VÉRIFIER** avec Abel.
+- **Chaque équipe joue comme un seul joueur** d'un Bed Fight classique : elle revient tant que son lit tient ; lit cassé, une mort et toute l'équipe est éliminée : confirmé par Abel le 2/12 (« Parfait »).
 - Modes (groupe **Swap Bed fight**, objet montre, dans Duels, 3e objet après Bed fight et Top BedFight) : `swap-bed-fight-1v3` (une équipe de 4 dans le lobby, coupée par le jeu : un seul joueur, tiré au sort hors party, contre les trois autres qui se relaient), `swap-bed-fight-2v2`, `swap-bed-fight-3v3` ; aussi le 2v2 dans **Double**. Carte BedFight, kit du Bed fight (`kit-de: bed-fight-1v1`).
-- Sens de « 1v3 » pour Abel et durée de 20 s : **À VÉRIFIER** (question posée à Abel le 2/12, pas de réponse).
+- « 1v3 » = un joueur seul contre trois qui se relaient : confirmé par Abel le 2/12 (« Oui »). Durée de 20 s : **À VÉRIFIER** en jeu (Abel : « à déterminer »).
 - PR #86 (`claude/swap-bed-fight`, au-dessus de la PR #84), commit `a9ce673` ; tests ajoutés (`SwapBedFightGameTest`, réglages, menus, site) ; CI verte sur `2c6a773` (14/14). Installé sur le serveur de test le 2/12 à 9h43, personne connecté ([[Serveur de test]]) ; pas encore joué : **À VÉRIFIER** en jeu (le swap, la caméra sur le coéquipier).
