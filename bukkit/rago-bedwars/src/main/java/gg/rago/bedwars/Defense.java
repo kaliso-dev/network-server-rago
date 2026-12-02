@@ -251,6 +251,70 @@ final class Defense {
         return freed;
     }
 
+    /**
+     * The defense of the map on this bed made thinner (Bed Fight Handicap): of the blocks joined to
+     * the bed as {@link #free} finds them, those of its outer layer go (the farthest from the bed,
+     * counted along the axes as a player counts the layers), when it has two layers or more; the
+     * rollback puts them back once freed. How many went.
+     */
+    static int thin(Instance instance, Block bedBlock) {
+        List<Block> bed = Instance.bedOf(bedBlock);
+        if (bed.isEmpty()) {
+            return 0;
+        }
+        Deque<Block> todo = new ArrayDeque<>(bed);
+        Set<Block> seen = new HashSet<>(bed);
+        List<Block> defense = new ArrayList<>();
+        while (!todo.isEmpty()) {
+            Block block = todo.poll();
+            for (BlockFace face : FACES) {
+                Block next = block.getRelative(face);
+                if (MAP_DEFENSE.contains(next.getType()) && nearBed(next, bed) && seen.add(next)) {
+                    defense.add(next);
+                    todo.add(next);
+                }
+            }
+        }
+        int[] layers = new int[defense.size()];
+        for (int i = 0; i < defense.size(); i++) {
+            Block block = defense.get(i);
+            layers[i] = Integer.MAX_VALUE;
+            for (Block half : bed) {
+                layers[i] = Math.min(layers[i], layerOf(block.getX() - half.getX(), block.getY() - half.getY(),
+                        block.getZ() - half.getZ()));
+            }
+        }
+        int outer = outerLayer(layers);
+        int gone = 0;
+        for (int i = 0; i < defense.size(); i++) {
+            if (layers[i] == outer) {
+                Block block = defense.get(i);
+                if (!instance.isPlaced(block)) {
+                    instance.markPlaced(block);
+                }
+                block.setType(Material.AIR, false);
+                gone++;
+            }
+        }
+        return gone;
+    }
+
+    /** The layer of a block this far from a half of the bed: its distance along the axes. */
+    static int layerOf(int dx, int dy, int dz) {
+        return Math.abs(dx) + Math.abs(dy) + Math.abs(dz);
+    }
+
+    /** The outer layer of a defense whose blocks are in these layers: 0 (none goes) under two layers. */
+    static int outerLayer(int[] layers) {
+        int outer = 0;
+        int inner = Integer.MAX_VALUE;
+        for (int layer : layers) {
+            outer = Math.max(outer, layer);
+            inner = Math.min(inner, layer);
+        }
+        return layers.length == 0 || outer <= inner ? 0 : outer;
+    }
+
     /** From the bed's height up, within {@value #REACH} blocks of one of its halves on each axis. */
     private static boolean nearBed(Block block, List<Block> bed) {
         for (Block half : bed) {

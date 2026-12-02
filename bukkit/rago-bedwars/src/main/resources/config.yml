@@ -47,6 +47,10 @@ modes:
   swap-bed-fight-1v3: [BedFight]
   swap-bed-fight-2v2: [BedFight]
   swap-bed-fight-3v3: [BedFight]
+  # Bed Fight Handicap (Abel, 2/12): the Bed Fight map
+  handicap-bed-fight-1v1: [BedFight]
+  handicap-bed-fight-2v2: [BedFight]
+  handicap-draft-bed-fight-1v1: [BedFight]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
@@ -149,6 +153,11 @@ modes:
 #              comes for them (ragobot.seul in the lobby's config.yml), much weaker than the one of
 #              the parties; no clock, no result: each death starts the round again, the map as at the
 #              start; a blaze rod to start it again, a map to go on on another map of the mode
+#   handicap-bed-fight  Bed Fight Handicap (Abel, 2/12): Bed Fight in rounds (handicap-bed-fight:
+#              below); each round won costs its winner a handicap of their choice (no chestplate,
+#              half the wool, no pickaxe, no axe, no shears, a slow respawn, a thin defense), kept
+#              to the end; a round won with handicaps-pour-gagner of them wins the game
+#   handicap-draft-bed-fight  the same, but the loser of the round chooses the winner's handicap
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -253,6 +262,9 @@ jeux:
   swap-bed-fight-1v3: swap-bed-fight
   swap-bed-fight-2v2: swap-bed-fight
   swap-bed-fight-3v3: swap-bed-fight
+  handicap-bed-fight-1v1: handicap-bed-fight
+  handicap-bed-fight-2v2: handicap-bed-fight
+  handicap-draft-bed-fight-1v1: handicap-draft-bed-fight
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
@@ -369,6 +381,18 @@ rotation-1v2:
 # (5 to 120). To set in game with Abel.
 swap-bed-fight:
   secondes-tour: 20
+
+# Bed Fight Handicap (Abel, 2/12): each round is a short Bed Fight: the beds go at lits-detruits
+# seconds (sudden death), nobody wins it at fin-manche; manches-max rounds at most (then the most
+# rounds won win). A round won with handicaps-pour-gagner handicaps wins the game (1 to 7); the
+# handicap is chosen within secondes-choix seconds (3 to 60), else drawn at random. To set in game
+# with Abel.
+handicap-bed-fight:
+  lits-detruits: 180
+  fin-manche: 300
+  manches-max: 12
+  handicaps-pour-gagner: 3
+  secondes-choix: 10
 
 # The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
 # each round so that each plays with each of the three others in turn. manches-top-bridge: the

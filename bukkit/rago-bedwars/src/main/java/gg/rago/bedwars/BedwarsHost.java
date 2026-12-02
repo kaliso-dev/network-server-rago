@@ -350,6 +350,10 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new BedFightGame(plugin, this, instance, mode.id(), name, sides);
             case SWAP_BED_FIGHT:
                 return new SwapBedFightGame(plugin, this, instance, mode.id(), name, sides);
+            case HANDICAP_BED_FIGHT:
+                return new HandicapBedFightGame(plugin, this, instance, mode.id(), name, sides, false);
+            case HANDICAP_DRAFT:
+                return new HandicapBedFightGame(plugin, this, instance, mode.id(), name, sides, true);
             case BLOCK_METHOD:
                 return new BlockMethodGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT:
@@ -1499,10 +1503,9 @@ final class BedwarsHost implements MatchHost, Listener {
         if (event.getAction() == Action.PHYSICAL) {
             return;
         }
-        if (game instanceof BlockMethodGame
-                && (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)
-                && ((BlockMethodGame) game).use(player, event.getItem())) {
-            // Block Method: the blaze rod (the round again), the map (the menu of the maps)
+        if ((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)
+                && game.use(player, event.getItem())) {
+            // Block Method: the blaze rod (the round again), the map (the menu of the maps); a mode's menu item
             event.setCancelled(true);
             return;
         }
@@ -1651,12 +1654,14 @@ final class BedwarsHost implements MatchHost, Listener {
         Player player = (Player) event.getWhoClicked();
         InventoryHolder menu = event.getView().getTopInventory().getHolder();
         if (menu instanceof ShopMenu.Holder || menu instanceof UpgradeMenu.Holder || menu instanceof FfaSpawnMenu.Holder
-                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder) {
+                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder || menu instanceof ChoiceMenu.Holder) {
             event.setCancelled(true);
             if (event.getRawSlot() < 0 || event.getRawSlot() >= event.getView().getTopInventory().getSize()) {
                 return;
             }
-            if (menu instanceof BlockMethodMenu.Holder) {
+            if (menu instanceof ChoiceMenu.Holder) {
+                ChoiceMenu.click(player, (ChoiceMenu.Holder) menu, event.getRawSlot());
+            } else if (menu instanceof BlockMethodMenu.Holder) {
                 BlockMethodMenu.click(player, (BlockMethodMenu.Holder) menu, event.getRawSlot());
             } else if (menu instanceof KitMenu.Holder) {
                 KitMenu.click(player, (KitMenu.Holder) menu, event.getRawSlot());
@@ -1679,7 +1684,7 @@ final class BedwarsHost implements MatchHost, Listener {
     public void onDrag(InventoryDragEvent event) {
         InventoryHolder menu = event.getView().getTopInventory().getHolder();
         if (menu instanceof ShopMenu.Holder || menu instanceof UpgradeMenu.Holder || menu instanceof FfaSpawnMenu.Holder
-                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder) {
+                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder || menu instanceof ChoiceMenu.Holder) {
             event.setCancelled(true);
         }
     }

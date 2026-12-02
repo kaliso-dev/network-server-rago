@@ -867,6 +867,11 @@ class BedwarsGame {
         return rules.respawnSeconds(settings.respawnSeconds());
     }
 
+    /** The wait before this player's next life: the game's ({@link #respawnSeconds()}), unless a mode makes it theirs. */
+    int respawnSeconds(Gamer gamer) {
+        return respawnSeconds();
+    }
+
     /** A player died (author: who gets the kill, or null), after the game counted it. */
     void died(Gamer victim, Gamer author, boolean finalKill) {
     }
@@ -1515,6 +1520,14 @@ class BedwarsGame {
     void beforeDeath(Player victim, Gamer gamer) {
     }
 
+    /**
+     * A right click with this item in hand (Block Method's blaze rod, a mode's menu item): true if
+     * the mode used it, and the click goes no further.
+     */
+    boolean use(Player player, ItemStack item) {
+        return false;
+    }
+
     /** The player ate or drank this (a golden apple, a potion), after the game let them: a mode may add to it. */
     void ate(Player player, ItemStack item) {
     }
@@ -1568,7 +1581,7 @@ class BedwarsGame {
     }
 
     private void respawnLater(final Player victim, final Gamer gamer) {
-        respawnLater(victim, gamer, respawnSeconds(), ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!", false);
+        respawnLater(victim, gamer, respawnSeconds(gamer), ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!", false);
     }
 
     /**
