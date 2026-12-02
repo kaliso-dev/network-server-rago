@@ -43,10 +43,8 @@ modes:
   bed-fight-1v1: [BedFight]
   bed-fight-2v2: [BedFight]
   bed-fight-1v2: [BedFight]
-  # Swap Bed Fight (Abel, 2/12): the Bed Fight map
+  # Swap Bed Fight (Abel, 2/12): the Bed Fight map; in 1v3 only (Abel, 2/12)
   swap-bed-fight-1v3: [BedFight]
-  swap-bed-fight-2v2: [BedFight]
-  swap-bed-fight-3v3: [BedFight]
   # Bed Fight Handicap (Abel, 2/12): the Bed Fight map
   handicap-bed-fight-1v1: [BedFight]
   handicap-bed-fight-2v2: [BedFight]
@@ -292,8 +290,6 @@ jeux:
   bed-fight-2v2: bed-fight
   bed-fight-1v2: bed-fight
   swap-bed-fight-1v3: swap-bed-fight
-  swap-bed-fight-2v2: swap-bed-fight
-  swap-bed-fight-3v3: swap-bed-fight
   handicap-bed-fight-1v1: handicap-bed-fight
   handicap-bed-fight-2v2: handicap-bed-fight
   handicap-draft-bed-fight-1v1: handicap-draft-bed-fight
