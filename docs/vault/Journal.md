@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [journal]
-maj: 2026-11-25
+maj: 2026-12-02
 ---
 # Journal
 
@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 2/12 | Abel : un **mur des liens** au lobby, à gauche du spawn, image miroir du bâtiment du leaderboard, trois PNJ (Rago Optimizer, Rago Client, Rago Practice) ; PR #93 (CI verte 14/14 sur `840193f`), installé sur le serveur de test à 16:52 (sauvegarde `sauvegarde-avant-mur-liens-2026-12-02`) ; liens YouTube demandés à Abel | [[Lobby]] |
 | 2/12 | Abel : Swap Bed Fight en **1v3 seulement** ; 2v2 et 3v3 retirés, PR #92 (CI verte 14/14 sur `f1beaab`), installé sur le serveur de test à 16:27 | [[Idées de nouveaux modes]] |
 | 2/12 | Abel : « code tout » ; cinq modes codés, une PR chacun : **Bed Fight Handicap** #87, **Eco Rounds** #88, **Rising Void** #89, **Emerald Rush+** #90, **Rush Defense** (seul contre RagoBot) #91 ; CI verte, installés sur le serveur de test (11:13), pas encore joués | [[Idées de nouveaux modes]] |
 | 2/12 | Abel choisit parmi les modes inventés (Build & Break refusé) ; **Swap Bed Fight** codé (1v3, 2v2, 3v3 ; swap toutes les 20 s), PR #86, installé sur le serveur de test ; Abel confirme le 1v3 et l'élimination d'équipe, donne les règles de l'Emerald Rush : idée « Emerald Rush+ » | [[Idées de nouveaux modes]] |

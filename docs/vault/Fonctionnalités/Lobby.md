@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [lobby, ragolobby]
-maj: 2026-11-25
+maj: 2026-12-02
 code: bukkit/rago-lobby
 ---
 # Lobby
@@ -28,6 +28,7 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51) : le
 - PNJ de modes (ouvrent leur catégorie de la boussole) dont **Ranked** (sur le point du PNJ Fun Practice depuis le 23/11, nom rouge gras comme Arenas, skin `ranked` à confirmer) ; le PNJ **Fun Practice** se pose avec `/lobby point funpractice`.
 - **Stats** (le profil du joueur au-dessus de la tête, [[Statistiques et classements]]), **Shop** (point `newshop`), **quêtes** (point `newquest`, `point-pnj-quetes:`), **Daily Chest** (point `newdailychest`, `point-coffre-du-jour:`), **sélecteur de leaderboard** (point `newleaderboardselector`).
 - **OUR OTHER PRODUCTS** : PNJ « Rago Client » et « Rago Optimizer » (`type: produit`, points `ragoclient` et `ragooptimizer`, skin de qRago), un clic écrit `rago-optimizer.com` et `discord.gg/ragooptimizer` dans le chat ; derrière eux, les panneaux `rago-client` et `rago-optimizer`.
+- **Mur des liens** (Abel, 2/12, PR #93, installé sur le serveur de test à 16:52) : à gauche du spawn, l'image miroir du bâtiment du leaderboard (x 19..24, y 65..95, z 0..24, symétrique par rapport au milieu des blocs x = 0), avec sa bande de verre et ses lanternes. Devant ses trois grandes travées, les PNJ `liens-optimizer`, `liens-client`, `liens-practice` (`type: produit`, `regard: point`, skin de qRago, andésite polie ; points en x 19.5, y 65, z 8.5 / 14.5 / 20.5, yaw 90) ; au-dessus de chacun, le texte de sa travée (`liens-<produit>-texte`, y 68.2). Un clic écrit le site et le Discord dans le chat : pour l'instant `rago-optimizer.com` et `discord.gg/ragooptimizer` pour les trois. La petite travée (z 2..4, en face du sélecteur) est vide. **À VÉRIFIER** : la chaîne YouTube de chaque produit (Abel veut website, discord, youtube) et un site ou Discord propre à chacun, à demander à Abel.
 - **Personnes** : « [OWNER] qRago » et « [DEV] kaliso_dev » (`type: personne`, points `qrago` et `kalisodev`, skin lu chez Mojang par `skin-joueur:`, pas encore vu en jeu). Les modérateurs jncl et nativ ont été retirés le 22/11.
 - **Salle des remerciements** (point `textremerciement`, `textes:`) : le texte de remerciement en anglais (validé le 22/11 : « Le texte est parfait »), avec qRago et kaliso_dev ; sur les côtés, deux blocs « INFORMATION : » de quatre lignes (23/11, mots « à confirmer »).
 - **Podiums** et murs de classement (`classements:`), mur des records des entraînements (point `records`, [[Records des entraînements]]).
