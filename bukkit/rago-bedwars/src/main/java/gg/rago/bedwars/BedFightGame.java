@@ -77,13 +77,20 @@ class BedFightGame extends BedwarsGame {
 
     BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
+        this(plugin, host, instance, modeId, modeName, sides, plugin.catalog());
+    }
+
+    /** A Bed Fight whose shop sells this catalog (Eco Rounds: the shop of a first rush). */
+    BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
+            List<List<Player>> sides, ShopCatalog catalog) {
         this(plugin, host, instance, modeId, modeName, sides, LoneTurns.draw(sides,
-                (one, other) -> plugin.lobby().sameParty(one.getUniqueId(), other.getUniqueId()), ThreadLocalRandom.current()));
+                (one, other) -> plugin.lobby().sameParty(one.getUniqueId(), other.getUniqueId()), ThreadLocalRandom.current()),
+                catalog);
     }
 
     private BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
-            List<List<Player>> sides, LoneTurns.Draw<Player> draw) {
-        super(plugin, host, instance, modeId, modeName, draw.sides);
+            List<List<Player>> sides, LoneTurns.Draw<Player> draw, ShopCatalog catalog) {
+        super(plugin, host, instance, modeId, modeName, draw.sides, catalog);
         // a 1v2 comes as one side, split: the player alone is the first team
         strong = sides.size() == 1 && sides.get(0).size() >= 2 ? teams.get(0) : null;
         LoneRotation.Settings settings = plugin.settings().rotation().bedFight();

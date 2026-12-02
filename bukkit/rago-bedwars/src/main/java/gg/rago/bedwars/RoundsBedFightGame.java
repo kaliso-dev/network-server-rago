@@ -35,7 +35,13 @@ abstract class RoundsBedFightGame extends BedFightGame {
 
     RoundsBedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
-        super(plugin, host, instance, modeId, modeName, sides);
+        this(plugin, host, instance, modeId, modeName, sides, plugin.catalog());
+    }
+
+    /** Rounds whose shop sells this catalog. */
+    RoundsBedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
+            List<List<Player>> sides, ShopCatalog catalog) {
+        super(plugin, host, instance, modeId, modeName, sides, catalog);
         for (Team team : teams) {
             wins.put(team, 0);
         }
