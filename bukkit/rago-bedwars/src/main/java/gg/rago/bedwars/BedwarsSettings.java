@@ -407,6 +407,13 @@ final class BedwarsSettings {
         /** Eco Rounds, Fixed Budget: everyone has eco-rounds.budget-fixe at each round, nothing kept. */
         ECO_FIXED("eco-fixed-budget"),
         /**
+         * Rising Void (Abel, 2/12): on the island of RisingVoid, one life, the void eating the map
+         * layer after layer from below (rising-void:); wool given in small amounts, supply chests
+         * higher and higher, a point to the highest player now and then; the last team standing
+         * wins, or the most points at the end.
+         */
+        RISING_VOID("rising-void"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -549,6 +556,8 @@ final class BedwarsSettings {
     private HandicapRules handicap = HandicapRules.DEFAULT;
     /** eco-rounds: see {@link EcoRules}. */
     private EcoRules eco = EcoRules.DEFAULT;
+    /** rising-void: see {@link RisingVoidRules}. */
+    private RisingVoidRules risingVoid = RisingVoidRules.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -689,6 +698,7 @@ final class BedwarsSettings {
         settings.swapSeconds = swapSeconds(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
+        settings.risingVoid = risingVoid(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -934,6 +944,62 @@ final class BedwarsSettings {
                 coins(config, at + ".defaite", base.loss), bounded(config, at + ".defaites-max", base.lossStreak, 1, 10),
                 coins(config, at + ".kill", base.kill), coins(config, at + ".lit", base.bed),
                 coins(config, at + ".budget-fixe", base.fixed), Collections.unmodifiableList(new ArrayList<>(shop)));
+    }
+
+    /** rising-void: the settings of Rising Void, in seconds. */
+    static final class RisingVoidRules {
+        static final RisingVoidRules DEFAULT = new RisingVoidRules(30, 8, 3, 30, 10, 16, 32, 64, 15, 360);
+
+        /** The calm at the start, before the void rises. */
+        final int calm;
+        /** Then it rises by one block every this many seconds. */
+        final int rise;
+        /** The layer it eats next turns to red glass this long before. */
+        final int warning;
+        /** A supply chest every this many seconds, higher than the highest player. */
+        final int chest;
+        /** Wool given every this many seconds... */
+        final int woolEvery;
+        /** ...this much of it... */
+        final int woolGiven;
+        /** ...after this much at the start... */
+        final int woolStart;
+        /** ...up to this much in the inventory. */
+        final int woolMax;
+        /** A point to the highest player every this many seconds. */
+        final int point;
+        /** The end of the game: the most points win it. */
+        final int duration;
+
+        RisingVoidRules(int calm, int rise, int warning, int chest, int woolEvery, int woolGiven, int woolStart,
+                int woolMax, int point, int duration) {
+            this.calm = calm;
+            this.rise = rise;
+            this.warning = warning;
+            this.chest = chest;
+            this.woolEvery = woolEvery;
+            this.woolGiven = woolGiven;
+            this.woolStart = woolStart;
+            this.woolMax = woolMax;
+            this.point = point;
+            this.duration = duration;
+        }
+    }
+
+    /** rising-void: see {@link RisingVoidRules} ({@link RisingVoidRules#DEFAULT} for each one missing). */
+    static RisingVoidRules risingVoid(ConfigurationSection config) {
+        RisingVoidRules base = RisingVoidRules.DEFAULT;
+        String at = "rising-void";
+        int rise = bounded(config, at + ".montee-secondes", base.rise, 2, 60);
+        int woolMax = bounded(config, at + ".laine-max", base.woolMax, 1, 576);
+        return new RisingVoidRules(bounded(config, at + ".calme-secondes", base.calm, 0, 300), rise,
+                bounded(config, at + ".alerte-secondes", base.warning, 0, rise - 1),
+                bounded(config, at + ".coffre-secondes", base.chest, 5, 300),
+                bounded(config, at + ".laine-secondes", base.woolEvery, 1, 120),
+                bounded(config, at + ".laine-donnee", base.woolGiven, 1, 64),
+                bounded(config, at + ".laine-depart", base.woolStart, 0, woolMax), woolMax,
+                bounded(config, at + ".point-secondes", base.point, 1, 300),
+                bounded(config, at + ".duree-secondes", base.duration, 60, 3600));
     }
 
     /** Coins of the config: [iron, gold, emeralds], from 0 to 999 each; the default when missing. */
@@ -1402,6 +1468,10 @@ final class BedwarsSettings {
 
     EcoRules eco() {
         return eco;
+    }
+
+    RisingVoidRules risingVoid() {
+        return risingVoid;
     }
 
     /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */

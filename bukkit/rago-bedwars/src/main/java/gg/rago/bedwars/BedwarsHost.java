@@ -358,6 +358,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new EcoRoundsGame(plugin, this, instance, mode.id(), name, sides, false);
             case ECO_FIXED:
                 return new EcoRoundsGame(plugin, this, instance, mode.id(), name, sides, true);
+            case RISING_VOID:
+                return new RisingVoidGame(plugin, this, instance, mode.id(), name, sides);
             case BLOCK_METHOD:
                 return new BlockMethodGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT:

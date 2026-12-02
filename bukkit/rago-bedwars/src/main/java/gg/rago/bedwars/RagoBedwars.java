@@ -120,6 +120,8 @@ public final class RagoBedwars extends JavaPlugin {
         // the maps of Capture the Flag, made the first time a mode of config.yml plays them
         ctfMap(CtfMaps.BRIDGE, CtfMaps::bridgePlan, CtfMaps::bridgeLayout);
         ctfMap(CtfMaps.CASTLE, CtfMaps::castlePlan, CtfMaps::castleLayout);
+        // the map of Rising Void, the same way
+        ctfMap(RisingVoidMap.WORLD, RisingVoidMap::plan, RisingVoidMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
@@ -209,7 +211,9 @@ public final class RagoBedwars extends JavaPlugin {
         BedwarsMap map = maps.getOrCreate(name);
         layout.accept(map);
         maps.save(map);
-        getLogger().info("Capture the Flag map " + name + " created");
+        // the line of the CI for the maps of Capture the Flag, kept as it was
+        getLogger().info((CtfMaps.isCtfMap(name) ? "Capture the Flag map " + name + " created"
+                : "Map " + name + " created by the plugin"));
     }
 
     @Override
