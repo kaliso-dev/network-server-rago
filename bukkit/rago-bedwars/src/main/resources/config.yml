@@ -51,6 +51,10 @@ modes:
   handicap-bed-fight-1v1: [BedFight]
   handicap-bed-fight-2v2: [BedFight]
   handicap-draft-bed-fight-1v1: [BedFight]
+  # Eco Rounds (Abel, 2/12): the Bed Fight map
+  eco-rounds-1v1: [BedFight]
+  eco-rounds-2v2: [BedFight]
+  eco-fixed-budget-1v1: [BedFight]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
@@ -158,6 +162,11 @@ modes:
 #              half the wool, no pickaxe, no axe, no shears, a slow respawn, a thin defense), kept
 #              to the end; a round won with handicaps-pour-gagner of them wins the game
 #   handicap-draft-bed-fight  the same, but the loser of the round chooses the winner's handicap
+#   eco-rounds  Eco Rounds (Abel, 2/12: Bed Fight Economy reworked): Bed Fight in rounds with the
+#              kit of Bed Wars (eco-rounds: below); before each round, the shop of a first rush
+#              with the player's bank, filled by the rounds, kills, beds and rounds lost; who
+#              survives a round keeps what they did not use
+#   eco-fixed-budget  the same, with the same budget for everyone at each round, nothing kept
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -265,6 +274,9 @@ jeux:
   handicap-bed-fight-1v1: handicap-bed-fight
   handicap-bed-fight-2v2: handicap-bed-fight
   handicap-draft-bed-fight-1v1: handicap-draft-bed-fight
+  eco-rounds-1v1: eco-rounds
+  eco-rounds-2v2: eco-rounds
+  eco-fixed-budget-1v1: eco-fixed-budget
   block-method-1v1: block-method
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
@@ -393,6 +405,31 @@ handicap-bed-fight:
   manches-max: 12
   handicaps-pour-gagner: 3
   secondes-choix: 10
+
+# Eco Rounds (Abel, 2/12): each round is a short Bed Fight with the kit of Bed Wars: the beds go at
+# lits-detruits seconds (sudden death), nobody wins it at fin-manche; manches-max rounds at most.
+# The first team to manches-pour-gagner rounds wins. Before each round the shop is open for
+# secondes-achat seconds (3 to 60) and sells boutique (ids of the shop) at the prices of Bed Wars.
+# Coins are [iron, gold, emeralds], 0 to 999 each: the bank at the start (depart), after each round
+# (par-manche), on top for a round won (victoire) or lost (defaite, times the rounds lost in a row,
+# defaites-max of them at most), for a kill (kill) and a bed broken (lit); in the Fixed Budget,
+# budget-fixe at each round and nothing else. To set in game with Abel.
+eco-rounds:
+  lits-detruits: 90
+  fin-manche: 150
+  manches-max: 9
+  manches-pour-gagner: 4
+  secondes-achat: 10
+  depart: [32, 4, 0]
+  par-manche: [24, 3, 0]
+  victoire: [8, 1, 0]
+  defaite: [16, 2, 0]
+  defaites-max: 3
+  kill: [4, 0, 0]
+  lit: [0, 2, 1]
+  budget-fixe: [64, 8, 1]
+  boutique: [wool, end_stone, plank, stone_sword, iron_sword, chainmail, iron_boots, diamond_boots, pickaxe,
+    ender_pearl, fireball, tnt]
 
 # The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
 # each round so that each plays with each of the three others in turn. manches-top-bridge: the

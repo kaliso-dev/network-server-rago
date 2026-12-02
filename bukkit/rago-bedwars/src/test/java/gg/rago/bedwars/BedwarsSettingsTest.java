@@ -83,7 +83,8 @@ class BedwarsSettingsTest {
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
                 "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
-                "handicap-draft-bed-fight-1v1", "block-method-1v1", "top-bed-fight-1v1",
+                "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1", "block-method-1v1",
+                "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
@@ -235,6 +236,18 @@ class BedwarsSettingsTest {
         assertEquals(12, handicap.rounds.max);
         assertEquals(3, handicap.toWin, "a round won with 3 handicaps wins the game");
         assertEquals(10, handicap.choiceSeconds);
+        for (String eco : Arrays.asList("eco-rounds-1v1", "eco-rounds-2v2")) {
+            assertEquals(BedwarsSettings.Kind.ECO_ROUNDS, settings.kind(eco), eco);
+            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(eco), eco + ": the map of the bed fight");
+        }
+        assertEquals(BedwarsSettings.Kind.ECO_FIXED, settings.kind("eco-fixed-budget-1v1"));
+        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("eco-fixed-budget-1v1"));
+        BedwarsSettings.EcoRules eco = settings.eco();
+        assertEquals(90, eco.rounds.bedsGone, "Eco Rounds: sudden death at 1:30 in a round (the vault, 2/12)");
+        assertEquals(4, eco.toWin, "first to 4 rounds");
+        assertEquals(10, eco.buySeconds, "10 seconds in the shop");
+        assertEquals(Arrays.asList(32, 4, 0), Arrays.asList(eco.start[0], eco.start[1], eco.start[2]));
+        assertEquals(BedwarsSettings.EcoRules.DEFAULT_SHOP, eco.shop);
         assertEquals(BedwarsSettings.Kind.BLOCK_METHOD, settings.kind("block-method-1v1"));
         assertEquals(Arrays.asList("GodMethod1", "GodMethod2", "MapV2", "MinemenBedFight"), settings.mapsOf("block-method-1v1"),
                 "the four maps of the owner (28/11), the player chooses among them");

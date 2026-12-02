@@ -84,9 +84,9 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 30,
+      "modes": 33,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 11,
+      "modes": 12,
       "also": [
         "ranked-2v2",
         "skyrise-2v2",
@@ -209,6 +209,7 @@
         "bed-fight-2v2",
         "swap-bed-fight-2v2",
         "handicap-bed-fight-2v2",
+        "eco-rounds-2v2",
         "top-bridge-2v2",
         "block-fight-2v2"
       ]
@@ -305,6 +306,16 @@
         "handicap-bed-fight-1v1",
         "handicap-bed-fight-2v2",
         "handicap-draft-bed-fight-1v1"
+      ]
+    },
+    {
+      "id": "eco-rounds",
+      "name": "Eco Rounds",
+      "description": "Bed fight in rounds: buy before each one with your bank, keep what you did not use.",
+      "modes": [
+        "eco-rounds-1v1",
+        "eco-rounds-2v2",
+        "eco-fixed-budget-1v1"
       ]
     },
     {
@@ -916,6 +927,57 @@
       "event": false,
       "sizeOf": null,
       "description": "Bed fight Handicap, but the loser of each round chooses the handicap of the winner.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "eco-rounds-1v1",
+      "name": "Eco Rounds 1v1",
+      "colour": "#55FF55",
+      "icon": "GOLD_INGOT",
+      "category": "duels",
+      "group": "eco-rounds",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight in rounds: before each one, buy with your bank. Survive and keep what you did not use. First to 4 rounds.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "eco-rounds-2v2",
+      "name": "Eco Rounds 2v2",
+      "colour": "#55FF55",
+      "icon": "GOLD_INGOT",
+      "category": "duels",
+      "group": "eco-rounds",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Eco Rounds, two against two: buy for the rush or save for the next round.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "eco-fixed-budget-1v1",
+      "name": "Eco Rounds Fixed Budget 1v1",
+      "colour": "#55FF55",
+      "icon": "GOLD_INGOT",
+      "category": "duels",
+      "group": "eco-rounds",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Eco Rounds with the same budget for both at each round: only what you buy counts.",
       "plugins": [
         "bedwars"
       ]

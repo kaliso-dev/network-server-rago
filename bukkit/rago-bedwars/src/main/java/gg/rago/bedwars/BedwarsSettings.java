@@ -398,6 +398,15 @@ final class BedwarsSettings {
         /** Bed Fight Handicap, Draft: the same, but the loser of the round chooses the winner's handicap. */
         HANDICAP_DRAFT("handicap-draft-bed-fight"),
         /**
+         * Eco Rounds (Abel, 2/12: Bed Fight Economy reworked): Bed Fight in rounds with the kit of
+         * Bed Wars, each round after a buy phase in the shop of Bed Wars with the iron, gold and
+         * emeralds of the player's bank (eco-rounds: rounds won, kills, beds, a bonus for each round
+         * lost); who survives a round keeps what they did not use.
+         */
+        ECO_ROUNDS("eco-rounds"),
+        /** Eco Rounds, Fixed Budget: everyone has eco-rounds.budget-fixe at each round, nothing kept. */
+        ECO_FIXED("eco-fixed-budget"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -538,6 +547,8 @@ final class BedwarsSettings {
     private int swapSeconds = 20;
     /** handicap-bed-fight: see {@link HandicapRules}. */
     private HandicapRules handicap = HandicapRules.DEFAULT;
+    /** eco-rounds: see {@link EcoRules}. */
+    private EcoRules eco = EcoRules.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -677,6 +688,7 @@ final class BedwarsSettings {
         settings.rotation = rotation(config);
         settings.swapSeconds = swapSeconds(config);
         settings.handicap = handicap(config);
+        settings.eco = eco(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -854,6 +866,93 @@ final class BedwarsSettings {
         return new HandicapRules(Rounds.of(config, "handicap-bed-fight", base.rounds),
                 bounded(config, "handicap-bed-fight.handicaps-pour-gagner", base.toWin, 1, Handicap.values().length),
                 bounded(config, "handicap-bed-fight.secondes-choix", base.choiceSeconds, 3, 60));
+    }
+
+    /** eco-rounds: the settings of Eco Rounds. Coins are {iron, gold, emeralds}. */
+    static final class EcoRules {
+        /** What the shop sells in Eco Rounds (ids of the shop): what the first rush of Ranked Bed Wars buys. */
+        static final List<String> DEFAULT_SHOP = Collections.unmodifiableList(Arrays.asList("wool", "end_stone", "plank",
+                "stone_sword", "iron_sword", "chainmail", "iron_boots", "diamond_boots", "pickaxe", "ender_pearl",
+                "fireball", "tnt"));
+        static final EcoRules DEFAULT = new EcoRules(new Rounds(90, 150, 9), 4, 10, new int[] {32, 4, 0},
+                new int[] {24, 3, 0}, new int[] {8, 1, 0}, new int[] {16, 2, 0}, 3, new int[] {4, 0, 0},
+                new int[] {0, 2, 1}, new int[] {64, 8, 1}, DEFAULT_SHOP);
+
+        final Rounds rounds;
+        /** The rounds a team must win to win the game. */
+        final int toWin;
+        /** How long the shop is open before each round. */
+        final int buySeconds;
+        /** The bank of each player at the start. */
+        final int[] start;
+        /** What each player gets after each round. */
+        final int[] perRound;
+        /** What each player of the team that won the round gets on top. */
+        final int[] win;
+        /** What each player of a team that lost the round gets on top, times its rounds lost in a row. */
+        final int[] loss;
+        /** The most rounds lost in a row counted in the bonus of a loss. */
+        final int lossStreak;
+        /** What a kill gives its author. */
+        final int[] kill;
+        /** What a bed broken gives who broke it. */
+        final int[] bed;
+        /** Fixed Budget: the bank of each player at each round. */
+        final int[] fixed;
+        /** The ids of the shop sold. */
+        final List<String> shop;
+
+        EcoRules(Rounds rounds, int toWin, int buySeconds, int[] start, int[] perRound, int[] win, int[] loss,
+                int lossStreak, int[] kill, int[] bed, int[] fixed, List<String> shop) {
+            this.rounds = rounds;
+            this.toWin = toWin;
+            this.buySeconds = buySeconds;
+            this.start = start;
+            this.perRound = perRound;
+            this.win = win;
+            this.loss = loss;
+            this.lossStreak = lossStreak;
+            this.kill = kill;
+            this.bed = bed;
+            this.fixed = fixed;
+            this.shop = shop;
+        }
+    }
+
+    /** eco-rounds: see {@link EcoRules} ({@link EcoRules#DEFAULT} for each one missing). */
+    static EcoRules eco(ConfigurationSection config) {
+        EcoRules base = EcoRules.DEFAULT;
+        String at = "eco-rounds";
+        Rounds rounds = Rounds.of(config, at, base.rounds);
+        List<String> shop = config.isSet(at + ".boutique") ? config.getStringList(at + ".boutique") : base.shop;
+        if (shop.isEmpty()) {
+            throw new IllegalArgumentException(at + ".boutique: a list of ids of the shop (wool, stone_sword...)");
+        }
+        return new EcoRules(rounds, bounded(config, at + ".manches-pour-gagner", base.toWin, 1, rounds.max),
+                bounded(config, at + ".secondes-achat", base.buySeconds, 3, 60), coins(config, at + ".depart", base.start),
+                coins(config, at + ".par-manche", base.perRound), coins(config, at + ".victoire", base.win),
+                coins(config, at + ".defaite", base.loss), bounded(config, at + ".defaites-max", base.lossStreak, 1, 10),
+                coins(config, at + ".kill", base.kill), coins(config, at + ".lit", base.bed),
+                coins(config, at + ".budget-fixe", base.fixed), Collections.unmodifiableList(new ArrayList<>(shop)));
+    }
+
+    /** Coins of the config: [iron, gold, emeralds], from 0 to 999 each; the default when missing. */
+    static int[] coins(ConfigurationSection config, String path, int[] otherwise) {
+        if (!config.isSet(path)) {
+            return otherwise;
+        }
+        List<Integer> list = config.getIntegerList(path);
+        if (list.size() != 3) {
+            throw new IllegalArgumentException(path + ": [iron, gold, emeralds]");
+        }
+        int[] coins = new int[3];
+        for (int i = 0; i < 3; i++) {
+            if (list.get(i) < 0 || list.get(i) > 999) {
+                throw new IllegalArgumentException(path + ": from 0 to 999 each");
+            }
+            coins[i] = list.get(i);
+        }
+        return coins;
     }
 
     /** chase: the settings of Chase ({@link Chase#DEFAULT} for each one missing). */
@@ -1299,6 +1398,10 @@ final class BedwarsSettings {
 
     HandicapRules handicap() {
         return handicap;
+    }
+
+    EcoRules eco() {
+        return eco;
     }
 
     /** The rounds of one life of a Top Bridge Rotation 2v2 (rotation-2v2.manches-top-bridge, 6 by default). */

@@ -2286,6 +2286,14 @@ class BedwarsGame {
 
     /** At the start and after each death: the wooden sword, the armour, the tools and shears kept. */
     void giveKit(Player player, Gamer gamer) {
+        bedwarsKit(player, gamer);
+    }
+
+    /**
+     * The kit of Bed Wars, whatever the mode gives: the wooden sword, the armour, the tools and
+     * shears the player has (Eco Rounds gives it in the Bed Fight map).
+     */
+    final void bedwarsKit(Player player, Gamer gamer) {
         PlayerInventory inventory = player.getInventory();
         inventory.clear();
         wearArmor(player, gamer);
