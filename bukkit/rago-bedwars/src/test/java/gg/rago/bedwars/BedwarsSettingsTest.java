@@ -81,7 +81,8 @@ class BedwarsSettingsTest {
                 "first-rush", "first-rush-duo", "first-rush-full", "first-rush-full-duo", "top-bridge-ffa", "ffa",
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
                 "attack-defense-1v1", "attack-defense-2v2", "clutch-scenario-1v1", "clutch-scenario-1v2",
-                "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "block-method-1v1", "top-bed-fight-1v1",
+                "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
+                "swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3", "block-method-1v1", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
@@ -216,6 +217,11 @@ class BedwarsSettingsTest {
         assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("bed-fight-2v2"), "the owner's Bed Fight map");
         assertEquals(BedwarsSettings.Kind.BED_FIGHT, settings.kind("bed-fight-1v2"));
         assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("bed-fight-1v2"), "the 1v2 on the same map");
+        for (String swap : Arrays.asList("swap-bed-fight-1v3", "swap-bed-fight-2v2", "swap-bed-fight-3v3")) {
+            assertEquals(BedwarsSettings.Kind.SWAP_BED_FIGHT, settings.kind(swap), swap);
+            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(swap), swap + ": the map of the bed fight");
+        }
+        assertEquals(20, settings.swapSeconds(), "Swap Bed Fight: a swap every 20 seconds (Abel, 2/12)");
         assertEquals(BedwarsSettings.Kind.BLOCK_METHOD, settings.kind("block-method-1v1"));
         assertEquals(Arrays.asList("GodMethod1", "GodMethod2", "MapV2", "MinemenBedFight"), settings.mapsOf("block-method-1v1"),
                 "the four maps of the owner (28/11), the player chooses among them");

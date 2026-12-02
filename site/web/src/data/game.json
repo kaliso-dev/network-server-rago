@@ -84,9 +84,9 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Swap Bed fight, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 24,
+      "modes": 27,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 9,
+      "modes": 10,
       "also": [
         "ranked-2v2",
         "skyrise-2v2",
@@ -207,6 +207,7 @@
         "first-rush-full-duo",
         "attack-defense-2v2",
         "bed-fight-2v2",
+        "swap-bed-fight-2v2",
         "top-bridge-2v2",
         "block-fight-2v2"
       ]
@@ -283,6 +284,16 @@
       "modes": [
         "top-bed-fight-1v1",
         "top-bed-fight-1v2"
+      ]
+    },
+    {
+      "id": "swap-bed-fight",
+      "name": "Swap Bed fight",
+      "description": "Bed fight, one of each team on the map: every 20 seconds the next one takes over, right where the other stood.",
+      "modes": [
+        "swap-bed-fight-1v3",
+        "swap-bed-fight-2v2",
+        "swap-bed-fight-3v3"
       ]
     },
     {
@@ -792,6 +803,57 @@
       "event": false,
       "sizeOf": null,
       "description": "One alone in the middle of the bridge, the two others come from both ends: rounds of one life, each plays alone in turn. The most points win.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "swap-bed-fight-1v3",
+      "name": "Swap Bed fight 1v3",
+      "colour": "#55FF55",
+      "icon": "WATCH",
+      "category": "duels",
+      "group": "swap-bed-fight",
+      "format": "1v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One alone against three who take turns on the map: every 20 seconds the next one takes over where the other stood.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "swap-bed-fight-2v2",
+      "name": "Swap Bed fight 2v2",
+      "colour": "#55FF55",
+      "icon": "WATCH",
+      "category": "duels",
+      "group": "swap-bed-fight",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A bed fight 1v1 on the map, two in each team: every 20 seconds your teammate takes over where you stood, with your stuff.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "swap-bed-fight-3v3",
+      "name": "Swap Bed fight 3v3",
+      "colour": "#55FF55",
+      "icon": "WATCH",
+      "category": "duels",
+      "group": "swap-bed-fight",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A bed fight 1v1 on the map, three in each team: every 20 seconds the next one takes over where the other stood.",
       "plugins": [
         "bedwars"
       ]

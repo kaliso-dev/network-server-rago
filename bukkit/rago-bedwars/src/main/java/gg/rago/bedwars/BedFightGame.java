@@ -61,7 +61,7 @@ class BedFightGame extends BedwarsGame {
      * For each player, the item each slot of their inventory held at their last death (null:
      * nothing): the next life gives the kit in the same places.
      */
-    private final Map<UUID, Material[]> layouts = new HashMap<>();
+    final Map<UUID, Material[]> layouts = new HashMap<>();
     /** The team of the player alone of a 1v2, with the better stuff; null in a 1v1 or 2v2. */
     private final Team strong;
     /** The rounds of a 1v2 in turn; null in a 1v1, a 2v2, or a 1v2 with a party of two. */
