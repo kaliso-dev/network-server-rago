@@ -535,10 +535,10 @@ class LobbySettingsTest {
     @Test
     void readsTheBundledNpcs() throws Exception {
         LobbySettings settings = LobbySettings.load(bundledConfig());
-        assertEquals(18, settings.npcs().size(), "six NPCs of modes, one per way to play (Ranked on the point of the"
+        assertEquals(21, settings.npcs().size(), "six NPCs of modes, one per way to play (Ranked on the point of the"
                 + " Fun Practice NPC before, the Fun Practice on a point of its own, 23/11); the shop, the stats, the leaderboard selector, the boards and the wall"
                 + " of the week; qRago and kaliso_dev; Rago Client and Rago Optimizer (the moderators jncl and nativ out"
-                + " since 22/11, 17h56)");
+                + " since 22/11, 17h56); the three of the links wall (Abel, 2/12)");
         for (String gone : Arrays.asList("ranked", "ffa", "clutchscenario", "attackanddefense", "rbwsolo1v1ou2v2skyrise",
                 "firstrushnebucgelatosoloduo", "invispracticearwhayinvasion", "realisticplat",
                 "blockplacementarena", "attackdefenseversionrbw", "blockinpractice", "partieprivee", "funmod2", "jncl", "nativ")) {

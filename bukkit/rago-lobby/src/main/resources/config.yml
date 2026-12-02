@@ -627,6 +627,40 @@ pnj:
     liens:
       - "&c&lRAGO &8» &fRago Optimizer: &erago-optimizer.com"
       - "&c&lRAGO &8» &fJoin our Discord: &ediscord.gg/ragooptimizer"
+  # THE LINKS WALL (Abel, 2/12: « un deuxième mur comme celui du leaderboard, pour les liens Rago
+  # Optimizer, Rago Client et le discord du serveur Rago Practice »), left of the spawn, the mirror
+  # image of the leaderboard build: in front of each of its three bays, an NPC of the product (type
+  # produit: a click writes its links in the chat), looking out of the wall (regard: point), on
+  # polished andesite as the leaderboard selector. Their points: /lobby point liens-optimizer,
+  # liens-client, liens-practice. The links: website and Discord as /site and /discord; the YouTube
+  # channels and a website of each product are to come from Abel.
+  liens-optimizer:
+    nom: "&b&lRago Optimizer"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &fRago Optimizer: &erago-optimizer.com"
+      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+  liens-client:
+    nom: "&b&lRago Client"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &fRago Client: &erago-optimizer.com"
+      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+  liens-practice:
+    nom: "&b&lRago Practice"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &fRago Practice: &erago-optimizer.com"
+      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
 
 # The texts of the lobby (textes:), each on its own point (/lobby point <name>), the same for
 # everyone; a click does nothing. Its lines (lignes:, from 1 to 30, top to bottom, colours with &)
@@ -659,6 +693,23 @@ textes:
       - "&fNo friends online? &eRagoBot &fplays with you, any time."
       - "&fEvery mode, like a real player, &e40 ms &fping."
       - "&eWarm up before Ranked&f, or learn with &eno pressure&f."
+  # The bays of the links wall (Abel, 2/12), above the NPC of each product (points liens-optimizer-texte,
+  # liens-client-texte, liens-practice-texte, in front of the andesite of the bay)
+  liens-optimizer-texte:
+    lignes:
+      - "&6&lRAGO OPTIMIZER"
+      - "&fWebsite: &erago-optimizer.com"
+      - "&fDiscord: &ediscord.gg/ragooptimizer"
+  liens-client-texte:
+    lignes:
+      - "&6&lRAGO CLIENT"
+      - "&fWebsite: &erago-optimizer.com"
+      - "&fDiscord: &ediscord.gg/ragooptimizer"
+  liens-practice-texte:
+    lignes:
+      - "&6&lRAGO PRACTICE"
+      - "&fWebsite: &erago-optimizer.com"
+      - "&fDiscord: &ediscord.gg/ragooptimizer"
 
 # The points of the daily reward chest (DAILY REWARD above it, a click opens the Daily Chest)
 # and of the quests NPC (/lobby point <name>): daily and quests when left out. The chest stands on
