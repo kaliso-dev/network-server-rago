@@ -278,10 +278,10 @@ groupes:
       - "the map: every 20 seconds the"
       - "next one takes over, right"
       - "where the other stood."
-  # Bed Fight Handicap (Abel, 2/12): an anvil, the weight of the handicaps
+  # Bed Fight Handicap (Abel, 2/12): obsidian, the weight of the handicaps (the site has no texture of the anvil)
   handicap-bed-fight:
     nom: "&aBed fight Handicap"
-    icone: ANVIL
+    icone: OBSIDIAN
     description:
       - "Bed fight in rounds: each round"
       - "won costs you a handicap. Win"
@@ -1764,7 +1764,7 @@ modes:
     nom: "&aBed fight Handicap 1v1"
     categorie: duels
     groupe: handicap-bed-fight
-    icone: ANVIL
+    icone: OBSIDIAN
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
@@ -1778,7 +1778,7 @@ modes:
     nom: "&aBed fight Handicap 2v2"
     categorie: duels
     groupe: handicap-bed-fight
-    icone: ANVIL
+    icone: OBSIDIAN
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
@@ -1791,7 +1791,7 @@ modes:
     nom: "&aBed fight Handicap Draft 1v1"
     categorie: duels
     groupe: handicap-bed-fight
-    icone: ANVIL
+    icone: OBSIDIAN
     equipes: 2
     joueurs-par-equipe: 1
     classe: false

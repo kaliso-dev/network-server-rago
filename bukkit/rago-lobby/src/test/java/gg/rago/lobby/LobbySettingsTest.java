@@ -368,7 +368,7 @@ class LobbySettingsTest {
         assertEquals("handicap-bed-fight", duels.get(3).group.id(), "Bed fight Handicap after them (Abel, 2/12)");
         assertEquals(Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2", "handicap-draft-bed-fight-1v1"),
                 displayIds(settings.modesOfGroup("handicap-bed-fight")), "Bed fight Handicap in 1v1, 2v2, and its Draft in 1v1");
-        assertEquals(Material.ANVIL, settings.group("handicap-bed-fight").icon(), "an anvil: the weight of the handicaps");
+        assertEquals(Material.OBSIDIAN, settings.group("handicap-bed-fight").icon(), "obsidian: the weight of the handicaps");
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2", "handicap-draft-bed-fight-1v1")) {
             assertEquals("bed-fight-1v1", settings.kitMode(handicap), handicap + ": the kit of the bed fight");
         }
