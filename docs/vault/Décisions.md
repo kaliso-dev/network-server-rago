@@ -59,6 +59,7 @@ Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils so
 | 25/11 | Créer ce vault pour passer sur un compte Claude Team | [[Mettre à jour le vault]] |
 
 ## Abandonné
+- 02/12 : Swap Bed Fight 2v2 et 3v3 (PR #86) retirés, Abel : « met le en mod 1v3 uniquement » (PR #92) ; le jeu reste le même.
 - 07/11 : ping simulé au corps à corps (PR #8 fermée) : injouable en jeu.
 - 22/11 : PNJ des modérateurs jncl (« directement ») et nativ (« woryes ») au lobby, retirés à la demande de Sofiene ; le rang Mod en jaune clair reste.
 - 22/11 : boussole « comme sur Minemen » (catégories en haut, modes en dessous) : remplacée par la boussole d'avant.
