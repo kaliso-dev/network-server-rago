@@ -18,11 +18,10 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 
 | Id | Nom en jeu | Format | Plugin | Ce que c'est (texte du jeu) |
 |---|---|---|---|---|
-| `ranked-classic-1v1` | Ranked Bedwars 1v1 | 1v1 ; groupe `ranked`, classé (ELO partagé avec 2v2, 3v3, 4v4) ; ajouté le 3/12 | RagoBedwars | Ranked Bedwars in 1v1, on the RBW maps: one ELO with the 2v2, 3v3 and 4v4. |
+| `ranked-1v1` | Ranked Bedwars 1v1 | 1v1 ; groupe `ranked`, classé (ELO RBW partagé avec 2v2, 3v3, 4v4 depuis le 3/12) | RagoBedwars | Ranked Bedwars in 1v1, on the RBW maps: one ELO with the 2v2, 3v3 and 4v4. |
 | `ranked-2v2` | Ranked Bedwars 2v2 | 2v2 ; groupe `ranked`, classé (ELO) | RagoBedwars | Ranked Bedwars, two against two, on the RBW maps. |
 | `ranked-3v3` | Ranked Bedwars 3v3 | 3v3 ; groupe `ranked`, classé (ELO) | RagoBedwars | Ranked Bedwars, three against three, on the RBW maps. |
 | `ranked-4v4` | Ranked Bedwars 4v4 | 4v4 ; groupe `ranked`, classé (ELO) | RagoBedwars | Ranked Bedwars, four against four, on the RBW maps. |
-| `ranked-1v1` | Ranked Bedwars 1v1 RBW | 1v1 RBW ; groupe `ranked`, classé (son propre ELO) ; « Ranked Bedwars 1v1 » jusqu'au 3/12 | RagoBedwars | The 1v1 RBW, on the 20 maps of the RBW queue: its own ELO goes up or down after every game. |
 | `ranked-bed-fight-1v1` | Ranked Bed Fight 1v1 | 1v1 ; classé (ELO) | RagoBedwars | Bed fight in 1v1, ranked: your ELO goes up or down after every game. |
 | `ranked-top-bridge-1v1` | Ranked Top Bridge 1v1 | 1v1 ; classé (ELO) | RagoBedwars | Top Bridge in 1v1, ranked: the first to 5 points wins, your ELO follows. |
 | `ranked-bridge-fight-1v1` | Ranked Bridge Fight 1v1 | 1v1 ; classé (ELO) | RagoPractice | Bridge fight in 1v1, ranked: first to 5, your ELO follows. |

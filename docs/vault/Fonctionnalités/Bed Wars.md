@@ -23,7 +23,7 @@ Les modes Bed Wars sont joués par **RagoBedwars** (`bukkit/rago-bedwars`, 59 cl
 ## Les modes
 | Mode | Ids | En bref |
 |---|---|---|
-| **Ranked Bedwars** | Classique `ranked-classic-1v1`, `ranked-2v2` à `ranked-4v4` ; 1v1 RBW `ranked-1v1` (forge lente) | les 20 maps de la file RBW (Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan), chacune avec sa hauteur max ; un ELO pour les quatre Classique, un pour le 1v1 RBW ([[Files, Ranked et ELO]]) ; sur les maps à 4 îles, les îles des côtés gardent forge, shop et upgrades (`forges-partout:`, `shops-partout:`) |
+| **Ranked Bedwars** | `ranked-1v1` à `ranked-4v4` (forge moyenne pour les quatre depuis le 3/12) | les 20 maps de la file RBW (Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan), chacune avec sa hauteur max ; un seul ELO pour les quatre, RBW ([[Files, Ranked et ELO]]) ; sur les maps à 4 îles, les îles des côtés gardent forge, shop et upgrades (`forges-partout:`, `shops-partout:`) |
 | RBW Sky Rise | `skyrise-1v1`, `skyrise-2v2` | une vraie partie RBW sur SkyRise |
 | RBW Sky Rise Resources | `skyrise-resources-1v1/2v2` | Sky Rise avec forges et shops des 6 îles vides à prendre, forges lentes (40 fers, 5 ors/min) |
 | First Rush | `first-rush`, `first-rush-duo` | partie réelle sur deux **îles voisines** ; maps duo au choix : Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc ; spawns corrigés sur Nebuc et Gelato (21/11), les autres attendent le point Hypixel |
