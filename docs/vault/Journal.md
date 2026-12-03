@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 3/12 | Abel : menu « Titles », une ligne vide sous le name tag (titres à partir de la 3e ligne) ; PR #96 (commit 14689ba, CI 14/14 verte), installé à 05:25 (sauvegarde `sauvegarde-avant-menu-titres-2026-12-03`, plugins seulement) | [[Progression et récompenses]] |
 | 3/12 | Abel : menu « Rago Shop », une ligne vide sous l'émeraude (5 lignes) ; PR #95 (commit ac20926, CI 14/14 verte après relance du test RagoBot qui tombe dans le vide), installé à 05:08 (sauvegarde `sauvegarde-avant-menu-shop-2026-12-03`, plugins seulement) | [[Rangs, boutique et cosmétiques]] |
 | 3/12 | Abel : menu du PNJ de stats refait (tête, ligne vide, catégories sur une ligne centrée, ligne vide) ; PR #94 (commit 865d092, CI 14/14 verte), installé à 04:38 (sauvegarde `sauvegarde-avant-menu-stats-2026-12-03`, plugins seulement) | [[Statistiques et classements]] |
 | 3/12 | Abel : sélecteur du podium déplacé (0.46 65 41.58) et mur « Top players » un bloc plus bas (y 64) ; points seulement, installé à 04:18 (sauvegarde `sauvegarde-avant-selecteur-podium-2-2026-12-03`) | [[Lobby]] |

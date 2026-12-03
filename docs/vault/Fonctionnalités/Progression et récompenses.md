@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [niveau, xp, quêtes, daily, récompenses]
-maj: 2026-11-25
+maj: 2026-12-03
 code: bukkit/rago-lobby (NetworkLevel, LevelRewards, LevelMenu, Quests, QuestsNpc, GettingStarted, DailyChest, DailyRewards, Titles, TitlesMenu, WeeklyRewards, XpBoosters, HeadLines), bukkit/rago-practice (PracticeXp)
 ---
 # Progression et récompenses
@@ -38,6 +38,7 @@ Série de jours : +25 points par jour d'affilée après le premier, jusqu'à 7 (
 
 ## Les titres des modes (`/titles`, `titres:`)
 Gagnés avec les victoires : paliers Bronze, Silver, Gold, Platinum, Diamond, Master, Legend, Mythic, en cinq niveaux chacun (Bronze I à 10 victoires, Silver I à 75, Gold I à 200, Mythic I à 10 000). Portés dans le chat (`[12✫] [Sumo Gold III] [PREMIUM+] Pseudo`). Pas de titre pour les modes classés (leurs divisions jouent ce rôle).
+Menu « Titles » (6 lignes, Abel, 3/12, PR #96) : le name tag en haut, une ligne vide, les titres par rangées de 7 à partir de la 3e ligne (21 titres dans config.yml), les boutons en bas ; au-delà de 21 titres (28 au plus), ils repartent de la 2e ligne.
 
 ## Les Rago Points (`rago-points:`)
 Victoire 20, défaite 5, kill 2, nouveau niveau = niveau × 10, 1 point pour 3 XP des entraînements et events, Daily Chest. Dépensés dans la boutique : [[Rangs, boutique et cosmétiques]].
