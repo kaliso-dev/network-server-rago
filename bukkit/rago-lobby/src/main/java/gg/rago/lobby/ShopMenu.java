@@ -46,10 +46,21 @@ final class ShopMenu {
         this.store = store;
     }
 
+    /**
+     * The rows of the main page: the points on top, a row of space, the ranks and the cosmetics, a
+     * row of space, then the gift, the styles, the daily reward, the boosters and the starter pack
+     * (Abel, 3/12: « rajoute une ligne de vide entre l'emerald et les item du milieu »).
+     */
+    static final int MAIN_ROWS = 5;
+    /** The first slot of the row of the ranks and the cosmetics. */
+    static final int MIDDLE_ROW = 18;
+    /** The first slot of the last row. */
+    static final int LAST_ROW = 36;
+
     /** The main page: the player's points, then the ranks and each type of cosmetic. */
     void open(Player player) {
         PlayerStats profile = profiles.of(player);
-        ClickMenu menu = new ClickMenu(4, "Rago Shop");
+        ClickMenu menu = new ClickMenu(MAIN_ROWS, "Rago Shop");
         int level = book.level(player.getUniqueId());
         menu.set(4, ClickMenu.item(Material.EMERALD, ChatColor.GREEN + "Your Rago Points",
                 ChatColor.GOLD + String.format(java.util.Locale.US, "%,d", profile.points()) + " Rago Points",
@@ -73,8 +84,8 @@ final class ShopMenu {
         }
         rankLore.add("");
         rankLore.add(Brand.ACCENT + "Click to browse");
-        menu.set(10, ClickMenu.item(Material.GOLD_INGOT, 0, ChatColor.GOLD + "Ranks", rankLore), (p, right) -> openRanks(p));
-        int slot = 12;
+        menu.set(MIDDLE_ROW + 1, ClickMenu.item(Material.GOLD_INGOT, 0, ChatColor.GOLD + "Ranks", rankLore), (p, right) -> openRanks(p));
+        int slot = MIDDLE_ROW + 3;
         for (final Cosmetic.Type type : Cosmetic.Type.values()) {
             List<String> lore = new ArrayList<>();
             for (String line : type.description()) {
@@ -112,11 +123,11 @@ final class ShopMenu {
             lore.add("");
             lore.add(ChatColor.LIGHT_PURPLE + "For PREMIUM and above");
             lore.add(Brand.ACCENT + "Click to choose a player");
-            menu.set(27, ClickMenu.item(Material.FIREWORK_CHARGE, 0, ChatColor.GOLD + "Gift a rank", lore),
+            menu.set(LAST_ROW, ClickMenu.item(Material.FIREWORK_CHARGE, 0, ChatColor.GOLD + "Gift a rank", lore),
                     (p, right) -> openGiftTargets(p));
         }
         if (styles != null) {
-            menu.set(29, ClickMenu.item(Material.NAME_TAG, 0, ChatColor.LIGHT_PURPLE + "Name colours & badges", listOf(
+            menu.set(LAST_ROW + 2, ClickMenu.item(Material.NAME_TAG, 0, ChatColor.LIGHT_PURPLE + "Name colours & badges", listOf(
                     "Gradient names, and badges after",
                     "your name: §c§lRAGO§7, §6§lBETTER§7, §4§lPVP§7...",
                     "", Brand.ACCENT + "Click to browse")), (p, right) -> styles.open(p));
@@ -125,7 +136,7 @@ final class ShopMenu {
         int bonus = profiles.server().points().streakBonus(
                 Profiles.nextStreak(profile.dailyDay(), profile.dailyStreak(), StatsPeriod.dayKey(System.currentTimeMillis()),
                         StatsPeriod.previousDayKey(System.currentTimeMillis())));
-        menu.set(31, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
+        menu.set(LAST_ROW + 4, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
                 ready ? Brand.ACCENT + "The Daily Chest waits!" : ChatColor.GRAY + "Claimed today",
                 "",
                 "Rago Points, Network XP or a",
@@ -144,7 +155,7 @@ final class ShopMenu {
                 });
         if (boosters != null) {
             long left = profile.boosterLeftMs();
-            menu.set(33, ClickMenu.item(Material.EXP_BOTTLE, Brand.XP + "Boosters",
+            menu.set(LAST_ROW + 6, ClickMenu.item(Material.EXP_BOTTLE, Brand.XP + "Boosters",
                     Brand.XP + "x3 Network XP" + ChatColor.GRAY + " for 30 minutes", "of play, for " + ChatColor.GOLD
                             + String.format(java.util.Locale.US, "%,d", XpBoosters.PRICE) + " Rago Points" + ChatColor.GRAY + ".",
                     ChatColor.GOLD + "x3 Rago Points" + ChatColor.GRAY + ": the points boosters.",
@@ -158,7 +169,7 @@ final class ShopMenu {
         }
         if (store != null) {
             StarterPack pack = profiles.server().starterPack();
-            menu.set(35, ClickMenu.glow(ClickMenu.item(Material.CHEST, 0, pack.name + (pack.discount() > 0 ? " " + ChatColor.RED
+            menu.set(LAST_ROW + 8, ClickMenu.glow(ClickMenu.item(Material.CHEST, 0, pack.name + (pack.discount() > 0 ? " " + ChatColor.RED
                     + ChatColor.BOLD + "-" + pack.discount() + "%" : ""), listOf(
                     "Rago Points, XP boosters and",
                     "cosmetics, once per player.",
