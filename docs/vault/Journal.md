@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [journal]
-maj: 2026-12-02
+maj: 2026-12-03
 ---
 # Journal
 
@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 3/12 | Abel : « installe » ; tout était déjà installé (20:12) ; ses 112 blocs posés en mode build de 20:17 à 21:47 listés dans `rago-outils/lobby/abel_2026-12-02_soir.txt`, monde copié dans `sauvegarde-lobby-abel-5-2026-12-03-0417` | [[Lobby]] |
 | 2/12 | Abel : « enregistre aussi les blocs que j'ai cassés et posés » ; ses 1 082 blocs depuis le 1/12 22:13 listés dans `rago-outils/lobby/abel_2026-12-02.txt`, monde copié dans `sauvegarde-lobby-abel-4-2026-12-02-2017` (20:17) | [[Lobby]] |
 | 2/12 | Abel : PNJ de modes **reculés de 2 blocs** ; mur « Top players » et PNJ de stats `profil2` à droite des PNJ de modes ; près du podium, un simple **sélecteur** « Change Top: ... » (`selecteur-podium:`), PR #93 (CI verte 14/14 sur `4f1a421`), installé sur le serveur de test à 20:11 ; socles de `duels` et `practice` corrigés à 20:12 | [[Lobby]] |
 | 2/12 | Abel : mur des liens, textes des travées remontés au-dessus des noms des PNJ (y 68.9) ; **PNJ Stats** `profil3` dans la petite travée, PR #93 (CI verte 14/14 sur `491318f` après deux relances : jar vanilla non téléchargé, puis RagoBot tombé dans le vide au test des bots) ; installé à 18:26 | [[Lobby]] |
