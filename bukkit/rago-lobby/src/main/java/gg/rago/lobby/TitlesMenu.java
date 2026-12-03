@@ -36,9 +36,17 @@ final class TitlesMenu {
         this.back = back;
     }
 
-    /** The slot of the n-th title (from 0): four rows of seven, in the middle of the menu. */
-    static int slot(int index) {
-        return 10 + 9 * (index / 7) + index % 7;
+    /** The titles a row of space under the name tag leaves room for: three rows of seven. */
+    static final int UNDER_A_SPACE = 21;
+
+    /**
+     * The slot of the n-th of {@code count} titles (from 0), rows of seven in the middle of the
+     * menu: from the third row, a row of space under the name tag (Abel, 3/12: « rajouter une
+     * ligne de vide entre le name tag et les items »); from the second row above 21 titles, up to
+     * four rows.
+     */
+    static int slot(int index, int count) {
+        return (count <= UNDER_A_SPACE ? 19 : 10) + 9 * (index / 7) + index % 7;
     }
 
     void open(Player player) {
@@ -68,7 +76,7 @@ final class TitlesMenu {
                 lore.add(Brand.ACCENT + "Click to wear it");
             }
             ItemStack item = ClickMenu.item(icon(family), 0, title == null ? ChatColor.GRAY + family.name : title.text(), lore);
-            menu.set(slot(i), wearing ? ClickMenu.glow(item) : item, (p, right) -> {
+            menu.set(slot(i, Math.min(families.size(), Titles.MAX_FAMILIES)), wearing ? ClickMenu.glow(item) : item, (p, right) -> {
                 profiles.setTitle(p, family.key);
                 if (title != null) {
                     open(p);
