@@ -62,7 +62,7 @@ final class ProfileMenu {
             lore.add("");
             lore.add(ChatColor.WHITE + "Ranked divisions " + ChatColor.GRAY + "(" + ChatColor.stripColor(lobby.server().season().name())
                     + ")");
-            // the modes sharing an ELO once: "1v1/2v2 Elo: Coal 0" (Abel, 3/12)
+            // the modes sharing an ELO once: "2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
             for (GameMode mode : StatsMenu.rankedRatings(ranked, book.ladder())) {
                 lore.add(ChatColor.GRAY + StatsMenu.ratingShortName(mode, ranked, book.ladder()) + " Elo: "
                         + book.ladder().format(book.elo(id, mode.id())));

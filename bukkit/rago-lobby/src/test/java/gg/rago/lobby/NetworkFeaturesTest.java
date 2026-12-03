@@ -324,9 +324,9 @@ class NetworkFeaturesTest {
         assertEquals(EloLadder.DEFAULT.divisions().size(), settings.elo().divisions().size());
         assertEquals(35, settings.elo().after(0, true, false));
         assertEquals(5, settings.elo().mvpBonus());
-        // Abel, 3/12: Ranked Bedwars 1v1 and 2v2 one ELO, 3v3 and 4v4 another
-        assertEquals(java.util.Arrays.asList("ranked-1v1", "ranked-2v2"), settings.elo().sharing("ranked-2v2"));
-        assertEquals(java.util.Arrays.asList("ranked-3v3", "ranked-4v4"), settings.elo().sharing("ranked-3v3"));
+        // Abel, 3/12: two Ranked Bedwars ELOs, the 1v1's, and one for the 2v2, 3v3 and 4v4
+        assertEquals(java.util.Arrays.asList("ranked-2v2", "ranked-3v3", "ranked-4v4"), settings.elo().sharing("ranked-3v3"));
+        assertEquals(Collections.singletonList("ranked-1v1"), settings.elo().sharing("ranked-1v1"));
         assertEquals(Collections.singletonList("ranked-sumo"), settings.elo().sharing("ranked-sumo"));
         assertEquals(20, settings.points().win);
         assertEquals(22, settings.cosmetics().size());

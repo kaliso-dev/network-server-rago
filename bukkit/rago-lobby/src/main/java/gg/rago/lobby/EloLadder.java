@@ -12,7 +12,7 @@ import java.util.Map;
  * loss takes one, set by the player's division: much to win and little to lose at the bottom, the
  * other way round at the top, so that the divisions spread the players out. The MVP of the game
  * (the most kills) gets a bonus, won or lost. The ELO never goes below 0. Modes can share one ELO
- * (elo.partage: Ranked Bedwars 1v1 and 2v2, 3v3 and 4v4, Abel 3/12): a game of one moves it for
+ * (elo.partage: Ranked Bedwars 2v2, 3v3 and 4v4, Abel 3/12): a game of one moves it for
  * all. Immutable.
  */
 final class EloLadder {

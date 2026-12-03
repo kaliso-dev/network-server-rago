@@ -76,7 +76,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
         PlayerStats profile = book.get(id);
         List<String> mine = new ArrayList<>();
         List<GameMode> ranked = StatsMenu.rankedModes(lobby.settings());
-        // the modes sharing an ELO (elo.partage) once: "1v1/2v2 Gold 245"
+        // the modes sharing an ELO (elo.partage) once: "2v2/3v3/4v4 Gold 245"
         for (GameMode mode : StatsMenu.rankedRatings(ranked, ladder)) {
             boolean played = false;
             int peak = 0;
