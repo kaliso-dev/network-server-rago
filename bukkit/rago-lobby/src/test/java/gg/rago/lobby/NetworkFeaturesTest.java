@@ -156,6 +156,10 @@ class NetworkFeaturesTest {
         assertEquals(10, ShopMenu.slotOf(0));
         assertEquals(16, ShopMenu.slotOf(6));
         assertEquals(19, ShopMenu.slotOf(7));
+        // Abel, 3/12: the Rago Shop, the points, a row of space, the ranks and cosmetics, a row of space, the rest
+        assertEquals(5, ShopMenu.MAIN_ROWS);
+        assertEquals(2, ShopMenu.MIDDLE_ROW / 9);
+        assertEquals(ShopMenu.MAIN_ROWS - 1, ShopMenu.LAST_ROW / 9);
         assertTrue(ProfileMenu.bar(0.5f).replaceAll("§.", "").length() == 10);
         // Abel, 29/11: an empty row between the second row of items and the titles and daily reward
         assertEquals(6, ProfileMenu.ROWS);
