@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [lobby, menus, boussole]
-maj: 2026-11-25
+maj: 2026-12-03
 code: bukkit/rago-lobby (ModeMenu, ModeCategory, ModeDisplay, FirstJoinMenu, ClickMenu)
 ---
 # Boussole et menus
@@ -26,7 +26,7 @@ Son nom dans la couleur de sa catégorie, son format, sa description, le **nombr
 ## Les autres menus
 - **Premier menu** « What do you want to do? » (`FirstJoinMenu`, `premiere-venue:`).
 - **Profil** (tête, `/profile`) : niveau, rang, titre, points, divisions, stats, amis, réglages, titres, boutique ([[Progression et récompenses]]).
-- **Réglages** (`/settings`) : messages, invitations, heure du ciel, Play again, vitesse du lobby.
+- **Réglages** (`/settings`) : messages, invitations, heure du ciel, Play again, vitesse du lobby. 5 lignes (Abel, 3/12, PR #97) : une ligne vide, les réglages sur deux lignes, une ligne vide, « Go back » au milieu de la dernière.
 - **Menu d'un joueur** (clic droit sur lui) : sa tête, son rang, son niveau, son ELO, puis duel, stats, invitation en party, demande d'ami, et Staff pour le staff (`PlayerMenu`).
 - **Menu des stats** (PNJ de stats) : les catégories avec leurs totaux, puis leurs modes ([[Statistiques et classements]]).
 - **Menus des entraînements** : un menu Settings (variantes, valeurs, Bot KB…) à la place des colorants, gardé d'une partie à l'autre ([[Entraînements]]).
