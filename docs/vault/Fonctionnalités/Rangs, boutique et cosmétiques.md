@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [rangs, vip, premium, boutique, cosmétiques, monétisation]
-maj: 2026-11-25
+maj: 2026-12-03
 code: bukkit/rago-lobby (Ranks, RankDef, NetworkRanks, ShopMenu, StoreMenu, StarterPack, GiftRequests, Cosmetic, CosmeticEffects, NameStyle, NameLooks, StyleMenu, XpBoosters, Nicks, LobbyGadgets)
 ---
 # Rangs, boutique et cosmétiques
@@ -23,6 +23,7 @@ Neuf rangs, du plus haut au plus bas : **OWNER, ADMIN, DEV, MOD, HELPER, BUILDER
 La boutique en ligne donnera les rangs depuis la console : `/rank give <joueur> vip|premium`. Le staff et MEDIA héritent de PREMIUM.
 
 ## Boutique du jeu (`/shop`) et PNJ Shop
+- **Menu « Rago Shop »** (émeraude de la barre, `/shop`), 5 lignes (Abel, 3/12, PR #95) : les Rago Points (émeraude) en haut, une ligne vide, les rangs et les cosmétiques, une ligne vide, puis offrir un rang, couleurs de pseudo, Daily reward, boosters, pack de départ.
 - **18 cosmétiques** (traînées de projectiles, effets de kill, effets de victoire), chacun débloqué à un niveau, achetés en Rago Points ; ils ne jouent qu'en partie.
 - **Couleurs de pseudo** (`/style`, `styles:`) : dégradés animés (Pink, Fire, Ocean, Forest, Sunset, Ice, Galaxy, Rainbow, Shadow ; Aqua, Gold, Legend par niveau), couleurs fixes à 3 000 points, dégradés fixes Cherry et Mint à 6 000 ; badges (`✦`, RAGO, BETTER, PVP, YT, `✫100`, couronne ♛, badges de saison) ; le + de PREMIUM+ (noir à 50 000 points).
 - **Boosters** (`/booster`) : 30 minutes de jeu ; booster d'XP ×3 (2 500 points ou en ligne), booster du jour PREMIUM ×2, booster de points ×3 (en ligne, pack). `/booster give` depuis la console.
