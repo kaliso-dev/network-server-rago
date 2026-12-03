@@ -80,8 +80,8 @@ final class StatsMenu {
         List<ModeCategory> shown = withModes(settings.categories(), settings.modes());
         int count = shown.size() + (other ? 1 : 0);
         int[] slots = categorySlots(count);
-        // the head, a row of space, then the categories
-        ClickMenu menu = new ClickMenu(slots[slots.length - 1] / 9 + 1, titleOf(viewer, player, name));
+        // the head, a row of space, the categories, a row of space
+        ClickMenu menu = new ClickMenu(categoryRows(slots), titleOf(viewer, player, name));
         long now = System.currentTimeMillis();
         String day = StatsPeriod.dayKey(now);
         String week = StatsPeriod.weekKey(now);
@@ -101,15 +101,39 @@ final class StatsMenu {
     }
 
     /**
-     * The slots of so many categories in the third row of the first page: one slot apart, in the
-     * middle (four: 19, 21, 23, 25), as the selector does; side by side from 18 above five.
+     * The slots of so many categories in the third row of the first page, centred: one slot apart
+     * up to five (four: 19, 21, 23, 25), as the selector does; above five side by side in the
+     * middle, the middle column free when their number is even so that the row stays centred (six:
+     * 19, 20, 21, 23, 24, 25; Abel, 3/12, « les item dans une ligne au milieu »). More than a row
+     * holds go on the rows under it, each centred.
      */
     static int[] categorySlots(int count) {
         int[] slots = new int[Math.max(1, count)];
         for (int i = 0; i < slots.length; i++) {
-            slots[i] = slots.length <= 5 ? CATEGORY_ROW + 4 - (slots.length - 1) + 2 * i : CATEGORY_ROW + i;
+            int row = i / 9;
+            slots[i] = CATEGORY_ROW + 9 * row + rowColumn(i % 9, Math.min(9, slots.length - 9 * row));
         }
         return slots;
+    }
+
+    /** The column (0 to 8) of the n-th of {@code count} items of a row of categories, centred. */
+    static int rowColumn(int index, int count) {
+        if (count <= 5) {
+            return (9 - (2 * count - 1)) / 2 + 2 * index;
+        }
+        if (count % 2 == 0) {
+            int half = count / 2;
+            return index < half ? 4 - half + index : 5 + index - half;
+        }
+        return (9 - count) / 2 + index;
+    }
+
+    /**
+     * The rows of the first page: the head, a row of space, the categories, and a row of space at
+     * the end (Abel, 3/12).
+     */
+    static int categoryRows(int[] slots) {
+        return Math.min(6, slots[slots.length - 1] / 9 + 2);
     }
 
     /**

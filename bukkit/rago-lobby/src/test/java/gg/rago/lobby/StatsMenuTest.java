@@ -84,7 +84,19 @@ class StatsMenuTest {
         assertEquals(Collections.singletonList(22), list(StatsMenu.categorySlots(1)));
         assertEquals(Arrays.asList(20, 22, 24), list(StatsMenu.categorySlots(3)));
         assertEquals(Arrays.asList(18, 20, 22, 24, 26), list(StatsMenu.categorySlots(5)));
-        assertEquals(Arrays.asList(18, 19, 20, 21, 22, 23), list(StatsMenu.categorySlots(6)), "side by side above five");
+        assertEquals(Arrays.asList(19, 20, 21, 23, 24, 25), list(StatsMenu.categorySlots(6)),
+                "side by side above five, the middle free when even");
+        assertEquals(Arrays.asList(19, 20, 21, 22, 23, 24, 25), list(StatsMenu.categorySlots(7)));
+        assertEquals(Arrays.asList(18, 19, 20, 21, 23, 24, 25, 26), list(StatsMenu.categorySlots(8)));
+        assertEquals(Arrays.asList(18, 19, 20, 21, 22, 23, 24, 25, 26, 31), list(StatsMenu.categorySlots(10)),
+                "more than a row: the next row, centred");
+    }
+
+    @Test
+    void aRowOfSpaceUnderTheCategories() {
+        assertEquals(4, StatsMenu.categoryRows(StatsMenu.categorySlots(6)), "head, space, categories, space");
+        assertEquals(4, StatsMenu.categoryRows(StatsMenu.categorySlots(1)));
+        assertEquals(5, StatsMenu.categoryRows(StatsMenu.categorySlots(10)));
     }
 
     private static List<Integer> list(int[] slots) {
