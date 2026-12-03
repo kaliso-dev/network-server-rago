@@ -42,7 +42,7 @@ jouent comme des joueurs :
 6. RagoUn défie RagoDeux avec `/duel RagoDeux sumo`, RagoDeux accepte avec `/duel accept RagoUn`
    (ce que lance le bouton cliquable), le duel démarre sans passer par la file, puis RagoDeux
    abandonne ;
-7. une partie de Ranked Bedwars 1v1 sur la map de démo de RagoBedwars (`bw-demo`, créée au
+7. une partie de Ranked Bedwars 1v1 RBW sur la map de démo de RagoBedwars (`bw-demo`, créée au
    démarrage, et copiée dans `bw_bw-demo_1` où se joue la partie) : les deux tapent
    `/queue ranked-1v1`, arrivent sur leur île avec une épée en bois et une armure en cuir, le
    scoreboard montre les équipes et les kills. Après « Fight! », RagoUn ramasse le fer de son
