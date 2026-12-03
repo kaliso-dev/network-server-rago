@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [stats, classements, leaderboards]
-maj: 2026-11-25
+maj: 2026-12-03
 code: bukkit/rago-lobby (StatsService, StatsBook, StatsFiles, PlayerStats, ModeStats, StatsMenu, StatsDisplays, BoardStat, PodiumPlace, WeeklyRewards, TeamStreak)
 ---
 # Statistiques et classements
@@ -17,7 +17,7 @@ Retour à [[Lobby]]. Détail : `bukkit/rago-lobby/README.md` (« Les stats », �
 
 ## Où les voir
 - `/stats [joueur]`, `/top elo|level|wins|kills|fkdr|streak|games|points [mode]`.
-- **PNJ de stats** (`type: stats`, skin « l'analyste ») : au-dessus, le profil de celui qui regarde ; un clic ouvre « Your stats » par catégorie puis par mode.
+- **PNJ de stats** (`type: stats`, skin « l'analyste ») : au-dessus, le profil de celui qui regarde ; un clic ouvre « Your stats » par catégorie puis par mode. Première page (Abel, 3/12, PR #94) : la tête en haut, une ligne vide, les catégories sur une ligne centrée (jusqu'à 5 : une case d'écart ; au-delà côte à côte, la colonne du milieu libre si leur nombre est pair), une ligne vide à la fin (4 lignes).
 - **Murs de classements** (`classements:`) : 1 à 5 tableaux côte à côte, top 10 + place du joueur ; clic = période (jour, semaine, à vie) ou mode classé ; tableaux groupés (mur `top` : niveau, ELO, FKDR, kills, parties). **Podiums** (`podium:`, marches `top1`…`top3`) avec le skin des premiers.
 - **Sélecteur de leaderboards** (plan 3.1, PNJ `newleaderboardselector`) : menu des stats (meilleure série, niveau, ELO par mode classé, victoires, kills, FKDR, WLR, parties), affichées sur les trois murs Daily, Weekly et Lifetime ; FKDR/WLR du jour et de la semaine avec un minimum de parties (5 le jour, 15 la semaine).
 - Stats au-dessus du pseudo : `/display` ([[Progression et récompenses]]).

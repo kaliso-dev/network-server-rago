@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 3/12 | Abel : menu du PNJ de stats refait (tête, ligne vide, catégories sur une ligne centrée, ligne vide) ; PR #94 (commit 865d092, CI 14/14 verte), installé à 04:38 (sauvegarde `sauvegarde-avant-menu-stats-2026-12-03`, plugins seulement) | [[Statistiques et classements]] |
 | 3/12 | Abel : sélecteur du podium déplacé (0.46 65 41.58) et mur « Top players » un bloc plus bas (y 64) ; points seulement, installé à 04:18 (sauvegarde `sauvegarde-avant-selecteur-podium-2-2026-12-03`) | [[Lobby]] |
 | 3/12 | Abel : « installe » ; tout était déjà installé (20:12) ; ses 112 blocs posés en mode build de 20:17 à 21:47 listés dans `rago-outils/lobby/abel_2026-12-02_soir.txt`, monde copié dans `sauvegarde-lobby-abel-5-2026-12-03-0417` | [[Lobby]] |
 | 2/12 | Abel : « enregistre aussi les blocs que j'ai cassés et posés » ; ses 1 082 blocs depuis le 1/12 22:13 listés dans `rago-outils/lobby/abel_2026-12-02.txt`, monde copié dans `sauvegarde-lobby-abel-4-2026-12-02-2017` (20:17) | [[Lobby]] |
