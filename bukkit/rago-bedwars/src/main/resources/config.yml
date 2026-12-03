@@ -703,7 +703,9 @@ forge:
     Lighthouse: {solo: lente, equipes: moyenne}
     Lotus: {solo: lente, equipes: moyenne}
   modes:
-    ranked-1v1: {vitesse: lente, or-secondes: 7.5}
+    # the 1v1 (Abel, 3/12): the forge of the 2v2, 3v3 and 4v4 it shares its ELO with (the slower
+    # forge of the 1v1 RBW left with it)
+    ranked-1v1: {vitesse: moyenne}
     ranked-2v2: {vitesse: moyenne}
     ranked-3v3: {vitesse: moyenne}
     ranked-4v4: {vitesse: moyenne}

@@ -230,7 +230,7 @@
           "colour": "#AAAAAA"
         }
       ],
-      "description": "Ranked Bedwars 1v1 to 4v4, and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1: each with its own ELO and divisions.",
+      "description": "Ranked Bedwars 1v1 to 4v4 (one ELO for the four, RBW), and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1, by divisions.",
       "skin": "ranked",
       "modes": 9,
       "also": []
@@ -478,7 +478,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Ranked Bedwars in 1v1, on the 20 maps of the RBW queue: your ELO goes up or down after every game.",
+      "description": "Ranked Bedwars in 1v1, on the RBW maps: one ELO with the 2v2, 3v3 and 4v4.",
       "plugins": [
         "bedwars"
       ]

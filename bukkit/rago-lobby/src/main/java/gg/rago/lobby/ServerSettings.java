@@ -672,6 +672,45 @@ final class ServerSettings {
     // --- ELO ------------------------------------------------------------------------------------
 
     private static EloLadder readElo(ConfigurationSection section) {
+        EloLadder ladder = readDivisions(section);
+        if (section == null || !section.contains("partage")) {
+            return ladder;
+        }
+        // elo.partage: lists of modes that share one ELO ([ranked-1v1, ranked-2v2])
+        List<List<String>> sharing = new ArrayList<>();
+        List<?> lists = section.getList("partage");
+        if (lists == null) {
+            throw new IllegalArgumentException("elo.partage: a list of lists of modes, [ranked-1v1, ranked-2v2]");
+        }
+        for (Object entry : lists) {
+            if (!(entry instanceof List)) {
+                throw new IllegalArgumentException("elo.partage: each entry a list of modes, [ranked-1v1, ranked-2v2]");
+            }
+            List<String> modes = new ArrayList<>();
+            for (Object id : (List<?>) entry) {
+                modes.add(String.valueOf(id));
+            }
+            sharing.add(modes);
+        }
+        // elo.noms-partage: the name of a shared ELO, by one of its modes (ranked-1v1: "RBW")
+        Map<String, String> names = new java.util.LinkedHashMap<>();
+        ConfigurationSection named = section.getConfigurationSection("noms-partage");
+        if (section.contains("noms-partage") && named == null) {
+            throw new IllegalArgumentException("elo.noms-partage: a mode of a shared ELO and its name, ranked-2v2: \"RBW\"");
+        }
+        if (named != null) {
+            for (String id : named.getKeys(false)) {
+                names.put(id, named.getString(id));
+            }
+        }
+        try {
+            return ladder.withSharing(sharing, names);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("elo.partage, elo.noms-partage: " + e.getMessage(), e);
+        }
+    }
+
+    private static EloLadder readDivisions(ConfigurationSection section) {
         if (section == null) {
             return EloLadder.DEFAULT;
         }

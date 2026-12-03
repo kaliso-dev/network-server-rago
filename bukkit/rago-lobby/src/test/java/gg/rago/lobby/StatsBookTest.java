@@ -3,6 +3,7 @@ package gg.rago.lobby;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import gg.rago.game.GameMode;
@@ -149,6 +150,62 @@ class StatsBookTest {
         // An unranked mode does not touch the ELO.
         win(book, SUMO, BOB, ALICE, SUNDAY);
         assertEquals(0, book.get(BOB).mode("sumo").elo);
+    }
+
+    @Test
+    void rankedBedwarsSharesOneElo() {
+        // Abel, 3/12: one Ranked Bedwars ELO, RBW, for the 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW left)
+        EloLadder ladder = EloLadder.DEFAULT.withSharing(Collections.singletonList(
+                Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4")));
+        GameMode duo = new GameMode("ranked-2v2", "Ranked 2v2", 2, 2, true);
+        GameMode trio = new GameMode("ranked-3v3", "Ranked 3v3", 2, 3, true);
+        StatsBook book = new StatsBook(0, NetworkLevel.DEFAULT, ladder);
+        win(book, duo, ALICE, BOB, SUNDAY);
+        assertEquals(35, book.elo(ALICE, "ranked-2v2"));
+        assertEquals(35, book.elo(ALICE, "ranked-4v4"), "the 4v4 has the ELO of the 2v2");
+        assertEquals(35, book.elo(ALICE, "ranked-1v1"), "the 1v1 too");
+        assertEquals(0, book.elo(ALICE, "ranked-sumo"), "a ranked duel has its own");
+        win(book, trio, ALICE, BOB, SUNDAY);
+        assertEquals(70, book.elo(ALICE, "ranked-3v3"), "a 3v3 game goes on from the 2v2 ELO");
+        assertEquals(70, book.elo(ALICE, "ranked-2v2"));
+        assertEquals(70, book.get(ALICE).mode("ranked-2v2").elo, "written in both");
+        win(book, RANKED, ALICE, BOB, SUNDAY);
+        assertEquals(105, book.elo(ALICE, "ranked-1v1"), "a 1v1 game goes on from the same ELO");
+        assertEquals(105, book.elo(ALICE, "ranked-4v4"));
+        // the boards of the 1v1, 2v2, 3v3 and 4v4 are one: the same players, the change of their games
+        assertEquals(Arrays.asList("Alice", "Bob"), names(book.ranking(BoardStat.ELO, StatsPeriod.ALL, "ranked-4v4", SUNDAY).rows()));
+        assertEquals(105, book.ranking(BoardStat.ELO, StatsPeriod.ALL, "ranked-2v2", SUNDAY).rows().get(0).value());
+        assertEquals(105, book.ranking(BoardStat.ELO, StatsPeriod.DAY, "ranked-3v3", SUNDAY).rows().get(0).value());
+        assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"), ladder.sharing("ranked-1v1"));
+        assertEquals(Collections.singletonList("ranked-sumo"), ladder.sharing("ranked-sumo"));
+    }
+
+    @Test
+    void eloFromBeforeTheSharingTakesTheHighest() {
+        EloLadder ladder = EloLadder.DEFAULT.withSharing(Collections.singletonList(Arrays.asList("ranked-1v1", "ranked-2v2")));
+        StatsBook book = new StatsBook(0, NetworkLevel.DEFAULT, ladder);
+        win(book, RANKED, ALICE, BOB, SUNDAY);
+        PlayerStats alice = book.get(ALICE);
+        ModeStats duo = alice.modeOrNew("ranked-2v2");
+        duo.record(true, StatsPeriod.dayKey(SUNDAY), StatsPeriod.weekKey(SUNDAY), true);
+        duo.elo = 120;
+        assertEquals(120, book.elo(ALICE, "ranked-1v1"));
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
+                Arrays.asList(Arrays.asList("ranked-1v1", "ranked-2v2"), Arrays.asList("ranked-2v2", "ranked-3v3"))));
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
+                Collections.singletonList(Collections.singletonList("ranked-1v1"))));
+        // elo.noms-partage: a name for a shared ELO only, one per ELO, not blank
+        java.util.List<java.util.List<String>> pool = Collections.singletonList(Arrays.asList("ranked-1v1", "ranked-2v2"));
+        assertEquals("RBW", EloLadder.DEFAULT.withSharing(pool, Collections.singletonMap("ranked-2v2", "RBW")).sharedName("ranked-1v1"));
+        assertEquals(null, EloLadder.DEFAULT.withSharing(pool).sharedName("ranked-1v1"));
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
+                pool, Collections.singletonMap("ranked-3v3", "RBW")));
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
+                pool, Collections.singletonMap("ranked-1v1", " ")));
+        java.util.Map<String, String> twice = new java.util.HashMap<>();
+        twice.put("ranked-1v1", "RBW");
+        twice.put("ranked-2v2", "Classique");
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(pool, twice));
     }
 
     @Test

@@ -341,12 +341,9 @@ class BedwarsSettingsTest {
         assertEquals(100, forge.gold(2).ticks);
         assertEquals(16, forge.gold(8).max);
         assertArrayEquals(new int[] {1}, forge.gold(4).batches);
-        // the RBW queue, slower than a 4v4: 60 iron and 8 gold a minute in 1v1, 90 and 12 in teams
-        BedwarsSettings.Forge solo = forge.forMode("ranked-1v1");
-        assertEquals(1200 / 60, solo.iron("Archway", 1, 4).ticks);
-        assertEquals(1200 / 60, solo.iron("Antenna", 1, 2).ticks, "on every map");
-        assertEquals(150, solo.gold(4).ticks);
-        for (String teams : new String[] {"ranked-2v2", "ranked-3v3", "ranked-4v4"}) {
+        // the RBW queue, slower than a 4v4: 90 iron and 12 gold a minute; the 1v1 too, the forge of the
+        // 2v2 to 4v4 it shares its ELO with (Abel, 3/12: the 1v1 RBW and its slower forge left)
+        for (String teams : new String[] {"ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"}) {
             assertEquals(1200 / 90, forge.forMode(teams).iron("Archway", 2, 4).ticks, teams);
             assertEquals(100, forge.forMode(teams).gold(4).ticks, teams);
         }

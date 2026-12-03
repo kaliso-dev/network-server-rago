@@ -332,6 +332,7 @@ class LobbySettingsTest {
         assertEquals("ranked", ranked.get(0).group.id(), "Ranked Bedwars first, in Ranked (plan 3.7)");
         assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"),
                 displayIds(settings.modesOfGroup("ranked")));
+        assertEquals("1v1", settings.display("ranked-1v1").format(), "one Ranked Bedwars 1v1 (Abel, 3/12: the 1v1 RBW left)");
         assertEquals(Arrays.asList("top-bridge-1v1", "top-bridge-2v2", "top-bridge-rotation-2v2"),
                 displayIds(settings.modesOfGroup("top-bridge")));
         assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2", "block-fight-1v2", "block-fight-rotation-2v2",

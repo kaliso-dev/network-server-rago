@@ -183,11 +183,11 @@ categories:
     icone: DIAMOND_SWORD
     slogan: "&6Your ELO &7in every game"
     description:
-      - "Ranked Bedwars 1v1 to 4v4, and"
+      - "Ranked Bedwars 1v1 to 4v4 (one"
+      - "ELO for the four, RBW), and"
       - "Bed Fight, Top Bridge, Block"
-      - "Placement, Sumo and Boxing in"
-      - "1v1: each with its own ELO and"
-      - "divisions."
+      - "Placement, Sumo and Boxing"
+      - "in 1v1, by divisions."
 
 # At each arrival in the lobby, the ways to play in the chat: a line per category (its name and
 # slogan), a click opens its modes (/play category); at the first arrival, a title too. false: none.
@@ -1035,6 +1035,17 @@ elo:
     Opal: {couleur: "&9", elo: 800, victoire: 15, defaite: 30}
     Amethyst: {couleur: "&5", elo: 900, victoire: 10, defaite: 30}
     Obsidian: {couleur: "&0", elo: 1000, victoire: 10, defaite: 35}
+  # Modes that share one ELO (Abel, 3/12): the Ranked Bedwars 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW,
+  # with its own ELO, left the same day: "Supprime le RBW 1v1"). A game of one moves it for all of
+  # them, and the menus, the profile and the boards show it once ("RBW Elo: Coal 0", its name
+  # below). An ELO from before they shared it: the highest of them.
+  partage:
+    - [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+  # The name of a shared ELO, by one of its modes (Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en
+  # just RBW ELO"): "RBW Elo: Coal 0" in the menus and the profile, "RBW" on the boards. Without
+  # one, the sizes of its modes ("1v1/2v2/3v3/4v4 Elo").
+  noms-partage:
+    ranked-1v1: "RBW"
 
 # The ranked season (/season), as on the Ranked Bedwars servers: a new numero starts every ranked
 # ELO again from 0 (change it, then restart the server). The best ELO each player reached in the
@@ -1495,6 +1506,9 @@ outils-owner:
 #   format             how the menus and the queue show its size ("1v3"), instead of the one its
 #                      teams make (2v2; one team of 4 players: "4 joueurs")
 modes:
+  # Ranked Bedwars (Abel, 3/12): the 1v1, 2v2, 3v3 and 4v4 below share one ELO, RBW (elo.partage).
+  # The 1v1 RBW, a second 1v1 with an ELO of its own, left the same day (Abel: "Supprime le RBW
+  # 1v1 [...] il ne sert a rien").
   ranked-1v1:
     nom: "&6Ranked Bedwars 1v1"
     categorie: classe
@@ -1504,10 +1518,9 @@ modes:
     joueurs-par-equipe: 1
     classe: true
     description:
-      - "Ranked Bedwars in 1v1,"
-      - "on the 20 maps of the RBW"
-      - "queue: your ELO goes up or"
-      - "down after every game."
+      - "Ranked Bedwars in 1v1, on"
+      - "the RBW maps: one ELO with"
+      - "the 2v2, 3v3 and 4v4."
   ranked-2v2:
     nom: "&6Ranked Bedwars 2v2"
     categorie: classe

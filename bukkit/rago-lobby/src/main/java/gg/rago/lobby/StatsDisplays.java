@@ -88,7 +88,10 @@ final class StatsDisplays {
     private final StatsBook book;
     private final StatsMenu menu;
     private final FakeEntities fakes;
+    /** The ranked modes with an ELO of their own: those sharing one (elo.partage) once. */
     private final List<GameMode> ranked;
+    /** Every ranked mode of the menus. */
+    private final List<GameMode> allRanked;
     private final Map<UUID, Map<String, Choice>> choices = new HashMap<>();
     private final Map<UUID, Long> lastClick = new HashMap<>();
     /** Where the boards are, for the clicks from a distance. */
@@ -113,7 +116,13 @@ final class StatsDisplays {
         this.book = book;
         this.menu = menu;
         this.fakes = fakes;
-        this.ranked = StatsMenu.rankedModes(settings);
+        this.allRanked = StatsMenu.rankedModes(settings);
+        this.ranked = StatsMenu.rankedRatings(allRanked, book.ladder());
+    }
+
+    /** "Ranked Bedwars 1v1/2v2/3v3/4v4": the name of a ranked mode's ELO, with the modes sharing it. */
+    private String eloName(GameMode mode) {
+        return StatsMenu.ratingName(mode, allRanked, book.ladder());
     }
 
     void setSkins(Function<UUID, Skin> skins) {
@@ -175,8 +184,9 @@ final class StatsDisplays {
                 if (line.length() > 0) {
                     line.append(ChatColor.DARK_GRAY).append(" · ");
                 }
+                // "1v1/2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
                 GameMode mode = ranked.get(j);
-                line.append(ChatColor.GRAY).append("Elo ").append(StatsMenu.shortName(mode)).append(": ")
+                line.append(ChatColor.GRAY).append(StatsMenu.ratingShortName(mode, allRanked, book.ladder())).append(" Elo: ")
                         .append(book.ladder().format(book.elo(viewer.getUniqueId(), mode.id())));
             }
             lines.add(line.toString());
@@ -288,7 +298,7 @@ final class StatsDisplays {
                 lines.add(ChatColor.GRAY + "All modes " + ChatColor.DARK_GRAY + "· " + ChatColor.WHITE + period.label());
                 break;
             case RANKED_MODE:
-                lines.add(ChatColor.GRAY + (mode == null ? "No ranked mode" : ChatColor.stripColor(mode.name()))
+                lines.add(ChatColor.GRAY + (mode == null ? "No ranked mode" : eloName(mode))
                         + (view.follows == null ? "" : " " + ChatColor.DARK_GRAY + "· " + ChatColor.WHITE + period.label()));
                 break;
             default:
@@ -407,7 +417,7 @@ final class StatsDisplays {
         BoardStat stat = stats.get(choice.stat % stats.size());
         String shown = stat.title();
         if (stat.choice() == BoardStat.Choice.RANKED_MODE && !ranked.isEmpty()) {
-            shown = "Elo: " + ChatColor.stripColor(ranked.get(choice.option % ranked.size()).name());
+            shown = "Elo: " + eloName(ranked.get(choice.option % ranked.size()));
         }
         return java.util.Arrays.asList(ChatColor.GOLD + "" + ChatColor.BOLD + "Change Top: " + ChatColor.AQUA + ChatColor.BOLD
                 + shown, ChatColor.YELLOW + "Click to change");
@@ -542,7 +552,7 @@ final class StatsDisplays {
         List<BoardStat> stats = selector.boards().get(0);
         List<String> rankedNames = new ArrayList<>();
         for (GameMode mode : ranked) {
-            rankedNames.add(ChatColor.stripColor(mode.name()));
+            rankedNames.add(eloName(mode));
         }
         SelectorLayout layout = selectorLayout(stats, rankedNames);
         ClickMenu chest = new ClickMenu(layout.rows, "Leaderboards");
@@ -552,7 +562,7 @@ final class StatsDisplays {
             final int option = each[1];
             BoardStat shown = stats.get(stat);
             GameMode mode = shown.choice() == BoardStat.Choice.RANKED_MODE && !ranked.isEmpty() ? ranked.get(option) : null;
-            String name = selectorName(shown, mode);
+            String name = mode == null ? shown.title() : shown.title() + ": " + eloName(mode);
             List<String> lore = new ArrayList<>();
             if (mode != null) {
                 // the Elo of one ranked mode: its name and its icon, as in the menus
@@ -564,7 +574,7 @@ final class StatsDisplays {
             lore.add(chosen ? ChatColor.GREEN + "Shown now" : ChatColor.YELLOW + "Click to show it");
             ModeDisplay display = mode == null ? null : settings.display(mode.id());
             Material icon = display != null ? display.icon() : selectorIcon(shown);
-            String title = mode == null ? shown.title() : ChatColor.stripColor(mode.name());
+            String title = mode == null ? shown.title() : eloName(mode);
             ItemStack item = ClickMenu.item(icon, 0, ChatColor.AQUA + "" + ChatColor.BOLD + title, lore);
             chest.set(each[2], chosen ? ClickMenu.glow(item) : item, (clicker, right) -> {
                 select(clicker.getUniqueId(), selector.point(), stat, option);
@@ -643,11 +653,6 @@ final class StatsDisplays {
         Choice choice = choiceAt(player, selectorKey(selector));
         choice.stat = stat;
         choice.option = option;
-    }
-
-    /** "Kills", "Ranked Elo: Ranked 1v1". */
-    private static String selectorName(BoardStat stat, GameMode mode) {
-        return mode == null ? stat.title() : stat.title() + ": " + ChatColor.stripColor(mode.name());
     }
 
     /** What the three periods of a stat rank, for its item in the menu of the selector. */
