@@ -164,6 +164,10 @@ class NetworkFeaturesTest {
         // Abel, 29/11: an empty row between the second row of items and the titles and daily reward
         assertEquals(6, ProfileMenu.ROWS);
         assertEquals(5, ProfileMenu.TITLES_SLOT / 9);
+        // Abel, 3/12: in the settings, a row of space between the settings (rows 2 and 3) and Go back
+        assertEquals(5, ProfileMenu.SETTINGS_ROWS);
+        assertEquals(ProfileMenu.SETTINGS_ROWS - 1, ProfileMenu.SETTINGS_BACK_SLOT / 9);
+        assertEquals(4, ProfileMenu.SETTINGS_BACK_SLOT % 9);
         assertEquals(5, ProfileMenu.DAILY_SLOT / 9);
         assertEquals(3, ProfileMenu.TITLES_SLOT % 9);
         assertEquals(5, ProfileMenu.DAILY_SLOT % 9);

@@ -244,9 +244,16 @@ final class ProfileMenu {
 
     // --- Settings -------------------------------------------------------------------------------
 
+    /**
+     * The rows of the settings: a row of space on top, two rows of settings, a row of space, then
+     * Go back (Abel, 3/12: « rajouter une ligne de vide entre les items et la fleche de retour »).
+     */
+    static final int SETTINGS_ROWS = 5;
+    static final int SETTINGS_BACK_SLOT = 40;
+
     void openSettings(Player player) {
         final PlayerStats profile = profiles.of(player);
-        ClickMenu menu = new ClickMenu(4, "Settings");
+        ClickMenu menu = new ClickMenu(SETTINGS_ROWS, "Settings");
         menu.set(10, toggle(Material.PAPER, "Private messages", profile.messages().label(),
                 profile.messages() != PlayerStats.MessageSetting.NONE, "Who can /msg you."), (p, right) -> {
                     profile.setMessages(profile.messages().next());
@@ -300,7 +307,7 @@ final class ProfileMenu {
                     profile.setAutoRequeue(!profile.autoRequeue());
                     saved(p, profile);
                 });
-        menu.set(31, ClickMenu.back("My profile"), (p, right) -> open(p));
+        menu.set(SETTINGS_BACK_SLOT, ClickMenu.back("My profile"), (p, right) -> open(p));
         menu.open(player);
     }
 
