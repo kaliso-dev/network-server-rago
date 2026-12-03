@@ -59,6 +59,7 @@ Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils so
 | 25/11 | Créer ce vault pour passer sur un compte Claude Team | [[Mettre à jour le vault]] |
 
 ## Abandonné
+- 03/12 : ELO partagé Ranked Bedwars 1v1+2v2 et 3v3+4v4 (PR #98, a1b7af8, installé 06:03) : remplacé le jour même, Abel : « 2 Mod, donc 2 Elo different » (1v1 seul, 2v2/3v3/4v4 ensemble).
 - 02/12 : Swap Bed Fight 2v2 et 3v3 (PR #86) retirés, Abel : « met le en mod 1v3 uniquement » (PR #92) ; le jeu reste le même.
 - 07/11 : ping simulé au corps à corps (PR #8 fermée) : injouable en jeu.
 - 22/11 : PNJ des modérateurs jncl (« directement ») et nativ (« woryes ») au lobby, retirés à la demande de Sofiene ; le rang Mod en jaune clair reste.
