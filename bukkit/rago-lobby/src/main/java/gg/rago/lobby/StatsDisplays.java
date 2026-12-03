@@ -120,7 +120,7 @@ final class StatsDisplays {
         this.ranked = StatsMenu.rankedRatings(allRanked, book.ladder());
     }
 
-    /** "Ranked Bedwars 2v2/3v3/4v4": the name of a ranked mode's ELO, with the modes sharing it. */
+    /** "Ranked Bedwars 1v1/2v2/3v3/4v4": the name of a ranked mode's ELO, with the modes sharing it. */
     private String eloName(GameMode mode) {
         return StatsMenu.ratingName(mode, allRanked, book.ladder());
     }
@@ -184,7 +184,7 @@ final class StatsDisplays {
                 if (line.length() > 0) {
                     line.append(ChatColor.DARK_GRAY).append(" · ");
                 }
-                // "2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
+                // "1v1/2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
                 GameMode mode = ranked.get(j);
                 line.append(ChatColor.GRAY).append(StatsMenu.ratingShortName(mode, allRanked, book.ladder())).append(" Elo: ")
                         .append(book.ladder().format(book.elo(viewer.getUniqueId(), mode.id())));

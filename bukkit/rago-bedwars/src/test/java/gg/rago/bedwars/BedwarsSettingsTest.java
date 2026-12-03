@@ -76,7 +76,7 @@ class BedwarsSettingsTest {
     @Test
     void readsTheBundledConfig() throws Exception {
         BedwarsSettings settings = BedwarsSettings.read(bundled());
-        assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "top-bridge-1v1",
+        assertEquals(Arrays.asList("ranked-1v1", "ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "top-bridge-1v1",
                 "top-bridge-2v2", "top-bridge-rotation-2v2", "skyrise-1v1", "skyrise-2v2", "skyrise-resources-1v1", "skyrise-resources-2v2",
                 "first-rush", "first-rush-duo", "first-rush-full", "first-rush-full-duo", "top-bridge-ffa", "ffa",
                 "ffa-low-mid-artemis", "invis-practice-1v1", "invis-practice-1v2", "invis-practice-1v3", "invis-practice-1v4", "shop-practice",
@@ -346,7 +346,8 @@ class BedwarsSettingsTest {
         assertEquals(1200 / 60, solo.iron("Archway", 1, 4).ticks);
         assertEquals(1200 / 60, solo.iron("Antenna", 1, 2).ticks, "on every map");
         assertEquals(150, solo.gold(4).ticks);
-        for (String teams : new String[] {"ranked-2v2", "ranked-3v3", "ranked-4v4"}) {
+        // the Classique 1v1 (Abel, 3/12): the forge of the 2v2 to 4v4 it shares its ELO with
+        for (String teams : new String[] {"ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"}) {
             assertEquals(1200 / 90, forge.forMode(teams).iron("Archway", 2, 4).ticks, teams);
             assertEquals(100, forge.forMode(teams).gold(4).ticks, teams);
         }

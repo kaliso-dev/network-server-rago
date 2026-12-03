@@ -183,11 +183,11 @@ categories:
     icone: DIAMOND_SWORD
     slogan: "&6Your ELO &7in every game"
     description:
-      - "Ranked Bedwars 1v1 to 4v4, and"
-      - "Bed Fight, Top Bridge, Block"
-      - "Placement, Sumo and Boxing in"
-      - "1v1: each with its own ELO and"
-      - "divisions."
+      - "Ranked Bedwars 1v1 to 4v4 (one"
+      - "ELO for the four), 1v1 RBW,"
+      - "and Bed Fight, Top Bridge,"
+      - "Block Placement, Sumo and"
+      - "Boxing in 1v1, by divisions."
 
 # At each arrival in the lobby, the ways to play in the chat: a line per category (its name and
 # slogan), a click opens its modes (/play category); at the first arrival, a title too. false: none.
@@ -1035,12 +1035,13 @@ elo:
     Opal: {couleur: "&9", elo: 800, victoire: 15, defaite: 30}
     Amethyst: {couleur: "&5", elo: 900, victoire: 10, defaite: 30}
     Obsidian: {couleur: "&0", elo: 1000, victoire: 10, defaite: 35}
-  # Modes that share one ELO (Abel, 3/12: "2 Mod, donc 2 Elo different": the Ranked Bedwars 1v1 with
-  # its own, the 2v2, 3v3 and 4v4 one together): a game of one moves it for all of them, and the
-  # menus, the profile and the boards show it once ("2v2/3v3/4v4 Elo: Coal 0"). An ELO from before
-  # they shared it: the highest of them.
+  # Modes that share one ELO (Abel, 3/12: "Il y a 2 mod RBW, 1v1/2v2/3v3/4v4 Classique, et le 1v1
+  # RBW. Donc 2 Mod, donc 2 Elo different"): the Classique 1v1, 2v2, 3v3 and 4v4 one together, the
+  # 1v1 RBW (ranked-1v1) its own. A game of one moves it for all of them, and the menus, the
+  # profile and the boards show it once ("1v1/2v2/3v3/4v4 Elo: Coal 0"). An ELO from before they
+  # shared it: the highest of them.
   partage:
-    - [ranked-2v2, ranked-3v3, ranked-4v4]
+    - [ranked-classic-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
 
 # The ranked season (/season), as on the Ranked Bedwars servers: a new numero starts every ranked
 # ELO again from 0 (change it, then restart the server). The best ELO each player reached in the
@@ -1501,7 +1502,10 @@ outils-owner:
 #   format             how the menus and the queue show its size ("1v3"), instead of the one its
 #                      teams make (2v2; one team of 4 players: "4 joueurs")
 modes:
-  ranked-1v1:
+  # Ranked Bedwars Classique (Abel, 3/12: "Il y a 2 mod RBW, 1v1/2v2/3v3/4v4 Classique, et le 1v1
+  # RBW. Donc 2 Mod, donc 2 Elo different"): the 1v1, 2v2, 3v3 and 4v4 below share one ELO
+  # (elo.partage), the 1v1 RBW after them has its own.
+  ranked-classic-1v1:
     nom: "&6Ranked Bedwars 1v1"
     categorie: classe
     groupe: ranked
@@ -1510,10 +1514,9 @@ modes:
     joueurs-par-equipe: 1
     classe: true
     description:
-      - "Ranked Bedwars in 1v1,"
-      - "on the 20 maps of the RBW"
-      - "queue: your ELO goes up or"
-      - "down after every game."
+      - "Ranked Bedwars in 1v1, on"
+      - "the RBW maps: one ELO with"
+      - "the 2v2, 3v3 and 4v4."
   ranked-2v2:
     nom: "&6Ranked Bedwars 2v2"
     categorie: classe
@@ -1547,6 +1550,22 @@ modes:
     description:
       - "Ranked Bedwars, four against"
       - "four, on the RBW maps."
+  # The 1v1 RBW (Abel, 3/12): the Ranked Bedwars 1v1 of before (its slower forge, its stats and
+  # its ELO), with an ELO of its own.
+  ranked-1v1:
+    nom: "&6Ranked Bedwars 1v1 RBW"
+    format: "1v1 RBW"
+    categorie: classe
+    groupe: ranked
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: true
+    description:
+      - "The 1v1 RBW, on the 20 maps"
+      - "of the RBW queue: its own"
+      - "ELO goes up or down after"
+      - "every game."
   # The great duels in ranked 1v1 (plan 3.7, the owner's choice of 22/11): the game of their
   # unranked mode (kit-de: its kit, as each player arranged it), with their own queue by ELO. The
   # Ranked Bridge Fight 1v1 left (the owner, 29/11: "Oui enleve le aussi", after the Bridge fight

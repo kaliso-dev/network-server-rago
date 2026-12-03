@@ -230,9 +230,9 @@
           "colour": "#AAAAAA"
         }
       ],
-      "description": "Ranked Bedwars 1v1 to 4v4, and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1: each with its own ELO and divisions.",
+      "description": "Ranked Bedwars 1v1 to 4v4 (one ELO for the four), 1v1 RBW, and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1, by divisions.",
       "skin": "ranked",
-      "modes": 9,
+      "modes": 10,
       "also": []
     }
   ],
@@ -242,10 +242,11 @@
       "name": "Ranked Bedwars",
       "description": "Ranked Bedwars on the 20 maps of the RBW queue: your ELO goes up or down after every game.",
       "modes": [
-        "ranked-1v1",
+        "ranked-classic-1v1",
         "ranked-2v2",
         "ranked-3v3",
-        "ranked-4v4"
+        "ranked-4v4",
+        "ranked-1v1"
       ]
     },
     {
@@ -467,7 +468,7 @@
   ],
   "modes": [
     {
-      "id": "ranked-1v1",
+      "id": "ranked-classic-1v1",
       "name": "Ranked Bedwars 1v1",
       "colour": "#FFAA00",
       "icon": "BED",
@@ -478,7 +479,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Ranked Bedwars in 1v1, on the 20 maps of the RBW queue: your ELO goes up or down after every game.",
+      "description": "Ranked Bedwars in 1v1, on the RBW maps: one ELO with the 2v2, 3v3 and 4v4.",
       "plugins": [
         "bedwars"
       ]
@@ -530,6 +531,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Ranked Bedwars, four against four, on the RBW maps.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ranked-1v1",
+      "name": "Ranked Bedwars 1v1 RBW",
+      "colour": "#FFAA00",
+      "icon": "BED",
+      "category": "classe",
+      "group": "ranked",
+      "format": "1v1 RBW",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The 1v1 RBW, on the 20 maps of the RBW queue: its own ELO goes up or down after every game.",
       "plugins": [
         "bedwars"
       ]

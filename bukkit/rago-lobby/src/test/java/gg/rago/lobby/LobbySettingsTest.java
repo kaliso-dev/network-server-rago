@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(119, settings.modes().size(), "Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(120, settings.modes().size(), "the Classique 1v1 of Ranked Bedwars (Abel, 3/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -167,7 +167,7 @@ class LobbySettingsTest {
         assertFalse(settings.catalog().get("sumo").ranked());
         assertEquals(Material.BED, settings.display("ranked-1v1").icon());
         assertEquals(Material.FIREBALL, settings.display("fireball").icon());
-        assertEquals("ranked-1v1", settings.modes().get(0).mode().id(), "the order of config.yml");
+        assertEquals("ranked-classic-1v1", settings.modes().get(0).mode().id(), "the order of config.yml (the Classique 1v1, Abel 3/12)");
         assertTrue(settings.title().length() <= 32);
         assertEquals(500, settings.window().width(3_600_000));
     }
@@ -178,7 +178,7 @@ class LobbySettingsTest {
         // Red Rover) shows the same item everywhere, so that players find it again
         LobbySettings settings = LobbySettings.load(bundledConfig());
         String[][] games = {
-            {"ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"},
+            {"ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "ranked-1v1"},
             {"bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2", "ranked-bed-fight-1v1"},
             {"top-bridge-1v1", "top-bridge-2v2", "top-bridge-ffa", "ranked-top-bridge-1v1", "red-rover-top-bridge",
                 "top-bridge-rotation-2v2"},
@@ -330,8 +330,11 @@ class LobbySettingsTest {
         LobbySettings settings = LobbySettings.load(bundledConfig());
         List<LobbySettings.Entry> ranked = settings.entriesIn("classe");
         assertEquals("ranked", ranked.get(0).group.id(), "Ranked Bedwars first, in Ranked (plan 3.7)");
-        assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"),
+        // the Classique 1v1 to 4v4, then the 1v1 RBW (Abel, 3/12)
+        assertEquals(Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "ranked-1v1"),
                 displayIds(settings.modesOfGroup("ranked")));
+        assertEquals("1v1 RBW", settings.display("ranked-1v1").format());
+        assertEquals("1v1", settings.display("ranked-classic-1v1").format());
         assertEquals(Arrays.asList("top-bridge-1v1", "top-bridge-2v2", "top-bridge-rotation-2v2"),
                 displayIds(settings.modesOfGroup("top-bridge")));
         assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2", "block-fight-1v2", "block-fight-rotation-2v2",

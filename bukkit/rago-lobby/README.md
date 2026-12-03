@@ -493,10 +493,12 @@ dans les files d'attente des modes de jeu.
   divisions ; le MVP de la partie (le plus de kills) gagne 5 de plus. La file classée apparie
   les joueurs par ELO. Ces valeurs sont les nôtres (les chiffres de RBW ne sont pas publics), et
   se règlent dans `elo:`.
-  Des modes peuvent partager un ELO (`elo.partage`, Abel 3/12) : Ranked Bedwars 2v2, 3v3 et 4v4
-  en ont un, le 1v1 garde le sien. Une partie de l'un fait bouger l'ELO de tous ; le profil, le
-  PNJ de stats, les menus et les tableaux le montrent une fois (« 2v2/3v3/4v4 Elo: Coal 0 »,
-  tableau « Ranked Bedwars 2v2/3v3/4v4 »). Un ELO d'avant le partage : le plus haut des modes.
+  Des modes peuvent partager un ELO (`elo.partage`, Abel 3/12) : Ranked Bedwars Classique 1v1
+  (`ranked-classic-1v1`), 2v2, 3v3 et 4v4 en ont un, le 1v1 RBW (`ranked-1v1`, l'ancien 1v1, sa
+  forge lente) garde le sien. Une partie de l'un fait bouger l'ELO de tous ; le profil, le PNJ de
+  stats, les menus et les tableaux le montrent une fois (« 1v1/2v2/3v3/4v4 Elo: Coal 0 »,
+  « 1v1 RBW Elo: Coal 0 », tableau « Ranked Bedwars 1v1/2v2/3v3/4v4 »). Un ELO d'avant le
+  partage : le plus haut des modes.
 - **Pas de file classée après un abandon.** Quitter une partie classée qu'on joue encore (`/spawn`,
   Play again, quitter le serveur, pas après avoir été éliminé) ferme les files classées au joueur
   pendant 5 minutes, comme sur les serveurs ranked : il le lit tout de suite, et la file lui dit le

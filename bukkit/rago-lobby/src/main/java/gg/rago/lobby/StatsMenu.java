@@ -391,7 +391,7 @@ final class StatsMenu {
         List<GameMode> ranked = rankedModes(settings);
         if (!ranked.isEmpty()) {
             lore.add("");
-            // the modes sharing an ELO once: "2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
+            // the modes sharing an ELO once: "1v1/2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
             for (GameMode mode : rankedRatings(ranked, book.ladder())) {
                 lore.add(eloLine(player, mode, ranked));
             }
@@ -479,7 +479,11 @@ final class StatsMenu {
      */
     static String shortName(GameMode mode) {
         String name = ChatColor.stripColor(mode.name());
-        if (name.startsWith(RANKED) && !name.startsWith(RANKED + "Bedwars ")) {
+        if (name.startsWith(RANKED + "Bedwars ")) {
+            // "2v2", and "1v1 RBW" for the 1v1 RBW (Abel, 3/12)
+            return name.substring((RANKED + "Bedwars ").length());
+        }
+        if (name.startsWith(RANKED)) {
             return name.substring(RANKED.length());
         }
         if (mode.teams() == 2) {
@@ -492,7 +496,7 @@ final class StatsMenu {
 
     /**
      * The ranked modes with an ELO to show: each ranked mode, but the modes that share their ELO
-     * (elo.partage: Ranked Bedwars 2v2, 3v3 and 4v4, Abel 3/12) once, as the first of them.
+     * (elo.partage: the Ranked Bedwars Classique 1v1, 2v2, 3v3 and 4v4, Abel 3/12) once, as the first of them.
      */
     static List<GameMode> rankedRatings(List<GameMode> ranked, EloLadder ladder) {
         List<GameMode> shown = new ArrayList<>();
@@ -529,7 +533,7 @@ final class StatsMenu {
         return sharingElo(mode, ranked, ladder).size() > 1;
     }
 
-    /** "2v2/3v3/4v4": the short names of the modes that share this ELO ("Sumo" for a mode alone). */
+    /** "1v1/2v2/3v3/4v4": the short names of the modes that share this ELO ("Sumo" for a mode alone). */
     static String ratingShortName(GameMode mode, List<GameMode> ranked, EloLadder ladder) {
         StringBuilder name = new StringBuilder();
         for (GameMode shared : sharingElo(mode, ranked, ladder)) {
@@ -538,7 +542,7 @@ final class StatsMenu {
         return name.toString();
     }
 
-    /** "Ranked Bedwars 2v2/3v3/4v4": the name of the first of the modes that share this ELO, with all their sizes. */
+    /** "Ranked Bedwars 1v1/2v2/3v3/4v4": the name of the first of the modes that share this ELO, with all their sizes. */
     static String ratingName(GameMode mode, List<GameMode> ranked, EloLadder ladder) {
         List<GameMode> modes = sharingElo(mode, ranked, ladder);
         String name = ChatColor.stripColor(modes.get(0).name());
@@ -550,7 +554,7 @@ final class StatsMenu {
         return name.endsWith(first) ? name.substring(0, name.length() - first.length()) + all : name + " " + all;
     }
 
-    /** "2v2/3v3/4v4 Elo: §8Coal 35": the ELO of the player in a mode and in those sharing it. */
+    /** "1v1/2v2/3v3/4v4 Elo: §8Coal 35": the ELO of the player in a mode and in those sharing it. */
     String eloLine(UUID player, GameMode mode, List<GameMode> ranked) {
         return ChatColor.GRAY + ratingShortName(mode, ranked, book.ladder()) + " Elo: "
                 + book.ladder().format(book.elo(player, mode.id()));
