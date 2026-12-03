@@ -13,7 +13,7 @@ import java.util.Map;
  * other way round at the top, so that the divisions spread the players out. The MVP of the game
  * (the most kills) gets a bonus, won or lost. The ELO never goes below 0. Modes can share one ELO
  * (elo.partage: the Ranked Bedwars Classique 1v1, 2v2, 3v3 and 4v4, Abel 3/12): a game of one moves it for
- * all. Immutable.
+ * all, and can have a name of their own (elo.noms-partage: "RBW", Abel 3/12). Immutable.
  */
 final class EloLadder {
 
@@ -68,6 +68,8 @@ final class EloLadder {
     private final int mvpBonus;
     /** The modes of each shared ELO, by each of their ids. */
     private final Map<String, List<String>> shared;
+    /** The name of each named shared ELO ("RBW"), by each of its modes' ids. */
+    private final Map<String, String> names;
 
     EloLadder(List<Division> divisions, int mvpBonus) {
         this(divisions, mvpBonus, Collections.<List<String>>emptyList());
@@ -75,6 +77,15 @@ final class EloLadder {
 
     /** With the modes that share one ELO: each list, 2 modes or more, a mode in one list at most. */
     EloLadder(List<Division> divisions, int mvpBonus, List<List<String>> sharing) {
+        this(divisions, mvpBonus, sharing, Collections.<String, String>emptyMap());
+    }
+
+    /**
+     * With the modes that share one ELO, and the names of some of these ELO, each by one of its
+     * modes ("ranked-classic-1v1" to "RBW"): a mode that shares no ELO, two names for one ELO or a
+     * blank name are refused.
+     */
+    EloLadder(List<Division> divisions, int mvpBonus, List<List<String>> sharing, Map<String, String> sharedNames) {
         if (divisions.isEmpty()) {
             throw new IllegalArgumentException("at least one division");
         }
@@ -106,11 +117,37 @@ final class EloLadder {
             }
         }
         this.shared = Collections.unmodifiableMap(pools);
+        Map<String, String> named = new HashMap<>();
+        for (Map.Entry<String, String> entry : sharedNames.entrySet()) {
+            List<String> modes = pools.get(entry.getKey());
+            if (modes == null) {
+                throw new IllegalArgumentException(entry.getKey() + " shares no ELO to name");
+            }
+            if (entry.getValue() == null || entry.getValue().trim().isEmpty()) {
+                throw new IllegalArgumentException("the shared ELO of " + entry.getKey() + " has a blank name");
+            }
+            for (String id : modes) {
+                if (named.put(id, entry.getValue()) != null) {
+                    throw new IllegalArgumentException("the shared ELO of " + id + " is named twice");
+                }
+            }
+        }
+        this.names = Collections.unmodifiableMap(named);
     }
 
     /** The same divisions and bonus, with these modes sharing their ELO. */
     EloLadder withSharing(List<List<String>> sharing) {
         return new EloLadder(divisions, mvpBonus, sharing);
+    }
+
+    /** The same divisions and bonus, with these modes sharing their ELO, some of these ELO named. */
+    EloLadder withSharing(List<List<String>> sharing, Map<String, String> sharedNames) {
+        return new EloLadder(divisions, mvpBonus, sharing, sharedNames);
+    }
+
+    /** The name of the ELO this mode shares ("RBW"), or null: it shares none, or one without a name. */
+    String sharedName(String modeId) {
+        return names.get(modeId);
     }
 
     /** The modes that share this mode's ELO, in the order of elo.partage; the mode alone if it shares none. */

@@ -1038,10 +1038,15 @@ elo:
   # Modes that share one ELO (Abel, 3/12: "Il y a 2 mod RBW, 1v1/2v2/3v3/4v4 Classique, et le 1v1
   # RBW. Donc 2 Mod, donc 2 Elo different"): the Classique 1v1, 2v2, 3v3 and 4v4 one together, the
   # 1v1 RBW (ranked-1v1) its own. A game of one moves it for all of them, and the menus, the
-  # profile and the boards show it once ("1v1/2v2/3v3/4v4 Elo: Coal 0"). An ELO from before they
+  # profile and the boards show it once ("RBW Elo: Coal 0", its name below). An ELO from before they
   # shared it: the highest of them.
   partage:
     - [ranked-classic-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+  # The name of a shared ELO, by one of its modes (Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en
+  # just RBW ELO"): "RBW Elo: Coal 0" in the menus and the profile, "RBW" on the boards. Without
+  # one, the sizes of its modes ("1v1/2v2/3v3/4v4 Elo").
+  noms-partage:
+    ranked-classic-1v1: "RBW"
 
 # The ranked season (/season), as on the Ranked Bedwars servers: a new numero starts every ranked
 # ELO again from 0 (change it, then restart the server). The best ELO each player reached in the

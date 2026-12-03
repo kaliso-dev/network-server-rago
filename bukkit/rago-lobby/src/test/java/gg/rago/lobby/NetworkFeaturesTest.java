@@ -329,6 +329,10 @@ class NetworkFeaturesTest {
                 settings.elo().sharing("ranked-3v3"));
         assertEquals(Collections.singletonList("ranked-1v1"), settings.elo().sharing("ranked-1v1"));
         assertEquals(Collections.singletonList("ranked-sumo"), settings.elo().sharing("ranked-sumo"));
+        // Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO"
+        assertEquals("RBW", settings.elo().sharedName("ranked-4v4"));
+        assertEquals("RBW", settings.elo().sharedName("ranked-classic-1v1"));
+        assertEquals(null, settings.elo().sharedName("ranked-1v1"), "the 1v1 RBW: its own ELO, no shared name");
         assertEquals(20, settings.points().win);
         assertEquals(22, settings.cosmetics().size());
         assertEquals(8, settings.cosmetics(Cosmetic.Type.TRAIL).size());

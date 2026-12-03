@@ -194,6 +194,18 @@ class StatsBookTest {
                 Arrays.asList(Arrays.asList("ranked-1v1", "ranked-2v2"), Arrays.asList("ranked-2v2", "ranked-3v3"))));
         assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
                 Collections.singletonList(Collections.singletonList("ranked-1v1"))));
+        // elo.noms-partage: a name for a shared ELO only, one per ELO, not blank
+        java.util.List<java.util.List<String>> pool = Collections.singletonList(Arrays.asList("ranked-1v1", "ranked-2v2"));
+        assertEquals("RBW", EloLadder.DEFAULT.withSharing(pool, Collections.singletonMap("ranked-2v2", "RBW")).sharedName("ranked-1v1"));
+        assertEquals(null, EloLadder.DEFAULT.withSharing(pool).sharedName("ranked-1v1"));
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
+                pool, Collections.singletonMap("ranked-3v3", "RBW")));
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(
+                pool, Collections.singletonMap("ranked-1v1", " ")));
+        java.util.Map<String, String> twice = new java.util.HashMap<>();
+        twice.put("ranked-1v1", "RBW");
+        twice.put("ranked-2v2", "Classique");
+        assertThrows(IllegalArgumentException.class, () -> EloLadder.DEFAULT.withSharing(pool, twice));
     }
 
     @Test

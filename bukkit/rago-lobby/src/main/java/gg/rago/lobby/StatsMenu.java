@@ -533,8 +533,16 @@ final class StatsMenu {
         return sharingElo(mode, ranked, ladder).size() > 1;
     }
 
-    /** "1v1/2v2/3v3/4v4": the short names of the modes that share this ELO ("Sumo" for a mode alone). */
+    /**
+     * "RBW": the name of the ELO this mode shares (elo.noms-partage, Abel 3/12: "Renomme
+     * 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO"); without one, "1v1/2v2/3v3/4v4", the short names of
+     * the modes that share it ("Sumo" for a mode alone).
+     */
     static String ratingShortName(GameMode mode, List<GameMode> ranked, EloLadder ladder) {
+        String named = ladder.sharedName(mode.id());
+        if (named != null) {
+            return named;
+        }
         StringBuilder name = new StringBuilder();
         for (GameMode shared : sharingElo(mode, ranked, ladder)) {
             name.append(name.length() == 0 ? "" : "/").append(shortName(shared));
@@ -542,8 +550,15 @@ final class StatsMenu {
         return name.toString();
     }
 
-    /** "Ranked Bedwars 1v1/2v2/3v3/4v4": the name of the first of the modes that share this ELO, with all their sizes. */
+    /**
+     * "RBW", the name of this shared ELO (elo.noms-partage); without one, "Ranked Bedwars
+     * 1v1/2v2/3v3/4v4": the name of the first of the modes that share it, with all their sizes.
+     */
     static String ratingName(GameMode mode, List<GameMode> ranked, EloLadder ladder) {
+        String named = ladder.sharedName(mode.id());
+        if (named != null) {
+            return named;
+        }
         List<GameMode> modes = sharingElo(mode, ranked, ladder);
         String name = ChatColor.stripColor(modes.get(0).name());
         if (modes.size() < 2) {
@@ -554,7 +569,7 @@ final class StatsMenu {
         return name.endsWith(first) ? name.substring(0, name.length() - first.length()) + all : name + " " + all;
     }
 
-    /** "1v1/2v2/3v3/4v4 Elo: §8Coal 35": the ELO of the player in a mode and in those sharing it. */
+    /** "RBW Elo: §8Coal 35": the ELO of the player in a mode and in those sharing it. */
     String eloLine(UUID player, GameMode mode, List<GameMode> ranked) {
         return ChatColor.GRAY + ratingShortName(mode, ranked, book.ladder()) + " Elo: "
                 + book.ladder().format(book.elo(player, mode.id()));

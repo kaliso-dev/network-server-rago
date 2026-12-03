@@ -122,6 +122,16 @@ class StatsMenuTest {
         assertFalse(StatsMenu.sharesElo(rbw, ranked, ladder));
         assertFalse(StatsMenu.sharesElo(sumo, ranked, ladder));
         assertEquals(ranked, StatsMenu.rankedRatings(ranked, EloLadder.DEFAULT), "without elo.partage: each its own");
+        // Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO" (elo.noms-partage)
+        EloLadder named = EloLadder.DEFAULT.withSharing(Collections.singletonList(
+                Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4")),
+                Collections.singletonMap("ranked-classic-1v1", "RBW"));
+        assertEquals("RBW", StatsMenu.ratingShortName(three, ranked, named));
+        assertEquals("RBW", StatsMenu.ratingName(one, ranked, named));
+        assertEquals("1v1 RBW", StatsMenu.ratingShortName(rbw, ranked, named));
+        assertEquals("Ranked Bedwars 1v1 RBW", StatsMenu.ratingName(rbw, ranked, named));
+        assertEquals("Sumo", StatsMenu.ratingShortName(sumo, ranked, named));
+        assertEquals(Arrays.asList(one, rbw, sumo), StatsMenu.rankedRatings(ranked, named));
     }
 
     private static List<Integer> list(int[] slots) {

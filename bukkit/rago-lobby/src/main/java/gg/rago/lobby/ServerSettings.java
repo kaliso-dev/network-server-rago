@@ -692,10 +692,21 @@ final class ServerSettings {
             }
             sharing.add(modes);
         }
+        // elo.noms-partage: the name of a shared ELO, by one of its modes (ranked-classic-1v1: "RBW")
+        Map<String, String> names = new java.util.LinkedHashMap<>();
+        ConfigurationSection named = section.getConfigurationSection("noms-partage");
+        if (section.contains("noms-partage") && named == null) {
+            throw new IllegalArgumentException("elo.noms-partage: a mode of a shared ELO and its name, ranked-2v2: \"RBW\"");
+        }
+        if (named != null) {
+            for (String id : named.getKeys(false)) {
+                names.put(id, named.getString(id));
+            }
+        }
         try {
-            return ladder.withSharing(sharing);
+            return ladder.withSharing(sharing, names);
         } catch (IllegalArgumentException e) {
-            throw new IllegalArgumentException("elo.partage: " + e.getMessage(), e);
+            throw new IllegalArgumentException("elo.partage, elo.noms-partage: " + e.getMessage(), e);
         }
     }
 
