@@ -324,6 +324,10 @@ class NetworkFeaturesTest {
         assertEquals(EloLadder.DEFAULT.divisions().size(), settings.elo().divisions().size());
         assertEquals(35, settings.elo().after(0, true, false));
         assertEquals(5, settings.elo().mvpBonus());
+        // Abel, 3/12: Ranked Bedwars 1v1 and 2v2 one ELO, 3v3 and 4v4 another
+        assertEquals(java.util.Arrays.asList("ranked-1v1", "ranked-2v2"), settings.elo().sharing("ranked-2v2"));
+        assertEquals(java.util.Arrays.asList("ranked-3v3", "ranked-4v4"), settings.elo().sharing("ranked-3v3"));
+        assertEquals(Collections.singletonList("ranked-sumo"), settings.elo().sharing("ranked-sumo"));
         assertEquals(20, settings.points().win);
         assertEquals(22, settings.cosmetics().size());
         assertEquals(8, settings.cosmetics(Cosmetic.Type.TRAIL).size());
@@ -363,6 +367,7 @@ class NetworkFeaturesTest {
         assertEquals(Collections.emptyList(), ServerInfo.tooWide(settings.motd()));
         assertTrue(settings.announcements().get(0).startsWith(Brand.PREFIX));
         assertEquals(EloLadder.DEFAULT.format(450), settings.elo().format(450));
+        assertEquals(Collections.singletonList("ranked-1v1"), settings.elo().sharing("ranked-1v1"), "no shared ELO by default");
         assertEquals(Cosmetic.catalogue().size(), settings.cosmetics().size());
         ServerSettings priced = ServerSettings.load(yaml("boutique:\n  trail-flames: {prix: 10, niveau: 1}\n"));
         assertEquals(10, priced.cosmetics().get("trail-flames").price());

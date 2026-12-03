@@ -1035,6 +1035,12 @@ elo:
     Opal: {couleur: "&9", elo: 800, victoire: 15, defaite: 30}
     Amethyst: {couleur: "&5", elo: 900, victoire: 10, defaite: 30}
     Obsidian: {couleur: "&0", elo: 1000, victoire: 10, defaite: 35}
+  # Modes that share one ELO (Abel, 3/12: "1v1 et 2v2 meme elo mais different que 4v4 et 3v3"):
+  # a game of one moves it for all of them, and the menus, the profile and the boards show it once
+  # ("1v1/2v2 Elo: Coal 0"). An ELO from before they shared it: the highest of them.
+  partage:
+    - [ranked-1v1, ranked-2v2]
+    - [ranked-3v3, ranked-4v4]
 
 # The ranked season (/season), as on the Ranked Bedwars servers: a new numero starts every ranked
 # ELO again from 0 (change it, then restart the server). The best ELO each player reached in the

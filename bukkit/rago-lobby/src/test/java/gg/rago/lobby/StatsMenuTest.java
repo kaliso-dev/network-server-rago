@@ -99,6 +99,28 @@ class StatsMenuTest {
         assertEquals(5, StatsMenu.categoryRows(StatsMenu.categorySlots(10)));
     }
 
+    @Test
+    void theModesSharingAnEloShowItOnce() {
+        // Abel, 3/12: "1v1/2v2 Elo: COAL", "3v3/4v4 Elo: COAL"
+        gg.rago.game.GameMode one = new gg.rago.game.GameMode("ranked-1v1", "Ranked Bedwars 1v1", 2, 1, true);
+        gg.rago.game.GameMode two = new gg.rago.game.GameMode("ranked-2v2", "Ranked Bedwars 2v2", 2, 2, true);
+        gg.rago.game.GameMode three = new gg.rago.game.GameMode("ranked-3v3", "Ranked Bedwars 3v3", 2, 3, true);
+        gg.rago.game.GameMode four = new gg.rago.game.GameMode("ranked-4v4", "Ranked Bedwars 4v4", 2, 4, true);
+        gg.rago.game.GameMode sumo = new gg.rago.game.GameMode("ranked-sumo", "Ranked Sumo", 2, 1, true);
+        List<gg.rago.game.GameMode> ranked = Arrays.asList(one, two, three, four, sumo);
+        EloLadder ladder = EloLadder.DEFAULT.withSharing(Arrays.asList(Arrays.asList("ranked-1v1", "ranked-2v2"),
+                Arrays.asList("ranked-3v3", "ranked-4v4")));
+        assertEquals(Arrays.asList(one, three, sumo), StatsMenu.rankedRatings(ranked, ladder));
+        assertEquals("1v1/2v2", StatsMenu.ratingShortName(two, ranked, ladder));
+        assertEquals("3v3/4v4", StatsMenu.ratingShortName(three, ranked, ladder));
+        assertEquals("Sumo", StatsMenu.ratingShortName(sumo, ranked, ladder));
+        assertEquals("Ranked Bedwars 1v1/2v2", StatsMenu.ratingName(one, ranked, ladder));
+        assertEquals("Ranked Sumo", StatsMenu.ratingName(sumo, ranked, ladder));
+        assertTrue(StatsMenu.sharesElo(four, ranked, ladder));
+        assertFalse(StatsMenu.sharesElo(sumo, ranked, ladder));
+        assertEquals(ranked, StatsMenu.rankedRatings(ranked, EloLadder.DEFAULT), "without elo.partage: each its own");
+    }
+
     private static List<Integer> list(int[] slots) {
         List<Integer> list = new ArrayList<>();
         for (int slot : slots) {

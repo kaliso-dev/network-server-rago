@@ -2,14 +2,18 @@ package gg.rago.lobby;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The ELO of the ranked modes, as on the Ranked Bedwars servers (config.yml, elo:): everyone starts
  * at 0, and every 100 ELO is a division (Coal, Iron, Gold...). A win gives a fixed amount and a
  * loss takes one, set by the player's division: much to win and little to lose at the bottom, the
  * other way round at the top, so that the divisions spread the players out. The MVP of the game
- * (the most kills) gets a bonus, won or lost. The ELO never goes below 0. Immutable.
+ * (the most kills) gets a bonus, won or lost. The ELO never goes below 0. Modes can share one ELO
+ * (elo.partage: Ranked Bedwars 1v1 and 2v2, 3v3 and 4v4, Abel 3/12): a game of one moves it for
+ * all. Immutable.
  */
 final class EloLadder {
 
@@ -62,8 +66,15 @@ final class EloLadder {
 
     private final List<Division> divisions;
     private final int mvpBonus;
+    /** The modes of each shared ELO, by each of their ids. */
+    private final Map<String, List<String>> shared;
 
     EloLadder(List<Division> divisions, int mvpBonus) {
+        this(divisions, mvpBonus, Collections.<List<String>>emptyList());
+    }
+
+    /** With the modes that share one ELO: each list, 2 modes or more, a mode in one list at most. */
+    EloLadder(List<Division> divisions, int mvpBonus, List<List<String>> sharing) {
         if (divisions.isEmpty()) {
             throw new IllegalArgumentException("at least one division");
         }
@@ -82,6 +93,30 @@ final class EloLadder {
         }
         this.divisions = Collections.unmodifiableList(sorted);
         this.mvpBonus = mvpBonus;
+        Map<String, List<String>> pools = new HashMap<>();
+        for (List<String> group : sharing) {
+            if (group.size() < 2) {
+                throw new IllegalArgumentException("a shared ELO is for 2 modes or more: " + group);
+            }
+            List<String> modes = Collections.unmodifiableList(new ArrayList<>(group));
+            for (String id : group) {
+                if (pools.put(id, modes) != null) {
+                    throw new IllegalArgumentException(id + " shares an ELO twice");
+                }
+            }
+        }
+        this.shared = Collections.unmodifiableMap(pools);
+    }
+
+    /** The same divisions and bonus, with these modes sharing their ELO. */
+    EloLadder withSharing(List<List<String>> sharing) {
+        return new EloLadder(divisions, mvpBonus, sharing);
+    }
+
+    /** The modes that share this mode's ELO, in the order of elo.partage; the mode alone if it shares none. */
+    List<String> sharing(String modeId) {
+        List<String> modes = shared.get(modeId);
+        return modes == null ? Collections.singletonList(modeId) : modes;
     }
 
     private static List<Division> defaultDivisions() {

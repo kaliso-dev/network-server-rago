@@ -215,12 +215,31 @@ final class StatsBook {
         return replaced;
     }
 
-    /** The player's ELO in a ranked mode: the starting one before their first ranked game. */
+    /**
+     * The player's ELO in a ranked mode, shared with the modes of its elo.partage: the starting one
+     * before their first ranked game in any of them.
+     */
     int elo(UUID player, String modeId) {
-        PlayerStats stats = players.get(player);
-        ModeStats mode = stats == null ? null : stats.mode(modeId);
-        // a player who played the mode has their ELO, even at 0: the floor of the ladder
-        return mode != null && mode.decided() > 0 ? mode.elo : defaultRating;
+        int elo = rating(players.get(player), modeId);
+        return elo < 0 ? defaultRating : elo;
+    }
+
+    /**
+     * The ELO of a ranked mode and of the modes sharing it, -1 before a game in one of them. A game
+     * writes it in each of them; ELOs from before they shared one: the highest.
+     */
+    private int rating(PlayerStats stats, String modeId) {
+        int elo = -1;
+        if (stats != null && modeId != null) {
+            for (String id : ladder.sharing(modeId)) {
+                ModeStats mode = stats.mode(id);
+                // a player who played the mode has their ELO, even at 0: the floor of the ladder
+                if (mode != null && mode.decided() > 0) {
+                    elo = Math.max(elo, mode.elo);
+                }
+            }
+        }
+        return elo;
     }
 
     /** The player is online under this name. Returns their stats if the name changed, else null. */
@@ -535,11 +554,18 @@ final class StatsBook {
         PlayerStats stats = statsOf(id, names);
         ModeStats mode = stats.modeOrNew(modeId);
         // the ELO before the game, as elo(player, mode) reads it: the start for a first game
-        int before = mode.decided() > 0 ? mode.elo : defaultRating;
+        int known = rating(stats, modeId);
+        int before = known < 0 ? defaultRating : known;
         mode.record(won, day, week, streaks);
         if (elo != null) {
-            mode.elo = elo;
-            mode.peakElo = Math.max(mode.peakElo, elo);
+            // in every mode that shares it (the game's own counts the change of the day and the week)
+            for (String shared : ladder.sharing(modeId)) {
+                ModeStats sharing = shared.equals(modeId) ? mode : stats.mode(shared);
+                if (sharing != null) {
+                    sharing.elo = elo;
+                    sharing.peakElo = Math.max(sharing.peakElo, elo);
+                }
+            }
             mode.eloChange(elo - before, day, week);
         }
         return stats;
@@ -587,8 +613,7 @@ final class StatsBook {
                     break;
                 default:
                     // every player of the mode, even at 0 ELO (the bottom of Coal)
-                    ModeStats mode = modeId == null ? null : stats.mode(modeId);
-                    value = mode != null && mode.decided() > 0 ? mode.elo : -1;
+                    value = rating(stats, modeId);
                     break;
             }
             if (value > 0 || value == 0 && stat == BoardStat.ELO) {
@@ -643,9 +668,17 @@ final class StatsBook {
                     ranked = value > 0;
                     break;
                 case ELO: {
-                    ModeStats mode = modeId == null ? null : stats.mode(modeId);
-                    boolean played = mode != null && mode.games(period, day, week) > 0;
-                    value = played ? mode.elo(period, day, week) : 0;
+                    // the modes sharing the ELO: played in one of them over the period, their changes added
+                    boolean played = false;
+                    int change = 0;
+                    for (String id : modeId == null ? Collections.<String>emptyList() : ladder.sharing(modeId)) {
+                        ModeStats mode = stats.mode(id);
+                        if (mode != null && mode.games(period, day, week) > 0) {
+                            played = true;
+                            change += mode.elo(period, day, week);
+                        }
+                    }
+                    value = !played ? 0 : period == StatsPeriod.ALL ? Math.max(0, rating(stats, modeId)) : change;
                     ranked = played;
                     break;
                 }

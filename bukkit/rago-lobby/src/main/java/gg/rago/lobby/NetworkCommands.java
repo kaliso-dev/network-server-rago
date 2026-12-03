@@ -75,11 +75,22 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
         java.util.UUID id = ((Player) sender).getUniqueId();
         PlayerStats profile = book.get(id);
         List<String> mine = new ArrayList<>();
-        for (GameMode mode : StatsMenu.rankedModes(lobby.settings())) {
-            ModeStats stats = profile == null ? null : profile.modes().get(mode.id());
-            if (stats != null && stats.decided() > 0) {
-                mine.add(ChatColor.GRAY + StatsMenu.shortName(mode) + " " + ladder.format(stats.elo)
-                        + (stats.peakElo > stats.elo ? ChatColor.DARK_GRAY + " (best " + stats.peakElo + ")" : ""));
+        List<GameMode> ranked = StatsMenu.rankedModes(lobby.settings());
+        // the modes sharing an ELO (elo.partage) once: "1v1/2v2 Gold 245"
+        for (GameMode mode : StatsMenu.rankedRatings(ranked, ladder)) {
+            boolean played = false;
+            int peak = 0;
+            for (String shared : ladder.sharing(mode.id())) {
+                ModeStats stats = profile == null ? null : profile.modes().get(shared);
+                if (stats != null && stats.decided() > 0) {
+                    played = true;
+                    peak = Math.max(peak, stats.peakElo);
+                }
+            }
+            if (played) {
+                int elo = book.elo(id, mode.id());
+                mine.add(ChatColor.GRAY + StatsMenu.ratingShortName(mode, ranked, ladder) + " " + ladder.format(elo)
+                        + (peak > elo ? ChatColor.DARK_GRAY + " (best " + peak + ")" : ""));
             }
         }
         sender.sendMessage(ChatColor.WHITE + "You: " + (mine.isEmpty() ? ChatColor.GRAY + "no ranked game this season yet"
@@ -749,7 +760,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                     return;
                 }
                 modeId = mode.id();
-                title = "Ranked ELO - " + ChatColor.stripColor(mode.name());
+                title = "Ranked ELO - " + StatsMenu.ratingName(mode, ranked, book.ladder());
             } else {
                 title = stat.title() + " (ever)";
             }
