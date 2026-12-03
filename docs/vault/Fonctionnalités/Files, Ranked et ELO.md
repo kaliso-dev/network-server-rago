@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [files, matchmaking, ranked, elo, saisons]
-maj: 2026-11-25
+maj: 2026-12-03
 code: game/rago-game-model (Matchmaker, ModeQueue, RatingWindow), bukkit/rago-lobby (QueueController, EloLadder, StatsBook, Season, RankedBans)
 ---
 # Files, Ranked et ELO
@@ -23,7 +23,7 @@ Retour à [[Catalogue des modes]]. Code : [[Code de rago-game-model]], [[Code de
 - En partie classée, l'ELO du mode remplace le niveau à côté du nom (`R Sofiene Gold 245`), sauf sous `/nick` ; en Bed Wars, la barre d'XP montre l'ELO.
 
 ## L'ELO (`elo:` du config du lobby, valeurs « à nous », les chiffres de RBW ne sont pas publics)
-Commence à 0 par mode. Onze divisions ; une victoire rapporte plus et une défaite coûte moins en bas ; le MVP (le plus de kills) gagne `bonus-mvp` 5 de plus (`EloLadder`). Gardé dans les fichiers de stats du lobby (`StatsBook`).
+Commence à 0 par mode. **ELO partagé** (Abel, 3/12, PR #98, `elo.partage`) : Ranked Bedwars **1v1 et 2v2 ont un seul ELO**, **3v3 et 4v4 un autre** ; une partie de l'un fait bouger l'ELO des deux. Affiché une fois : « 1v1/2v2 Elo: Coal 0 », « 3v3/4v4 Elo: Coal 0 » (hologramme du PNJ de stats, « Your stats », profil, `/season`) et « Ranked Bedwars 1v1/2v2 » (tableaux, sélecteurs, `/top elo`). Un ELO d'avant le partage compte pour le plus haut des deux. Les duels classés gardent chacun le leur. Onze divisions ; une victoire rapporte plus et une défaite coûte moins en bas ; le MVP (le plus de kills) gagne `bonus-mvp` 5 de plus (`EloLadder`). Gardé dans les fichiers de stats du lobby (`StatsBook`).
 
 | Division | ELO | Victoire | Défaite |
 |---|---|---|---|
