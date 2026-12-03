@@ -692,7 +692,7 @@ final class ServerSettings {
             }
             sharing.add(modes);
         }
-        // elo.noms-partage: the name of a shared ELO, by one of its modes (ranked-classic-1v1: "RBW")
+        // elo.noms-partage: the name of a shared ELO, by one of its modes (ranked-1v1: "RBW")
         Map<String, String> names = new java.util.LinkedHashMap<>();
         ConfigurationSection named = section.getConfigurationSection("noms-partage");
         if (section.contains("noms-partage") && named == null) {

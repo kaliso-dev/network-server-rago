@@ -153,31 +153,31 @@ class StatsBookTest {
     }
 
     @Test
-    void rankedBedwarsClassiqueSharesOneElo() {
-        // Abel, 3/12: two Ranked Bedwars ELOs, the Classique 1v1/2v2/3v3/4v4 one, the 1v1 RBW's (ranked-1v1)
+    void rankedBedwarsSharesOneElo() {
+        // Abel, 3/12: one Ranked Bedwars ELO, RBW, for the 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW left)
         EloLadder ladder = EloLadder.DEFAULT.withSharing(Collections.singletonList(
-                Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4")));
+                Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4")));
         GameMode duo = new GameMode("ranked-2v2", "Ranked 2v2", 2, 2, true);
         GameMode trio = new GameMode("ranked-3v3", "Ranked 3v3", 2, 3, true);
         StatsBook book = new StatsBook(0, NetworkLevel.DEFAULT, ladder);
         win(book, duo, ALICE, BOB, SUNDAY);
         assertEquals(35, book.elo(ALICE, "ranked-2v2"));
         assertEquals(35, book.elo(ALICE, "ranked-4v4"), "the 4v4 has the ELO of the 2v2");
-        assertEquals(35, book.elo(ALICE, "ranked-classic-1v1"), "the Classique 1v1 too");
-        assertEquals(0, book.elo(ALICE, "ranked-1v1"), "the 1v1 RBW has its own");
+        assertEquals(35, book.elo(ALICE, "ranked-1v1"), "the 1v1 too");
+        assertEquals(0, book.elo(ALICE, "ranked-sumo"), "a ranked duel has its own");
         win(book, trio, ALICE, BOB, SUNDAY);
         assertEquals(70, book.elo(ALICE, "ranked-3v3"), "a 3v3 game goes on from the 2v2 ELO");
         assertEquals(70, book.elo(ALICE, "ranked-2v2"));
         assertEquals(70, book.get(ALICE).mode("ranked-2v2").elo, "written in both");
         win(book, RANKED, ALICE, BOB, SUNDAY);
-        assertEquals(35, book.elo(ALICE, "ranked-1v1"));
-        assertEquals(70, book.elo(ALICE, "ranked-4v4"), "the 1v1 RBW does not move the Classique ELO");
-        // the boards of the 2v2, 3v3 and 4v4 are one: the same players, the change of their games
+        assertEquals(105, book.elo(ALICE, "ranked-1v1"), "a 1v1 game goes on from the same ELO");
+        assertEquals(105, book.elo(ALICE, "ranked-4v4"));
+        // the boards of the 1v1, 2v2, 3v3 and 4v4 are one: the same players, the change of their games
         assertEquals(Arrays.asList("Alice", "Bob"), names(book.ranking(BoardStat.ELO, StatsPeriod.ALL, "ranked-4v4", SUNDAY).rows()));
-        assertEquals(70, book.ranking(BoardStat.ELO, StatsPeriod.ALL, "ranked-2v2", SUNDAY).rows().get(0).value());
-        assertEquals(70, book.ranking(BoardStat.ELO, StatsPeriod.DAY, "ranked-3v3", SUNDAY).rows().get(0).value());
-        assertEquals(Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"), ladder.sharing("ranked-4v4"));
-        assertEquals(Collections.singletonList("ranked-1v1"), ladder.sharing("ranked-1v1"));
+        assertEquals(105, book.ranking(BoardStat.ELO, StatsPeriod.ALL, "ranked-2v2", SUNDAY).rows().get(0).value());
+        assertEquals(105, book.ranking(BoardStat.ELO, StatsPeriod.DAY, "ranked-3v3", SUNDAY).rows().get(0).value());
+        assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"), ladder.sharing("ranked-1v1"));
+        assertEquals(Collections.singletonList("ranked-sumo"), ladder.sharing("ranked-sumo"));
     }
 
     @Test

@@ -190,9 +190,8 @@ class StatsDisplaysTest {
         assertEquals(Arrays.asList(BoardStat.STREAK, BoardStat.LEVEL, BoardStat.ELO, BoardStat.WINS, BoardStat.KILLS,
                 BoardStat.FKDR, BoardStat.WLR, BoardStat.GAMES), stats, "the stats of the plan, in its order, then the games played");
         StatsBook book = new StatsBook(1000, settings.levels());
-        // the first ranked mode of the selector: the Classique 1v1 of Ranked Bedwars (Abel, 3/12)
-        book.record(settings.catalog().get("ranked-classic-1v1"), Collections.singletonList(ALICE), Collections.singletonList(BOB),
-                NAMES, SUNDAY);
+        book.record(settings.catalog().get("ranked-1v1"), Collections.singletonList(ALICE), Collections.singletonList(BOB), NAMES,
+                SUNDAY);
         StatsDisplays displays = new StatsDisplays(settings, book, new StatsMenu(settings, book), new FakeEntities(null, null));
         displays.setWeekly(ServerSettings.readWeekly(null, NameStyle.catalogue()), "§6§l♛");
         for (String[] wall : walls) {
@@ -264,11 +263,10 @@ class StatsDisplaysTest {
         for (GameMode mode : StatsMenu.rankedModes(settings)) {
             names.add(ChatColor.stripColor(mode.name()));
         }
-        assertEquals(10, names.size(), "the ranked modes of the bundled config (the Ranked Bridge Fight left, 29/11; the Classique"
-                + " 1v1 of Ranked Bedwars came, Abel 3/12)");
+        assertEquals(9, names.size(), "the ranked modes of the bundled config (the Ranked Bridge Fight left, 29/11)");
         StatsDisplays.SelectorLayout layout = StatsDisplays.selectorLayout(stats, names);
         assertEquals(6, layout.rows);
-        assertEquals(17, layout.items.size(), "7 stats and the Elo of 10 ranked modes");
+        assertEquals(16, layout.items.size(), "7 stats and the Elo of 9 ranked modes");
         // the 7 stats, in their order, on the second row (slots 10 to 16)
         for (int i = 0; i < 7; i++) {
             assertEquals(10 + i, layout.items.get(i)[2]);
@@ -279,15 +277,14 @@ class StatsDisplaysTest {
         // an empty row, then the Elo, seven a row, by the name of the mode
         List<String> elo = new java.util.ArrayList<>();
         List<Integer> slots = new java.util.ArrayList<>();
-        for (int[] item : layout.items.subList(7, 17)) {
+        for (int[] item : layout.items.subList(7, 16)) {
             assertEquals(BoardStat.ELO, stats.get(item[0]));
             elo.add(names.get(item[1]));
             slots.add(item[2]);
         }
-        assertEquals(Arrays.asList("Ranked Bed Fight 1v1", "Ranked Bedwars 1v1", "Ranked Bedwars 1v1 RBW", "Ranked Bedwars 2v2",
-                "Ranked Bedwars 3v3", "Ranked Bedwars 4v4", "Ranked Block Placement 1v1", "Ranked Boxing", "Ranked Sumo",
-                "Ranked Top Bridge 1v1"), elo);
-        assertEquals(Arrays.asList(28, 29, 30, 31, 32, 33, 34, 37, 38, 39), slots);
+        assertEquals(Arrays.asList("Ranked Bed Fight 1v1", "Ranked Bedwars 1v1", "Ranked Bedwars 2v2", "Ranked Bedwars 3v3",
+                "Ranked Bedwars 4v4", "Ranked Block Placement 1v1", "Ranked Boxing", "Ranked Sumo", "Ranked Top Bridge 1v1"), elo);
+        assertEquals(Arrays.asList(28, 29, 30, 31, 32, 33, 34, 37, 38), slots);
         // without ranked modes: the stats alone, framed
         StatsDisplays.SelectorLayout alone = StatsDisplays.selectorLayout(stats, Collections.<String>emptyList());
         assertEquals(3, alone.rows);

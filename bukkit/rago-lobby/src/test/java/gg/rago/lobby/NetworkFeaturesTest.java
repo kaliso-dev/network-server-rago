@@ -324,15 +324,14 @@ class NetworkFeaturesTest {
         assertEquals(EloLadder.DEFAULT.divisions().size(), settings.elo().divisions().size());
         assertEquals(35, settings.elo().after(0, true, false));
         assertEquals(5, settings.elo().mvpBonus());
-        // Abel, 3/12: two Ranked Bedwars ELOs, the Classique 1v1/2v2/3v3/4v4 one, the 1v1 RBW's
-        assertEquals(java.util.Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"),
+        // Abel, 3/12: one Ranked Bedwars ELO for the 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW left)
+        assertEquals(java.util.Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"),
                 settings.elo().sharing("ranked-3v3"));
-        assertEquals(Collections.singletonList("ranked-1v1"), settings.elo().sharing("ranked-1v1"));
         assertEquals(Collections.singletonList("ranked-sumo"), settings.elo().sharing("ranked-sumo"));
         // Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO"
         assertEquals("RBW", settings.elo().sharedName("ranked-4v4"));
-        assertEquals("RBW", settings.elo().sharedName("ranked-classic-1v1"));
-        assertEquals(null, settings.elo().sharedName("ranked-1v1"), "the 1v1 RBW: its own ELO, no shared name");
+        assertEquals("RBW", settings.elo().sharedName("ranked-1v1"));
+        assertEquals(null, settings.elo().sharedName("ranked-sumo"), "a ranked duel: its own ELO, no shared name");
         assertEquals(20, settings.points().win);
         assertEquals(22, settings.cosmetics().size());
         assertEquals(8, settings.cosmetics(Cosmetic.Type.TRAIL).size());

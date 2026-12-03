@@ -10,7 +10,6 @@
 # queue, each with the build limit of the queue (hauteur-max in its bedwars.yml).
 modes:
   ranked-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
-  ranked-classic-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   ranked-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   ranked-3v3: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   ranked-4v4: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -649,7 +648,7 @@ iles-voisines: [first-rush, first-rush-duo, first-rush-full, first-rush-full-duo
 # The modes whose games keep every forge of the map going, the empty islands' too (the Ranked
 # Bedwars queue on the side islands of its maps of four, First Rush full map, Sky Rise Resources,
 # Clutch Scenario: their iron and gold for whoever goes to take it, with the diamonds and emeralds).
-forges-partout: [ranked-1v1, ranked-classic-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
+forges-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
   skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
   clutch-scenario-1v4]
 
@@ -657,7 +656,7 @@ forges-partout: [ranked-1v1, ranked-classic-1v1, ranked-2v2, ranked-3v3, ranked-
 # Ranked Bedwars queue, First Rush full map, Sky Rise Resources, Clutch Scenario: whoever goes to
 # take the iron of another island buys there), and its upgrades NPC: it opens the upgrades of
 # whoever clicks it. The same modes as forges-partout.
-shops-partout: [ranked-1v1, ranked-classic-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
+shops-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
   skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
   clutch-scenario-1v4]
 
@@ -704,9 +703,9 @@ forge:
     Lighthouse: {solo: lente, equipes: moyenne}
     Lotus: {solo: lente, equipes: moyenne}
   modes:
-    ranked-1v1: {vitesse: lente, or-secondes: 7.5}
-    # the Classique 1v1 (Abel, 3/12): the forge of the 2v2, 3v3 and 4v4 it shares its ELO with
-    ranked-classic-1v1: {vitesse: moyenne}
+    # the 1v1 (Abel, 3/12): the forge of the 2v2, 3v3 and 4v4 it shares its ELO with (the slower
+    # forge of the 1v1 RBW left with it)
+    ranked-1v1: {vitesse: moyenne}
     ranked-2v2: {vitesse: moyenne}
     ranked-3v3: {vitesse: moyenne}
     ranked-4v4: {vitesse: moyenne}

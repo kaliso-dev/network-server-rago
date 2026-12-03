@@ -28,7 +28,7 @@
 //      streaks of the day;
 //   5. a second duel, which RagoUn leaves with /spawn: RagoDeux wins by forfeit;
 //   6. RagoUn challenges RagoDeux with /duel, RagoDeux accepts, then leaves with /spawn;
-//   7. a game of Ranked Bedwars 1v1 RBW on the demo map of RagoBedwars: both type /queue ranked-1v1,
+//   7. a game of Ranked Bedwars 1v1 on the demo map of RagoBedwars: both type /queue ranked-1v1,
 //      start on their islands with a wooden sword and leather armour, the sidebar lists the teams;
 //      after "Fight!" they pick up the iron of their generator standing on their spawn, RagoUn opens
 //      the item shop villager (under its floating name, ITEM SHOP) and buys wool from its Quick Buy, cannot place it near its spawn,
@@ -905,7 +905,7 @@ async function voidAndRespawn (bot, other) {
 }
 
 /**
- * Ranked Bedwars 1v1 RBW (ranked-1v1) on the demo map: RagoDeux leaves the server and comes back into the game,
+ * Ranked Bedwars 1v1 on the demo map: RagoDeux leaves the server and comes back into the game,
  * then leaves it with /spawn: RagoUn wins. Returns the RagoDeux of now.
  */
 async function playBedwars (one, two) {
@@ -913,8 +913,8 @@ async function playBedwars (one, two) {
   const fromTwo = mark(two)
   one.chat('/queue ranked-1v1')
   two.chat('/queue ranked-1v1')
-  await expectBedwarsStart(one, fromOne, 'Ranked Bedwars 1v1 RBW')
-  await expectBedwarsStart(two, fromTwo, 'Ranked Bedwars 1v1 RBW')
+  await expectBedwarsStart(one, fromOne)
+  await expectBedwarsStart(two, fromTwo)
   log('Bed Wars: both on their islands, with a wooden sword, leather armour and the teams in the sidebar')
   await chatLine(one, /Fight!/, 10000, fromOne)
   await shopAndBuild(one)
@@ -1499,7 +1499,7 @@ async function main () {
   await expectInLobby(two, 'after /spawn in the /duel match')
   log('/duel: RagoDeux accepted, the duel started without the queue')
 
-  // 7. Ranked Bedwars 1v1 RBW (RagoBedwars), on its demo map: RagoDeux leaves the server and comes back.
+  // 7. Ranked Bedwars 1v1 (RagoBedwars), on its demo map: RagoDeux leaves the server and comes back.
   two = await playBedwars(one, two)
 
   // 8. First Rush: a real game on two islands side by side.

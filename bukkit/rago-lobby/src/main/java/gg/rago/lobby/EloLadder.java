@@ -12,7 +12,7 @@ import java.util.Map;
  * loss takes one, set by the player's division: much to win and little to lose at the bottom, the
  * other way round at the top, so that the divisions spread the players out. The MVP of the game
  * (the most kills) gets a bonus, won or lost. The ELO never goes below 0. Modes can share one ELO
- * (elo.partage: the Ranked Bedwars Classique 1v1, 2v2, 3v3 and 4v4, Abel 3/12): a game of one moves it for
+ * (elo.partage: the Ranked Bedwars 1v1, 2v2, 3v3 and 4v4, Abel 3/12): a game of one moves it for
  * all, and can have a name of their own (elo.noms-partage: "RBW", Abel 3/12). Immutable.
  */
 final class EloLadder {
@@ -82,7 +82,7 @@ final class EloLadder {
 
     /**
      * With the modes that share one ELO, and the names of some of these ELO, each by one of its
-     * modes ("ranked-classic-1v1" to "RBW"): a mode that shares no ELO, two names for one ELO or a
+     * modes ("ranked-1v1" to "RBW"): a mode that shares no ELO, two names for one ELO or a
      * blank name are refused.
      */
     EloLadder(List<Division> divisions, int mvpBonus, List<List<String>> sharing, Map<String, String> sharedNames) {

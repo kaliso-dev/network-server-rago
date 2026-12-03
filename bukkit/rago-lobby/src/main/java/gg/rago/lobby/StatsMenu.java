@@ -480,7 +480,7 @@ final class StatsMenu {
     static String shortName(GameMode mode) {
         String name = ChatColor.stripColor(mode.name());
         if (name.startsWith(RANKED + "Bedwars ")) {
-            // "2v2", and "1v1 RBW" for the 1v1 RBW (Abel, 3/12)
+            // "1v1", "2v2"
             return name.substring((RANKED + "Bedwars ").length());
         }
         if (name.startsWith(RANKED)) {
@@ -496,7 +496,7 @@ final class StatsMenu {
 
     /**
      * The ranked modes with an ELO to show: each ranked mode, but the modes that share their ELO
-     * (elo.partage: the Ranked Bedwars Classique 1v1, 2v2, 3v3 and 4v4, Abel 3/12) once, as the first of them.
+     * (elo.partage: the Ranked Bedwars 1v1, 2v2, 3v3 and 4v4, Abel 3/12) once, as the first of them.
      */
     static List<GameMode> rankedRatings(List<GameMode> ranked, EloLadder ladder) {
         List<GameMode> shown = new ArrayList<>();

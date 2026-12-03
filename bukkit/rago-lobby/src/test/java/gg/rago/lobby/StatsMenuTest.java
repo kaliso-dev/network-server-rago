@@ -101,37 +101,29 @@ class StatsMenuTest {
 
     @Test
     void theModesSharingAnEloShowItOnce() {
-        // Abel, 3/12: two Ranked Bedwars ELOs, the Classique 1v1/2v2/3v3/4v4 one, the 1v1 RBW's
-        gg.rago.game.GameMode one = new gg.rago.game.GameMode("ranked-classic-1v1", "Ranked Bedwars 1v1", 2, 1, true);
+        // Abel, 3/12: one Ranked Bedwars ELO for the 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW left)
+        gg.rago.game.GameMode one = new gg.rago.game.GameMode("ranked-1v1", "Ranked Bedwars 1v1", 2, 1, true);
         gg.rago.game.GameMode two = new gg.rago.game.GameMode("ranked-2v2", "Ranked Bedwars 2v2", 2, 2, true);
         gg.rago.game.GameMode three = new gg.rago.game.GameMode("ranked-3v3", "Ranked Bedwars 3v3", 2, 3, true);
         gg.rago.game.GameMode four = new gg.rago.game.GameMode("ranked-4v4", "Ranked Bedwars 4v4", 2, 4, true);
-        gg.rago.game.GameMode rbw = new gg.rago.game.GameMode("ranked-1v1", "Ranked Bedwars 1v1 RBW", 2, 1, true);
         gg.rago.game.GameMode sumo = new gg.rago.game.GameMode("ranked-sumo", "Ranked Sumo", 2, 1, true);
-        List<gg.rago.game.GameMode> ranked = Arrays.asList(one, two, three, four, rbw, sumo);
-        EloLadder ladder = EloLadder.DEFAULT.withSharing(Collections.singletonList(
-                Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4")));
-        assertEquals(Arrays.asList(one, rbw, sumo), StatsMenu.rankedRatings(ranked, ladder));
-        assertEquals("1v1/2v2/3v3/4v4", StatsMenu.ratingShortName(three, ranked, ladder));
-        assertEquals("1v1 RBW", StatsMenu.ratingShortName(rbw, ranked, ladder));
+        List<gg.rago.game.GameMode> ranked = Arrays.asList(one, two, three, four, sumo);
+        List<List<String>> pool = Collections.singletonList(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"));
+        EloLadder ladder = EloLadder.DEFAULT.withSharing(pool);
+        assertEquals(Arrays.asList(one, sumo), StatsMenu.rankedRatings(ranked, ladder));
+        assertEquals("1v1/2v2/3v3/4v4", StatsMenu.ratingShortName(three, ranked, ladder), "without a name: the sizes");
         assertEquals("Sumo", StatsMenu.ratingShortName(sumo, ranked, ladder));
         assertEquals("Ranked Bedwars 1v1/2v2/3v3/4v4", StatsMenu.ratingName(four, ranked, ladder));
-        assertEquals("Ranked Bedwars 1v1 RBW", StatsMenu.ratingName(rbw, ranked, ladder));
         assertEquals("Ranked Sumo", StatsMenu.ratingName(sumo, ranked, ladder));
         assertTrue(StatsMenu.sharesElo(one, ranked, ladder));
-        assertFalse(StatsMenu.sharesElo(rbw, ranked, ladder));
         assertFalse(StatsMenu.sharesElo(sumo, ranked, ladder));
         assertEquals(ranked, StatsMenu.rankedRatings(ranked, EloLadder.DEFAULT), "without elo.partage: each its own");
         // Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO" (elo.noms-partage)
-        EloLadder named = EloLadder.DEFAULT.withSharing(Collections.singletonList(
-                Arrays.asList("ranked-classic-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4")),
-                Collections.singletonMap("ranked-classic-1v1", "RBW"));
+        EloLadder named = EloLadder.DEFAULT.withSharing(pool, Collections.singletonMap("ranked-1v1", "RBW"));
         assertEquals("RBW", StatsMenu.ratingShortName(three, ranked, named));
         assertEquals("RBW", StatsMenu.ratingName(one, ranked, named));
-        assertEquals("1v1 RBW", StatsMenu.ratingShortName(rbw, ranked, named));
-        assertEquals("Ranked Bedwars 1v1 RBW", StatsMenu.ratingName(rbw, ranked, named));
         assertEquals("Sumo", StatsMenu.ratingShortName(sumo, ranked, named));
-        assertEquals(Arrays.asList(one, rbw, sumo), StatsMenu.rankedRatings(ranked, named));
+        assertEquals(Arrays.asList(one, sumo), StatsMenu.rankedRatings(ranked, named));
     }
 
     private static List<Integer> list(int[] slots) {
