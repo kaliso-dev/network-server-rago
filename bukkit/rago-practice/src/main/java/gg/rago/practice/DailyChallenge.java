@@ -77,6 +77,9 @@ final class DailyChallenge {
         add(catalog, "block-edit", "Block edit", BlockEditTraining.BOT);
         // a distance of the timed bridge, straight and flat
         add(catalog, "bridge-chrono", "Timed bridge", BridgeTraining.VARIANTS);
+        // the timed bridge on a real map (Abel, 4/12)
+        add(catalog, "bridge-chrono-bed-fight", "Timed bridge: Bed Fight", MapBridgeTraining.VARIANTS);
+        add(catalog, "bridge-chrono-rbw", "Timed bridge: RBW", MapBridgeTraining.VARIANTS);
         CATALOG = Collections.unmodifiableMap(catalog);
     }
 

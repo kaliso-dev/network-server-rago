@@ -26,6 +26,8 @@ final class ModeCategory {
     private final boolean party;
     /** False for a category out of the stats (stats: false in config.yml, FUN PRACTICE: Abel, 29/11). */
     private boolean stats = true;
+    /** The items it shows first, in this order (ordre: in config.yml): modes and groups; empty for none. */
+    private List<String> order = Collections.emptyList();
 
     ModeCategory(String id, String name, Material icon, List<String> description) {
         this(id, name, icon, description, null);
@@ -72,6 +74,21 @@ final class ModeCategory {
     ModeCategory withIconData(short data) {
         this.iconData = data;
         return this;
+    }
+
+    /** These items first, in this order (ordre: in config.yml); the same object. */
+    ModeCategory withOrder(List<String> order) {
+        this.order = Collections.unmodifiableList(new java.util.ArrayList<>(order));
+        return this;
+    }
+
+    /**
+     * The ids of the items (modes and groups) its menu shows first, in this order (Abel, 4/12: « en
+     * premier tu mes les plus populaire les plus joueur et les mods type top bridhe top bedfght etc
+     * »); the others after them as before. Empty for most.
+     */
+    List<String> order() {
+        return order;
     }
 
     /** In the stats or not (stats: in config.yml); the same object. */

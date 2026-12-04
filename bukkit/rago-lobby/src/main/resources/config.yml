@@ -71,7 +71,10 @@ boussole:
 # category, the rest in grey (&7). party: true makes it the category of the parties (one at
 # most): no modes of its own, the games each viewer's party plays against itself at its size.
 # stats: false takes a category out of the stats: no button in the stats menu, and its modes count
-# in no total (the leaderboards, the head of the stats); their games stay recorded.
+# in no total (the leaderboards, the head of the stats); their games stay recorded. ordre: the
+# items of the menu shown first, in this order (modes, or groups as one item); the others after
+# them, in the order of the modes. Abel, 4/12: « en premier tu mes les plus populaire les plus
+# joueur et les mods type top bridhe top bedfght etc », and the modes of 27/11 and after last.
 categories:
   entrainement:
     nom: "&b&lPractice"
@@ -81,6 +84,8 @@ categories:
       - "Clutch, block in, fast defense,"
       - "bridging, extend, bow, aim: one"
       - "skill at a time."
+    ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-extend, block-edit, ladder-practice,
+      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -107,6 +112,8 @@ categories:
       - "Fight, sumo, boxing, fireball"
       - "fight, bow. /duel a player to"
       - "challenge them."
+    ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
+      fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -119,6 +126,7 @@ categories:
       - "Fight FFA, block placement arena"
       - "and Arena Free. Someone to fight"
       - "at once."
+    ordre: [top-bridge-ffa, ffa, block-fight-arena, lobby-fight-ffa, free-ffa, ffa-low-mid-artemis]
   # FUN PRACTICE (plan 6.1): the fun modes, one after the other
   fun:
     nom: "&d&lFun Practice"
@@ -156,8 +164,8 @@ categories:
       - "Break Simulator, Invis"
       - "Practice, Clutch Scenario: one"
       - "against two."
-    aussi: [red-rover, bed-fight-1v2, top-bed-fight-1v2, block-fight-1v2, chase-1v2, juggernaut,
-      block-fight-rotation-2v2, top-bridge-rotation-2v2, bed-break-simulator-1v2, invis-practice-1v2, clutch-scenario-1v2]
+    aussi: [red-rover, bed-fight-1v2, clutch-scenario-1v2, invis-practice-1v2, bed-break-simulator-1v2, top-bed-fight-1v2,
+      top-bridge-rotation-2v2, block-fight-1v2, block-fight-rotation-2v2, chase-1v2, juggernaut]
   # DOUBLE (Abel, 29/11: in place of the category of the parties): every game in 2v2 but those of
   # FUN PRACTICE (a category apart: Abel, 29/11), in the compass only (no NPC). A party queues from any menu: the queue sees how many it is (two
   # players in a 2v2 play as one team against another; a party that fills a game plays it
@@ -171,8 +179,8 @@ categories:
       - "Ranked Bedwars, RBW modes,"
       - "Bed fight, Top Bridge, Block"
       - "placement..."
-    aussi: [ranked-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo, first-rush-full-duo, attack-defense-2v2,
-      bed-fight-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2, top-bridge-2v2, block-fight-2v2]
+    aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
+      first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -416,6 +424,14 @@ groupes:
       - "A hit throws you off: place"
       - "your wool to save yourself."
       - "On an island, or a top fight."
+  # the timed bridge: its courses, and on a real map (Abel, 4/12)
+  timed-bridge:
+    nom: "&bTimed bridge"
+    icone: WATCH
+    description:
+      - "Bridge against the clock: the"
+      - "courses, or to the top of the"
+      - "middle of Bed Fight or Archway."
 
 # The NPCs of the lobby. Each one stands on a point placed with /lobby point <name> (the key) and
 # opens its modes: a click joins the queue if it has only one, else opens a menu of its modes.
@@ -3109,6 +3125,7 @@ modes:
   bridge-chrono:
     nom: "&bTimed bridge"
     categorie: entrainement
+    groupe: timed-bridge
     # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
     icone: WATCH
     equipes: 1
@@ -3121,6 +3138,38 @@ modes:
       - "diagonal, flat or uphill, or"
       - "with a turn. A record for"
       - "each course."
+  # The timed bridge on a real map (Abel, 4/12: « met une base bedfight comme spawn avec la bonne
+  # height limit [...] le joueur doit build jusqu'au top et centre de la map le plus rapide comme si
+  # il était en vrai game »), alone on a copy of the map (RagoPractice, its maps in its config.yml)
+  bridge-chrono-bed-fight:
+    nom: "&bTimed bridge: Bed Fight"
+    categorie: entrainement
+    groupe: timed-bridge
+    icone: BED
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "From your base of Bed Fight,"
+      - "build up to the build limit"
+      - "and over the middle, as fast"
+      - "as in a real game."
+  # The same on Archway, a map of the RBW queue (Abel, 4/12: « le joueur est sur archway et la meme
+  # chose il doit build au top 2 block par 2 block le plus rapide avec la bonne height limit »)
+  bridge-chrono-rbw:
+    nom: "&bTimed bridge: RBW"
+    categorie: entrainement
+    groupe: timed-bridge
+    icone: STAINED_CLAY
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "From your base of Archway, up"
+      - "to the build limit and over"
+      - "the middle: stairs one block"
+      - "up every two, as fast as you"
+      - "can."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
   # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot
@@ -3133,6 +3182,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus for now (Abel, 4/12: « Deja supprime le mod Rush Defense pour l'instant »)
+    cache: true
     description:
       - "Defend your bed on a Ranked"
       - "Bed Wars island: RagoBot rushes"

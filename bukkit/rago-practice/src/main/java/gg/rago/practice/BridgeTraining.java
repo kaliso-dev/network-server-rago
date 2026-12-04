@@ -50,6 +50,12 @@ final class BridgeTraining extends Training {
     static final long LIMIT_MS_PER_BLOCK = 3000L;
     /** Ticks from the green pad back to the start. */
     static final long AFTER_FINISH = 30L;
+    /**
+     * The zones of the players are this far apart: more than the view distance (10 chunks) plus the
+     * courses (64 blocks from the centre at most), so that no one sees another player (Abel, 4/12:
+     * « Le timed birdhe ca ne doit pas etre partager les lobby »).
+     */
+    static final int SPACING = 400;
 
     /**
      * One course in the arena. A straight one runs along z from the middle of the front row of its

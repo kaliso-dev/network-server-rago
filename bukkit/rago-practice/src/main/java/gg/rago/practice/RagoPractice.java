@@ -344,8 +344,10 @@ public final class RagoPractice extends JavaPlugin {
         // the bridge fight in 2v2, as the 1v1 (each team side by side on its pad); last, so that
         // the other modes keep their zones
         register("bridge-fight-2v2", (h, m, a, t) -> new BridgeDuel(h, m, a, t, bridge, bridgeProtection), slots, spacing, false);
-        // the timed bridge, its twelve courses side by side; last too
-        register("bridge-chrono", BridgeTraining::new, slots, spacing, false);
+        // the timed bridge, its twelve courses side by side; last too. Its zones BridgeTraining.SPACING
+        // apart, so that no player sees another one (Abel, 4/12: « Le timed birdhe ca ne doit pas etre
+        // partager les lobby »); its row stays where it was
+        register("bridge-chrono", BridgeTraining::new, slots, BridgeTraining.SPACING, false);
         // FUN PRACTICE (plan 6.1), after the others so that they keep their zones: the Fireball Fight
         // of the knockback, three players each for themselves (a player a side), on the plugin's
         // platform or on the maps of fireball-knockback.cartes (its other sizes too, alsoSize at the
@@ -386,6 +388,10 @@ public final class RagoPractice extends JavaPlugin {
         register("bow-practice", (h, m, a, t) -> new BowPractice(h, m, a, t, bowPractice), slots, spacing, false);
         // Block Pattern Practice (the owner's ask of 27/11): the techniques of his video Block Method
         register("block-pattern-practice", BlockPatternPractice::new, slots, spacing, false);
+        // the timed bridge on a real map (Abel, 4/12): from a base of his Bed Fight map, then on his
+        // Archway of the RBW queue, up to the build limit and over the middle, a copy for each player
+        registerMapBridge(config, "bridge-chrono-bed-fight", slots);
+        registerMapBridge(config, "bridge-chrono-rbw", slots);
         // the other sizes of the Fireball Fight of FUN PRACTICE (the owner, 28/11: "Oui 1v1 1v1v1 ou
         // meme 1v1v1v1 et meme par team quand les joueurs lance en party"): played by its host, in its
         // zones and on its maps, as the ranked twins; no row of their own, so no zone moves
@@ -1128,7 +1134,7 @@ public final class RagoPractice extends JavaPlugin {
     }
 
     /** The whole numbers of a list of this size, or null. */
-    private static int[] numbers(Object value, int size) {
+    static int[] numbers(Object value, int size) {
         if (!(value instanceof List) || ((List<?>) value).size() != size) {
             return null;
         }
@@ -1249,6 +1255,42 @@ public final class RagoPractice extends JavaPlugin {
             kept.add(new MapZones.ZoneMap(map.name, map.copy.without(map.copy.find(id)), map.starts));
         }
         return kept;
+    }
+
+    /**
+     * A timed bridge on real maps (section modeId of config.yml): a copy of a map for each player,
+     * alone in a zone MapBridgeTraining.SPACING from the others. Without a map that works its row
+     * stays reserved, so that the other modes keep their zones.
+     */
+    private void registerMapBridge(FileConfiguration config, String modeId, int slots) {
+        int radius = Math.max(0, Math.min(10, config.getInt(modeId + ".rayon-arrivee", 2)));
+        int below = Math.max(2, Math.min(40, config.getInt(modeId + ".chute", 6)));
+        long limitMs = 1000L * Math.max(10, Math.min(600, config.getInt(modeId + ".limite-secondes", 60)));
+        // fewer copies of a big map than games of the other modes (each copy built from the start)
+        int copies = Math.max(1, Math.min(slots, config.getInt(modeId + ".arenes-max", slots)));
+        Map<String, MapBridgeTraining.Course> courses = new HashMap<>();
+        for (Map<?, ?> entry : config.getMapList(modeId + ".cartes")) {
+            String problem = MapBridgeTraining.check(entry);
+            if (problem != null) {
+                getLogger().warning(modeId + ".cartes in config.yml: " + problem + ". The map is left out.");
+                continue;
+            }
+            MapBridgeTraining.Course course = MapBridgeTraining.courseOf(entry, radius, below, limitMs);
+            courses.put(course.map, course);
+        }
+        List<MapZones.ZoneMap> maps = new ArrayList<>();
+        for (MapZones.ZoneMap map : zoneMaps(config, modeId + ".cartes", MapBridgeTraining.SPACING, "the timed bridge " + modeId)) {
+            if (courses.containsKey(map.name)) {
+                maps.add(map);
+            }
+        }
+        if (maps.isEmpty()) {
+            hosted.add("(" + modeId + ")");
+            getLogger().warning(modeId + ": no map in config.yml (" + modeId + ".cartes), the mode stays closed.");
+            return;
+        }
+        onMaps(register(modeId, (h, m, a, t) -> new MapBridgeTraining(h, m, a, t, courses), copies, MapBridgeTraining.SPACING,
+                false), maps);
     }
 
     /** The mode plays on these maps, if it is open and there are some. */
