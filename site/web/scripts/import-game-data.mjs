@@ -153,7 +153,8 @@ const RANKED_TWIN = /(?:alsoRanked|alsoSize)\([^;]*?,\s*"([a-z0-9-]+)"\);/g;
 function plugins(lobby) {
   const bedwars = new Set(Object.keys(parse(read(SOURCES.bedwarsConfig)).modes ?? {}));
   const practiceCode = read(SOURCES.practicePlugin);
-  const practice = new Set([...practiceCode.matchAll(/register\("([a-z0-9-]+)"/g)].map((m) => m[1]));
+  // register("id", ...); the timed bridge on a real map: registerMapBridge(config, "id", ...)
+  const practice = new Set([...practiceCode.matchAll(/(?:register|registerMapBridge\(config,)\s*\(?"([a-z0-9-]+)"/g)].map((m) => m[1]));
   // the ranked duels (plan 3.7), played by the hosts of their modes of Solo: alsoRanked(host, "id");
   // the other sizes of the Fireball Fight, by its host: alsoSize(host, "id")
   for (const twin of practiceCode.matchAll(RANKED_TWIN)) {

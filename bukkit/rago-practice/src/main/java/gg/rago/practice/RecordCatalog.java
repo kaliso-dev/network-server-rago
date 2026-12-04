@@ -103,7 +103,7 @@ final class RecordCatalog {
         all.add(entry("block-pattern-practice", "Block Pattern Practice", Material.WOOL, BlockPatternPractice.LEVELS));
         // the timed bridge on a real map (Abel, 4/12): up to the build limit and over the middle
         all.add(entry("bridge-chrono-bed-fight", "Timed bridge: Bed Fight", Material.BED, MapBridgeTraining.VARIANTS));
-        all.add(entry("bridge-chrono-rbw", "Timed bridge: RBW", Material.STAINED_CLAY, MapBridgeTraining.VARIANTS));
+        all.add(entry("bridge-chrono-rbw", "Timed bridge: RBW", Material.ENDER_STONE, MapBridgeTraining.VARIANTS));
         all.add(entry("combo-bot", "Combo bot", Material.SKULL_ITEM, ComboBot.variants()));
         all.add(entry("kb-displace-bot", "KB displace against a bot", Material.STICK, KbDisplaceBot.STILL));
         String edit = "Block edit";

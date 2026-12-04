@@ -42,7 +42,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 15,
+      "modes": 16,
       "also": []
     },
     {
@@ -166,15 +166,15 @@
         "red-rover-top-bridge",
         "red-rover-top-bed-fight",
         "bed-fight-1v2",
-        "top-bed-fight-1v2",
-        "block-fight-1v2",
-        "chase-1v2",
-        "juggernaut",
-        "block-fight-rotation-2v2",
-        "top-bridge-rotation-2v2",
-        "bed-break-simulator-1v2",
+        "clutch-scenario-1v2",
         "invis-practice-1v2",
-        "clutch-scenario-1v2"
+        "bed-break-simulator-1v2",
+        "top-bed-fight-1v2",
+        "top-bridge-rotation-2v2",
+        "block-fight-1v2",
+        "block-fight-rotation-2v2",
+        "chase-1v2",
+        "juggernaut"
       ]
     },
     {
@@ -201,18 +201,18 @@
       "modes": 13,
       "also": [
         "ranked-2v2",
+        "top-bridge-2v2",
+        "bed-fight-2v2",
+        "block-fight-2v2",
         "skyrise-2v2",
         "skyrise-resources-2v2",
         "first-rush-duo",
         "first-rush-full-duo",
         "attack-defense-2v2",
-        "bed-fight-2v2",
         "handicap-bed-fight-2v2",
         "eco-rounds-2v2",
         "rising-void-2v2",
-        "emerald-rush-2v2",
-        "top-bridge-2v2",
-        "block-fight-2v2"
+        "emerald-rush-2v2"
       ]
     },
     {
@@ -462,6 +462,16 @@
       "modes": [
         "clutch",
         "clutch-top-fight"
+      ]
+    },
+    {
+      "id": "timed-bridge",
+      "name": "Timed bridge",
+      "description": "Bridge against the clock: the courses, or to the top of the middle of Bed Fight or Archway.",
+      "modes": [
+        "bridge-chrono",
+        "bridge-chrono-bed-fight",
+        "bridge-chrono-rbw"
       ]
     }
   ],
@@ -2240,7 +2250,7 @@
       "colour": "#55FFFF",
       "icon": "WATCH",
       "category": "entrainement",
-      "group": null,
+      "group": "timed-bridge",
       "format": "Solo",
       "ranked": false,
       "startHere": false,
@@ -2252,20 +2262,37 @@
       ]
     },
     {
-      "id": "rush-defense-solo",
-      "name": "Rush Defense",
-      "colour": "#55FF55",
-      "icon": "ENDER_STONE",
+      "id": "bridge-chrono-bed-fight",
+      "name": "Timed bridge: Bed Fight",
+      "colour": "#55FFFF",
+      "icon": "BED",
       "category": "entrainement",
-      "group": null,
-      "format": "1v1",
+      "group": "timed-bridge",
+      "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Defend your bed on a Ranked Bed Wars island: RagoBot rushes it in waves, a trick more each wave. Score: the waves held.",
+      "description": "From your base of Bed Fight, build up to the build limit and over the middle, as fast as in a real game.",
       "plugins": [
-        "bedwars"
+        "practice"
+      ]
+    },
+    {
+      "id": "bridge-chrono-rbw",
+      "name": "Timed bridge: RBW",
+      "colour": "#55FFFF",
+      "icon": "ENDER_STONE",
+      "category": "entrainement",
+      "group": "timed-bridge",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "From your base of Archway, up to the build limit and over the middle: stairs one block up every two, as fast as you can.",
+      "plugins": [
+        "practice"
       ]
     },
     {

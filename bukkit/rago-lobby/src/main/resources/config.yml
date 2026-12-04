@@ -3160,7 +3160,8 @@ modes:
     nom: "&bTimed bridge: RBW"
     categorie: entrainement
     groupe: timed-bridge
-    icone: STAINED_CLAY
+    # end stone: the defence of a bed in the RBW queue
+    icone: ENDER_STONE
     equipes: 1
     joueurs-par-equipe: 1
     classe: false

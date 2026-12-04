@@ -88,6 +88,8 @@ describe('the game data', () => {
       plugin === 'bedwars'
         ? bedwars.has(id)
         : practice.includes(`register("${id}"`) ||
+          // the timed bridge on a real map (Abel, 4/12)
+          practice.includes(`registerMapBridge(config, "${id}"`) ||
           // a ranked duel (plan 3.7), on the host of its mode of Solo; another size of the Fireball
           // Fight, on the host of its 1v1v1
           new RegExp(`(?:alsoRanked|alsoSize)\\([^;]*?,\\s*"${id}"\\);`).test(practice) ||
@@ -117,7 +119,8 @@ describe('the game data', () => {
     const retired = Object.keys(configModes).filter(
       (id) => configModes[id]?.cache === true && !kitHolders.has(id) && !id.startsWith('event-') && !sizes.has(id),
     );
-    expect(retired.sort()).toEqual(['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']);
+    expect(retired.sort()).toEqual(['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2',
+      'rush-defense-solo']);
     const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id) && !retired.includes(id));
     expect(game.modes.map((mode) => mode.id).sort()).toEqual(shown.sort());
     for (const mode of game.modes) {
@@ -141,22 +144,25 @@ describe('the game data', () => {
     }
     // 3 Players, in the compass only: Red Rover of the Duels, the 1v2 in turn and Chase (Abel, 29/11), the 1v2 of the RBW modes
     const three = categoryOf('trois-joueurs');
+    // the modes of 29/11 last (Abel, 4/12)
     expect(three.also).toEqual(['red-rover-sumo', 'red-rover-block-edit', 'red-rover-block-placement', 'red-rover-top-bridge',
-      'red-rover-top-bed-fight', 'bed-fight-1v2', 'top-bed-fight-1v2', 'block-fight-1v2', 'chase-1v2', 'juggernaut',
-      'block-fight-rotation-2v2', 'top-bridge-rotation-2v2', 'bed-break-simulator-1v2', 'invis-practice-1v2',
-      'clutch-scenario-1v2']);
+      'red-rover-top-bed-fight', 'bed-fight-1v2', 'clutch-scenario-1v2', 'invis-practice-1v2', 'bed-break-simulator-1v2',
+      'top-bed-fight-1v2', 'top-bridge-rotation-2v2', 'block-fight-1v2', 'block-fight-rotation-2v2', 'chase-1v2',
+      'juggernaut']);
     // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party), none of Fun Practice;
     // Swap Bed fight in 1v3 only (Abel, 2/12)
-    expect(categoryOf('double').also).toEqual(['ranked-2v2', 'skyrise-2v2', 'skyrise-resources-2v2', 'first-rush-duo',
-      'first-rush-full-duo', 'attack-defense-2v2', 'bed-fight-2v2', 'handicap-bed-fight-2v2', 'eco-rounds-2v2', 'rising-void-2v2',
-      'emerald-rush-2v2', 'top-bridge-2v2', 'block-fight-2v2']);
+    // the most played first, the modes of 2/12 last (Abel, 4/12)
+    expect(categoryOf('double').also).toEqual(['ranked-2v2', 'top-bridge-2v2', 'bed-fight-2v2', 'block-fight-2v2', 'skyrise-2v2',
+      'skyrise-resources-2v2', 'first-rush-duo', 'first-rush-full-duo', 'attack-defense-2v2', 'handicap-bed-fight-2v2',
+      'eco-rounds-2v2', 'rising-void-2v2', 'emerald-rush-2v2']);
     expect(game.categories.map((category) => category.id)).not.toContain('party');
     const events = game.modes.filter((mode) => mode.event);
     expect(events.every((mode) => lobby.modes[mode.id].cache === true)).toBe(true);
     // the events are those of /host only; a mode out of the selector for good is not on the site
     // (the Bridge fight out of the Duels, the owner, 29/11; 2017 Bedwars, kept for the bots of the CI)
     expect(events.map((mode) => mode.id)).toEqual(['event-sumo', 'event-brackets', 'event-lms']);
-    for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2']) {
+    // Rush Defense out of the menus for now (Abel, 4/12)
+    for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2', 'rush-defense-solo']) {
       expect(game.modes.some((mode) => mode.id === gone), gone).toBe(false);
     }
     // its ranked one left too (the owner, 29/11)
