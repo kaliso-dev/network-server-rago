@@ -176,6 +176,7 @@ final class LobbySettings {
         }
         checkKitFrom(modes);
         checkAlso(categories, groups, modes, perCategory);
+        checkOrder(categories, modes);
         List<LobbyNpc> npcs = readNpcs(config, modes, categories);
         NetworkLevel levels = readLevels(config.getConfigurationSection("niveau"));
         String hypixelKey = config.getString("hypixel.cle-api", "").trim();
@@ -795,11 +796,20 @@ final class LobbySettings {
                 }
                 also.add(key);
             }
+            List<String> order = new ArrayList<>();
+            for (String item : category.getStringList("ordre")) {
+                String key = item.trim().toLowerCase(java.util.Locale.ROOT);
+                if (order.contains(key)) {
+                    throw new IllegalArgumentException(where + ".ordre: \"" + item + "\" twice");
+                }
+                order.add(key);
+            }
             categories.add(new ModeCategory(id, colour(category.getString("nom", id)),
                     icon(where, category.getString("icone", "CHEST")), description(category),
                     slogan == null || slogan.trim().isEmpty() ? null : colour(slogan), also, party)
                     .withIconData(iconData(where, category.getString("icone", "CHEST")))
-                    .withStats(category.getBoolean("stats", true)));
+                    .withStats(category.getBoolean("stats", true))
+                    .withOrder(order));
         }
         return categories;
     }
@@ -1387,9 +1397,36 @@ final class LobbySettings {
 
     /**
      * The items of a category (of every mode for null): each mode, but the modes of one group as
-     * one item, where the first of them is in config.yml.
+     * one item, where the first of them is in config.yml, then those of aussi:; those of ordre:
+     * first, in its order.
      */
     List<Entry> entriesIn(String categoryId) {
+        ModeCategory category = categoryId == null ? null : category(categoryId);
+        List<Entry> entries = unorderedEntriesIn(category, categoryId);
+        if (category == null || category.order().isEmpty()) {
+            return entries;
+        }
+        List<Entry> first = new ArrayList<>();
+        for (String id : category.order()) {
+            for (java.util.Iterator<Entry> it = entries.iterator(); it.hasNext();) {
+                Entry entry = it.next();
+                if (id.equals(idOf(entry))) {
+                    first.add(entry);
+                    it.remove();
+                    break;
+                }
+            }
+        }
+        first.addAll(entries);
+        return first;
+    }
+
+    /** The id of an item of a menu: its mode's, or its group's. */
+    static String idOf(Entry entry) {
+        return entry.group != null ? entry.group.id() : entry.mode.mode().id();
+    }
+
+    private List<Entry> unorderedEntriesIn(ModeCategory category, String categoryId) {
         List<Entry> entries = new ArrayList<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (ModeDisplay display : ownModes(categoryId)) {
@@ -1403,7 +1440,6 @@ final class LobbySettings {
             }
         }
         // then those of other categories it shows too: a group as one item, a mode alone
-        ModeCategory category = categoryId == null ? null : category(categoryId);
         for (String id : category == null ? Collections.<String>emptyList() : category.also()) {
             ModeCategory group = group(id);
             ModeDisplay display = display(id);
@@ -1414,6 +1450,28 @@ final class LobbySettings {
             }
         }
         return entries;
+    }
+
+    /**
+     * ordre: of each category: items of its menu, its own (a mode not hidden and without a group,
+     * or a group of its modes) or of aussi:.
+     */
+    private static void checkOrder(List<ModeCategory> categories, List<ModeDisplay> modes) {
+        for (ModeCategory category : categories) {
+            for (String id : category.order()) {
+                boolean found = category.also().contains(id);
+                for (ModeDisplay display : modes) {
+                    if (category.id().equals(display.category()) && !display.hidden()
+                            && (display.group() == null ? display.mode().id().equals(id) : display.group().equals(id))) {
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    throw new IllegalArgumentException("categories." + category.id() + ".ordre: \"" + id + "\" is not an item of"
+                            + " this category (a mode of it not hidden and without a group, a group of its modes, or one of aussi)");
+                }
+            }
+        }
     }
 
     /**

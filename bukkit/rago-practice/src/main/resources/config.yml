@@ -482,3 +482,43 @@ red-rover:
   # Red Rover Top BedFight (RagoBedwars, Abel 29/11): the rounds of one life that win a 1v1 (1 to 5;
   # Top BedFight plays to 5), as the top bridge's to start
   points-par-1v1-top-bed-fight: 1
+
+# The timed bridge on a real map (Abel, 4/12: « met une base bedfight comme spawn avec la bonne
+# height limit [...] le joueur doit build jusqu'au top et centre de la map le plus rapide comme si
+# il était en vrai game »): from the spawn of a base, up to the build limit and over the middle of
+# the map. A copy of the map for each player, alone (zones 400 blocks apart). A map: monde, centre
+# (the middle of the map, x, y, z), zone (the box copied, two corners, in 199 blocks of the centre on
+# x and z), departs (the spawn, x, y, z, yaw) and hauteur-max (the build limit of its bedwars.yml: no
+# block above). rayon-arrivee: how far from the middle the finish goes (the player on a block at the
+# build limit or one under it); chute: how far under the spawn the player has fallen;
+# limite-secondes: how long an attempt may take; arenes-max: how many players at once at most (a
+# copy each, built from the start of the server).
+bridge-chrono-bed-fight:
+  arenes-max: 8
+  rayon-arrivee: 2
+  chute: 6
+  limite-secondes: 60
+  cartes:
+    # the red base (the spawn of its bedwars.yml), build limit 98
+    - monde: BedFight
+      centre: [908403, 91, 908427]
+      zone: [908388, 86, 908388, 908418, 106, 908465]
+      departs: [[908403, 92, 908409, 0]]
+      hauteur-max: 98
+
+# The same on Archway, a map of the RBW queue (Abel, 4/12: « le joueur est sur archway et la meme
+# chose il doit build au top 2 block par 2 block le plus rapide avec la bonne height limit »): from
+# the red base to the middle at the build limit, the stairs one block up every two.
+bridge-chrono-rbw:
+  arenes-max: 4
+  rayon-arrivee: 2
+  chute: 6
+  limite-secondes: 120
+  cartes:
+    # the red base (the spawn of its bedwars.yml), build limit 87; the waiting lobby over the map
+    # (from y 115) is left out
+    - monde: Archway
+      centre: [0, 64, 0]
+      zone: [-90, 55, -90, 90, 95, 90]
+      departs: [[-14, 65, -73, 0]]
+      hauteur-max: 87

@@ -67,7 +67,10 @@ class RecordsMenuTest {
                 assertEquals(board.id, Records.fromKey(Records.toKey(board.id)), "the file gives it back");
             }
         }
-        assertEquals(18, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11)");
+        assertEquals(20, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
+                + " the timed bridge on Bed Fight and on Archway (4/12)");
+        assertEquals(Arrays.asList("bridge-chrono-bed-fight.top"), idsOf(RecordCatalog.of("bridge-chrono-bed-fight")));
+        assertEquals(Arrays.asList("bridge-chrono-rbw.top"), idsOf(RecordCatalog.of("bridge-chrono-rbw")));
         assertEquals(Arrays.asList("bow-practice.straight", "bow-practice.diagonal", "bow-practice.high"),
                 idsOf(RecordCatalog.of("bow-practice")), "a record for each of its three levels");
         assertEquals(Arrays.asList("block-aim.level1", "block-aim.level2", "block-aim.level3", "block-aim.level4",
