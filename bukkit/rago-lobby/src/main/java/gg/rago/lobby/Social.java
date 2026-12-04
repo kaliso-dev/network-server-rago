@@ -129,14 +129,14 @@ final class Social {
                 break;
             case "help":
                 boxed(player, ChatColor.GREEN + "Friend commands:",
-                        Brand.ACCENT + "/f add <player>" + ChatColor.GRAY + " - Sends a friend request",
-                        Brand.ACCENT + "/f accept <player>" + ChatColor.GRAY + " - Accepts a friend request",
-                        Brand.ACCENT + "/f deny <player>" + ChatColor.GRAY + " - Denies a friend request",
-                        Brand.ACCENT + "/f remove <player>" + ChatColor.GRAY + " - Removes a friend",
-                        Brand.ACCENT + "/f list [page]" + ChatColor.GRAY + " - Lists your friends",
-                        Brand.ACCENT + "/f requests" + ChatColor.GRAY + " - Your pending requests",
-                        Brand.ACCENT + "/f toggle" + ChatColor.GRAY + " - Turns friend requests on or off",
-                        Brand.ACCENT + "/msg <player> <message>" + ChatColor.GRAY + " - A private message");
+                        Brand.ACCENT + "/f add <player>" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Sends a friend request",
+                        Brand.ACCENT + "/f accept <player>" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Accepts a friend request",
+                        Brand.ACCENT + "/f deny <player>" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Denies a friend request",
+                        Brand.ACCENT + "/f remove <player>" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Removes a friend",
+                        Brand.ACCENT + "/f list [page]" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Lists your friends",
+                        Brand.ACCENT + "/f requests" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Your pending requests",
+                        Brand.ACCENT + "/f toggle" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "Turns friend requests on or off",
+                        Brand.ACCENT + "/msg <player> <message>" + ChatColor.DARK_GRAY + " - " + ChatColor.AQUA + "A private message");
                 break;
             default:
                 // "/f Name" is "/f add Name", as on Hypixel
@@ -193,10 +193,10 @@ final class Social {
             return;
         }
         asked.put(player.getUniqueId(), System.currentTimeMillis());
-        boxed(player, ChatColor.GRAY + "You sent a friend request to " + name(target) + ChatColor.GRAY
+        boxed(player, ChatColor.YELLOW + "You sent a friend request to " + name(target) + ChatColor.YELLOW
                 + "! They have 5 minutes to accept it!");
         target.sendMessage(LINE);
-        target.sendMessage(ChatColor.GRAY + "Friend request from " + name(player));
+        target.sendMessage(ChatColor.YELLOW + "Friend request from " + name(player));
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "tellraw " + target.getName() + " " + buttons(player.getName()));
         target.sendMessage(LINE);
     }
@@ -219,7 +219,7 @@ final class Social {
         }
         Player online = Bukkit.getPlayer(from.id());
         if (!accept) {
-            boxed(player, ChatColor.GRAY + "Declined " + name(from) + ChatColor.GRAY + "'s friend request!");
+            boxed(player, ChatColor.YELLOW + "Declined " + name(from) + ChatColor.YELLOW + "'s friend request!");
             return;
         }
         PlayerStats mine = profiles.of(player);
@@ -247,21 +247,21 @@ final class Social {
         other.friends().remove(player.getUniqueId());
         stats.save(mine);
         stats.save(other);
-        boxed(player, ChatColor.GRAY + "You removed " + name(other) + ChatColor.GRAY + " from your friends list!");
+        boxed(player, ChatColor.YELLOW + "You removed " + name(other) + ChatColor.YELLOW + " from your friends list!");
     }
 
     private void requests(Player player) {
         expire();
         Map<UUID, Long> asked = requests.get(player.getUniqueId());
         if (asked == null || asked.isEmpty()) {
-            boxed(player, ChatColor.GRAY + "You have no friend requests.");
+            boxed(player, ChatColor.YELLOW + "You have no friend requests.");
             return;
         }
         List<String> lines = new ArrayList<>();
         lines.add(ChatColor.GOLD + "Friend requests (" + asked.size() + ")");
         for (UUID from : asked.keySet()) {
             PlayerStats profile = stats.book().get(from);
-            lines.add(ChatColor.GRAY + "- " + (profile == null ? "?" : name(profile)) + ChatColor.GRAY + ": /f accept "
+            lines.add(ChatColor.YELLOW + "- " + (profile == null ? "?" : name(profile)) + ChatColor.YELLOW + ": /f accept "
                     + (profile == null ? "?" : profile.name()));
         }
         boxed(player, lines.toArray(new String[0]));
@@ -271,7 +271,7 @@ final class Social {
     void list(Player player, int page) {
         List<PlayerStats> friends = friendsOf(player);
         if (friends.isEmpty()) {
-            boxed(player, ChatColor.GRAY + "You don't have any friends yet! Add some with /friend add <player>");
+            boxed(player, ChatColor.YELLOW + "You don't have any friends yet! Add some with /friend add <player>");
             return;
         }
         int pages = (friends.size() + 9) / 10;
@@ -343,7 +343,7 @@ final class Social {
             return;
         }
         String line = ChatColor.GREEN + "Friend > " + ChatColor.RESET + name(player)
-                + (joined ? ChatColor.GRAY + " joined." : ChatColor.GRAY + " left.");
+                + (joined ? ChatColor.YELLOW + " joined." : ChatColor.YELLOW + " left.");
         for (UUID id : profile.friends()) {
             Player friend = Bukkit.getPlayer(id);
             if (friend != null && friend != player) {

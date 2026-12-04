@@ -215,10 +215,10 @@ final class Parties implements Listener {
                 break;
         }
         PartyBook.Party party = book.of(player.getUniqueId());
-        tellParty(party, name(player) + ChatColor.GRAY + " invited " + name(target) + ChatColor.GRAY
-                + " to the party! They have " + ChatColor.WHITE + "60" + ChatColor.GRAY + " seconds to accept.");
+        tellParty(party, name(player) + ChatColor.YELLOW + " invited " + name(target) + ChatColor.YELLOW
+                + " to the party! They have " + Brand.VALUE + "60" + ChatColor.YELLOW + " seconds to accept.");
         target.sendMessage(LINE);
-        target.sendMessage(name(player) + ChatColor.GRAY + " has invited you to join their party!");
+        target.sendMessage(name(player) + ChatColor.YELLOW + " has invited you to join their party!");
         // Clickable through the vanilla /tellraw, as the duel buttons: names are letters, digits and _.
         Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "tellraw " + target.getName() + " " + joinButton(player.getName()));
         target.sendMessage(LINE);
@@ -258,17 +258,17 @@ final class Parties implements Listener {
         }
         PartyBook.Party joined = book.of(player.getUniqueId());
         changed(joined.members());
-        tellParty(joined, name(bot) + ChatColor.GRAY + " joined the party.");
+        tellParty(joined, name(bot) + ChatColor.YELLOW + " joined the party.");
         BotSettings settings = bots.settings();
-        boxed(player, ChatColor.GRAY + BotSettings.NAME + " plays " + ChatColor.WHITE + settings.modeNames + ChatColor.GRAY
+        boxed(player, ChatColor.YELLOW + BotSettings.NAME + " plays " + Brand.VALUE + settings.modeNames + ChatColor.YELLOW
                 + " with your party, never ranked: your games with it count in your stats, never in the ELO.",
-                ChatColor.GRAY + "Pick a mode as the leader. " + ChatColor.WHITE + "/p kick " + BotSettings.NAME
-                + ChatColor.GRAY + " sends it away.");
+                ChatColor.YELLOW + "Pick a mode as the leader. " + Brand.VALUE + "/p kick " + BotSettings.NAME
+                + ChatColor.YELLOW + " sends it away.");
     }
 
     /** The JSON of "You have 60 seconds to accept. Click here to join!" for an invite of this player. */
     static String joinButton(String inviter) {
-        return "[\"\",{\"text\":\"You have \",\"color\":\"yellow\"},{\"text\":\"60\",\"color\":\"red\"},"
+        return "[\"\",{\"text\":\"You have \",\"color\":\"yellow\"},{\"text\":\"60\",\"color\":\"aqua\"},"
                 + "{\"text\":\" seconds to accept. \",\"color\":\"yellow\"},"
                 + "{\"text\":\"Click here to join!\",\"color\":\"gold\",\"bold\":true,"
                 + "\"clickEvent\":{\"action\":\"run_command\",\"value\":\"/party accept " + inviter + "\"},"
@@ -295,12 +295,12 @@ final class Parties implements Listener {
         PartyBook.Party party = book.of(player.getUniqueId());
         changed(party.members());
         Player leader = Bukkit.getPlayer(party.leader());
-        boxed(player, ChatColor.GRAY + "You have joined " + (leader == null ? "the" : name(leader) + ChatColor.GRAY + "'s")
+        boxed(player, ChatColor.YELLOW + "You have joined " + (leader == null ? "the" : name(leader) + ChatColor.YELLOW + "'s")
                 + " party!");
         for (UUID member : party.members()) {
             Player other = Bukkit.getPlayer(member);
             if (other != null && !other.equals(player)) {
-                boxed(other, name(player) + ChatColor.GRAY + " joined the party.");
+                boxed(other, name(player) + ChatColor.YELLOW + " joined the party.");
             }
         }
     }
@@ -315,8 +315,8 @@ final class Parties implements Listener {
         changed(before);
         book.leave(player.getUniqueId());
         partyChannel.remove(player.getUniqueId());
-        boxed(player, ChatColor.GRAY + "You left the party.");
-        told(party, before, name(player) + ChatColor.GRAY + " has left the party.");
+        boxed(player, ChatColor.YELLOW + "You left the party.");
+        told(party, before, name(player) + ChatColor.YELLOW + " has left the party.");
     }
 
     private void list(Player player) {
@@ -329,9 +329,9 @@ final class Parties implements Listener {
         player.sendMessage(LINE);
         player.sendMessage(ChatColor.GOLD + "Party Members (" + members.size() + ")");
         player.sendMessage("");
-        player.sendMessage(ChatColor.GRAY + "Party Leader: " + nameOf(members.get(0)) + dot(members.get(0)));
+        player.sendMessage(ChatColor.YELLOW + "Party Leader: " + nameOf(members.get(0)) + dot(members.get(0)));
         if (members.size() > 1) {
-            StringBuilder others = new StringBuilder(ChatColor.GRAY + "Party Members: ");
+            StringBuilder others = new StringBuilder(ChatColor.YELLOW + "Party Members: ");
             for (UUID member : members.subList(1, members.size())) {
                 others.append(nameOf(member)).append(dot(member)).append(' ');
             }
@@ -362,7 +362,7 @@ final class Parties implements Listener {
             partyChannel.remove(member);
             Player other = Bukkit.getPlayer(member);
             if (other != null) {
-                boxed(other, name(player) + ChatColor.GRAY + " has disbanded the party!");
+                boxed(other, name(player) + ChatColor.YELLOW + " has disbanded the party!");
             }
         }
     }
@@ -384,10 +384,10 @@ final class Parties implements Listener {
         partyChannel.remove(target);
         Player kicked = Bukkit.getPlayer(target);
         if (kicked != null) {
-            boxed(kicked, ChatColor.GRAY + "You have been kicked from the party by " + name(player));
+            boxed(kicked, ChatColor.YELLOW + "You have been kicked from the party by " + name(player));
         }
         before.remove(target);
-        told(party, before, nameOf(target) + ChatColor.GRAY + " has been removed from the party.");
+        told(party, before, nameOf(target) + ChatColor.YELLOW + " has been removed from the party.");
     }
 
     private void transfer(Player player, String name) {
@@ -411,7 +411,7 @@ final class Parties implements Listener {
         }
         changed(party.members());
         book.transfer(player.getUniqueId(), target);
-        tellParty(party, ChatColor.GRAY + "The party was transferred to " + nameOf(target) + ChatColor.GRAY + " by "
+        tellParty(party, ChatColor.YELLOW + "The party was transferred to " + nameOf(target) + ChatColor.YELLOW + " by "
                 + name(player));
     }
 
@@ -430,7 +430,7 @@ final class Parties implements Listener {
         ReplayService replays = lobby.replayService();
         if (replays != null && replays.watching(player)) {
             int warped = replays.warpParty(player, party.members());
-            boxed(player, ChatColor.GRAY + "You summoned " + ChatColor.WHITE + warped + ChatColor.GRAY
+            boxed(player, ChatColor.YELLOW + "You summoned " + Brand.VALUE + warped + ChatColor.YELLOW
                     + (warped == 1 ? " player" : " players") + " to your replay.");
             return;
         }
@@ -453,10 +453,10 @@ final class Parties implements Listener {
                 continue;
             }
             other.teleport(player.getLocation());
-            boxed(other, name(player) + ChatColor.GRAY + " summoned you to their lobby.");
+            boxed(other, name(player) + ChatColor.YELLOW + " summoned you to their lobby.");
             warped++;
         }
-        boxed(player, ChatColor.GRAY + "You summoned " + ChatColor.WHITE + warped + ChatColor.GRAY
+        boxed(player, ChatColor.YELLOW + "You summoned " + Brand.VALUE + warped + ChatColor.YELLOW
                 + (warped == 1 ? " player" : " players") + " to your lobby.");
     }
 
@@ -520,10 +520,10 @@ final class Parties implements Listener {
         for (PartyBook.Expired expired : book.expire(now)) {
             Player invited = Bukkit.getPlayer(expired.invited);
             if (invited != null) {
-                boxed(invited, ChatColor.GRAY + "The party invite from " + nameOf(expired.leader) + ChatColor.GRAY
+                boxed(invited, ChatColor.YELLOW + "The party invite from " + nameOf(expired.leader) + ChatColor.YELLOW
                         + " has expired.");
             }
-            String message = ChatColor.GRAY + "The party invite to " + nameOf(expired.invited) + ChatColor.GRAY
+            String message = ChatColor.YELLOW + "The party invite to " + nameOf(expired.invited) + ChatColor.YELLOW
                     + " has expired.";
             if (!expired.party.isDisbanded()) {
                 tellParty(expired.party, message);
@@ -571,7 +571,7 @@ final class Parties implements Listener {
             offlineShown.remove(player);
             partyChannel.remove(player);
             book.leave(player);
-            told(party, before, name + ChatColor.GRAY + " left the server and the party.");
+            told(party, before, name + ChatColor.YELLOW + " left the server and the party.");
             return;
         }
         Player online = Bukkit.getPlayer(player);
@@ -579,8 +579,8 @@ final class Parties implements Listener {
             offlineNames.put(player, online.getName());
         }
         book.wentOffline(player, System.currentTimeMillis());
-        told(party, before, name + ChatColor.GRAY + " disconnected: they have " + ChatColor.WHITE + PartyBook.OFFLINE_MS / 1000
-                + ChatColor.GRAY + " seconds to rejoin before they are removed from the party.");
+        told(party, before, name + ChatColor.YELLOW + " disconnected: they have " + Brand.VALUE + PartyBook.OFFLINE_MS / 1000
+                + ChatColor.YELLOW + " seconds to rejoin before they are removed from the party.");
     }
 
     /** The player is back on the server: back in their party if they left it less than a minute ago. */
@@ -593,12 +593,12 @@ final class Parties implements Listener {
             return;
         }
         Player leader = Bukkit.getPlayer(party.leader());
-        boxed(player, ChatColor.GRAY + "You are back in " + (leader == null ? "the" : leader.equals(player) ? "your"
-                : name(leader) + ChatColor.GRAY + "'s") + " party.");
+        boxed(player, ChatColor.YELLOW + "You are back in " + (leader == null ? "the" : leader.equals(player) ? "your"
+                : name(leader) + ChatColor.YELLOW + "'s") + " party.");
         for (UUID member : party.members()) {
             Player other = Bukkit.getPlayer(member);
             if (other != null && !other.equals(player)) {
-                boxed(other, name(player) + ChatColor.GRAY + " rejoined the party.");
+                boxed(other, name(player) + ChatColor.YELLOW + " rejoined the party.");
             }
         }
     }
@@ -617,7 +617,7 @@ final class Parties implements Listener {
         offlineNames.remove(player);
         offlineShown.remove(player);
         before.remove(player);
-        told(party, before, name + ChatColor.GRAY + " did not rejoin within " + PartyBook.OFFLINE_MS / 1000
+        told(party, before, name + ChatColor.YELLOW + " did not rejoin within " + PartyBook.OFFLINE_MS / 1000
                 + " seconds and was removed from the party.");
     }
 

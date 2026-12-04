@@ -342,10 +342,18 @@ class NetworkFeaturesTest {
         assertEquals(Arrays.asList(Brand.NAME, Brand.SLOGAN, ""), settings.tabHeader());
         assertEquals(4, settings.tabFooter().size());
         assertEquals(Brand.ADDRESS, settings.tabFooter().get(3));
-        assertEquals(Arrays.asList("§cRAGO PRACTICE §8• §fBed Wars Practice, Ranked & Duels",
-                "§6§lNEW §8» §fHypixel knockback, prestiges & season badges"), settings.motd(), "what it is, then what is new");
-        assertEquals("§c§lRAGO PRACTICE", Brand.NAME, "red, white and grey: the colours of the logo");
-        assertEquals("§c§lRAGO §8» §f", Brand.PREFIX);
+        assertEquals(Arrays.asList("§c§lRAGO §e§lPRACTICE §8• §bBed Wars, Ranked & Duels",
+                "§6§lNEW §8» §eHypixel knockback§7, §eprestiges §7& §eseason badges"), settings.motd(), "what it is, then what is new");
+        assertEquals("§c§lRAGO §e§lPRACTICE", Brand.NAME, "Abel, 4/12: red for the touch of Rago, a clean base as on Hypixel");
+        assertEquals("§c§lRAGO §8» §7", Brand.PREFIX, "the text of the server's messages in grey, not white");
+        // the server list in its middle, as on Hypixel: as much room left and right, to a space
+        for (String line : settings.motd()) {
+            String centred = ServerInfo.centredMotd("  " + line);
+            assertEquals(line, centred.trim(), "the spaces it began with dropped, its own in their place");
+            int left = LobbyWelcome.width(centred) - LobbyWelcome.width(line);
+            int right = ServerInfo.MOTD_WIDTH - LobbyWelcome.width(centred);
+            assertTrue(right >= 0 && Math.abs(left - right) < 2 * LobbyWelcome.width(' '), line + ": " + left + " | " + right);
+        }
         assertEquals("§erago.gg", Brand.ADDRESS);
         for (String line : settings.announcements()) {
             // red for RAGO only, yellow for the command or the link

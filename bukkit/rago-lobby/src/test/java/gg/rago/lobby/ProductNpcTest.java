@@ -34,8 +34,8 @@ class ProductNpcTest {
             assertNull(npc.category());
             assertTrue(npc.modeIds().isEmpty());
             assertEquals(Material.DIAMOND_BLOCK, settings.pedestal(product[0]).material(), "on a block of diamond");
-            assertEquals(Arrays.asList("§c§lRAGO §8» §f" + product[2] + ": §erago-optimizer.com",
-                    "§c§lRAGO §8» §fJoin our Discord: §ediscord.gg/ragooptimizer"), npc.links(),
+            assertEquals(Arrays.asList("§c§lRAGO §8» §7" + product[2] + ": §erago-optimizer.com",
+                    "§c§lRAGO §8» §7Join our Discord: §ediscord.gg/ragooptimizer"), npc.links(),
                     "a click shows the website and the Discord");
         }
     }
@@ -54,10 +54,10 @@ class ProductNpcTest {
             assertEquals("qRago", npc.account());
             assertTrue(settings.facesItsPoint(product[0]), "it looks out of the wall, the way its point was placed");
             assertSame(Pedestal.ANDESITE, settings.pedestal(product[0]), "on polished andesite, as the leaderboard selector");
-            assertEquals(Arrays.asList("§c§lRAGO §8» §f" + product[1] + ": §erago-optimizer.com",
-                    "§c§lRAGO §8» §fDiscord: §ediscord.gg/ragooptimizer"), npc.links());
+            assertEquals(Arrays.asList("§c§lRAGO §8» §7" + product[1] + ": §erago-optimizer.com",
+                    "§c§lRAGO §8» §7Discord: §ediscord.gg/ragooptimizer"), npc.links());
             LobbyText bay = settings.text(product[0] + "-texte");
-            assertEquals(Arrays.asList("§6§l" + product[2], "§fWebsite: §erago-optimizer.com", "§fDiscord: §ediscord.gg/ragooptimizer"),
+            assertEquals(Arrays.asList("§6§l" + product[2], "§7Website: §erago-optimizer.com", "§7Discord: §ediscord.gg/ragooptimizer"),
                     bay.lines, "the text of its bay");
             assertNull(settings.npc(product[0] + "-texte"));
         }

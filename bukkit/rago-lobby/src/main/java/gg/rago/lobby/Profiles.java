@@ -148,8 +148,8 @@ final class Profiles {
         player.sendMessage(ChatColor.GREEN + "You bought the rank " + rank.prefix().trim() + ChatColor.GREEN + " for "
                 + ChatColor.GOLD + String.format(java.util.Locale.US, "%,d", rank.price()) + " Rago Points" + ChatColor.GREEN + "!");
         player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1.2f);
-        lobby.announce(Brand.PREFIX + displayName(player.getUniqueId(), player.getName()) + ChatColor.WHITE
-                + " bought the rank " + rank.prefix().trim() + ChatColor.WHITE + " in the shop!");
+        lobby.announce(Brand.PREFIX + displayName(player.getUniqueId(), player.getName()) + Brand.TEXT
+                + " bought the rank " + rank.prefix().trim() + Brand.TEXT + " in the shop!");
     }
 
     /**
@@ -694,8 +694,8 @@ final class Profiles {
                     + ", start a booster with " + Brand.ACCENT + "/booster" + ChatColor.GRAY + ".");
             got.playSound(got.getLocation(), Sound.LEVEL_UP, 1f, 1.2f);
         }
-        lobby.announce(Brand.PREFIX + displayName(profile.id(), profile.name()) + ChatColor.WHITE + " got the "
-                + pack.name + ChatColor.WHITE + "! " + Brand.ACCENT + "/pack");
+        lobby.announce(Brand.PREFIX + displayName(profile.id(), profile.name()) + Brand.TEXT + " got the "
+                + pack.name + Brand.TEXT + "! " + Brand.ACCENT + "/pack");
         return true;
     }
 
