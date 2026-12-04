@@ -17,7 +17,7 @@ slime:
   haut: 1.3
 
 # The lobby scoreboard: its title (32 characters at most) and its last line.
-titre: "&c&lRAGO PRACTICE"
+titre: "&c&lRAGO &e&lPRACTICE"
 adresse: "&erago.gg"
 
 # The queues. A ranked queue matches players by their ELO (see elo: below), from
@@ -628,8 +628,8 @@ pnj:
     skin-joueur: qRago
     bloc: DIAMOND_BLOCK
     liens:
-      - "&c&lRAGO &8» &fRago Client: &erago-optimizer.com"
-      - "&c&lRAGO &8» &fJoin our Discord: &ediscord.gg/ragooptimizer"
+      - "&c&lRAGO &8» &7Rago Client: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Join our Discord: &ediscord.gg/ragooptimizer"
   ragooptimizer:
     nom: "&b&lRago Optimizer"
     type: produit
@@ -637,8 +637,8 @@ pnj:
     skin-joueur: qRago
     bloc: DIAMOND_BLOCK
     liens:
-      - "&c&lRAGO &8» &fRago Optimizer: &erago-optimizer.com"
-      - "&c&lRAGO &8» &fJoin our Discord: &ediscord.gg/ragooptimizer"
+      - "&c&lRAGO &8» &7Rago Optimizer: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Join our Discord: &ediscord.gg/ragooptimizer"
   # THE LINKS WALL (Abel, 2/12: « un deuxième mur comme celui du leaderboard, pour les liens Rago
   # Optimizer, Rago Client et le discord du serveur Rago Practice »), left of the spawn, the mirror
   # image of the leaderboard build: in front of each of its three bays, an NPC of the product (type
@@ -653,8 +653,8 @@ pnj:
     regard: point
     skin-joueur: qRago
     liens:
-      - "&c&lRAGO &8» &fRago Optimizer: &erago-optimizer.com"
-      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+      - "&c&lRAGO &8» &7Rago Optimizer: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Discord: &ediscord.gg/ragooptimizer"
   liens-client:
     nom: "&b&lRago Client"
     sous-titre: "&7Click for the links"
@@ -662,8 +662,8 @@ pnj:
     regard: point
     skin-joueur: qRago
     liens:
-      - "&c&lRAGO &8» &fRago Client: &erago-optimizer.com"
-      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+      - "&c&lRAGO &8» &7Rago Client: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Discord: &ediscord.gg/ragooptimizer"
   liens-practice:
     nom: "&b&lRago Practice"
     sous-titre: "&7Click for the links"
@@ -671,8 +671,8 @@ pnj:
     regard: point
     skin-joueur: qRago
     liens:
-      - "&c&lRAGO &8» &fRago Practice: &erago-optimizer.com"
-      - "&c&lRAGO &8» &fDiscord: &ediscord.gg/ragooptimizer"
+      - "&c&lRAGO &8» &7Rago Practice: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Discord: &ediscord.gg/ragooptimizer"
 
 # The texts of the lobby (textes:), each on its own point (/lobby point <name>), the same for
 # everyone; a click does nothing. Its lines (lignes:, from 1 to 30, top to bottom, colours with &)
@@ -688,40 +688,40 @@ textes:
   textremerciement:
     lignes:
       - "&6&lINFORMATION :"
-      - "&fA server to &etrain &fand have &efun with friends&f."
-      - "&fPractice modes &efound nowhere else&f, made by us"
-      - "&ffor &ereal game situations&f, to help you &eimprove&f."
+      - "&7A server to &etrain &7and have &efun with friends&7."
+      - "&7Practice modes &efound nowhere else&7, made by us"
+      - "&7for &ereal game situations&7, to help you &eimprove&7."
   textremerciement2:
     lignes:
       - "&6&lINFORMATION :"
-      - "&fTrain Block Placement, Bedwars and RBW with"
-      - "&eHypixel KB &fand &elow ping&f, alone or with friends."
-      - "&fJoin our Discord: &ediscord.gg/ragooptimizer"
+      - "&7Train Block Placement, Bedwars and RBW with"
+      - "&eHypixel KB &7and &elow ping&7, alone or with friends."
+      - "&7Join our Discord: &ediscord.gg/ragooptimizer"
   # RagoBot, the feature of the server (the owner, 27/11), on its point ragobot (-3 65 10 on the
   # test server)
   ragobot:
     lignes:
       - "&b&l/p invite RagoBot"
-      - "&fNo friends online? &eRagoBot &fplays with you, any time."
-      - "&fEvery mode, like a real player, &e40 ms &fping."
-      - "&eWarm up before Ranked&f, or learn with &eno pressure&f."
+      - "&7No friends online? &eRagoBot &7plays with you, any time."
+      - "&7Every mode, like a real player, &e40 ms &7ping."
+      - "&eWarm up before Ranked&7, or learn with &eno pressure&7."
   # The bays of the links wall (Abel, 2/12), above the NPC of each product (points liens-optimizer-texte,
   # liens-client-texte, liens-practice-texte, in front of the andesite of the bay)
   liens-optimizer-texte:
     lignes:
       - "&6&lRAGO OPTIMIZER"
-      - "&fWebsite: &erago-optimizer.com"
-      - "&fDiscord: &ediscord.gg/ragooptimizer"
+      - "&7Website: &erago-optimizer.com"
+      - "&7Discord: &ediscord.gg/ragooptimizer"
   liens-client-texte:
     lignes:
       - "&6&lRAGO CLIENT"
-      - "&fWebsite: &erago-optimizer.com"
-      - "&fDiscord: &ediscord.gg/ragooptimizer"
+      - "&7Website: &erago-optimizer.com"
+      - "&7Discord: &ediscord.gg/ragooptimizer"
   liens-practice-texte:
     lignes:
       - "&6&lRAGO PRACTICE"
-      - "&fWebsite: &erago-optimizer.com"
-      - "&fDiscord: &ediscord.gg/ragooptimizer"
+      - "&7Website: &erago-optimizer.com"
+      - "&7Discord: &ediscord.gg/ragooptimizer"
 
 # The points of the daily reward chest (DAILY REWARD above it, a click opens the Daily Chest)
 # and of the quests NPC (/lobby point <name>): daily and quests when left out. The chest stands on
@@ -1131,12 +1131,12 @@ chat:
 # name in red, the slogan, rago.gg and what to type in yellow at the bottom.
 tab:
   haut:
-    - "&c&lRAGO PRACTICE"
+    - "&c&lRAGO &e&lPRACTICE"
     - "&7Train. Clutch. Climb."
     - ""
   bas:
     - ""
-    - "&f{joueurs} &7players online &8• &7Ping: &f{ping} ms"
+    - "&b{joueurs} &7players online &8• &7Ping: &b{ping} ms"
     - "&7Ranks, Rago Points & more: &e/shop"
     - "&erago.gg"
 
@@ -1144,32 +1144,32 @@ tab:
 # letter is 6, a space 4, 1 more in bold; longer, the first line wraps and hides the second). The
 # first says what the server is; the second, NEW in gold then what is new: change it at each update.
 motd:
-  - "&cRAGO PRACTICE &8• &fBed Wars Practice, Ranked & Duels"
-  - "&6&lNEW &8» &fHypixel knockback, prestiges & season badges"
+  - "&c&lRAGO &e&lPRACTICE &8• &bBed Wars, Ranked & Duels"
+  - "&6&lNEW &8» &eHypixel knockback&7, &eprestiges &7& &eseason badges"
 
 # The tips told to the lobby, one every "minutes", in turn. One prefix for the server's messages:
 # RAGO in bold red, then » in dark grey; short lines in English, starting with a verb.
 annonces:
   minutes: 5
   messages:
-    - "&c&lRAGO &8» &fEarn Rago Points in every game, spend them in the &e/shop&f."
-    - "&c&lRAGO &8» &fClaim your daily reward with &e/daily&f: days in a row give more."
-    - "&c&lRAGO &8» &fAdd your friends with &e/friend add&f, play together in a &e/party&f."
-    - "&c&lRAGO &8» &fClimb the ranked divisions, from Coal to Obsidian: &e/top elo&f."
-    - "&c&lRAGO &8» &fRead the news and the store on &erago-optimizer.com&f."
-    - "&c&lRAGO &8» &fPick ranks, cosmetics and the colour of your &d+&f in the &e/shop&f."
-    - "&c&lRAGO &8» &fGo &d[PREMIUM+]&f: +50% XP, /fly, the &d+&f and gadgets of its own on &erago-optimizer.com&f."
-    - "&c&lRAGO &8» &fGet Rago Optimizer on &erago-optimizer.com&f."
-    - "&c&lRAGO &8» &fPlay any game for Rago Points, spend them in the &e/shop&f."
-    - "&c&lRAGO &8» &fDownload Rago Optimizer and read its news: &erago-optimizer.com&f."
-    - "&c&lRAGO &8» &fGrab the &6Starter Pack&f: 20,000 Rago Points, 5 boosters and 3 cosmetics for 3.99€: &e/pack"
-    - "&c&lRAGO &8» &fHost Sumo, Brackets and LMS for the whole server with &d[PREMIUM+]&f: &e/host"
+    - "&c&lRAGO &8» &7Earn Rago Points in every game, spend them in the &e/shop&7."
+    - "&c&lRAGO &8» &7Claim your daily reward with &e/daily&7: days in a row give more."
+    - "&c&lRAGO &8» &7Add your friends with &e/friend add&7, play together in a &e/party&7."
+    - "&c&lRAGO &8» &7Climb the ranked divisions, from Coal to Obsidian: &e/top elo&7."
+    - "&c&lRAGO &8» &7Read the news and the store on &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Pick ranks, cosmetics and the colour of your &d+&7 in the &e/shop&7."
+    - "&c&lRAGO &8» &7Go &d[PREMIUM+]&7: +50% XP, /fly, the &d+&7 and gadgets of its own on &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Get Rago Optimizer on &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Play any game for Rago Points, spend them in the &e/shop&7."
+    - "&c&lRAGO &8» &7Download Rago Optimizer and read its news: &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Grab the &6Starter Pack&7: 20,000 Rago Points, 5 boosters and 3 cosmetics for 3.99€: &e/pack"
+    - "&c&lRAGO &8» &7Host Sumo, Brackets and LMS for the whole server with &d[PREMIUM+]&7: &e/host"
 
 # What /discord, /site, /rules and /store show (one line or a list).
 liens:
-  discord: "&c&lRAGO &8» &fJoin our Discord: &ediscord.gg/ragooptimizer"
-  site: "&c&lRAGO &8» &fOur website: &erago-optimizer.com"
-  boutique: "&c&lRAGO &8» &fThe store: &erago-optimizer.com"
+  discord: "&c&lRAGO &8» &7Join our Discord: &ediscord.gg/ragooptimizer"
+  site: "&c&lRAGO &8» &7Our website: &erago-optimizer.com"
+  boutique: "&c&lRAGO &8» &7The store: &erago-optimizer.com"
   regles:
     - "&6&lRules"
     - "&71. No cheats, macros or unfair mods."

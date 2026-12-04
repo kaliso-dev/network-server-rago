@@ -306,9 +306,9 @@ final class DailyChest {
             profiles.giveDaily(player, claim);
             sounds(reward.rarity);
             if (reward.rarity == DailyRewards.Rarity.LEGENDARY) {
-                lobby.announce(Brand.PREFIX + profiles.displayName(player.getUniqueId(), player.getName()) + ChatColor.WHITE
-                        + " found " + reward.rarity.tag() + " " + reward.label() + ChatColor.WHITE + " in the " + ChatColor.AQUA
-                        + "Daily Chest" + ChatColor.WHITE + "!");
+                lobby.announce(Brand.PREFIX + profiles.displayName(player.getUniqueId(), player.getName()) + Brand.TEXT
+                        + " found " + reward.rarity.tag() + " " + reward.label() + Brand.TEXT + " in the " + Brand.VALUE
+                        + "Daily Chest" + Brand.TEXT + "!");
             }
         }
 

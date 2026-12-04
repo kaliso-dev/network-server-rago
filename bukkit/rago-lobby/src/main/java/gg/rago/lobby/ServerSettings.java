@@ -791,8 +791,8 @@ final class ServerSettings {
     private static List<String> defaultFooter() {
         List<String> lines = new ArrayList<>();
         lines.add("");
-        lines.add(ChatColor.WHITE + "{joueurs} " + ChatColor.GRAY + "players online " + ChatColor.DARK_GRAY + "\u2022 " + ChatColor.GRAY
-                + "Ping: " + ChatColor.WHITE + "{ping} ms");
+        lines.add(Brand.VALUE + "{joueurs} " + ChatColor.GRAY + "players online " + ChatColor.DARK_GRAY + "\u2022 " + ChatColor.GRAY
+                + "Ping: " + Brand.VALUE + "{ping} ms");
         lines.add(Brand.ADDRESS);
         return lines;
     }
@@ -800,24 +800,24 @@ final class ServerSettings {
     /** The server list: what the server is, then the slogan (config.yml says what is new there). */
     private static List<String> defaultMotd() {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.RED + "RAGO PRACTICE " + ChatColor.DARK_GRAY + "\u2022 " + ChatColor.WHITE + "Bed Wars Practice, Ranked & Duels");
+        lines.add(Brand.NAME + " " + ChatColor.DARK_GRAY + "\u2022 " + Brand.VALUE + "Bed Wars, Ranked & Duels");
         lines.add(Brand.SLOGAN);
         return lines;
     }
 
     private static List<String> defaultAnnouncements() {
         List<String> lines = new ArrayList<>();
-        lines.add(Brand.PREFIX + "Earn Rago Points in every game, spend them in the " + Brand.ACCENT + "/shop" + ChatColor.WHITE + ".");
-        lines.add(Brand.PREFIX + "Claim your daily reward: " + Brand.ACCENT + "/daily" + ChatColor.WHITE + ". Days in a row give more.");
-        lines.add(Brand.PREFIX + "Add your friends with " + Brand.ACCENT + "/friend add" + ChatColor.WHITE + ", play together in a "
-                + Brand.ACCENT + "/party" + ChatColor.WHITE + ".");
-        lines.add(Brand.PREFIX + "Climb the ranked divisions, from Coal to Obsidian: " + Brand.ACCENT + "/top elo" + ChatColor.WHITE + ".");
+        lines.add(Brand.PREFIX + "Earn Rago Points in every game, spend them in the " + Brand.ACCENT + "/shop" + Brand.TEXT + ".");
+        lines.add(Brand.PREFIX + "Claim your daily reward: " + Brand.ACCENT + "/daily" + Brand.TEXT + ". Days in a row give more.");
+        lines.add(Brand.PREFIX + "Add your friends with " + Brand.ACCENT + "/friend add" + Brand.TEXT + ", play together in a "
+                + Brand.ACCENT + "/party" + Brand.TEXT + ".");
+        lines.add(Brand.PREFIX + "Climb the ranked divisions, from Coal to Obsidian: " + Brand.ACCENT + "/top elo" + Brand.TEXT + ".");
         return lines;
     }
 
     private static List<String> defaultRules() {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.RED + "" + ChatColor.BOLD + "Rules");
+        lines.add(ChatColor.GOLD + "" + ChatColor.BOLD + "Rules");
         lines.add(ChatColor.GRAY + "1. No cheats, macros or unfair mods.");
         lines.add(ChatColor.GRAY + "2. No insults, spam or advertising.");
         lines.add(ChatColor.GRAY + "3. No teaming in solo modes, no boosting.");

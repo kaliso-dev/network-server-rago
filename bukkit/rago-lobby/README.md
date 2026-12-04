@@ -685,13 +685,15 @@ générateur vide ; un monde de build peut donc servir de lobby.
 
 ## Les couleurs du serveur
 
-Le serveur se reconnaît partout aux couleurs de son logo, le rouge, le blanc et le gris, et le
-config.yml fourni les suit. Depuis la demande du 22/11 (« moins de rouge »), le rouge est la
-signature, pas la couleur de tout :
+Une base propre comme sur Hypixel, le rouge pour la touche Rago (Abel, 4/12 : « les couleur sont
+moche c'est du rouge et du blanc [...] toujours le rouge pour la touche rago mais on garde une base
+clean comme hypixel »), et le config.yml fourni la suit. Le rouge est la signature, pas la couleur
+de tout (déjà demandé le 22/11 : « moins de rouge ») :
 
-- **La marque, en rouge clair (`&c`)** : le nom RAGO PRACTICE (titre du sidebar, liste des
-  serveurs, haut du Tab) et le « RAGO » du préfixe des messages du serveur. Le rouge sert aussi à
-  une erreur ou un départ, et à l'alerte d'un spectateur (ta demande du 22/11).
+- **La marque** : le mot **RAGO en rouge clair gras (`&c&l`)**, PRACTICE à côté **en jaune gras
+  (`&e&l`)**, comme le titre jaune d'Hypixel : titre du sidebar, liste des serveurs, haut du Tab. Le
+  « RAGO » du préfixe des messages du serveur reste rouge. Le rouge sert aussi à une erreur ou un
+  départ, et à l'alerte d'un spectateur (ta demande du 22/11).
 - **Ce qu'on peut faire, en jaune (`&e`)** : « Click to open », « Click to buy », la commande à
   taper (`/shop`, `/daily`), le lien (le site, le Discord), l'adresse rago.gg en bas du sidebar et
   du Tab, les menus du practice et des Bed Wars aussi. C'est le jaune des clics de Minecraft, qui ne
@@ -699,28 +701,33 @@ signature, pas la couleur de tout :
 - **Les titres, en or (`&6`)** : les murs de classement, le règlement, « NEW » dans la liste des
   serveurs ; l'or reste aussi celui des Rago Points et du Starter Pack.
 - **La party et les amis, en bleu (`&9`)** : leurs traits et « Party » dans le chat de la party,
-  le bleu de la catégorie Party.
-- **Le texte** : `&f` blanc pour les valeurs, `&7` gris pour les étiquettes, `&8` gris foncé pour
-  les séparateurs.
+  le bleu de la catégorie Party. Leurs messages sont **en jaune**, les nombres en aqua, comme sur
+  Hypixel (« X invited Y to the party! They have 60 seconds to accept. »), « Friend > » en vert ;
+  l'aide de `/party` et de `/f` : la commande en jaune, ce qu'elle fait en aqua.
+- **Le texte** : `&7` gris pour le texte des messages du serveur et des hologrammes (plus de blanc),
+  `&b` aqua pour une valeur dans un message (un nombre, un mode ; les joueurs et le ping en bas du
+  Tab), `&f` blanc pour les étiquettes du sidebar (« Rank: », « Ping: ») et le chat des joueurs
+  gradés, comme sur Hypixel, `&8` gris foncé pour les séparateurs.
 - **Le sens** : `&a` vert pour jouer et réussir ; ce qu'on ne peut pas encore faire en gris foncé
   (« Locked », « Not enough Rago Points »), ce qui est déjà pris en vert (« Worn », « Unlocked »).
-- **Les messages** : une information est en gris, les noms et les nombres en blanc (la file, la
-  partie, les amis, le kit, les replays).
+- **Les messages** : une information est en gris, les noms et les nombres en blanc ou en aqua (la
+  file, la partie, le kit, les replays).
 - **Les récompenses** gardent leurs couleurs : l'XP Network en jaune, les Rago Points en or.
 - **Les catégories** : Practice `&b`, RBW Modes `&6`, Duels `&a`, Arenas `&c`. Le nom de chaque mode
   et de chaque groupe prend la couleur de sa catégorie : c'est aussi la ligne du mode en tête du
   sidebar en partie. Les PNJ portent la même couleur que leur catégorie.
 - **Les rangs** : VIP `&b`, PREMIUM+ `&d` ; le rose ne sert à rien d'autre.
-- **Un seul préfixe** pour les messages du serveur : `&c&lRAGO &8» `, puis le texte en blanc, court,
+- **Un seul préfixe** pour les messages du serveur : `&c&lRAGO &8» `, puis le texte en gris, court,
   en anglais, qui commence par un verbe (les astuces, `/discord`, `/site`, `/store`, un rang acheté,
   un pack reçu) ; la commande ou le lien qu'il donne, en jaune.
 - **Le slogan** : « Train. Clutch. Climb. » (s'entraîner, gagner ses duels, monter en Ranked), sous
   le nom dans le Tab et dans l'accueil.
-- **La liste des serveurs** : la ligne 1 dit ce qu'est le serveur (« RAGO PRACTICE • Bed Wars
-  Practice, Ranked & Duels »), la ligne 2 ce qui est nouveau : « NEW » en or gras, puis la
-  nouveauté, à changer à chaque mise à jour. Une ligne fait 270 pixels au plus (une lettre 6, un
-  espace 4, un i 2, 1 de plus en gras) : plus longue, elle passe à la ligne et cache la suivante, et
-  le plugin le dit au démarrage. L'icône est le `server-icon.png` (64x64) à la racine du serveur :
+- **La liste des serveurs** : la ligne 1 dit ce qu'est le serveur (« RAGO PRACTICE • Bed Wars,
+  Ranked & Duels », RAGO rouge et PRACTICE jaune en gras, le reste en aqua), la ligne 2 ce qui est
+  nouveau : « NEW » en or gras, puis la nouveauté en jaune, à changer à chaque mise à jour. Le plugin
+  **centre chaque ligne**, comme Hypixel (les espaces du début dans le config.yml sont enlevés). Une
+  ligne fait 270 pixels au plus (une lettre 6, un espace 4, un i 2, 1 de plus en gras) : plus
+  longue, elle passe à la ligne et cache la suivante, et le plugin le dit au démarrage. L'icône est le `server-icon.png` (64x64) à la racine du serveur :
   celui du serveur de test (tools/local-server) est le logo, un R blanc sur un hexagone rouge.
 
 ## Catégories, PNJ et classements
