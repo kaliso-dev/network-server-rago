@@ -1390,7 +1390,8 @@ async function main () {
   if (hotbarItem(one, KIT_EDITOR_SLOT)?.name !== 'book') {
     throw new Error(`no kit editor in slot ${KIT_EDITOR_SLOT}: ${hotbarItem(one, KIT_EDITOR_SLOT)?.name}`)
   }
-  await waitFor(() => (one.scoreboard?.sidebar?.title ?? '').includes('RAGO PRACTICE'), 5000,
+  // RAGO in red and PRACTICE in yellow (Abel, 4/12): the title without its colours
+  await waitFor(() => (one.scoreboard?.sidebar?.title ?? '').replace(/§./g, '').includes('RAGO PRACTICE'), 5000,
     `the lobby sidebar; sidebar: ${JSON.stringify(one.scoreboard?.sidebar?.title)}`)
   log('lobby: adventure mode, selector, fireball, shop, profile and sidebar are there')
   await checkDuelsNpc(one)
