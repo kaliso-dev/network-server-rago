@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [journal]
-maj: 2026-12-03
+maj: 2026-12-04
 ---
 # Journal
 
@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 4/12 | Recolor du serveur (Abel : « une base clean comme hypixel », le rouge pour la touche Rago) : PR #99 (`ac111e3`, CI verte après une relance du job Website, sans lien avec la PR), installée à 17:39 serveur éteint (sauvegarde `plugins/` dans `sauvegarde-avant-recolor-2026-12-04`, config.yml du serveur recolorée par script : 25 messages, 15 lignes d'hologrammes). Rendu en jeu **À VÉRIFIER** au prochain démarrage | [[Lobby]] |
 | 3/12 | Abel : « Je build les maps et je te les envoie ce soir / En attendant coupe le server » : **serveur de test arrêté à 11:03** (arrêt propre par `commandes.txt`, personne connecté), laissé éteint en attendant ses maps de ce soir | [[Serveur de test]] |
 | 3/12 | Abel : « Supprime le RBW 1v1, supprime la stats et le mods, il ne sert a rien il y a deja 2 RBW 1v1 ? » : **le 1v1 RBW est retiré** (mode, son ELO à lui, sa forge lente) ; il reste **un seul Ranked Bedwars 1v1** (`ranked-1v1`, forge moyenne comme les 2v2 à 4v4) dans l'**ELO RBW** avec 2v2, 3v3 et 4v4 ; `ranked-classic-1v1` supprimé. Personne n'avait de stats dans ces deux modes (fichiers de stats vérifiés), rien effacé. PR #98 (commit 5637008, CI 14/14 verte), installé à 10:32 (sauvegarde `sauvegarde-avant-sans-1v1-rbw-2026-12-03`, plugins ; config.yml de RagoLobby et RagoBedwars changés par `rbw_drop_1v1_rbw.py`) | [[Files, Ranked et ELO]] |
 | 3/12 | Abel : « Renomme 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO » : l'ELO partagé du Ranked Bedwars Classique s'appelle **RBW** (« RBW Elo: Coal 0 », tableaux « RBW » ; nouvelle clé `elo.noms-partage`), le 1v1 RBW garde « 1v1 RBW Elo » ; et « Baisse de 1 block le Selector du podium » : point `podiumselector` de y 65 à **y 64**. PR #98 (commit 38386b4, CI 14/14 verte), installé à 10:11 (attendu : quelqu'un était connecté à 09:50 ; sauvegarde `sauvegarde-avant-rbw-nom-selecteur-2026-12-03`, plugins et monde lobby) | [[Files, Ranked et ELO]], [[Lobby]] |

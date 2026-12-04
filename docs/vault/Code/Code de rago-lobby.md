@@ -1,7 +1,7 @@
 ---
 type: code
 tags: [code, rago-lobby]
-maj: 2026-11-25
+maj: 2026-12-04
 code: bukkit/rago-lobby
 ---
 # Code de rago-lobby
@@ -23,7 +23,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `BotBody` | 745 | The body of RagoBot on the server: a player of the server with no client behind it. |
 | `BotBrain` | 1224 | The mind of RagoBot, without Bukkit: each tick it gets what a player sees (Sight) and gives what a player presses (Controls): forward, strafe, jump, sprint, where it looks, its clicks, its hotbar slot, eating. |
 | `BotSettings` | 163 | RagoBot as config.yml sets it (ragobot:): a player of the server, invited into a party with /p invite RagoBot, who plays the party's games with it, as a real player, at one fixed skill. |
-| `Brand` | 34 | The look of Rago Practice, the same everywhere (the README of the module, "Les couleurs du serveur"): red, white and grey, the colours of the logo, with red kept for the signature (the owner's ask of 22/11: less red). |
+| `Brand` | 41 | The look of Rago Practice, the same everywhere (the README of the module, "Les couleurs du serveur"). (Depuis la PR #99, 4/12 : une base propre comme Hypixel, le rouge pour RAGO seulement, PRACTICE en jaune, texte gris, valeurs aqua.) |
 | `ClickMenu` | 127 | A chest menu whose items each run an action when clicked: the shop, the profile, the friends, the settings. |
 | `Cosmetic` | 165 | A cosmetic of the shop, bought with Rago Points once a player reaches its Network level: a trail behind their projectiles, an effect where their victims die, or an effect around them when they win. |
 | `CosmeticEffects` | 362 | The cosmetics at work in the games: the trail behind a player's projectiles, the effect where their victim dies, the effect around them when they win. |
@@ -114,7 +114,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `ReplayStages` (api) | 22 | The worlds a game plugin makes for the replays of its games: a world holding the map as at the start of a game, used by one replay at a time, the positions of the replay being its own. |
 | `ReplayViewer` | 847 | One player watching a replay: the game's players are bodies sent to their client alone (through PacketEvents), moved each tick as they moved, with their items, hits and swings; the blocks change in the stage world as the |
 | `Season` | 143 | The ranked season (config.yml, saison:), as on the Ranked Bedwars servers: its number, its name and the day it ends. |
-| `ServerInfo` | 278 | What a real server shows around the game: the header and footer of the tab list (the players online, the player's ping), the message of the server list, the announcements of the lobby, the arrival of the players in the l |
+| `ServerInfo` | 296 | (PR #99 : centre chaque ligne de la liste des serveurs.) What a real server shows around the game: the header and footer of the tab list (the players online, the player's ping), the message of the server list, the announcements of the lobby, the arrival of the players in the l |
 | `ServerSettings` | 913 | What makes the lobby a network, from config.yml: the ranks (rangs), the colours of name and the badges (styles), the ELO divisions (elo), the Rago Points (rago-points), the prices of the shop (boutique), the chat rules ( |
 | `ShopMenu` | 419 | The Rago Shop (the emerald of the hotbar, /shop): the ranks and the cosmetics, bought with Rago Points once the player reaches their Network level. |
 | `Skin` | 105 | A player's skin as Mojang signs it: the "textures" property of their profile. |

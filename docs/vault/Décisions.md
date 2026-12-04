@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-11-25
+maj: 2026-12-04
 ---
 # Décisions
 
@@ -57,8 +57,10 @@ Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils so
 | 25/11 | Duels entre parties : « Tous les modes, une équipe par party » (9h48) → proposition d'abord | [[Party, amis et messages]] |
 | 25/11 | « Tu peux installer oui » (14h47) : installation de `2de1bca` | [[Installer une version sur le serveur de test]] |
 | 25/11 | Créer ce vault pour passer sur un compte Claude Team | [[Mettre à jour le vault]] |
+| 04/12 | Recolor : « toujours le rouge pour la touche rago mais on garde une base clean comme hypixel » : RAGO rouge, PRACTICE jaune, texte gris, valeurs aqua, party et amis en jaune, MOTD centré (PR #99) | [[Lobby]] |
 
 ## Abandonné
+- 04/12 : le texte blanc après « RAGO » et le titre tout rouge (palette du 22/11, « rouge, blanc, gris ») : Abel : « les couleur sont moche c'est du rouge et du blanc » ; remplacé par la palette du 4/12 (PR #99).
 - 03/12 : deux Ranked Bedwars 1v1, le 1v1 Classique (`ranked-classic-1v1`, dans l'ELO des 2v2/3v3/4v4) et le 1v1 RBW (`ranked-1v1`, son propre ELO, forge lente) (PR #98, 3ac7b1c, installé 07:03) : le 1v1 RBW retiré le jour même, Abel : « Supprime le RBW 1v1, supprime la stats et le mods, il ne sert a rien il y a deja 2 RBW 1v1 ? » ; il reste un Ranked Bedwars 1v1 (`ranked-1v1`) dans l'ELO RBW.
 - 03/12 : Ranked Bedwars 1v1 seul + 2v2/3v3/4v4 ensemble (PR #98, b4988c3, installé 06:23) : remplacé le jour même, Abel : « relit tout les message que j'ai envoyé et fait » (1v1/2v2/3v3/4v4 Classique ensemble, 1v1 RBW seul).
 - 03/12 : ELO partagé Ranked Bedwars 1v1+2v2 et 3v3+4v4 (PR #98, a1b7af8, installé 06:03) : remplacé le jour même, Abel : « 2 Mod, donc 2 Elo different » (1v1 seul, 2v2/3v3/4v4 ensemble).

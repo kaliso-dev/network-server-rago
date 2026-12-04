@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [lobby, ragolobby]
-maj: 2026-12-03
+maj: 2026-12-04
 code: bukkit/rago-lobby
 ---
 # Lobby
@@ -40,7 +40,7 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51) : le
 - Points prévus sans PNJ relié : `funmod2`, `fpsbenchmark` ([[Plan de sortie publique]]).
 
 ## Couleurs et textes
-Couleurs du logo : rouge, blanc, gris (`Brand`). Depuis le 22/11 (« moins de rouge ») : **rouge clair** `&c` pour la signature (RAGO PRACTICE, préfixe `&c&lRAGO &8» `), une erreur ou l'alerte d'un spectateur ; **jaune** `&e` pour ce qu'on peut faire (clics, commandes, liens, l'adresse `rago.gg` en bas du sidebar et du Tab) ; **or** `&6` pour les titres, les Rago Points ; **bleu** `&9` pour la party et les amis ; catégories : Practice `&b`, Bedwars Modes `&6`, Duels `&a`, Arenas `&c`, Fun Practice `&d`. Rangs : VIP `&b`, PREMIUM+ `&d`, Mod `&e`. Liste des serveurs (`motd:`) : « RAGO PRACTICE • Bed Wars Practice, Ranked & Duels » puis « NEW » et la nouveauté (aujourd'hui « Hypixel knockback, prestiges & season badges »), 270 pixels au plus par ligne. Icône : `server-icon.png` 64×64, le R blanc sur hexagone rouge.
+Depuis le 4/12 (Abel : « toujours le rouge pour la touche rago mais on garde une base clean comme hypixel », PR #99, `Brand`) : **RAGO en rouge clair gras** `&c&l` et **PRACTICE en jaune gras** `&e&l` (titre du sidebar, haut du Tab, liste des serveurs) ; le préfixe `&c&lRAGO &8» ` puis le texte en **gris** `&7` (plus de blanc, aussi dans les hologrammes) ; une valeur en **aqua** `&b` (un nombre, un mode, les joueurs et le ping en bas du Tab) ; le rouge aussi pour une erreur ou l'alerte d'un spectateur ; **jaune** `&e` pour ce qu'on peut faire (clics, commandes, liens, l'adresse `rago.gg`) et pour les messages de la party et des amis (comme Hypixel), « Friend > » en vert ; **or** `&6` pour les titres, les Rago Points ; **bleu** `&9` pour les traits de la party et des amis ; catégories : Practice `&b`, Bedwars Modes `&6`, Duels `&a`, Arenas `&c`, Fun Practice `&d`. Rangs : VIP `&b`, PREMIUM+ `&d`, Mod `&e`. Liste des serveurs (`motd:`), **chaque ligne centrée par le plugin** : « RAGO PRACTICE • Bed Wars, Ranked & Duels » (la fin en aqua) puis « NEW » en or et la nouveauté en jaune (aujourd'hui « Hypixel knockback, prestiges & season badges »), 270 pixels au plus par ligne. Icône : `server-icon.png` 64×64, le R blanc sur hexagone rouge.
 
 ## Sidebar, Tab, chat
 - Sidebar (`LobbyScoreboard`) : peu de mots, joueurs en ligne, niveau Network et rang, la file où l'on attend et depuis combien de temps (en jaune), l'adresse en bas.
