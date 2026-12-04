@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [lobby, menus, boussole]
-maj: 2026-12-03
+maj: 2026-12-04
 code: bukkit/rago-lobby (ModeMenu, ModeCategory, ModeDisplay, FirstJoinMenu, ClickMenu)
 ---
 # Boussole et menus
@@ -11,6 +11,7 @@ La boussole (1re case de la barre, ou `/play`) ouvre le **sélecteur des modes**
 ## Disposition actuelle (choix de Sofiene du 22/11, 17h54)
 - Sur la ligne du haut, une case entre chacune : **Ranked**, **Party**, **Red Rover**, **3 Players** (`boussole.haut: [classe, party, red-rover, trois-joueurs]`) ; en dessous, les cinq autres catégories : Practice, Bedwars Modes, **Duels au centre**, Arenas, Fun Practice.
 - Un clic sur une catégorie ouvre ses modes, sept par ligne, sous une ligne vide ; un **groupe** (`groupes:`) montre les tailles d'un jeu (1v1, 2v2…) dans un sous-menu ; « Go back » revient à la boussole, ou à la catégorie d'où l'on vient.
+- **Ordre des modes** (`ordre:` d'une catégorie, depuis le 4/12, PR #100 ; Abel : « en premier tu mes les plus populaire les plus joueur et les mods type top bridhe top bedfght », les nouveaux modes à la fin) : ces cases d'abord, dans cet ordre, puis les autres comme avant ; vérifié au démarrage (chaque id doit être une case de la catégorie). Practice : Block clutch, Timed bridge, Block in, Fast defense, Extend, Block extend, Block edit, Ladder, Shop, Aim, puis Block Method 1v1, Block Pattern, Bow Practice. Duels : Top Bridge, Top BedFight, Bed fight, Block placement, Sumo, Boxing, Red Rover, Lobby Fight, Block edit, Fireball, Bow, puis Swap, Handicap, Eco Rounds, Rising Void, Emerald Rush+. Arenas : Top Bridge FFA, FFA, Block placement arena, Lobby Fight FFA, Free, puis Low Mid Artemis. 3 Players et Double : leurs `aussi:` dans le même esprit (les modes du 29/11 et du 2/12 à la fin). Les « plus joués » sont un choix de Claude (9 joueurs sur le serveur de test) : **À VÉRIFIER** avec Abel.
 - Historique : le 22/11 une boussole « comme sur Minemen » (catégories en haut, modes dessous dans le même menu) a été faite puis **retirée** à 16h22 (« remettre la boussole comme avant avec les différentes catégories »).
 
 ## Ce que montre un mode

@@ -61,14 +61,14 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `LobbyPoints` | 88 | Named spots of the lobby, placed with /lobby point while the map is built and kept in points.yml: where the mode NPCs, the leaderboards and the other decorations will stand once they exist. |
 | `LobbyScoreboard` | 741 | The lobby sidebar: players online, the player's Network level and rank, the queue one waits in and for how long. |
 | `LobbyService` (api) | 384 | The lobby as the game plugins see it, from Bukkit's services manager: getServer().getServicesManager().load(LobbyService.class). |
-| `LobbySettings` | 1429 | The lobby's config.yml, read and checked once. |
+| `LobbySettings` | 1638 | The lobby's config.yml, read and checked once. (PR #100 : `ordre:` d'une catégorie, ses cases d'abord, vérifié.) |
 | `LobbyState` | 227 | Where each player is, for the lobby: the lobby world and its spawn, who belongs to a game (which mode, against whom), and who is building in the lobby. |
 | `LobbyText` | 79 | A text of the lobby as config.yml gives it (textes:): lines floating above its point, the same for everyone, as a hologram (FakeHologram); a click does nothing. |
 | `LobbyWelcome` | 191 | The welcome of the lobby, so that a player sees at once what they can do here: at each arrival, the name and the slogan of the server, then the ways to play in the chat, one line per category of the compass (its name and |
 | `MapArt` | 173 | An image drawn on the maps of a billboard (FakeBillboard): brought to columns x rows maps of 128 x 128 pixels, whole and centred (black around it when its shape is not the board's), in the colours a 1.8 client draws on a |
 | `MatchHost` (api) | 130 | What a game plugin gives the lobby for each mode it plays. |
 | `MineSkin` | 187 | Signs a skin through MineSkin (api.mineskin.org, v2): the PNG goes up, a Minecraft account of theirs wears it, and Mojang's signed textures come back, the only ones a 1.8 client shows on an NPC. |
-| `ModeCategory` | 89 | A category of the selector, matching a zone of the lobby; or a group of a category (groupes: in config.yml), the sizes of one game shown as one item. |
+| `ModeCategory` | 135 | A category of the selector, matching a zone of the lobby; or a group of a category (groupes: in config.yml), the sizes of one game shown as one item. (PR #100 : `order()`, l'ordre de ses cases.) |
 | `ModeDisplay` | 107 | A mode of the catalogue with how the selector shows it. |
 | `ModeMenu` | 1051 | The mode selector, a chest menu. |
 | `ModeRecord` (api) | 30 | The record of a mode with records (a training), as the menus of the lobby show it under the mode in the place of its Daily Streak (LobbyService#setModeRecords): what the record is, its best players and the viewer's best. |

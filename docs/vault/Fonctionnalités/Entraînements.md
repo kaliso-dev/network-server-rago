@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [practice, entraînements, ragopractice]
-maj: 2026-11-25
+maj: 2026-12-04
 code: bukkit/rago-practice (Training et ses sous-classes)
 ---
 # Entraînements
@@ -17,7 +17,9 @@ Les entraînements solo de la catégorie **Practice** (`entrainement`), joués p
 | Block edit (`block-edit`) | casser un bloc du mur de laine, frapper le bot derrière, remettre le bloc avant qu'il frappe | comme la map Block Edit Practice du propriétaire (`EditStation`) |
 | Extend practice (`extend-practice`) | doubles et triples extends (5+1, 6+0, 6+1, 7+0, 7-1, 7-2) ; « Chain » : 10 pads d'affilée | sauts du Clutch Training de Flarefin |
 | Block extend (`block-extend`) | prendre un coup sur le pont, se sauver à la laine, comme dans un vrai bed fight | map BlockClutchExtend ; Gold, Diamond, Emerald : d'où vient le coup |
-| Timed bridge (`bridge-chrono`) | bridger 16, 32 ou 64 blocs au chrono | droit ou diagonale, à plat ou en montée, et depuis le 22/11 **avec un virage** ; un record par combinaison |
+| Timed bridge (`bridge-chrono`) | bridger 16, 32 ou 64 blocs au chrono | droit ou diagonale, à plat ou en montée, et depuis le 22/11 **avec un virage** ; un record par combinaison ; depuis le 4/12 (PR #100) dans le groupe **Timed bridge** avec les deux suivants, et ses zones à **400 blocs** l'une de l'autre (Abel : « ca ne doit pas etre partager ») : plus que la distance de vue (160 blocs), personne ne voit les autres ni leurs blocs |
+| Timed bridge: Bed Fight (`bridge-chrono-bed-fight`, PR #100) | depuis le spawn d'une base de la map BedFight, monter jusqu'à la limite de hauteur de la map (y 98) au-dessus du milieu, le plus vite possible, comme en vraie partie | chacun sur sa copie de la map (`MapBridgeTraining`, `MapZones`, 8 copies faites au démarrage) ; aucun bloc au-dessus de la limite ni hors de la copie ; chrono du premier bloc au premier pas sur un bloc à la limite (ou un dessous) à 2 blocs du milieu ; 60 s au plus ; laine rouge rechargée ; un record (`.top`) et le défi du jour ; réglages `bridge-chrono-bed-fight:` |
+| Timed bridge: RBW (`bridge-chrono-rbw`, PR #100) | la même chose depuis la base rouge d'Archway (map de la file RBW), limite y 87, « 2 block par 2 block » | 4 copies, 120 s au plus ; « 2 block par 2 block » est lu comme un escalier (un bloc plus haut tous les deux), écrit dans la description mais pas imposé : **À VÉRIFIER** avec Abel |
 | Ladder practice (`ladder-practice`) | block-ladder clutch : sauter de 4 à 24 blocs, laine et échelle avant le sol | map de lavy ; une échelle posée juste avant l'atterrissage compte |
 | Fast Shop (`shop-practice`, joué par RagoBedwars) | acheter des listes d'objets au shop le plus vite possible, avec son propre quick buy Hypixel | records par liste (`FastShopRecords`, `fastshop.yml`) ; [[Import Hypixel]] |
 | Bow training (`bow-training`) | sur Archway, des bots bridgent du milieu vers sa base : les faire tomber à l'arc | touches, précision, plus long tir |

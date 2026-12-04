@@ -1,7 +1,7 @@
 ---
 type: code
 tags: [code, rago-practice]
-maj: 2026-11-25
+maj: 2026-12-04
 code: bukkit/rago-practice
 ---
 # Code de rago-practice
@@ -34,7 +34,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `Boxing` | 169 | Boxing, as on Minemen: on one of the Minemen arenas of the server (see MapZones), or a closed ring without them, with Speed II and a sword that does no damage, the first to land 100 hits wins. |
 | `BridgeArena` | 1104 | The bridge fight, a free for all open to everyone like the block placement arena, in Ranked Bedwars gear (iron armour with Protection II, a wooden sword, golden apples), and nobody places blocks. |
 | `BridgeDuel` | 99 | The bridge fight 1v1 or 2v2, apart from the open arena: one platform of the bridge fight, red on the west half and blue on the east one, with its pads and the bridges from the pads to its tips. |
-| `BridgeTraining` | 477 | Timed bridge: from a pad to the green one over 16, 32 or 64 blocks of void, as fast as possible, with any technique (speed bridge, ninja, breezily, god bridge, telly...). |
+| `BridgeTraining` | 483 | Timed bridge: from a pad to the green one over 16, 32 or 64 blocks of void, as fast as possible, with any technique (speed bridge, ninja, breezily, god bridge, telly...). (PR #100 : zones à 400 blocs, `SPACING`, pour ne pas être partagé.) |
 | `CenterCommand` | 34 | /center: back to the centre of Arena Free (see BlockArena#centre). |
 | `Challenges` | 393 | The challenge of the day on the server: /challenge (its training, the top of the day, the player's place and days in a row, a [PLAY] button), the XP of each first score of the day and of the podium when the day turns (an |
 | `ClutchTraining` | 464 | Block clutch: the player stands at the edge of a small Bed Wars island, its bed and defense beside them, and takes a hit that throws them off over the void; they place their wool to save themselves. |
@@ -61,6 +61,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `KbDisplaceBot` | 208 | KB displace against a bot, the drill of the KbDisplace duel, on the same place: the bot holds its notch on the bridge, nothing on its sides, and the player starts on the gold block of the owner's map. |
 | `KillBoard` | 126 | The board of the players with the most kills ever in a mode, floating in the air of the bridge fight, where everyone sees it: a title, then the ten first, each with their rank and their kills (as the board of the FFA of  |
 | `LadderTraining` | 263 | Ladder practice, the block-ladder clutch of lavy's map: like a water bucket from high up, but with a block and a ladder. |
+| `MapBridgeTraining` | 274 | (PR #100.) The timed bridge on a real map (Abel, 4/12): from the spawn of a base, up to the build limit of the map and over its middle, as fast as possible, as in a real game; each player on a copy of the map (`registerMapBridge`, sections `bridge-chrono-bed-fight:` and `bridge-chrono-rbw:`). |
 | `MapCopy` | 403 | A build copied from a world of the server into the zones of a training: a map of the owner's own (in the folder of the worlds), read once at the start. |
 | `MapDefense` | 74 | The defense a map has on its beds (the owner's fireball fight map: wood, then end stone): the blocks of a game (wool, end stone, wood, glass, clay, obsidian, ladders) joined to a bed, from its height up and within #REACH |
 | `MapFinder` | 937 | Finds the situations of a part of a map (see MapParts): its islands (the base, its diamond islands, the middle), the edge of each towards the others, the straight bridges through the void between them, and on them the si |
@@ -97,6 +98,6 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `Utf8Config` | 69 | A YAML file of the plugin read as UTF-8, whatever the charset of the system. |
 
 ## Les tests (40 fichiers)
-`AimTrainerTest`, `ArenaRestoreTest`, `BlockAimTest`, `BlockEditTest`, `BlockFightRulesTest`, `BlockInEnemyTest`, `BlockMapsTest`, `BowTrainingTest`, `BoxingSpeedTest`, `BridgeArenaTest`, `BridgeTrainingTest`, `ClutchTrainingTest`, `ComboAiTest`, `DailyChallengeTest`, `DuelScoreTest`, `EndInventoriesTest`, `EventsTest`, `FindYourSensitivityTest`, `FireballFightTest`, `FireballKnockbackTest`, `FireballMapsTest`, `FullBoxTest`, `KbDisplaceTest`, `MapPartsTest`, `MapTrainingsTest`, `MatchRecapTest`, `ParkourCourseTest`, `PracticeXpTest`, `RecordBookTest`, `RecordsMenuTest`, `RecordsResetTest`, `RecordsWeeksTest`, `RedRoverTest`, `SettingsCheckTest`, `ShapesTest`, `SnowballSpleefTest`, `SpectatorsTest`, `SumoMapsTest`, `TrainingsTest`, `Utf8ConfigTest`
+`AimTrainerTest`, `ArenaRestoreTest`, `BlockAimTest`, `BlockEditTest`, `BlockFightRulesTest`, `BlockInEnemyTest`, `BlockMapsTest`, `BowTrainingTest`, `BoxingSpeedTest`, `BridgeArenaTest`, `MapBridgeTrainingTest` (PR #100), `BridgeTrainingTest`, `ClutchTrainingTest`, `ComboAiTest`, `DailyChallengeTest`, `DuelScoreTest`, `EndInventoriesTest`, `EventsTest`, `FindYourSensitivityTest`, `FireballFightTest`, `FireballKnockbackTest`, `FireballMapsTest`, `FullBoxTest`, `KbDisplaceTest`, `MapPartsTest`, `MapTrainingsTest`, `MatchRecapTest`, `ParkourCourseTest`, `PracticeXpTest`, `RecordBookTest`, `RecordsMenuTest`, `RecordsResetTest`, `RecordsWeeksTest`, `RedRoverTest`, `SettingsCheckTest`, `ShapesTest`, `SnowballSpleefTest`, `SpectatorsTest`, `SumoMapsTest`, `TrainingsTest`, `Utf8ConfigTest`
 
 Lancer : `./gradlew :rago-practice:test` ([[Construire et tester]]).

@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-02
+maj: 2026-12-04
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -10,7 +10,7 @@ Tous les modes du jeu au 25/11/2026, lus dans la section `modes:` du `config.yml
 
 **Catégories** (`categories:`) : Practice (`entrainement`, bleu clair), Bedwars Modes (`ranked`, or ; s'appelait « RBW Modes » jusqu'au 23/11), Duels (`duels`, vert), Arenas (`arenes`, rouge), Fun Practice (`fun`, rose), 3 Players (`trois-joueurs`, jaune, qui reprend des modes d'autres catégories par `aussi:`), Party (`party`, bleu, ce que la party joue contre elle-même), Ranked (`classe`, or). Un **groupe** (`groupes:`) montre plusieurs tailles d'un même jeu comme un seul objet du menu (ex. `bed-fight` : 1v1, 2v2, 1v2).
 
-**Retirés des menus** (code et records gardés, plus jouables) : `kb-displace` et KB displace contre un bot, Pearl practice, Fireball practice (23/11) ; Combo bot, Find Your Sensitivity (22/11). Voir [[Décisions]].
+**Retirés des menus** (code et records gardés, plus jouables) : `kb-displace` et KB displace contre un bot, Pearl practice, Fireball practice (23/11) ; Combo bot, Find Your Sensitivity (22/11) ; Rush Defense (4/12, Abel : « pour l'instant »). Voir [[Décisions]].
 
 Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], [[Bed Wars]], [[Fun Practice]], [[Red Rover et 3 Players]], [[Parties privées]], [[Events host]]. Les modes classés et l'ELO : [[Files, Ranked et ELO]].
 
@@ -37,11 +37,13 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `clutch-top-fight` | Block clutch: top fight | solo / ouvert ; groupe `clutch` | RagoPractice | The block clutch on a top fight platform, at the build limit: no block above it. |
 | `block-in` | Block in practice | solo / ouvert | RagoPractice | Drop on a bed defense, block yourself in and dig to the bed: the time of each layer. |
 | `fast-defense` | Fast defense | solo / ouvert | RagoPractice | Build a bed defense as fast as you can: Ranked (end stone, glass) or duo (end stone, wool). |
-| `rush-defense-solo` | Rush Defense | seul contre RagoBot (`ragobot.seul`) ; PR #91 | RagoBedwars | Defend your bed on a Ranked Bed Wars island: RagoBot rushes it in waves, a trick more each wave. Score: the waves held. |
+| `rush-defense-solo` | Rush Defense | seul contre RagoBot (`ragobot.seul`) ; PR #91 ; **caché depuis le 4/12** (`cache: true`, Abel : « pour l'instant ») | RagoBedwars | Defend your bed on a Ranked Bed Wars island: RagoBot rushes it in waves, a trick more each wave. Score: the waves held. |
 | `block-edit` | Block edit | solo / ouvert | RagoPractice | Break a block of the wall, hit the bot behind it, put the block back before it hits you. |
 | `extend-practice` | Extend practice | solo / ouvert | RagoPractice | Double and triple extends: jump a gap too long, extend your wool in the air (5+1, 6+0, 6+1, 7+0, 7-1, 7-2). Chain: 10 pads in a row, no stop. Ladders included. |
 | `block-extend` | Block extend | solo / ouvert | RagoPractice | As in a real bed fight: take a hit on the bridge, save yourself with your wool. Gold, Diamond, Emerald: the hit comes from your look. Wool and ladders. |
-| `bridge-chrono` | Timed bridge | solo / ouvert | RagoPractice | Bridge 16, 32 or 64 blocks against the clock, with any technique: straight or diagonal, flat or uphill, or with a turn. A record for each course. |
+| `bridge-chrono` | Timed bridge | solo / ouvert ; groupe `timed-bridge` (4/12) | RagoPractice | Bridge 16, 32 or 64 blocks against the clock, with any technique: straight or diagonal, flat or uphill, or with a turn. A record for each course. |
+| `bridge-chrono-bed-fight` | Timed bridge: Bed Fight | solo, sur sa copie de la map ; groupe `timed-bridge` ; PR #100 | RagoPractice | From your base of Bed Fight, build up to the build limit and over the middle, as fast as in a real game. |
+| `bridge-chrono-rbw` | Timed bridge: RBW | solo, sur sa copie de la map ; groupe `timed-bridge` ; PR #100 | RagoPractice | From your base of Archway, up to the build limit and over the middle: stairs one block up every two, as fast as you can. |
 | `ladder-practice` | Ladder practice | solo / ouvert | RagoPractice | Block-ladder clutch: jump from 4 to 24 blocks, wool and a ladder before the ground. |
 | `shop-practice` | Fast Shop | solo / ouvert | RagoBedwars | Buy lists of items as fast as you can, with your own Hypixel quick buy (copy it in one click: the book). |
 | `bow-training` | Bow training | solo / ouvert | RagoPractice | On Archway: bots bridge from the middle to your base, knock them off with your bow. Hits, accuracy, the longest shot. |
