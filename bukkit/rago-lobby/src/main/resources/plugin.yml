@@ -142,6 +142,10 @@ commands:
     description: The titles of the modes, earned with wins - wear one in the chat and above your name.
     usage: /titles, /titles <title|best|none>
     aliases: [titres]
+  challenges:
+    description: The challenges of Bed Wars Challenges - win with one kept to the end to earn its title.
+    usage: /challenges
+    aliases: [defis]
   achievements:
     description: Your achievements - five tiers each, worth achievement points and Rago Points.
     usage: /achievements

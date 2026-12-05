@@ -25,9 +25,10 @@ final class SeasonBans {
     static final String SECTION = "objets-interdits-classe";
     /** The list of the seasons without one of their own. */
     static final String EVERY_SEASON = "toutes";
-    /** The Ranked Bedwars modes, when left out. */
+    /** The Ranked Bedwars modes, and Bed Wars Challenges played on its rules, when left out. */
     static final List<String> DEFAULT_MODES = Collections.unmodifiableList(
-            Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"));
+            Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "bedwars-challenges-1v1",
+                    "bedwars-challenges-2v2"));
     /**
      * Never sold, when left out: as the Ranked Bedwars communities play (the analysis of 5/12):
      * obsidian, the Punch bow, the pop-up tower, the knockback stick, water.

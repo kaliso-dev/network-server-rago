@@ -182,7 +182,7 @@ categories:
       - "placement..."
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2,
-      battle-rush-2v2, mlg-rush-2v2, rbw-roles-2v2]
+      battle-rush-2v2, mlg-rush-2v2, rbw-roles-2v2, bedwars-challenges-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -340,6 +340,15 @@ groupes:
       - "player in a role of Ranked"
       - "Bedwars: bridger, rusher,"
       - "defender or support."
+  # Bed Wars Challenges (the analysis of 5/12): a firework, for the title of a challenge kept
+  bedwars-challenges:
+    nom: "&6Bed Wars Challenges"
+    icone: FIREWORK
+    description:
+      - "Ranked Bedwars with a challenge"
+      - "you choose: no armour, wool"
+      - "only, one life... Win with it"
+      - "kept for its title."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2775,6 +2784,34 @@ modes:
     classe: false
     cache: true
     kit-de: ffa
+  # Bed Wars Challenges (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): a game of
+  # Ranked Bedwars without ELO (challenges: in the config.yml of rago-bedwars) where each player may
+  # take on one of 10 challenges in the menu of the countdown; won with it kept, its title for good
+  # (/challenges). Last in the Bedwars Modes, as each new mode
+  bedwars-challenges-1v1:
+    nom: "&6Bed Wars Challenges 1v1"
+    categorie: ranked
+    groupe: bedwars-challenges
+    icone: FIREWORK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Ranked Bedwars, one against"
+      - "one, with a challenge: win"
+      - "with it kept for its title."
+  bedwars-challenges-2v2:
+    nom: "&6Bed Wars Challenges 2v2"
+    categorie: ranked
+    groupe: bedwars-challenges
+    icone: FIREWORK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Ranked Bedwars, two against"
+      - "two, each with a challenge of"
+      - "their own, or none."
   lobby-fight-1v1:
     nom: "&aLobby Fight 1v1"
     categorie: duels

@@ -65,6 +65,11 @@ final class PlayerStats {
     private final Map<String, Integer> achievements = new LinkedHashMap<>();
     /** The day the achievements first looked at the player's stats ("" never): the tiers of before gave no Rago Points. */
     private String achievementsSince = "";
+    /**
+     * The ids of the challenges of Bed Wars Challenges the player has done
+     * ({@link gg.rago.lobby.api.Challenge}), in the order done: kept by a reset of the stats.
+     */
+    private final Set<String> challenges = new LinkedHashSet<>();
     /** The time of day the player sees, in the lobby and in games (/settings). */
     private TimeOfDay timeOfDay = TimeOfDay.DAY;
     /** /fly on: the player flies in the lobby, back from a game or the next time they come. */
@@ -512,6 +517,16 @@ final class PlayerStats {
 
     void setAchievementsSince(String day) {
         this.achievementsSince = day == null ? "" : day;
+    }
+
+    /** The ids of the challenges of Bed Wars Challenges done, in the order done. */
+    Set<String> challenges() {
+        return Collections.unmodifiableSet(challenges);
+    }
+
+    /** The player did this challenge (its id): true if it is new to them. */
+    boolean completeChallenge(String id) {
+        return id != null && !id.isEmpty() && challenges.add(id);
     }
 
     /** The recent modes kept, at most: more than the compass shows, for the modes closed since. */

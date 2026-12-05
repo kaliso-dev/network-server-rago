@@ -1,6 +1,7 @@
 package gg.rago.lobby;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.Challenge;
 import gg.rago.lobby.api.LobbyService;
 import gg.rago.lobby.api.MatchHost;
 import gg.rago.lobby.api.ModeRecord;
@@ -13,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -110,6 +112,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private HeadLines headLines;
     private ProfileMenu profileMenu;
     private TitlesMenu titlesMenu;
+    private ChallengesMenu challengesMenu;
     /** The achievements of the players (/achievements). */
     private PlayerAchievements achievements;
     /** The ten best of each ranked ELO, season by season (/halloffame). */
@@ -353,6 +356,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         titlesMenu = new TitlesMenu(settings, profiles);
         titlesMenu.setBack((p, right) -> profileMenu.open(p));
         profileMenu.setTitles(titlesMenu);
+        challengesMenu = new ChallengesMenu(profiles);
+        challengesMenu.setBack((p, right) -> titlesMenu.open(p));
+        challengesMenu.setPlay((p, right) -> openModesOf(p, ChallengesMenu.MODE));
+        titlesMenu.setChallenges(challengesMenu);
         achievements = new PlayerAchievements(stats, id -> {
             GameMode mode = settings.catalog().get(id);
             return mode != null && mode.ranked();
@@ -1867,6 +1874,50 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public void challengeCompleted(String modeId, UUID player, Challenge challenge) {
+        if (player == null || challenge == null || settings.catalog().get(modeId) == null || state.countsNothing(player)
+                || RagoBots.isBot(player)) {
+            return;
+        }
+        PlayerStats before = stats.book().get(player);
+        boolean master = before != null && Challenge.allDone(before.challenges());
+        boolean fresh = stats.challengeDone(player, challenge.id);
+        Player online = getServer().getPlayer(player);
+        if (online == null) {
+            return;
+        }
+        if (!fresh) {
+            online.sendMessage(ChatColor.YELLOW + "Challenge kept again: " + ChatColor.GOLD + challenge.displayName
+                    + ChatColor.GRAY + " (its title is yours already: /challenges).");
+            return;
+        }
+        online.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "CHALLENGE COMPLETE! " + ChatColor.YELLOW + challenge.displayName
+                + ChatColor.GRAY + ": the title " + Titles.challengeText(challenge.id) + ChatColor.GRAY
+                + " is yours. Wear it with /challenges.");
+        online.playSound(online.getLocation(), Sound.LEVEL_UP, 1f, 1.2f);
+        PlayerStats after = stats.book().get(player);
+        if (!master && after != null && Challenge.allDone(after.challenges())) {
+            online.sendMessage(ChatColor.LIGHT_PURPLE + "" + ChatColor.BOLD + "EVERY CHALLENGE DONE! " + ChatColor.GRAY
+                    + "The title " + Titles.challengeText(Challenge.MASTER_ID) + ChatColor.GRAY + " is yours too.");
+        }
+    }
+
+    @Override
+    public Set<Challenge> challengesDone(UUID player) {
+        PlayerStats profile = player == null ? null : stats.book().get(player);
+        Set<Challenge> done = EnumSet.noneOf(Challenge.class);
+        if (profile != null) {
+            for (String id : profile.challenges()) {
+                Challenge challenge = Challenge.of(id);
+                if (challenge != null) {
+                    done.add(challenge);
+                }
+            }
+        }
+        return done;
+    }
+
+    @Override
     public void recordKill(String modeId, UUID killer, UUID victim) {
         recordKill(modeId, killer, victim, false);
     }
@@ -2378,6 +2429,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     TitlesMenu titlesMenu() {
         return titlesMenu;
+    }
+
+    ChallengesMenu challengesMenu() {
+        return challengesMenu;
     }
 
     Social social() {

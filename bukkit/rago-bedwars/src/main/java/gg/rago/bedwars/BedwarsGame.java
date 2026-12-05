@@ -1528,6 +1528,19 @@ class BedwarsGame {
         return false;
     }
 
+    /**
+     * Why this player may not place this block where the map lets them (a challenge of Bed Wars
+     * Challenges): null when they may, "" to say nothing.
+     */
+    String refusedPlace(Player player, Block block) {
+        return null;
+    }
+
+    /** True if this player may not pick up this item (a challenge of Bed Wars Challenges). */
+    boolean refusesPickup(Player player, Item item) {
+        return false;
+    }
+
     /** The player ate or drank this (a golden apple, a potion), after the game let them: a mode may add to it. */
     void ate(Player player, ItemStack item) {
     }

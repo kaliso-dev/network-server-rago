@@ -100,6 +100,10 @@ final class StatsFiles {
         for (Map.Entry<String, Integer> achievement : stats.achievements().entrySet()) {
             yaml.set("profil.succes." + achievement.getKey(), achievement.getValue());
         }
+        // the challenges of Bed Wars Challenges done, their titles the player's
+        if (!stats.challenges().isEmpty()) {
+            yaml.set("profil.defis", new ArrayList<>(stats.challenges()));
+        }
         // the ranked games of the last days, for the ELO given back after a ban for cheating
         if (!stats.rankedGames().isEmpty()) {
             List<Map<String, Object>> games = new ArrayList<>();
@@ -381,6 +385,9 @@ final class StatsFiles {
             for (String id : achievements.getKeys(false)) {
                 stats.setAchievement(id, achievements.getInt(id));
             }
+        }
+        for (String challenge : yaml.getStringList("profil.defis")) {
+            stats.completeChallenge(challenge);
         }
         for (Map<?, ?> one : yaml.getMapList("profil.classees")) {
             PlayerStats.RankedGame game = rankedGame(one);

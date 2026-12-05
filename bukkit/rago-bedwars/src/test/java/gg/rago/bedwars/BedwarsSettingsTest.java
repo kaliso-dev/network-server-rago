@@ -84,7 +84,7 @@ class BedwarsSettingsTest {
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
                 "swap-bed-fight-1v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
                 "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1",
-                "rbw-roles-2v2", "rbw-roles-4v4",
+                "rbw-roles-2v2", "rbw-roles-4v4", "bedwars-challenges-1v1", "bedwars-challenges-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "top-bed-fight-1v1",
@@ -234,6 +234,16 @@ class BedwarsSettingsTest {
             assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(roles), roles + ": the map of the bed fight");
         }
         assertEquals(15, settings.rolesChoiceSeconds(), "RBW Roles: 15 seconds to choose the roles");
+        // Bed Wars Challenges (the analysis of 5/12): a game of Ranked Bedwars without ELO, each with a challenge
+        for (String size : Arrays.asList("1v1", "2v2")) {
+            String challenges = "bedwars-challenges-" + size;
+            assertEquals(BedwarsSettings.Kind.CHALLENGES, settings.kind(challenges), challenges);
+            assertEquals(settings.mapsOf("ranked-" + size), settings.mapsOf(challenges), challenges + ": the maps of the RBW queue");
+            assertEquals(20, settings.mapsOf(challenges).size(), challenges);
+            assertTrue(settings.allForges(challenges) && settings.allShops(challenges),
+                    challenges + ": every forge and every shop of the map, as Ranked Bedwars");
+        }
+        assertEquals(15, settings.challengesChoiceSeconds(), "Bed Wars Challenges: 15 seconds to choose the challenges");
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2")) {
             assertEquals(BedwarsSettings.Kind.HANDICAP_BED_FIGHT, settings.kind(handicap), handicap);
             assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(handicap), handicap + ": the map of the bed fight");
@@ -349,8 +359,10 @@ class BedwarsSettingsTest {
         assertEquals(16, forge.gold(8).max);
         assertArrayEquals(new int[] {1}, forge.gold(4).batches);
         // the RBW queue, slower than a 4v4: 90 iron and 12 gold a minute; the 1v1 too, the forge of the
-        // 2v2 to 4v4 it shares its ELO with (Abel, 3/12: the 1v1 RBW and its slower forge left)
-        for (String teams : new String[] {"ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"}) {
+        // 2v2 to 4v4 it shares its ELO with (Abel, 3/12: the 1v1 RBW and its slower forge left); Bed Wars
+        // Challenges, on its rules (the analysis of 5/12)
+        for (String teams : new String[] {"ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "bedwars-challenges-1v1",
+                "bedwars-challenges-2v2"}) {
             assertEquals(1200 / 90, forge.forMode(teams).iron("Archway", 2, 4).ticks, teams);
             assertEquals(100, forge.forMode(teams).gold(4).ticks, teams);
         }

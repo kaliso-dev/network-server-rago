@@ -427,6 +427,12 @@ final class BedwarsSettings {
          */
         RBW_ROLES("rbw-roles"),
         /**
+         * Bed Wars Challenges (the analysis of 5/12): a game of Ranked Bedwars where each player may
+         * take on a challenge ({@link gg.rago.lobby.api.Challenge}) during the countdown
+         * (challenges.secondes-choix); won with it kept, its title.
+         */
+        CHALLENGES("challenges"),
+        /**
          * Rush Defense (Abel, 2/12): a practice alone on an island of Ranked Bed Wars; a budget of
          * blocks to defend the bed, then waves of a RagoBot that rushes it, a technique more each wave
          * (rush-defense:); the score is the waves held.
@@ -575,6 +581,8 @@ final class BedwarsSettings {
     private int swapSeconds = 20;
     /** rbw-roles.secondes-choix: see {@link #rolesChoiceSeconds}. */
     private int rolesChoiceSeconds = 15;
+    /** challenges.secondes-choix: see {@link #challengesChoiceSeconds}. */
+    private int challengesChoiceSeconds = 15;
     /** handicap-bed-fight: see {@link HandicapRules}. */
     private HandicapRules handicap = HandicapRules.DEFAULT;
     /** eco-rounds: see {@link EcoRules}. */
@@ -729,6 +737,7 @@ final class BedwarsSettings {
         settings.rotation = rotation(config);
         settings.swapSeconds = swapSeconds(config);
         settings.rolesChoiceSeconds = rolesChoiceSeconds(config);
+        settings.challengesChoiceSeconds = challengesChoiceSeconds(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
@@ -860,6 +869,14 @@ final class BedwarsSettings {
     /** rbw-roles.secondes-choix: the seconds to choose the roles of RBW Roles before the game (15 by default). */
     private static int rolesChoiceSeconds(ConfigurationSection config) {
         return bounded(config, "rbw-roles.secondes-choix", 15, MIN_ROLES_SECONDS, MAX_ROLES_SECONDS);
+    }
+
+    /**
+     * challenges.secondes-choix: the seconds to choose the challenges of Bed Wars Challenges before the
+     * game (15 by default, from 5 to 60 as the roles of RBW Roles).
+     */
+    private static int challengesChoiceSeconds(ConfigurationSection config) {
+        return bounded(config, "challenges.secondes-choix", 15, MIN_ROLES_SECONDS, MAX_ROLES_SECONDS);
     }
 
     /** A whole number of the config, from min to max; the default when it is missing. */
@@ -1653,6 +1670,11 @@ final class BedwarsSettings {
     /** The seconds of the countdown of RBW Roles, where the players choose their roles. */
     int rolesChoiceSeconds() {
         return rolesChoiceSeconds;
+    }
+
+    /** The seconds of the countdown of Bed Wars Challenges, where the players choose their challenges. */
+    int challengesChoiceSeconds() {
+        return challengesChoiceSeconds;
     }
 
     Chase chase() {

@@ -56,6 +56,9 @@ modes:
   # RBW Roles (the analysis of 5/12): the Bed Fight map
   rbw-roles-2v2: [BedFight]
   rbw-roles-4v4: [BedFight]
+  # Bed Wars Challenges (the analysis of 5/12): the maps of Ranked Bedwars
+  bedwars-challenges-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  bedwars-challenges-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   # Rising Void (Abel, 2/12): its own island, made by the plugin the first time it is played
   rising-void-1v1: [RisingVoid]
   rising-void-2v2: [RisingVoid]
@@ -184,6 +187,12 @@ modes:
 #              (Efficiency II, Speed for 10 seconds at each life), the defender (end stone and planks
 #              at each life, warned when an enemy comes near the bed), the support (a fireball and two
 #              golden apples at each life); the rest as Bed Fight
+#   challenges  Bed Wars Challenges (the analysis of 5/12): a game of Ranked Bedwars (its maps,
+#              forges, shops and banned items, no ELO) where each player may take on a challenge
+#              in a menu during the countdown (challenges: below): no armour, wool only, the
+#              wooden sword, no utility, no tools, an open bed, iron and gold, no upgrades, one
+#              life, a speedrun (10 minutes); the game holds them to it. Won with it kept, still
+#              standing and with every enemy bed broken, its title in the lobby (/challenges)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -307,6 +316,8 @@ jeux:
   eco-fixed-budget-1v1: eco-fixed-budget
   rbw-roles-2v2: rbw-roles
   rbw-roles-4v4: rbw-roles
+  bedwars-challenges-1v1: challenges
+  bedwars-challenges-2v2: challenges
   rising-void-1v1: rising-void
   rising-void-2v2: rising-void
   rising-void-1v1v1v1: rising-void
@@ -435,6 +446,12 @@ swap-bed-fight:
 # seconds of the countdown where the players choose their roles (5 to 60), down to 3 once everyone
 # has one; who chose none gets one at the start. To set in game with Abel.
 rbw-roles:
+  secondes-choix: 15
+
+# Bed Wars Challenges (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): secondes-choix,
+# the seconds of the countdown where the players choose their challenges (5 to 60), down to 3
+# once everyone has chosen; who chose none plays a normal game. To set in game with Abel.
+challenges:
   secondes-choix: 15
 
 # Bed Fight Handicap (Abel, 2/12): each round is a short Bed Fight: the beds go at lits-detruits
@@ -673,7 +690,8 @@ iles-voisines: [first-rush, first-rush-duo, first-rush-full, first-rush-full-duo
 # Clutch Scenario: their iron and gold for whoever goes to take it, with the diamonds and emeralds).
 forges-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
   skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
-  clutch-scenario-1v4]
+  clutch-scenario-1v4,
+  bedwars-challenges-1v1, bedwars-challenges-2v2]
 
 # The modes whose games have an item shop on every island of the map, the empty islands' too (the
 # Ranked Bedwars queue, First Rush full map, Sky Rise Resources, Clutch Scenario: whoever goes to
@@ -681,7 +699,8 @@ forges-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full
 # whoever clicks it. The same modes as forges-partout.
 shops-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
   skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
-  clutch-scenario-1v4]
+  clutch-scenario-1v4,
+  bedwars-challenges-1v1, bedwars-challenges-2v2]
 
 # The items the ranked games do not sell, as on the Ranked Bedwars servers, whose list changes with
 # the season (the analysis of 5/12, point 14): by the number of the season of the lobby
@@ -690,7 +709,7 @@ shops-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full,
 # (obsidian, stick, tower, water, ender_pearl, bridge_egg, diamond_boots...). The shop shows why on
 # the item. modes: the modes whose games it holds for. Without this section: the lists below.
 objets-interdits-classe:
-  modes: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+  modes: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, bedwars-challenges-1v1, bedwars-challenges-2v2]
   saisons:
     toutes:
       jamais: [obsidian, "bow_(power_i__punch_i)", tower, stick, water]
@@ -745,6 +764,8 @@ forge:
     ranked-2v2: {vitesse: moyenne}
     ranked-3v3: {vitesse: moyenne}
     ranked-4v4: {vitesse: moyenne}
+    bedwars-challenges-1v1: {vitesse: moyenne}
+    bedwars-challenges-2v2: {vitesse: moyenne}
     bed-break-simulator-1v1: {vitesse: moyenne}
     bed-break-simulator-1v2: {vitesse: moyenne}
     bed-break-simulator-1v3: {vitesse: moyenne}
