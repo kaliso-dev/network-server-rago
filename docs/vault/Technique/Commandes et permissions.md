@@ -29,7 +29,7 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 | `/hypixel import [pseudo]`, `/hypixel shop` | [[Import Hypixel]] | tous |
 | `/replay [code|leave]`, `/spectate <joueur>` (`/spec`) | [[Replays et spectateurs]] | tous |
 | `/lobby modes`, `/lobby setspawn`, `/lobby point <nom>|remove|tp`, `/lobby points`, `/lobby build` | réglage du lobby | `rago.lobby.admin` (sauf `modes`) |
-| `/shop`, `/profile` (`/me`), `/daily`, `/settings`, `/season`, `/level`, `/quests`, `/titles`, `/achievements` (`/ach`, `/succes`), `/halloffame` (`/hof`, `/fame`), `/display`, `/style` (`/badge`), `/booster`, `/pack`, `/stats`, `/top`, `/ping` | profil et progression | tous |
+| `/shop`, `/profile` (`/me`), `/daily`, `/settings`, `/season`, `/level`, `/quests`, `/titles`, `/challenges` (`/defis`, 5/12, PR #108 : les titres de Bed Wars Challenges), `/achievements` (`/ach`, `/succes`), `/halloffame` (`/hof`, `/fame`), `/display`, `/style` (`/badge`), `/booster`, `/pack`, `/stats`, `/top`, `/ping` | profil et progression | tous |
 | `/gift <joueur>` | offrir un rang | PREMIUM+ |
 | `/friend` (`/f`), `/msg` (`/tell`, `/w`), `/reply` (`/r`) | social | tous |
 | `/fly`, `/nick`, `/display message` | avantages | VIP / PREMIUM |

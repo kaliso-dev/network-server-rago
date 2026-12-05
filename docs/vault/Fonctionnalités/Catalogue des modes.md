@@ -89,6 +89,8 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `bedwars-normal-2s` | Bedwars Normal | 2s ; caché | RagoBedwars |  |
 | `ffa-archway` | FFA Archway | 2 to 16 ; groupe `prive` | RagoBedwars | The FFA of Archway with your party alone, each for themselves: 30 minutes, then the kills leaderboard. 2 to 16 players. |
 | `ffa-archway-partie` | FFA Archway | 2 to 16 ; caché | RagoBedwars |  |
+| `bedwars-challenges-1v1` | Bed Wars Challenges 1v1 | 1v1 ; groupe `bedwars-challenges` (PR #108) | RagoBedwars | Ranked Bedwars, one against one, with a challenge: win with it kept for its title. |
+| `bedwars-challenges-2v2` | Bed Wars Challenges 2v2 | 2v2 ; groupe `bedwars-challenges` (PR #108) | RagoBedwars | Ranked Bedwars, two against two, each with a challenge of their own, or none. |
 
 ## Duels (`duels`)
 
