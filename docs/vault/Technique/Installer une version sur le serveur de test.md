@@ -1,27 +1,63 @@
 ---
 type: technique
 tags: [installation, serveur-de-test, procédure]
-maj: 2026-11-25
+maj: 2026-11-29
 ---
 # Installer une version sur le serveur de test
 
-La procédure suivie par les Claude du projet pour mettre une nouvelle version sur le PC de Sofiene (reconstituée depuis le journal de `docs/suivi-sortie-publique.md`). Retour à [[Serveur de test]].
+La procédure suivie par les Claude du projet pour mettre une nouvelle version sur le serveur de test, qui tourne sur le **PC d'Abel « FULL PC GAMER »** (reconstituée depuis le journal de `docs/suivi-sortie-publique.md`). Retour à [[Serveur de test]].
 
 ## Règle
-**Jamais sans l'accord explicite de Sofiene** pour cette installation (ex. « Tu peux installer oui », 25/11 14h47 ; « Install tout sur mon [serveur] », 22/11 9h49). Un accord vaut pour l'installation demandée, pas pour les suivantes. Le serveur de test n'est pas la production, mais ses données (stats, mondes, points) sont celles de Sofiene.
+**Jamais sans l'accord explicite de Sofiene ou d'Abel** pour cette installation (l'accord d'Abel suffit depuis le 26/11 ; ex. « Tu peux installer oui », 25/11 14h47 ; « Install tout sur mon [serveur] », 22/11 9h49). Un accord vaut pour l'installation demandée, pas pour les suivantes. Le serveur de test n'est pas la production, mais ses données (stats, mondes, points) sont à garder ([[Règles de travail]]).
+
+## Où
+La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveur-de-test (19)`** (Abel, 26/11) ; les mondes sont à part, dans `C:\Users\rgabe\Rago\mondes`.
 
 ## Étapes
 1. La version est **un commit poussé et vert en CI** ; récupérer l'artefact **`rago-serveur-de-test`** de ce commit (ou les jars construits), vérifier l'empreinte du zip.
-2. **Arrêter le serveur** (`stop` dans sa fenêtre). Ne pas le relancer sauf demande.
-3. **Sauvegarde** dans le dossier du serveur : `sauvegarde-avant-maj-<sha>` (les 5 jars, les `config.yml` modifiés, `points.yml` du lobby si on le touche). Jamais de suppression des données listées dans [[Serveur de test]].
+2. **Arrêter le serveur** proprement (`stop` dans sa console ; jamais en tuant java), de préférence quand personne n'est connecté.
+3. **Sauvegarde** dans le dossier du serveur : `sauvegarde-avant-maj-<sha>` (au moins `plugins\` : les jars et les `config.yml` ; `points.yml` du lobby si on le touche ; le 28/11 aussi `mondes-arenes\`). Jamais de suppression des données listées dans [[Serveur de test]].
 4. Remplacer les jars qui changent (RagoCombatEngine, RagoBuildTools, RagoLobby, RagoPractice, RagoBedwars) ; noter lesquels sont identiques.
-5. **Fusionner les `config.yml`** (lobby, practice, bedwars) : garder chaque réglage de Sofiene, ajouter les nouvelles clés du jar ; noter les lignes ajoutées et retirées et tout conflit (ex. 22/11 : conflit dans `classements:`, murs de Sofiene gardés). Des scripts de fusion ponctuels ont servi (`serveur-de-test/install-*/appliquer-config.py`, hors dépôt).
-6. Ne toucher **ni** à `server.properties`, **ni** à l'icône, **ni** aux mondes (on peut lire `online-mode` et `bungeecord` sans rien changer).
-7. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
-8. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
+5. **Fusionner les `config.yml`** (lobby, practice, bedwars) : un nouveau jar ne réécrit pas le `config.yml` en place ; garder chaque réglage déjà fait sur le serveur, **ajouter à la main** les nouvelles sections ou clés du jar ; noter les lignes ajoutées et retirées et tout conflit (ex. 22/11 : conflit dans `classements:`, murs déjà posés gardés ; 28/11 : `bow-practice:` et `block-in.rbw:` dans RagoPractice, le mode `bow-practice` dans RagoLobby). Des scripts de fusion ponctuels ont servi (`serveur-de-test/install-*/appliquer-config.py`, hors dépôt).
+6. Ne toucher **ni** à `server.properties`, **ni** à l'icône, **ni** aux mondes déjà en place (on peut lire `online-mode` et `bungeecord` sans rien changer) ; seulement **ajouter** dans `C:\Users\rgabe\Rago\mondes` la map d'un nouveau mode (28/11 : BowPractice et « Block In Practice RBW »).
+7. **Vérifier le démarrage** si on le lance : lire le log (pas d'erreur nouvelle, les lignes « Copied for … » des nouvelles maps, le nombre de modes du lobby), puis l'arrêter proprement s'il n'était pas en marche avant.
+8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
+9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
+
+## Dernière installation (29/11, 1h41, personne connecté)
+Commit `f2f8fd4` (PR #68, pas encore fusionnée) : 0 joueur ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-f2f8fd4\plugins\` ; jar rago-bedwars seul ; aucun `config.yml` changé. Démarrage vérifié : 92 modes, aucune erreur. Laissé allumé.
+
+**Deux sessions en même temps (29/11)** : la PR #68 avait d'abord été installée à 1h32 (`274dfed`, sur `61d1f99`) ; à 1h37, une autre session a installé la PR #67 (`a9d9816`) et son jar rago-bedwars a remplacé celui de la #68 sans le savoir. Avant d'installer : regarder les `sauvegarde-avant-maj-*` et `C:\Users\rgabe\Rago\sauvegardes` des dernières minutes, et l'heure du dernier démarrage dans `logs/` ; après : vérifier que les jars en place sont bien les siens (par exemple une classe nouvelle dans le jar).
+
+## Installation de 1h37 (29/11, personne connecté)
+Commit `a9d9816` (PR #67) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-a9d9816\plugins\` ; jars rago-lobby et rago-bedwars (arbre identique à celui de la tête `e835e4f`) ; configs par script (`install_configs_29c.py`, à relancer sans risque) : mode `ffa-low-mid-artemis` dans le lobby (Arenas) et dans RagoBedwars (map `LowMidArtemisFFA`, sorte `ffa`), texte des Arenas ; nouveau monde `Rago\mondes\LowMidArtemisFFA` (level.dat, region, `bedwars.yml` vérifié par `BedwarsMap.fromYaml`). Démarrage vérifié, aucune erreur. Laissé allumé.
+
+## Installation de 0h56 (29/11, personne connecté)
+Commit `61d1f99` (PR #66) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-61d1f99\plugins\` ; jars rago-lobby et rago-practice (arbre identique à celui de la tête `7490b07`) ; `config.yml` du lobby par script (`ranked_bf_patch.py`, à relancer sans risque) : `ranked-bridge-fight-1v1` enlevé, description et commentaires de Ranked. Démarrage vérifié, aucune erreur. Laissé allumé.
+
+## Installation de 0h29 (29/11, personne connecté)
+Commit `e67d1e0` (PR #65) : qAbel déconnecté à 0h17, 0 joueur au ping ; arrêt propre à 0h28 ; sauvegarde `sauvegarde-avant-maj-e67d1e0\plugins\` ; jar rago-lobby (arbre identique à celui de la tête `1d1e2ea`, jar reconstruit et comparé) ; `config.yml` du lobby par script (`install_configs_29a.py`, à relancer sans risque) : `cache: true` à `bridge-fight-1v1` et `bridge-fight-2v2`, texte des Duels. Démarrage vérifié : 96 modes, aucune erreur. Laissé allumé.
+
+## Installation de 0h03 (29/11, personne connecté)
+Commit `98f8f6f` (PR #64) : qAbel déconnecté à 23h48, 0 joueur au ping ; arrêt propre (`stop` dans `scripts\commandes.txt`) à 0h02 ; sauvegarde `sauvegarde-avant-maj-98f8f6f\plugins\` ; jars rago-lobby et rago-practice (arbre identique à celui de la tête `d2287f2`) ; `config.yml` par script (`install_configs_28e.py`, à relancer sans risque, essai à blanc sur une copie avant) : RagoLobby (texte de Block extend, commentaire du Fireball Fight), RagoPractice remplacé par celui du jar. Démarrage vérifié : 96 modes, Double Block Ladder copiée (773 blocs), aucune erreur. Laissé allumé.
+
+## Installation de 23h00 (28/11, personne connecté)
+Commit `98bb341` (PR #63) : serveur arrêté par Abel et qRago à 22h36 ; sauvegarde `sauvegarde-avant-maj-98bb341\plugins\` ; jars rago-lobby et rago-practice ; `config.yml` par script (`install_configs_28d.py` : modes Fireball Fight et texte de Block extend dans celui du lobby, celui de RagoPractice remplacé par le nouveau) ; démarrage vérifié (96 modes) ; relancé à 23h06 à la demande d'Abel.
+
+## Installation de 21h26 (28/11, personne connecté)
+Commit `7fb3fbe` (PR #62) : serveur arrêté depuis 17h42 (`/stop` de qRago), personne connecté ; sauvegarde `sauvegarde-avant-maj-7fb3fbe\plugins\` ; jars rago-lobby, rago-practice et rago-bedwars de `7fb3fbe` ; `config.yml` changés par script (`install_configs_28c.py`, à relancer sans risque) : RagoLobby (Block aim et Bow training enlevés, Block Method 1v1 dans Practice, 2012 Bedwars 1v1 et 2v2, textes), RagoBedwars (jeux 2012 1v1 et 2v2), et celui de RagoPractice remplacé par le fichier fourni (il était identique à celui de `3316b1f`) ; monde **Double Block Ladder** copié dans `C:\Users\rgabe\Rago\mondes` (sans `uid.dat` ni `session.lock`). Démarrage vérifié : 92 modes, « Mode block-extend hosted by RagoPractice », aucune erreur nouvelle. Rien n'est encore joué en jeu.
+
+## Installation de 16h30 (28/11, personne connecté)
+Commit `3316b1f` (PR #61) : serveur arrêté par Abel à 15h46 ; sauvegarde `sauvegarde-avant-maj-3316b1f\plugins\` ; jars rago-lobby et rago-bedwars de `3316b1f` ; ajoutés par script (`install_configs_28b.py`, à relancer sans risque) : le mode `block-method-1v1` (avant `block-fight-1v1`) et la section `ragobot.seul` au `config.yml` de RagoLobby, `block-method-1v1:` (maps et sorte) au `config.yml` de RagoBedwars ; mondes GodMethod1, GodMethod2, MapV2 et MinemenBedFight copiés dans `C:\Users\rgabe\Rago\mondes`. Démarrage vérifié : 92 modes, « Mode block-method-1v1 hosted by RagoBedwars », les 4 maps prêtes, aucune erreur (seulement les avertissements déjà connus). Abel y a joué Block Method 1v1 de 16h54 à 16h58 (aucune erreur dans le log), puis a arrêté le serveur (`/stop`, 16h59).
+
+## Installation de 11h29 (28/11, personne connecté)
+Commit `d050af8` (PR #58) : sauvegarde `sauvegarde-avant-maj-d050af8\plugins\` ; jars rago-practice et rago-lobby de `d050af8` ; mode `block-pattern-practice` ajouté par script au `config.yml` de RagoLobby du serveur. Démarrage vérifié : 91 modes dans le lobby, « Mode block-pattern-practice hosted by RagoPractice », zones d'arène de nouveau dans l'ordre d'avant la #56 (`bow-practice` puis `block-pattern-practice` à la fin) ; puis arrêt propre. Pas encore joué en jeu.
+
+## Installation de 10h33 (28/11, personne connecté)
+Commit `03beb92` (PR #55 à #57, fusionnées le matin) : sauvegarde `sauvegarde-avant-maj-03beb92\` (`plugins\` et `mondes-arenes\`) ; jars rago-practice et rago-lobby de `03beb92` copiés (les trois autres inchangés) ; sections ajoutées à la main (RagoPractice : `bow-practice:`, `block-in.rbw:` ; RagoLobby : mode `bow-practice`) ; mondes BowPractice et « Block In Practice RBW » copiés dans `C:\Users\rgabe\Rago\mondes`. Démarrage vérifié : pas d'erreur nouvelle, « Copied for Hypixel Bow Practice … 5923 blocks », « Copied for the RBW level … 1374 blocks », « Game world bw_Bedwars2012_1 ready (map Bedwars2012) », lobby à 90 modes ; puis arrêt propre. Avertissements déjà connus : `titres.familles.clutch-scenario` sans modes 2v2, 3v3, 4v4 ; mode `bridge-fight` fermé (voulu) ([[Bugs et problèmes connus]]). Pas encore joué en jeu.
 
 ## Accès au PC
-Les installations ont été faites à distance depuis les sessions Claude de Sofiene (accès au dossier ou Remote Control sur son PC) : **À VÉRIFIER** quel moyen exact et sur quel PC (q123). Sans accès, préparer le zip et le mode d'emploi pour que Sofiene le fasse.
+Le PC est celui d'**Abel**, « FULL PC GAMER », profil Windows `rgabe` (réponse du 26/11 à q123). Depuis le 27/11 (OBSERVÉ), les installations sont faites par une **session Claude Code qui tourne sur ce PC** : clone de travail `C:\Users\rgabe\rago-serveur-code`, `git push` par Git Credential Manager. Les installations d'avant le 27/11 ont été faites depuis d'autres sessions (accès au dossier ou Remote Control ; moyen exact non noté). Sans accès, préparer le zip et le mode d'emploi pour qu'Abel l'installe sur son PC.
 
 ## Revenir en arrière
 Arrêter le serveur, remettre les jars et configs de `sauvegarde-avant-maj-<sha>`. Les mondes : sauvegardes automatiques zip du lanceur dans `C:\Users\rgabe\Rago\sauvegardes`.

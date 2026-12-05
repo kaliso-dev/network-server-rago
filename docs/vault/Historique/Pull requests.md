@@ -1,22 +1,39 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-11-25
+maj: 2026-11-29
 ---
 # Pull requests
 
-Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 25/11/2026. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
+Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 28/11/2026. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
 
 ## Ouvertes
 | PR | Titre | Branche | Note |
 |---|---|---|---|
-| **#47** | Reset des arènes, spectateurs, kit Bed Fight, stats fiables, et checklist de la sortie publique | `claude/project-thread-wi9w0x` | ouverte le 21/11 ; **tout le travail du 21 au 25/11** (172 commits) ; fusionnable ; la fusion attend Sofiene |
-| #48 | Events: red dye to leave or cancel… | `claude/project-thread-5mjx75` | 21/11, 1 commit, dépassée par #47 (q124) |
-| #10 | CI : vérifier aussi le serveur sous Java 25 | `claude/ci-java-25` | 11/11, 1 commit, 83 de retard (q125) |
-| (cette PR) | Vault Obsidian du projet | `claude/project-thread-c5qy7f` | 25/11 |
+| **#47** | Reset des arènes, spectateurs, kit Bed Fight, stats fiables, et checklist de la sortie publique | `claude/project-thread-wi9w0x` | ouverte le 21/11 ; **tout le travail sur le jeu depuis le 21/11** (210 commits au 29/11, dont les PR #54 à #58 et #60 à #67) ; sans conflit avec `main` ; la fusion attend Sofiene ou Abel |
+| #53 | Vault : réponses d'Abel du 26/11, PR #48 et #10 fermées, accord d'Abel | `claude/vault-abel-26-11` | ouverte le 26/11 ; `docs/vault/` et `CLAUDE.md` seulement ; la fusion attend Abel ou Sofiene |
+| #68 | Bed Wars: tell the Rago Practice mods when an enemy buys obsidian | `claude/practice-mods-obby-alert` | ouverte le 29/11, base `claude/project-thread-wi9w0x` ; alerte d'achat d'obsidienne pour les mods de test d'Abel (canal `rago:practice`, permission `rago.practice.mods`) ; CI 14/14 verte sur `f2f8fd4` ; installée sur le serveur de test le 29/11 à 1h41 ; la fusion attend Abel ou Sofiene |
+| #59 | Vault : PR #54 à #57, installation du 28/11, Block Method | `claude/vault-28-11` | ouverte le 28/11, base `claude/vault-abel-26-11` : à fusionner après la #53 ; `docs/vault/` seulement |
+
+## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
+| PR | Fusion | Titre | Branche | Contenu |
+|---|---|---|---|---|
+| #54 | 27/11, 21h33 (`1bf902d`) | Lobby (liste d'Abel du 27/11) et 2012 Bedwars | `claude/menus-lobby-2012-bedwars` | boussole de 5 lignes, joueurs en partie sous chaque objet, icônes en couleur, ordre d'Abel, Bridge fight FFA retiré des Arenas, `regard: point`, textes de la salle des remerciements et de RagoBot ; 2012 Bedwars à la place de 2017 Bedwars ; CI 14/14 ; installée le 27/11 au soir |
+| #55 | 28/11, vers 10h32 (`fefff6e`) | Block edit: barrier blocks in the place of the glass case | `claude/block-edit-barrier` | la cage du Block edit en blocs barrière (entraînement, Block edit 1v1, Red Rover Block Edit) ; CI 14/14 ; installée le 28/11 |
+| #56 | 28/11, vers 10h32 (`843c0d6`) | Hypixel Bow Practice (new training) | `claude/hypixel-bow-practice` | entraînement `bow-practice` sur la map BowPractice ; CI 14/14 ; installée le 28/11 |
+| #57 | 28/11, vers 10h32 (`03beb92`) | Block in: the RBW level | `claude/block-in-rbw` | niveau « RBW defense » du Block in sur la map « Block In Practice RBW » ; CI 14/14 ; installée le 28/11 |
+| #58 | 28/11, 11h28 (`d050af8`) | Block Pattern Practice: the first ten techniques of Block Method | `claude/block-pattern-practice` | entraînement `block-pattern-practice`, correction de l'ordre d'enregistrement des modes de RagoPractice, test des bots `pattern-bots.mjs` ; CI 14/14 (après le correctif `69c78ac` du script de test) ; installée le 28/11 vers 11h29 |
+| #60 | 28/11, 15h30 (`10eaad8`) | READMEs: 2012 Bedwars, Hypixel Bow Practice, Block Pattern Practice | `claude/readme-27-11` | README de rago-practice (Hypixel Bow Practice, Block Pattern Practice, niveau RBW du Block in) et de rago-bedwars (2012 Bedwars) ; texte seulement, rien à installer |
+| #61 | 28/11, 16h28 (`3316b1f`) | Block Method 1v1: Bed Fight as a practice against a weaker RagoBot | `claude/block-method-1v1` | mode `block-method-1v1` (Duels, RagoBedwars, `BlockMethodGame`, `BlockMethodMenu`), RagoBot `SOLO` (`ragobot.seul`, pont et full box dans `BotBrain`), 4 maps d'Abel, bot de CI `block-method-bots.mjs` ; 21 fichiers, +1 503 / −43 ; CI 14/14 ; installée le 28/11 vers 16h30 |
+| #62 | 28/11, 21h24 (`7fb3fbe`) | Practice: the owner's list of 28/11, evening | `claude/practice-28-11-soir` | Block extend sur Double Block Ladder, 2012 Bedwars 1v1 et 2v2, Fun Practice en party, Hypixel Bow Practice (partout sauf les ponts, recul, vide), Bow training et Block aim retirés, Block Method 1v1 dans Practice, Fast defense RBW tournée, Block in RBW sans le verre du dessous ; 18 fichiers, +730 / −533 ; CI 14/14 sur sa tête `c8a8030` ; installée le 28/11 vers 21h26 |
+| #63 | 28/11, 22h57 (`98bb341`) | Practice: block extend levels, bow practice zombie, Fireball Fight sizes (the owner, 28/11, night) | `claude/practice-28-11-nuit` | Block extend : coup normal, départ un bloc en arrière, 5 niveaux (bandes de couleur des murs) ; Bow Practice : zombie à 0,13 bloc par tick, plus jamais bloqué hors de son pont ; Fireball Fight en 1v1, 1v1v1, 1v1v1v1, 2v2, 3v3 (fait par un sous-agent sur `claude/fireball-fight-sizes`, fusionnée dans la branche) ; 18 fichiers, +734 / −113 ; CI 14/14 sur sa tête `1107c0b` (le 1er passage avait échoué sur la page du site, 3 étapes au lieu de 4) ; installée le 28/11 vers 23h00 |
+| #64 | 29/11, 0h02 (`98f8f6f`) | Block extend: more knockback at each level; bow practice zombie; a party of 3 plays the 1v1v1 | `claude/practice-28-11-nuit-2` | réponses d'Abel de la nuit : Block extend, Knockback I au premier niveau puis un de plus à chaque niveau (I à V, `niveaux-knockback`) ; Bow Practice, recul 1,8 et 0,15 bloc par tick ; une party de 3 qui clique le Fireball Fight 2v2 ou 3v3 joue le 1v1v1 ; CI 14/14 sur `d2287f2` |
+| #65 | 29/11, 0h28 (`e67d1e0`) | Duels: the Bridge fight 1v1 and 2v2 leave the Duels | `claude/duels-sans-bridge-fight` | Abel : « Supprimer LE MOD BRIDGE FIGHT dans Duel » ; Bridge fight 1v1 et 2v2 cachés (`cache: true`) : plus dans les Duels, ni dans `/duel`, ni sur le site ; stats gardées ; le **Ranked Bridge Fight 1v1** reste dans Ranked et joue toujours le kit du 1v1 (`kit-de`) ; éditeur de kits et site ; CI 14/14 sur `1d1e2ea` |
+| #66 | 29/11, 0h55 (`61d1f99`) | Ranked: the Ranked Bridge Fight 1v1 leaves too | `claude/sans-ranked-bridge-fight` | Abel : « Oui enleve le aussi » ; **Ranked Bridge Fight 1v1** (`ranked-bridge-fight-1v1`) retiré du `config.yml` du lobby : plus dans Ranked, ni dans les classements ELO (sélecteur des stats, `/top elo`) ; son ELO reste dans les stats des joueurs, jamais montré ; RagoPractice ne l'héberge plus (`bridge-fight-1v1` reste enregistré, caché, pour que les zones d'arène des modes d'après ne bougent pas) ; plus aucun kit de Bridge fight dans l'éditeur de kits ; CI 14/14 sur `7490b07` |
+| #67 | 29/11, 1h35 (`a9d9816`) | Arenas: Low Mid FFA Artemis, the FFA on Abel's Artemis without the top bridge | `claude/ffa-low-mid-artemis` | Abel : « Rajouter un nouveau mod FFA dans Arena : Low Mid Artemis […] C'est le meme mod que FFA Archway mais sur une differente map et sans top bridge » ; **Low Mid FFA Artemis** (`ffa-low-mid-artemis`) dans les Arenas, juste après le FFA : le même jeu (RagoBedwars, sorte `ffa`), le même kit (`kit-de: ffa`, rangé comme celui du FFA), la même armure, les mêmes dégâts et règles, sur la map d'Abel `LowMidArtemisFFA` (Artemis avec des ponts de laine entre la base nord, la base sud, les 4 îles à diamant et le milieu, une défense d'end stone et de verre sur les lits de ces deux bases) ; pas de top bridge : menu **Low / Mid / Random** (icône de chaque apparition d'après son nom) ; CI 14/14 sur `e835e4f` |
 
 ## Fermées sans fusion
-#3, #5, #6, #7 (leur contenu est arrivé dans `main` par la ligne principale, fusions directes du 11/11 : « Merge /kb sparring », « Merge the KB recorder mod and kb-analyzer », « Merge the measured hypixel-approx-v1 profile ») ; **#8** : ping simulé (abandonné, [[Knockback et combat]]).
+**#48** « Events: red dye to leave or cancel, clearer announcement every 20 s » (`claude/project-thread-5mjx75`, ouverte le 21/11) : fermée le 26/11, dépassée par #47 qui fait la même chose sur le code récent · **#10** « CI : vérifier aussi le serveur sous Java 25 » (`claude/ci-java-25`, ouverte le 11/11) : fermée le 26/11, pas utile pour l'instant, à refaire si la production tourne sous Java 25 · #3, #5, #6, #7 (leur contenu est arrivé dans `main` par la ligne principale, fusions directes du 11/11 : « Merge /kb sparring », « Merge the KB recorder mod and kb-analyzer », « Merge the measured hypixel-approx-v1 profile ») ; **#8** : ping simulé (abandonné, [[Knockback et combat]]).
 
 ## Fusionnées dans `main` (titres des commits de fusion)
 | PR | Fusion | Titre | Branche |
@@ -61,3 +78,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 25/11/2026. État a
 | #44 | 14/11 | Lobby Fight FFA : 5 pommes en or, remises à 5 à chaque kill | `claude/project-thread-nukjdk` |
 | #45 | 14/11 | Panneaux publicitaires : test avec un vrai client Minecraft 1.8.9 | `claude/project-thread-nukjdk` |
 | #46 | 14/11 | Invis practice et Bed Break Simulator en 1v1 à 1v4 | `claude/project-thread-nukjdk` |
+| #49 | 25/11 | Vault Obsidian du projet (docs/vault) et CLAUDE.md | `claude/project-thread-c5qy7f` |
+| #50 | 26/11 | Rago Hub : hook de retour des fils | `rago-hub-hook` |
+| #51 | 26/11 | Rago Hub : hook v2 (activité en direct, images, tokens) | `rago-hub-hook` |
+| #52 | 26/11 | Rago Hub : hook v3 (tâches en direct, texte en cours, outils hub.py) | `rago-hub-hook` |

@@ -5,7 +5,7 @@ maj: 2026-12-05
 ---
 # Décisions
 
-Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils sont connus. Source : les PR, les commits (« the owner, 23/11 ») et `docs/suivi-sortie-publique.md`. La plus récente prime. Retour à [[Projet]], voir [[Règles de travail]].
+Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand ils sont connus : celles de Sofiene (décideur) et, depuis le 26/11, les réponses d'Abel données dans Rago Hub. Source : les PR, les commits (« the owner, 23/11 »), `docs/suivi-sortie-publique.md` et Rago Hub. La plus récente prime ; les actions GitHub et les installations attendent l'accord de Sofiene ou, depuis le 26/11, celui d'Abel. Retour à [[Projet]], voir [[Règles de travail]].
 
 ## Fondations (06/11 au 12/11)
 | Date | Décision | Note |
@@ -22,6 +22,7 @@ Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils so
 | 12/11 | 5 minutes sans file classée après une partie classée abandonnée | [[Files, Ranked et ELO]] |
 | 13/11 | Les files classées **ignorent la priorité** des rangs payants | [[Files, Ranked et ELO]] |
 | 13/11 | Site : sombre aux couleurs du logo, puis refonte « Master your skills » qui parle Minecraft ; le practice d'abord | [[Site]] |
+| 29/11 | Alerte d'achat d'obsidienne pour les mods de test privés d'Abel (« Obbydetector chaque fois qu'un ennemi achete de l'obby alerter le joueur ») : envoyée par RagoBedwars sur le canal `rago:practice`, seulement aux joueurs qui ont la permission `rago.practice.mods` (op par défaut), le dépôt étant public ; poussée et installée sur le serveur de test avec l'accord d'Abel (« Oui tu peux ») | [[Bed Wars]], PR #68 |
 
 ## Plan de sortie publique (21/11 au 25/11)
 | Date | Décision | Note |
@@ -57,6 +58,31 @@ Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils so
 | 25/11 | Duels entre parties : « Tous les modes, une équipe par party » (9h48) → proposition d'abord | [[Party, amis et messages]] |
 | 25/11 | « Tu peux installer oui » (14h47) : installation de `2de1bca` | [[Installer une version sur le serveur de test]] |
 | 25/11 | Créer ce vault pour passer sur un compte Claude Team | [[Mettre à jour le vault]] |
+| 26/11 | **« l'accord d'abel suffira désormais »** : l'accord d'Abel suffit, au même titre que celui de Sofiene, pour GitHub (push, PR, fermeture, fusion) et pour le serveur de test (écrit dans la conversation principale de Rago Hub, relayé par le chef) | [[Règles de travail]] |
+
+## Réponses d'Abel (26/11, Rago Hub)
+| Date | Décision | Note |
+|---|---|---|
+| 26/11 | Domaine (`rago.gg`), invitation Discord, site et hébergeur **mis de côté jusqu'à ce que le serveur soit fini** (q127 reportée, pas tranchée) | [[Hébergement et production]], [[Site]] |
+| 26/11 | **Fermer sans fusion** la PR #48 (events, teinture rouge : dépassée par #47) et la PR #10 (CI sous Java 25 : ne change pas le jeu) ; demande d'Abel (« Je valide »), conseil du Chef ; **fait le 26/11** | [[Branches et PR]] |
+| 26/11 | Les mises à jour du vault passent par une **petite PR vers `main`** (option A, « Go A ») : le vault n'existe pas sur la branche de la PR #47 | [[Branches et PR]] |
+
+## Liste et réponses d'Abel (27/11)
+| Date | Décision | Note |
+|---|---|---|
+| 27/11 | **Liste d'Abel pour le lobby et les menus** (détail dans la PR #54) : boussole de 5 lignes, tout centré ; le nombre de joueurs en partie sous chaque objet, comme sur Minemen ; Arenas en laine rouge, Block Placement en laine jaune, Sumo une laisse, Top BedFight un bloc de fer ; Practice et Duels dans son ordre (Block clutch en premier) ; **Bridge fight FFA retiré des Arenas** ; le Shop, les Leaderboards et le coffre du jour tournés vers le centre du lobby ; nouveau texte à gauche de la salle des remerciements, texte de RagoBot | [[Boussole et menus]], [[Lobby]] |
+| 27/11 | **2012 Bedwars à la place de 2017 Bedwars** : 4v4 sur sa propre map, lit caché dans la première minute, argile, pas d'améliorations, avec ou sans diamants et émeraudes | [[Bed Wars]], [[Fun Practice]] |
+| 27/11 | Demandes d'Abel : la cage du Block edit en blocs barrière ; un nouvel entraînement Hypixel Bow Practice sur sa map BowPractice ; un niveau RBW dans Block in sur sa map « Block In Practice RBW » (PR #55, #56, #57) | [[Entraînements]] |
+| 27/11 | Bow Practice : « 2 touche » (2 touches en l'air après la flèche qui fait tomber le zombie) ; niveaux : « Teinture oui comme les autres niveaux » | [[Entraînements]] |
+| 27/11 | Block in RBW : « Niveau » (un niveau de Block in, pas un mode à part) | [[Entraînements]] |
+| 27/11 | Block edit en barrière partout (entraînement, Block edit 1v1, Red Rover Block Edit) : « Oui » | [[Duels]], [[Red Rover et 3 Players]] |
+| 27/11 | Block Method : « Oui je suis d'accord » : d'abord 10 techniques, **Block Pattern Practice** dans Practice, **Block Method 1v1** dans Duels | [[Entraînements]], [[RagoBot]] |
+| 28/11 | Block Method 1v1 (Abel) : contre RagoBot « en beaucoup moins fort » qui avance « comme un vrai joueur » ; « On gagne pas, c'est du practice » : chaque kill recommence la manche, map remise comme au début, bâton de blaze pour recommencer ; 20 PV, dégâts et kit de Bed Fight 1v1 ; ses 4 maps, au choix ; « Bedfight Full Box oui mais rago bot doit pouvoir essayer de s'enfuir de la full box » ; les « Pattern » : oui | [[Duels]], [[RagoBot]] |
+| 28/11 | Liste d'Abel du soir : Block extend refait sur sa map **Double Block Ladder** (RagoBot frappe en Knockback II, double extend, « SAVED! » puis retour ; le sol = retour tout de suite, coup une seconde après) ; **2012 Bedwars en 1v1 et 2v2** ; **tous les modes Fun Practice en party** ; Hypixel Bow Practice : partout sauf sur les ponts, plus de recul, plus de temps dans le vide ; **Bow training retiré** ; **Block aim remplacé par Block Method 1v1**, déplacé de Duels dans Practice ; Fast defense RBW tournée de 90° ; Block in RBW : une seule couche de verre | [[Entraînements]], [[Fun Practice]], [[Bed Wars]] |
+
+## Décembre (1/12 au 5/12)
+| Date | Décision | Note |
+|---|---|---|
 | 04/12 | Recolor : « toujours le rouge pour la touche rago mais on garde une base clean comme hypixel » : RAGO rouge, PRACTICE jaune, texte gris, valeurs aqua, party et amis en jaune, MOTD centré (PR #99) | [[Lobby]] |
 | 04/12 | Timed bridge sur une vraie map : « met une base bedfight comme spawn avec la bonne height limit [...] le joueur doit build jusqu'au top et centre de la map le plus rapide comme si il était en vrai game » ; RBW : « le joueur est sur archway et la meme chose il doit build au top 2 block par 2 block » ; « Le timed birdhe ca ne doit pas etre partager » (zones à 400 blocs) ; menus : « en premier tu mes les plus populaire [...] top bridhe top bedfght », les nouveaux modes à la fin (`ordre:`) (PR #100) | [[Entraînements]], [[Boussole et menus]] |
 | 05/12 | Après l'analyse face à Minemen et Hypixel : « Code tout ce que tu m'as dis » : les points 1 à 7 (PR #101), 8 à 13 (PR B), 14 (PR C) et les 10 modes proposés, une PR par mode | [[Analyse face à Minemen et Hypixel]], [[Idées de nouveaux modes]] |
@@ -76,4 +102,13 @@ Les décisions de Sofiene sur Rago Practice, datées, avec ses mots quand ils so
 - 22/11 : Find Your Sensitivity retiré des menus (code gardé).
 - 23/11 : KB displace (1v1 et contre un bot), Pearl practice, Fireball practice, titre KB Displace retirés des menus (code et records gardés).
 - 23/11 : Private game qui envoie la party au lobby d'attente d'Archway dès le clic : remplacée le 25/11 (la map d'abord, au lobby).
+- 26/11 : CI sous Java 25 (PR #10 fermée sans fusion) : pas utile pour l'instant ; à refaire si l'hébergeur de production tourne sous Java 25. (La PR #48, fermée le même jour, n'abandonne rien : son contenu est dans la #47.)
+- 27/11 : Bridge fight FFA (`bridge-fight`) retiré des Arenas et du `config.yml` du lobby (code et records gardés, le mode reste fermé) : liste d'Abel ; les Bridge fight 1v1 et 2v2 restent.
+- 29/11 : Bridge fight 1v1 et 2v2 retirés des Duels (Abel : « Supprimer LE MOD BRIDGE FIGHT dans Duel », PR #65) : cachés, stats gardées ; le Ranked Bridge Fight 1v1 reste (il n'était pas nommé) ; puis, à la question, Abel : « Oui enleve le aussi » : Ranked Bridge Fight 1v1 retiré aussi (PR #66, son ELO gardé dans les stats).
+- 29/11 : Low Mid FFA Artemis ajouté aux Arenas (Abel : « Rajouter un nouveau mod FFA dans Arena : Low Mid Artemis […] C'est le meme mod que FFA Archway mais sur une differente map et sans top bridge », PR #67) : un mode à lui (ses stats, son mur des kills), le kit du FFA (`kit-de: ffa`) ; seules les deux bases reliées par des ponts sont des équipes de la map.
+- 27/11 : 2017 Bedwars (l'ancien Fast Bedwars) retiré des menus : remplacé par 2012 Bedwars (demande d'Abel) ; gardé caché seulement pour les bots de la CI.
+- 27/11 : la cage de verre du Block edit, remplacée par des blocs barrière (demande d'Abel).
+- 28/11 : Bow training (`bow-training`) et Block aim (`block-aim`) retirés des menus (liste d'Abel ; code et records gardés, hors de `/records`) ; Block aim remplacé par Block Method 1v1.
+- 28/11 : les 3 niveaux de Block extend sur BlockClutchExtend (Gold, Diamond, Emerald : le coup vient du regard) : remplacés par la map Double Block Ladder d'Abel (un niveau).
+- 28/11 : Block Method 1v1 dans Duels : déplacé dans Practice (demande d'Abel).
 - 05/12 : confirmation avant de quitter une partie (proposée dans l'analyse du 5/12) : pas faite, remplacée par la règle d'Abel (« Pour le /l en duel c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. »).
