@@ -151,12 +151,12 @@ describe('the game data', () => {
       'juggernaut']);
     // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party), none of Fun Practice;
     // Swap Bed fight in 1v3 only (Abel, 2/12)
-    // the most played first, the modes of 2/12 last (Abel, 4/12), then Battle Rush+, MLG Rush+, RBW Roles and Bed Wars
-    // Challenges (5/12)
+    // the most played first, the modes of 2/12 last (Abel, 4/12), then Battle Rush+, MLG Rush+, RBW Roles, Bed Wars
+    // Challenges and Rush to Mid (5/12)
     expect(categoryOf('double').also).toEqual(['ranked-2v2', 'top-bridge-2v2', 'bed-fight-2v2', 'block-fight-2v2', 'skyrise-2v2',
       'skyrise-resources-2v2', 'first-rush-duo', 'first-rush-full-duo', 'attack-defense-2v2', 'handicap-bed-fight-2v2',
       'eco-rounds-2v2', 'rising-void-2v2', 'emerald-rush-2v2', 'battle-rush-2v2', 'mlg-rush-2v2', 'rbw-roles-2v2',
-      'bedwars-challenges-2v2']);
+      'bedwars-challenges-2v2', 'rush-to-mid-2v2']);
     expect(game.categories.map((category) => category.id)).not.toContain('party');
     const events = game.modes.filter((mode) => mode.event);
     expect(events.every((mode) => lobby.modes[mode.id].cache === true)).toBe(true);
