@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [pilotage, à-décider, à-vérifier]
-maj: 2026-12-04
+maj: 2026-12-05
 ---
 # Questions ouvertes
 
@@ -33,6 +33,10 @@ Ces questions sont dans des documents de proposition ; leurs réponses arrivent 
 Beaucoup de réglages ont été choisis par Claude en attendant l'avis de Sofiene en jeu : rayon et étages du Snowball Spleef, valeurs du Fireball Fight, durée et forges de 2017 Bedwars, captures et durées des CTF, écart de stuff du Bed Fight 1v2, temps de RagoBot (`ragobot.skill`), skin du PNJ Ranked, noms des catégories Fun Practice et 3 Players. Chaque note de mode les liste.
 
 ## À vérifier (sans question posée)
+- PR #101 (5/12), choix de Claude à confirmer par Abel : un joueur parti (`/l` ou déconnexion) sans lit et sans coéquipier qui joue est éliminé tout de suite ; `/l` sans lit reste un abandon ; `/playagain` en pleine partie de Bed Wars fait comme `/l` ; un joueur parti avec `/l` qui se reconnecte n'est pas remis dans la partie tout seul ([REJOIN] lui est proposé) ; sortie de la file après 5 minutes sans bouger ; le choix des 15 astuces des annonces ([[Bed Wars]], [[Lobby]]).
+- Point 14 de l'analyse (PR C) : ce que le Ranked de Rago interdit déjà (objets) n'a pas été regardé ; à vérifier avant de coder les objets interdits par saison ([[Analyse face à Minemen et Hypixel]]).
+- PR B : la date de fin de la saison 2 (`saison.fin` est vide) et le Hall of Fame sont à demander à Abel ([[Files, Ranked et ELO]]).
+- Le vault est réparti sur plusieurs PR pas encore fusionnées dans `main` : #53, #59 et #70 (empilées, du 26 au 29/11), #81 (29/11) et #85 (du 1/12 au 5/12) ; chacune porte une part du [[Journal]] et des notes. Les fusionner dans cet ordre, en réglant les conflits ? ([[Branches et PR]])
 - Timed bridge RBW (4/12, PR #100) : « 2 block par 2 block » lu comme un escalier (un bloc plus haut tous les deux), pas imposé par le jeu ; et l'ordre « les plus populaire » des menus, choisi par Claude : à confirmer par Abel ([[Entraînements]], [[Boussole et menus]]).
 - Nouveaux modes : les 12 idées du 1/12 sont écartées par Abel (2/12) ; ses choix parmi les modes inventés sont dans [[Idées de nouveaux modes]]. Sens de « 1v3 » et élimination de toute l'équipe confirmés par Abel ; règles de l'Emerald Rush données par Abel (2/12). Reste **À VÉRIFIER** : les 20 s du Swap Bed Fight en jeu. Les cinq « versions affinées » sont codées (2/12, PR #87 à #91) : tous leurs chiffres (handicaps, banque, vitesse du vide, vies, vagues et blocs de Rush Defense) et le jeu de RagoBot en Rush Defense sont **À VÉRIFIER** en jeu avec Abel ; pas faits : Rush Eco, la party de 8 du Rising Void, les améliorations d'équipe de l'Emerald Rush+, le duo et les deux RagoBot de Rush Defense.
 - Le skin des PNJ lu chez Mojang (`skin-joueur:`) n'a pas été vu en jeu ([[Lobby]]).

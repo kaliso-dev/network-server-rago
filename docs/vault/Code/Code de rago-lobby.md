@@ -8,7 +8,7 @@ code: bukkit/rago-lobby
 
 Le plugin **RagoLobby**, le plus gros (128 classes, ~42 400 lignes) : spawn et protection, barre d'objets et gadgets, boussole et menus, PNJ et hologrammes (par paquets, PacketEvents), files et matchmaking, parties privées et duels entre parties, stats, classements, niveau, quêtes, Daily Chest, rangs, boutique, styles, nicks, party, amis, staff, replays, spectateurs, import Hypixel, RagoBot, outils Owner. Il publie l'API des plugins de jeu (package `gg.rago.lobby.api` : `LobbyService`, `MatchHost`…). **Points d'entrée** : `RagoLobby` (onEnable, l'implémentation de `LobbyService`), `LobbySettings` (lecture de `config.yml`), `QueueController` (files), `ModeMenu` (boussole), `StatsService` / `StatsBook` (stats et ELO), `ReplayService`. Fonctions : [[Lobby]], [[Boussole et menus]], [[Statistiques et classements]]… README : `bukkit/rago-lobby/README.md` (1 055 lignes).
 
-Packages : `gg.rago.lobby`, `gg.rago.lobby.api`. **128 classes, 42403 lignes** (branche de la PR #47, `ce8edc5`, 25/11). Retour à [[Architecture]].
+Packages : `gg.rago.lobby`, `gg.rago.lobby.api`. **128 classes, 42403 lignes** (branche de la PR #47, `ce8edc5`, 25/11). Le 5/12 (branche `claude/ux-not-lost`, PR #101, `ac2ee57`) : **133 classes, 45 227 lignes** ; les lignes de chaque classe sont celles du 25/11, sauf pour les classes ajoutées depuis. Retour à [[Architecture]].
 
 ## Les classes
 Description = la première phrase de la javadoc de la classe, **en anglais comme le code** (le code et ses commentaires sont en anglais ; les README sont en français).
@@ -16,6 +16,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | Classe | Lignes | Ce qu'elle fait |
 |---|---|---|
 | `AccountSkins` | 170 | The skins of the NPCs that wear the skin of a Minecraft account (skin-joueur: under an NPC of config.yml, plan 5.6). |
+| `ActionBar` | 31 | The line just above the hotbar (the action bar), through packetevents: 1.8.8's API has none. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
 | `Billboard` | 160 | A billboard of the lobby as config.yml gives it (panneaux:): an image of the folder panneaux/ on a wall of maps, its size in blocks and where it stands. |
 | `Billboards` | 254 | The billboards of the lobby (panneaux: of config.yml): their images, read from the folder panneaux/ of the plugin and drawn on maps at the start, off the main thread (MapArt); their walls of frames, placed with the rest  |
 | `BoardStat` | 101 | What a leaderboard ranks (config.yml, classements: ... |
@@ -24,6 +25,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `BotBrain` | 1224 | The mind of RagoBot, without Bukkit: each tick it gets what a player sees (Sight) and gives what a player presses (Controls): forward, strafe, jump, sprint, where it looks, its clicks, its hotbar slot, eating. |
 | `BotSettings` | 163 | RagoBot as config.yml sets it (ragobot:): a player of the server, invited into a party with /p invite RagoBot, who plays the party's games with it, as a real player, at one fixed skill. |
 | `Brand` | 41 | The look of Rago Practice, the same everywhere (the README of the module, "Les couleurs du serveur"). (Depuis la PR #99, 4/12 : une base propre comme Hypixel, le rouge pour RAGO seulement, PRACTICE en jaune, texte gris, valeurs aqua.) |
+| `ChatLine` | 54 | A chat line with parts to click, sent through the vanilla /tellraw as the duel buttons and [PLAY AGAIN]: 1.8.8's API has no clickable text (bungeecord-chat is left out). (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
 | `ClickMenu` | 127 | A chest menu whose items each run an action when clicked: the shop, the profile, the friends, the settings. |
 | `Cosmetic` | 165 | A cosmetic of the shop, bought with Rago Points once a player reaches its Network level: a trail behind their projectiles, an effect where their victims die, or an effect around them when they win. |
 | `CosmeticEffects` | 362 | The cosmetics at work in the games: the trail behind a player's projectiles, the effect where their victim dies, the effect around them when they win. |
@@ -42,6 +44,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `GettingStarted` | 183 | "Getting started", the quests of a new player, once each: play a training, beat one of your records, play a duel, import your Hypixel quick buy, find our Discord. |
 | `GiftRequests` | 120 | The ranks offered and not answered yet: a player of PREMIUM (rago.perk.gift) offers a rank, the one who gets it says YES or NO in a book, within a minute; the giver pays at YES. |
 | `HeadLines` | 376 | A line of text above the name of each lobby player, which they choose: their Network level (by default, plan 3.5), their ranked ELO, wins, kills or best streak, the title they wear, a message of their own (PREMIUM), or n |
+| `HelpMenu` | 137 | /help (and /?): what a player can do here, in two pages of lines to click, instead of the server's list of every command of every plugin. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
 | `HostWatcher` | 20 | A game plugin that is disabled closes the queues of its modes. |
 | `HotbarItem` | 109 | The items of the lobby hotbar: the selector, the kit editor, a free slot (2), the gadget, the fireball, a free slot (5), the leave or play again item (6, just before the shop), the shop and the profile (which also opens  |
 | `HypixelMenu` | 165 | Shows the Bed Wars settings a player imported from Hypixel: the quick buy as in the Hypixel shop (three rows of seven), and the hotbar manager in the bottom row. |
@@ -99,6 +102,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `Quests` | 353 | The quests (config.yml, quetes:): daily ones and weekly ones, longer and worth more Network XP. |
 | `QuestsNpc` | 213 | The quests NPC of the spawn: a figure in the skin quetes beside the daily reward chest, facing the spawn, with lines above its head that tell each player how many of the daily and weekly quests they have done. |
 | `QueueController` | 1234 | The local queues: the lobby's matchmaker and the game plugins that play each mode. |
+| `QueueIdle` | 125 | A player who waits in a queue without a move for IDLE_MILLIS (away from the keyboard) leaves it, so that nobody gets a game against a player who is not there; a click on the line they get puts them back in it. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
 | `RagoBots` | 430 | The RagoBots online: one per party that invited it (/p invite RagoBot), each a player of the server (BotBody) with its mind (BotBrain). |
 | `RagoLobby` | 2188 | RagoLobby: the main lobby of Rago Practice. |
 | `RankDef` | 271 | A rank of config.yml (rangs:): its prefix before the name ("§c[ADMIN] "), the colour of the name and of the messages, its permissions (with those of the rank it inherits), and for a rank of the shop its price in Rago Poi |
@@ -131,6 +135,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `StatsMenu` | 465 | The menu of a stats NPC: the player's head with their totals, then the categories of the selector (Practice, RBW Modes, Duels, Arenas), each with the player's totals in it; a click on one shows its modes with the player' |
 | `StatsPeriod` | 92 | The periods of the stats and leaderboards, in the time of Paris: the day starts at midnight, the week on Monday at midnight. |
 | `StatsService` | 821 | The stats on the local test server: the StatsBook in memory, one YAML file per player in plugins/RagoLobby/stats. |
+| `StatusBar` | 95 | The line above the hotbar (the action bar), each second, so that a player always knows where they stand: watching a game, how to leave it; in the lobby, their queue (its time, and the ELO they may meet in a ranked one), else the game they left that waits for them (/rejoin), else, before their first game, how to play. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
 | `StoreMenu` | 217 | The Shop NPC of the centre of the lobby (and /pack): the store of a player who starts, on one page. |
 | `StyleMenu` | 330 | The colours of name and the badges (/style, the profile, the shop): how the player looks in the chat, then every colour, those they own to wear (a click), the others with how to get them: the PREMIUM rank, the store, Rag |
 | `TeamRoom` | 166 | The teams a party chooses before its private game of Bedwars Normal (the owner's answers of 22/11): the teams of the mode, in the order of the map's colours (8 teams of 2 on a map of 2s, 4 of 4 on a map of 4s), each play |
@@ -144,7 +149,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `WeeklyRewards` | 517 | The leaderboards of the week, rewarded. |
 | `XpBoosters` | 317 | The boosters (/booster), each for 30 minutes of play, the time running only while the player is in a game. |
 
-## Les tests (58 fichiers)
-`BillboardTest`, `BoostersTest`, `BotBrainTest`, `BotSettingsTest`, `ConfigAsWrittenTest`, `DailyRewardsTest`, `DuelRequestsTest`, `EndOfGameTest`, `FireballAimTest`, `GameSidebarTest`, `GettingStartedTest`, `GiftRequestsTest`, `HeadLineNickTest`, `HypixelMenuTest`, `HypixelProfileTest`, `HypixelProfilesTest`, `KitEditorTest`, `KitTest`, `LayoutTest`, `LevelQuestTest`, `LobbyGadgetsTest`, `LobbyPointsTest`, `LobbySettingsTest`, `LobbyTextTest`, `LobbyWelcomeTest`, `MapArtTest`, `MineSkinTest`, `NameStyleTest`, `NetworkFeaturesTest`, `NetworkLevelTest`, `NextGameTest`, `OwnerRulesTest`, `OwnerSettingsTest`, `PacketWarmupTest`, `PartyBookTest`, `PedestalTest`, `PersonNpcTest`, `PingCommandTest`, `PodiumTest`, `PrestigeTest`, `PrivateSettingTest`, `ProductNpcTest`, `QuestDrawTest`, `QuestsNpcTest`, `RankedBansTest`, `ReplayDataTest`, `SeasonTest`, `SpawnPointTest`, `SpectatingTest`, `StarterPackTest`, `StatsBookTest`, `StatsDisplaysTest`, `StatsMenuTest`, `StatsPeriodTest`, `TeamRoomTest`, `TitlesTest`, `Utf8ConfigTest`, `WeeklyRewardsTest`
+## Les tests (62 fichiers)
+`BillboardTest`, `BoostersTest`, `BotBrainTest`, `BotBrainTravelTest`, `BotBrainWayTest`, `BotSettingsTest`, `ConfigAsWrittenTest`, `DailyRewardsTest`, `DuelRequestsTest`, `EndOfGameTest`, `FireballAimTest`, `GameSidebarTest`, `GettingStartedTest`, `GiftRequestsTest`, `GuidanceTest`, `HeadLineNickTest`, `HypixelMenuTest`, `HypixelProfileTest`, `HypixelProfilesTest`, `KitEditorTest`, `KitTest`, `LayoutTest`, `LevelQuestTest`, `LobbyGadgetsTest`, `LobbyPointsTest`, `LobbySettingsTest`, `LobbyTextTest`, `LobbyWelcomeTest`, `MapArtTest`, `MineSkinTest`, `NameStyleTest`, `NetworkFeaturesTest`, `NetworkLevelTest`, `NextGameTest`, `OwnerRulesTest`, `OwnerSettingsTest`, `PacketWarmupTest`, `PartyBookTest`, `PartyDuelsTest`, `PedestalTest`, `PersonNpcTest`, `PingCommandTest`, `PodiumTest`, `PrestigeTest`, `PrivateSettingTest`, `ProductNpcTest`, `QuestDrawTest`, `QuestsNpcTest`, `RankedBansTest`, `ReplayDataTest`, `SeasonTest`, `SpawnPointTest`, `SpectatingTest`, `StarterPackTest`, `StatsBookTest`, `StatsDisplaysTest`, `StatsMenuTest`, `StatsPeriodTest`, `TeamRoomTest`, `TitlesTest`, `Utf8ConfigTest`, `WeeklyRewardsTest`
 
 Lancer : `./gradlew :rago-lobby:test` ([[Construire et tester]]).

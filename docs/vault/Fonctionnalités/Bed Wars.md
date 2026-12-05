@@ -1,12 +1,12 @@
 ---
 type: fonctionnalité
 tags: [bedwars, ragobedwars, rbw]
-maj: 2026-11-25
+maj: 2026-12-05
 code: bukkit/rago-bedwars (BedwarsGame, BedwarsHost, Instances…)
 ---
 # Bed Wars
 
-Les modes Bed Wars sont joués par **RagoBedwars** (`bukkit/rago-bedwars`, 59 classes, environ 21 000 lignes) : Ranked Bedwars 1v1 à 4v4 et toutes les variantes de la catégorie **Bedwars Modes** (s'appelait « RBW Modes »), plus les Bed Fight, Top Bridge, CTF, 2017 Bedwars et Bedwars Normal. Chaque partie se joue sur **une copie de la map** chargée comme un monde à part (`bw_<map>_<n>`, `Instance`), refaite après chaque partie. Règles visées : **celles d'Hypixel** (valeurs mesurées sur Hypixel ou reprises de BedWars1058, la copie ouverte du Bed Wars d'Hypixel). Détail complet : `bukkit/rago-bedwars/README.md` (808 lignes). Code : [[Code de rago-bedwars]]. Maps : [[Maps et mondes]]. Retour à [[Catalogue des modes]].
+Les modes Bed Wars sont joués par **RagoBedwars** (`bukkit/rago-bedwars`, 79 classes, environ 28 100 lignes le 5/12) : Ranked Bedwars 1v1 à 4v4 et toutes les variantes de la catégorie **Bedwars Modes** (s'appelait « RBW Modes »), plus les Bed Fight, Top Bridge, CTF, 2017 Bedwars et Bedwars Normal. Chaque partie se joue sur **une copie de la map** chargée comme un monde à part (`bw_<map>_<n>`, `Instance`), refaite après chaque partie. Règles visées : **celles d'Hypixel** (valeurs mesurées sur Hypixel ou reprises de BedWars1058, la copie ouverte du Bed Wars d'Hypixel). Détail complet : `bukkit/rago-bedwars/README.md` (847 lignes). Code : [[Code de rago-bedwars]]. Maps : [[Maps et mondes]]. Retour à [[Catalogue des modes]].
 
 ## La partie classique (Ranked Bedwars, Sky Rise, First Rush, Bedwars Normal)
 - Chaque équipe sur son île, épée en bois, cuir à sa couleur ; décompte 3 s puis « Fight! ». Sur une map à plus d'îles que d'équipes, des îles éloignées (sauf First Rush : **îles voisines**) et les lits des îles vides sont enlevés.
@@ -16,8 +16,8 @@ Les modes Bed Wars sont joués par **RagoBedwars** (`bukkit/rago-bedwars`, 59 cl
 - **Boules de feu** au clic droit (valeurs de BedWars1058 : vitesse 1, rayon 3, recul 1,0 et 0,65, 1 cœur aux autres et à soi, rien aux coéquipiers) ([[Boules de feu et TNT]]).
 - **Morts** : le kill revient au dernier qui a frappé dans les 10 s, avec ses ressources ; retour au bout de **5 s** tant que le lit tient (spectateur en attendant), sinon **final kill** ; « X was Y's final #41,000. FINAL KILL! » (total à vie) ; protection au respawn 1,5 s dans tous les modes où l'on revient.
 - **Lits** : on ne casse pas le sien ; l'annonce donne le total de lits cassés du joueur. **Blocs** : on ne casse que ce qui a été posé ; pas de bloc à moins de 3 blocs d'un spawn, 2 d'un générateur, ni au-dessus de `hauteur-max` ; explosions : jamais le verre blast-proof, l'obsidienne ni les lits ; l'end stone résiste aux boules de feu, pas à la TNT.
-- **Fin** : la dernière équipe gagne ; récap (1st/2nd/3rd Killer) ; 3 s dans l'arène avec Play again et Leave ; `/spawn` en partie = défaite. Un éliminé reçoit [PLAY AGAIN] tout de suite.
-- **Déconnexion** (23/11) : la partie continue ; tant qu'un coéquipier vit, on peut revenir ; sinon 3 minutes, puis éliminé (un abandon : files classées fermées un moment). De retour : 10 s en spectateur puis sur son île ; sans lit, éliminé. Vaut pour Ranked Bedwars, Sky Rise, First Rush et Bedwars Normal, pas pour les duels ni 2017 Bedwars.
+- **Fin** : la dernière équipe gagne ; récap (1st/2nd/3rd Killer) ; 3 s dans l'arène avec Play again et Leave. `/spawn` (ou `/l`) en partie : dans les parties classiques (ci-dessous), lit debout, retour au lobby et la partie attend le joueur ; sinon, défaite. Un éliminé reçoit [PLAY AGAIN] tout de suite.
+- **Déconnexion et `/l`** (23/11 ; `/l` depuis le 5/12, Abel : « Pour le /l en duel c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. ») : dans Ranked Bedwars, Sky Rise, First Rush et Bedwars Normal, la partie continue sans le joueur parti, déconnecté (« X disconnected. ») ou revenu au lobby par `/spawn` (`/l`) lit debout (« X went to the lobby: they may come back. »). Ailleurs (les duels, même en 2v2, 2017 Bedwars et les autres modes), partir reste un abandon. Tant qu'un coéquipier joue, le joueur peut revenir ; sinon il a `retour-secondes` (180 s) : passé ce temps, il est éliminé (« did not come back in time », un abandon : files classées fermées 5 minutes, [[Files, Ranked et ELO]]) et, au lobby, il le lit. Retour : après une déconnexion, en revenant sur le serveur ; après `/l`, par **`/rejoin`** (`/rej`, ou [REJOIN] dans le chat, aussi après une reconnexion ; la ligne au-dessus de la barre d'objets le rappelle). De retour : 10 s en spectateur, inventaire perdu, outils d'un niveau en moins, puis sur son île ; sans lit, éliminé. Lit cassé pendant l'absence et aucun coéquipier qui joue : éliminé tout de suite. `/l` sans lit = abandon. Code : `BedwarsHost` (`inLobby`, `rejoin`), `BedwarsGame` (`away`, `awayTooLong`), PR #101.
 - En partie classée, la barre d'XP montre l'ELO du joueur dans le mode.
 
 ## Les modes

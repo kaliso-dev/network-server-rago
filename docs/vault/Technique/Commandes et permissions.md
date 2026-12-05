@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [commandes, permissions]
-maj: 2026-11-25
+maj: 2026-12-05
 ---
 # Commandes et permissions
 
@@ -15,7 +15,9 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 ## RagoLobby
 | Commande (alias) | Effet | Qui |
 |---|---|---|
-| `/spawn` (`/hub`, `/l`) | retour au spawn ; en partie = abandon | tous |
+| `/spawn` (`/hub`, `/l`) | retour au spawn ; en duel (même en 2v2) ou dans un autre mode = abandon ; dans une partie classique de Bed Wars, lit debout, la partie attend le joueur | tous |
+| `/rejoin` (`/rej`) | revenir dans sa partie de Bed Wars quittée avec `/spawn` ou une déconnexion, tant qu'elle l'attend (5/12) | tous |
+| `/help` (`/?`, `/aide`), `/help 2` | l'essentiel à cliquer, puis les commandes par thème ; pris avant le `/help` de Bukkit (`HelpMenu`, 5/12) | tous |
 | `/playagain` (`/again`) | rejouer le même mode | tous |
 | `/queue <mode> [map]`, `/queue leave [mode]` (`/file`, `/q`) | files | tous |
 | `/play [catégorie]` (`/modes`, `/games`, `/jouer`), `/ranked` | la boussole, une catégorie, le menu Ranked | tous |
@@ -29,7 +31,7 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 | `/gift <joueur>` | offrir un rang | PREMIUM+ |
 | `/friend` (`/f`), `/msg` (`/tell`, `/w`), `/reply` (`/r`) | social | tous |
 | `/fly`, `/nick`, `/display message` | avantages | VIP / PREMIUM |
-| `/report` (`/wdr`), `/discord`, `/rules`, `/site`, `/store` | signaler, liens | tous |
+| `/report [joueur] [raison]` (`/wdr`), `/discord`, `/rules`, `/site`, `/store` | signaler (seul : les adversaires de sa partie ou de la dernière, à cliquer, 5/12), liens | tous |
 | `/staffchat` (`/sc`), `/vanish` (`/v`), `/freeze`, `/clearchat`, `/reports`, `/staff`, `/realname`, `/mute`, `/unmute`, `/kick`, `/warn`, `/history` | modération | `rago.staff` |
 | `/ban`, `/unban`, `/mutechat` | modération | `rago.mod` |
 | `/rank`, `/points`, `/booster give`, `/pack give`, `/style give|take` | administration (aussi console) | `rago.admin` |

@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [configuration, config.yml]
-maj: 2026-11-25
+maj: 2026-12-05
 ---
 # Configuration
 
@@ -16,7 +16,7 @@ Ce fichier est la source du [[Catalogue des modes]] (`docs/vault`) et des donné
 `monde-arenes` (arenes) · `espacement` 200 · `arenes-max` 16 · `sumo` · `boxing` · `points-pour-gagner` · `block-fight` · `block-fight-arena` · `bridge-fight` · `fireball` · `xp-entrainement` · `evenements` · `defi-du-jour` · `mur-des-records` (records) · `aim-trainer` · `pearl` · `block-in` · `kb-displace` · `block-extend` · `clutch` · `bow-training` · `fireball-knockback` · `snowball-spleef` · `parkour-duel` · `red-rover` (lu aussi par RagoBedwars). Données : `records.yml`, `reglages.yml`.
 
 ## RagoBedwars
-`modes` (maps de chaque mode, ou `toutes`) · `jeux` (le jeu de chaque mode : ffa, lobby-fight, invis, fast-shop, bed-break, arene…) · `attaque-defense` · `bed-break` · `stuff-ameliore` · `ctf` · `fast-bedwars` · `equipes-exactes` · `reglages-prives` · `ffa-privee-minutes` 30 · `salle-attente-privee` ArchwayFFA · `parties-max` 8 · `carte-demo` true · `reapparition-secondes` 5 · `top-bridge` · `iles-voisines` · `forges-partout` · `shops-partout` · `forge` (dont `forge.modes`) · `generateurs` (diamant 30/23/12 s max 4 ; émeraude 65/50/35 s max 2) · `evenements` (6/12/18/24/30/45 min) · `boule-de-feu`. Chaque map a son `bedwars.yml` dans son dossier ([[Maps et mondes]]). Données : `fastshop.yml`.
+`modes` (maps de chaque mode, ou `toutes`) · `jeux` (le jeu de chaque mode : ffa, lobby-fight, invis, fast-shop, bed-break, arene…) · `attaque-defense` · `bed-break` · `stuff-ameliore` · `ctf` · `fast-bedwars` · `equipes-exactes` · `reglages-prives` · `ffa-privee-minutes` 30 · `salle-attente-privee` ArchwayFFA · `parties-max` 8 · `carte-demo` true · `reapparition-secondes` 5 · `retour-secondes` 180 (de 10 à 600 : combien de temps une partie classique de Bed Wars attend un joueur parti sans coéquipier qui joue ; 12 dans le test des bots ; 5/12) · `top-bridge` · `iles-voisines` · `forges-partout` · `shops-partout` · `forge` (dont `forge.modes`) · `generateurs` (diamant 30/23/12 s max 4 ; émeraude 65/50/35 s max 2) · `evenements` (6/12/18/24/30/45 min) · `boule-de-feu`. Chaque map a son `bedwars.yml` dans son dossier ([[Maps et mondes]]). Données : `fastshop.yml`.
 
 ## RagoCombatEngine
 `mode: override` · `active-profile: hypixel-approx-v1` · `world-profiles: {}` · `hit-delay-ticks: 9` · `locked: true` · `record-hits: false` · `player-tracker-ticks: 1` · `profiles: {}` ([[Knockback et combat]]).

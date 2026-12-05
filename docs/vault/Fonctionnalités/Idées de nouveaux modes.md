@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [modes, idées, recherche, ranked-bedwars, minemen, hypixel]
-maj: 2026-12-01
+maj: 2026-12-05
 ---
 # Idées de nouveaux modes (recherche du 1/12)
 
@@ -170,3 +170,20 @@ Une PR par mode, chacune au-dessus de la précédente : #87 → #88 → #89 → 
 - Sa mort, ou 90 s sans casser le lit, = vague tenue : 10 s de pause, blocs rechargés. Lit cassé = fin ; score = vagues tenues. Réglages `rush-defense:`.
 - Écarts avec la version affinée : solo seulement (pas de duo) ; un seul RagoBot (pas deux par deux côtés à partir de la vague 5) ; pas de classement ; pas d'animation de fissure quand il creuse (sons et particules) ; la TNT peut le blesser. **À VÉRIFIER** en jeu : comment il joue (pont vers le lit, block-in, TNT).
 - Nouveau pour RagoBot : `LobbyService.botGoal` (un jeu l'envoie vers un point, ici le lit, tant que le joueur est loin) ; voir [[RagoBot]].
+
+## Propositions du 5/12 (« Code tout ce que tu m'as dis »)
+Faites après l'[[Analyse face à Minemen et Hypixel]] (Abel voulait des modes de Minemen ou d'Hypixel améliorés « pour pas faire du plagia et pour avoir notre propre DA », surtout block placement, puis game sense et Ranked Bedwars). Réponse d'Abel : « Code tout ce que tu m'as dis » : toutes sont **À CODER**, une PR par mode, à la fin de leur catégorie dans les menus (Abel, 4/12 : les nouveaux modes à la fin). Les codes entre crochets renvoient aux sources de l'analyse.
+
+**Modes qui existent ailleurs, en version Rago**
+1. **Battle Rush+** (Minemen a Battle Rush : atteindre l'île de l'adversaire, les blocs disparaissent au bout d'environ 10 s [PROMB]) : ce délai raccourcit à chaque point, et l'arrivée change de place (pont droit, en diagonale, en montée).
+2. **MLG Rush aux règles RBW** (MLG Rush : un pont étroit, casser le lit = 1 point [MLG]) : épée en pierre au lieu du KB stick ; 32 laines par point ; la limite de hauteur baisse d'un bloc à chaque point ; celui qui marque a une couche de plus sur son lit.
+3. **Fireball Lab** (la Practice Bed Wars d'Hypixel a les sauts fireball et TNT et le pearl clutch [HBW]) : les sauts se font aux vrais endroits des maps RBW, avec une note sur la distance et la précision de l'atterrissage. Dépend des réglages des boules de feu, pas encore mesurés ([[Boules de feu et TNT]]).
+4. **Rôles RBW en Bed Fight** (Hypixel a un mode « Ultimate » avec 7 kits à pouvoirs [HDR]) : un Bed Fight en 2v2 ou 4v4 avec les vrais rôles du RBW (bridger, rusher, défenseur, soutien), pour apprendre à jouer en équipe.
+5. **Défis Bed Wars** (chez Hypixel, 30 handicaps qu'on s'impose débloquent chacun un cosmétique [HBW]) : par exemple « gagner sans armure » ou « seulement de la laine », pour débloquer des titres.
+
+**Modes Rago inventés**
+- **Rush to Mid** (1v1, 2v2 ; block placement) : le premier à tenir le milieu d'une map RBW pendant 3 s marque, et on peut se battre en chemin. À chaque point, l'objectif change : diamant, milieu, puis base adverse.
+- **Pillar Race** (block placement) : deux joueurs montent en pilier côte à côte jusqu'à la limite de hauteur, puis rejoignent une île en haut. On peut faire tomber l'autre. Le premier en haut gagne la manche.
+- **Captains** (Ranked 4v4 ; Ranked Bedwars) : les deux meilleurs ELO choisissent les équipes dans un menu, puis vote de map et règles RBW de la saison. Fait partie de la PR C (point 14 de l'analyse).
+- **Course Maker** (block placement et rétention, sur le modèle du Technique Maker de Voxyl [VTechnique_Maker]) : les joueurs créent des parcours de bridge ou de clutch, les autres votent, et les meilleurs passent dans la rotation de la semaine.
+- **Scénarios RBW** (game sense) : contre RagoBot, une situation de vraie partie à chaque essai, par exemple stopper un rush, casser un lit avant le retour du défenseur, ou tenir un 2v1. Un record par situation ([[RagoBot]]).

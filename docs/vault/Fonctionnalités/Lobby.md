@@ -1,12 +1,12 @@
 ---
 type: fonctionnalité
 tags: [lobby, ragolobby]
-maj: 2026-12-04
+maj: 2026-12-05
 code: bukkit/rago-lobby
 ---
 # Lobby
 
-Le lobby principal de Rago Practice, joué par le plugin **RagoLobby** (`bukkit/rago-lobby`, le plus gros module : 128 classes, environ 42 000 lignes sur la branche de la PR #47). Tout ce qui n'est pas une partie passe par lui : spawn, PNJ, boussole, files, party, stats, boutique, staff. Les plugins de jeu (RagoPractice, RagoBedwars) lui demandent leurs joueurs et lui rendent les résultats ([[Architecture]]). Détail complet : `bukkit/rago-lobby/README.md` (1 055 lignes). Code : [[Code de rago-lobby]]. Retour à [[Projet]].
+Le lobby principal de Rago Practice, joué par le plugin **RagoLobby** (`bukkit/rago-lobby`, le plus gros module : 133 classes, environ 45 200 lignes le 5/12, branche de la PR #101). Tout ce qui n'est pas une partie passe par lui : spawn, PNJ, boussole, files, party, stats, boutique, staff. Les plugins de jeu (RagoPractice, RagoBedwars) lui demandent leurs joueurs et lui rendent les résultats ([[Architecture]]). Détail complet : `bukkit/rago-lobby/README.md` (1 108 lignes). Code : [[Code de rago-lobby]]. Retour à [[Projet]].
 
 ## Arrivée
 - Au spawn du lobby (monde `lobby`, spawn dans `spawn.yml` du monde, posé par `/lobby setspawn`), en **aventure**, vie et faim pleines. Un titre resté d'un autre serveur est effacé.
@@ -42,11 +42,20 @@ Le livre range les modes qui ont un `kit:` comme la boussole (22/11, 19h51) : le
 ## Couleurs et textes
 Depuis le 4/12 (Abel : « toujours le rouge pour la touche rago mais on garde une base clean comme hypixel », PR #99, `Brand`) : **RAGO en rouge clair gras** `&c&l` et **PRACTICE en jaune gras** `&e&l` (titre du sidebar, haut du Tab, liste des serveurs) ; le préfixe `&c&lRAGO &8» ` puis le texte en **gris** `&7` (plus de blanc, aussi dans les hologrammes) ; une valeur en **aqua** `&b` (un nombre, un mode, les joueurs et le ping en bas du Tab) ; le rouge aussi pour une erreur ou l'alerte d'un spectateur ; **jaune** `&e` pour ce qu'on peut faire (clics, commandes, liens, l'adresse `rago.gg`) et pour les messages de la party et des amis (comme Hypixel), « Friend > » en vert ; **or** `&6` pour les titres, les Rago Points ; **bleu** `&9` pour les traits de la party et des amis ; catégories : Practice `&b`, Bedwars Modes `&6`, Duels `&a`, Arenas `&c`, Fun Practice `&d`. Rangs : VIP `&b`, PREMIUM+ `&d`, Mod `&e`. Liste des serveurs (`motd:`), **chaque ligne centrée par le plugin** : « RAGO PRACTICE • Bed Wars, Ranked & Duels » (la fin en aqua) puis « NEW » en or et la nouveauté en jaune (aujourd'hui « Hypixel knockback, prestiges & season badges »), 270 pixels au plus par ligne. Icône : `server-icon.png` 64×64, le R blanc sur hexagone rouge.
 
+## Jamais perdu (PR #101, 5/12)
+Demande d'Abel du 5/12 (« améliore l'ensemble de l'experience utilisateur pour pas que le joueur soit perdu », [[Analyse face à Minemen et Hypixel]]), codée sur sa réponse « Code tout ce que tu m'as dis ». **IMPLÉMENTÉ** (PR #101, branche `claude/ux-not-lost`), pas encore joué en jeu.
+- **`/help`** (`/?`, `/aide` ; `HelpMenu`, pris avant celui de Bukkit) : page 1, l'essentiel à cliquer (jouer, `/l` et `/rejoin`, la party, les duels, `/spectate`, `/report`, `/settings`, la barre d'objets) ; page 2 (`/help 2`), les commandes par thème (Play, Friends, You, Boards, Shop, Server), le survol donnant leur description. Une commande qui attend un nom s'écrit dans la barre du chat ; `/l` aussi (il fait perdre un duel). L'accueil finit par « Lost? /help shows what you can do. », cliquable.
+- **La ligne au-dessus de la barre d'objets** (action bar, chaque seconde, `StatusBar`) : en spectateur, « Spectating | /l to leave » ; au lobby, sa file (« Queue: Sumo +1 | 0:42 », et en file classée l'ELO des adversaires possibles, « ELO 1100-1300 »), sinon la partie de Bed Wars qui l'attend (« Your game goes on without you | /rejoin to go back »), sinon, avant sa première partie, « Right click the compass to play | Lost? /help ». Rien en partie : les jeux ont leurs lignes.
+- **`/rejoin`** (`/rej`) : revenir dans sa partie classique de Bed Wars quittée avec `/l` ou une déconnexion ([[Bed Wars]]) ; au lobby, [REJOIN] remplace [PLAY AGAIN]. Dans un duel, même en 2v2, `/l` reste un abandon immédiat ([[Duels]]).
+- **Une file sans bouger** (`QueueIdle`) : 5 minutes sans bouger ni rien faire dans une file, et le joueur en sort, avec un bouton par mode pour y revenir ([[Files, Ranked et ELO]]).
+- **`/report` seul** : les adversaires de sa partie, ou de la dernière, à cliquer, puis la raison ([[Staff et modération]]).
+- **Les annonces** : 15 astuces (ci-dessous, « Sidebar, Tab, chat »).
+
 ## Sidebar, Tab, chat
-- Sidebar (`LobbyScoreboard`) : peu de mots, joueurs en ligne, niveau Network et rang, la file où l'on attend et depuis combien de temps (en jaune), l'adresse en bas.
+- Sidebar (`LobbyScoreboard`) : peu de mots, joueurs en ligne, niveau Network et rang, la file où l'on attend et depuis combien de temps (en jaune ; en file classée, l'ELO des adversaires possibles : « Waiting: 0:42 (1100-1300) », 5/12), l'adresse en bas.
 - Tab (`ServerInfo`) : en-tête et pied (joueurs, ping), couleur du rôle dans le Tab seulement, rangs du plus haut au plus bas.
 - Au-dessus de la tête : le **Network Level** par défaut (plan 3.5), ou ce que le joueur choisit (`/display` : ELO, niveau, victoires, kills, série, titre, message PREMIUM) ; l'ELO en partie classée ; la vie sous le nom.
-- Chat : sans rang, 2 secondes entre deux messages et pas deux fois le même ; nom en couleur du rang ; `NetworkRanks` : « [12✫] [Sumo Gold III] [ADMIN] Nom: message ». Annonces du lobby (`annonces:`).
+- Chat : sans rang, 2 secondes entre deux messages et pas deux fois le même ; nom en couleur du rang ; `NetworkRanks` : « [12✫] [Sumo Gold III] [ADMIN] Nom: message ». Annonces du lobby (`annonces:`, une astuce toutes les 5 minutes ; 15 depuis le 5/12 : `/help`, `/daily`, `/l` et `/rejoin`, le livre des kits, les Rago Points, `/report`, la party, PREMIUM+, trois files à la fois, `/top elo`, le Starter Pack, `/spectate`, Play again automatique, Rago Optimizer, `/host` ; les pubs en double retirées).
 
 ## Liens
 `/discord` → `discord.gg/ragooptimizer`, `/site` et `/store` → `rago-optimizer.com` (`liens:`, choix de Sofiene du 22/11) ; `/rules` : quatre règles (pas de triche, pas d'insultes, pas de teaming, respect du staff).

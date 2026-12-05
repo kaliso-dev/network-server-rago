@@ -1,12 +1,12 @@
 ---
 type: fonctionnalité
 tags: [duels, practice]
-maj: 2026-11-25
+maj: 2026-12-05
 code: bukkit/rago-practice (Duel, PracticeGame, SumoHost…), bukkit/rago-bedwars (Bed Fight, Top Bridge…)
 ---
 # Duels
 
-La catégorie **Duels** (`duels`) : des 1v1 et 2v2 par la file ou par `/duel <joueur> [mode]`. Une partie lancée sans la file (un `/duel`, une partie privée, un duel entre parties) n'est **pas classée** : ni ELO ni série, mais victoires et XP comptent. Quitter ou `/spawn` pendant un duel = défaite par abandon. Détail complet : `bukkit/rago-practice/README.md` (« Les duels ») et `bukkit/rago-bedwars/README.md`. Liste exacte : [[Catalogue des modes]]. Retour à [[Projet]].
+La catégorie **Duels** (`duels`) : des 1v1 et 2v2 par la file ou par `/duel <joueur> [mode]`. Une partie lancée sans la file (un `/duel`, une partie privée, un duel entre parties) n'est **pas classée** : ni ELO ni série, mais victoires et XP comptent. Quitter ou `/spawn` (`/l`) pendant un duel = défaite par abandon immédiat, même en 2v2 (Abel, 5/12 : « Pour le /l en duel c'est abandon instant meme en double. ») ; seules les parties classiques de [[Bed Wars]] attendent un joueur parti (`/rejoin`). Détail complet : `bukkit/rago-practice/README.md` (« Les duels ») et `bukkit/rago-bedwars/README.md`. Liste exacte : [[Catalogue des modes]]. Retour à [[Projet]].
 
 ## Commun à tous les duels
 - Décompte 3, 2, 1 immobile, « Fight! » en titre ; nom en rouge ou bleu au-dessus de la tête et dans le Tab, vie en dessous, niveau à côté ; sidebar avec l'adversaire et le **ping** des deux.
