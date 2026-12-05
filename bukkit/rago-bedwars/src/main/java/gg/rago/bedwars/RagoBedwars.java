@@ -41,6 +41,8 @@ public final class RagoBedwars extends JavaPlugin {
     private LobbyService lobby;
     private BedwarsSettings settings;
     private ShopCatalog catalog;
+    /** The items the ranked games do not sell, season by season (objets-interdits-classe:). */
+    private SeasonBans seasonBans = SeasonBans.defaults();
     private ShopCatalog arenaCatalog;
     private FastShopRecords fastShopRecords;
     private ExecutorService io;
@@ -90,6 +92,7 @@ public final class RagoBedwars extends JavaPlugin {
         }
         try {
             settings = BedwarsSettings.read(getConfig());
+            seasonBans = SeasonBans.read(getConfig().getConfigurationSection(SeasonBans.SECTION), ShopCatalog.standard());
         } catch (IllegalArgumentException e) {
             getLogger().severe("config.yml is invalid, RagoBedwars is disabled: " + e.getMessage());
             getServer().getPluginManager().disablePlugin(this);
@@ -263,6 +266,10 @@ public final class RagoBedwars extends JavaPlugin {
 
     BedwarsSettings settings() {
         return settings;
+    }
+
+    SeasonBans seasonBans() {
+        return seasonBans;
     }
 
     /**

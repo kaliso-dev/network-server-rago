@@ -162,6 +162,14 @@ public interface LobbyService {
     }
 
     /**
+     * The number of the ranked season now (saison.numero of the lobby), for what changes with the
+     * season (the items a ranked game of Bed Wars does not sell); 1 for a lobby without seasons.
+     */
+    default int season() {
+        return 1;
+    }
+
+    /**
      * The players with the most kills ever in this mode, best first, {@code count} at most: their
      * name as above the heads in the lobby, with their rank ("§d[PREMIUM§f+§d] §dSofiene"), and their
      * kills. For the boards of the free for all. Empty for a lobby without stats.

@@ -1809,6 +1809,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public int season() {
+        return server == null ? 1 : server.season().number();
+    }
+
+    @Override
     public int elo(UUID player, String modeId) {
         GameMode mode = settings.catalog().get(modeId);
         if (player == null || mode == null || !mode.ranked() || stats == null) {
