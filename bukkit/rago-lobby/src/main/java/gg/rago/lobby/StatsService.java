@@ -50,6 +50,8 @@ final class StatsService {
     private final XpListener xpListener;
     /** Told of a player who reached a prestige (100, 200... 1000): the whole server hears of it. */
     private java.util.function.BiConsumer<UUID, Integer> prestiges = (player, level) -> { };
+    /** Told of a win streak the whole server hears of: a step reached, or one that a loss ended (series:). */
+    private StreakListener streaks = (player, mode, streak, endedBy) -> { };
     /** The Rago Points multiplier of a player's coin booster (1 without one). */
     private java.util.function.ToDoubleFunction<UUID> coinBoost = id -> 1.0;
 
@@ -184,6 +186,17 @@ final class StatsService {
     void record(GameMode mode, Collection<UUID> winners, Collection<UUID> losers, Collection<UUID> mvps, boolean rated) {
         Map<UUID, Integer> before = xpOf(winners, losers);
         Map<UUID, Integer> eloBefore = new HashMap<>();
+        // each player's win streak and best in the mode before the game, for what the game changes
+        Map<UUID, int[]> streakBefore = new HashMap<>();
+        if (rated) {
+            List<UUID> all = new ArrayList<>(winners);
+            all.addAll(losers);
+            for (UUID id : all) {
+                PlayerStats known = book.get(id);
+                ModeStats m = known == null ? null : known.mode(mode.id());
+                streakBefore.put(id, m == null ? new int[2] : new int[] {m.streak, m.bestStreak});
+            }
+        }
         if (mode.ranked() && rated) {
             List<UUID> all = new ArrayList<>(winners);
             all.addAll(losers);
@@ -209,6 +222,9 @@ final class StatsService {
             Integer oldElo = eloBefore.get(stats.id());
             if (player != null && oldElo != null) {
                 tellElo(player, oldElo, book.elo(stats.id(), mode.id()), mvps.contains(stats.id()));
+            }
+            if (rated) {
+                tellStreak(stats, player, mode, won, streakBefore.get(stats.id()), winners);
             }
             if (won && player != null) {
                 newTitles(player, stats, mode.id());
@@ -707,6 +723,50 @@ final class StatsService {
 
     void setPrestiges(java.util.function.BiConsumer<UUID, Integer> prestiges) {
         this.prestiges = prestiges;
+    }
+
+    /** Who hears of a win streak the whole server hears of. */
+    interface StreakListener {
+        /**
+         * The player reached a step of their win streak in this mode ({@code endedBy} null), or lost
+         * a streak this long to the winners of the game ({@code endedBy}).
+         */
+        void heard(UUID player, GameMode mode, int streak, List<UUID> endedBy);
+    }
+
+    void setStreaks(StreakListener streaks) {
+        this.streaks = streaks;
+    }
+
+    /**
+     * The win streaks of a game that moved them (rated): the winners read theirs and their best,
+     * the losers the streak they lost (from 2); the whole server hears of the steps and the ends of
+     * series:. {@code before}: each player's streak and best in the mode before the game.
+     */
+    private void tellStreak(PlayerStats stats, Player player, GameMode mode, boolean won, int[] before,
+            Collection<UUID> winners) {
+        ModeStats now = stats.mode(mode.id());
+        if (now == null || before == null) {
+            return;
+        }
+        WinStreaks rules = server.streaks();
+        if (won) {
+            if (player != null) {
+                player.sendMessage(WinStreaks.won(now.streak, before[1], mode.name()));
+            }
+            if (now.streak > before[0] && rules.heard(now.streak)) {
+                streaks.heard(stats.id(), mode, now.streak, null);
+            }
+            return;
+        }
+        if (before[0] >= WinStreaks.TOLD_LOST && now.streak == 0) {
+            if (player != null) {
+                player.sendMessage(WinStreaks.lost(before[0], mode.name()));
+            }
+            if (rules.endHeard(before[0])) {
+                streaks.heard(stats.id(), mode, before[0], new ArrayList<>(winners));
+            }
+        }
     }
 
     /**

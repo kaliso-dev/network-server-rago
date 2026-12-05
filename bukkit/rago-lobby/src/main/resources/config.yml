@@ -1360,6 +1360,18 @@ titres:
     red-rover: {nom: "Red Rover", modes: [red-rover-sumo, red-rover-block-edit, red-rover-block-placement,
         red-rover-top-bridge, red-rover-top-bed-fight]}
 
+# The win streaks told live, for the games that move them (from the queue: not a /duel, not a game
+# with RagoBot). After a win, the winner reads their streak in the mode and their best; after a
+# loss, the streak they lost (from 2). Left out: the values below.
+#   annonces      the streaks the whole server hears of: "STREAK! Alice is on a 10 win streak in
+#                 Sumo!" ([] for none)
+#   fin-annoncee  a streak of at least this many that a loss ends: the whole server hears of it, and
+#                 of who ended it in a 1v1 (0: never)
+# A nicked player's streak is not told to the others.
+series:
+  annonces: [10, 15, 20, 25, 30, 40, 50, 75, 100]
+  fin-annoncee: 10
+
 # The Hypixel import: players copy the quick buy of their Bed Wars shop and their hotbar manager
 # from Hypixel, in one click (the emerald in the kit editor book) or with /hypixel import <name>,
 # for the Bed Wars modes and Fast Shop. It asks the Hypixel API with the server's own key:

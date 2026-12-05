@@ -285,6 +285,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         queues.setPriorities(names::queuePriority);
         stats.setCoinBoost(boosters::coinMultiplier);
         stats.setPrestiges(this::prestige);
+        stats.setStreaks(this::streakHeard);
         social = new Social(this, stats, profiles);
         punishments = new Punishments(this, stats.book(), writer, this::write);
         punishments.load();
@@ -777,6 +778,38 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         for (Player other : getServer().getOnlinePlayers()) {
             other.playSound(other.getLocation(), Sound.FIREWORK_LARGE_BLAST, 1f, 1f);
         }
+    }
+
+    /**
+     * A win streak the whole server hears of (series:): a step reached, or one that a loss ended,
+     * with who ended it in a 1v1. Not told of a nicked player's own streak; a nicked winner shows
+     * under their nick, as a player without a rank.
+     */
+    private void streakHeard(UUID id, GameMode mode, int streak, List<UUID> endedBy) {
+        if (names.nick(id) != null) {
+            return;
+        }
+        PlayerStats known = stats.book().get(id);
+        Player online = getServer().getPlayer(id);
+        String who = names.display(id, online != null ? online.getName() : known != null ? known.name() : "?");
+        if (endedBy == null) {
+            getServer().broadcastMessage(WinStreaks.reached(who, streak, mode.name()));
+            return;
+        }
+        String by = null;
+        if (endedBy.size() == 1) {
+            UUID winner = endedBy.get(0);
+            String nick = names.nick(winner);
+            PlayerStats winnerStats = stats.book().get(winner);
+            Player winnerOnline = getServer().getPlayer(winner);
+            String real = winnerOnline != null ? winnerOnline.getName() : winnerStats != null ? winnerStats.name() : null;
+            if (nick != null) {
+                by = Ranks.DEFAULT.prefix() + Ranks.DEFAULT.nameColour() + nick;
+            } else if (real != null) {
+                by = names.display(winner, real);
+            }
+        }
+        getServer().broadcastMessage(WinStreaks.endedBy(who, streak, mode.name(), by));
     }
 
     /** A player's Network XP changed: their rank in the chat, their XP bar in the lobby, the sidebars. */

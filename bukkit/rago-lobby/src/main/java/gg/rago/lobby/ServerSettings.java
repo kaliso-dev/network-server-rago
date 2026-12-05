@@ -90,11 +90,13 @@ final class ServerSettings {
     private final Season season;
     private final WeeklyRewards.Settings weekly;
     private final Titles titles;
+    private final WinStreaks streaks;
 
     private ServerSettings(Ranks ranks, Map<String, NameStyle> styles, EloLadder elo, Points points, Map<String, Cosmetic> cosmetics, long chatCooldownMillis,
             boolean blockRepeats, List<String> tabHeader, List<String> tabFooter, List<String> motd, int announceMinutes,
             List<String> announcements, Map<String, List<String>> links, LevelRewards levelRewards, Quests quests,
-            DailyRewards dailyRewards, GettingStarted gettingStarted, StarterPack starterPack, Season season, WeeklyRewards.Settings weekly, Titles titles) {
+            DailyRewards dailyRewards, GettingStarted gettingStarted, StarterPack starterPack, Season season, WeeklyRewards.Settings weekly, Titles titles,
+            WinStreaks streaks) {
         this.ranks = ranks;
         this.styles = Collections.unmodifiableMap(styles);
         this.elo = elo;
@@ -116,6 +118,7 @@ final class ServerSettings {
         this.season = season;
         this.weekly = weekly;
         this.titles = titles;
+        this.streaks = streaks;
     }
 
     static ServerSettings load(ConfigurationSection config) {
@@ -188,8 +191,12 @@ final class ServerSettings {
             throw new IllegalArgumentException("titres: a section (paliers, familles, actif)");
         }
         Titles titles = readTitles(config.getConfigurationSection("titres"));
+        if (config.isSet("series") && !config.isConfigurationSection("series")) {
+            throw new IllegalArgumentException("series: a section (annonces, fin-annoncee)");
+        }
+        WinStreaks streaks = WinStreaks.read(config.getConfigurationSection("series"));
         return new ServerSettings(ranks, styles, elo, points, cosmetics, cooldown * 1000L, repeats, header, footer, motd,
-                minutes, announcements, links, rewards, quests, daily, gettingStarted, pack, season, weekly, titles);
+                minutes, announcements, links, rewards, quests, daily, gettingStarted, pack, season, weekly, titles, streaks);
     }
 
     /**
@@ -883,6 +890,11 @@ final class ServerSettings {
     /** The titles of the modes. */
     Titles titles() {
         return titles;
+    }
+
+    /** The win streaks told live: the steps and the ends the whole server hears of (series:). */
+    WinStreaks streaks() {
+        return streaks;
     }
 
     Season season() {
