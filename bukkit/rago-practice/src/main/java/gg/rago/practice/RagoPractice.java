@@ -405,6 +405,27 @@ public final class RagoPractice extends JavaPlugin {
         alsoSize(blockFight2v2, "block-fight-rotation-2v2");
         // Juggernaut (Abel, 29/11: « Code Juggernaut a la toute fin »), by the host of the 2v2 too
         alsoSize(blockFight2v2, "juggernaut");
+        // Battle Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row, so
+        // that the others keep their zones; its 2v2 by the same host, in its zones
+        BattleRush.Settings battleRush = battleRush(config);
+        PracticeHost battleRushHost = register("battle-rush-1v1", (h, m, a, t) -> new BattleRush(h, m, a, t, battleRush),
+                slots, spacing, false);
+        alsoSize(battleRushHost, "battle-rush-2v2");
+    }
+
+    /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
+    private BattleRush.Settings battleRush(FileConfiguration config) {
+        BattleRush.Settings defaults = BattleRush.DEFAULTS;
+        int points = config.getInt("battle-rush.points-pour-gagner", defaults.points);
+        int first = config.getInt("battle-rush.blocs-secondes", defaults.firstSeconds);
+        int less = config.getInt("battle-rush.blocs-moins-par-point", defaults.lessPerPoint);
+        int least = config.getInt("battle-rush.blocs-minimum", defaults.leastSeconds);
+        String problem = BattleRush.Settings.check(points, first, less, least);
+        if (problem != null) {
+            getLogger().warning("battle-rush in config.yml: " + problem + ". Battle Rush+ plays with its default settings.");
+            return defaults;
+        }
+        return new BattleRush.Settings(points, first, less, least);
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */

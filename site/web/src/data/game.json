@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 37,
+      "modes": 39,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 13,
+      "modes": 14,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -212,7 +212,8 @@
         "handicap-bed-fight-2v2",
         "eco-rounds-2v2",
         "rising-void-2v2",
-        "emerald-rush-2v2"
+        "emerald-rush-2v2",
+        "battle-rush-2v2"
       ]
     },
     {
@@ -327,6 +328,15 @@
         "emerald-rush-1v1",
         "emerald-rush-2v2",
         "emerald-rush-3v3"
+      ]
+    },
+    {
+      "id": "battle-rush",
+      "name": "Battle Rush+",
+      "description": "Bridge across the void and step on their goal. Hits only push; the goal moves and your blocks go sooner each point.",
+      "modes": [
+        "battle-rush-1v1",
+        "battle-rush-2v2"
       ]
     },
     {
@@ -1069,6 +1079,40 @@
       "description": "Emerald Rush+, three against three: rotate, defend, rush.",
       "plugins": [
         "bedwars"
+      ]
+    },
+    {
+      "id": "battle-rush-1v1",
+      "name": "Battle Rush+ 1v1",
+      "colour": "#55FF55",
+      "icon": "BEACON",
+      "category": "duels",
+      "group": "battle-rush",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bridge across, knock them off, step on their goal: a point. Hits only push. Your blocks go sooner each point. First to 5.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "battle-rush-2v2",
+      "name": "Battle Rush+ 2v2",
+      "colour": "#55FF55",
+      "icon": "BEACON",
+      "category": "duels",
+      "group": "battle-rush",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Battle Rush+, two against two: one rushes, one guards the goal.",
+      "plugins": [
+        "practice"
       ]
     },
     {

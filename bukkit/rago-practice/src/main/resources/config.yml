@@ -522,3 +522,20 @@ bridge-chrono-rbw:
       zone: [-90, 55, -90, 90, 95, 90]
       departs: [[-14, 65, -73, 0]]
       hauteur-max: 87
+
+# Battle Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): the Battle Rush of
+# Minemen, Rago's way, in 1v1 and 2v2 (battle-rush-1v1 and battle-rush-2v2 in the lobby). Two islands
+# across the void, each with its goal at the back, a pad of glass of its colour: a player on the
+# goal of the other side scores a point. Hits do no damage, only their knockback; a fall into the
+# void takes the player back to their island at once (the kill goes to the last one who hit them).
+# Wool of the side's colour that never runs out, and shears; each block placed goes after
+# blocs-secondes (3 to 30), cracking more and more, blocs-moins-par-point less at each point scored
+# (0 to 5), never under blocs-minimum (1 to blocs-secondes). The goals move at each point, the same
+# way for both sides: straight across, then the islands apart (a diagonal bridge), then the goals up
+# on a pillar (a bridge that climbs), and again. The first to points-pour-gagner (1 to 10) wins.
+# Starting values (choix de Claude), to set with Abel.
+battle-rush:
+  points-pour-gagner: 5
+  blocs-secondes: 10
+  blocs-moins-par-point: 1
+  blocs-minimum: 4

@@ -113,7 +113,7 @@ categories:
       - "fight, bow. /duel a player to"
       - "challenge them."
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush]
+      fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush, battle-rush]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -180,7 +180,8 @@ categories:
       - "Bed fight, Top Bridge, Block"
       - "placement..."
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
-      first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2]
+      first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2,
+      battle-rush-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -310,6 +311,15 @@ groupes:
       - "Bring emeralds back for lives;"
       - "lives pay the shop. Defend"
       - "your emerald block."
+  # Battle Rush+ (the analysis of 5/12): a beacon, the goal to reach
+  battle-rush:
+    nom: "&aBattle Rush+"
+    icone: BEACON
+    description:
+      - "Bridge across the void and"
+      - "step on their goal. Hits only"
+      - "push; the goal moves and your"
+      - "blocks go sooner each point."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2044,6 +2054,35 @@ modes:
     description:
       - "Emerald Rush+, three against"
       - "three: rotate, defend, rush."
+  # Battle Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): the Battle Rush of
+  # Minemen, Rago's way (battle-rush: in config.yml of rago-practice): step on the goal of the other
+  # side to score; the goals move and the blocks go sooner at each point.
+  battle-rush-1v1:
+    nom: "&aBattle Rush+ 1v1"
+    categorie: duels
+    groupe: battle-rush
+    icone: BEACON
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit: [WOOD_SWORD, SHEARS, "WOOL 64"]
+    description:
+      - "Bridge across, knock them off,"
+      - "step on their goal: a point."
+      - "Hits only push. Your blocks go"
+      - "sooner each point. First to 5."
+  battle-rush-2v2:
+    nom: "&aBattle Rush+ 2v2"
+    categorie: duels
+    groupe: battle-rush
+    icone: BEACON
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: battle-rush-1v1
+    description:
+      - "Battle Rush+, two against two:"
+      - "one rushes, one guards the goal."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels
