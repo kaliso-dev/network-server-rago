@@ -85,7 +85,7 @@ categories:
       - "bridging, extend, bow, aim: one"
       - "skill at a time."
     ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-extend, block-edit, ladder-practice,
-      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice, fireball-lab]
+      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice, fireball-lab, course-maker]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -3529,6 +3529,23 @@ modes:
       - "broken bridge, up onto an"
       - "island. Land on the gold block:"
       - "up to 100 points a jump."
+  # Course Maker (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; after the Technique
+  # Maker of Voxyl), played by RagoPractice: the players build bridge and clutch courses, the others
+  # play them and vote, and the most liked go into the rotation of the week (courses.yml of
+  # rago-practice; /course). Last in the Practice, as each new mode.
+  course-maker:
+    nom: "&bCourse Maker"
+    categorie: entrainement
+    icone: BOOK
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Build your own bridge or"
+      - "clutch course, play the"
+      - "others' and vote: the most"
+      - "liked go into the rotation"
+      - "of the week."
   # The events a PREMIUM player hosts with /host (RagoPractice): hidden from the selector, the
   # players come in with /join while the server is told about it.
   event-sumo:

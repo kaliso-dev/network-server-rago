@@ -39,7 +39,14 @@ commands:
   matchinv:
     description: "What a player had at the end of a duel: the [View] of its recap."
     usage: /matchinv <code>
+  course:
+    description: "Course Maker: the courses of the players; name your course, play one, vote, remove one of yours."
+    usage: /course [name <name>|play <number>|vote <number> like|dislike|remove <number>]
+    aliases: [courses, coursemaker]
 permissions:
   rago.perk.host:
     description: Host events with /host (the PREMIUM rank of the lobby gives it).
+    default: op
+  rago.course.manage:
+    description: Remove any course of Course Maker (/course remove).
     default: op

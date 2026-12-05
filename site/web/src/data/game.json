@@ -42,7 +42,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 17,
+      "modes": 18,
       "also": []
     },
     {
@@ -2613,6 +2613,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Fireball and TNT jumps on the real Bed Wars maps: over a broken bridge, up onto an island. Land on the gold block: up to 100 points a jump.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "course-maker",
+      "name": "Course Maker",
+      "colour": "#55FFFF",
+      "icon": "BOOK",
+      "category": "entrainement",
+      "group": null,
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Build your own bridge or clutch course, play the others' and vote: the most liked go into the rotation of the week.",
       "plugins": [
         "practice"
       ]
