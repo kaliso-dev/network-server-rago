@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-05
+maj: 2026-12-06
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -53,6 +53,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `aim-trainer` | Aim trainer | solo / ouvert | RagoPractice | Aim training, solo, moving targets. XP for each second on the target, and a top of the best. |
 | `bow-practice` | Hypixel Bow Practice | solo / ouvert | RagoPractice | A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes. |
 | `fireball-lab` | Fireball Lab | solo, sur une copie d'un côté des maps Bed Wars (PR #106) | RagoPractice | Fireball and TNT jumps on the real Bed Wars maps: over a broken bridge, up onto an island. Land on the gold block: up to 100 points a jump. |
+| `course-maker` | Course Maker | solo, sur une arène vide du plugin (PR #111) | RagoPractice | Build your own bridge or clutch course, play the others' and vote: the most liked go into the rotation of the week. |
 
 ## Bedwars Modes (`ranked`)
 

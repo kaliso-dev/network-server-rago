@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [commandes, permissions]
-maj: 2026-12-05
+maj: 2026-12-06
 ---
 # Commandes et permissions
 
@@ -40,7 +40,7 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 | `/owner reach|scaffold|off` | [[Outils Owner]] | compte Owner |
 
 ## RagoPractice
-`/challenge` (`/defi`, `/dc` : défi du jour), `/aimtop`, `/speed` (Boxing : couper ou rendre la Speed), `/center` (`/centre` : Arena Free), `/records [joueur]` (`/pb`), `/host [sumo|brackets|lms]` (`rago.perk.host`), `/event [leave|cancel]`, `/join`, `/matchinv <code>` (inventaire de fin d'un duel).
+`/challenge` (`/defi`, `/dc` : défi du jour), `/aimtop`, `/speed` (Boxing : couper ou rendre la Speed), `/center` (`/centre` : Arena Free), `/records [joueur]` (`/pb`), `/host [sumo|brackets|lms]` (`rago.perk.host`), `/event [leave|cancel]`, `/join`, `/matchinv <code>` (inventaire de fin d'un duel), `/course` (`/courses`, `/coursemaker` : Course Maker, le menu des parcours ; `name <nom>` nomme son parcours, `play <numéro>` en joue un, `vote <numéro> like|dislike`, `remove <numéro>` enlève un de ses parcours, ou n'importe lequel avec `rago.course.manage`, op par défaut ; une confirmation d'abord ; [[Entraînements]]).
 
 Attention : `/speed` existe deux fois, dans RagoPractice et comme alias de `/vitesse` de RagoBuildTools ; sur le serveur de test, c'est l'ordre de chargement de Bukkit qui décide (À VÉRIFIER en jeu, `/ragopractice:speed` et `/ragobuildtools:vitesse` lèvent le doute).
 
