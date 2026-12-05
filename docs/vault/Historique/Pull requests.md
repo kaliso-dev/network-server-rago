@@ -1,11 +1,11 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-11-29
+maj: 2026-12-05
 ---
 # Pull requests
 
-Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 28/11/2026. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
+Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
 
 ## Ouvertes
 | PR | Titre | Branche | Note |
@@ -14,6 +14,28 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 28/11/2026. État a
 | #53 | Vault : réponses d'Abel du 26/11, PR #48 et #10 fermées, accord d'Abel | `claude/vault-abel-26-11` | ouverte le 26/11 ; `docs/vault/` et `CLAUDE.md` seulement ; la fusion attend Abel ou Sofiene |
 | #68 | Bed Wars: tell the Rago Practice mods when an enemy buys obsidian | `claude/practice-mods-obby-alert` | ouverte le 29/11, base `claude/project-thread-wi9w0x` ; alerte d'achat d'obsidienne pour les mods de test d'Abel (canal `rago:practice`, permission `rago.practice.mods`) ; CI 14/14 verte sur `f2f8fd4` ; installée sur le serveur de test le 29/11 à 1h41 ; la fusion attend Abel ou Sofiene |
 | #59 | Vault : PR #54 à #57, installation du 28/11, Block Method | `claude/vault-28-11` | ouverte le 28/11, base `claude/vault-abel-26-11` : à fusionner après la #53 ; `docs/vault/` seulement |
+| #70 | Vault : PR #68 (alerte d'achat d'obsidienne des mods de test d'Abel), installée à 1h41 | `claude/vault-29-11-obby-alert` | vault (la PR #68), base `claude/vault-28-11` ; ouverte le 29/11 |
+| #81 | Vault: lobby decor v9 installed on the test server | `claude/vault-lobby-v3-29-11` | vault (décor du lobby, serveur de test des 1 et 2/12), base `main` ; ouverte le 29/11 |
+| #85 | Vault: research on popular modes and 12 new mode ideas (1/12) | `claude/vault-modes-1-12` | vault du 1/12 au 5/12, base `main` ; **contient depuis le 5/12 les PR de vault #53, #59, #70 et #81** ; ouverte le 1/12 |
+| #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 |
+| #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 |
+| #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 |
+| #86 | Swap Bed Fight: one player of each team on the map, swapping every 20 s | `claude/swap-bed-fight` | pile du 1/12 au 5/12, base `claude/clutch-top-fight-red-wool` ; ouverte le 2/12 |
+| #87 | Add Bed Fight Handicap (Abel, 2/12) | `claude/handicap-bed-fight` | pile du 1/12 au 5/12, base `claude/swap-bed-fight` ; ouverte le 2/12 |
+| #88 | Add Eco Rounds (Abel, 2/12) | `claude/eco-rounds` | pile du 1/12 au 5/12, base `claude/handicap-bed-fight` ; ouverte le 2/12 |
+| #89 | Add Rising Void (Abel, 2/12) | `claude/rising-void` | pile du 1/12 au 5/12, base `claude/eco-rounds` ; ouverte le 2/12 |
+| #90 | Add Emerald Rush+ (Abel, 2/12) | `claude/emerald-rush` | pile du 1/12 au 5/12, base `claude/rising-void` ; ouverte le 2/12 |
+| #91 | Add Rush Defense (Abel, 2/12) | `claude/rush-defense` | pile du 1/12 au 5/12, base `claude/emerald-rush` ; ouverte le 2/12 |
+| #92 | Swap Bed Fight in 1v3 only (Abel, 2/12) | `claude/swap-1v3-only` | pile du 1/12 au 5/12, base `claude/rush-defense` ; ouverte le 2/12 |
+| #93 | Lobby: the links wall (Rago Optimizer, Rago Client, Rago Practice) | `claude/links-wall` | pile du 1/12 au 5/12, base `claude/swap-1v3-only` ; ouverte le 2/12 |
+| #94 | Lobby: stats menu, categories centred with a row of space at the end | `claude/stats-menu-rows` | pile du 1/12 au 5/12, base `claude/links-wall` ; ouverte le 3/12 |
+| #95 | Lobby: Rago Shop, a row of space under the points | `claude/shop-menu-rows` | pile du 1/12 au 5/12, base `claude/stats-menu-rows` ; ouverte le 3/12 |
+| #96 | Lobby: Titles menu, a row of space under the name tag | `claude/titles-menu-row` | pile du 1/12 au 5/12, base `claude/shop-menu-rows` ; ouverte le 3/12 |
+| #97 | Lobby: Settings menu, a row of space above Go back | `claude/settings-menu-row` | pile du 1/12 au 5/12, base `claude/titles-menu-row` ; ouverte le 3/12 |
+| #98 | Lobby: Ranked Bedwars 1v1/2v2 and 3v3/4v4 share their ELO | `claude/rbw-shared-elo` | pile du 1/12 au 5/12, base `claude/settings-menu-row` ; ouverte le 3/12 |
+| #99 | Lobby: recolour, a clean base as on Hypixel with red for the touch of Rago | `claude/recolor` | pile du 1/12 au 5/12, base `claude/rbw-shared-elo` ; ouverte le 4/12 |
+| #100 | Timed bridge on Bed Fight and Archway, alone; menus: most played first | `claude/timed-bridge-maps` | pile du 1/12 au 5/12, base `claude/recolor` ; ouverte le 4/12 |
+| #101 | Never lost: /help, /rejoin in Bed Wars, queue line, idle queues, /report alone | `claude/ux-not-lost` | pile du 1/12 au 5/12, base `claude/timed-bridge-maps` ; ouverte le 5/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |
@@ -41,6 +63,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 28/11/2026. État a
 | #77 | 29/11, 15h45 (`dde8a64`) | Menus, second round: compass top row one slot apart, kit editor spaced, no Fun Practice in Double | `claude/menus-abel-2` | Abel, 29/11, après la PR #76 : « Dans la bousolle les mod tout en haut (RANKED PARTY 3 PLAYER etc) ne les centre pas, ecarte les remet les comme avant. C'est tout » ; « Dans kit editor (image 1) c'est trop sérré et pas assez espacé rajoute une ligne de vide entre les item du centre et les item du bas » ; « Enleve tout les mod Fun Practice du Mod doubles (Fun practice est une categorie a par du server) » ; ligne du haut de la boussole de nouveau une case entre chaque, première page de l'éditeur de kit en 4 lignes, Double sans les modes de Fun Practice (9 modes) ; CI 14/14 sur `311bc90` |
 | #78 | 29/11, 16h07 (`e6d3d2d`) | The Shop NPC opens the Rago Shop, as the emerald does | `claude/shop-npc-opens-shop` | Abel, 29/11 : « Le PNJ shop doit afficher le Menu Shop comme dans L'emerald. Car la il affiche le menu starter pack c'est pas bon » ; un clic sur le PNJ Shop ouvre la **Rago Shop** (`/shop`, l'émeraude de la barre), plus le menu « Rago Store » du Starter Pack (toujours par le coffre de la Rago Shop et `/pack`) ; CI 14/14 sur `f80a660` |
 | #79 | 29/11, 16h23 (`37913e4`) | My profile: an empty row above the titles and the daily reward | `claude/profile-menu-spaced` | Abel, 29/11, sur « My profile » (la tête de la barre) : « Tu penses que c'est possible de rajouter une ligne de vide entre la deuxieme ligne d'item et la derniere [...] Car je trouve que c'est trop serré et pas assez espacé et surtut qu'il faut séparé Tiitle / daily reward des autres items » ; le menu a **6 lignes** (5 avant) : la tête, une ligne vide, deux lignes de quatre, **une ligne vide**, puis Titles et Daily reward (cases 48 et 50) ; CI 14/14 sur `154485d` |
+| #80 | 29/11, 19h20 (`5105aaa`) | RagoBot: walks apart from its look, its own way round blocks, reach 3 at most, a real ping | `claude/ragobot-realistic` | RagoBot « le plus realiste possible » (Abel) : avance sans regarder où il va, son propre chemin autour des blocs, portée 3 au plus, vrai ping dans le Tab ; installée à 19h59 avec le lobby v2 ([[RagoBot]]) |
 
 ## Fermées sans fusion
 **#48** « Events: red dye to leave or cancel, clearer announcement every 20 s » (`claude/project-thread-5mjx75`, ouverte le 21/11) : fermée le 26/11, dépassée par #47 qui fait la même chose sur le code récent · **#10** « CI : vérifier aussi le serveur sous Java 25 » (`claude/ci-java-25`, ouverte le 11/11) : fermée le 26/11, pas utile pour l'instant, à refaire si la production tourne sous Java 25 · #3, #5, #6, #7 (leur contenu est arrivé dans `main` par la ligne principale, fusions directes du 11/11 : « Merge /kb sparring », « Merge the KB recorder mod and kb-analyzer », « Merge the measured hypixel-approx-v1 profile ») ; **#8** : ping simulé (abandonné, [[Knockback et combat]]).

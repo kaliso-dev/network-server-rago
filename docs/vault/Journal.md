@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [journal]
-maj: 2026-12-04
+maj: 2026-12-05
 ---
 # Journal
 
@@ -9,6 +9,11 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 5/12 | Vault rassemblé dans la **PR #85** : les PR de vault #53, #59, #70 et #81 fusionnées dans `claude/vault-modes-1-12` ; heure d'installation de la PR #67 corrigée (1h37 le 29/11, d'après son dossier de sauvegarde) ; **PR #68** (alerte d'obsidienne) : pas dans la pile, plus sur le serveur depuis le 29/11 à 9h54 | [[Branches et PR]], [[Questions ouvertes]] |
+| 5/12 | **PR #101 installée à 12h41**, serveur éteint (sauvegarde `sauvegarde-avant-ux-2026-12-05`, jars rago-lobby et rago-bedwars, `annonces:` de RagoLobby par script, `retour-secondes: 180` ajouté au `config.yml` de RagoBedwars) ; serveur **laissé éteint** | [[Serveur de test]] |
+| 5/12 | **PR #101** « jamais perdu » (`claude/ux-not-lost`, sur la #100) : /help, `/rejoin` en Bed Wars, ligne au-dessus de la barre, sortie de la file après 5 min sans bouger, /report, 15 astuces ; `c81e217` (test du lobby en échec : un robot attendait « left the game »), `ac2ee57` (le message du ban classé ne venait pas), `01f9883` (5 min sans file classée si pas revenu à temps, aussi après une déconnexion) : **CI 14/14 verte** | [[Bed Wars]], [[Analyse face à Minemen et Hypixel]] |
+| 5/12 | Abel : « Code tout ce que tu m'as dis / Pour le /l en duel c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. » : tout le plan de l'analyse est à coder, une PR par sujet (UX : PR #101 ; rétention ; Ranked Bedwars ; un mode par PR) | [[Prochaines étapes]] |
+| 5/12 | Analyse complète du serveur face à Minemen et Hypixel envoyée à Abel (UX, rétention, conventions, modes à ajouter et à améliorer, surtout block placement, game sense et Ranked Bedwars) | [[Analyse face à Minemen et Hypixel]] |
 | 4/12 | Abel : « coupe le server » : **serveur de test arrêté à 19:54** (arrêt propre par `commandes.txt`, personne connecté), avec la PR #100 installée | [[Serveur de test]] |
 | 4/12 | Abel : « Deja supprime le mod Rush Defense pour l'instant », le Timed bridge depuis une base de Bed Fight et sur Archway (RBW) jusqu'à la limite de hauteur au-dessus du milieu « le plus rapide », « ca ne doit pas etre partager », les modes les plus joués d'abord et les nouveaux à la fin : **PR #100** (`33c197c`, puis `625a3fe` : données du site régénérées ; CI verte 14/14), **installée à 19:00** serveur éteint, personne connecté (sauvegarde `plugins/` dans `sauvegarde-avant-timed-bridge-2026-12-04`, config.yml de RagoLobby et RagoPractice complétés par script), serveur redémarré (prêt en 5,8 s ; BedFight et Archway copiés, aucune erreur nouvelle). Rendu en jeu **À VÉRIFIER** | [[Entraînements]], [[Boussole et menus]] |
 | 4/12 | Abel : « Lance le server je test, je t'envoie les map et mods apres » : **serveur de test redémarré à 17:48** (prêt à 17:49, aucune erreur au démarrage), avec la recolor (PR #99) | [[Serveur de test]] |

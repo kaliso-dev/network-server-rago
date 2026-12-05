@@ -1,13 +1,42 @@
 ---
 type: technique
 tags: [git, branches, pr]
-maj: 2026-11-29
+maj: 2026-12-05
 ---
 # Branches et PR
 
 Retour à [[Reprendre le développement]]. Liste complète : [[Pull requests]].
 
-## État au 28/11/2026 (CONFIRMÉ, git et GitHub)
+## État au 05/12/2026 (CONFIRMÉ, git et GitHub)
+- **`main`** : toujours `97d674f` (26/11, fusion de la PR #52) ; rien de fusionné depuis.
+- **PR #47 ouverte** : branche `claude/project-thread-wi9w0x`, tête `5105aaa` (fusion de la #80, 29/11 à 19h20), **240 commits d'avance** sur `main`, 7 de retard ; PR #54 à #58, #60 à #67, #69 et #71 à #80 fusionnées dedans du 27 au 29/11.
+- **La pile du 1/12 au 5/12** : 19 PR ouvertes, chacune basée sur la branche de la précédente, la #82 sur celle de la #47 ; tête : **PR #101** (`claude/ux-not-lost`, `01f9883`, CI 14/14 verte), 38 commits au-dessus de la tête de la #47 ; de `main` à `01f9883` : 475 fichiers, +62 094 / −5 936 lignes. Le jeu installé sur le serveur de test est la tête de la pile. Rien n'est fusionné sans la demande d'Abel ou de Sofiene ([[Règles de travail]]).
+- **PR #68** (`claude/practice-mods-obby-alert`) : ouverte, base la branche de la #47, **pas dans la pile** ; installée le 29/11 à 1h41, remplacée sur le serveur à 9h54 (jar de `f79dbc1`) ; absente de `01f9883` ([[Questions ouvertes]]).
+- **PR du vault** : la **#85** (`claude/vault-modes-1-12`, vers `main`) contient depuis le 5/12 les quatre autres (#53, #59, #70 et #81, fusionnées dedans) : **fusionner la #85 seule suffit** ; les autres pourront être fermées (choix d'Abel ou de Sofiene).
+
+| PR | Titre (GitHub) | Branche | Ouverte le |
+|---|---|---|---|
+| #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | 1/12 |
+| #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | 1/12 |
+| #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | 1/12 |
+| #86 | Swap Bed Fight: one player of each team on the map, swapping every 20 s | `claude/swap-bed-fight` | 2/12 |
+| #87 | Add Bed Fight Handicap (Abel, 2/12) | `claude/handicap-bed-fight` | 2/12 |
+| #88 | Add Eco Rounds (Abel, 2/12) | `claude/eco-rounds` | 2/12 |
+| #89 | Add Rising Void (Abel, 2/12) | `claude/rising-void` | 2/12 |
+| #90 | Add Emerald Rush+ (Abel, 2/12) | `claude/emerald-rush` | 2/12 |
+| #91 | Add Rush Defense (Abel, 2/12) | `claude/rush-defense` | 2/12 |
+| #92 | Swap Bed Fight in 1v3 only (Abel, 2/12) | `claude/swap-1v3-only` | 2/12 |
+| #93 | Lobby: the links wall (Rago Optimizer, Rago Client, Rago Practice) | `claude/links-wall` | 2/12 |
+| #94 | Lobby: stats menu, categories centred with a row of space at the end | `claude/stats-menu-rows` | 3/12 |
+| #95 | Lobby: Rago Shop, a row of space under the points | `claude/shop-menu-rows` | 3/12 |
+| #96 | Lobby: Titles menu, a row of space under the name tag | `claude/titles-menu-row` | 3/12 |
+| #97 | Lobby: Settings menu, a row of space above Go back | `claude/settings-menu-row` | 3/12 |
+| #98 | Lobby: Ranked Bedwars 1v1/2v2 and 3v3/4v4 share their ELO | `claude/rbw-shared-elo` | 3/12 |
+| #99 | Lobby: recolour, a clean base as on Hypixel with red for the touch of Rago | `claude/recolor` | 4/12 |
+| #100 | Timed bridge on Bed Fight and Archway, alone; menus: most played first | `claude/timed-bridge-maps` | 4/12 |
+| #101 | Never lost: /help, /rejoin in Bed Wars, queue line, idle queues, /report alone | `claude/ux-not-lost` | 5/12 |
+
+## État au 29/11/2026 (gardé pour l'historique)
 - **`main`** : `97d674f`, 26/11 12:24 (heure de Paris), fusion de la PR #52. Le **code du jeu** n'a pas bougé depuis le 14/11 (PR #46) ; depuis, `main` a reçu seulement ce vault et `CLAUDE.md` (PR #49, 25/11) et le hook Rago Hub dans `.claude/` (PR #50, #51, #52, 26/11).
 - **PR #47 ouverte** : branche `claude/project-thread-wi9w0x`, **237 commits**, dernier commit `37913e4` le 29/11 à 16h23 (fusion de la PR #79, My profile), sans conflit avec `main` (7 commits de retard, sans fichier en commun). **CI 14/14 verte** sur `03beb92` et sur la tête de chacune des PR #54 à #58 ; sur `d050af8`, sur la tête de la #61 (`f9d77be`) sur celle de la #62 (`c8a8030`), de la #63 (`1107c0b`) de la #64 (`d2287f2`) de la #65 (`1d1e2ea`), de la #66 (`7490b07`), de la #67 (`e835e4f`) de la #69 (`0500b89`) et de la #71 (`40be116`), de la #72 (`6bd69d0`), de la #73 (`dcc2ebd`), de la #74 (`151fe2a`), de la #75 (`f479ae9`) de la #76 (`c09320f`), de la #77 (`311bc90`), de la #78 (`f80a660`) et de la #79 (`154485d`) aussi (vertes, 28-29/11). **C'est là qu'est tout le travail sur le jeu depuis le 14/11** (le plan de sortie publique du 21/11 : Fun Practice, CTF, RagoBot, Outils Owner, Bedwars Normal, Daily Chest, Ranked, duels entre parties… ; le 27-28/11 : liste d'Abel du 27/11, 2012 Bedwars, Block Edit en barrière, Hypixel Bow Practice, niveau RBW du Block in, Block Pattern Practice, Block Method 1v1) et `docs/suivi-sortie-publique.md`. Le serveur de test tourne cette branche (`7fb3fbe`, 28/11). **Cette branche n'a ni le vault, ni `CLAUDE.md`, ni `.claude/`.**
 - **Petites PR fusionnées dans la branche de la #47** (base `claude/project-thread-wi9w0x`, pas `main`) : **#54** (`claude/menus-lobby-2012-bedwars`, liste d'Abel du 27/11 et 2012 Bedwars), fusionnée le 27/11 à 21h33 (`1bf902d`) ; **#55** (`claude/block-edit-barrier`), **#56** (`claude/hypixel-bow-practice`), **#57** (`claude/block-in-rbw`), fusionnées le 28/11 vers 10h32 dans cet ordre (`fefff6e`, `843c0d6`, `03beb92`). CI 14/14 sur chacune ([[Pull requests]]).
