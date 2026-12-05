@@ -108,6 +108,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private HeadLines headLines;
     private ProfileMenu profileMenu;
     private TitlesMenu titlesMenu;
+    /** The achievements of the players (/achievements). */
+    private PlayerAchievements achievements;
     private Social social;
     private CosmeticEffects cosmetics;
     private Punishments punishments;
@@ -342,6 +344,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         titlesMenu = new TitlesMenu(settings, profiles);
         titlesMenu.setBack((p, right) -> profileMenu.open(p));
         profileMenu.setTitles(titlesMenu);
+        achievements = new PlayerAchievements(stats, id -> {
+            GameMode mode = settings.catalog().get(id);
+            return mode != null && mode.ranked();
+        });
+        achievements.setBack((p, right) -> profileMenu.open(p));
+        profileMenu.setAchievements(achievements);
         statsMenu.setTitles(server.titles());
         store = new StoreMenu(profiles, stats.book(), shop, styleMenu, boosters);
         shop.setStore(store::open);
@@ -445,6 +453,13 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             npcs.update();
             if (seconds % 20 == 0) {
                 checkWeek();
+            }
+            if (seconds % PlayerAchievements.CHECK_SECONDS == 0) {
+                for (Player player : getServer().getOnlinePlayers()) {
+                    if (!RagoBots.isBot(player)) {
+                        achievements.check(player);
+                    }
+                }
             }
         }, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, fakes::tick, 10L, 10L);
@@ -2280,6 +2295,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     ProfileMenu profileMenu() {
         return profileMenu;
+    }
+
+    PlayerAchievements achievements() {
+        return achievements;
     }
 
     TitlesMenu titlesMenu() {

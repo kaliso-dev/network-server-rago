@@ -84,6 +84,13 @@ final class ProfileMenu {
         this.levels = levels;
     }
 
+    /** The achievements, between the titles and the daily reward; null: not there. */
+    private PlayerAchievements achievements;
+
+    void setAchievements(PlayerAchievements achievements) {
+        this.achievements = achievements;
+    }
+
     void setTitles(TitlesMenu titles) {
         this.titles = titles;
     }
@@ -150,6 +157,8 @@ final class ProfileMenu {
     static final int ROWS = 6;
     static final int TITLES_SLOT = 48;
     static final int DAILY_SLOT = 50;
+    /** Between the titles and the daily reward. */
+    static final int ACHIEVEMENTS_SLOT = 49;
 
     void open(Player player) {
         PlayerStats profile = profiles.of(player);
@@ -197,6 +206,13 @@ final class ProfileMenu {
                     "A title for each mode, earned", "with wins: Sumo Gold III...", "", "Yours: " + (worn == null
                             ? ChatColor.DARK_GRAY + "none yet" : worn.text()), "",
                     Brand.ACCENT + "Click to see them")), (p, right) -> titles.open(p));
+        }
+        if (achievements != null) {
+            menu.set(ACHIEVEMENTS_SLOT, ClickMenu.item(Material.DIAMOND, 0, ChatColor.YELLOW + "Achievements", listOf(
+                    "Wins, kills, streaks, levels...", "five tiers each, worth", "achievement points and Rago", "Points.", "",
+                    "Yours: " + ChatColor.YELLOW + Achievements.points(profile.achievements()) + ChatColor.GRAY + "/"
+                            + Achievements.maxPoints() + " points", "",
+                    Brand.ACCENT + "Click to see them")), (p, right) -> achievements.open(p));
         }
         boolean ready = profiles.dailyReady(player.getUniqueId());
         menu.set(DAILY_SLOT, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",

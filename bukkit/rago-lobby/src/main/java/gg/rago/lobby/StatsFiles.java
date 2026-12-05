@@ -90,6 +90,12 @@ final class StatsFiles {
         if (!stats.recentModes().isEmpty()) {
             yaml.set("profil.recents", new ArrayList<>(stats.recentModes()));
         }
+        if (!stats.achievementsSince().isEmpty()) {
+            yaml.set("profil.succes-depuis", stats.achievementsSince());
+        }
+        for (Map.Entry<String, Integer> achievement : stats.achievements().entrySet()) {
+            yaml.set("profil.succes." + achievement.getKey(), achievement.getValue());
+        }
         yaml.set("profil.reglages.heure", stats.timeOfDay().id());
         yaml.set("profil.reglages.vol", stats.lobbyFly());
         yaml.set("profil.gadget", stats.gadget());
@@ -331,6 +337,13 @@ final class StatsFiles {
         stats.setMaxPing(yaml.getInt("profil.reglages.ping-max", OpponentPing.ANY));
         stats.setAutoRematch(yaml.getBoolean("profil.reglages.revanche", false));
         stats.setRecentModes(yaml.getStringList("profil.recents"));
+        stats.setAchievementsSince(yaml.getString("profil.succes-depuis", ""));
+        ConfigurationSection achievements = yaml.getConfigurationSection("profil.succes");
+        if (achievements != null) {
+            for (String id : achievements.getKeys(false)) {
+                stats.setAchievement(id, achievements.getInt(id));
+            }
+        }
         stats.setTimeOfDay(PlayerStats.TimeOfDay.of(yaml.getString("profil.reglages.heure", "jour")));
         stats.setLobbyFly(yaml.getBoolean("profil.reglages.vol", false));
         stats.setGadget(yaml.getString("profil.gadget", null));

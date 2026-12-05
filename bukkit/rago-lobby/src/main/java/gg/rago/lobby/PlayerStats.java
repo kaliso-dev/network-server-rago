@@ -61,6 +61,10 @@ final class PlayerStats {
     private boolean autoRematch;
     /** The modes the player came back from last, the last first, each once: {@link #MAX_RECENT} at most. */
     private final List<String> recentModes = new ArrayList<>();
+    /** The tier reached of each achievement (by its id), from 1 to 5: kept by a reset of the stats. */
+    private final Map<String, Integer> achievements = new LinkedHashMap<>();
+    /** The day the achievements first looked at the player's stats ("" never): the tiers of before gave no Rago Points. */
+    private String achievementsSince = "";
     /** The time of day the player sees, in the lobby and in games (/settings). */
     private TimeOfDay timeOfDay = TimeOfDay.DAY;
     /** /fly on: the player flies in the lobby, back from a game or the next time they come. */
@@ -420,6 +424,37 @@ final class PlayerStats {
 
     boolean autoRematch() {
         return autoRematch;
+    }
+
+    /** The tier reached of this achievement: 0 for none. */
+    int achievement(String id) {
+        Integer tier = achievements.get(id);
+        return tier == null ? 0 : tier;
+    }
+
+    /** The tier reached of each achievement, by its id. */
+    Map<String, Integer> achievements() {
+        return Collections.unmodifiableMap(achievements);
+    }
+
+    /** The tier reached of an achievement: from 1 to 5 (0 forgets it). */
+    void setAchievement(String id, int tier) {
+        if (id == null || id.isEmpty()) {
+            return;
+        }
+        if (tier <= 0) {
+            achievements.remove(id);
+        } else {
+            achievements.put(id, Math.min(Achievements.TIERS, tier));
+        }
+    }
+
+    String achievementsSince() {
+        return achievementsSince;
+    }
+
+    void setAchievementsSince(String day) {
+        this.achievementsSince = day == null ? "" : day;
     }
 
     /** The recent modes kept, at most: more than the compass shows, for the modes closed since. */

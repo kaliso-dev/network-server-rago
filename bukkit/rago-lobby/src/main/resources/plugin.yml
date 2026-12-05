@@ -134,6 +134,10 @@ commands:
     description: The titles of the modes, earned with wins - wear one in the chat and above your name.
     usage: /titles, /titles <title|best|none>
     aliases: [titres]
+  achievements:
+    description: Your achievements - five tiers each, worth achievement points and Rago Points.
+    usage: /achievements
+    aliases: [achievement, ach, succes]
   spectate:
     description: "Watch a friend's game, unseen, flying through it (the staff and the content creators: any game)."
     usage: /spectate <player>
