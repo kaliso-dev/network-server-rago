@@ -100,6 +100,31 @@ final class StatsFiles {
         for (Map.Entry<String, Integer> achievement : stats.achievements().entrySet()) {
             yaml.set("profil.succes." + achievement.getKey(), achievement.getValue());
         }
+        // the ranked games of the last days, for the ELO given back after a ban for cheating
+        if (!stats.rankedGames().isEmpty()) {
+            List<Map<String, Object>> games = new ArrayList<>();
+            for (PlayerStats.RankedGame game : stats.rankedGames()) {
+                Map<String, Object> one = new LinkedHashMap<>();
+                one.put("quand", game.when);
+                one.put("mode", game.mode);
+                one.put("saison", game.season);
+                one.put("elo", game.change);
+                List<String> against = new ArrayList<>();
+                for (UUID opponent : game.opponents) {
+                    against.add(opponent.toString());
+                }
+                one.put("contre", against);
+                if (game.refunded) {
+                    one.put("rendu", true);
+                }
+                games.add(one);
+            }
+            yaml.set("profil.classees", games);
+        }
+        if (stats.refundToTell() > 0) {
+            yaml.set("profil.elo-rendu.elo", stats.refundToTell());
+            yaml.set("profil.elo-rendu.parties", stats.refundGamesToTell());
+        }
         yaml.set("profil.reglages.heure", stats.timeOfDay().id());
         yaml.set("profil.reglages.vol", stats.lobbyFly());
         yaml.set("profil.gadget", stats.gadget());
@@ -357,6 +382,13 @@ final class StatsFiles {
                 stats.setAchievement(id, achievements.getInt(id));
             }
         }
+        for (Map<?, ?> one : yaml.getMapList("profil.classees")) {
+            PlayerStats.RankedGame game = rankedGame(one);
+            if (game != null) {
+                stats.addRankedGame(game, Long.MIN_VALUE);
+            }
+        }
+        stats.addRefundToTell(yaml.getInt("profil.elo-rendu.elo"), yaml.getInt("profil.elo-rendu.parties"));
         stats.setTimeOfDay(PlayerStats.TimeOfDay.of(yaml.getString("profil.reglages.heure", "jour")));
         stats.setLobbyFly(yaml.getBoolean("profil.reglages.vol", false));
         stats.setGadget(yaml.getString("profil.gadget", null));
@@ -448,5 +480,30 @@ final class StatsFiles {
                     seasonPeaks));
         }
         return stats;
+    }
+
+    /** A ranked game of profil.classees, or null if it cannot be read (left out). */
+    static PlayerStats.RankedGame rankedGame(Map<?, ?> one) {
+        Object when = one.get("quand");
+        Object mode = one.get("mode");
+        Object season = one.get("saison");
+        Object change = one.get("elo");
+        if (!(when instanceof Number) || !(mode instanceof String) || ((String) mode).isEmpty() || !(season instanceof Number)
+                || !(change instanceof Number)) {
+            return null;
+        }
+        List<UUID> opponents = new ArrayList<>();
+        Object against = one.get("contre");
+        if (against instanceof Collection) {
+            for (Object id : (Collection<?>) against) {
+                try {
+                    opponents.add(UUID.fromString(String.valueOf(id)));
+                } catch (IllegalArgumentException e) {
+                    // an unreadable opponent is left out
+                }
+            }
+        }
+        return new PlayerStats.RankedGame(((Number) when).longValue(), (String) mode, ((Number) season).intValue(),
+                ((Number) change).intValue(), opponents, Boolean.TRUE.equals(one.get("rendu")));
     }
 }

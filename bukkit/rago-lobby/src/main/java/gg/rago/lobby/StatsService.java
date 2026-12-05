@@ -204,8 +204,8 @@ final class StatsService {
                 eloBefore.put(id, book.elo(id, mode.id()));
             }
         }
-        List<PlayerStats> changed = book.record(mode, winners, losers, StatsService::nameOf, System.currentTimeMillis(), mvps,
-                rated);
+        long now = System.currentTimeMillis();
+        List<PlayerStats> changed = book.record(mode, winners, losers, StatsService::nameOf, now, mvps, rated);
         if (!changed.isEmpty() && rated) {
             writer.write(new File(new File(folder, StatsFiles.TEAMS_FOLDER), mode.id() + ".yml"),
                     StatsFiles.teamsToYaml(mode.id(), book.teams(mode.id())));
@@ -220,6 +220,13 @@ final class StatsService {
             }
             played(stats, won ? server.points().win : server.points().loss, won ? "win" : "game played");
             Integer oldElo = eloBefore.get(stats.id());
+            if (oldElo != null) {
+                // kept some days: a ban for cheating of an opponent gives back the ELO of a loss
+                List<UUID> opponents = new ArrayList<>(won ? losers : winners);
+                opponents.removeAll(won ? winners : Collections.singleton(stats.id()));
+                stats.addRankedGame(new PlayerStats.RankedGame(now, mode.id(), server.season().number(),
+                        book.elo(stats.id(), mode.id()) - oldElo, opponents, false), server.refunds().oldest(now));
+            }
             if (player != null && oldElo != null) {
                 tellElo(player, oldElo, book.elo(stats.id(), mode.id()), mvps.contains(stats.id()));
             }
@@ -845,8 +852,46 @@ final class StatsService {
     }
 
     /**
+     * A player was banned: for a reason of cheating ({@link EloRefunds}), gives back to each player
+     * the ELO of the ranked games they lost against them in the last days of this season, told at
+     * once or at their next arrival. Returns the line for the staff, or null if nothing was given.
+     */
+    String banned(UUID banned, String name, String reason) {
+        EloRefunds refunds = server.refunds();
+        if (!refunds.forCheating(reason)) {
+            return null;
+        }
+        long now = System.currentTimeMillis();
+        int players = 0;
+        int total = 0;
+        for (EloRefunds.Due due : refunds.due(book.all(), banned, now, server.season().number())) {
+            int elo = 0;
+            int games = 0;
+            for (PlayerStats.RankedGame game : due.games) {
+                game.refunded = true;
+                if (book.giveBack(due.stats, game.mode, -game.change, now)) {
+                    elo -= game.change;
+                    games++;
+                }
+            }
+            if (elo > 0) {
+                Player online = Bukkit.getPlayer(due.stats.id());
+                if (online != null) {
+                    online.sendMessage(EloRefunds.told(elo, games));
+                } else {
+                    due.stats.addRefundToTell(elo, games);
+                }
+                players++;
+                total += elo;
+            }
+            save(due.stats);
+        }
+        return players == 0 ? null : EloRefunds.staffLine(players, total, name);
+    }
+
+    /**
      * The player joined: keeps their name and skin (for the podiums) up to date, gives the rewards
-     * of levels passed before.
+     * of levels passed before, tells the ELO given back while they were away.
      */
     void seen(Player player) {
         PlayerStats renamed = book.seen(player.getUniqueId(), player.getName());
@@ -860,6 +905,11 @@ final class StatsService {
             }
             changed |= claimRewards(stats);
             changed |= claimSeasons(stats);
+            if (stats.refundToTell() > 0) {
+                player.sendMessage(EloRefunds.told(stats.refundToTell(), stats.refundGamesToTell()));
+                stats.clearRefundToTell();
+                changed = true;
+            }
         }
         if (changed && stats != null) {
             save(stats);

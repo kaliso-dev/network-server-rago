@@ -295,6 +295,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         stats.setStreaks(this::streakHeard);
         social = new Social(this, stats, profiles);
         punishments = new Punishments(this, stats.book(), writer, this::write);
+        punishments.setBanListener(stats::banned);
         punishments.load();
         staff = new StaffTools(this, server, punishments);
         visibility.setVanish(staff::vanished);

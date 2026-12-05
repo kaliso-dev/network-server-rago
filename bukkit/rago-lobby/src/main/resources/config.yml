@@ -1372,6 +1372,17 @@ series:
   annonces: [10, 15, 20, 25, 30, 40, 50, 75, 100]
   fin-annoncee: 10
 
+# Ranked as the Ranked Bedwars communities play it (the analysis of 5/12, point 14):
+#   remboursement  a ban whose reason holds one of the words of "raisons" (any case; the reason of
+#                  the staff menu is "Cheating") gives back, to each player who lost a ranked game
+#                  against the banned player in the last "jours" days of this season, the ELO that
+#                  game took, told at once or at their next arrival. The loss stays in the stats,
+#                  and an unban takes nothing back. Every ranked mode. jours: 0 to 30 (0: never).
+classe:
+  remboursement:
+    jours: 7
+    raisons: [cheat, hack, triche]
+
 # The Hypixel import: players copy the quick buy of their Bed Wars shop and their hotbar manager
 # from Hypixel, in one click (the emerald in the kit editor book) or with /hypixel import <name>,
 # for the Bed Wars modes and Fast Shop. It asks the Hypixel API with the server's own key:
