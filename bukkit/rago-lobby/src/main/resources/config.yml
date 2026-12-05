@@ -311,10 +311,10 @@ groupes:
       - "Bring emeralds back for lives;"
       - "lives pay the shop. Defend"
       - "your emerald block."
-  # Battle Rush+ (the analysis of 5/12): a beacon, the goal to reach
+  # Battle Rush+ (the analysis of 5/12): a block of quartz, as its islands
   battle-rush:
     nom: "&aBattle Rush+"
-    icone: BEACON
+    icone: QUARTZ_BLOCK
     description:
       - "Bridge across the void and"
       - "step on their goal. Hits only"
@@ -2061,7 +2061,7 @@ modes:
     nom: "&aBattle Rush+ 1v1"
     categorie: duels
     groupe: battle-rush
-    icone: BEACON
+    icone: QUARTZ_BLOCK
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
@@ -2075,7 +2075,7 @@ modes:
     nom: "&aBattle Rush+ 2v2"
     categorie: duels
     groupe: battle-rush
-    icone: BEACON
+    icone: QUARTZ_BLOCK
     equipes: 2
     joueurs-par-equipe: 2
     classe: false

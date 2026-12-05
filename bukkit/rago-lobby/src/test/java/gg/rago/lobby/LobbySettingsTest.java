@@ -396,7 +396,7 @@ class LobbySettingsTest {
                 + " modes last)");
         assertEquals(Arrays.asList("battle-rush-1v1", "battle-rush-2v2"), displayIds(settings.modesOfGroup("battle-rush")),
                 "Battle Rush+ in 1v1 and 2v2");
-        assertEquals(Material.BEACON, settings.group("battle-rush").icon(), "a beacon: the goal");
+        assertEquals(Material.QUARTZ_BLOCK, settings.group("battle-rush").icon(), "quartz, as its islands");
         assertEquals("battle-rush-1v1", settings.kitMode("battle-rush-2v2"), "one kit for both sizes");
         // the order of Abel (4/12): the most played first, the modes of 27/11 and after last (ordre: of the category)
         assertEquals(Arrays.asList("top-bridge", "top-bed-fight", "bed-fight", "block-placement", "sumo", "boxing", "red-rover",
