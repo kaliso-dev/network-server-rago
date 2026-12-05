@@ -142,6 +142,15 @@ final class StatsDisplays {
         this.names = names;
     }
 
+    /** The Hall of Fame, opened from the top row of the leaderboard selector; null: not there. */
+    private HallOfFame hallOfFame;
+    /** Where the Hall of Fame sits in the menu of a selector: the middle of its top row, free. */
+    static final int HALL_OF_FAME_SLOT = 4;
+
+    void setHallOfFame(HallOfFame hallOfFame) {
+        this.hallOfFame = hallOfFame;
+    }
+
     // --- Stats NPC ------------------------------------------------------------------------------
 
     /** A body on the point (in its skin, Steve without one), the player's profile above it. */
@@ -585,6 +594,12 @@ final class StatsDisplays {
                 clicker.sendMessage(ChatColor.GREEN + "Leaderboards: " + ChatColor.WHITE + name);
             });
         }
+        if (hallOfFame != null && layout.free(HALL_OF_FAME_SLOT)) {
+            chest.set(HALL_OF_FAME_SLOT, ClickMenu.item(Material.NETHER_STAR, 0, ChatColor.GOLD + "" + ChatColor.BOLD + HallOfFame.TITLE,
+                    java.util.Arrays.asList(ChatColor.GRAY + "The ten best of each ranked", ChatColor.GRAY + "ELO, season by season,",
+                            ChatColor.GRAY + "kept for ever.", "", Brand.ACCENT + "Click to open")),
+                    (clicker, right) -> hallOfFame.open(clicker, (back, again) -> openSelector(back, selector)));
+        }
         chest.open(player);
     }
 
@@ -592,6 +607,16 @@ final class StatsDisplays {
     static final class SelectorLayout {
         final List<int[]> items = new ArrayList<>();
         int rows;
+
+        /** No item of a stat in this slot. */
+        boolean free(int slot) {
+            for (int[] item : items) {
+                if (item[2] == slot) {
+                    return false;
+                }
+            }
+            return slot < rows * 9;
+        }
     }
 
     /**

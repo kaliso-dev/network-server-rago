@@ -642,6 +642,7 @@ final class StatsService {
                         + season.name() + ChatColor.GRAY + " has begun: every ranked ELO starts again from 0. /season");
                 player.sendMessage(ChatColor.GRAY + "Your badge of the season: " + NameLooks.seasonBadge(entry.getKey(),
                         result.division, book.ladder()).text() + ChatColor.GRAY + ", to wear after your name: /style badges");
+                player.sendMessage(HallOfFame.endedLine(entry.getKey()));
             }
             points(stats, season.reward(result.division), "season " + entry.getKey() + ": " + result.division);
         }

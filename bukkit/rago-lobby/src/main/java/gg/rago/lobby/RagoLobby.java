@@ -110,6 +110,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private TitlesMenu titlesMenu;
     /** The achievements of the players (/achievements). */
     private PlayerAchievements achievements;
+    /** The ten best of each ranked ELO, season by season (/halloffame). */
+    private HallOfFame hallOfFame;
     private Social social;
     private CosmeticEffects cosmetics;
     private Punishments punishments;
@@ -350,6 +352,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         });
         achievements.setBack((p, right) -> profileMenu.open(p));
         profileMenu.setAchievements(achievements);
+        hallOfFame = new HallOfFame(stats, this::settings, () -> server().season());
+        statsDisplays.setHallOfFame(hallOfFame);
         statsMenu.setTitles(server.titles());
         store = new StoreMenu(profiles, stats.book(), shop, styleMenu, boosters);
         shop.setStore(store::open);
@@ -2175,6 +2179,13 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (profiles.dailyReady(player.getUniqueId())) {
             player.sendMessage(ChatColor.AQUA + "Your daily reward is waiting: " + Brand.ACCENT + "/daily");
         }
+        Season season = server.season();
+        long now = System.currentTimeMillis();
+        if (season.endsSoon(now)) {
+            // the last days of the season: one line at each arrival
+            player.sendMessage(ChatColor.GOLD + ChatColor.stripColor(season.name()) + " " + season.endText(now) + "! " + ChatColor.GRAY
+                    + "Your best division gives its reward: " + Brand.ACCENT + "/season");
+        }
         weeklyNews(player);
         List<GettingStarted.Step> steps = gettingStartedSteps();
         PlayerStats started = stats.book().get(player.getUniqueId());
@@ -2299,6 +2310,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     PlayerAchievements achievements() {
         return achievements;
+    }
+
+    HallOfFame hallOfFame() {
+        return hallOfFame;
     }
 
     TitlesMenu titlesMenu() {

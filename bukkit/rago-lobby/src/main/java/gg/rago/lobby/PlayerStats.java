@@ -114,11 +114,37 @@ final class PlayerStats {
         final String division;
         /** True once its Rago Points were given (at the next arrival). */
         boolean rewarded;
+        /**
+         * The best ELO of the season in each mode (by mode id) above 0, for the Hall of Fame; empty
+         * for a season that ended before it was kept.
+         */
+        final Map<String, Integer> peaks;
 
         SeasonResult(int elo, String division, boolean rewarded) {
+            this(elo, division, rewarded, Collections.<String, Integer>emptyMap());
+        }
+
+        SeasonResult(int elo, String division, boolean rewarded, Map<String, Integer> peaks) {
             this.elo = elo;
             this.division = division;
             this.rewarded = rewarded;
+            Map<String, Integer> kept = new LinkedHashMap<>();
+            for (Map.Entry<String, Integer> peak : peaks.entrySet()) {
+                if (peak.getKey() != null && !peak.getKey().isEmpty() && peak.getValue() != null && peak.getValue() > 0) {
+                    kept.put(peak.getKey(), peak.getValue());
+                }
+            }
+            this.peaks = Collections.unmodifiableMap(kept);
+        }
+
+        /** The best ELO of the season in these modes (those sharing an ELO), 0 if none was kept. */
+        int peak(List<String> modes) {
+            int best = 0;
+            for (String mode : modes) {
+                Integer peak = peaks.get(mode);
+                best = peak == null ? best : Math.max(best, peak);
+            }
+            return best;
         }
     }
 

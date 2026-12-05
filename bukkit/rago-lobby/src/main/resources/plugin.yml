@@ -138,6 +138,10 @@ commands:
     description: Your achievements - five tiers each, worth achievement points and Rago Points.
     usage: /achievements
     aliases: [achievement, ach, succes]
+  halloffame:
+    description: The Hall of Fame - the ten best of each ranked ELO, season by season.
+    usage: /halloffame
+    aliases: [hof, fame]
   spectate:
     description: "Watch a friend's game, unseen, flying through it (the staff and the content creators: any game)."
     usage: /spectate <player>

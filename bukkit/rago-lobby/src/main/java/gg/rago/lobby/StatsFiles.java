@@ -62,6 +62,10 @@ final class StatsFiles {
             yaml.set(path + ".elo", ended.getValue().elo);
             yaml.set(path + ".division", ended.getValue().division);
             yaml.set(path + ".recompense", ended.getValue().rewarded);
+            // the best ELO of each mode in that season, for the Hall of Fame
+            for (Map.Entry<String, Integer> peak : ended.getValue().peaks.entrySet()) {
+                yaml.set(path + ".modes." + peak.getKey(), peak.getValue());
+            }
         }
         yaml.set("profil.points", stats.points());
         if (stats.rank() != null) {
@@ -301,15 +305,24 @@ final class StatsFiles {
                 try {
                     int number = Integer.parseInt(key);
                     String division = ended.getString(key + ".division", "");
+                    Map<String, Integer> peaks = new LinkedHashMap<>();
+                    ConfigurationSection modesOf = ended.getConfigurationSection(key + ".modes");
+                    if (modesOf != null) {
+                        for (String modeId : modesOf.getKeys(false)) {
+                            peaks.put(modeId, modesOf.getInt(modeId));
+                        }
+                    }
                     stats.seasons().put(number, new PlayerStats.SeasonResult(Math.max(0, ended.getInt(key + ".elo")),
                             division.isEmpty() ? ladder.division(Math.max(0, ended.getInt(key + ".elo"))).name() : division,
-                            ended.getBoolean(key + ".recompense", true)));
+                            ended.getBoolean(key + ".recompense", true), peaks));
                 } catch (NumberFormatException e) {
                     // not a season: left out
                 }
             }
         }
         int seasonBest = 0;
+        // the best ELO of each mode in the file's season: kept with it if it ended (the Hall of Fame)
+        Map<String, Integer> seasonPeaks = new LinkedHashMap<>();
         stats.addPoints(Math.max(0, yaml.getInt("profil.points")));
         String rank = yaml.getString("profil.rang", null);
         stats.setRank(rank == null || rank.trim().isEmpty() ? null : rank.trim());
@@ -390,6 +403,9 @@ final class StatsFiles {
                 int elo = Math.max(0, section.getInt("elo"));
                 int peak = Math.max(elo, section.getInt("elo-max"));
                 seasonBest = Math.max(seasonBest, peak);
+                if (peak > 0) {
+                    seasonPeaks.put(modeId, peak);
+                }
                 m.elo = thisSeason ? elo : 0;
                 m.peakElo = thisSeason ? peak : 0;
                 m.kills = Math.max(0, section.getInt("kills"));
@@ -428,7 +444,8 @@ final class StatsFiles {
         }
         if (!thisSeason && fileSeason >= Season.FIRST_WITH_DIVISIONS && fileSeason < season && seasonBest > 0
                 && !stats.seasons().containsKey(fileSeason)) {
-            stats.seasons().put(fileSeason, new PlayerStats.SeasonResult(seasonBest, ladder.division(seasonBest).name(), false));
+            stats.seasons().put(fileSeason, new PlayerStats.SeasonResult(seasonBest, ladder.division(seasonBest).name(), false,
+                    seasonPeaks));
         }
         return stats;
     }

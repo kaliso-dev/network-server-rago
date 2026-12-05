@@ -216,7 +216,8 @@ final class Achievements {
         int best = 0;
         for (Map.Entry<String, ModeStats> entry : stats.modes().entrySet()) {
             if (context.ranked.test(entry.getKey())) {
-                best = Math.max(best, entry.getValue().elo);
+                // the best of the season, even if it went down since
+                best = Math.max(best, Math.max(entry.getValue().elo, entry.getValue().peakElo));
             }
         }
         return best;

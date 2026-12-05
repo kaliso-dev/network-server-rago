@@ -297,6 +297,7 @@ class StatsDisplaysTest {
         assertEquals(Arrays.asList("Ranked Bed Fight 1v1", "Ranked Bedwars 1v1", "Ranked Bedwars 2v2", "Ranked Bedwars 3v3",
                 "Ranked Bedwars 4v4", "Ranked Block Placement 1v1", "Ranked Boxing", "Ranked Sumo", "Ranked Top Bridge 1v1"), elo);
         assertEquals(Arrays.asList(28, 29, 30, 31, 32, 33, 34, 37, 38), slots);
+        assertTrue(layout.free(StatsDisplays.HALL_OF_FAME_SLOT), "the Hall of Fame in the middle of the top row");
         // without ranked modes: the stats alone, framed
         StatsDisplays.SelectorLayout alone = StatsDisplays.selectorLayout(stats, Collections.<String>emptyList());
         assertEquals(3, alone.rows);
@@ -311,6 +312,7 @@ class StatsDisplaysTest {
         for (int i = 0; i < packed.items.size(); i++) {
             assertEquals(i, packed.items.get(i)[2]);
         }
+        assertTrue(!packed.free(StatsDisplays.HALL_OF_FAME_SLOT), "no Hall of Fame over a stat");
     }
 
     @Test
