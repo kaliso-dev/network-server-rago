@@ -52,6 +52,10 @@ final class StatsFiles {
             yaml.set("xp-semaine.date", stats.xpWeek());
             yaml.set("xp-semaine.xp", stats.weekXp());
         }
+        if (stats.monthXp() > 0) {
+            yaml.set("xp-mois.date", stats.xpMonth());
+            yaml.set("xp-mois.xp", stats.monthXp());
+        }
         yaml.set("elo-saison", season);
         for (Map.Entry<Integer, PlayerStats.SeasonResult> ended : stats.seasons().entrySet()) {
             String path = "profil.saisons." + ended.getKey();
@@ -174,6 +178,17 @@ final class StatsFiles {
             setIfAny(section, "semaine.final-kills", m.weekFinalKills);
             setIfAny(section, "semaine.morts-finales", m.weekFinalDeaths);
             setIfAny(section, "semaine.elo", m.weekElo);
+            if (!m.month.isEmpty()) {
+                section.set("mois.date", m.month);
+                section.set("mois.victoires", m.monthWins);
+                section.set("mois.parties", m.monthGames);
+                section.set("mois.meilleure-serie", m.monthBest);
+                section.set("mois.kills", m.monthKills);
+                setIfAny(section, "mois.defaites", m.monthLosses);
+                setIfAny(section, "mois.final-kills", m.monthFinalKills);
+                setIfAny(section, "mois.morts-finales", m.monthFinalDeaths);
+                setIfAny(section, "mois.elo", m.monthElo);
+            }
         }
         return yaml.saveToString();
     }
@@ -203,6 +218,10 @@ final class StatsFiles {
             entry.put("jour-meilleure-serie", team.dayBest);
             entry.put("semaine", team.week);
             entry.put("semaine-meilleure-serie", team.weekBest);
+            if (!team.month.isEmpty()) {
+                entry.put("mois", team.month);
+                entry.put("mois-meilleure-serie", team.monthBest);
+            }
             list.add(entry);
         }
         yaml.set("equipes", list);
@@ -234,6 +253,8 @@ final class StatsFiles {
             team.dayBest = count(entry.get("jour-meilleure-serie"));
             team.week = entry.get("semaine") == null ? "" : String.valueOf(entry.get("semaine"));
             team.weekBest = count(entry.get("semaine-meilleure-serie"));
+            team.month = entry.get("mois") == null ? "" : String.valueOf(entry.get("mois"));
+            team.monthBest = count(entry.get("mois-meilleure-serie"));
             teams.add(team);
         }
         return teams;
@@ -260,6 +281,7 @@ final class StatsFiles {
         stats.addXp(Math.max(0, yaml.getInt("xp")));
         stats.setPeriodXp(yaml.getString("xp-jour.date", ""), yaml.getInt("xp-jour.xp"),
                 yaml.getString("xp-semaine.date", ""), yaml.getInt("xp-semaine.xp"));
+        stats.setMonthXp(yaml.getString("xp-mois.date", ""), yaml.getInt("xp-mois.xp"));
         int fileSeason = yaml.getInt("elo-saison", 1);
         boolean thisSeason = fileSeason == season;
         ConfigurationSection ended = yaml.getConfigurationSection("profil.saisons");
@@ -372,6 +394,15 @@ final class StatsFiles {
                 m.weekFinalKills = Math.max(0, section.getInt("semaine.final-kills"));
                 m.weekFinalDeaths = Math.max(0, section.getInt("semaine.morts-finales"));
                 m.weekElo = section.getInt("semaine.elo");
+                m.month = section.getString("mois.date", "");
+                m.monthWins = Math.max(0, section.getInt("mois.victoires"));
+                m.monthGames = Math.max(0, section.getInt("mois.parties"));
+                m.monthBest = Math.max(0, section.getInt("mois.meilleure-serie"));
+                m.monthKills = Math.max(0, section.getInt("mois.kills"));
+                m.monthLosses = Math.max(0, section.getInt("mois.defaites"));
+                m.monthFinalKills = Math.max(0, section.getInt("mois.final-kills"));
+                m.monthFinalDeaths = Math.max(0, section.getInt("mois.morts-finales"));
+                m.monthElo = section.getInt("mois.elo");
             }
         }
         if (!thisSeason && fileSeason >= Season.FIRST_WITH_DIVISIONS && fileSeason < season && seasonBest > 0

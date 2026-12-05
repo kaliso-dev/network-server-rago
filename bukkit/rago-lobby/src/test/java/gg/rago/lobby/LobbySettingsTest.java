@@ -657,7 +657,9 @@ class LobbySettingsTest {
                 + "modes:\n  sumo: {}\n")).npc("mur").period());
         assertEquals(StatsPeriod.ALL, LobbySettings.load(yaml("classements:\n  mur: {tableaux: [kills], periode: toujours}\n"
                 + "modes:\n  sumo: {}\n")).npc("mur").period());
-        assertInvalid("classements:\n  mur: {tableaux: [kills], periode: mois}\nmodes:\n  sumo: {}\n", "classements.mur.periode");
+        assertEquals(StatsPeriod.MONTH, LobbySettings.load(yaml("classements:\n  mur: {tableaux: [kills], periode: mois}\n"
+                + "modes:\n  sumo: {}\n")).npc("mur").period());
+        assertInvalid("classements:\n  mur: {tableaux: [kills], periode: annee}\nmodes:\n  sumo: {}\n", "classements.mur.periode");
     }
 
     @Test

@@ -594,8 +594,8 @@ pnj:
   #                    niveau, elo, victoires, kills, fkdr, wlr, parties
   #   minimum-parties  the games a ratio (FKDR, WLR) of a day and of a week needs, so that one game
   #                    is not the first: jour 5 and semaine 15 when left out; for the FKDR, the games
-  #                    of the Bed Wars modes. Lifetime has none.
-  # Over a day or a week, the Network level ranks the XP earned, the ELO the ELO won (or lost).
+  #                    of the Bed Wars modes. A month needs those of a week; Lifetime has none.
+  # Over a day, a week or a month, the Network level ranks the XP earned, the ELO the ELO won (or lost).
   newleaderboardselector:
     nom: "&b&lLEADERBOARDS"
     sous-titre: "&7Click to choose the stat"
@@ -1236,8 +1236,10 @@ panneaux: {}
 #             above. Each player sees the top of what they read on the board (ELO, kills or level,
 #             the period, the ranked mode). A step is a /lobby point, or "x y z": where the feet of
 #             who stands on it go. A click on a step opens that player's stats.
-#   periode   jour, semaine or toujours: the boards of the wall stay on that period (a click only
-#             goes to the next leaderboard of a board). Left out, each player chooses it.
+#   periode   jour, semaine, mois or toujours: the boards of the wall stay on that period (a click
+#             only goes to the next leaderboard of a board). Left out, each player chooses it: Daily,
+#             Weekly, Monthly (from the 1st of the month; counted from the update that brought it),
+#             then Lifetime.
 #   selecteur the point of a leaderboard selector (pnj:, type: selecteur): the wall has one board,
 #             with the stat each player chose at the selector, on its periode (needed), and no
 #             tableaux. A click on it goes to the next stat on every wall of the selector.

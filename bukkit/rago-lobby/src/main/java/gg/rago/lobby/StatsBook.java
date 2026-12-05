@@ -431,8 +431,8 @@ final class StatsBook {
     }
 
     /**
-     * The kills and the deaths of these modes back to 0 for every player: ever, of the day and of
-     * the week. The rest stays (wins, final kills, beds...). Returns the stats that changed.
+     * The kills and the deaths of these modes back to 0 for every player: ever, of the day, of the
+     * week and of the month. The rest stays (wins, final kills, beds...). Returns the stats that changed.
      */
     List<PlayerStats> resetKills(Collection<String> modeIds) {
         List<PlayerStats> changed = new ArrayList<>();
@@ -440,11 +440,13 @@ final class StatsBook {
             boolean any = false;
             for (String modeId : modeIds) {
                 ModeStats mode = stats.mode(modeId);
-                if (mode != null && (mode.kills > 0 || mode.deaths > 0 || mode.dayKills > 0 || mode.weekKills > 0)) {
+                if (mode != null && (mode.kills > 0 || mode.deaths > 0 || mode.dayKills > 0 || mode.weekKills > 0
+                        || mode.monthKills > 0)) {
                     mode.kills = 0;
                     mode.deaths = 0;
                     mode.dayKills = 0;
                     mode.weekKills = 0;
+                    mode.monthKills = 0;
                     any = true;
                 }
             }

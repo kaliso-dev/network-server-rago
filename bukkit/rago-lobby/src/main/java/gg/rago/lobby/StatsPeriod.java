@@ -10,12 +10,13 @@ import java.time.temporal.TemporalAdjusters;
 
 /**
  * The periods of the stats and leaderboards, in the time of Paris: the day starts at midnight, the
- * week on Monday at midnight.
+ * week on Monday at midnight, the month on its first day at midnight.
  */
 enum StatsPeriod {
 
     DAY("Daily"),
     WEEK("Weekly"),
+    MONTH("Monthly"),
     ALL("Lifetime");
 
     static final ZoneId ZONE = ZoneId.of("Europe/Paris");
@@ -26,12 +27,12 @@ enum StatsPeriod {
         this.label = label;
     }
 
-    /** "Daily", "Weekly", "Lifetime". */
+    /** "Daily", "Weekly", "Monthly", "Lifetime". */
     String label() {
         return label;
     }
 
-    /** The next period, for a click on a leaderboard: day, week, ever, day... */
+    /** The next period, for a click on a leaderboard: day, week, month, ever, day... */
     StatsPeriod next() {
         return values()[(ordinal() + 1) % values().length];
     }
@@ -53,6 +54,11 @@ enum StatsPeriod {
         return date.get(IsoFields.WEEK_BASED_YEAR) + "-W" + (week < 10 ? "0" : "") + week;
     }
 
+    /** The month of a day key: 2026-11 for 2026-11-08; "" for a key that is not a day. */
+    static String monthOf(String dayKey) {
+        return dayKey != null && dayKey.length() >= 10 ? dayKey.substring(0, 7) : "";
+    }
+
     /** Milliseconds until this period starts again; -1 for {@link #ALL}, which never does. */
     long untilReset(long millis) {
         ZonedDateTime now = Instant.ofEpochMilli(millis).atZone(ZONE);
@@ -63,6 +69,9 @@ enum StatsPeriod {
                 break;
             case WEEK:
                 next = now.toLocalDate().with(TemporalAdjusters.next(DayOfWeek.MONDAY)).atStartOfDay(ZONE);
+                break;
+            case MONTH:
+                next = now.toLocalDate().with(TemporalAdjusters.firstDayOfNextMonth()).atStartOfDay(ZONE);
                 break;
             default:
                 return -1L;

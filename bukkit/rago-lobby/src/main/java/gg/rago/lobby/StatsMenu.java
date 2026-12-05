@@ -231,6 +231,7 @@ final class StatsMenu {
         int bestStreak;
         int winsToday;
         int winsThisWeek;
+        int winsThisMonth;
         /** The modes with a game, a kill or a death. */
         int played;
 
@@ -256,6 +257,7 @@ final class StatsMenu {
             totals.bestStreak = Math.max(totals.bestStreak, m.bestStreak);
             totals.winsToday += m.wins(StatsPeriod.DAY, day, week);
             totals.winsThisWeek += m.wins(StatsPeriod.WEEK, day, week);
+            totals.winsThisMonth += m.wins(StatsPeriod.MONTH, day, week);
             if (m.games() > 0 || m.kills > 0 || m.deaths > 0) {
                 totals.played++;
             }
@@ -300,6 +302,7 @@ final class StatsMenu {
             lore.add("");
             lore.add(line("Wins today", ChatColor.GREEN, t.winsToday));
             lore.add(line("Wins this week", ChatColor.GREEN, t.winsThisWeek));
+            lore.add(line("Wins this month", ChatColor.GREEN, t.winsThisMonth));
         }
         lore.add("");
         lore.add(ChatColor.GRAY + "Modes played: " + ChatColor.WHITE + t.played + ChatColor.GRAY + "/" + Math.max(shown, t.played));
@@ -388,6 +391,7 @@ final class StatsMenu {
         lore.add(line("Wins this week", ChatColor.GREEN, stats == null ? 0 : stats.wins(StatsPeriod.WEEK, null, day, week)));
         lore.add(line("Kills today", ChatColor.GREEN, stats == null ? 0 : stats.kills(StatsPeriod.DAY, null, day, week)));
         lore.add(line("Kills this week", ChatColor.GREEN, stats == null ? 0 : stats.kills(StatsPeriod.WEEK, null, day, week)));
+        lore.add(line("Wins this month", ChatColor.GREEN, stats == null ? 0 : stats.wins(StatsPeriod.MONTH, null, day, week)));
         List<GameMode> ranked = rankedModes(settings);
         if (!ranked.isEmpty()) {
             lore.add("");
@@ -429,6 +433,7 @@ final class StatsMenu {
             lore.add("");
             lore.add(line("Wins today", ChatColor.GREEN, m.wins(StatsPeriod.DAY, day, week)));
             lore.add(line("Wins this week", ChatColor.GREEN, m.wins(StatsPeriod.WEEK, day, week)));
+            lore.add(line("Wins this month", ChatColor.GREEN, m.wins(StatsPeriod.MONTH, day, week)));
         }
         if (mode.ranked()) {
             List<GameMode> ranked = rankedModes(settings);

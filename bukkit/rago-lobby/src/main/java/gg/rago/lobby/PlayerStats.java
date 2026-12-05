@@ -29,12 +29,15 @@ final class PlayerStats {
     private int xp;
     /**
      * The XP earned on a day ("2026-11-22") and in a week ("2026-W47"), for the leaderboards of the
-     * day and of the week of the selector: 0 on another day or week.
+     * day and of the week of the selector: 0 on another day or week. The month follows.
      */
     private String xpDay = "";
     private int dayXp;
     private String xpWeek = "";
     private int weekXp;
+    /** The same in a month ("2026-12"), counted since the update that brought it. */
+    private String xpMonth = "";
+    private int monthXp;
     /** Rago Points, the money of the shop. */
     private int points;
     /** The rank the staff gave (/rank set), or null. */
@@ -231,17 +234,25 @@ final class PlayerStats {
             xpWeek = week;
             weekXp = 0;
         }
+        String month = StatsPeriod.monthOf(day);
+        if (!month.equals(xpMonth)) {
+            xpMonth = month;
+            monthXp = 0;
+        }
         dayXp = (int) Math.min(Integer.MAX_VALUE, (long) dayXp + gained);
         weekXp = (int) Math.min(Integer.MAX_VALUE, (long) weekXp + gained);
+        monthXp = (int) Math.min(Integer.MAX_VALUE, (long) monthXp + gained);
     }
 
-    /** The XP earned over the day or the week; for {@link StatsPeriod#ALL}, all the XP. */
+    /** The XP earned over the day, the week or the month; for {@link StatsPeriod#ALL}, all the XP. */
     int xp(StatsPeriod period, String day, String week) {
         switch (period) {
             case DAY:
                 return day.equals(xpDay) ? dayXp : 0;
             case WEEK:
                 return week.equals(xpWeek) ? weekXp : 0;
+            case MONTH:
+                return !xpMonth.isEmpty() && xpMonth.equals(StatsPeriod.monthOf(day)) ? monthXp : 0;
             default:
                 return xp;
         }
@@ -264,19 +275,29 @@ final class PlayerStats {
         return weekXp;
     }
 
+    String xpMonth() {
+        return xpMonth;
+    }
+
+    int monthXp() {
+        return monthXp;
+    }
+
     /**
-     * The stats back to nothing: the Network XP (so the level), of all time, of the day and of the
-     * week, and every mode (wins, kills, ELO, streaks, records of the day and of the week). The rest
+     * The stats back to nothing: the Network XP (so the level), of all time, of the day, of the week
+     * and of the month, and every mode (wins, kills, ELO, streaks, records of each period). The rest
      * of the profile stays: the Rago Points, the ranks, the cosmetics, the friends, the settings,
      * the quests, the seasons that ended. True if there was something to reset.
      */
     boolean resetStats() {
-        boolean any = xp != 0 || dayXp != 0 || weekXp != 0 || !modes.isEmpty();
+        boolean any = xp != 0 || dayXp != 0 || weekXp != 0 || monthXp != 0 || !modes.isEmpty();
         xp = 0;
         xpDay = "";
         dayXp = 0;
         xpWeek = "";
         weekXp = 0;
+        xpMonth = "";
+        monthXp = 0;
         modes.clear();
         return any;
     }
@@ -287,6 +308,12 @@ final class PlayerStats {
         dayXp = Math.max(0, onDay);
         xpWeek = week == null ? "" : week;
         weekXp = Math.max(0, inWeek);
+    }
+
+    /** From the file: the XP earned in this month. */
+    void setMonthXp(String month, int inMonth) {
+        xpMonth = month == null ? "" : month;
+        monthXp = Math.max(0, inMonth);
     }
 
     int points() {

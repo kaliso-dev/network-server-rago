@@ -3,9 +3,11 @@ package gg.rago.lobby;
 import gg.rago.game.GameMode;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiFunction;
 import java.util.function.Function;
@@ -324,13 +326,13 @@ final class StatsDisplays {
         lines.add(own == null ? ChatColor.GRAY + "You: " + ChatColor.DARK_GRAY + "not ranked yet"
                 : ChatColor.GRAY + "You: " + Brand.ACCENT + "#" + ranking.position(viewer.getUniqueId())
                         + ChatColor.GRAY + " - " + shown(view, own.value()));
-        // the board of the week: what its top wins on Monday; a ratio of a day or a week: the games it needs
+        // the board of the week: what its top wins on Monday; a ratio of a period: the games it needs
         int minimum = view.follows == null ? 0 : view.follows.minimumGames(period);
         if (stat.periodic() && period == StatsPeriod.WEEK && weekly.rewards(stat)) {
             lines.add(WeeklyRewards.boardLine(weekly, weeklyBadge));
         } else if (view.overPeriod() && minimum > 0 && (stat == BoardStat.FKDR || stat == BoardStat.WLR)) {
             lines.add(ChatColor.GRAY + "Ranked from " + minimum + (stat == BoardStat.FKDR ? " Bed Wars" : "") + " games "
-                    + (period == StatsPeriod.DAY ? "today" : "this week"));
+                    + (period == StatsPeriod.DAY ? "today" : period == StatsPeriod.MONTH ? "this month" : "this week"));
         } else {
             lines.add("");
         }
@@ -545,8 +547,8 @@ final class StatsDisplays {
     /**
      * The NPC of the leaderboard selector (plan 3.1): the menu of its stats, one item for each, and
      * for the ELO one for each ranked mode, laid out by {@link #selectorLayout}. The stat clicked
-     * shows on the walls that follow it, on the period of each (Daily, Weekly, Lifetime), for the
-     * one who clicked.
+     * shows on the walls that follow it, on the period of each (Daily, Weekly, Lifetime; Monthly
+     * with a wall of the month), for the one who clicked.
      */
     void openSelector(Player player, LobbyNpc selector) {
         List<BoardStat> stats = selector.boards().get(0);
@@ -555,6 +557,7 @@ final class StatsDisplays {
             rankedNames.add(eloName(mode));
         }
         SelectorLayout layout = selectorLayout(stats, rankedNames);
+        Set<StatsPeriod> periods = periodsOf(selector);
         ClickMenu chest = new ClickMenu(layout.rows, "Leaderboards");
         Choice now = choiceAt(player.getUniqueId(), selectorKey(selector.point()));
         for (int[] each : layout.items) {
@@ -568,7 +571,7 @@ final class StatsDisplays {
                 // the Elo of one ranked mode: its name and its icon, as in the menus
                 lore.add(ChatColor.GRAY + shown.title());
             }
-            lore.addAll(selectorLore(shown, selector));
+            lore.addAll(selectorLore(shown, selector, periods));
             boolean chosen = now.stat % stats.size() == stat && (mode == null || now.option % ranked.size() == option);
             lore.add("");
             lore.add(chosen ? ChatColor.GREEN + "Shown now" : ChatColor.YELLOW + "Click to show it");
@@ -655,29 +658,65 @@ final class StatsDisplays {
         choice.option = option;
     }
 
-    /** What the three periods of a stat rank, for its item in the menu of the selector. */
-    static List<String> selectorLore(BoardStat stat, LobbyNpc selector) {
+    /** The periods of the walls that follow this selector, in order; every period when none does. */
+    private Set<StatsPeriod> periodsOf(LobbyNpc selector) {
+        Set<StatsPeriod> periods = EnumSet.noneOf(StatsPeriod.class);
+        for (LobbyNpc wall : followers.values()) {
+            if (selector.point().equals(wall.selector()) && wall.period() != null) {
+                periods.add(wall.period());
+            }
+        }
+        return periods.isEmpty() ? EnumSet.allOf(StatsPeriod.class) : periods;
+    }
+
+    /** What the periods of the walls rank for a stat, for its item in the menu of the selector. */
+    static List<String> selectorLore(BoardStat stat, LobbyNpc selector, Set<StatsPeriod> periods) {
         List<String> lore = new ArrayList<>();
+        List<String> over = new ArrayList<>();
+        List<String> all = new ArrayList<>();
+        for (StatsPeriod period : StatsPeriod.values()) {
+            if (periods.contains(period)) {
+                all.add(period.label());
+                if (period != StatsPeriod.ALL) {
+                    over.add(period.label());
+                }
+            }
+        }
+        boolean ever = periods.contains(StatsPeriod.ALL);
         switch (stat) {
             case LEVEL:
-                lore.add(ChatColor.GRAY + "Daily, Weekly: the XP earned");
-                lore.add(ChatColor.GRAY + "Lifetime: the Network level");
+                if (!over.isEmpty()) {
+                    lore.add(ChatColor.GRAY + String.join(", ", over) + ": the XP earned");
+                }
+                if (ever) {
+                    lore.add(ChatColor.GRAY + "Lifetime: the Network level");
+                }
                 break;
             case ELO:
-                lore.add(ChatColor.GRAY + "Daily, Weekly: the Elo won");
-                lore.add(ChatColor.GRAY + "Lifetime: the Elo of the season");
+                if (!over.isEmpty()) {
+                    lore.add(ChatColor.GRAY + String.join(", ", over) + ": the Elo won");
+                }
+                if (ever) {
+                    lore.add(ChatColor.GRAY + "Lifetime: the Elo of the season");
+                }
                 break;
             case FKDR:
             case WLR:
-                lore.add(ChatColor.GRAY + "Daily, Weekly, Lifetime");
-                int day = selector.minimumGames(StatsPeriod.DAY);
-                int week = selector.minimumGames(StatsPeriod.WEEK);
-                if (day > 0 || week > 0) {
-                    lore.add(ChatColor.GRAY + "Ranked from " + day + " games a day, " + week + " a week");
+                lore.add(ChatColor.GRAY + String.join(", ", all));
+                List<String> minimums = new ArrayList<>();
+                for (StatsPeriod period : StatsPeriod.values()) {
+                    int games = periods.contains(period) ? selector.minimumGames(period) : 0;
+                    if (games > 0) {
+                        String word = period == StatsPeriod.DAY ? "day" : period == StatsPeriod.WEEK ? "week" : "month";
+                        minimums.add((minimums.isEmpty() ? games + " games a " : games + " a ") + word);
+                    }
+                }
+                if (!minimums.isEmpty()) {
+                    lore.add(ChatColor.GRAY + "Ranked from " + String.join(", ", minimums));
                 }
                 break;
             default:
-                lore.add(ChatColor.GRAY + "Daily, Weekly, Lifetime");
+                lore.add(ChatColor.GRAY + String.join(", ", all));
                 break;
         }
         return lore;

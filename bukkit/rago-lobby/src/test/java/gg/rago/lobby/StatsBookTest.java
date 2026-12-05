@@ -540,6 +540,55 @@ class StatsBookTest {
         assertEquals(0, read.xp(StatsPeriod.DAY, StatsPeriod.dayKey(MONDAY), StatsPeriod.weekKey(MONDAY)), "a new day");
     }
 
+    @Test
+    void theMonthStartsOnItsFirstDayAndIsInTheFile() throws Exception {
+        // Saturday 31 October and Sunday 1 November 2026: the same ISO week (44), two months
+        long october = at(2026, 10, 31, 22, 0);
+        long november = at(2026, 11, 1, 10, 0);
+        StatsBook book = new StatsBook(1000, NetworkLevel.DEFAULT);
+        win(book, SUMO, ALICE, BOB, october);
+        duo(book, ALICE, BOB, CARL, DAVE, october);
+        win(book, SUMO, ALICE, BOB, november);
+        duo(book, ALICE, BOB, CARL, DAVE, november);
+        String day = StatsPeriod.dayKey(november);
+        String week = StatsPeriod.weekKey(november);
+        assertEquals(StatsPeriod.weekKey(october), week);
+        PlayerStats alice = book.get(ALICE);
+        ModeStats sumo = alice.mode("sumo");
+        assertEquals(2, sumo.wins(StatsPeriod.WEEK, day, week));
+        assertEquals(1, sumo.wins(StatsPeriod.MONTH, day, week), "October is over");
+        assertEquals(1, sumo.games(StatsPeriod.MONTH, day, week));
+        assertEquals(2, sumo.best(StatsPeriod.MONTH, day, week), "a streak that goes on into the month counts whole");
+        assertEquals(1, book.get(BOB).losses(StatsPeriod.MONTH, day, week));
+        long december = at(2026, 12, 1, 10, 0);
+        assertEquals(0, sumo.wins(StatsPeriod.MONTH, StatsPeriod.dayKey(december), StatsPeriod.weekKey(december)), "December");
+        assertEquals(alice.xp(StatsPeriod.DAY, day, week), alice.xp(StatsPeriod.MONTH, day, week), "all of November on the 1st");
+        assertTrue(alice.xp(StatsPeriod.WEEK, day, week) > alice.xp(StatsPeriod.MONTH, day, week));
+
+        StatsBook.Ranking wins = book.ranking(BoardStat.WINS, StatsPeriod.MONTH, "sumo", november);
+        assertEquals(Collections.singletonList("Alice"), names(wins.rows()));
+        assertEquals(1, wins.rows().get(0).value());
+        assertEquals("Alice, Bob - 2", teamNames(book.topStreaks("block-fight-2v2", StatsPeriod.MONTH, november)).get(0));
+        assertTrue(book.topStreaks("block-fight-2v2", StatsPeriod.MONTH, december).isEmpty(), "a new month");
+
+        // all of it in the files
+        String yaml = StatsFiles.toYaml(alice);
+        assertTrue(yaml.contains("mois:"), yaml);
+        PlayerStats read = StatsFiles.fromYaml(ALICE, yaml);
+        assertEquals(yaml, StatsFiles.toYaml(read));
+        assertEquals(1, read.mode("sumo").wins(StatsPeriod.MONTH, day, week));
+        assertEquals(2, read.mode("sumo").best(StatsPeriod.MONTH, day, week));
+        assertEquals(alice.xp(StatsPeriod.MONTH, day, week), read.xp(StatsPeriod.MONTH, day, week));
+        List<TeamStreak> teams = StatsFiles.teamsFromYaml(StatsFiles.teamsToYaml("block-fight-2v2", book.teams("block-fight-2v2")));
+        assertEquals(2, teams.get(0).best(StatsPeriod.MONTH, day, week));
+
+        // a file of before the month: nothing this month, the rest as it was
+        PlayerStats older = StatsFiles.fromYaml(ALICE, "nom: Alice\nxp: 10\nmodes:\n  sumo:\n    victoires: 3\n");
+        assertEquals(0, older.wins(StatsPeriod.MONTH, null, day, week));
+        assertEquals(3, older.wins(StatsPeriod.ALL, null, day, week));
+        assertEquals(0, older.xp(StatsPeriod.MONTH, day, week));
+    }
+
     private static List<Integer> values(List<StatsBook.Row> rows) {
         List<Integer> values = new java.util.ArrayList<>();
         for (StatsBook.Row row : rows) {
