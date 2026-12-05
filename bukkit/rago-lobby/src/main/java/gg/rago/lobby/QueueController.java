@@ -69,6 +69,11 @@ final class QueueController {
     private final Map<UUID, Long> announcedAt = new HashMap<>();
     /** The parties choosing their teams before a private game of Bedwars Normal. */
     private final TeamRooms rooms;
+    /** The ranked matches found held before their game: the vote for the map, the captains' draft. */
+    private final List<Held> held = new ArrayList<>();
+    /** classe: of config.yml: which ranked games start with a vote for the map, or a draft. */
+    private PreGameSettings preGame = PreGameSettings.defaults();
+    private final java.util.Random random = new java.util.Random();
 
     /** How the messages show the size of a mode: its own format: of config.yml ("1v3"), else the mode's. */
     private String format(GameMode mode) {
@@ -176,6 +181,10 @@ final class QueueController {
 
     /** Joins the mode's queue for this map (null: any map, the host chooses). */
     void join(Player player, GameMode mode, String map) {
+        if (heldOf(player.getUniqueId()) != null) {
+            player.sendMessage(ChatColor.GRAY + "Your ranked game starts in a moment.");
+            return;
+        }
         if (state.isInGame(player)) {
             if (!switchGame(player, mode) && !joinFromGame(player, mode, map)) {
                 player.sendMessage(ChatColor.RED + "You are already in a game.");
@@ -1086,9 +1095,12 @@ final class QueueController {
     void tick() {
         rooms.tick();
         startWaiting();
+        tickHeld();
         List<MatchProposal> matches = matchmaker.poll(System.currentTimeMillis());
         for (MatchProposal match : matches) {
-            start(match);
+            if (!hold(match)) {
+                start(match);
+            }
         }
         if (!matches.isEmpty()) {
             onChange.run();
@@ -1127,6 +1139,12 @@ final class QueueController {
      */
     private boolean startDirect(MatchProposal match, boolean privateGame, boolean practice,
             Map<String, Integer> leaderSettings) {
+        for (UUID id : match.players()) {
+            if (heldOf(id) != null) {
+                tell(match, ChatColor.GRAY + shownName(id) + " starts a ranked game: try again after it.");
+                return false;
+            }
+        }
         for (UUID id : match.players()) {
             Player player = Bukkit.getPlayer(id);
             if (player != null) {
@@ -1185,6 +1203,316 @@ final class QueueController {
                 tell(wait.match, ChatColor.GRAY + "No free arena right now: try again in a moment.");
             }
         }
+    }
+
+    // --- Ranked: the vote for the map and the captains' draft (classe: of config.yml) -----------
+
+    /** A ranked match held before its game: its vote and its draft, then the wait for its map. */
+    private static final class Held {
+        final PreGame game;
+        /** The menu of each player. */
+        final Map<UUID, ClickMenu> menus = new HashMap<>();
+        /** Once the vote and the draft are over: the match to start, and until when it waits for its map. */
+        MatchProposal result;
+        long until;
+        boolean toldPreparing;
+
+        Held(PreGame game) {
+            this.game = game;
+        }
+    }
+
+    /** classe: of config.yml: which ranked games start with a vote for the map, or the captains' draft. */
+    void setPreGame(PreGameSettings preGame) {
+        this.preGame = preGame;
+    }
+
+    /** True while this player votes for the map of their ranked match, or its captains pick the teams. */
+    boolean inPreGame(Player player) {
+        Held one = heldOf(player.getUniqueId());
+        return one != null && one.result == null;
+    }
+
+    private Held heldOf(UUID player) {
+        for (Held one : held) {
+            if (one.game.match().players().contains(player)) {
+                return one;
+            }
+        }
+        return null;
+    }
+
+    /** The map of the hotbar: the menu of the vote and the draft, again. */
+    void openPreGame(Player player) {
+        Held one = heldOf(player.getUniqueId());
+        if (one != null && one.result == null) {
+            draw(one, player.getUniqueId(), System.currentTimeMillis());
+            menuOf(one, player.getUniqueId()).open(player);
+        }
+    }
+
+    /**
+     * A ranked match found whose players vote for its map, or whose captains pick the teams
+     * (classe: of config.yml, {@link PreGame}): held, its players out of their training and in the
+     * lobby, the menu open; the game starts once the vote and the draft are over and its map is
+     * ready. False if it starts at once: no vote nor draft for it, or a RagoBot in it.
+     */
+    private boolean hold(MatchProposal match) {
+        String modeId = match.mode().id();
+        if (hosts.get(modeId) == null || RagoBots.anyBot(match.players())) {
+            return false;
+        }
+        boolean draft = preGame.drafts(modeId) && PreGame.canDraft(match);
+        List<String> maps = new ArrayList<>();
+        if (preGame.votes(modeId) && match.map() == null) {
+            // the players who chose a map in the queue play it: no vote
+            maps = mapsOf(match.mode());
+            Collections.shuffle(maps, random);
+            if (maps.size() > preGame.maps()) {
+                maps = new ArrayList<>(maps.subList(0, preGame.maps()));
+            }
+        }
+        if (maps.size() < 2 && !draft) {
+            return false;
+        }
+        List<Player> players = new ArrayList<>();
+        List<Player> training = new ArrayList<>();
+        for (UUID id : match.players()) {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null && available(player)) {
+                players.add(player);
+                if (state.isInGame(player)) {
+                    training.add(player);
+                }
+            }
+        }
+        if (players.size() != match.players().size()) {
+            requeueOnline(match);
+            return true;
+        }
+        if (!releaseAll(match, players)) {
+            return true;
+        }
+        for (Player player : training) {
+            // out of the training, into the lobby: the vote and the draft are played there
+            lobby.sendToLobby(player);
+        }
+        long now = System.currentTimeMillis();
+        Held one = new Held(new PreGame(match, maps, draft, now, preGame.voteSeconds() * 1000L,
+                preGame.pickSeconds() * 1000L));
+        held.add(one);
+        String what;
+        if (one.game.drafting()) {
+            what = "The captains " + ChatColor.WHITE + shownName(one.game.teams().get(0).get(0).player()) + ChatColor.GRAY
+                    + " and " + ChatColor.WHITE + shownName(one.game.teams().get(1).get(0).player()) + ChatColor.GRAY
+                    + " pick their teams" + (one.game.voting() ? ", and everyone votes for the map." : ".");
+        } else {
+            what = "Vote for the map: " + preGame.voteSeconds() + " seconds.";
+        }
+        for (Player player : players) {
+            toldNoArena.remove(player.getUniqueId());
+            // those taken out of a training were told the game was found
+            player.sendMessage((training.contains(player) ? "" : ChatColor.GREEN + "Game found in " + match.mode().name()
+                    + ChatColor.GREEN + "! ") + ChatColor.GRAY + what);
+            draw(one, player.getUniqueId(), now);
+            menuOf(one, player.getUniqueId()).open(player);
+        }
+        return true;
+    }
+
+    /**
+     * Each second: a player gone from a held match cancels it, the captain out of time gets the
+     * best player left, the vote and the draft over choose the map and the teams; then the game
+     * starts as soon as its map is ready.
+     */
+    private void tickHeld() {
+        if (held.isEmpty()) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        boolean changed = false;
+        for (Held one : new ArrayList<>(held)) {
+            MatchProposal match = one.game.match();
+            UUID gone = goneFrom(match);
+            if (gone != null) {
+                cancel(one, gone, now);
+                changed = true;
+                continue;
+            }
+            if (one.result == null) {
+                QueueEntry captain = one.game.picker();
+                QueueEntry auto = one.game.tick(now);
+                if (auto != null) {
+                    tell(match, ChatColor.YELLOW + shownName(captain.player()) + ChatColor.GRAY + " is out of time: "
+                            + ChatColor.WHITE + shownName(auto.player()) + ChatColor.GRAY + " joins their team.");
+                }
+                if (!one.game.over(now)) {
+                    drawAll(one, now);
+                    continue;
+                }
+                decided(one, now);
+                changed = true;
+            }
+            MatchHost host = hosts.get(match.mode().id());
+            if (host == null) {
+                held.remove(one);
+                tell(match, ChatColor.GRAY + "The game was cancelled: its mode closed.");
+                changed = true;
+            } else if (ready(host, one.result)) {
+                held.remove(one);
+                start(one.result, true);
+                changed = true;
+            } else if (now > one.until) {
+                held.remove(one);
+                requeueOnline(match);
+                tell(match, ChatColor.GRAY + "No free arena right now: you keep your place in the queue.");
+                changed = true;
+            } else if (!one.toldPreparing) {
+                one.toldPreparing = true;
+                tell(match, ChatColor.GRAY + "The map is being prepared: the game starts in a moment.");
+            }
+        }
+        if (changed) {
+            onChange.run();
+        }
+    }
+
+    /** A player of the held match no longer in the lobby (gone, in a game), or null. */
+    private UUID goneFrom(MatchProposal match) {
+        for (UUID id : match.players()) {
+            Player player = Bukkit.getPlayer(id);
+            if (player == null || !state.isInLobby(player)) {
+                return id;
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A player left the held match: the others go back to the queue, at their place. Leaving a
+     * ranked match found is a forfeit, as leaving its game: the ranked queues close to them for a while.
+     */
+    private void cancel(Held one, UUID gone, long now) {
+        held.remove(one);
+        closeMenus(one);
+        MatchProposal match = one.game.match();
+        requeueOnline(match, gone);
+        if (match.mode().ranked()) {
+            lobby.rankedBans().forfeited(gone, now);
+        }
+        String name = shownName(gone);
+        for (UUID id : match.players()) {
+            Player player = Bukkit.getPlayer(id);
+            if (player == null) {
+                continue;
+            }
+            if (id.equals(gone)) {
+                long left = lobby.rankedBans().left(id, now);
+                player.sendMessage(ChatColor.RED + "You left the ranked game found for you"
+                        + (left > 0 ? ": you can join a ranked queue again in " + RankedBans.clock(left) + "." : "."));
+            } else {
+                player.sendMessage(ChatColor.GRAY + name + " left before the game: you keep your place in the queue.");
+            }
+        }
+    }
+
+    /** The vote and the draft over: the teams and the map told, the menus closed. */
+    private void decided(Held one, long now) {
+        String map = one.game.decide(random);
+        one.result = one.game.result();
+        one.until = now + DIRECT_WAIT_MILLIS;
+        closeMenus(one);
+        MatchProposal match = one.game.match();
+        if (one.game.drafting()) {
+            for (int t = 0; t < 2; t++) {
+                StringBuilder names = new StringBuilder();
+                for (QueueEntry entry : one.game.teams().get(t)) {
+                    if (names.length() > 0) {
+                        names.append(ChatColor.GRAY).append(", ");
+                    }
+                    names.append(ChatColor.WHITE).append(shownName(entry.player()));
+                }
+                tell(match, ChatColor.GRAY + "Team " + (t + 1) + ": " + names);
+            }
+        }
+        if (map != null) {
+            int votes = one.game.votesFor(map);
+            tell(match, ChatColor.GREEN + "Map: " + ChatColor.WHITE + map + ChatColor.GRAY + " (" + votes
+                    + (votes == 1 ? " vote" : " votes") + ").");
+        }
+    }
+
+    private void voted(Held one, Player player, String map) {
+        if (one.result == null && held.contains(one) && one.game.vote(player.getUniqueId(), map)) {
+            drawAll(one, System.currentTimeMillis());
+        }
+    }
+
+    private void picked(Held one, Player captain, UUID picked) {
+        if (one.result != null || !held.contains(one)) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (one.game.pick(captain.getUniqueId(), picked, now)) {
+            tell(one.game.match(), ChatColor.YELLOW + shownName(captain.getUniqueId()) + ChatColor.GRAY + " picked "
+                    + ChatColor.WHITE + shownName(picked) + ChatColor.GRAY + ".");
+            drawAll(one, now);
+            return;
+        }
+        QueueEntry picker = one.game.picker();
+        if (picker != null && !picker.player().equals(captain.getUniqueId())) {
+            captain.sendMessage(ChatColor.GRAY + "It is " + shownName(picker.player()) + "'s turn to pick.");
+        }
+    }
+
+    private ClickMenu menuOf(Held one, UUID player) {
+        ClickMenu menu = one.menus.get(player);
+        if (menu == null) {
+            menu = PreGameMenu.create(one.game);
+            one.menus.put(player, menu);
+        }
+        return menu;
+    }
+
+    private void draw(Held one, UUID player, long now) {
+        PreGameMenu.draw(menuOf(one, player), one.game, player, now, this::shownName, new PreGameMenu.Choices() {
+            @Override
+            public void vote(Player voter, String map) {
+                voted(one, voter, map);
+            }
+
+            @Override
+            public void pick(Player captain, UUID picked) {
+                picked(one, captain, picked);
+            }
+        });
+    }
+
+    private void drawAll(Held one, long now) {
+        for (UUID id : one.game.match().players()) {
+            draw(one, id, now);
+        }
+    }
+
+    private void closeMenus(Held one) {
+        for (Map.Entry<UUID, ClickMenu> entry : one.menus.entrySet()) {
+            Player player = Bukkit.getPlayer(entry.getKey());
+            if (player != null && player.getOpenInventory().getTopInventory().getHolder() == entry.getValue()) {
+                player.closeInventory();
+            }
+        }
+        one.menus.clear();
+    }
+
+    /** The name the others see: the nick of a nicked player. */
+    private String shownName(UUID id) {
+        Player player = Bukkit.getPlayer(id);
+        String real = player != null ? player.getName() : Bukkit.getOfflinePlayer(id).getName();
+        if (real == null) {
+            real = "A player";
+        }
+        Profiles profiles = lobby.profiles();
+        return profiles == null ? real : profiles.names().shownName(id, real);
     }
 
     /** Every player of the match is online, in the lobby, in no game and in no queue. */

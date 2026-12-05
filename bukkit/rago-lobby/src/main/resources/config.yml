@@ -1378,10 +1378,28 @@ series:
 #                  against the banned player in the last "jours" days of this season, the ELO that
 #                  game took, told at once or at their next arrival. The loss stays in the stats,
 #                  and an unban takes nothing back. Every ranked mode. jours: 0 to 30 (0: never).
+#   vote-maps      the ranked games of these modes start with a vote for the map, in a menu: "maps"
+#                  of the mode's (2 to 7) drawn at random, "secondes" to vote (3 to 60, over sooner
+#                  once everyone voted); the most voted map is played, a draw between the tied
+#                  ones. Not when the players chose a map in the queue. modes: [] for none.
+#   draft          in the ranked games of these modes, of two teams of players alone (no party),
+#                  the two best rated are the captains and pick their team mates in the same menu:
+#                  the captain with the lower ELO first, then two by two (1-2-2-1...). "secondes"
+#                  for each pick (3 to 60), after which the best rated player left joins the team.
+#                  The vote for the map ends with the draft. modes: [] for none.
+# Leaving a ranked match found before its game starts (leaving the server, a /duel...) closes the
+# ranked queues as leaving its game does (abandon-classe-minutes); the others keep their place.
 classe:
   remboursement:
     jours: 7
     raisons: [cheat, hack, triche]
+  vote-maps:
+    modes: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+    maps: 5
+    secondes: 10
+  draft:
+    modes: [ranked-2v2, ranked-3v3, ranked-4v4]
+    secondes: 10
 
 # The Hypixel import: players copy the quick buy of their Bed Wars shop and their hotbar manager
 # from Hypixel, in one click (the emerald in the kit editor book) or with /hypixel import <name>,
