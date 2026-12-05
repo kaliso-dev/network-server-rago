@@ -41,6 +41,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #104 | Battle Rush+: step on the other side's goal, which moves at each point | `claude/battle-rush` | pile du 1/12 au 5/12, base `claude/rbw-ranked` ; ouverte le 5/12 |
 | #105 | MLG Rush+: MLG Rush with the rules of Ranked Bed Wars | `claude/mlg-rush` | pile du 1/12 au 5/12, base `claude/battle-rush` ; ouverte le 5/12 |
 | #106 | Add Fireball Lab: fireball and TNT jumps on the Bed Wars maps, scored | `claude/fireball-lab` | pile du 1/12 au 5/12, base `claude/mlg-rush` ; ouverte le 5/12 |
+| #107 | Add RBW Roles: Bed Fight in 2v2 or 4v4 with the roles of Ranked Bed Wars | `claude/rbw-roles` | pile du 1/12 au 5/12, base `claude/fireball-lab` ; ouverte le 5/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |
