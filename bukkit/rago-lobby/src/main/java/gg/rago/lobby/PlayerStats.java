@@ -107,6 +107,37 @@ final class PlayerStats {
     private final Map<String, Integer> quests = new LinkedHashMap<>();
     /** The ranked seasons that ended, by number: the best ELO reached, its division, rewarded or not. */
     private final Map<Integer, SeasonResult> seasons = new java.util.TreeMap<>();
+    /** The ranked games of the last days, the oldest first ({@link #MAX_RANKED_GAMES} at most), for {@link EloRefunds}. */
+    private final List<RankedGame> rankedGames = new ArrayList<>();
+    /** The ELO given back while the player was away, and in how many games: told at their next arrival. */
+    private int refundToTell;
+    private int refundGamesToTell;
+
+    /** The ranked games a profile keeps at most. */
+    static final int MAX_RANKED_GAMES = 100;
+
+    /**
+     * A ranked game that moved the player's ELO: when, the mode, the season, the ELO it moved
+     * (below 0: a loss) and the players of the other team; refunded once {@link EloRefunds} gave
+     * back the ELO it took (an opponent banned for cheating).
+     */
+    static final class RankedGame {
+        final long when;
+        final String mode;
+        final int season;
+        final int change;
+        final List<UUID> opponents;
+        boolean refunded;
+
+        RankedGame(long when, String mode, int season, int change, java.util.Collection<UUID> opponents, boolean refunded) {
+            this.when = when;
+            this.mode = mode;
+            this.season = season;
+            this.change = change;
+            this.opponents = Collections.unmodifiableList(new ArrayList<>(new LinkedHashSet<>(opponents)));
+            this.refunded = refunded;
+        }
+    }
 
     /** A ranked season that ended: the best ELO of the player in any ranked mode, and its division. */
     static final class SeasonResult {
@@ -817,6 +848,51 @@ final class PlayerStats {
     /** The seasons that ended, the oldest first. */
     Map<Integer, SeasonResult> seasons() {
         return seasons;
+    }
+
+    /** The ranked games kept, the oldest first. */
+    List<RankedGame> rankedGames() {
+        return Collections.unmodifiableList(rankedGames);
+    }
+
+    /**
+     * Keeps a ranked game (in the order played), then forgets the games played before oldest, and the
+     * oldest beyond {@link #MAX_RANKED_GAMES}.
+     */
+    void addRankedGame(RankedGame game, long oldest) {
+        if (game != null && game.mode != null && !game.mode.isEmpty()) {
+            rankedGames.add(game);
+        }
+        forgetRankedGames(oldest);
+    }
+
+    /** Forgets the ranked games played before oldest, and the oldest beyond {@link #MAX_RANKED_GAMES}. */
+    void forgetRankedGames(long oldest) {
+        rankedGames.removeIf(game -> game.when < oldest);
+        while (rankedGames.size() > MAX_RANKED_GAMES) {
+            rankedGames.remove(0);
+        }
+    }
+
+    /** The ELO given back while the player was away, still to tell them (0: none). */
+    int refundToTell() {
+        return refundToTell;
+    }
+
+    int refundGamesToTell() {
+        return refundGamesToTell;
+    }
+
+    /** More ELO given back while the player was away, in this many games. */
+    void addRefundToTell(int elo, int games) {
+        refundToTell = Math.max(0, refundToTell + Math.max(0, elo));
+        refundGamesToTell = Math.max(0, refundGamesToTell + Math.max(0, games));
+    }
+
+    /** The ELO given back was told: forgets it. */
+    void clearRefundToTell() {
+        refundToTell = 0;
+        refundGamesToTell = 0;
     }
 
     /** Wins of one mode, or of every mode when modeId is null. */

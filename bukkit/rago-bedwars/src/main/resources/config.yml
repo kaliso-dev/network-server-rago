@@ -666,6 +666,19 @@ shops-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full,
   skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
   clutch-scenario-1v4]
 
+# The items the ranked games do not sell, as on the Ranked Bedwars servers, whose list changes with
+# the season (the analysis of 5/12, point 14): by the number of the season of the lobby
+# (saison.numero in the config.yml of RagoLobby), or toutes for the seasons without a list of their
+# own. jamais: never sold; apres-lit: sold once your bed is broken. The ids are those of the shop
+# (obsidian, stick, tower, water, ender_pearl, bridge_egg, diamond_boots...). The shop shows why on
+# the item. modes: the modes whose games it holds for. Without this section: the lists below.
+objets-interdits-classe:
+  modes: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+  saisons:
+    toutes:
+      jamais: [obsidian, "bow_(power_i__punch_i)", tower, stick, water]
+      apres-lit: [ender_pearl, bridge_egg, diamond_boots]
+
 # The forge of each island, as on Hypixel (its iron and gold counted a minute long on each map): an
 # iron node drops an ingot every fer-secondes-par-noeud seconds (30 a minute), and a forge has 1
 # node on the slow maps (lente), 2 on the medium ones (moyenne), 3 on the fast ones (rapide), and

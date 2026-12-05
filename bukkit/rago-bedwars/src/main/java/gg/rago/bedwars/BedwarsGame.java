@@ -2129,8 +2129,16 @@ class BedwarsGame {
         return item;
     }
 
-    /** Why the player cannot buy it now (they have it already...), or null. */
+    /**
+     * Why the player cannot buy it now (they have it already, the ranked season does not sell it...),
+     * or null.
+     */
     String cannotBuy(Gamer gamer, ShopItem item) {
+        boolean bedStands = gamer.team == null || gamer.team.bed;
+        String banned = plugin.seasonBans().refused(modeId, plugin.lobby().season(), item.id(), bedStands);
+        if (banned != null) {
+            return banned;
+        }
         switch (item.kind()) {
             case COMING_SOON:
                 return "Coming soon: not in this version yet.";

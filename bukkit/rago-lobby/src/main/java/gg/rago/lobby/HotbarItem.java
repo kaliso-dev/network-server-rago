@@ -52,6 +52,9 @@ enum HotbarItem {
     // After a game, in the slot of the leave item while out of a queue: the same mode again.
     PLAY_AGAIN(6, Material.PAPER, 0, ChatColor.GREEN + "Play again " + ChatColor.GRAY + "(right click)",
             "Queue the mode of your", "last game again."),
+    // While a ranked match found waits for its vote for the map and its draft, in the same slot.
+    MAP_VOTE(6, Material.EMPTY_MAP, 0, ChatColor.GREEN + "Map vote " + ChatColor.GRAY + "(right click)",
+            "Vote for the map of your", "ranked game, and follow", "the captains' draft."),
     SHOP(7, Material.EMERALD, 0, ChatColor.GREEN + "Rago Shop " + ChatColor.GRAY + "(right click)",
             "Ranks and cosmetics, bought", "with the Rago Points of", "your games."),
     PROFILE(8, Material.SKULL_ITEM, 3, ChatColor.GREEN + "My profile " + ChatColor.GRAY + "(right click)",

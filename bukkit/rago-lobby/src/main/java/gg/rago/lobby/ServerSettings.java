@@ -91,12 +91,14 @@ final class ServerSettings {
     private final WeeklyRewards.Settings weekly;
     private final Titles titles;
     private final WinStreaks streaks;
+    private final EloRefunds refunds;
+    private final PreGameSettings preGame;
 
     private ServerSettings(Ranks ranks, Map<String, NameStyle> styles, EloLadder elo, Points points, Map<String, Cosmetic> cosmetics, long chatCooldownMillis,
             boolean blockRepeats, List<String> tabHeader, List<String> tabFooter, List<String> motd, int announceMinutes,
             List<String> announcements, Map<String, List<String>> links, LevelRewards levelRewards, Quests quests,
             DailyRewards dailyRewards, GettingStarted gettingStarted, StarterPack starterPack, Season season, WeeklyRewards.Settings weekly, Titles titles,
-            WinStreaks streaks) {
+            WinStreaks streaks, EloRefunds refunds, PreGameSettings preGame) {
         this.ranks = ranks;
         this.styles = Collections.unmodifiableMap(styles);
         this.elo = elo;
@@ -119,6 +121,8 @@ final class ServerSettings {
         this.weekly = weekly;
         this.titles = titles;
         this.streaks = streaks;
+        this.refunds = refunds;
+        this.preGame = preGame;
     }
 
     static ServerSettings load(ConfigurationSection config) {
@@ -195,8 +199,17 @@ final class ServerSettings {
             throw new IllegalArgumentException("series: a section (annonces, fin-annoncee)");
         }
         WinStreaks streaks = WinStreaks.read(config.getConfigurationSection("series"));
+        if (config.isSet("classe") && !config.isConfigurationSection("classe")) {
+            throw new IllegalArgumentException("classe: a section (remboursement, vote-maps, draft)");
+        }
+        if (config.isSet("classe.remboursement") && !config.isConfigurationSection("classe.remboursement")) {
+            throw new IllegalArgumentException("classe.remboursement: a section (jours, raisons)");
+        }
+        EloRefunds refunds = EloRefunds.read(config.getConfigurationSection("classe.remboursement"));
+        PreGameSettings preGame = PreGameSettings.read(config.getConfigurationSection("classe"));
         return new ServerSettings(ranks, styles, elo, points, cosmetics, cooldown * 1000L, repeats, header, footer, motd,
-                minutes, announcements, links, rewards, quests, daily, gettingStarted, pack, season, weekly, titles, streaks);
+                minutes, announcements, links, rewards, quests, daily, gettingStarted, pack, season, weekly, titles, streaks,
+                refunds, preGame);
     }
 
     /**
@@ -886,7 +899,6 @@ final class ServerSettings {
         return style(NameStyle.Kind.BADGE, weekly.badge);
     }
 
-    /** The ranked season now (saison: in config.yml). */
     /** The titles of the modes. */
     Titles titles() {
         return titles;
@@ -897,6 +909,17 @@ final class ServerSettings {
         return streaks;
     }
 
+    /** The ELO given back after a ban for cheating (classe.remboursement:). */
+    EloRefunds refunds() {
+        return refunds;
+    }
+
+    /** The vote for the map and the captains' draft before the ranked games (classe.vote-maps:, classe.draft:). */
+    PreGameSettings preGame() {
+        return preGame;
+    }
+
+    /** The ranked season now (saison: in config.yml). */
     Season season() {
         return season;
     }

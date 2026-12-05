@@ -574,6 +574,32 @@ final class StatsBook {
     }
 
     /**
+     * Gives this ELO back to the player in a ranked mode (and in the modes sharing its ELO), as a
+     * game would move it: counted in the ELO of the day, the week and the month. Nothing for a
+     * player who never played one of them. True if it was given.
+     */
+    boolean giveBack(PlayerStats stats, String modeId, int elo, long millis) {
+        int known = rating(stats, modeId);
+        if (stats == null || elo <= 0 || known < 0) {
+            return false;
+        }
+        int after = known + elo;
+        for (String shared : ladder.sharing(modeId)) {
+            ModeStats sharing = stats.mode(shared);
+            if (sharing != null) {
+                sharing.elo = after;
+                sharing.peakElo = Math.max(sharing.peakElo, after);
+            }
+        }
+        ModeStats mode = stats.mode(modeId);
+        if (mode != null) {
+            mode.eloChange(elo, StatsPeriod.dayKey(millis), StatsPeriod.weekKey(millis));
+        }
+        forgetRankings();
+        return true;
+    }
+
+    /**
      * A leaderboard: wins, games, best streak or kills over a period, of one mode or of all (modeId
      * null), the ELO of one ranked mode, the FKDR (in hundredths) or the Network XP (the period is
      * then ignored; the board shows the level). Players at zero are left out, but for the ELO: a player of the mode at 0 is

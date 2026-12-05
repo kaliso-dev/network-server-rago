@@ -272,6 +272,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         stats = new StatsService(this, settings.defaultRating(), settings.levels(), server, writer, this::write, this::xpChanged);
         weekly = readWeekly();
         queues.setBook(stats.book());
+        queues.setPreGame(server.preGame());
         names = new NameLooks(stats.book(), server);
         ranks = new NetworkRanks(stats.book(), names);
         ranks.setTitles(id -> {
@@ -295,6 +296,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         stats.setStreaks(this::streakHeard);
         social = new Social(this, stats, profiles);
         punishments = new Punishments(this, stats.book(), writer, this::write);
+        punishments.setBanListener(stats::banned);
         punishments.load();
         staff = new StaffTools(this, server, punishments);
         visibility.setVanish(staff::vanished);
@@ -1103,6 +1105,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             case PLAY_AGAIN:
                 playAgain(player);
                 break;
+            case MAP_VOTE:
+                queues.openPreGame(player);
+                break;
             case KIT_EDITOR:
                 kitEditor.openModes(player);
                 break;
@@ -1133,7 +1138,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         inventory.setItem(HotbarItem.FIREBALL.slot(), HotbarItem.FIREBALL.create());
         HotbarItem gadget = gadgetOf(player);
         inventory.setItem(gadget.slot(), gadget.create());
-        if (queues.queueOf(player) != null) {
+        if (queues.inPreGame(player)) {
+            inventory.setItem(HotbarItem.MAP_VOTE.slot(), HotbarItem.MAP_VOTE.create());
+        } else if (queues.queueOf(player) != null) {
             inventory.setItem(HotbarItem.LEAVE_QUEUE.slot(), HotbarItem.LEAVE_QUEUE.create());
         } else {
             ItemStack paper = playAgainPaper(player);
@@ -1805,6 +1812,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             }
         }
         return mvps;
+    }
+
+    @Override
+    public int season() {
+        return server == null ? 1 : server.season().number();
     }
 
     @Override
