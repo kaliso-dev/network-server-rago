@@ -368,6 +368,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new RisingVoidGame(plugin, this, instance, mode.id(), name, sides);
             case EMERALD_RUSH:
                 return new EmeraldRushGame(plugin, this, instance, mode.id(), name, sides);
+            case RBW_ROLES:
+                return new RolesBedFightGame(plugin, this, instance, mode.id(), name, sides);
             case RUSH_DEFENSE:
                 return new RushDefenseGame(plugin, this, instance, mode.id(), name, sides);
             case BLOCK_METHOD:
