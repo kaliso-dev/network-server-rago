@@ -113,7 +113,8 @@ categories:
       - "fight, bow. /duel a player to"
       - "challenge them."
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush, battle-rush]
+      fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush, battle-rush,
+      mlg-rush]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -181,7 +182,7 @@ categories:
       - "placement..."
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2,
-      battle-rush-2v2]
+      battle-rush-2v2, mlg-rush-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -320,6 +321,16 @@ groupes:
       - "step on their goal. Hits only"
       - "push; the goal moves and your"
       - "blocks go sooner each point."
+  # MLG Rush+ (the analysis of 5/12): a block of sandstone, as its bridge
+  mlg-rush:
+    nom: "&aMLG Rush+"
+    icone: SANDSTONE
+    description:
+      - "One narrow bridge, two beds:"
+      - "break theirs to score. Each"
+      - "point lowers the height limit"
+      - "and adds a layer to the bed"
+      - "of the side that scored."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2083,6 +2094,36 @@ modes:
     description:
       - "Battle Rush+, two against two:"
       - "one rushes, one guards the goal."
+  # MLG Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): MLG Rush with the rules
+  # of Ranked Bed Wars (mlg-rush: in config.yml of rago-practice): break the bed of the other side to
+  # score; a stone sword, 32 wool a point, the height limit drops and the scorer's bed gets a layer.
+  mlg-rush-1v1:
+    nom: "&aMLG Rush+ 1v1"
+    categorie: duels
+    groupe: mlg-rush
+    icone: SANDSTONE
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit: [STONE_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 32"]
+    description:
+      - "Break their bed: a point. A"
+      - "stone sword, 32 wool a point."
+      - "The height limit drops; your"
+      - "bed gets a layer when you"
+      - "score. First to 5."
+  mlg-rush-2v2:
+    nom: "&aMLG Rush+ 2v2"
+    categorie: duels
+    groupe: mlg-rush
+    icone: SANDSTONE
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: mlg-rush-1v1
+    description:
+      - "MLG Rush+, two against two:"
+      - "one rushes, one guards the bed."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels

@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 39,
+      "modes": 41,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 14,
+      "modes": 15,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -213,7 +213,8 @@
         "eco-rounds-2v2",
         "rising-void-2v2",
         "emerald-rush-2v2",
-        "battle-rush-2v2"
+        "battle-rush-2v2",
+        "mlg-rush-2v2"
       ]
     },
     {
@@ -337,6 +338,15 @@
       "modes": [
         "battle-rush-1v1",
         "battle-rush-2v2"
+      ]
+    },
+    {
+      "id": "mlg-rush",
+      "name": "MLG Rush+",
+      "description": "One narrow bridge, two beds: break theirs to score. Each point lowers the height limit and adds a layer to the bed of the side that scored.",
+      "modes": [
+        "mlg-rush-1v1",
+        "mlg-rush-2v2"
       ]
     },
     {
@@ -1111,6 +1121,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Battle Rush+, two against two: one rushes, one guards the goal.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "mlg-rush-1v1",
+      "name": "MLG Rush+ 1v1",
+      "colour": "#55FF55",
+      "icon": "SANDSTONE",
+      "category": "duels",
+      "group": "mlg-rush",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Break their bed: a point. A stone sword, 32 wool a point. The height limit drops; your bed gets a layer when you score. First to 5.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "mlg-rush-2v2",
+      "name": "MLG Rush+ 2v2",
+      "colour": "#55FF55",
+      "icon": "SANDSTONE",
+      "category": "duels",
+      "group": "mlg-rush",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "MLG Rush+, two against two: one rushes, one guards the bed.",
       "plugins": [
         "practice"
       ]
