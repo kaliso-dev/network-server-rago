@@ -417,6 +417,16 @@ public final class RagoPractice extends JavaPlugin {
         PracticeHost mlgRushHost = register("mlg-rush-1v1", (h, m, a, t) -> new MlgRush(h, m, a, t, mlgRush),
                 slots, spacing, false);
         alsoSize(mlgRushHost, "mlg-rush-2v2");
+        // Fireball Lab (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too:
+        // fireball and TNT jumps at the real places of the Bed Wars maps of fireball-lab.cartes, read once
+        List<MapParts.Part> labParts = new ArrayList<>();
+        for (MapParts.Part part : mapParts(config.getStringList("fireball-lab.cartes"), "Fireball Lab")) {
+            if (!part.of(MapParts.Kind.JUMP).isEmpty() || !part.of(MapParts.Kind.CLIMB).isEmpty()) {
+                labParts.add(part);
+            }
+        }
+        MapLoopTraining.Places labPlaces = new MapLoopTraining.Places(labParts, true);
+        register("fireball-lab", (h, m, a, t) -> new FireballLab(h, m, a, t, labPlaces), slots, spacing, false);
     }
 
     /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
@@ -944,16 +954,17 @@ public final class RagoPractice extends JavaPlugin {
     private static final int SIDES_READ = 3;
 
     /**
-     * The parts of the Bed Wars maps where the pearl practice and the fireball practice play: of
-     * each map of pearl.cartes the server has (its world in the folder of the worlds, with the
-     * bedwars.yml of the Bed Wars plugin), the side of a team (its base, its diamond islands and
-     * the middle), the one with the most kinds of situation of a few drawn at random, read once.
+     * The parts of the Bed Wars maps where a training of the loop plays (Fireball Lab; the pearl
+     * practice and the fireball practice before they left the menus): of each of these maps the
+     * server has (its world in the folder of the worlds, with the bedwars.yml of the Bed Wars
+     * plugin), the side of a team (its base, its diamond islands and the middle), the one with the
+     * most kinds of situation of a few drawn at random, read once. What: the training, in the log.
      */
-    private List<MapParts.Part> mapParts(FileConfiguration config) {
+    private List<MapParts.Part> mapParts(List<String> maps, String what) {
         List<MapParts.Part> parts = new ArrayList<>();
         List<String> absent = new ArrayList<>();
         Random random = new Random();
-        for (String name : config.getStringList("pearl.cartes")) {
+        for (String name : maps) {
             File folder = new File(getServer().getWorldContainer(), name);
             File points = new File(folder, "bedwars.yml");
             if (!new File(folder, "level.dat").isFile() || !points.isFile()) {
@@ -962,7 +973,7 @@ public final class RagoPractice extends JavaPlugin {
             }
             List<MapParts.Anchors> sides = pearlAnchors(YamlConfiguration.loadConfiguration(points));
             if (sides.isEmpty()) {
-                getLogger().warning("The pearl and fireball practices: the bedwars.yml of \"" + name + "\" has no team with a"
+                getLogger().warning(what + ": the bedwars.yml of \"" + name + "\" has no team with a"
                         + " spawn, a bed and a generator, the map is left out.");
                 continue;
             }
@@ -972,7 +983,7 @@ public final class RagoPractice extends JavaPlugin {
             for (MapParts.Anchors side : drawn) {
                 boxes.add(MapParts.box(side));
             }
-            List<MapCopy> copies = MapCopy.read(name, boxes, getLogger(), "the pearl and fireball practices");
+            List<MapCopy> copies = MapCopy.read(name, boxes, getLogger(), what);
             if (copies == null) {
                 continue;
             }
@@ -984,7 +995,7 @@ public final class RagoPractice extends JavaPlugin {
                 }
             }
             if (part == null) {
-                getLogger().warning("The pearl and fireball practices: no situation found on \"" + name + "\" (no diamond island"
+                getLogger().warning(what + ": no situation found on \"" + name + "\" (no diamond island"
                         + " near a base, or gaps too long), the map is left out.");
                 continue;
             }
@@ -993,17 +1004,16 @@ public final class RagoPractice extends JavaPlugin {
                 found.append(found.length() == 0 ? "" : ", ").append(part.of(kind).size()).append(' ')
                         .append(kind.name().toLowerCase(java.util.Locale.ROOT));
             }
-            getLogger().info("The pearl and fireball practices on \"" + name + "\", the side of " + part.team + ": " + found
+            getLogger().info(what + " on \"" + name + "\", the side of " + part.team + ": " + found
                     + " (" + part.copy.size() + " blocks).");
             parts.add(part);
         }
         if (!absent.isEmpty()) {
-            getLogger().info("The pearl and fireball practices: no world with its bedwars.yml in the folder of the worlds for "
+            getLogger().info(what + ": no world with its bedwars.yml in the folder of the worlds for "
                     + absent + ", these maps are left out.");
         }
         if (parts.isEmpty()) {
-            getLogger().info("The pearl and fireball practices play on the plugin's own islands: none of the maps of pearl.cartes"
-                    + " is here.");
+            getLogger().info(what + " plays on the plugin's own islands: none of its maps is here.");
         }
         return parts;
     }

@@ -215,6 +215,19 @@ final class Arena {
     }
 
     /**
+     * A block the game sets for this round only, not as a player's: it can be neither broken nor
+     * blown up, and what was there comes back at the next restore (the gold block a fireball jump
+     * aims at).
+     */
+    @SuppressWarnings("deprecation") // Block#setTypeIdAndData
+    void mark(int dx, int dy, int dz, Material type, int data) {
+        Block block = block(dx, dy, dz);
+        touch(block);
+        block.setTypeIdAndData(type.getId(), (byte) data, false);
+        placed.remove(block);
+    }
+
+    /**
      * A block of the map, as it is, now this round's as if a player had placed it: it can be
      * broken and blown up, and comes back at the next restore (the defense of a map's bed).
      */
