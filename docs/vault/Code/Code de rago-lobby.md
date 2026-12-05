@@ -136,7 +136,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `StatsPeriod` | 92 | The periods of the stats and leaderboards, in the time of Paris: the day starts at midnight, the week on Monday at midnight. |
 | `StatsService` | 821 | The stats on the local test server: the StatsBook in memory, one YAML file per player in plugins/RagoLobby/stats. |
 | `StatusBar` | 95 | The line above the hotbar (the action bar), each second, so that a player always knows where they stand: watching a game, how to leave it; in the lobby, their queue (its time, and the ELO they may meet in a ranked one), else the game they left that waits for them (/rejoin), else, before their first game, how to play. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
-| `StoreMenu` | 217 | The Shop NPC of the centre of the lobby (and /pack): the store of a player who starts, on one page. |
+| `StoreMenu` | 217 | /pack and the chest of the Rago Shop (the Shop NPC opened it until 29/11): the store of a player who starts, on one page. |
 | `StyleMenu` | 330 | The colours of name and the badges (/style, the profile, the shop): how the player looks in the chat, then every colour, those they own to wear (a click), the others with how to get them: the PREMIUM rank, the store, Rag |
 | `TeamRoom` | 166 | The teams a party chooses before its private game of Bedwars Normal (the owner's answers of 22/11): the teams of the mode, in the order of the map's colours (8 teams of 2 on a map of 2s, 4 of 4 on a map of 4s), each play |
 | `TeamRooms` | 1067 | The private games whose players choose their teams (parties-privees-equipes: Bedwars Normal, the owner's answers of 22/11). |

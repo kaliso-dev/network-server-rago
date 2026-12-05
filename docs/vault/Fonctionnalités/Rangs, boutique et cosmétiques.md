@@ -24,6 +24,7 @@ La boutique en ligne donnera les rangs depuis la console : `/rank give <joueur> 
 
 ## Boutique du jeu (`/shop`) et PNJ Shop
 - **Menu « Rago Shop »** (émeraude de la barre, `/shop`), 5 lignes (Abel, 3/12, PR #95) : les Rago Points (émeraude) en haut, une ligne vide, les rangs et les cosmétiques, une ligne vide, puis offrir un rang, couleurs de pseudo, Daily reward, boosters, pack de départ.
+- **PNJ Shop** (centre du lobby) : un clic ouvre la **Rago Shop**, le même menu que l'émeraude de la barre et `/shop` (Abel, 29/11, PR #78) ; il ouvrait avant le menu « Rago Store » du Starter Pack, qu'on atteint encore par le coffre de la Rago Shop et `/pack`.
 - **18 cosmétiques** (traînées de projectiles, effets de kill, effets de victoire), chacun débloqué à un niveau, achetés en Rago Points ; ils ne jouent qu'en partie.
 - **Couleurs de pseudo** (`/style`, `styles:`) : dégradés animés (Pink, Fire, Ocean, Forest, Sunset, Ice, Galaxy, Rainbow, Shadow ; Aqua, Gold, Legend par niveau), couleurs fixes à 3 000 points, dégradés fixes Cherry et Mint à 6 000 ; badges (`✦`, RAGO, BETTER, PVP, YT, `✫100`, couronne ♛, badges de saison) ; le + de PREMIUM+ (noir à 50 000 points).
 - **Boosters** (`/booster`) : 30 minutes de jeu ; booster d'XP ×3 (2 500 points ou en ligne), booster du jour PREMIUM ×2, booster de points ×3 (en ligne, pack). `/booster give` depuis la console.

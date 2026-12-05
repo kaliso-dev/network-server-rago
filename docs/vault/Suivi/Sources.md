@@ -1,7 +1,7 @@
 ---
 type: suivi
 tags: [sources]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Sources
 
@@ -13,6 +13,13 @@ D'où vient chaque information de ce vault, de la plus sûre à la moins sûre. 
 - **`docs/suivi-sortie-publique.md`** (2 559 l., sur la #47) : le plan de Sofiene du 21/11 tâche par tâche, ses listes datées, ses réponses, chaque installation (OBSERVÉ : écrit par les Claude au fil de l'eau).
 - `docs/combat/knockback-1.8.8.md`, `docs/combat/mesures-hypixel.md`, `docs/combat/protocole-explosions.md`, `docs/compatibility.md`.
 - L'historique git et les PR (titres, dates, auteurs).
+
+## Modèles 3D du lobby (29/11)
+Téléchargés pour les anges du lobby v2 ([[Lobby]]), gardés seulement si la licence permet un usage commercial :
+- **Utilisé** : *Winged Victory of Samothrace*, scan en taille réelle par Cosmo Wenman (2013), https://www.thingiverse.com/thing:196038 (copie prise sur https://archive.org/details/thingiverse-196038, Thingiverse refusant les téléchargements automatiques) ; fichier `WingedVictory_Full_Scale_Decimated.stl` (1 960 102 triangles). Licence **CC BY** (le `LICENSE.txt` du zip : CC BY 3.0 ; la page actuelle : CC BY 4.0). Crédit demandé : « Winged Victory of Samothrace (http://www.thingiverse.com/thing:196038) by CosmoWenman is licensed under the Creative Commons - Attribution license. » **Où afficher ce crédit** (site, `/credits`...) : **À VÉRIFIER** avec Abel ([[Questions ouvertes]]).
+- **Téléchargé, pas utilisé** : *Kiss of Victory* (Alfred Gilbert), scan de Scott Sayre, https://www.thingiverse.com/thing:229959 : **CC BY-SA** (une construction tirée de ce modèle devrait être partagée sous la même licence).
+- **Écarté** : *Lucy* de Stanford (usage commercial interdit sans accord).
+- Les fichiers sont sur le PC d'Abel dans `C:\Users\rgabe\AppData\Local\Temp\rago-analyse\models` (dossier temporaire) ; les anges en blocs sont aussi dans `sauvegarde-avant-lobby-v2-2026-11-29``/outils/angels`.
 
 ## Hors du dépôt
 - **Artifacts claude.ai** (privés, sur le compte de Sofiene ; à rouvrir ou exporter avant de changer de compte) :

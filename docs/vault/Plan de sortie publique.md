@@ -1,13 +1,29 @@
 ---
 type: pilotage
 tags: [pilotage, plan, sortie]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Plan de sortie publique
 
 Le plan complet de Sofiene du **21/11/2026** pour amener Rago Practice jusqu'à son ouverture au public. Il est suivi tâche par tâche dans **`docs/suivi-sortie-publique.md`** (branche de la PR #47, 2 559 lignes au 25/11 : audit, checklist, puis un journal de chaque correction, de chaque liste de Sofiene et de chaque installation). Cette note en donne l'état ; le suivi fait foi pour le détail. Voir [[État actuel]], [[Prochaines étapes]], [[Décisions]].
 
 **Statuts du suivi** : À FAIRE, EN COURS, IMPLÉMENTÉ (code écrit, compilé, testé automatiquement, essai en jeu à faire), TESTÉ (CI ou en jeu, dit lequel), BLOQUÉ. **Priorités** : P0 bug critique, P1 avant la sortie, P2 souhaité, P3 après la sortie ou étude. Ordre imposé : audit, bugs critiques, puis étapes 3 à 9.
+
+## Plan d'Abel avant la release (29/11)
+Envoyé par Abel le 29/11 vers 16h30, après « C'est parfait tout marche » (PR #76 à #79 installées). Ses mots, dans son ordre :
+
+> Build les map des mods Fun Practice · T'expliquer les Mod Pattern Method Practice · Finir et build les map des Mod Party a 3 · Finir Rago Bot · Build le Lobby · Ajouter les Hypixel Fireball · Hebergement Server · Nom de domaine · Discord et DA
+
+**Maps qu'Abel construit lui-même** (« Map a BUILD MOI ») : Block Method 1v1, Block Pattern Practice, CTF Map, Parkour Duel Map, Fireball Fight, Chase Bedwars, Juggernaut.
+
+Ce que chaque point attend (29/11) :
+- **Maps** (Fun Practice, modes à 3, et la liste ci-dessus) : Abel les construit ; le code des modes existe déjà ([[Catalogue des modes]], [[Red Rover et 3 Players]]). Chaque map envoyée est branchée puis installée comme les autres.
+- **Pattern Method Practice** : Abel explique les modes (« T'expliquer »), rien n'est codé avant son explication.
+- **Finir RagoBot** : Abel a précisé le 29/11 ce qu'il attend (un vrai joueur : pont, monter, bridge fight, bloquer, casser le lit, block in ; ses défauts : portée trop grande, ping de 0 ms, il avance où il regarde et se coince dans les blocs) : [[RagoBot]]. **PR #80 installée le 29/11** (chemin à lui, portée 3 au plus, vrai ping, pilier) : à essayer en jeu.
+- **Build le Lobby** : par Claude (Abel, 29/11) ; le **lobby v2** est **posé le 29/11 à 19h59** (seulement l'île, tours géantes, trois anges, nuages, brouillard), avis d'Abel en jeu attendu ([[Lobby]]). Avant la sortie : afficher le crédit du modèle des anges (CC BY, [[Sources]]).
+- **Hypixel Fireball** : demande la séance de mesure d'Abel avec kb-recorder 0.2.0 (aucune valeur de recul inventée, [[Boules de feu et TNT]]) ; les plugins qu'il avait envoyés **ne sont pas intégrés** (avis du 28/11, redit le 29/11).
+- **Pattern Method Practice** (29/11) : Abel reconstruit les maps et les niveaux, il expliquera après (« c'est un gros chantier ») ; rien n'est codé d'ici là.
+- **Hébergement, nom de domaine, Discord et DA** : la fin du plan, comme l'étape 9 ci-dessous ([[Hébergement et production]]).
 
 ## Étape 1 : audit (fait le 21/11)
 Architecture relevée (voir [[Architecture]]), systèmes partagés à corriger une fois (reset des arènes, spectateurs, stats, leaderboards, records, kits, visibilité, files, PNJ, fireballs, replays, events), données à ne pas supprimer ([[Règles de travail]]), 8 conflits du plan tranchés (C1 à C8), informations manquantes listées.

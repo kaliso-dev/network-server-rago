@@ -1,17 +1,19 @@
 ---
 type: pilotage
 tags: [pilotage, à-faire]
-maj: 2026-11-28
+maj: 2026-11-29
 ---
 # Prochaines étapes
 
 Ce qui reste à faire avant la sortie publique, dans l'ordre du plan de Sofiene. Le détail tâche par tâche : [[Plan de sortie publique]]. Ce qui attend Abel et Sofiene : [[État actuel]]. Retour à [[Projet]].
 
 ## Tout de suite
+**Plan d'Abel du 29/11 avant la release** (maps qu'il construit, Pattern Method, RagoBot, lobby, fireballs de Hypixel, hébergement, domaine, Discord et DA) : [[Plan de sortie publique]], section « Plan d'Abel avant la release ».
+
 1. **Block Method** : Block Pattern Practice (10 premières techniques, PR #58) et Block Method 1v1 (PR #61) sont installés depuis le 28/11 : Abel les essaie et dit ce qu'il faut changer (formes des techniques, force de RagoBot) ; les 4 « Pattern » solo attendent qu'Abel les construise sur une map ou les décrive ; Block Method 1v1 est dans Practice depuis la PR #62 ; RagoBot « aux trajets précis » : Abel les explique plus tard (28/11 dans la nuit) ; il construit les Pattern ([[Entraînements]], [[Questions ouvertes]]).
 2. **Essai en jeu par Abel** de ce qui est installé (rien n'est encore joué, 28/11) : liste du 27/11 (boussole, icônes, PNJ, textes), 2012 Bedwars, Block edit en barrière, Hypixel Bow Practice, niveau RBW du Block in, Block Pattern Practice, Block Method 1v1, la liste du 28/11 au soir (Block extend sur Double Block Ladder, 2012 Bedwars 1v1 et 2v2, Fun Practice en party, Bow Practice et son `recul`, Fast defense, Block in) ; et la version du 25/11 (Private game, déconnexion en party, duels entre parties) ([[État actuel]]).
 3. **Abel, en jeu** : poser `salle-attente:` sur chaque map de Bedwars Normal (`/bw edit <map>`, debout sur le sol voulu, `/bw lobbyfight`) pour que la party attende au-dessus de sa map ([[Parties privées]]) ; poser les spawns de First Rush (pas encore faits, seules Nebuc et Gelato en ont) ([[Bed Wars]]) ; faire la séance de mesure des boules de feu et de la TNT ([[Boules de feu et TNT]]). Recevoir aussi ce qu'Abel a fini (Top Bed Fight 2v2, Attack and Defense).
-4. Valider les propositions en attente : RagoBot qui suit la map et pose des blocs, build du lobby, fireballs de Minemen (23/11) ; duels entre parties dans tous les modes (25/11) ; étape 8 ([[Questions ouvertes]]).
+4. Valider les propositions en attente : RagoBot qui suit la map et pose des blocs (Abel a détaillé le 29/11 ce qu'il attend ; PR #80 installée le 29/11, à essayer en jeu, [[RagoBot]]), fireballs de Minemen (23/11) ; le build du lobby est tranché et posé le 29/11 ([[Lobby]]) ; duels entre parties dans tous les modes (25/11) ; étape 8 ([[Questions ouvertes]]).
 5. Fusionner la PR #53 (vault) dans `main`, puis la PR #59 (vault du 28/11, avec les PR #62 à #64) ; décider de fusionner la PR #47 dans `main` (sur demande d'Abel ou de Sofiene) ([[Branches et PR]]).
 6. Mettre à jour le README de RagoLobby pour la liste du 27/11 et `docs/suivi-sortie-publique.md` pour les 27-28/11 (ceux de RagoPractice et RagoBedwars passent par une PR à part) ([[Bugs et problèmes connus]]).
 
@@ -23,7 +25,7 @@ Ce qui reste à faire avant la sortie publique, dans l'ordre du plan de Sofiene.
 | 2.8 Fast Shop et API Hypixel | une clé API Hypixel valide ; Sofiene refait une demande | BLOQUÉ ([[Import Hypixel]]) |
 | 1.7 Spawns First Rush | fait sur Nebuc et Gelato ; sur les autres maps, les spawns sont **à poser en jeu par Abel** (pas encore faits au 26/11 ; le point Hypixel de référence par `/bw spawn red` sur une île, recopié sur les 7 autres) | À FAIRE ([[Bed Wars]]) |
 | 2.3 Bed Break | plateforme de départ à tester en jeu | À TESTER |
-| 5.2 Build monumental « RAGO PRACTICE » du lobby | proposition du 23/11 à valider (image de référence reçue) | BLOQUÉ ([[Lobby]]) |
+| 5.2 Build monumental « RAGO PRACTICE » du lobby | **lobby v2** posé le 29/11 à 19h59 (tours géantes, trois anges, nuages, brouillard, seulement l'île ; demande d'Abel) : son avis en jeu attendu ; le texte monumental « RAGO PRACTICE » de la proposition du 23/11 : **À VÉRIFIER** avec Abel | EN COURS ([[Lobby]]) |
 | Top Bed Fight 2v2 | la map est finie (Abel, 26/11) ; il l'envoie | BLOQUÉ (envoi d'Abel) |
 | Attack and Defense | fini de son côté (Abel, 26/11) ; il l'envoie | BLOQUÉ (envoi d'Abel) |
 | 6.5.3 RagoBot | étapes 4 à 6 de l'ordre (déplacement sur la map, blocs, combo) | BLOQUÉ ([[RagoBot]]) |

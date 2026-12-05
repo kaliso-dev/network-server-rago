@@ -24,8 +24,35 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 8. Écrire dans le journal du suivi : date et heure (de Paris), commit, ce qui change, la sauvegarde, et **« rien n'est encore joué en jeu »** quand c'est le cas.
 9. Mettre à jour [[État actuel]] et [[Journal]] de ce vault.
 
-## Dernière installation (29/11, 1h41, personne connecté)
-Commit `f2f8fd4` (PR #68, pas encore fusionnée) : 0 joueur ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-f2f8fd4\plugins\` ; jar rago-bedwars seul ; aucun `config.yml` changé. Démarrage vérifié : 92 modes, aucune erreur. Laissé allumé.
+## Dernière installation (29/11, 16h24, serveur arrêté proprement puis redémarré)
+Commit `37913e4` (PR #79, My profile) : personne en ligne (ping : 0 joueur ; personne depuis 15h52), arrêt propre à 16h24 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-37913e4\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change (le `config.yml` du lobby ne change pas). **Redémarré à 16h24** : démarrage sans erreur.
+
+## Installation de 16h07 (29/11, serveur arrêté proprement puis redémarré)
+Commit `e6d3d2d` (PR #78, PNJ Shop) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, parti à 15h52), arrêt propre à 16h07 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-e6d3d2d\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change ; le `config.yml` du lobby reçoit le diff `dde8a64..e6d3d2d` (`patch`, des commentaires seulement), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 16h07** : démarrage sans erreur.
+
+## Installation de 15h45 (29/11, serveur arrêté proprement puis redémarré)
+Commit `dde8a64` (PR #77, menus, 2e tour) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, parti à 15h30), arrêt propre à 15h45 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-dde8a64\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change ; le `config.yml` du lobby reçoit le diff `4f93352..dde8a64` (`patch`), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 15h47** : démarrage sans erreur.
+
+## Installation de 15h19 (29/11, serveur arrêté proprement puis redémarré)
+Commit `4f93352` (PR #76, menus d'Abel) : personne en ligne (ping : 0 joueur ; le dernier, qAbel, venu 5 s à 15h14), arrêt propre à 15h19 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-4f93352\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change (construit depuis `d86b7de`, dont `bukkit/` est identique à `4f93352` : la PR n'a ensuite changé que les robots de la CI) ; le `config.yml` du lobby reçoit le diff `c89a450..4f93352` (`patch`), vérifié sur une copie avant : il garde exactement ses différences propres. **Redémarré à 15h20** (Abel veut le serveur allumé) : démarrage sans erreur.
+
+## Installation de 13h00 (29/11, serveur arrêté)
+Commit `c89a450` (PR #75, Juggernaut) : le serveur est toujours arrêté (demande d'Abel, 10h26), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-c89a450\plugins\`, identique à l'original. Aucune map ne change (Juggernaut joue sur les maps du Block placement). Les jars rago-lobby et rago-practice sont construits depuis `c89a450` ; celui de rago-bedwars ne change pas depuis `de429d0`. Les `config.yml` du lobby et de RagoPractice reçoivent le diff `de429d0..c89a450` (`patch`) ; celui de RagoBedwars ne change pas. Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Démarré le 29/11 à 13h01** à la demande d'Abel (« Lance le server une fois que tu as installé ») : prêt en 5 s, aucune erreur ; le lobby a 103 modes, `juggernaut` est servi par RagoPractice et `chase-1v2` par RagoBedwars.
+
+## Installation de 12h34 (29/11, serveur arrêté)
+Commit `de429d0` (PR #74, Chase) : le serveur est toujours arrêté (demande d'Abel, 10h26), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-de429d0\plugins\`, identique à l'original. Aucune map ne change (Chase joue sur les maps de First Rush). Les jars rago-bedwars et rago-lobby sont construits depuis `de429d0` ; rago-practice n'a pas changé depuis `01225a5` (le même jar est remis). Les `config.yml` du lobby et de RagoBedwars reçoivent le diff `01225a5..de429d0` (`patch`) ; celui de RagoPractice ne change pas. Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
+
+## Installation de 11h50 (29/11, serveur arrêté)
+Commit `01225a5` (PR #72 et #73, modes à 3 joueurs) : le serveur était arrêté depuis 10h26 (demande d'Abel), le ping est refusé et aucun java du serveur ne tourne. Sauvegarde `sauvegarde-avant-maj-01225a5\plugins\`, identique à l'original. Aucune map ne change. Les jars rago-bedwars, rago-lobby et rago-practice sont construits depuis `01225a5`. Le `config.yml` de RagoPractice était identique à celui de `f79dbc1` : il est remplacé par celui de `01225a5`. Ceux du lobby et de RagoBedwars sont mis à jour en appliquant le diff `f79dbc1..01225a5` (`patch`). Un bloc a été placé à la main dans chacun : le mode `top-bed-fight-1v2` (lobby) et un commentaire (RagoBedwars). Vérifié sur une copie avant de toucher au serveur : il garde exactement ses différences propres. **Pas démarré** : à démarrer quand Abel le demande, puis vérifier le démarrage.
+
+## Installation de 9h54 (29/11, personne connecté)
+Commit `f79dbc1` (PR #71) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-f79dbc1\plugins\` et des deux `bedwars.yml` ; jars rago-bedwars et rago-lobby (arbre identique à celui de la tête `40be116`) ; `ffa_maps_patch.py` sur `C:\Users\rgabe\Rago\mondes` (spawns, plus d'`iles:`) et `ffa_lobby_texts.py` sur le `config.yml` du lobby, tous deux à relancer sans risque. Démarrage vérifié, aucune erreur. Laissé allumé.
+
+## Installation de 2h19 (29/11, personne connecté)
+Commit `339416a` (PR #69) : 0 joueur au ping ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-339416a\plugins\` ; jar rago-lobby (arbre identique à celui de la tête `0500b89`) ; `config.yml` du lobby par script (`icons_patch.py`, à relancer sans risque) : les 8 icônes, `icone-brillante: true` à Block in, « Fight now » en épée en diamant. Démarrage vérifié, aucune erreur. Laissé allumé.
+
+## Installation de 1h41 (29/11, personne connecté)
+Commit `f2f8fd4` (PR #68, pas encore fusionnée) : 0 joueur ; arrêt propre ; sauvegarde `sauvegarde-avant-maj-f2f8fd4\plugins\` ; jar rago-bedwars seul ; aucun `config.yml` changé. Démarrage vérifié : 92 modes, aucune erreur. Laissé allumé. Son jar rago-bedwars a été remplacé à 9h54 par celui de `f79dbc1` (PR #71), sans `PracticeModsChannel` : depuis, l'alerte de la PR #68 n'est plus sur le serveur.
 
 **Deux sessions en même temps (29/11)** : la PR #68 avait d'abord été installée à 1h32 (`274dfed`, sur `61d1f99`) ; à 1h37, une autre session a installé la PR #67 (`a9d9816`) et son jar rago-bedwars a remplacé celui de la #68 sans le savoir. Avant d'installer : regarder les `sauvegarde-avant-maj-*` et `C:\Users\rgabe\Rago\sauvegardes` des dernières minutes, et l'heure du dernier démarrage dans `logs/` ; après : vérifier que les jars en place sont bien les siens (par exemple une classe nouvelle dans le jar).
 

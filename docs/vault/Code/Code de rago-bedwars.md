@@ -43,7 +43,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `FastShopGame` | 503 | Fast Shop: buying in the item shop as fast as possible, with the player's own quick buy (copied from Hypixel in the lobby: the emerald of the kit editor, or /hypixel import name). |
 | `FastShopRecords` | 219 | The best times of Fast Shop, list by list: each player's best, and the name they had then, kept in fastshop.yml of the plugin's folder, written away from the main thread. |
 | `FfaGame` | 999 | A free for all on a Bed Wars map, open to everyone: players join and leave when they like, each for themselves, and come back at once after a death (in the arena, three seconds after it), on the island farthest from the  |
-| `FfaSpawnMenu` | 108 | The menu of the FFA where a player chooses where they spawn: each spawn of the map (apparitions: in its bedwars.yml: "Top bridge", "Low", "Mid"...), then Random, among all of them, the bases and the diamonds. |
+| `FfaSpawnMenu` | 108 | The menu of the FFA where a player chooses where they spawn: each spawn of the map (apparitions: in its bedwars.yml: "Top bridge", "Low", "Mid", "Diamond", "Base"...), then Random, among all of them (29/11: no longer every island and every diamond). |
 | `FireballBlast` | 66 | The blast of a fireball that breaks blocks. |
 | `Generator` | 179 | Drops an item on its spot every so many ticks, unless enough of them lie there already. |
 | `Handicap` | 75 | A handicap of Bed Fight Handicap (Abel, 2/12): what a team that won a round plays without from then on, at each life. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
