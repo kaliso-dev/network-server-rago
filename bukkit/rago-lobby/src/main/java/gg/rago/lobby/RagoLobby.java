@@ -800,6 +800,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     /** The player belongs to a game from now on: sees and is seen by everyone. */
     void enterGame(Player player, String modeId) {
         state.enterGame(player.getUniqueId(), modeId);
+        // back in the game they left (or in a new one of its mode): none of it waits for them any more
+        rankedBans.cameBack(player.getUniqueId(), modeId);
         gameKills.remove(player.getUniqueId());
         staff.unvanishForGame(player);
         player.closeInventory();
@@ -857,9 +859,14 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         String modeId = state.gameOf(player.getUniqueId());
         MatchHost host = modeId == null ? null : queues.hostOf(modeId);
         if (host != null) {
+            // a ranked game they play: if it goes on and waits for them (Bed Wars), a forfeit there later counts
+            boolean rated = playsRated(player.getUniqueId(), modeId);
             leaving.add(player.getUniqueId());
             try {
                 host.abandon(player);
+                if (rated && host.rejoinable(player)) {
+                    rankedBans.awayFrom(player.getUniqueId(), modeId, System.currentTimeMillis());
+                }
                 if (state.isInGame(player)) {
                     // The host did not give the player back: do it, the lobby must stay reachable.
                     sendToLobby(player);
@@ -947,6 +954,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             () -> gadgets.forget(id),
             () -> nicks.forget(id),
             () -> scoreboard.forget(id),
+            () -> awayFromRanked(id),
             () -> state.forget(id),
         };
         for (Runnable step : steps) {
@@ -1547,14 +1555,37 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     /**
+     * True if the player plays (does not watch) a game of this ranked mode that moves the ELO: from
+     * the queue, not a party's private game nor a /duel.
+     */
+    private boolean playsRated(UUID player, String modeId) {
+        GameMode mode = settings.catalog().get(modeId);
+        return mode != null && mode.ranked() && !state.isWatching(player) && !state.isInPrivateGame(player)
+                && !state.isUnrated(player);
+    }
+
+    /**
+     * Off the server in the middle of a ranked game, which may go on and wait for them (Bed Wars): the
+     * lobby forgets the game, but their forfeit there, if they do not come back in time, counts.
+     */
+    private void awayFromRanked(UUID player) {
+        String modeId = state.gameOf(player);
+        if (modeId != null && playsRated(player, modeId)) {
+            rankedBans.awayFrom(player, modeId, System.currentTimeMillis());
+        }
+    }
+
+    /**
      * A forfeit in a game that moves the ELO (a ranked mode, from the queue, not a party's private
-     * game nor a /duel): the ranked queues are closed to the player for a while.
+     * game nor a /duel): the ranked queues are closed to the player for a while. Also out of such a
+     * game that waited for them (off the server, or back in the lobby with /spawn in Bed Wars) when
+     * they do not come back in time, though the lobby forgot it.
      */
     @Override
     public void forfeited(String modeId, UUID player) {
-        GameMode mode = settings.catalog().get(modeId);
-        if (mode == null || !mode.ranked() || !modeId.equals(state.gameOf(player)) || state.isWatching(player)
-                || state.isInPrivateGame(player) || state.isUnrated(player) || rankedBans.minutes() <= 0) {
+        boolean away = rankedBans.forfeitedAway(player, modeId, System.currentTimeMillis());
+        if (rankedBans.minutes() <= 0
+                || !away && (!modeId.equals(state.gameOf(player)) || !playsRated(player, modeId))) {
             return;
         }
         rankedBans.forfeited(player, System.currentTimeMillis());
