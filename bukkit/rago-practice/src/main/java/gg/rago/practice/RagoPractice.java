@@ -411,6 +411,12 @@ public final class RagoPractice extends JavaPlugin {
         PracticeHost battleRushHost = register("battle-rush-1v1", (h, m, a, t) -> new BattleRush(h, m, a, t, battleRush),
                 slots, spacing, false);
         alsoSize(battleRushHost, "battle-rush-2v2");
+        // MLG Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too;
+        // its 2v2 by the same host, in its zones
+        MlgRush.Settings mlgRush = mlgRush(config);
+        PracticeHost mlgRushHost = register("mlg-rush-1v1", (h, m, a, t) -> new MlgRush(h, m, a, t, mlgRush),
+                slots, spacing, false);
+        alsoSize(mlgRushHost, "mlg-rush-2v2");
     }
 
     /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
@@ -426,6 +432,20 @@ public final class RagoPractice extends JavaPlugin {
             return defaults;
         }
         return new BattleRush.Settings(points, first, less, least);
+    }
+
+    /** mlg-rush: the points and the height limits; the defaults when they are wrong. */
+    private MlgRush.Settings mlgRush(FileConfiguration config) {
+        MlgRush.Settings defaults = MlgRush.DEFAULTS;
+        int points = config.getInt("mlg-rush.points-pour-gagner", defaults.points);
+        int first = config.getInt("mlg-rush.hauteur-depart", defaults.firstHeight);
+        int least = config.getInt("mlg-rush.hauteur-minimum", defaults.leastHeight);
+        String problem = MlgRush.Settings.check(points, first, least);
+        if (problem != null) {
+            getLogger().warning("mlg-rush in config.yml: " + problem + ". MLG Rush+ plays with its default settings.");
+            return defaults;
+        }
+        return new MlgRush.Settings(points, first, least);
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */

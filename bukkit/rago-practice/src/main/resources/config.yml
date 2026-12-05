@@ -539,3 +539,19 @@ battle-rush:
   blocs-secondes: 10
   blocs-moins-par-point: 1
   blocs-minimum: 4
+
+# MLG Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): MLG Rush with the rules
+# of Ranked Bed Wars, in 1v1 and 2v2 (mlg-rush-1v1 and mlg-rush-2v2 in the lobby). A bridge of
+# sandstone one block wide across the void, a platform at each end with its bed: breaking the bed
+# of the other side scores a point; a death is no point (back to the start at once, with what the
+# player had; the kill goes to the last one who hit them). Rago's own: a stone sword in the place of
+# the knockback stick, 32 wool a point and no more, the height limit (in blocks above the bridge)
+# from hauteur-depart (3 to 20) a block lower at each point, never under hauteur-minimum (2 to
+# hauteur-depart), and each point a side scores puts one more layer on its bed (wool, then wood,
+# then end stone). The first to points-pour-gagner (1 to 10) wins. The wool of a point is in the
+# kit of the mode (rago-lobby).
+# Starting values (choix de Claude), to set with Abel.
+mlg-rush:
+  points-pour-gagner: 5
+  hauteur-depart: 8
+  hauteur-minimum: 4
