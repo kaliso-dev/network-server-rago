@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 45,
+      "modes": 46,
       "also": []
     },
     {
@@ -1255,6 +1255,23 @@
       "description": "Rush to Mid, two against two: one holds, one stops them.",
       "plugins": [
         "bedwars"
+      ]
+    },
+    {
+      "id": "pillar-race-1v1",
+      "name": "Pillar Race 1v1",
+      "colour": "#55FF55",
+      "icon": "FEATHER",
+      "category": "duels",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Pillar up side by side to the height limit, then bridge to the island: first on it scores. Hits only push. First to 5.",
+      "plugins": [
+        "practice"
       ]
     },
     {
