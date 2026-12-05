@@ -114,7 +114,7 @@ categories:
       - "challenge them."
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush, battle-rush,
-      mlg-rush, rbw-roles, rush-to-mid]
+      mlg-rush, rbw-roles, rush-to-mid, pillar-race-1v1]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -2211,6 +2211,23 @@ modes:
     description:
       - "Rush to Mid, two against two:"
       - "one holds, one stops them."
+  # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
+  # pillars side by side up to the height limit, then a bridge to the island at the top
+  # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its
+  # own. Last in the Duels, as each new mode
+  pillar-race-1v1:
+    nom: "&aPillar Race 1v1"
+    categorie: duels
+    icone: FEATHER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit: [WOOD_SWORD, "WOOL 64"]
+    description:
+      - "Pillar up side by side to the"
+      - "height limit, then bridge to"
+      - "the island: first on it scores."
+      - "Hits only push. First to 5."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels

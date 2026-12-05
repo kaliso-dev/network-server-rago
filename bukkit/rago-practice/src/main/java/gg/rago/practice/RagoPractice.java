@@ -427,6 +427,9 @@ public final class RagoPractice extends JavaPlugin {
         }
         MapLoopTraining.Places labPlaces = new MapLoopTraining.Places(labParts, true);
         register("fireball-lab", (h, m, a, t) -> new FireballLab(h, m, a, t, labPlaces), slots, spacing, false);
+        // Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too
+        PillarRace.Settings pillarRace = pillarRace(config);
+        register("pillar-race-1v1", (h, m, a, t) -> new PillarRace(h, m, a, t, pillarRace), slots, spacing, false);
     }
 
     /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
@@ -456,6 +459,19 @@ public final class RagoPractice extends JavaPlugin {
             return defaults;
         }
         return new MlgRush.Settings(points, first, least);
+    }
+
+    /** pillar-race: the points and the height limit; the defaults when they are wrong. */
+    private PillarRace.Settings pillarRace(FileConfiguration config) {
+        PillarRace.Settings defaults = PillarRace.DEFAULTS;
+        int points = config.getInt("pillar-race.points-pour-gagner", defaults.points);
+        int height = config.getInt("pillar-race.hauteur", defaults.height);
+        String problem = PillarRace.Settings.check(points, height);
+        if (problem != null) {
+            getLogger().warning("pillar-race in config.yml: " + problem + ". Pillar Race plays with its default settings.");
+            return defaults;
+        }
+        return new PillarRace.Settings(points, height);
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */

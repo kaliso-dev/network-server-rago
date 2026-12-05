@@ -568,3 +568,17 @@ mlg-rush:
 fireball-lab:
   cartes: [SkyRise, Archway, Invasion, Antenna, Aquarium, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood,
     Extinction, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+
+# Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement), in
+# 1v1 (pillar-race-1v1 in the lobby), on the last row of the practice. Two pads of clay over the
+# void, side by side with three blocks of air between them, and an island of gold in front of both,
+# its top at the height limit (hauteur, in blocks above the pads, 8 to 40). Each player pillars up
+# from their pad to the limit (under it, a block goes only on their own pillar), then bridges at the
+# limit to the island (anywhere but over the other's pillar; nothing above the limit): the first on
+# the island scores a point. Hits do no damage, only their knockback: knocked off their pillar into
+# the void, a player is out and the other scores. A wooden sword and wool that never runs out, no
+# block broken. The first to points-pour-gagner (1 to 10) wins.
+# Starting values (choix de Claude), to set with Abel.
+pillar-race:
+  points-pour-gagner: 5
+  hauteur: 20
