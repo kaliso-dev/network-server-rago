@@ -555,3 +555,16 @@ mlg-rush:
   points-pour-gagner: 5
   hauteur-depart: 8
   hauteur-minimum: 4
+
+# Fireball Lab (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): fireball jumps and TNT
+# jumps at the real places of the Bed Wars maps, on the last row of the practice. Of each map of this
+# list the server has (its world in the folder of the worlds, with the bedwars.yml of the Bed Wars
+# plugin), the side of a team is copied once at start (its base, its diamond islands and the middle;
+# of three sides drawn, the one with the most kinds of situation), and the jumps come from the shape
+# of its islands: over the gap of a broken bridge, or from a bridge up onto an island. Each jump on
+# the next map, a gold block where to land: 50 points on the far side, up to 50 more the nearer the
+# gold block; a series is ten jumps. The fireballs and the TNT are those of the server, no value of
+# their own. Without any of these maps, the plugin's own islands.
+fireball-lab:
+  cartes: [SkyRise, Archway, Invasion, Antenna, Aquarium, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood,
+    Extinction, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]

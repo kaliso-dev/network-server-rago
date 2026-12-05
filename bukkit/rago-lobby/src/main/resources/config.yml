@@ -85,7 +85,7 @@ categories:
       - "bridging, extend, bow, aim: one"
       - "skill at a time."
     ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-extend, block-edit, ladder-practice,
-      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice]
+      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice, fireball-lab]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -3380,6 +3380,23 @@ modes:
       - "knock it off with your bow,"
       - "then hit it twice in the air."
       - "Three levels, the dyes."
+  # Fireball Lab (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), played by
+  # RagoPractice on the Bed Wars maps (fireball-lab: in its config.yml): fireball and TNT jumps at the
+  # real places of the maps, scored on the distance and the landing. Last in the Practice (Abel, 4/12:
+  # the new modes at the end).
+  fireball-lab:
+    nom: "&bFireball Lab"
+    categorie: entrainement
+    icone: FIREBALL
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Fireball and TNT jumps on the"
+      - "real Bed Wars maps: over a"
+      - "broken bridge, up onto an"
+      - "island. Land on the gold block:"
+      - "up to 100 points a jump."
   # The events a PREMIUM player hosts with /host (RagoPractice): hidden from the selector, the
   # players come in with /join while the server is told about it.
   event-sumo:

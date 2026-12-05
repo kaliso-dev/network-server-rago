@@ -119,6 +119,8 @@ final class Fireballs {
 
     /** The power of a TNT's blast: it reaches twice as many blocks. */
     static final double TNT_POWER = 4.0;
+    /** The ticks a lit TNT burns before it blows up, as in Bed Wars (52 in RagoBedwars too). */
+    static final int TNT_FUSE_TICKS = 52;
     /** The height of a player's eyes over their feet. */
     private static final double EYES = 1.62;
 

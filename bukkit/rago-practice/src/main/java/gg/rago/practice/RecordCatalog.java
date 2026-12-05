@@ -133,6 +133,8 @@ final class RecordCatalog {
         all.add(new Entry("bridge-chrono", bridge, Material.SANDSTONE, courses, courses.get(0),
                 new int[] {each, each, BridgeTraining.VARIANTS.length}));
         all.add(entry("block-aim", "Block aim", Material.GLOWSTONE_DUST, BlockAimTraining.variants()));
+        // Fireball Lab (the analysis of 5/12): the points of a series of ten jumps, a board for each level
+        all.add(entry("fireball-lab", "Fireball Lab", Material.FIREBALL, FireballLab.variants()));
         ALL = Collections.unmodifiableList(all);
         Set<String> ids = new HashSet<>();
         for (Board board : boards(ALL)) {
