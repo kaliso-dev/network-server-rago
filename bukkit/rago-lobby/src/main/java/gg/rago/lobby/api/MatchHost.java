@@ -33,8 +33,27 @@ public interface MatchHost {
     /**
      * The player asked to go back to the lobby in the middle of the game (/spawn, /lobby). The
      * host ends the player's part (a forfeit) and calls {@link LobbyService#sendToLobby(Player)}.
+     * A game that waits for them instead ({@link #rejoinable}) may keep them in it, gone back to the
+     * lobby, as after a disconnection: they come back with /rejoin ({@link #rejoin}).
      */
     void abandon(Player player);
+
+    /**
+     * True if the player, back in the lobby, may still go back into a game of this host they left
+     * ({@link #abandon}): /rejoin. False, the default: the games of this host let nobody back.
+     */
+    default boolean rejoinable(Player player) {
+        return false;
+    }
+
+    /**
+     * /rejoin: the player, in the lobby, goes back into the game they left ({@link #rejoinable}).
+     * The host calls {@link LobbyService#backInGame} and puts them in the game. False if no game of
+     * this host waits for them.
+     */
+    default boolean rejoin(Player player) {
+        return false;
+    }
 
     /**
      * The player goes from their game straight into a game of another mode (from a training to

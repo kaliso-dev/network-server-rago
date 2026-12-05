@@ -57,6 +57,8 @@ final class LobbyWelcome {
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "tellraw " + player.getName() + " " + json(category));
         }
         player.sendMessage(ChatColor.GRAY + "Or the " + ChatColor.WHITE + "compass" + ChatColor.GRAY + " of your hotbar, any time.");
+        new ChatLine().text("Lost? ", "gray").link("/help", "white", "/help", "What you can do here")
+                .text(" shows what you can do.", "gray").send(player);
         player.sendMessage(RULE);
     }
 

@@ -981,6 +981,46 @@ final class QueueController {
         return entry == null ? -1L : entry.waitedMillis(nowMillis);
     }
 
+    /**
+     * The ELO of the opponents the player may meet now in their first queue, a ranked one: their own
+     * ELO, give or take the gap the queue accepts after this long ({@link gg.rago.game.RatingWindow},
+     * wider as they wait); null out of a ranked queue.
+     */
+    int[] range(Player player, long nowMillis) {
+        GameMode mode = matchmaker.queueOf(player.getUniqueId());
+        QueueEntry entry = mode == null || !mode.ranked() ? null : matchmaker.entryOf(player.getUniqueId(), mode.id());
+        if (entry == null) {
+            return null;
+        }
+        return range(entry.rating(), settings.window().width(entry.waitedMillis(nowMillis)));
+    }
+
+    /** The ELO from {@code rating - width} to {@code rating + width}, never below 0. */
+    static int[] range(double rating, int width) {
+        long middle = Math.round(rating);
+        return new int[] {(int) Math.max(0L, middle - width), (int) (middle + width)};
+    }
+
+    /** True if a game the player left with /spawn waits for them: /rejoin ({@link MatchHost#rejoinable}). */
+    boolean rejoinable(Player player) {
+        for (MatchHost host : hosts.values()) {
+            if (host.rejoinable(player)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** /rejoin: back into the game the player left with /spawn; false if none waits for them. */
+    boolean rejoin(Player player) {
+        for (MatchHost host : hosts.values()) {
+            if (host.rejoinable(player)) {
+                return host.rejoin(player);
+            }
+        }
+        return false;
+    }
+
     int waiting(String modeId) {
         return matchmaker.waiting(modeId);
     }

@@ -119,6 +119,12 @@ final class BedwarsHost implements MatchHost, Listener {
 
     private final RagoBedwars plugin;
     private final Map<UUID, BedwarsGame> games = new HashMap<>();
+    /**
+     * The players gone back to the lobby with /spawn from a game that waits for them, as after a
+     * disconnection ({@link BedwarsGame#mayComeBack}): out of {@link #games}, so that nothing of the
+     * game reaches them in the lobby, until /rejoin ({@link #rejoin}) or the end of their wait.
+     */
+    private final Map<UUID, BedwarsGame> inLobby = new HashMap<>();
     private final List<BedwarsGame> running = new ArrayList<>();
     /** The players in the waiting lobby of their private game (Bedwars Normal), by its waiting lobby. */
     private final Map<UUID, PrivateWaitingLobby> waiting = new HashMap<>();
@@ -747,9 +753,47 @@ final class BedwarsHost implements MatchHost, Listener {
             // in the waiting lobby of their private game, or nowhere: back to the lobby
             leaveWaiting(player.getUniqueId());
             plugin.lobby().sendToLobby(player);
+        } else if (game.mayComeBack(player) && game.bedStands(player.getUniqueId())) {
+            // a game of Bed Wars (not a duel) goes on without them and waits for them, as after a
+            // disconnection: they come back with /rejoin (with no bed: out of the game, as before)
+            games.remove(player.getUniqueId());
+            inLobby.put(player.getUniqueId(), game);
+            game.away(player, true);
+            plugin.lobby().sendToLobby(player);
         } else {
             game.leave(player, true);
         }
+    }
+
+    /** Back in the lobby with /spawn from a game that still waits for them. */
+    @Override
+    public boolean rejoinable(Player player) {
+        BedwarsGame game = inLobby.get(player.getUniqueId());
+        return game != null && game.awaits(player.getUniqueId());
+    }
+
+    /** /rejoin: back into the game they left with /spawn, as after a disconnection ({@link BedwarsGame#returned}). */
+    @Override
+    public boolean rejoin(Player player) {
+        UUID id = player.getUniqueId();
+        BedwarsGame game = inLobby.get(id);
+        if (game == null || !game.awaits(id) || games.containsKey(id)) {
+            return false;
+        }
+        inLobby.remove(id);
+        games.put(id, game);
+        if (!plugin.lobby().backInGame(player, game.modeId())) {
+            games.remove(id);
+            inLobby.put(id, game);
+            return false;
+        }
+        game.returned(player);
+        return true;
+    }
+
+    /** The game this player went back to the lobby from and which waits for them, or null. */
+    BedwarsGame inLobbyFrom(UUID player) {
+        return inLobby.get(player);
     }
 
     // --- Games ----------------------------------------------------------------------------------
@@ -787,6 +831,15 @@ final class BedwarsHost implements MatchHost, Listener {
     /** The player no longer belongs to their game. */
     void release(UUID player) {
         games.remove(player);
+    }
+
+    /**
+     * The player is out of this game: not in it any more, nor waited for in the lobby; a game they
+     * play now (another one) keeps them.
+     */
+    void release(UUID player, BedwarsGame game) {
+        games.remove(player, game);
+        inLobby.remove(player, game);
     }
 
     /** The player joined this game while it was on (an open game, a practice waiting for its players). */
@@ -837,6 +890,7 @@ final class BedwarsHost implements MatchHost, Listener {
                 games.remove(id);
             }
         }
+        inLobby.values().removeIf(left -> left == game);
         if (running.remove(game)) {
             plugin.instances().release(game.instance());
         }

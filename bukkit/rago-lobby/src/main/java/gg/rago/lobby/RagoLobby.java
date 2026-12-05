@@ -123,6 +123,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private final Set<UUID> arrivedOnce = new HashSet<>();
     /** The players leaving their game themselves (/spawn): not put back in a queue on their own. */
     private final Set<UUID> leaving = new HashSet<>();
+    /** The opponents of each player's last game, for /report alone after it. */
+    private final Map<UUID, List<UUID>> lastOpponents = new HashMap<>();
     /** The mode the Play again paper queues, for each player back from a game (see NextGame). */
     private final Map<UUID, String> playAgain = new HashMap<>();
     /** Until when the Play again paper stays in the hotbar (then [PLAY AGAIN] and /playagain only). */
@@ -133,6 +135,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     /** How long the Play again paper stays in the hotbar after a game. */
     static final long PLAY_AGAIN_PAPER_MS = 10000L;
     private final NextGame nextGame = new NextGame(this);
+    /** The line above the hotbar: where the player stands (watching, a game to rejoin, the queue). */
+    private final StatusBar statusBar = new StatusBar(this);
+    /** The players who wait in a queue without a move for 5 minutes leave it. */
+    private final QueueIdle queueIdle = new QueueIdle(this);
     /** The seconds a won game lasts after its end (fin-de-partie-secondes). */
     private int endSeconds = 3;
     /** The ranked queues closed for a while after a forfeit (file.abandon-classe-minutes). */
@@ -395,6 +401,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         getServer().getPluginManager().registerEvents(headLines, this);
         cosmetics.start();
         getServer().getPluginManager().registerEvents(kitEditor, this);
+        getServer().getPluginManager().registerEvents(queueIdle, this);
+        getServer().getPluginManager().registerEvents(new HelpMenu(this), this);
         replays = new ReplayService(this, getConfig());
         if (replays.enabled()) {
             getServer().getPluginManager().registerEvents(replays, this);
@@ -402,7 +410,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         LobbyCommands commands = new LobbyCommands(this);
         for (String name : new String[] {"lobby", "spawn", "playagain", "queue", "play", "ranked", "duel", "hypixel", "party", "pc",
-                "chat", "replay", "privategame"}) {
+                "chat", "replay", "privategame", "rejoin"}) {
             getCommand(name).setExecutor(commands);
             getCommand(name).setTabCompleter(commands);
         }
@@ -426,6 +434,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
                 ranks.refresh(player);
             }
             scoreboard.updateAll();
+            queueIdle.tick();
+            statusBar.tick();
             headLines.tick();
             bots.second();
             ownerTools.second();
@@ -612,6 +622,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (fromGame) {
             // the paper of the game before goes: NextGame gives the one of this game
             playAgain.remove(id);
+            if (!lastOpponents.isEmpty()) {
+                this.lastOpponents.put(id, lastOpponents);
+            }
         }
         state.leaveGame(player.getUniqueId());
         scoreboard.setGameLines(player.getUniqueId(), null);
@@ -628,11 +641,31 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (fromGame) {
             // after the game's last words (XP, points, ELO): [PLAY AGAIN], [REMATCH]
             getServer().getScheduler().runTaskLater(this, () -> nextGame.offer(player, lastMode, lastOpponents, left), 20L);
+        } else if (joining) {
+            // back on the server while the game they left with /l still waits for them: [REJOIN]
+            getServer().getScheduler().runTaskLater(this, () -> {
+                if (player.isOnline() && state.isInLobby(player) && queues.rejoinable(player)) {
+                    nextGame.offerRejoin(player);
+                }
+            }, 40L);
         }
         if (replays != null && replays.enabled()) {
             // the [REPLAY] clicked at the end of the game
             replays.backInLobby(player);
         }
+    }
+
+    /** The players /report alone lists: the opponents of the player's game, else of their last one. */
+    List<UUID> opponentsToReport(Player player) {
+        UUID id = player.getUniqueId();
+        if (state.isInGame(player) && !state.isWatching(id)) {
+            List<UUID> now = new ArrayList<>(state.opponentsOf(id));
+            if (!now.isEmpty()) {
+                return now;
+            }
+        }
+        List<UUID> last = lastOpponents.get(id);
+        return last == null ? Collections.<UUID>emptyList() : last;
     }
 
     /** Where players come back to the lobby: the return point, else the spawn. */

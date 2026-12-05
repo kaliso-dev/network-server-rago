@@ -548,12 +548,21 @@ final class LobbyScoreboard {
             // the first queue joined, and how many others: "Queue: Sumo +1"
             lines.add(cut(ChatColor.WHITE + "Queue: " + waiting.get(0).name()
                     + (waiting.size() > 1 ? ChatColor.GRAY + " +" + (waiting.size() - 1) : "")));
-            lines.add(ChatColor.WHITE + "Waiting: " + Brand.ACCENT
-                    + clock(queues.waited(player, System.currentTimeMillis())));
+            long now = System.currentTimeMillis();
+            lines.add(cut(waitingLine(queues.waited(player, now), queues.range(player, now))));
         }
         lines.add(blank(4));
         lines.add(cut(settings.address()));
         return lines;
+    }
+
+    /**
+     * "Waiting: 0:42", and in a ranked queue the ELO of the opponents it may find now, wider as the
+     * player waits: "Waiting: 0:42 (1100-1300)".
+     */
+    static String waitingLine(long waitedMillis, int[] range) {
+        return ChatColor.WHITE + "Waiting: " + Brand.ACCENT + clock(waitedMillis)
+                + (range == null ? "" : ChatColor.GRAY + " (" + range[0] + "-" + range[1] + ")");
     }
 
     /** "45%" for 0.45; never 100% before the level is reached. */

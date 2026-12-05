@@ -1164,21 +1164,26 @@ motd:
   - "&6&lNEW &8» &eHypixel knockback&7, &eprestiges &7& &eseason badges"
 
 # The tips told to the lobby, one every "minutes", in turn. One prefix for the server's messages:
-# RAGO in bold red, then » in dark grey; short lines in English, starting with a verb.
+# RAGO in bold red, then » in dark grey; short lines in English, starting with a verb. Most teach
+# what a new player cannot guess (help, leaving and coming back, kits, reports, parties), the others
+# are the offers of the network, between them.
 annonces:
   minutes: 5
   messages:
-    - "&c&lRAGO &8» &7Earn Rago Points in every game, spend them in the &e/shop&7."
+    - "&c&lRAGO &8» &7Lost? Type &e/help&7: the essentials, and every command to click."
     - "&c&lRAGO &8» &7Claim your daily reward with &e/daily&7: days in a row give more."
-    - "&c&lRAGO &8» &7Add your friends with &e/friend add&7, play together in a &e/party&7."
-    - "&c&lRAGO &8» &7Climb the ranked divisions, from Coal to Obsidian: &e/top elo&7."
-    - "&c&lRAGO &8» &7Read the news and the store on &erago-optimizer.com&7."
-    - "&c&lRAGO &8» &7Pick ranks, cosmetics and the colour of your &d+&7 in the &e/shop&7."
+    - "&c&lRAGO &8» &7&e/l&7 in a duel gives up the game; in Bed Wars, &e/rejoin&7 takes you back while it goes on."
+    - "&c&lRAGO &8» &7Arrange your kits with the &ebook&7 of your hotbar: every game gives them your way."
+    - "&c&lRAGO &8» &7Earn Rago Points in every game, spend them in the &e/shop&7."
+    - "&c&lRAGO &8» &7Report a cheater with &e/report&7 after the game: click their name, then the reason."
+    - "&c&lRAGO &8» &7Play with friends: &e/party invite <name>&7, the leader queues for the whole party."
     - "&c&lRAGO &8» &7Go &d[PREMIUM+]&7: +50% XP, /fly, the &d+&7 and gadgets of its own on &erago-optimizer.com&7."
-    - "&c&lRAGO &8» &7Get Rago Optimizer on &erago-optimizer.com&7."
-    - "&c&lRAGO &8» &7Play any game for Rago Points, spend them in the &e/shop&7."
-    - "&c&lRAGO &8» &7Download Rago Optimizer and read its news: &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Join up to 3 queues at once with the &ecompass&7: the first game found takes you."
+    - "&c&lRAGO &8» &7Climb the ranked divisions, from Coal to Obsidian: &e/top elo&7."
     - "&c&lRAGO &8» &7Grab the &6Starter Pack&7: 20,000 Rago Points, 5 boosters and 3 cosmetics for 3.99€: &e/pack"
+    - "&c&lRAGO &8» &7Watch a friend's game with &e/spectate <name>&7."
+    - "&c&lRAGO &8» &7Set Play again to Automatic in &e/settings&7: after a game, back in the same queue on your own."
+    - "&c&lRAGO &8» &7Get Rago Optimizer on &erago-optimizer.com&7."
     - "&c&lRAGO &8» &7Host Sumo, Brackets and LMS for the whole server with &d[PREMIUM+]&7: &e/host"
 
 # What /discord, /site, /rules and /store show (one line or a list).

@@ -82,6 +82,9 @@ final class LobbyCommands implements TabExecutor {
             case "spawn":
                 lobby.goToSpawn(player);
                 return true;
+            case "rejoin":
+                rejoin(player);
+                return true;
             case "playagain":
                 lobby.playAgainNow(player);
                 return true;
@@ -112,6 +115,22 @@ final class LobbyCommands implements TabExecutor {
                 return admin(player, args);
             default:
                 return false;
+        }
+    }
+
+    /**
+     * /rejoin: back into the game of Bed Wars the player left with /spawn, while it waits for them;
+     * from the lobby, or from a game they only watch.
+     */
+    private void rejoin(Player player) {
+        if (lobby.state().isWatching(player.getUniqueId()) && lobby.queues().rejoinable(player)) {
+            lobby.goToSpawn(player);
+        }
+        if (lobby.state().isInGame(player)) {
+            player.sendMessage(ChatColor.RED + "You are in a game: go back to the lobby first (/l).");
+        } else if (!lobby.queues().rejoin(player)) {
+            player.sendMessage(ChatColor.RED + "No game waits for you. " + ChatColor.GRAY
+                    + "(/rejoin takes you back into a game of Bed Wars you left with /l, while it goes on.)");
         }
     }
 

@@ -1676,6 +1676,14 @@ class BedwarsGame {
      * {@link #returned}.
      */
     void away(Player player) {
+        away(player, false);
+    }
+
+    /**
+     * The same, gone back to the lobby with /spawn ({@code toLobby}, the host keeps them apart: in the
+     * lobby, nothing of the game reaches them) rather than off the server; back with /rejoin.
+     */
+    void away(Player player, boolean toLobby) {
         Gamer gamer = gamers.get(player.getUniqueId());
         plugin.watchers().playerLeft(this, player);
         gamer.away = true;
@@ -1683,14 +1691,24 @@ class BedwarsGame {
         gamer.respawning = false;
         cancel(gamer.respawn);
         gamer.respawn = null;
-        broadcast(gamer.coloured() + ChatColor.GRAY + " disconnected.", null);
+        broadcast(gamer.coloured() + ChatColor.GRAY + (toLobby ? " went to the lobby: they may come back." : " disconnected."), null);
         sidebars();
     }
 
-    /** True if this player left the server in this game and may still come back into it. */
+    /** True while this player's bed stands: away, they may come back to their island. */
+    boolean bedStands(UUID player) {
+        Gamer gamer = gamers.get(player);
+        return gamer != null && gamer.team.bed;
+    }
+
+    /**
+     * True if this player left this game (off the server, or back in the lobby with /spawn) and may
+     * still come back into it.
+     */
     boolean awaits(UUID player) {
         Gamer gamer = gamers.get(player);
-        return gamer != null && gamer.away && !gamer.eliminated && phase != Phase.ENDED && host.gameOf(player) == this;
+        return gamer != null && gamer.away && !gamer.eliminated && phase != Phase.ENDED
+                && (host.gameOf(player) == this || host.inLobbyFrom(player) == this);
     }
 
     /**
@@ -1758,7 +1776,8 @@ class BedwarsGame {
 
     /**
      * Each second: a player gone for {@link #RETURN_MILLIS} with no teammate playing on is out of
-     * the game, a forfeit (the ranked queues close for a while, as when one leaves).
+     * the game, a forfeit (the ranked queues close for a while, as when one leaves); at once if their
+     * bed is gone (they could only come back to be out: the others do not wait for them).
      */
     private void awayTooLong() {
         long now = System.currentTimeMillis();
@@ -1766,13 +1785,21 @@ class BedwarsGame {
             if (phase != Phase.PLAYING) {
                 return;
             }
-            if (!gamer.away || gamer.eliminated || now - gamer.awaySince < RETURN_MILLIS || teammatePlays(gamer)) {
+            if (!gamer.away || gamer.eliminated || teammatePlays(gamer)
+                    || gamer.team.bed && now - gamer.awaySince < RETURN_MILLIS) {
                 continue;
             }
+            boolean inLobby = host.inLobbyFrom(gamer.id) == this;
             gamer.eliminated = true;
             plugin.lobby().forfeited(modeId, gamer.id);
-            host.release(gamer.id);
-            broadcast(gamer.coloured() + ChatColor.GRAY + " did not come back in time: out of the game.", null);
+            host.release(gamer.id, this);
+            broadcast(gamer.coloured() + ChatColor.GRAY + (gamer.team.bed ? " did not come back in time: out of the game."
+                    : " has no bed any more: out of the game."), null);
+            Player player = inLobby ? Bukkit.getPlayer(gamer.id) : null;
+            if (player != null) {
+                // in the lobby: their /rejoin is over
+                player.sendMessage(ChatColor.RED + "Your game of " + modeName + " went on without you: you are out of it.");
+            }
             left(gamer);
             teamOut(gamer.team);
             sidebars();
