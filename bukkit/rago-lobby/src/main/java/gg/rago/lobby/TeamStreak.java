@@ -9,7 +9,7 @@ import java.util.UUID;
 
 /**
  * The win streak of one team in one mode (one player in a 1v1, two in a 2v2...): its wins in a
- * row, and the longest run it reached ever, during the day and during the week. A team is the
+ * row, and the longest run it reached ever, during the day, the week and the month. A team is the
  * same players together: a player who wins with someone else starts another team's streak. Main
  * thread only.
  */
@@ -22,6 +22,9 @@ final class TeamStreak {
     int dayBest;
     String week = "";
     int weekBest;
+    /** The month, 2026-12 ({@link StatsPeriod#monthOf}). */
+    String month = "";
+    int monthBest;
 
     TeamStreak(Collection<UUID> players) {
         if (players.isEmpty()) {
@@ -58,10 +61,16 @@ final class TeamStreak {
             week = weekKey;
             weekBest = 0;
         }
+        String monthKey = StatsPeriod.monthOf(dayKey);
+        if (!monthKey.equals(month)) {
+            month = monthKey;
+            monthBest = 0;
+        }
         streak++;
         best = Math.max(best, streak);
         dayBest = Math.max(dayBest, streak);
         weekBest = Math.max(weekBest, streak);
+        monthBest = Math.max(monthBest, streak);
     }
 
     /** The team lost: its streak ends. */
@@ -69,13 +78,15 @@ final class TeamStreak {
         streak = 0;
     }
 
-    /** The longest run of the period: 0 for a day or a week that is over. */
+    /** The longest run of the period: 0 for a day, a week or a month that is over. */
     int best(StatsPeriod period, String dayKey, String weekKey) {
         switch (period) {
             case DAY:
                 return dayKey.equals(day) ? dayBest : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekBest : 0;
+            case MONTH:
+                return !month.isEmpty() && month.equals(StatsPeriod.monthOf(dayKey)) ? monthBest : 0;
             default:
                 return best;
         }

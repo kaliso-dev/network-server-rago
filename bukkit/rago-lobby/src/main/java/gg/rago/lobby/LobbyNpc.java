@@ -217,9 +217,9 @@ final class LobbyNpc {
         return selector;
     }
 
-    /** The games a ratio (FKDR, WLR) needs on a wall of the selector, over this period; none ever. */
+    /** The games a ratio (FKDR, WLR) needs on a wall of the selector, over this period (a month: as a week); none ever. */
     int minimumGames(StatsPeriod over) {
-        return over == StatsPeriod.DAY ? minimumDay : over == StatsPeriod.WEEK ? minimumWeek : 0;
+        return over == StatsPeriod.DAY ? minimumDay : over == StatsPeriod.WEEK || over == StatsPeriod.MONTH ? minimumWeek : 0;
     }
 
     /** The period of the boards of a wall, fixed; null when each player chooses it with a click. */

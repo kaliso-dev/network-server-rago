@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiPredicate;
 import java.util.function.ToIntFunction;
 
 /**
@@ -47,6 +48,10 @@ public final class Matchmaker {
     private final Map<UUID, List<String>> queuesOf = new HashMap<>();
     /** The priority of each player in the queues not ranked (their rank): 0 for none ({@link ModeQueue#poll(long, ToIntFunction)}). */
     private ToIntFunction<UUID> priorities = player -> 0;
+    /** Everyone plays with everyone: the ranked queues, and the others by default. */
+    private static final BiPredicate<UUID, UUID> EVERYONE = (one, other) -> true;
+    /** Whether a player accepts to play with another in a queue not ranked (the opponent's ping they allow). */
+    private BiPredicate<UUID, UUID> accepts = EVERYONE;
 
     public Matchmaker(Collection<GameMode> modes, RatingWindow window) {
         for (GameMode mode : modes) {
@@ -359,6 +364,15 @@ public final class Matchmaker {
     }
 
     /**
+     * Whether a player accepts to play with another, read at each poll and asked both ways for every
+     * two players of a match (the highest ping each one allows its opponents). Everyone by default;
+     * never asked in a ranked queue, where a setting must not pick the opponents.
+     */
+    public void setAccepts(BiPredicate<UUID, UUID> accepts) {
+        this.accepts = java.util.Objects.requireNonNull(accepts, "accepts");
+    }
+
+    /**
      * Takes out of every queue the matches that can start now, a player in one match at most: the
      * first match found takes its players out of every other queue, but a match of a mode played
      * alone only out of its own (they keep their place in the others while they play it).
@@ -368,7 +382,7 @@ public final class Matchmaker {
         Set<UUID> busy = new HashSet<>();
         for (ModeQueue queue : queues.values()) {
             boolean alone = alone(queue.mode());
-            for (MatchProposal match : queue.poll(nowMillis, priorities, busy)) {
+            for (MatchProposal match : queue.poll(nowMillis, priorities, busy, queue.mode().ranked() ? EVERYONE : accepts)) {
                 for (UUID player : match.players()) {
                     busy.add(player);
                     forget(player, queue.mode().id());

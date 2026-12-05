@@ -24,7 +24,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
     static final String[] NAMES = {"shop", "gift", "profile", "daily", "friend", "msg", "reply", "rank", "points", "top", "stats",
         "fly", "staffchat", "vanish", "freeze", "report", "reports", "clearchat", "mutechat", "ban", "unban", "mute", "unmute", "kick",
         "warn", "history", "staff", "discord", "rules", "site", "store", "style", "level", "quests", "display", "nick", "realname", "booster", "pack", "settings", "season",
-        "titles", "spectate", "ping"};
+        "titles", "spectate", "ping", "achievements", "halloffame"};
 
     private static final String[] TOPS = {"elo", "level", "wins", "kills", "fkdr", "streak", "games", "points"};
 
@@ -70,6 +70,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
         if (rewards.length() > 0) {
             sender.sendMessage(rewards.toString());
         }
+        sender.sendMessage(ChatColor.GRAY + "The ten best of each ranked ELO, season by season: " + Brand.ACCENT + "/halloffame");
         if (!(sender instanceof Player)) {
             return;
         }
@@ -178,6 +179,11 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "season":
                 season(sender);
+                return true;
+            case "halloffame":
+                if ((player = player(sender)) != null) {
+                    lobby.hallOfFame().open(player);
+                }
                 return true;
             case "settings":
                 if ((player = player(sender)) != null) {
@@ -365,6 +371,11 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "pack":
                 pack(sender, args);
+                return true;
+            case "achievements":
+                if ((player = player(sender)) != null) {
+                    lobby.achievements().open(player);
+                }
                 return true;
             case "titles":
                 if ((player = player(sender)) != null) {

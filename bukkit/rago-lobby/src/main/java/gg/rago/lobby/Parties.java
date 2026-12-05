@@ -150,15 +150,28 @@ final class Parties implements Listener {
                 return true;
             }
             partyChannel.add(player.getUniqueId());
+            leaveClanChannel(player);
             player.sendMessage(ChatColor.GREEN + "You are now in the " + ChatColor.GOLD + "PARTY" + ChatColor.GREEN + " channel");
             return true;
         }
         if (channel.equals("a") || channel.equals("all")) {
             partyChannel.remove(player.getUniqueId());
+            leaveClanChannel(player);
             player.sendMessage(ChatColor.GREEN + "You are now in the " + ChatColor.GOLD + "ALL" + ChatColor.GREEN + " channel");
             return true;
         }
         return false;
+    }
+
+    private void leaveClanChannel(Player player) {
+        if (lobby.clans() != null) {
+            lobby.clans().forget(player.getUniqueId());
+        }
+    }
+
+    /** /chat clan: the player's chat goes to their clan, no longer to their party. */
+    void leaveChannel(UUID player) {
+        partyChannel.remove(player);
     }
 
     private void help(Player player) {

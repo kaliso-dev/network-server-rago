@@ -84,6 +84,13 @@ final class ProfileMenu {
         this.levels = levels;
     }
 
+    /** The achievements, between the titles and the daily reward; null: not there. */
+    private PlayerAchievements achievements;
+
+    void setAchievements(PlayerAchievements achievements) {
+        this.achievements = achievements;
+    }
+
     void setTitles(TitlesMenu titles) {
         this.titles = titles;
     }
@@ -150,6 +157,8 @@ final class ProfileMenu {
     static final int ROWS = 6;
     static final int TITLES_SLOT = 48;
     static final int DAILY_SLOT = 50;
+    /** Between the titles and the daily reward. */
+    static final int ACHIEVEMENTS_SLOT = 49;
 
     void open(Player player) {
         PlayerStats profile = profiles.of(player);
@@ -197,6 +206,13 @@ final class ProfileMenu {
                     "A title for each mode, earned", "with wins: Sumo Gold III...", "", "Yours: " + (worn == null
                             ? ChatColor.DARK_GRAY + "none yet" : worn.text()), "",
                     Brand.ACCENT + "Click to see them")), (p, right) -> titles.open(p));
+        }
+        if (achievements != null) {
+            menu.set(ACHIEVEMENTS_SLOT, ClickMenu.item(Material.DIAMOND, 0, ChatColor.YELLOW + "Achievements", listOf(
+                    "Wins, kills, streaks, levels...", "five tiers each, worth", "achievement points and Rago", "Points.", "",
+                    "Yours: " + ChatColor.YELLOW + Achievements.points(profile.achievements()) + ChatColor.GRAY + "/"
+                            + Achievements.maxPoints() + " points", "",
+                    Brand.ACCENT + "Click to see them")), (p, right) -> achievements.open(p));
         }
         boolean ready = profiles.dailyReady(player.getUniqueId());
         menu.set(DAILY_SLOT, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
@@ -250,8 +266,11 @@ final class ProfileMenu {
      * The rows of the settings: a row of space on top, two rows of settings, a row of space, then
      * Go back (Abel, 3/12: « rajouter une ligne de vide entre les items et la fleche de retour »).
      */
-    static final int SETTINGS_ROWS = 5;
-    static final int SETTINGS_BACK_SLOT = 40;
+    static final int SETTINGS_ROWS = 6;
+    static final int SETTINGS_BACK_SLOT = 49;
+    /** The settings of the games not ranked, in the row under the others. */
+    static final int AUTO_REMATCH_SLOT = 30;
+    static final int OPPONENT_PING_SLOT = 32;
 
     void openSettings(Player player) {
         final PlayerStats profile = profiles.of(player);
@@ -307,6 +326,19 @@ final class ProfileMenu {
                 profile.autoRequeue(), "After a game, back in the", "same queue on your own, or", "with the [PLAY AGAIN] button."),
                 (p, right) -> {
                     profile.setAutoRequeue(!profile.autoRequeue());
+                    saved(p, profile);
+                });
+        menu.set(AUTO_REMATCH_SLOT, toggle(Material.GOLD_SWORD, "Auto rematch", profile.autoRematch() ? "On" : "Off",
+                profile.autoRematch(), "After a 1v1 not ranked, the", "rematch starts on its own", "when your opponent has it", "on too."),
+                (p, right) -> {
+                    profile.setAutoRematch(!profile.autoRematch());
+                    saved(p, profile);
+                });
+        menu.set(OPPONENT_PING_SLOT, toggle(Material.DIODE, "Opponent ping", OpponentPing.label(profile.maxPing()),
+                profile.maxPing() != OpponentPing.ANY, "The highest ping of the", "players you meet in the", "queues not ranked (never",
+                "in ranked).", "Left click: next, right", "click: back."),
+                (p, right) -> {
+                    profile.setMaxPing(right ? OpponentPing.previous(profile.maxPing()) : OpponentPing.next(profile.maxPing()));
                     saved(p, profile);
                 });
         menu.set(SETTINGS_BACK_SLOT, ClickMenu.back("My profile"), (p, right) -> open(p));

@@ -64,6 +64,8 @@ final class QueueController {
     /** When each player's 2v2 queue was last told to the lobby. */
     /** The place of each player in the queues, from their ranks (PREMIUM+ before VIP before the others). */
     private java.util.function.ToIntFunction<UUID> priorities = id -> 0;
+    /** Whether a player accepts to play with another in a queue not ranked (/settings: the opponent's ping). */
+    private java.util.function.BiPredicate<UUID, UUID> accepts = (one, other) -> true;
     private final Map<UUID, Long> announcedAt = new HashMap<>();
     /** The parties choosing their teams before a private game of Bedwars Normal. */
     private final TeamRooms rooms;
@@ -82,6 +84,7 @@ final class QueueController {
         this.logger = lobby.getLogger();
         this.matchmaker = new Matchmaker(settings.catalog().all(), settings.window());
         this.matchmaker.setPriorities(id -> priorities.applyAsInt(id));
+        this.matchmaker.setAccepts((one, other) -> accepts.test(one, other));
         this.onChange = onChange;
         this.rooms = new TeamRooms(this, settings, state, parties, lobby);
     }
@@ -267,6 +270,10 @@ final class QueueController {
                         + ChatColor.GREEN + (map == null ? "" : " on " + ChatColor.WHITE + map + ChatColor.GREEN) + " ("
                         + format(mode) + ", " + matchmaker.waiting(mode.id()) + " waiting)."
                         + (!mode.ranked() && priorities.applyAsInt(id) > 0 ? ChatColor.AQUA + " Priority queue." : ""));
+                PlayerStats profile = lobby.profiles() == null ? null : lobby.profiles().of(player);
+                if (!mode.ranked() && !Matchmaker.alone(mode) && profile != null && profile.maxPing() != OpponentPing.ANY) {
+                    player.sendMessage(ChatColor.GRAY + "Only players with a ping up to " + profile.maxPing() + " ms (/settings).");
+                }
                 int queues = matchmaker.queuesOf(id).size();
                 if (inGame && state.isWatching(id)) {
                     player.sendMessage(ChatColor.GRAY + "Keep spectating: the game found takes you out of the game you watch"
@@ -882,6 +889,11 @@ final class QueueController {
     /** Where each player stands in the queues: the ranks of the web store first. */
     void setPriorities(java.util.function.ToIntFunction<UUID> priorities) {
         this.priorities = priorities;
+    }
+
+    /** Whether a player accepts to play with another, asked both ways in the queues not ranked. */
+    void setAccepts(java.util.function.BiPredicate<UUID, UUID> accepts) {
+        this.accepts = accepts;
     }
 
     /** The map the player waits for in this mode's queue (null: any map, or not waiting there). */

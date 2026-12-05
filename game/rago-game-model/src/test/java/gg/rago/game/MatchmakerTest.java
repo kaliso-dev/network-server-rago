@@ -224,4 +224,35 @@ class MatchmakerTest {
         assertNull(matchmaker.entryOf(C), "without D, C's party does not come back");
         assertEquals(SUMO, matchmaker.queueOf(D));
     }
+
+    private static final GameMode RANKED_SUMO = new GameMode("ranked-sumo", "Ranked Sumo", 2, 1, true);
+    private static final UUID E = new UUID(0, 5);
+
+    @Test
+    void twoPlayersWhoDoNotAcceptEachOtherDoNotMeetOutOfTheRankedQueues() {
+        Matchmaker matchmaker = new Matchmaker(Arrays.asList(SUMO, RANKED_SUMO, DOUBLES), RatingWindow.DEFAULT);
+        matchmaker.setAccepts((one, other) -> !(one.equals(A) && other.equals(B)));
+        matchmaker.join(A, "sumo", 1000, 0);
+        matchmaker.join(B, "sumo", 1000, 10);
+        assertTrue(matchmaker.poll(20).isEmpty(), "A does not accept B: asked both ways, B waits too");
+        assertEquals(2, matchmaker.waiting("sumo"));
+        matchmaker.join(C, "sumo", 1000, 30);
+        List<MatchProposal> matches = matchmaker.poll(40);
+        assertEquals(1, matches.size());
+        assertEquals(Arrays.asList(A, C), matches.get(0).players(), "A, the oldest, plays the next one they accept");
+        assertTrue(matchmaker.isWaiting(B, "sumo"));
+
+        matchmaker.join(A, "ranked-sumo", 1000, 50);
+        matchmaker.join(B, "ranked-sumo", 1000, 60);
+        assertEquals(1, matchmaker.poll(70).size(), "ranked: the setting picks no opponent");
+
+        matchmaker.setAccepts((one, other) -> !(one.equals(E) && other.equals(D)));
+        matchmaker.join(A, "bw-2v2", 1000, 80);
+        matchmaker.join(C, "bw-2v2", 1000, 90);
+        matchmaker.join(D, "bw-2v2", 1000, 100);
+        matchmaker.join(E, "bw-2v2", 1000, 110);
+        assertTrue(matchmaker.poll(120).isEmpty(), "every two players of a match, teammates too");
+        matchmaker.setAccepts((one, other) -> true);
+        assertEquals(1, matchmaker.poll(130).size());
+    }
 }

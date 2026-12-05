@@ -38,7 +38,7 @@ import org.bukkit.plugin.Plugin;
  * or more), as on Minemen, and the player's position among all of them. Open menus are refreshed every second, for the queue counts.
  * The top row of the compass is "Popular now": the modes with players in a game or in the queue
  * right now (the most first, three at most) and the challenge of the day of the trainings, each a
- * click away. The mode marked commencer-ici: (the block clutch) shines with
+ * click away, after the two modes the viewer played last ("Played recently"). The mode marked commencer-ici: (the block clutch) shines with
  * "Start here", in its category, its group and on the category's item. The category of the parties
  * (party: true, plan 3.7) has no modes of its own: it shows the games the viewer's party plays
  * against itself, at its size.
@@ -129,6 +129,8 @@ final class ModeMenu {
 
     /** Modes in "Popular now", at most. */
     static final int MAX_POPULAR = 3;
+    /** Modes the viewer played recently, at most, before "Popular now" in its row. */
+    static final int MAX_RECENT_SHOWN = 2;
 
     void setDuels(DuelRequests duels) {
         this.duels = duels;
@@ -825,7 +827,13 @@ final class ModeMenu {
                 candidates.add(id);
             }
         }
-        List<String> shown = new ArrayList<>(popular(candidates, id -> playing.getOrDefault(id, 0), queues::waiting, MAX_POPULAR));
+        // first the modes the viewer played last, then the popular ones among the others
+        PlayerStats profile = viewer == null || book == null ? null : book.get(viewer.getUniqueId());
+        List<String> recent = profile == null ? new ArrayList<String>() : recent(profile.recentModes(), candidates, MAX_RECENT_SHOWN);
+        List<String> others = new ArrayList<>(candidates);
+        others.removeAll(recent);
+        List<String> shown = new ArrayList<>(recent);
+        shown.addAll(popular(others, id -> playing.getOrDefault(id, 0), queues::waiting, MAX_POPULAR));
         if (challengeMode != null && queues.isPlayable(challengeMode)) {
             shown.add(Holder.CHALLENGE);
         }
@@ -841,7 +849,8 @@ final class ModeMenu {
                 inventory.setItem(slot, challengeIcon());
             } else {
                 ModeDisplay display = settings.display(id);
-                inventory.setItem(slot, popularIcon(display, playing.getOrDefault(id, 0), current.contains(display.mode()), viewer));
+                inventory.setItem(slot, popularIcon(display, playing.getOrDefault(id, 0), current.contains(display.mode()), viewer,
+                        recent.contains(id)));
             }
         }
     }
@@ -864,14 +873,28 @@ final class ModeMenu {
         return busy.subList(0, Math.min(Math.max(0, max), busy.size()));
     }
 
-    /** A mode of "Popular now": who plays it, who waits for it, and the click. */
-    private ItemStack popularIcon(ModeDisplay display, int playing, boolean waitingHere, HumanEntity viewer) {
+    /**
+     * The modes played recently that the compass shows, the last first: those still among the
+     * candidates (open, in the selector), each once, {@code max} at most.
+     */
+    static List<String> recent(List<String> played, List<String> candidates, int max) {
+        List<String> shown = new ArrayList<>();
+        for (String id : played) {
+            if (shown.size() < max && candidates.contains(id) && !shown.contains(id)) {
+                shown.add(id);
+            }
+        }
+        return shown;
+    }
+
+    /** A mode of "Popular now", or one the viewer played recently: who plays it, who waits for it, and the click. */
+    private ItemStack popularIcon(ModeDisplay display, int playing, boolean waitingHere, HumanEntity viewer, boolean recent) {
         GameMode mode = display.mode();
         ItemStack item = new ItemStack(display.icon(), stack(queues.playingAll().getOrDefault(mode.id(), 0)), display.iconData());
         ItemMeta meta = item.getItemMeta();
         meta.setDisplayName(mode.name());
         List<String> lore = new ArrayList<>();
-        lore.add(ChatColor.GOLD + "\u2726 Popular now");
+        lore.add(recent ? ChatColor.AQUA + "\u21ba Played recently" : ChatColor.GOLD + "\u2726 Popular now");
         lore.add(ChatColor.DARK_GRAY + display.format() + (mode.ranked() ? " · ranked" : ""));
         lore.add("");
         lore.add(ChatColor.GRAY + "Playing: " + ChatColor.WHITE + playing);

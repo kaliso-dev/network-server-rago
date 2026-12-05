@@ -29,12 +29,15 @@ final class PlayerStats {
     private int xp;
     /**
      * The XP earned on a day ("2026-11-22") and in a week ("2026-W47"), for the leaderboards of the
-     * day and of the week of the selector: 0 on another day or week.
+     * day and of the week of the selector: 0 on another day or week. The month follows.
      */
     private String xpDay = "";
     private int dayXp;
     private String xpWeek = "";
     private int weekXp;
+    /** The same in a month ("2026-12"), counted since the update that brought it. */
+    private String xpMonth = "";
+    private int monthXp;
     /** Rago Points, the money of the shop. */
     private int points;
     /** The rank the staff gave (/rank set), or null. */
@@ -52,6 +55,16 @@ final class PlayerStats {
     private int lobbySpeed;
     /** Back in the queue of the same mode after each game, without a click (/settings). */
     private boolean autoRequeue;
+    /** The highest ping of an opponent in the queues not ranked (/settings): {@link OpponentPing#ANY} for any. */
+    private int maxPing = OpponentPing.ANY;
+    /** After a 1v1 not ranked, the rematch starts on its own when the opponent has it on too (/settings). */
+    private boolean autoRematch;
+    /** The modes the player came back from last, the last first, each once: {@link #MAX_RECENT} at most. */
+    private final List<String> recentModes = new ArrayList<>();
+    /** The tier reached of each achievement (by its id), from 1 to 5: kept by a reset of the stats. */
+    private final Map<String, Integer> achievements = new LinkedHashMap<>();
+    /** The day the achievements first looked at the player's stats ("" never): the tiers of before gave no Rago Points. */
+    private String achievementsSince = "";
     /** The time of day the player sees, in the lobby and in games (/settings). */
     private TimeOfDay timeOfDay = TimeOfDay.DAY;
     /** /fly on: the player flies in the lobby, back from a game or the next time they come. */
@@ -101,11 +114,37 @@ final class PlayerStats {
         final String division;
         /** True once its Rago Points were given (at the next arrival). */
         boolean rewarded;
+        /**
+         * The best ELO of the season in each mode (by mode id) above 0, for the Hall of Fame; empty
+         * for a season that ended before it was kept.
+         */
+        final Map<String, Integer> peaks;
 
         SeasonResult(int elo, String division, boolean rewarded) {
+            this(elo, division, rewarded, Collections.<String, Integer>emptyMap());
+        }
+
+        SeasonResult(int elo, String division, boolean rewarded, Map<String, Integer> peaks) {
             this.elo = elo;
             this.division = division;
             this.rewarded = rewarded;
+            Map<String, Integer> kept = new LinkedHashMap<>();
+            for (Map.Entry<String, Integer> peak : peaks.entrySet()) {
+                if (peak.getKey() != null && !peak.getKey().isEmpty() && peak.getValue() != null && peak.getValue() > 0) {
+                    kept.put(peak.getKey(), peak.getValue());
+                }
+            }
+            this.peaks = Collections.unmodifiableMap(kept);
+        }
+
+        /** The best ELO of the season in these modes (those sharing an ELO), 0 if none was kept. */
+        int peak(List<String> modes) {
+            int best = 0;
+            for (String mode : modes) {
+                Integer peak = peaks.get(mode);
+                best = peak == null ? best : Math.max(best, peak);
+            }
+            return best;
         }
     }
 
@@ -231,17 +270,25 @@ final class PlayerStats {
             xpWeek = week;
             weekXp = 0;
         }
+        String month = StatsPeriod.monthOf(day);
+        if (!month.equals(xpMonth)) {
+            xpMonth = month;
+            monthXp = 0;
+        }
         dayXp = (int) Math.min(Integer.MAX_VALUE, (long) dayXp + gained);
         weekXp = (int) Math.min(Integer.MAX_VALUE, (long) weekXp + gained);
+        monthXp = (int) Math.min(Integer.MAX_VALUE, (long) monthXp + gained);
     }
 
-    /** The XP earned over the day or the week; for {@link StatsPeriod#ALL}, all the XP. */
+    /** The XP earned over the day, the week or the month; for {@link StatsPeriod#ALL}, all the XP. */
     int xp(StatsPeriod period, String day, String week) {
         switch (period) {
             case DAY:
                 return day.equals(xpDay) ? dayXp : 0;
             case WEEK:
                 return week.equals(xpWeek) ? weekXp : 0;
+            case MONTH:
+                return !xpMonth.isEmpty() && xpMonth.equals(StatsPeriod.monthOf(day)) ? monthXp : 0;
             default:
                 return xp;
         }
@@ -264,19 +311,29 @@ final class PlayerStats {
         return weekXp;
     }
 
+    String xpMonth() {
+        return xpMonth;
+    }
+
+    int monthXp() {
+        return monthXp;
+    }
+
     /**
-     * The stats back to nothing: the Network XP (so the level), of all time, of the day and of the
-     * week, and every mode (wins, kills, ELO, streaks, records of the day and of the week). The rest
+     * The stats back to nothing: the Network XP (so the level), of all time, of the day, of the week
+     * and of the month, and every mode (wins, kills, ELO, streaks, records of each period). The rest
      * of the profile stays: the Rago Points, the ranks, the cosmetics, the friends, the settings,
      * the quests, the seasons that ended. True if there was something to reset.
      */
     boolean resetStats() {
-        boolean any = xp != 0 || dayXp != 0 || weekXp != 0 || !modes.isEmpty();
+        boolean any = xp != 0 || dayXp != 0 || weekXp != 0 || monthXp != 0 || !modes.isEmpty();
         xp = 0;
         xpDay = "";
         dayXp = 0;
         xpWeek = "";
         weekXp = 0;
+        xpMonth = "";
+        monthXp = 0;
         modes.clear();
         return any;
     }
@@ -287,6 +344,12 @@ final class PlayerStats {
         dayXp = Math.max(0, onDay);
         xpWeek = week == null ? "" : week;
         weekXp = Math.max(0, inWeek);
+    }
+
+    /** From the file: the XP earned in this month. */
+    void setMonthXp(String month, int inMonth) {
+        xpMonth = month == null ? "" : month;
+        monthXp = Math.max(0, inMonth);
     }
 
     int points() {
@@ -374,6 +437,84 @@ final class PlayerStats {
 
     void setAutoRequeue(boolean autoRequeue) {
         this.autoRequeue = autoRequeue;
+    }
+
+    int maxPing() {
+        return maxPing;
+    }
+
+    /** A value not on {@link OpponentPing#STEPS} (a file edited by hand): any ping. */
+    void setMaxPing(int maxPing) {
+        this.maxPing = OpponentPing.of(maxPing);
+    }
+
+    boolean autoRematch() {
+        return autoRematch;
+    }
+
+    /** The tier reached of this achievement: 0 for none. */
+    int achievement(String id) {
+        Integer tier = achievements.get(id);
+        return tier == null ? 0 : tier;
+    }
+
+    /** The tier reached of each achievement, by its id. */
+    Map<String, Integer> achievements() {
+        return Collections.unmodifiableMap(achievements);
+    }
+
+    /** The tier reached of an achievement: from 1 to 5 (0 forgets it). */
+    void setAchievement(String id, int tier) {
+        if (id == null || id.isEmpty()) {
+            return;
+        }
+        if (tier <= 0) {
+            achievements.remove(id);
+        } else {
+            achievements.put(id, Math.min(Achievements.TIERS, tier));
+        }
+    }
+
+    String achievementsSince() {
+        return achievementsSince;
+    }
+
+    void setAchievementsSince(String day) {
+        this.achievementsSince = day == null ? "" : day;
+    }
+
+    /** The recent modes kept, at most: more than the compass shows, for the modes closed since. */
+    static final int MAX_RECENT = 5;
+
+    /** The modes the player came back from last (their ids), the last first. */
+    List<String> recentModes() {
+        return Collections.unmodifiableList(recentModes);
+    }
+
+    /** The player is back from a game of this mode: the first of their recent modes. */
+    void played(String modeId) {
+        if (modeId == null || modeId.isEmpty()) {
+            return;
+        }
+        recentModes.remove(modeId);
+        recentModes.add(0, modeId);
+        while (recentModes.size() > MAX_RECENT) {
+            recentModes.remove(recentModes.size() - 1);
+        }
+    }
+
+    /** The recent modes read from the file: each once, {@link #MAX_RECENT} at most. */
+    void setRecentModes(List<String> modeIds) {
+        recentModes.clear();
+        for (String id : modeIds) {
+            if (recentModes.size() < MAX_RECENT && id != null && !id.isEmpty() && !recentModes.contains(id)) {
+                recentModes.add(id);
+            }
+        }
+    }
+
+    void setAutoRematch(boolean autoRematch) {
+        this.autoRematch = autoRematch;
     }
 
     TimeOfDay timeOfDay() {

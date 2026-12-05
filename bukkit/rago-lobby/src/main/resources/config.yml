@@ -594,8 +594,8 @@ pnj:
   #                    niveau, elo, victoires, kills, fkdr, wlr, parties
   #   minimum-parties  the games a ratio (FKDR, WLR) of a day and of a week needs, so that one game
   #                    is not the first: jour 5 and semaine 15 when left out; for the FKDR, the games
-  #                    of the Bed Wars modes. Lifetime has none.
-  # Over a day or a week, the Network level ranks the XP earned, the ELO the ELO won (or lost).
+  #                    of the Bed Wars modes. A month needs those of a week; Lifetime has none.
+  # Over a day, a week or a month, the Network level ranks the XP earned, the ELO the ELO won (or lost).
   newleaderboardselector:
     nom: "&b&lLEADERBOARDS"
     sous-titre: "&7Click to choose the stat"
@@ -1236,8 +1236,10 @@ panneaux: {}
 #             above. Each player sees the top of what they read on the board (ELO, kills or level,
 #             the period, the ranked mode). A step is a /lobby point, or "x y z": where the feet of
 #             who stands on it go. A click on a step opens that player's stats.
-#   periode   jour, semaine or toujours: the boards of the wall stay on that period (a click only
-#             goes to the next leaderboard of a board). Left out, each player chooses it.
+#   periode   jour, semaine, mois or toujours: the boards of the wall stay on that period (a click
+#             only goes to the next leaderboard of a board). Left out, each player chooses it: Daily,
+#             Weekly, Monthly (from the 1st of the month; counted from the update that brought it),
+#             then Lifetime.
 #   selecteur the point of a leaderboard selector (pnj:, type: selecteur): the wall has one board,
 #             with the stat each player chose at the selector, on its periode (needed), and no
 #             tableaux. A click on it goes to the next stat on every wall of the selector.
@@ -1357,6 +1359,18 @@ titres:
     bedwars-2012: {nom: "2012 Bedwars", modes: [bedwars-2012-1v1, bedwars-2012-2v2, bedwars-2012, bedwars-2012-classique]}
     red-rover: {nom: "Red Rover", modes: [red-rover-sumo, red-rover-block-edit, red-rover-block-placement,
         red-rover-top-bridge, red-rover-top-bed-fight]}
+
+# The win streaks told live, for the games that move them (from the queue: not a /duel, not a game
+# with RagoBot). After a win, the winner reads their streak in the mode and their best; after a
+# loss, the streak they lost (from 2). Left out: the values below.
+#   annonces      the streaks the whole server hears of: "STREAK! Alice is on a 10 win streak in
+#                 Sumo!" ([] for none)
+#   fin-annoncee  a streak of at least this many that a loss ends: the whole server hears of it, and
+#                 of who ended it in a 1v1 (0: never)
+# A nicked player's streak is not told to the others.
+series:
+  annonces: [10, 15, 20, 25, 30, 40, 50, 75, 100]
+  fin-annoncee: 10
 
 # The Hypixel import: players copy the quick buy of their Bed Wars shop and their hotbar manager
 # from Hypixel, in one click (the emerald in the kit editor book) or with /hypixel import <name>,

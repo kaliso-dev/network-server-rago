@@ -193,6 +193,35 @@ final class DuelRequests {
         }
     }
 
+    /**
+     * The rematch of two players back from a 1v1 not ranked, both with Auto rematch on (/settings):
+     * it starts at once, as a duel accepted. False, and nothing said, if one of them cannot play it
+     * now (not in the lobby, frozen) or the mode is not open any more.
+     */
+    boolean rematch(Player first, Player second, GameMode mode) {
+        if (mode == null || mode.ranked() || !isDuelMode(mode) || !queues.isPlayable(mode.id())
+                || !free(first) || !free(second) || first.equals(second)) {
+            return false;
+        }
+        long now = System.currentTimeMillis();
+        List<List<QueueEntry>> teams = Arrays.asList(
+                Collections.singletonList(new QueueEntry(first.getUniqueId(), settings.defaultRating(), now)),
+                Collections.singletonList(new QueueEntry(second.getUniqueId(), settings.defaultRating(), now)));
+        if (!queues.startDirect(new MatchProposal(mode, teams), false)) {
+            return false;
+        }
+        String text = Brand.ACCENT + "Auto rematch! " + ChatColor.GRAY + "You both have it on (/settings).";
+        first.sendMessage(text);
+        second.sendMessage(text);
+        return true;
+    }
+
+    /** Online, in the lobby, not in a game and not frozen: free for a rematch. */
+    private boolean free(Player player) {
+        return player != null && player.isOnline() && state.isInLobby(player) && !state.isInGame(player)
+                && !frozen.test(player.getUniqueId());
+    }
+
     void refuse(Player target, String challengerName) {
         Player challenger = Bukkit.getPlayerExact(challengerName);
         if (take(target, challenger) == null) {

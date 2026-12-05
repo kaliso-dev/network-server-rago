@@ -47,8 +47,16 @@ commands:
     description: Send a message to your party.
     usage: /pc <message>
   chat:
-    description: Send your chat to your party, or to everyone.
-    usage: /chat <party|all>
+    description: Send your chat to your party, to your clan, or to everyone.
+    usage: /chat <party|clan|all>
+  clan:
+    description: Clans - create one, invite your friends, a tag after your names and a chat of your own.
+    usage: /clan <create|invite|accept|leave|info|list|help> ...
+    aliases: [guild, g]
+  clanchat:
+    description: Send a message to your clan.
+    usage: /gc <message>
+    aliases: [gc]
   hypixel:
     description: Copy your Bed Wars shop and hotbar manager from Hypixel, or see it.
     usage: /hypixel import [name], /hypixel shop
@@ -134,6 +142,14 @@ commands:
     description: The titles of the modes, earned with wins - wear one in the chat and above your name.
     usage: /titles, /titles <title|best|none>
     aliases: [titres]
+  achievements:
+    description: Your achievements - five tiers each, worth achievement points and Rago Points.
+    usage: /achievements
+    aliases: [achievement, ach, succes]
+  halloffame:
+    description: The Hall of Fame - the ten best of each ranked ELO, season by season.
+    usage: /halloffame
+    aliases: [hof, fame]
   spectate:
     description: "Watch a friend's game, unseen, flying through it (the staff and the content creators: any game)."
     usage: /spectate <player>

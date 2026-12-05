@@ -1,8 +1,9 @@
 package gg.rago.lobby;
 
 /**
- * One player's stats in one mode: ever, and for the current day and week (the counters of a day
- * that is over count as zero, and start again at the next game). Main thread only.
+ * One player's stats in one mode: ever, and for the current day, week and month (the counters of
+ * a period that is over count as zero, and start again at the next game). The month is the one of
+ * the day key ({@link StatsPeriod#monthOf}). Main thread only.
  */
 final class ModeStats {
 
@@ -49,6 +50,17 @@ final class ModeStats {
     int weekFinalDeaths;
     int weekElo;
 
+    /** The month, 2026-12, and the same of the month (counted since the update that brought them). */
+    String month = "";
+    int monthWins;
+    int monthGames;
+    int monthBest;
+    int monthKills;
+    int monthLosses;
+    int monthFinalKills;
+    int monthFinalDeaths;
+    int monthElo;
+
     /** One game, won or lost, played on this day of this week. */
     void record(boolean won, String dayKey, String weekKey) {
         record(won, dayKey, weekKey, true);
@@ -59,20 +71,24 @@ final class ModeStats {
         roll(dayKey, weekKey);
         dayGames++;
         weekGames++;
+        monthGames++;
         if (won) {
             wins++;
             dayWins++;
             weekWins++;
+            monthWins++;
             if (streaks) {
                 streak++;
                 bestStreak = Math.max(bestStreak, streak);
                 dayBest = Math.max(dayBest, streak);
                 weekBest = Math.max(weekBest, streak);
+                monthBest = Math.max(monthBest, streak);
             }
         } else {
             losses++;
             dayLosses++;
             weekLosses++;
+            monthLosses++;
             if (streaks) {
                 streak = 0;
             }
@@ -85,6 +101,7 @@ final class ModeStats {
         finalKills++;
         dayFinalKills++;
         weekFinalKills++;
+        monthFinalKills++;
     }
 
     /** A Bed Wars final death of the player (out of the game, the bed gone), on this day of this week. */
@@ -93,6 +110,7 @@ final class ModeStats {
         finalDeaths++;
         dayFinalDeaths++;
         weekFinalDeaths++;
+        monthFinalDeaths++;
     }
 
     /** The ELO of a ranked game: this many points won (under 0: lost), on this day of this week. */
@@ -100,6 +118,7 @@ final class ModeStats {
         roll(dayKey, weekKey);
         dayElo += change;
         weekElo += change;
+        monthElo += change;
     }
 
     int losses(StatsPeriod period, String dayKey, String weekKey) {
@@ -108,6 +127,8 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayLosses : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekLosses : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthLosses : 0;
             default:
                 return losses;
         }
@@ -119,6 +140,8 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayFinalKills : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekFinalKills : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthFinalKills : 0;
             default:
                 return finalKills;
         }
@@ -130,18 +153,22 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayFinalDeaths : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekFinalDeaths : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthFinalDeaths : 0;
             default:
                 return finalDeaths;
         }
     }
 
-    /** The ELO won over the day or the week (under 0: lost); for {@link StatsPeriod#ALL}, the ELO itself. */
+    /** The ELO won over the day, the week or the month (under 0: lost); for {@link StatsPeriod#ALL}, the ELO itself. */
     int elo(StatsPeriod period, String dayKey, String weekKey) {
         switch (period) {
             case DAY:
                 return dayKey.equals(day) ? dayElo : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekElo : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthElo : 0;
             default:
                 return elo;
         }
@@ -153,6 +180,7 @@ final class ModeStats {
         kills++;
         dayKills++;
         weekKills++;
+        monthKills++;
     }
 
     void death() {
@@ -164,6 +192,7 @@ final class ModeStats {
         roll(dayKey, weekKey);
         dayGames++;
         weekGames++;
+        monthGames++;
         draws++;
     }
 
@@ -183,6 +212,8 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayKills : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekKills : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthKills : 0;
             default:
                 return kills;
         }
@@ -198,6 +229,8 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayWins : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekWins : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthWins : 0;
             default:
                 return wins;
         }
@@ -209,6 +242,8 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayGames : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekGames : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthGames : 0;
             default:
                 return games();
         }
@@ -220,9 +255,16 @@ final class ModeStats {
                 return dayKey.equals(day) ? dayBest : 0;
             case WEEK:
                 return weekKey.equals(week) ? weekBest : 0;
+            case MONTH:
+                return inMonth(dayKey) ? monthBest : 0;
             default:
                 return bestStreak;
         }
+    }
+
+    /** True if the counters of the month are those of the month of this day. */
+    private boolean inMonth(String dayKey) {
+        return !month.isEmpty() && month.equals(StatsPeriod.monthOf(dayKey));
     }
 
     private void roll(String dayKey, String weekKey) {
@@ -247,6 +289,18 @@ final class ModeStats {
             weekFinalKills = 0;
             weekFinalDeaths = 0;
             weekElo = 0;
+        }
+        String monthKey = StatsPeriod.monthOf(dayKey);
+        if (!monthKey.equals(month)) {
+            month = monthKey;
+            monthWins = 0;
+            monthGames = 0;
+            monthBest = 0;
+            monthKills = 0;
+            monthLosses = 0;
+            monthFinalKills = 0;
+            monthFinalDeaths = 0;
+            monthElo = 0;
         }
     }
 }

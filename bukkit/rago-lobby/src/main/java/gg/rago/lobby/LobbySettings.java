@@ -528,8 +528,8 @@ final class LobbySettings {
                                 + " selecteur");
                     }
                     if (board.isSet("tableaux") || !board.isSet("periode")) {
-                        throw new IllegalArgumentException(where + ": a wall of the selector has its periode (jour, semaine or"
-                                + " toujours) and no tableaux: it shows the stats of the selector");
+                        throw new IllegalArgumentException(where + ": a wall of the selector has its periode (jour, semaine,"
+                                + " mois or toujours) and no tableaux: it shows the stats of the selector");
                     }
                 }
                 if (board == null) {
@@ -577,8 +577,8 @@ final class LobbySettings {
                 if (board != null && board.isSet("periode")) {
                     period = period(board.getString("periode", ""));
                     if (period == null) {
-                        throw new IllegalArgumentException(where + ".periode: jour, semaine or toujours (left out: each player"
-                                + " chooses it with a click)");
+                        throw new IllegalArgumentException(where + ".periode: jour, semaine, mois or toujours (left out: each"
+                                + " player chooses it with a click)");
                     }
                 }
                 LobbyNpc wall = LobbyNpc.leaderboards(point, colour(name), stats, podium).withPeriod(period);
@@ -644,13 +644,15 @@ final class LobbySettings {
         return games;
     }
 
-    /** The period of a wall of config.yml: jour, semaine or toujours; null for another word. */
+    /** The period of a wall of config.yml: jour, semaine, mois or toujours; null for another word. */
     static StatsPeriod period(String word) {
         switch (word.trim().toLowerCase(java.util.Locale.ROOT)) {
             case "jour":
                 return StatsPeriod.DAY;
             case "semaine":
                 return StatsPeriod.WEEK;
+            case "mois":
+                return StatsPeriod.MONTH;
             case "toujours":
                 return StatsPeriod.ALL;
             default:

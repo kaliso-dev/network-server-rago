@@ -78,7 +78,15 @@ final class LobbyCommands implements TabExecutor {
                 lobby.parties().chat(player, String.join(" ", args));
                 return true;
             case "chat":
-                return lobby.parties().channel(player, args);
+                return lobby.clans().channel(player, args) || lobby.parties().channel(player, args);
+            case "clan":
+                return lobby.clans().command(player, args);
+            case "clanchat":
+                if (args.length == 0) {
+                    return false;
+                }
+                lobby.clans().chat(player, String.join(" ", args));
+                return true;
             case "spawn":
                 lobby.goToSpawn(player);
                 return true;
@@ -373,7 +381,22 @@ final class LobbyCommands implements TabExecutor {
             return startingWith(options, args[args.length - 1]);
         }
         if (command.getName().equals("chat") && args.length == 1) {
-            return startingWith(Arrays.asList("party", "all"), args[0]);
+            return startingWith(Arrays.asList("party", "clan", "all"), args[0]);
+        }
+        if (command.getName().equals("clan")) {
+            if (args.length == 1) {
+                return startingWith(Clans.subcommands(), args[0]);
+            }
+            if (args.length == 2 && Arrays.asList("invite", "kick", "promote", "demote", "transfer", "info")
+                    .contains(args[0].toLowerCase(java.util.Locale.ROOT))) {
+                for (Player online : org.bukkit.Bukkit.getOnlinePlayers()) {
+                    if (!(sender instanceof Player) || lobby.canSee((Player) sender, online)) {
+                        options.add(online.getName());
+                    }
+                }
+                return startingWith(options, args[1]);
+            }
+            return Collections.emptyList();
         }
         if (command.getName().equals("replay") && args.length == 1) {
             return startingWith(Collections.singletonList("leave"), args[0]);

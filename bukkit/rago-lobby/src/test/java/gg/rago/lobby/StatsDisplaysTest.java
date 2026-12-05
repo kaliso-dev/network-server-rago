@@ -12,7 +12,9 @@ import java.nio.charset.StandardCharsets;
 import java.time.ZonedDateTime;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 import org.bukkit.ChatColor;
 import org.bukkit.Location;
@@ -158,6 +160,9 @@ class StatsDisplaysTest {
         displays.next(alice, stats, key, true);
         assertEquals("All modes · Weekly", plain(displays.board(stats, key, alice, SUNDAY)).get(1));
         displays.next(alice, stats, key, true);
+        assertEquals("All modes · Monthly", plain(displays.board(stats, key, alice, SUNDAY)).get(1));
+        assertEquals("1. Alice - 2", plain(displays.board(stats, key, alice, SUNDAY)).get(3), "her kills of November");
+        displays.next(alice, stats, key, true);
         assertEquals("All modes · Lifetime", plain(displays.board(stats, key, alice, SUNDAY)).get(1));
 
         displays.next(alice, stats, key, false);
@@ -246,9 +251,16 @@ class StatsDisplaysTest {
         // the menu of the selector: an item for each stat, for the Elo one for each ranked mode
         int rankedModes = StatsMenu.rankedModes(settings).size();
         assertEquals(stats.size() - 1 + rankedModes, StatsDisplays.selectorItems(stats, rankedModes).size());
-        assertTrue(StatsDisplays.selectorLore(BoardStat.FKDR, selector).contains("§7Ranked from 5 games a day, 15 a week"));
+        Set<StatsPeriod> periods = EnumSet.of(StatsPeriod.DAY, StatsPeriod.WEEK, StatsPeriod.ALL);
+        assertTrue(StatsDisplays.selectorLore(BoardStat.FKDR, selector, periods).contains("§7Ranked from 5 games a day, 15 a week"));
         assertEquals(Arrays.asList("§7Daily, Weekly: the XP earned", "§7Lifetime: the Network level"),
-                StatsDisplays.selectorLore(BoardStat.LEVEL, selector));
+                StatsDisplays.selectorLore(BoardStat.LEVEL, selector, periods));
+        // with a wall of the month too: a month needs the games of a week
+        Set<StatsPeriod> four = EnumSet.allOf(StatsPeriod.class);
+        assertEquals(Arrays.asList("§7Daily, Weekly, Monthly, Lifetime", "§7Ranked from 5 games a day, 15 a week, 15 a month"),
+                StatsDisplays.selectorLore(BoardStat.WLR, selector, four));
+        assertEquals(Arrays.asList("§7Daily, Weekly, Monthly: the Elo won", "§7Lifetime: the Elo of the season"),
+                StatsDisplays.selectorLore(BoardStat.ELO, selector, four));
     }
 
     /**
@@ -285,6 +297,7 @@ class StatsDisplaysTest {
         assertEquals(Arrays.asList("Ranked Bed Fight 1v1", "Ranked Bedwars 1v1", "Ranked Bedwars 2v2", "Ranked Bedwars 3v3",
                 "Ranked Bedwars 4v4", "Ranked Block Placement 1v1", "Ranked Boxing", "Ranked Sumo", "Ranked Top Bridge 1v1"), elo);
         assertEquals(Arrays.asList(28, 29, 30, 31, 32, 33, 34, 37, 38), slots);
+        assertTrue(layout.free(StatsDisplays.HALL_OF_FAME_SLOT), "the Hall of Fame in the middle of the top row");
         // without ranked modes: the stats alone, framed
         StatsDisplays.SelectorLayout alone = StatsDisplays.selectorLayout(stats, Collections.<String>emptyList());
         assertEquals(3, alone.rows);
@@ -299,6 +312,7 @@ class StatsDisplaysTest {
         for (int i = 0; i < packed.items.size(); i++) {
             assertEquals(i, packed.items.get(i)[2]);
         }
+        assertTrue(!packed.free(StatsDisplays.HALL_OF_FAME_SLOT), "no Hall of Fame over a stat");
     }
 
     @Test
@@ -313,11 +327,11 @@ class StatsDisplaysTest {
         assertEquals(Arrays.asList("Kills", "All modes · Daily", "", "Nobody yet"), lines.subList(0, 4));
         assertEquals("You: not ranked yet", lines.get(3 + StatsDisplays.TOP + 1));
         assertEquals("» Click here: change the period", lines.get(StatsDisplays.FIRST_CLICK_LINE));
-        for (boolean left : new boolean[] {false, true}) {
+        for (boolean left : new boolean[] {false, true, false}) {
             displays.next(bob, stats, "p#0", left);
         }
         assertEquals("All modes · Lifetime", plain(displays.board(stats, "p#0", bob, SUNDAY)).get(1),
-                "both clicks change the period");
+                "both clicks change the period: Weekly, Monthly, then Lifetime");
         displays.next(bob, stats, "p#0", false);
         assertEquals("All modes · Daily", plain(displays.board(stats, "p#0", bob, SUNDAY)).get(1));
     }

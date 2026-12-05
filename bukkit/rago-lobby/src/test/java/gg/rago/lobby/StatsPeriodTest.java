@@ -31,4 +31,16 @@ class StatsPeriodTest {
         assertEquals(StatsPeriod.WEEK, StatsPeriod.DAY.next());
         assertEquals(StatsPeriod.DAY, StatsPeriod.ALL.next());
     }
+
+    @Test
+    void theMonthIsTheOneOfTheDayAndStartsOnTheFirst() {
+        assertEquals("2026-11", StatsPeriod.monthOf("2026-11-08"));
+        assertEquals("", StatsPeriod.monthOf(""), "no day, no month");
+        assertEquals("", StatsPeriod.monthOf(null));
+        assertEquals("Resets in 2 h", StatsPeriod.MONTH.resetText(at(2026, 11, 30, 22, 30)));
+        assertEquals("Resets in 23 days", StatsPeriod.MONTH.resetText(at(2026, 11, 8, 22, 30)));
+        assertEquals("Monthly", StatsPeriod.MONTH.label());
+        assertEquals(StatsPeriod.MONTH, StatsPeriod.WEEK.next(), "a click: day, week, month, ever");
+        assertEquals(StatsPeriod.ALL, StatsPeriod.MONTH.next());
+    }
 }
