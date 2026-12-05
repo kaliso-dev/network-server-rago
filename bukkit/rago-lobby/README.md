@@ -267,6 +267,28 @@ dans les files d'attente des modes de jeu.
   sur « Automatic » dans `/settings`, le joueur est remis dans la file tout seul, sans clic (pas
   après un `/spawn` : il est parti de lui-même). En party, seul le chef relance la file. Rien pour
   un mode fermé ou caché (les events).
+- **Revenir dans sa partie de Bed Wars : `/rejoin`** (ou `/rej`, Abel, 5/12 : « Pour le /l en duel
+  c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. »). Dans
+  une partie classique de Bed Wars (Ranked Bedwars, Sky Rise, First Rush, Bedwars Normal), `/spawn`
+  (ou `/l`) ne fait pas perdre tant que le lit tient : la partie continue et attend le joueur
+  (tant qu'un coéquipier joue, sinon `retour-secondes` de RagoBedwars, 3 minutes), et `/rejoin`
+  l'y remet ; au lobby, [REJOIN] remplace [PLAY AGAIN], aussi à la reconnexion. Dans un duel, même
+  en 2v2, `/spawn` reste un abandon immédiat (`MatchHost#rejoinable`, `MatchHost#rejoin`).
+- **`/help` (ou `/?`, `/aide`).** Deux pages de lignes à cliquer au lieu de la liste de toutes les
+  commandes du serveur (`HelpMenu`) : page 1, l'essentiel (jouer, `/l` et `/rejoin`, la party, les
+  duels, `/spectate`, `/report`, `/settings`, la barre d'objets) ; page 2 (`/help 2`), les commandes
+  par thème (Play, Friends, You, Boards, Shop, Server), le survol donnant la description de
+  `plugin.yml`. Une commande qui attend un nom s'écrit dans la barre du chat ; `/l` aussi (il fait
+  perdre un duel). L'accueil finit par « Lost? /help shows what you can do. », cliquable.
+- **La ligne au-dessus de la barre d'objets** (l'action bar, chaque seconde, `StatusBar`) : en
+  spectateur, « Spectating | /l to leave » ; au lobby, sa file (« Queue: Sumo +1 | 0:42 », et en file
+  classée l'ELO des adversaires possibles, « ELO 1100-1300 »), sinon la partie de Bed Wars qui
+  l'attend (« Your game goes on without you | /rejoin to go back »), sinon, avant sa première
+  partie, « Right click the compass to play | Lost? /help ». Rien en partie : les jeux ont leurs
+  lignes.
+- **Une file sans bouger.** Un joueur qui attend dans une file sans bouger ni rien faire pendant
+  5 minutes en sort (« You left the queue: you have not moved for 5 minutes. »), avec un bouton par
+  mode pour y revenir (`QueueIdle`), pour que personne ne tombe contre un joueur absent.
 - **Les replays.** Les duels de RagoPractice (le sumo compris ; pas les arènes ouvertes ni les
   entraînements) et les parties de Bed Wars en équipes (pas les FFA, Fast Shop, Invis, le Bed Break
   Simulator ni le Top Bridge d'entraînement d'une party) sont enregistrés : les joueurs (leurs mouvements, leurs coups,
@@ -313,7 +335,8 @@ dans les files d'attente des modes de jeu.
 - **Le scoreboard.** Peu de mots et de l'espace, titre en rouge : le rang, le niveau et l'avancée
   vers le suivant en % ; les Rago Points (« Points ») et la meilleure division classée ; le ping et
   les joueurs connectés ; la file et le temps d'attente quand on attend ; l'adresse en jaune tout en
-  bas. Le Tab aussi (RAGO PRACTICE en rouge et le slogan en haut ; les joueurs, le ping, la boutique
+  bas (en file classée, l'ELO des adversaires possibles : « Waiting: 0:42 (1100-1300) », l'ELO du
+  joueur plus ou moins l'écart accepté à ce moment). Le Tab aussi (RAGO PRACTICE en rouge et le slogan en haut ; les joueurs, le ping, la boutique
   et rago.gg, en jaune, en bas). En partie : le mode en tête, à la couleur de sa catégorie (Bed Wars compris),
   le ping du joueur, et en 1v1 l'adversaire et son
   ping (vert sous 80 ms, jaune sous 150, rouge au-delà). Un jeu qui donne ses propres lignes sans
@@ -501,7 +524,8 @@ dans les files d'attente des modes de jeu.
   Sans nom, les tailles de ses modes (« 1v1/2v2/3v3/4v4 Elo »). Un ELO d'avant le partage : le
   plus haut des modes.
 - **Pas de file classée après un abandon.** Quitter une partie classée qu'on joue encore (`/spawn`,
-  Play again, quitter le serveur, pas après avoir été éliminé) ferme les files classées au joueur
+  Play again, quitter le serveur ; en Bed Wars, seulement si l'on n'y revient pas à temps ; pas
+  après avoir été éliminé) ferme les files classées au joueur
   pendant 5 minutes, comme sur les serveurs ranked : il le lit tout de suite, et la file lui dit le
   temps qui reste (« you can join a ranked queue again in 4:32 »). Une party où il est ne peut pas
   non plus entrer dans une file classée. Rien après un `/duel` ni une partie privée, qui ne bougent
@@ -600,7 +624,10 @@ dans les files d'attente des modes de jeu.
   staff et les rangs avec `rago.perk.chat` n'ont ni l'un ni l'autre).
 - **Le serveur.** La liste des serveurs montre le MOTD de `motd:` (ce qu'est le serveur, puis ce qui
   est nouveau), le Tab a un en-tête et un pied (`tab:`, avec le nombre de joueurs et le ping), et le
-  lobby entend une astuce toutes les 5 minutes (`annonces:`), avec le préfixe du serveur
+  lobby entend une astuce toutes les 5 minutes (`annonces:`, 15 depuis le 5/12 : `/help`, `/daily`,
+  `/l` et `/rejoin`, le livre des kits, les Rago Points, `/report`, la party, PREMIUM+, trois files
+  à la fois, `/top elo`, le Starter Pack, `/spectate`, Play again automatique, Rago Optimizer,
+  `/host`), avec le préfixe du serveur
   (« RAGO » en rouge). `/discord`, `/rules`, `/site` et `/store` montrent `liens:`. Tout suit les
   couleurs du serveur (plus bas).
 
@@ -613,7 +640,9 @@ commentaires de `config.yml`. Les mots français de la première version (`quitt
 
 | Commande | Effet | Permission |
 | --- | --- | --- |
-| `/spawn` (ou `/hub`) | retour au spawn ; pendant une partie, c'est un abandon | tout le monde |
+| `/spawn` (ou `/l`, `/hub`) | retour au spawn ; pendant un duel (même en 2v2) ou un autre mode, c'est un abandon ; dans une partie classique de Bed Wars, lit debout, la partie continue et attend le joueur (`/rejoin`) | tout le monde |
+| `/rejoin` (ou `/rej`) | revenir dans la partie de Bed Wars quittée avec `/spawn` ou une déconnexion, tant qu'elle l'attend | tout le monde |
+| `/help` (ou `/?`, `/aide`), `/help 2` | l'essentiel à cliquer, puis toutes les commandes par thème | tout le monde |
 | `/playagain` (ou `/again`) | la partie suivante du même mode : quitte la partie (comme `/spawn`) et remet dans sa file tout de suite ; au lobby, comme le papier Play again | tout le monde |
 | `/replay`, `/replay <code>`, `/replay leave` (ou `/replays`) | le menu de ses dernières parties, une partie par son code, quitter le replay | tout le monde |
 | `/spectate <joueur>` (ou `/spec`) | regarder une partie, invisible (`/spawn` pour revenir) | tout le monde (la partie d'un joueur sous un nick : le staff et ses amis) |
@@ -641,7 +670,7 @@ commentaires de `config.yml`. Les mots français de la première version (`quitt
 | `/friend add\|accept\|deny\|remove\|list\|requests\|toggle <joueur>` (ou `/f`) | les amis | tout le monde |
 | `/msg <joueur> <message>` (ou `/tell`, `/w`), `/r <message>` | message privé, réponse | tout le monde |
 | `/stats [joueur]`, `/top elo\|level\|wins\|kills\|fkdr\|streak\|games\|points [mode]` | les stats, les meilleurs | tout le monde |
-| `/report <joueur> <raison>`, `/discord`, `/rules`, `/site`, `/store` | signaler un joueur, les liens | tout le monde |
+| `/report [joueur] [raison]`, `/discord`, `/rules`, `/site`, `/store` | signaler un joueur (`/report` seul : les adversaires de sa partie, ou de la dernière, à cliquer, puis la raison : Cheating, Teaming, Chat ou une autre à écrire), les liens | tout le monde |
 | `/fly` | voler dans le lobby, gardé d'une partie et d'une connexion à l'autre (`/fly` encore pour atterrir) | `rago.perk.fly` (VIP, PREMIUM) |
 | `/style` (ou `/couleur`), `/style badges` (ou `/badge`) | choisir sa couleur de pseudo, son badge (dont ceux des saisons) et la couleur de son + | tout le monde |
 | `/booster`, `/booster on`, `/booster coins` | ses boosters, lancer un booster d'XP ou de pièces | tout le monde |

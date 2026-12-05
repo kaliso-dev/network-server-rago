@@ -559,6 +559,8 @@ final class BedwarsSettings {
     private List<String> privateRuleModes = Collections.emptyList();
     /** ffa-privee-minutes: see {@link #privateFfaMinutes}. */
     private int privateFfaMinutes = 30;
+    /** retour-secondes: see {@link #returnMillis}. */
+    private int returnSeconds = 180;
     /** rotation-1v2: see {@link Rotation}. */
     private Rotation rotation = new Rotation(3, 6, 2, 1);
     /** chase: see {@link Chase}. */
@@ -711,6 +713,11 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("ffa-privee-minutes: from 1 to 120");
         }
         settings.privateFfaMinutes = ffaMinutes;
+        int returnSeconds = config.getInt("retour-secondes", 180);
+        if (returnSeconds < 10 || returnSeconds > 600) {
+            throw new IllegalArgumentException("retour-secondes: from 10 to 600");
+        }
+        settings.returnSeconds = returnSeconds;
         settings.rotation = rotation(config);
         settings.swapSeconds = swapSeconds(config);
         settings.handicap = handicap(config);
@@ -1556,6 +1563,15 @@ final class BedwarsSettings {
      */
     int privateFfaMinutes() {
         return privateFfaMinutes;
+    }
+
+    /**
+     * How long a player gone from a game of Bed Wars (off the server, or back in the lobby with
+     * /spawn) has to come back while their bed stands and no teammate plays on, before they are out
+     * (retour-secondes; the owner's ask of 23/11: 3 minutes).
+     */
+    long returnMillis() {
+        return returnSeconds * 1000L;
     }
 
     /**

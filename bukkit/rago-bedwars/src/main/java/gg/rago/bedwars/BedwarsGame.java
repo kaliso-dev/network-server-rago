@@ -1645,8 +1645,6 @@ class BedwarsGame {
 
     // --- Back after a disconnection -------------------------------------------------------------
 
-    /** How long a player gone from the server has to come back, when no teammate plays on: 3 minutes. */
-    static final long RETURN_MILLIS = 3 * 60_000L;
     /** Back on the server: a spectator for this long first, as after a death, then back on their island. */
     static final int RETURN_SPECTATOR_SECONDS = 10;
 
@@ -1672,7 +1670,8 @@ class BedwarsGame {
      * The player left the server in the middle of the game ({@link #mayComeBack}): the game goes on
      * without them, their team keeps them. In a game where a teammate of theirs plays on, they may
      * come back as long as one does; else (a 1v1, or the last of their team) within
-     * {@link #RETURN_MILLIS}, or they are out and the game goes on (a 1v1: the other wins). Back,
+     * {@link BedwarsSettings#returnMillis} (3 minutes), or they are out and the game goes on (a 1v1:
+     * the other wins). Back,
      * {@link #returned}.
      */
     void away(Player player) {
@@ -1775,7 +1774,7 @@ class BedwarsGame {
     }
 
     /**
-     * Each second: a player gone for {@link #RETURN_MILLIS} with no teammate playing on is out of
+     * Each second: a player gone for {@link BedwarsSettings#returnMillis} with no teammate playing on is out of
      * the game, a forfeit (the ranked queues close for a while, as when one leaves); at once if their
      * bed is gone (they could only come back to be out: the others do not wait for them).
      */
@@ -1786,7 +1785,7 @@ class BedwarsGame {
                 return;
             }
             if (!gamer.away || gamer.eliminated || teammatePlays(gamer)
-                    || gamer.team.bed && now - gamer.awaySince < RETURN_MILLIS) {
+                    || gamer.team.bed && now - gamer.awaySince < settings.returnMillis()) {
                 continue;
             }
             boolean inLobby = host.inLobbyFrom(gamer.id) == this;

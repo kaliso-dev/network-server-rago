@@ -198,6 +198,7 @@ class BedwarsSettingsTest {
         assertEquals(settings.mapsOf("ffa"), settings.mapsOf("ffa-archway-partie"), "the map of the FFA");
         assertFalse(settings.privateRules("ffa-archway-partie"), "no settings of the leader: the FFA's rules");
         assertEquals(30, settings.privateFfaMinutes(), "30 minutes, then the kills leaderboard");
+        assertEquals(180_000L, settings.returnMillis(), "3 minutes to come back into a game of Bed Wars");
         assertEquals(BedwarsSettings.Kind.FFA, settings.kind("top-bridge-ffa"), "a free for all...");
         assertTrue(settings.topBridge("top-bridge-ffa"), "...with the top bridge");
         assertEquals(java.util.Collections.singletonList("Invasion"), settings.mapsOf("top-bridge-ffa"),
@@ -438,6 +439,7 @@ class BedwarsSettingsTest {
         BedwarsSettings settings = BedwarsSettings.read(new YamlConfiguration());
         assertTrue(settings.modes().isEmpty());
         assertEquals(30, settings.privateFfaMinutes(), "FFA Archway: 30 minutes");
+        assertEquals(180_000L, settings.returnMillis(), "3 minutes to come back");
         assertEquals(13, settings.forge().iron("Gelato", 1, 8).ticks, "90 a minute");
         assertEquals(40, settings.forge().iron("Lighthouse", 1, 8).ticks, "30 a minute");
         assertArrayEquals(new int[] {2}, settings.forge().iron("Gelato", 1, 8).batches);
@@ -561,6 +563,8 @@ class BedwarsSettingsTest {
         assertProblem("reapparition-secondes: 60", "reapparition-secondes");
         assertProblem("ffa-privee-minutes: 0", "ffa-privee-minutes");
         assertProblem("ffa-privee-minutes: 121", "ffa-privee-minutes");
+        assertProblem("retour-secondes: 5", "retour-secondes");
+        assertProblem("retour-secondes: 601", "retour-secondes");
         assertProblem("forge:\n  fer-secondes-par-noeud: 0", "forge.fer-secondes-par-noeud");
         assertProblem("forge:\n  vitesses:\n    Lotus: vite", "forge.vitesses.Lotus");
         assertProblem("forge:\n  vitesses:\n    Lotus: {solo: lente}", "forge.vitesses.Lotus.equipes");

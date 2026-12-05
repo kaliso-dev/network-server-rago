@@ -631,6 +631,12 @@ carte-demo: true
 # Seconds before a dead player comes back, while their team's bed stands (from 0 to 30).
 reapparition-secondes: 5
 
+# Seconds a player gone from a game of Bed Wars (off the server, or to the lobby with /spawn, back
+# with /rejoin) has to come back while their bed stands and no teammate plays on; then they are
+# out, a forfeit (from 10 to 600). Ranked Bedwars, Sky Rise, First Rush and Bedwars Normal only:
+# in the other modes, one who leaves is out at once. The owner's ask of 23/11: 3 minutes.
+retour-secondes: 180
+
 # The modes whose games have a top bridge, the one the owner built on Antenna, on every map: when
 # the game starts, a platform of wool 17 blocks wide high over the middle, in the colours of the two
 # teams, and from the front of each island a stairway of wool up to it (one block up every two).
