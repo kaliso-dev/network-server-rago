@@ -74,6 +74,29 @@ class BedwarsSettingsTest {
     }
 
     @Test
+    void rushToMidKeepsItsSettingsInBounds() {
+        YamlConfiguration config = new YamlConfiguration();
+        BedwarsSettings.RushToMidRules rules = BedwarsSettings.rushToMid(config);
+        assertEquals(5, rules.pointsToWin, "the defaults without the section");
+        assertEquals(3, rules.holdSeconds);
+        config.set("rush-to-mid.secondes-tenir", 5);
+        config.set("rush-to-mid.laine-en-plus", 0);
+        rules = BedwarsSettings.rushToMid(config);
+        assertEquals(5, rules.holdSeconds);
+        assertEquals(0, rules.extraWool, "no wool more: the kit of the bed fight alone");
+        String[][] wrong = {{"points-victoire", "0"}, {"points-victoire", "16"}, {"secondes-tenir", "0"}, {"secondes-tenir", "11"},
+            {"rayon", "1"}, {"rayon", "7"}, {"minutes-max", "4"}, {"minutes-max", "31"}, {"laine-en-plus", "-1"},
+            {"laine-en-plus", "193"}};
+        for (String[] value : wrong) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.set("rush-to-mid." + value[0], Integer.parseInt(value[1]));
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.rushToMid(bad),
+                    value[0] + " " + value[1]);
+            assertTrue(error.getMessage().startsWith("rush-to-mid." + value[0]), error.getMessage());
+        }
+    }
+
+    @Test
     void readsTheBundledConfig() throws Exception {
         BedwarsSettings settings = BedwarsSettings.read(bundled());
         assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "top-bridge-1v1",
@@ -84,7 +107,8 @@ class BedwarsSettingsTest {
                 "clutch-scenario-1v3", "clutch-scenario-1v4", "bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
                 "swap-bed-fight-1v3", "handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
                 "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1",
-                "rbw-roles-2v2", "rbw-roles-4v4", "bedwars-challenges-1v1", "bedwars-challenges-2v2",
+                "rbw-roles-2v2", "rbw-roles-4v4", "bedwars-challenges-1v1", "bedwars-challenges-2v2", "rush-to-mid-1v1",
+                "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "top-bed-fight-1v1",
@@ -244,6 +268,20 @@ class BedwarsSettingsTest {
                     challenges + ": every forge and every shop of the map, as Ranked Bedwars");
         }
         assertEquals(15, settings.challengesChoiceSeconds(), "Bed Wars Challenges: 15 seconds to choose the challenges");
+        // Rush to Mid (the analysis of 5/12): the maps of Ranked Bedwars, no forge nor shop of its own
+        for (String size : Arrays.asList("1v1", "2v2")) {
+            String rush = "rush-to-mid-" + size;
+            assertEquals(BedwarsSettings.Kind.RUSH_TO_MID, settings.kind(rush), rush);
+            assertEquals(settings.mapsOf("ranked-" + size), settings.mapsOf(rush), rush + ": the maps of the RBW queue");
+            assertEquals(20, settings.mapsOf(rush).size(), rush);
+            assertFalse(settings.allForges(rush) || settings.allShops(rush), rush + ": no economy");
+        }
+        BedwarsSettings.RushToMidRules toMid = settings.rushToMid();
+        assertEquals(5, toMid.pointsToWin, "Rush to Mid: first to 5 points");
+        assertEquals(3, toMid.holdSeconds, "a goal held 3 seconds (the plan of 5/12)");
+        assertEquals(3, toMid.radius);
+        assertEquals(15, toMid.maxMinutes);
+        assertEquals(64, toMid.extraWool, "a stack of wool more than the bed fight");
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2")) {
             assertEquals(BedwarsSettings.Kind.HANDICAP_BED_FIGHT, settings.kind(handicap), handicap);
             assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(handicap), handicap + ": the map of the bed fight");

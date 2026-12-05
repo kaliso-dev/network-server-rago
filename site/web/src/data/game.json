@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 43,
+      "modes": 45,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 17,
+      "modes": 18,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -216,7 +216,8 @@
         "battle-rush-2v2",
         "mlg-rush-2v2",
         "rbw-roles-2v2",
-        "bedwars-challenges-2v2"
+        "bedwars-challenges-2v2",
+        "rush-to-mid-2v2"
       ]
     },
     {
@@ -367,6 +368,15 @@
       "modes": [
         "bedwars-challenges-1v1",
         "bedwars-challenges-2v2"
+      ]
+    },
+    {
+      "id": "rush-to-mid",
+      "name": "Rush to Mid",
+      "description": "Race to the goal on a map of Ranked Bedwars and hold it 3 seconds: your diamond, the mid, then the other base.",
+      "modes": [
+        "rush-to-mid-1v1",
+        "rush-to-mid-2v2"
       ]
     },
     {
@@ -1209,6 +1219,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Bed fight, four against four: a bridger, a rusher, a defender and a support in each team.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rush-to-mid-1v1",
+      "name": "Rush to Mid 1v1",
+      "colour": "#55FF55",
+      "icon": "DIAMOND_BLOCK",
+      "category": "duels",
+      "group": "rush-to-mid",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rush to Mid, one against one: bridge fast, hold the goal.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rush-to-mid-2v2",
+      "name": "Rush to Mid 2v2",
+      "colour": "#55FF55",
+      "icon": "DIAMOND_BLOCK",
+      "category": "duels",
+      "group": "rush-to-mid",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rush to Mid, two against two: one holds, one stops them.",
       "plugins": [
         "bedwars"
       ]

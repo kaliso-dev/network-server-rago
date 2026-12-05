@@ -433,6 +433,12 @@ final class BedwarsSettings {
          */
         CHALLENGES("challenges"),
         /**
+         * Rush to Mid (the analysis of 5/12): on a map of Ranked Bed Wars with the kit of Bed Fight and
+         * no bed, a goal held rush-to-mid.secondes-tenir seconds with no enemy in it scores
+         * ({@link RushToMidGame}): the diamond of the team's side, the mid, the other base, and again.
+         */
+        RUSH_TO_MID("rush-to-mid"),
+        /**
          * Rush Defense (Abel, 2/12): a practice alone on an island of Ranked Bed Wars; a budget of
          * blocks to defend the bed, then waves of a RagoBot that rushes it, a technique more each wave
          * (rush-defense:); the score is the waves held.
@@ -583,6 +589,8 @@ final class BedwarsSettings {
     private int rolesChoiceSeconds = 15;
     /** challenges.secondes-choix: see {@link #challengesChoiceSeconds}. */
     private int challengesChoiceSeconds = 15;
+    /** rush-to-mid: see {@link RushToMidRules}. */
+    private RushToMidRules rushToMid = RushToMidRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
     private HandicapRules handicap = HandicapRules.DEFAULT;
     /** eco-rounds: see {@link EcoRules}. */
@@ -738,6 +746,7 @@ final class BedwarsSettings {
         settings.swapSeconds = swapSeconds(config);
         settings.rolesChoiceSeconds = rolesChoiceSeconds(config);
         settings.challengesChoiceSeconds = challengesChoiceSeconds(config);
+        settings.rushToMid = rushToMid(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
@@ -877,6 +886,41 @@ final class BedwarsSettings {
      */
     private static int challengesChoiceSeconds(ConfigurationSection config) {
         return bounded(config, "challenges.secondes-choix", 15, MIN_ROLES_SECONDS, MAX_ROLES_SECONDS);
+    }
+
+    /** rush-to-mid: the settings of Rush to Mid. */
+    static final class RushToMidRules {
+        static final RushToMidRules DEFAULT = new RushToMidRules(5, 3, 3, 15, 64);
+
+        /** The points a team needs to win. */
+        final int pointsToWin;
+        /** How long a goal is held, with no enemy in it, to score. */
+        final int holdSeconds;
+        /** How far around its point a goal goes, in blocks. */
+        final int radius;
+        /** The minutes of play at most: then the team ahead wins, or it is a draw. */
+        final int maxMinutes;
+        /** The wool given at each life on top of the kit of Bed Fight. */
+        final int extraWool;
+
+        RushToMidRules(int pointsToWin, int holdSeconds, int radius, int maxMinutes, int extraWool) {
+            this.pointsToWin = pointsToWin;
+            this.holdSeconds = holdSeconds;
+            this.radius = radius;
+            this.maxMinutes = maxMinutes;
+            this.extraWool = extraWool;
+        }
+    }
+
+    /** rush-to-mid: see {@link RushToMidRules} ({@link RushToMidRules#DEFAULT} for each one missing). */
+    static RushToMidRules rushToMid(ConfigurationSection config) {
+        RushToMidRules base = RushToMidRules.DEFAULT;
+        String at = "rush-to-mid";
+        return new RushToMidRules(bounded(config, at + ".points-victoire", base.pointsToWin, 1, 15),
+                bounded(config, at + ".secondes-tenir", base.holdSeconds, 1, 10),
+                bounded(config, at + ".rayon", base.radius, 2, 6),
+                bounded(config, at + ".minutes-max", base.maxMinutes, 5, 30),
+                bounded(config, at + ".laine-en-plus", base.extraWool, 0, 192));
     }
 
     /** A whole number of the config, from min to max; the default when it is missing. */
@@ -1675,6 +1719,11 @@ final class BedwarsSettings {
     /** The seconds of the countdown of Bed Wars Challenges, where the players choose their challenges. */
     int challengesChoiceSeconds() {
         return challengesChoiceSeconds;
+    }
+
+    /** The settings of Rush to Mid. */
+    RushToMidRules rushToMid() {
+        return rushToMid;
     }
 
     Chase chase() {
