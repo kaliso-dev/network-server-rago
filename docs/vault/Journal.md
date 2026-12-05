@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 5/12 | **PR #103** (Ranked Bedwars, `claude/rbw-ranked` sur la #102, `692ca83`) : ELO rendu après un ban pour triche, objets interdits en classé selon la saison, vote entre 5 maps et draft des capitaines avant la partie ; CI 14/14 verte ; installée à 17h45 serveur éteint (jars rago-lobby et rago-bedwars, sauvegarde `sauvegarde-avant-rbw-ranked-2026-12-05`) | [[Files, Ranked et ELO]], [[Bed Wars]] |
 | 5/12 | **PR #102** (rétention, `claude/retention` sur la #101, `d0665fc`) : classements du mois, séries de victoires annoncées, réglages des parties non classées (ping de l'adversaire, rematch automatique, modes joués récemment), 13 succès, Hall of Fame et fin de saison, clans ; CI 14/14 verte ; installée à 16h59 (jar rago-lobby), serveur éteint | [[Analyse face à Minemen et Hypixel]] |
 | 5/12 | Vault rassemblé dans la **PR #85** : les PR de vault #53, #59, #70 et #81 fusionnées dans `claude/vault-modes-1-12` ; heure d'installation de la PR #67 corrigée (1h37 le 29/11, d'après son dossier de sauvegarde) ; **PR #68** (alerte d'obsidienne) : pas dans la pile, plus sur le serveur depuis le 29/11 à 9h54 | [[Branches et PR]], [[Questions ouvertes]] |
 | 5/12 | **PR #101 installée à 12h41**, serveur éteint (sauvegarde `sauvegarde-avant-ux-2026-12-05`, jars rago-lobby et rago-bedwars, `annonces:` de RagoLobby par script, `retour-secondes: 180` ajouté au `config.yml` de RagoBedwars) ; serveur **laissé éteint** | [[Serveur de test]] |
