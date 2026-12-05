@@ -283,6 +283,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         java.util.Set<String> outOfStats = settings.outOfStats();
         stats.book().setInTotals(mode -> !outOfStats.contains(mode));
         queues.setPriorities(names::queuePriority);
+        queues.setAccepts(this::acceptsPing);
         stats.setCoinBoost(boosters::coinMultiplier);
         stats.setPrestiges(this::prestige);
         stats.setStreaks(this::streakHeard);
@@ -626,6 +627,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             if (!lastOpponents.isEmpty()) {
                 this.lastOpponents.put(id, lastOpponents);
             }
+            // the first of the modes played recently, in the bottom row of the compass
+            PlayerStats profile = profiles == null ? null : profiles.of(player);
+            if (profile != null && !lastMode.equals(profile.recentModes().isEmpty() ? null : profile.recentModes().get(0))) {
+                profile.played(lastMode);
+                stats.save(profile);
+            }
         }
         state.leaveGame(player.getUniqueId());
         scoreboard.setGameLines(player.getUniqueId(), null);
@@ -785,6 +792,19 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
      * with who ended it in a 1v1. Not told of a nicked player's own streak; a nicked winner shows
      * under their nick, as a player without a rank.
      */
+    /**
+     * True if the player accepts to play with the other in a queue not ranked: the other's ping is
+     * within what the player allows in /settings (any for a player offline or without a profile).
+     */
+    private boolean acceptsPing(UUID one, UUID other) {
+        PlayerStats profile = stats.book().get(one);
+        if (profile == null || profile.maxPing() == OpponentPing.ANY) {
+            return true;
+        }
+        Player opponent = getServer().getPlayer(other);
+        return opponent == null || OpponentPing.allows(profile.maxPing(), LobbyScoreboard.pingOf(opponent));
+    }
+
     private void streakHeard(UUID id, GameMode mode, int streak, List<UUID> endedBy) {
         if (names.nick(id) != null) {
             return;

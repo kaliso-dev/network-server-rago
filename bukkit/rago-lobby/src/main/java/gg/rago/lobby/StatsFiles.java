@@ -85,6 +85,11 @@ final class StatsFiles {
         yaml.set("profil.reglages.duels", stats.duelRequests());
         yaml.set("profil.reglages.vitesse", stats.lobbySpeed());
         yaml.set("profil.reglages.rejouer", stats.autoRequeue());
+        yaml.set("profil.reglages.ping-max", stats.maxPing());
+        yaml.set("profil.reglages.revanche", stats.autoRematch());
+        if (!stats.recentModes().isEmpty()) {
+            yaml.set("profil.recents", new ArrayList<>(stats.recentModes()));
+        }
         yaml.set("profil.reglages.heure", stats.timeOfDay().id());
         yaml.set("profil.reglages.vol", stats.lobbyFly());
         yaml.set("profil.gadget", stats.gadget());
@@ -323,6 +328,9 @@ final class StatsFiles {
         stats.setDuelRequests(yaml.getBoolean("profil.reglages.duels", true));
         stats.setLobbySpeed(yaml.getInt("profil.reglages.vitesse", 0));
         stats.setAutoRequeue(yaml.getBoolean("profil.reglages.rejouer", false));
+        stats.setMaxPing(yaml.getInt("profil.reglages.ping-max", OpponentPing.ANY));
+        stats.setAutoRematch(yaml.getBoolean("profil.reglages.revanche", false));
+        stats.setRecentModes(yaml.getStringList("profil.recents"));
         stats.setTimeOfDay(PlayerStats.TimeOfDay.of(yaml.getString("profil.reglages.heure", "jour")));
         stats.setLobbyFly(yaml.getBoolean("profil.reglages.vol", false));
         stats.setGadget(yaml.getString("profil.gadget", null));

@@ -250,8 +250,11 @@ final class ProfileMenu {
      * The rows of the settings: a row of space on top, two rows of settings, a row of space, then
      * Go back (Abel, 3/12: « rajouter une ligne de vide entre les items et la fleche de retour »).
      */
-    static final int SETTINGS_ROWS = 5;
-    static final int SETTINGS_BACK_SLOT = 40;
+    static final int SETTINGS_ROWS = 6;
+    static final int SETTINGS_BACK_SLOT = 49;
+    /** The settings of the games not ranked, in the row under the others. */
+    static final int AUTO_REMATCH_SLOT = 30;
+    static final int OPPONENT_PING_SLOT = 32;
 
     void openSettings(Player player) {
         final PlayerStats profile = profiles.of(player);
@@ -307,6 +310,19 @@ final class ProfileMenu {
                 profile.autoRequeue(), "After a game, back in the", "same queue on your own, or", "with the [PLAY AGAIN] button."),
                 (p, right) -> {
                     profile.setAutoRequeue(!profile.autoRequeue());
+                    saved(p, profile);
+                });
+        menu.set(AUTO_REMATCH_SLOT, toggle(Material.GOLD_SWORD, "Auto rematch", profile.autoRematch() ? "On" : "Off",
+                profile.autoRematch(), "After a 1v1 not ranked, the", "rematch starts on its own", "when your opponent has it", "on too."),
+                (p, right) -> {
+                    profile.setAutoRematch(!profile.autoRematch());
+                    saved(p, profile);
+                });
+        menu.set(OPPONENT_PING_SLOT, toggle(Material.DIODE, "Opponent ping", OpponentPing.label(profile.maxPing()),
+                profile.maxPing() != OpponentPing.ANY, "The highest ping of the", "players you meet in the", "queues not ranked (never",
+                "in ranked).", "Left click: next, right", "click: back."),
+                (p, right) -> {
+                    profile.setMaxPing(right ? OpponentPing.previous(profile.maxPing()) : OpponentPing.next(profile.maxPing()));
                     saved(p, profile);
                 });
         menu.set(SETTINGS_BACK_SLOT, ClickMenu.back("My profile"), (p, right) -> open(p));

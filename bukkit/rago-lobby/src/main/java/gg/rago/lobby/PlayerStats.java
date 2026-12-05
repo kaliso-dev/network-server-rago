@@ -55,6 +55,12 @@ final class PlayerStats {
     private int lobbySpeed;
     /** Back in the queue of the same mode after each game, without a click (/settings). */
     private boolean autoRequeue;
+    /** The highest ping of an opponent in the queues not ranked (/settings): {@link OpponentPing#ANY} for any. */
+    private int maxPing = OpponentPing.ANY;
+    /** After a 1v1 not ranked, the rematch starts on its own when the opponent has it on too (/settings). */
+    private boolean autoRematch;
+    /** The modes the player came back from last, the last first, each once: {@link #MAX_RECENT} at most. */
+    private final List<String> recentModes = new ArrayList<>();
     /** The time of day the player sees, in the lobby and in games (/settings). */
     private TimeOfDay timeOfDay = TimeOfDay.DAY;
     /** /fly on: the player flies in the lobby, back from a game or the next time they come. */
@@ -401,6 +407,53 @@ final class PlayerStats {
 
     void setAutoRequeue(boolean autoRequeue) {
         this.autoRequeue = autoRequeue;
+    }
+
+    int maxPing() {
+        return maxPing;
+    }
+
+    /** A value not on {@link OpponentPing#STEPS} (a file edited by hand): any ping. */
+    void setMaxPing(int maxPing) {
+        this.maxPing = OpponentPing.of(maxPing);
+    }
+
+    boolean autoRematch() {
+        return autoRematch;
+    }
+
+    /** The recent modes kept, at most: more than the compass shows, for the modes closed since. */
+    static final int MAX_RECENT = 5;
+
+    /** The modes the player came back from last (their ids), the last first. */
+    List<String> recentModes() {
+        return Collections.unmodifiableList(recentModes);
+    }
+
+    /** The player is back from a game of this mode: the first of their recent modes. */
+    void played(String modeId) {
+        if (modeId == null || modeId.isEmpty()) {
+            return;
+        }
+        recentModes.remove(modeId);
+        recentModes.add(0, modeId);
+        while (recentModes.size() > MAX_RECENT) {
+            recentModes.remove(recentModes.size() - 1);
+        }
+    }
+
+    /** The recent modes read from the file: each once, {@link #MAX_RECENT} at most. */
+    void setRecentModes(List<String> modeIds) {
+        recentModes.clear();
+        for (String id : modeIds) {
+            if (recentModes.size() < MAX_RECENT && id != null && !id.isEmpty() && !recentModes.contains(id)) {
+                recentModes.add(id);
+            }
+        }
+    }
+
+    void setAutoRematch(boolean autoRematch) {
+        this.autoRematch = autoRematch;
     }
 
     TimeOfDay timeOfDay() {

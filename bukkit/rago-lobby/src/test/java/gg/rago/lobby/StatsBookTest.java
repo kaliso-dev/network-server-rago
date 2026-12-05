@@ -416,6 +416,10 @@ class StatsBookTest {
         alice.setAutoRequeue(true);
         alice.setLobbyFly(true);
         alice.setTimeOfDay(PlayerStats.TimeOfDay.NIGHT);
+        alice.setMaxPing(125);
+        alice.setAutoRematch(true);
+        alice.played("sumo");
+        alice.played("boxing");
         PlayerStats read = StatsFiles.fromYaml(ALICE, StatsFiles.toYaml(alice));
         assertEquals("Alice", read.name());
         assertEquals(StatsFiles.toYaml(alice), StatsFiles.toYaml(read));
@@ -442,6 +446,16 @@ class StatsBookTest {
         assertEquals(PlayerStats.TimeOfDay.NIGHT, read.timeOfDay());
         assertEquals(PlayerStats.TimeOfDay.DAY, StatsFiles.fromYaml(BOB, StatsFiles.toYaml(book.get(BOB))).timeOfDay(),
                 "the server's own sky by default");
+        assertEquals(125, read.maxPing());
+        assertTrue(read.autoRematch());
+        assertEquals(java.util.Arrays.asList("boxing", "sumo"), read.recentModes(), "the last first");
+        PlayerStats bob = StatsFiles.fromYaml(BOB, StatsFiles.toYaml(book.get(BOB)));
+        assertEquals(OpponentPing.ANY, bob.maxPing(), "any ping by default");
+        assertFalse(bob.autoRematch());
+        assertTrue(bob.recentModes().isEmpty());
+        assertFalse(StatsFiles.toYaml(book.get(BOB)).contains("recents"), "no list for a player who played nothing");
+        assertEquals(OpponentPing.ANY, StatsFiles.fromYaml(ALICE, StatsFiles.toYaml(alice).replace("ping-max: 125", "ping-max: 90"))
+                .maxPing(), "a value edited by hand, not on the steps: any");
         StatsBook loaded = new StatsBook(0, NetworkLevel.DEFAULT);
         assertFalse(loaded.load(read), "an empty book: no profile made before the files to replace");
         assertEquals(35, loaded.elo(ALICE, "ranked-1v1"));
