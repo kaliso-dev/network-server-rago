@@ -13,6 +13,10 @@ commands:
     description: Back to the lobby spawn.
     usage: /spawn
     aliases: [hub, l]
+  rejoin:
+    description: Back into the game of Bed Wars you left with /l, while it goes on without you.
+    usage: /rejoin
+    aliases: [rej]
   playagain:
     description: The next game of the same mode, from the end of a game or from the lobby.
     usage: /playagain

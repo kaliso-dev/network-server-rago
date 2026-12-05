@@ -36,12 +36,16 @@
 //      jumps on it at its feet (the blast lifts it and takes a heart, not its life); RagoDeux walks off its
 //      island, dies in the void and respawns (its bed stands), leaves the server and comes back:
 //      the game waited for it, a spectator for 10 seconds then back on its island (the owner's ask
-//      of 23/11), then leaves with /spawn: RagoUn
-//      wins, and both are back in the lobby; RagoDeux left a ranked game it still played, so the
-//      ranked queues are closed to it for 5 minutes;
+//      of 23/11); then /spawn takes it to the lobby: the game goes on and waits for it, and
+//      /rejoin takes it back in, a spectator for 10 seconds then on its island (the owner's rule
+//      of 5/12: in Bed Wars one may come back); gone to the lobby again, it does not come back in
+//      time (retour-secondes, 12 on this server): out of the game, RagoUn wins, both are back in
+//      the lobby; RagoDeux left a ranked game it still played, so the ranked queues are closed to
+//      it for 5 minutes;
 //   8. a First Rush, a real 1v1: RagoUn asks for a map the mode does not have, then for bw-demo,
 //      RagoDeux for any map; they meet on bw-demo, one red and one blue, with the events of a real
-//      game in the sidebar; RagoDeux leaves with /spawn, RagoUn wins and both are back in the lobby;
+//      game in the sidebar; RagoDeux goes to the lobby with /spawn and does not come back in time:
+//      RagoUn wins and both are back in the lobby;
 //   9. a party: RagoUn invites RagoDeux with /p, RagoDeux accepts, /party list and /pc; RagoDeux
 //      cannot queue (only the leader does); RagoUn queues the sumo: a private game between them,
 //      without stats or XP; RagoUn queues Ranked Bedwars 2v2: refused, RagoDeux left a ranked game
@@ -905,8 +909,9 @@ async function voidAndRespawn (bot, other) {
 }
 
 /**
- * Ranked Bedwars 1v1 on the demo map: RagoDeux leaves the server and comes back into the game,
- * then leaves it with /spawn: RagoUn wins. Returns the RagoDeux of now.
+ * Ranked Bedwars 1v1 on the demo map: RagoDeux leaves the server and comes back into the game;
+ * then goes to the lobby with /spawn and comes back with /rejoin; then goes to the lobby again and
+ * does not come back in time: RagoUn wins. Returns the RagoDeux of now.
  */
 async function playBedwars (one, two) {
   const fromOne = mark(one)
@@ -920,17 +925,51 @@ async function playBedwars (one, two) {
   await shopAndBuild(one)
   await voidAndRespawn(two, one)
   two = await disconnectAndReturn(one, two)
+  await lobbyAndRejoin(one, two)
   const fromEnd = mark(one)
   const fromLeft = mark(two)
   two.chat('/spawn')
-  await chatLine(one, /RagoDeux left the game\./, 5000, fromEnd)
+  await chatLine(one, /RagoDeux went to the lobby: they may come back\./, 5000, fromEnd)
+  await chatLine(one, /RagoDeux did not come back in time: out of the game\./, 25000, fromEnd)
   await chatLine(one, /Winner: (Red|Blue) - RagoUn/, 5000, fromEnd)
+  await chatLine(two, /Your game of .* went on without you: you are out of it\./, 5000, fromLeft)
   // RagoDeux left a ranked game it still played (its bed stands): no ranked queue for 5 minutes
   await chatLine(two, /^You left a ranked game: the ranked queues are closed to you for 5 minutes\.$/, 5000, fromLeft)
   await expectInLobby(one, 'after the Bed Wars game')
   await expectInLobby(two, 'after /spawn in the Bed Wars game')
-  log('Bed Wars: RagoDeux left, RagoUn won, both are back in the lobby; no ranked queue for RagoDeux for 5 minutes')
+  log('Bed Wars: RagoDeux went to the lobby again and did not come back in time: RagoUn won, both are back in the'
+    + ' lobby; no ranked queue for RagoDeux for 5 minutes')
   return two
+}
+
+/**
+ * RagoDeux goes to the lobby with /spawn in the middle of the game (the owner's rule of 5/12: in Bed
+ * Wars one may come back, in a duel one loses): the game goes on without it and waits, RagoUn does
+ * not win; in the lobby, [REJOIN] is offered; /rejoin takes it back into the game, a spectator for
+ * 10 seconds as after a death, then on its island (its bed stands).
+ */
+async function lobbyAndRejoin (one, two) {
+  let fromOne = mark(one)
+  let fromTwo = mark(two)
+  two.chat('/spawn')
+  await chatLine(one, /RagoDeux went to the lobby: they may come back\./, 5000, fromOne)
+  await expectInLobby(two, 'after /spawn in the Bed Wars game, which goes on')
+  await chatLine(two, /Your game goes on without you\. \[REJOIN\]/, 5000, fromTwo)
+  await sleep(2000)
+  const ended = chats.get(one.username).slice(fromOne).find((line) => /Winner:|left the game|out of the game/.test(line))
+  if (ended != null) throw new Error(`the game did not wait for RagoDeux, gone to the lobby: ${ended}`)
+  if (one.game.gameMode !== 'survival') throw new Error(`RagoUn is no longer playing: ${one.game.gameMode}`)
+  fromOne = mark(one)
+  fromTwo = mark(two)
+  two.chat('/rejoin')
+  await chatLine(one, /RagoDeux reconnected\./, 5000, fromOne)
+  await waitFor(() => two.game.gameMode === 'spectator', 5000, `RagoDeux, back with /rejoin, a spectator first: ${two.game.gameMode}`)
+  await chatLine(two, /You have respawned!/, 15000, fromTwo)
+  await waitFor(() => two.game.gameMode === 'survival' && countOf(two, 'wooden_sword') === 1 &&
+    Math.abs(two.entity.position.y - (BEDWARS_FLOOR + 1)) < 0.5, 5000,
+  `RagoDeux back on its island with its sword after /rejoin: ${two.game.gameMode} at ${two.entity.position}`)
+  log('Bed Wars: /spawn took RagoDeux to the lobby, the game went on and waited ([REJOIN] offered); /rejoin took it'
+    + ' back in, a spectator first, then on its island')
 }
 
 /**
@@ -982,11 +1021,12 @@ async function playFirstRush (one, two) {
   log(`First Rush: RagoUn (${teamOne}) against RagoDeux (${teamTwo}) on bw-demo, a real game`)
   const fromEnd = mark(one)
   two.chat('/spawn')
-  await chatLine(one, /RagoDeux left the game\./, 5000, fromEnd)
+  await chatLine(one, /RagoDeux went to the lobby: they may come back\./, 5000, fromEnd)
+  await expectInLobby(two, 'after /spawn in the First Rush')
+  await chatLine(one, /RagoDeux did not come back in time: out of the game\./, 25000, fromEnd)
   await chatLine(one, /Winner: (Red|Blue) - RagoUn/, 5000, fromEnd)
   await expectInLobby(one, 'after the First Rush')
-  await expectInLobby(two, 'after /spawn in the First Rush')
-  log('First Rush: RagoDeux left, RagoUn won, both are back in the lobby')
+  log('First Rush: RagoDeux went to the lobby and did not come back in time, RagoUn won, both are back in the lobby')
 }
 
 async function playParty (one, two) {

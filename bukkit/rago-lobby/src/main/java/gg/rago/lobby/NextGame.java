@@ -29,6 +29,11 @@ final class NextGame {
      * training); {@code left}: they left it themselves (/spawn), no queue on their own then.
      */
     void offer(Player player, String modeId, List<UUID> opponents, boolean left) {
+        if (left && player.isOnline() && lobby.state().isInLobby(player) && lobby.queues().rejoinable(player)) {
+            // a game of Bed Wars left with /l waits for them: back into it rather than another one
+            offerRejoin(player);
+            return;
+        }
         ModeDisplay display = lobby.settings().display(modeId);
         if (display == null || display.hidden() || !player.isOnline() || !lobby.state().isInLobby(player)
                 || !lobby.queues().isPlayable(modeId) || lobby.queues().queueOf(player) != null) {
@@ -60,6 +65,12 @@ final class NextGame {
             // clickable through the vanilla /tellraw, as the duel buttons: names are letters, digits and _
             Bukkit.dispatchCommand(Bukkit.getConsoleSender(), "tellraw " + player.getName() + " " + json);
         }
+    }
+
+    /** The line of a player whose game goes on without them: [REJOIN], back into it (/rejoin). */
+    void offerRejoin(Player player) {
+        new ChatLine().text("Your game goes on without you. ", "gray")
+                .button("[REJOIN]", "green", "/rejoin", "Back into your game").send(player);
     }
 
     /**

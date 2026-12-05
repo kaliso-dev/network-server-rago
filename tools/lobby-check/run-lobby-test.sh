@@ -135,9 +135,10 @@ grep -q '^quetes:$' "$SERVER_DIR/plugins/RagoLobby/skins.yml" || fail "could not
 # The bundled config.yml of RagoBedwars, with an ingot a second on each iron node, whatever the
 # bundled speed (the fireball, 40 iron, comes in a few seconds).
 mkdir -p "$SERVER_DIR/plugins/RagoBedwars"
-sed -e 's/^  fer-secondes-par-noeud: [0-9.]*$/  fer-secondes-par-noeud: 1/' \
+sed -e 's/^  fer-secondes-par-noeud: [0-9.]*$/  fer-secondes-par-noeud: 1/' -e 's/^retour-secondes: 180$/retour-secondes: 12/' \
   "$ROOT/bukkit/rago-bedwars/src/main/resources/config.yml" >"$SERVER_DIR/plugins/RagoBedwars/config.yml"
 grep -q '^  fer-secondes-par-noeud: 1$' "$SERVER_DIR/plugins/RagoBedwars/config.yml" || fail "could not speed up the iron"
+grep -q '^retour-secondes: 12$' "$SERVER_DIR/plugins/RagoBedwars/config.yml" || fail "could not shorten the wait for a player gone"
 # Around the spawn of the new lobby world: the NPC of the Duels category (on its point of the
 # bundled config, duels), a stats NPC (profil), a person of the thank-you room (qrago), a product
 # of Rago (ragoclient), the thank-you text on both sides (textremerciement, textremerciement2), a wall of leaderboards

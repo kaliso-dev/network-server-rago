@@ -50,13 +50,17 @@ jouent comme des joueurs :
    Quick Buy, ne peut pas la poser près de son spawn, la pose à côté de son lit et la recasse, ne
    peut pas casser son propre lit, puis achète une boule de feu et saute dessus (le souffle le
    soulève et lui prend un cœur). RagoDeux recule hors de son île, meurt dans le vide et revient
-   sur son île 5 secondes plus tard (son lit tient), puis tape `/spawn` : RagoUn gagne et les deux
-   reviennent au lobby. RagoDeux a quitté une partie classée qu'il jouait encore : les files
-   classées lui sont fermées pendant 5 minutes, et il le lit.
+   sur son île 5 secondes plus tard (son lit tient). Il quitte le serveur et revient : la partie l'a
+   attendu (10 secondes en spectateur, puis sur son île). Il tape `/spawn` : il est au lobby, la
+   partie continue et l'attend (règle d'Abel du 5/12 : en Bed Wars on peut revenir), [REJOIN] lui
+   est proposé ; `/rejoin` le remet dans la partie (spectateur 10 secondes, puis sur son île). Il
+   retape `/spawn` et ne revient pas à temps (`retour-secondes`, 12 sur ce serveur au lieu de
+   180) : il est éliminé, RagoUn gagne et les deux sont au lobby. RagoDeux a quitté une partie
+   classée qu'il jouait encore : les files classées lui sont fermées pendant 5 minutes, et il le lit.
 8. un First Rush, un vrai 1v1 : RagoUn demande une map que le mode n'a pas (refusée), puis
    `bw-demo`, RagoDeux n'importe quelle map (`random`) ; ils se retrouvent sur `bw-demo`, l'un
    rouge, l'autre bleu, avec les événements d'une vraie partie dans le scoreboard. RagoDeux tape
-   `/spawn` : RagoUn gagne et les deux reviennent au lobby.
+   `/spawn` et ne revient pas à temps : RagoUn gagne et les deux sont au lobby.
 9. une party : RagoUn invite RagoDeux avec `/p RagoDeux`, RagoDeux accepte, `/party list` et
    `/pc` marchent ; RagoDeux ne peut pas lancer de file (seul le chef le fait). RagoUn lance le
    sumo : partie privée entre eux, sans stats ni XP. RagoUn regarde le replay d'un duel de sumo

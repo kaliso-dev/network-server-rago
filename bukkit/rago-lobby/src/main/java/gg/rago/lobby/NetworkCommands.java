@@ -6,6 +6,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -279,14 +280,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "report":
                 if ((player = player(sender)) != null) {
-                    Player target = args.length == 0 ? null : lobby.social().visible(player, args[0]);
-                    if (args.length < 2) {
-                        player.sendMessage(ChatColor.RED + "Usage: /report <player> <reason>");
-                    } else if (target == null || target.equals(player)) {
-                        player.sendMessage(ChatColor.RED + "Can't find a player by the name of '" + args[0] + "'");
-                    } else {
-                        lobby.staff().report(player, target, rest(args, 1));
-                    }
+                    report(player, args);
                 }
                 return true;
             case "reports":
@@ -706,6 +700,59 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
     }
 
     // --- Leaderboards in the chat ---------------------------------------------------------------
+
+    /** The reasons of a report, a button each (and [OTHER], to write one). */
+    static final String[] REPORT_REASONS = {"Cheating", "Teaming", "Chat"};
+
+    /**
+     * /report: with a name and a reason, the report; with a name alone, its reasons to click; with
+     * nothing, the players of the player's game (or of their last one), each with its reasons to
+     * click, as Minemen's /rp reports the opponent. A nicked player goes by their nick.
+     */
+    private void report(Player player, String[] args) {
+        if (args.length == 0) {
+            boolean inGame = lobby.state().isInGame(player) && !lobby.state().isWatching(player.getUniqueId());
+            List<String> names = new ArrayList<>();
+            for (UUID id : lobby.opponentsToReport(player)) {
+                Player online = Bukkit.getPlayer(id);
+                if (online != null && !online.equals(player) && lobby.canSee(player, online)) {
+                    String nick = lobby.nicks().nick(id);
+                    names.add(nick == null ? online.getName() : nick);
+                }
+            }
+            if (names.isEmpty()) {
+                player.sendMessage(ChatColor.RED + "Usage: /report <player> <reason>" + ChatColor.GRAY
+                        + " (after a game, /report alone lists its players)");
+                return;
+            }
+            player.sendMessage(ChatColor.GRAY + "Report a player of your " + (inGame ? "game" : "last game") + ": click a reason.");
+            for (String name : names.subList(0, Math.min(8, names.size()))) {
+                reportLine(name).send(player);
+            }
+            return;
+        }
+        Player target = lobby.social().visible(player, args[0]);
+        if (target == null) {
+            target = lobby.nicks().byNick(args[0]);
+        }
+        if (target == null || target.equals(player)) {
+            player.sendMessage(ChatColor.RED + "Can't find a player by the name of '" + args[0] + "'");
+        } else if (args.length < 2) {
+            reportLine(args[0]).send(player);
+        } else {
+            lobby.staff().report(player, target, rest(args, 1));
+        }
+    }
+
+    /** The line to report this player: a button per reason, and [OTHER] to write the reason. */
+    static ChatLine reportLine(String name) {
+        ChatLine line = new ChatLine().text(name + "  ", "white");
+        for (String reason : REPORT_REASONS) {
+            line.button("[" + reason.toUpperCase(Locale.ROOT) + "]", "red", "/report " + name + " " + reason,
+                    "Report " + name + " for " + reason.toLowerCase(Locale.ROOT)).text(" ", "gray");
+        }
+        return line.suggest("[OTHER]", "gray", "/report " + name + " ", "Write the reason yourself");
+    }
 
     private void top(CommandSender sender, String[] args) {
         String what = args.length == 0 ? "elo" : args[0].toLowerCase(Locale.ROOT);
