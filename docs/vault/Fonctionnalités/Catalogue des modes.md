@@ -52,6 +52,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `block-method-1v1` | Block Method 1v1 | seul contre RagoBot ; kit de `bed-fight-1v1` | RagoBedwars | Alone against RagoBot on a Bed Fight map: it bridges at you as a player. Block it, box it, kill it: the map starts again. |
 | `aim-trainer` | Aim trainer | solo / ouvert | RagoPractice | Aim training, solo, moving targets. XP for each second on the target, and a top of the best. |
 | `bow-practice` | Hypixel Bow Practice | solo / ouvert | RagoPractice | A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes. |
+| `fireball-lab` | Fireball Lab | solo, sur une copie d'un côté des maps Bed Wars (PR #106) | RagoPractice | Fireball and TNT jumps on the real Bed Wars maps: over a broken bridge, up onto an island. Land on the gold block: up to 100 points a jump. |
 
 ## Bedwars Modes (`ranked`)
 

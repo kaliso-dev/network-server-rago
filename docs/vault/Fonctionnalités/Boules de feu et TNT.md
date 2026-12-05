@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [fireball, tnt, explosions]
-maj: 2026-11-29
+maj: 2026-12-05
 code: bukkit/rago-bedwars (FireballBlast, BedwarsGame), bukkit/rago-practice (Fireballs, PracticeGame.tntBlast), bukkit/rago-lobby (api/FireballAim)
 ---
 # Boules de feu et TNT
@@ -12,6 +12,7 @@ Retour à [[Knockback et combat]]. Plan 2.6 (Fireballs) et 2.7 (TNT) du suivi.
 - Clic droit : la boule part là où on regarde ; **vitesse 1,0, rayon 3, recul 1,0 horizontal et 0,65 vertical, 2 dégâts (1 cœur) à soi et aux autres, 0 aux coéquipiers** (`boule-de-feu:` du `config.yml` de RagoBedwars). BedWars1058 est la copie ouverte du Bed Wars d'Hypixel.
 - Blocs : jamais le verre blast-proof, l'obsidienne ni les lits ; l'end stone résiste aux boules de feu, pas à la TNT ([[Bed Wars]]).
 - Le même code sert au practice (`Fireballs`), au lobby (fireball jump de la 5e case, une par demi-seconde, sans dégât ni bloc cassé) et au Lobby Fight. Fireball Fight de Fun Practice : recul 1,5× et 1,2× ([[Fun Practice]]).
+- **Fireball Lab** (5/12, PR #106, [[Entraînements]]) : des sauts notés avec ces boules de feu telles quelles et la TNT du Fireball Fight (recul vanilla de puissance 4, sans dégât ; mèche de 52 ticks, maintenant `Fireballs.TNT_FUSE_TICKS` pour les deux) ; aucune valeur à lui. Ses distances dépendent donc de valeurs pas encore mesurées (plus bas).
 
 ## Les plugins de fireball proposés par Abel : avis du 28/11, ne pas installer
 Abel cherchait une piste provisoire (26/11 : « ça peut nous dépanner pour l'instant, on verra pour la suite ») et a demandé un avis sur deux plugins. **Aucun n'est installé.**
