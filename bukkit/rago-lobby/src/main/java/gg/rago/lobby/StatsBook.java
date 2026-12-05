@@ -514,6 +514,15 @@ final class StatsBook {
         return stats;
     }
 
+    /** A challenge of Bed Wars Challenges done (its id): the player's stats if it is new to them, else null. */
+    PlayerStats challengeDone(UUID player, String challenge, Names names) {
+        if (player == null) {
+            return null;
+        }
+        PlayerStats stats = statsOf(player, names);
+        return stats.completeChallenge(challenge) ? stats : null;
+    }
+
     /** Network XP earned in a training (boosted): added to the player's stats, returned (null for 0 or less). */
     PlayerStats giveXp(UUID player, int xp, Names names) {
         if (player == null || xp <= 0) {

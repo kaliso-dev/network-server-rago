@@ -499,6 +499,16 @@ final class StatsService {
         return stats.beds();
     }
 
+    /** A challenge of Bed Wars Challenges done (its id): kept and written if new to the player; true if it was. */
+    boolean challengeDone(UUID player, String challenge) {
+        PlayerStats stats = book.challengeDone(player, challenge, StatsService::nameOf);
+        if (stats == null) {
+            return false;
+        }
+        save(stats);
+        return true;
+    }
+
     /** Network XP earned in a training: adds it, tells the player, and writes their file. */
     void giveXp(UUID id, int xp, String reason) {
         PlayerStats before = book.get(id);

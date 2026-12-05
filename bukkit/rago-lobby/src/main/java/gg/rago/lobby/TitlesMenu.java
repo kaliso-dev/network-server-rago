@@ -1,6 +1,7 @@
 package gg.rago.lobby;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.Challenge;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -11,7 +12,8 @@ import org.bukkit.inventory.ItemStack;
 
 /**
  * /titles: every title of the modes, with the player's wins in it, the title they have and the
- * next one; a click wears one of theirs, their best (by default) or none. Main thread only.
+ * next one; a click wears one of theirs, their best (by default) or none. The titles of Bed Wars
+ * Challenges are a click away (/challenges). Main thread only.
  */
 final class TitlesMenu {
 
@@ -19,12 +21,14 @@ final class TitlesMenu {
     private static final int BEST_SLOT = 48;
     private static final int BACK_SLOT = 49;
     private static final int NONE_SLOT = 50;
+    private static final int CHALLENGES_SLOT = 52;
     /** The modes of a title, a line after the other: this many characters at most. */
     private static final int LINE = 30;
 
     private final LobbySettings settings;
     private final Profiles profiles;
     private ClickMenu.Action back;
+    private ChallengesMenu challenges;
 
     TitlesMenu(LobbySettings settings, Profiles profiles) {
         this.settings = settings;
@@ -34,6 +38,11 @@ final class TitlesMenu {
     /** The "Go back" of the menu (to My profile), or null for none. */
     void setBack(ClickMenu.Action back) {
         this.back = back;
+    }
+
+    /** The menu of the titles of Bed Wars Challenges, or null for no button to it. */
+    void setChallenges(ChallengesMenu challenges) {
+        this.challenges = challenges;
     }
 
     /** The titles a row of space under the name tag leaves room for: three rows of seven. */
@@ -98,6 +107,20 @@ final class TitlesMenu {
                     profiles.setTitle(p, Titles.NONE);
                     open(p);
                 });
+        if (challenges != null) {
+            List<String> lore = new ArrayList<>();
+            lore.add("Win Bed Wars Challenges with");
+            lore.add("a challenge kept to the end:");
+            lore.add("its title is yours.");
+            lore.add("");
+            lore.add("Done: " + ChatColor.GREEN + Challenge.countDone(profile.challenges()) + ChatColor.GRAY + "/"
+                    + Challenge.values().length);
+            lore.add("");
+            lore.add(Brand.ACCENT + "Click to see them");
+            boolean wearing = choice != null && choice.startsWith(Titles.CHALLENGE) && worn != null && worn.step == null;
+            ItemStack item = ClickMenu.item(Material.BED, 0, ChatColor.GOLD + "Challenge titles", lore);
+            menu.set(CHALLENGES_SLOT, wearing ? ClickMenu.glow(item) : item, (p, right) -> challenges.open(p));
+        }
         menu.open(player);
     }
 

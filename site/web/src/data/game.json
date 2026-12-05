@@ -62,7 +62,7 @@
       ],
       "description": "Modes close to Ranked Bedwars: Sky Rise, first rush, invis, clutch scenarios, attack and defense, Bed Break Simulator, private games. With the server or your friends. Ranked Bedwars is in Ranked.",
       "skin": "ranked",
-      "modes": 25,
+      "modes": 27,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 16,
+      "modes": 17,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -215,7 +215,8 @@
         "emerald-rush-2v2",
         "battle-rush-2v2",
         "mlg-rush-2v2",
-        "rbw-roles-2v2"
+        "rbw-roles-2v2",
+        "bedwars-challenges-2v2"
       ]
     },
     {
@@ -357,6 +358,15 @@
       "modes": [
         "rbw-roles-2v2",
         "rbw-roles-4v4"
+      ]
+    },
+    {
+      "id": "bedwars-challenges",
+      "name": "Bed Wars Challenges",
+      "description": "Ranked Bedwars with a challenge you choose: no armour, wool only, one life... Win with it kept for its title.",
+      "modes": [
+        "bedwars-challenges-1v1",
+        "bedwars-challenges-2v2"
       ]
     },
     {
@@ -1794,6 +1804,40 @@
       "event": false,
       "sizeOf": "ffa-archway",
       "description": "",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-challenges-1v1",
+      "name": "Bed Wars Challenges 1v1",
+      "colour": "#FFAA00",
+      "icon": "FIREWORK",
+      "category": "ranked",
+      "group": "bedwars-challenges",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Ranked Bedwars, one against one, with a challenge: win with it kept for its title.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-challenges-2v2",
+      "name": "Bed Wars Challenges 2v2",
+      "colour": "#FFAA00",
+      "icon": "FIREWORK",
+      "category": "ranked",
+      "group": "bedwars-challenges",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Ranked Bedwars, two against two, each with a challenge of their own, or none.",
       "plugins": [
         "bedwars"
       ]

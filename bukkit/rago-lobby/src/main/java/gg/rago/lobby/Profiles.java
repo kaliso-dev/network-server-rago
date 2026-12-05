@@ -1,5 +1,6 @@
 package gg.rago.lobby;
 
+import gg.rago.lobby.api.Challenge;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -435,8 +436,9 @@ final class Profiles {
     // --- The title, the line above the name, the nick -------------------------------------------
 
     /**
-     * The title the player wears: the key of one of theirs, null for their best, {@link Titles#NONE}
-     * for none. A title they do not have yet is refused.
+     * The title the player wears: the key of one of theirs, a title of Bed Wars Challenges
+     * ({@link Titles#CHALLENGE} and its id), null for their best, {@link Titles#NONE} for none. A
+     * title they do not have yet is refused.
      */
     void setTitle(Player player, String choice) {
         Titles titles = server.titles();
@@ -445,8 +447,24 @@ final class Profiles {
             return;
         }
         PlayerStats profile = of(player);
-        Titles.Family family = choice == null || Titles.NONE.equals(choice) ? null : titles.family(choice);
-        if (choice != null && !Titles.NONE.equals(choice)) {
+        boolean challenge = choice != null && choice.startsWith(Titles.CHALLENGE);
+        Titles.Family family = choice == null || Titles.NONE.equals(choice) || challenge ? null : titles.family(choice);
+        if (challenge) {
+            String id = choice.substring(Titles.CHALLENGE.length());
+            Challenge known = Challenge.of(id);
+            if (Titles.challengeText(id) == null) {
+                player.sendMessage(ChatColor.RED + "No such title: " + choice);
+                return;
+            }
+            if (titles.challengeTitle(profile, choice) == null) {
+                player.sendMessage(ChatColor.RED + (known == null
+                        ? "Do every challenge of Bed Wars Challenges to wear " + Challenge.MASTER_TITLE + " ("
+                                + Challenge.countDone(profile.challenges()) + "/" + Challenge.values().length + " done)."
+                        : "Win a game of Bed Wars Challenges with the challenge " + known.displayName + " to wear "
+                                + known.title + "."));
+                return;
+            }
+        } else if (choice != null && !Titles.NONE.equals(choice)) {
             if (family == null) {
                 player.sendMessage(ChatColor.RED + "No such title: " + choice);
                 return;

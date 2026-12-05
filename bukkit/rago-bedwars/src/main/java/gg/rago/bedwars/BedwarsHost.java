@@ -370,6 +370,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new EmeraldRushGame(plugin, this, instance, mode.id(), name, sides);
             case RBW_ROLES:
                 return new RolesBedFightGame(plugin, this, instance, mode.id(), name, sides);
+            case CHALLENGES:
+                return new ChallengesGame(plugin, this, instance, mode.id(), name, sides);
             case RUSH_DEFENSE:
                 return new RushDefenseGame(plugin, this, instance, mode.id(), name, sides);
             case BLOCK_METHOD:
@@ -1356,6 +1358,10 @@ final class BedwarsHost implements MatchHost, Listener {
         }
         BedwarsGame game = playing(player);
         String refused = game == null ? "" : game.cannotBuildAt(block);
+        if (refused == null) {
+            // the map lets them: their mode may not (a challenge of Bed Wars Challenges)
+            refused = game.refusedPlace(player, block);
+        }
         if (refused != null) {
             event.setCancelled(true);
             if (!refused.isEmpty()) {
@@ -1798,6 +1804,12 @@ final class BedwarsHost implements MatchHost, Listener {
     public void onPickup(PlayerPickupItemEvent event) {
         Player player = event.getPlayer();
         if (games.containsKey(player.getUniqueId()) && playing(player) == null || waiting.containsKey(player.getUniqueId())) {
+            event.setCancelled(true);
+            return;
+        }
+        BedwarsGame game = playing(player);
+        if (game != null && game.refusesPickup(player, event.getItem())) {
+            // what their challenge forbids stays on the ground (Bed Wars Challenges)
             event.setCancelled(true);
         }
     }

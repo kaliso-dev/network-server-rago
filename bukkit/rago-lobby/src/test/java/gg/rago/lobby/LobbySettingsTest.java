@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(128, settings.modes().size(), "RBW Roles 2v2 and 4v4 (5/12), Fireball Lab (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(130, settings.modes().size(), "Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), Fireball Lab (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -414,6 +414,18 @@ class LobbySettingsTest {
             assertEquals(2, settings.display(roles).mode().teams(), roles);
         }
         assertEquals(4, settings.display("rbw-roles-4v4").mode().playersPerTeam(), "a role for each of the four");
+        // Bed Wars Challenges (the analysis of 5/12): last in the Bedwars Modes, one item for its 1v1 and 2v2
+        List<LobbySettings.Entry> bedwarsModes = settings.entriesIn("ranked");
+        assertEquals("bedwars-challenges", bedwarsModes.get(bedwarsModes.size() - 1).group.id(), "last, as each new mode");
+        assertEquals(Arrays.asList("bedwars-challenges-1v1", "bedwars-challenges-2v2"),
+                displayIds(settings.modesOfGroup("bedwars-challenges")), "Bed Wars Challenges in 1v1 and 2v2");
+        assertEquals(Material.FIREWORK, settings.group("bedwars-challenges").icon(), "a firework: the title of a challenge kept");
+        for (String size : Arrays.asList("1v1", "2v2")) {
+            GameMode challenges = settings.display("bedwars-challenges-" + size).mode();
+            assertFalse(challenges.ranked(), size + ": no ELO");
+            assertEquals(2, challenges.teams(), size);
+            assertEquals(size.equals("1v1") ? 1 : 2, challenges.playersPerTeam(), size);
+        }
         // the order of Abel (4/12): the most played first, the modes of 27/11 and after last (ordre: of the category)
         assertEquals(Arrays.asList("top-bridge", "top-bed-fight", "bed-fight", "block-placement", "sumo", "boxing", "red-rover",
                 "lobby-fight-1v1", "block-edit-duel", "fireball", "bow-duel", "swap-bed-fight-1v3", "handicap-bed-fight", "eco-rounds",
@@ -909,11 +921,11 @@ class LobbySettingsTest {
         }
         assertEquals(Arrays.asList("ranked-2v2", "top-bridge-2v2", "bed-fight-2v2", "block-fight-2v2", "skyrise-2v2",
                 "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo", "attack-defense-2v2", "handicap-bed-fight-2v2",
-                "eco-rounds-2v2", "rising-void-2v2", "emerald-rush-2v2", "battle-rush-2v2", "mlg-rush-2v2", "rbw-roles-2v2"),
-                doubles.also(), "no mode of FUN"
+                "eco-rounds-2v2", "rising-void-2v2", "emerald-rush-2v2", "battle-rush-2v2", "mlg-rush-2v2", "rbw-roles-2v2",
+                "bedwars-challenges-2v2"), doubles.also(), "no mode of FUN"
                 + " PRACTICE, a category apart (Abel, 29/11); Bed fight Handicap 2v2, Eco Rounds 2v2, Rising Void 2v2 and"
-                + " Emerald Rush+ 2v2 (Abel, 2/12), last (Abel, 4/12), then Battle Rush+ 2v2, MLG Rush+ 2v2 and RBW Roles"
-                + " 2v2 (5/12)");
+                + " Emerald Rush+ 2v2 (Abel, 2/12), last (Abel, 4/12), then Battle Rush+ 2v2, MLG Rush+ 2v2, RBW Roles"
+                + " 2v2 and Bed Wars Challenges 2v2 (5/12)");
         for (ModeDisplay display : settings.modes()) {
             String id = display.mode().id();
             boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;

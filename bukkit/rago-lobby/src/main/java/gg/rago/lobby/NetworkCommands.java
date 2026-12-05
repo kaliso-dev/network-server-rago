@@ -1,6 +1,7 @@
 package gg.rago.lobby;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.Challenge;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -24,7 +25,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
     static final String[] NAMES = {"shop", "gift", "profile", "daily", "friend", "msg", "reply", "rank", "points", "top", "stats",
         "fly", "staffchat", "vanish", "freeze", "report", "reports", "clearchat", "mutechat", "ban", "unban", "mute", "unmute", "kick",
         "warn", "history", "staff", "discord", "rules", "site", "store", "style", "level", "quests", "display", "nick", "realname", "booster", "pack", "settings", "season",
-        "titles", "spectate", "ping", "achievements", "halloffame"};
+        "titles", "spectate", "ping", "achievements", "halloffame", "challenges"};
 
     private static final String[] TOPS = {"elo", "level", "wins", "kills", "fkdr", "streak", "games", "points"};
 
@@ -375,6 +376,11 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
             case "achievements":
                 if ((player = player(sender)) != null) {
                     lobby.achievements().open(player);
+                }
+                return true;
+            case "challenges":
+                if ((player = player(sender)) != null) {
+                    lobby.challengesMenu().open(player);
                 }
                 return true;
             case "titles":
@@ -932,6 +938,10 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                     for (Titles.Family family : lobby.server().titles().families()) {
                         options.add(family.key);
                     }
+                    for (Challenge challenge : Challenge.values()) {
+                        options.add(Titles.CHALLENGE + challenge.id);
+                    }
+                    options.add(Titles.CHALLENGE + Challenge.MASTER_ID);
                 }
                 break;
             case "nick":

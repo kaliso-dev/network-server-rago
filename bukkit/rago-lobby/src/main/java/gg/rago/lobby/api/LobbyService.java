@@ -408,4 +408,17 @@ public interface LobbyService {
     default Set<UUID> friends(UUID player) {
         return Collections.emptySet();
     }
+
+    /**
+     * A player won a game of Bed Wars Challenges with this challenge kept to the end: the lobby
+     * keeps it done for good, unlocks its title (and that of all of them once all are done) and
+     * tells them; a challenge done before is only told again. Nothing by default.
+     */
+    default void challengeCompleted(String modeId, UUID player, Challenge challenge) {
+    }
+
+    /** The challenges of Bed Wars Challenges this player has done; none by default. */
+    default Set<Challenge> challengesDone(UUID player) {
+        return Collections.emptySet();
+    }
 }
