@@ -38,6 +38,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #101 | Never lost: /help, /rejoin in Bed Wars, queue line, idle queues, /report alone | `claude/ux-not-lost` | pile du 1/12 au 5/12, base `claude/timed-bridge-maps` ; ouverte le 5/12 |
 | #102 | Retention: monthly boards, live win streaks, unranked settings, achievements, Hall of Fame, clans | `claude/retention` | pile du 1/12 au 5/12, base `claude/ux-not-lost` ; ouverte le 5/12 |
 | #103 | Ranked Bed Wars: ELO given back after a cheating ban, season item bans, map vote and captains' draft | `claude/rbw-ranked` | pile du 1/12 au 5/12, base `claude/retention` ; ouverte le 5/12 |
+| #104 | Battle Rush+: step on the other side's goal, which moves at each point | `claude/battle-rush` | pile du 1/12 au 5/12, base `claude/rbw-ranked` ; ouverte le 5/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |

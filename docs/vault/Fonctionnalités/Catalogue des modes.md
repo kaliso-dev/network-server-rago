@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-04
+maj: 2026-12-05
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -109,6 +109,8 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `emerald-rush-1v1` | Emerald Rush+ 1v1 | 1v1 ; groupe `emerald-rush` (PR #90) | RagoBedwars | Bring emeralds back to your base for lives; lives pay the shop. Defend your emerald block as a bed. |
 | `emerald-rush-2v2` | Emerald Rush+ 2v2 | 2v2 ; groupe `emerald-rush` (PR #90) | RagoBedwars | Emerald Rush+, two against two: the lives are the team's. |
 | `emerald-rush-3v3` | Emerald Rush+ 3v3 | 3v3 ; groupe `emerald-rush` (PR #90) | RagoBedwars | Emerald Rush+, three against three: rotate, defend, rush. |
+| `battle-rush-1v1` | Battle Rush+ 1v1 | 1v1 ; groupe `battle-rush` (PR #104) | RagoPractice | Bridge across, knock them off, step on their goal: a point. Hits only push. Your blocks go sooner each point. First to 5. |
+| `battle-rush-2v2` | Battle Rush+ 2v2 | 2v2 ; groupe `battle-rush` (PR #104) | RagoPractice | Battle Rush+, two against two: one rushes, one guards the goal. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `block-fight-1v1` | Block placement 1v1 | 1v1 ; groupe `block-placement` | RagoPractice | On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100. |
 | `block-fight-2v2` | Block placement 2v2 | 2v2 ; groupe `block-placement` | RagoPractice | Block placement, two against two: each hit is a point, the void costs 10. First to 100. |
