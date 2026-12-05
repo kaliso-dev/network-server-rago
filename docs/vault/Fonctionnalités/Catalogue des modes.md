@@ -118,6 +118,8 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `mlg-rush-2v2` | MLG Rush+ 2v2 | 2v2 ; groupe `mlg-rush` (PR #105) | RagoPractice | MLG Rush+, two against two: one rushes, one guards the bed. |
 | `rbw-roles-2v2` | RBW Roles 2v2 | 2v2 ; groupe `rbw-roles` (PR #107) | RagoBedwars | Bed fight, two against two, each in a role of RBW: pick two of bridger, rusher, defender and support. |
 | `rbw-roles-4v4` | RBW Roles 4v4 | 4v4 ; groupe `rbw-roles` (PR #107) | RagoBedwars | Bed fight, four against four: a bridger, a rusher, a defender and a support in each team. |
+| `rush-to-mid-1v1` | Rush to Mid 1v1 | 1v1 ; groupe `rush-to-mid` (PR #109) | RagoBedwars | Rush to Mid, one against one: bridge fast, hold the goal. |
+| `rush-to-mid-2v2` | Rush to Mid 2v2 | 2v2 ; groupe `rush-to-mid` (PR #109) | RagoBedwars | Rush to Mid, two against two: one holds, one stops them. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `block-fight-1v1` | Block placement 1v1 | 1v1 ; groupe `block-placement` | RagoPractice | On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100. |
 | `block-fight-2v2` | Block placement 2v2 | 2v2 ; groupe `block-placement` | RagoPractice | Block placement, two against two: each hit is a point, the void costs 10. First to 100. |
