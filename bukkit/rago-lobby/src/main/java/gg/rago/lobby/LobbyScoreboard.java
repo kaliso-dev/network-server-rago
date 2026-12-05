@@ -105,6 +105,8 @@ final class LobbyScoreboard {
     private World lobby;
     /** In the lobby, the line above this player's name shows their Network level (the default). */
     private Predicate<Player> levelAbove = player -> false;
+    /** " §7[RAGO]": the tag of the player's clan in the tab list, "" for none. */
+    private java.util.function.Function<UUID, String> clanTag = id -> "";
 
     LobbyScoreboard(LobbySettings settings, QueueController queues, StatsBook book, LobbyState state, NameLooks names) {
         this.settings = settings;
@@ -329,6 +331,11 @@ final class LobbyScoreboard {
         return badge.isEmpty() ? fit(level) : fit(badge);
     }
 
+    /** The tag of the player's clan after their name in the tab list ("" for none, or under a nick). */
+    void setClanTags(java.util.function.Function<UUID, String> clanTag) {
+        this.clanTag = clanTag;
+    }
+
     /** The lobby world, and whether the line above a player's name there shows their level. */
     void setLevelAbove(World lobby, Predicate<Player> levelAbove) {
         this.lobby = lobby;
@@ -338,7 +345,9 @@ final class LobbyScoreboard {
     /** "§7[12✫] §d[PREMIUM§f+§d] §5So§dfi§fene §d§l✦": the level, the rank, the name and the badge, in the tab list. */
     private String listNameOf(Player player) {
         UUID id = player.getUniqueId();
-        return book.levels().tag(names.shownLevel(id)) + " " + names.shownStyled(id, player.getName()) + names.shownBadge(id);
+        String tag = names.nick(id) != null ? null : clanTag.apply(id);
+        return book.levels().tag(names.shownLevel(id)) + " " + names.shownStyled(id, player.getName()) + names.shownBadge(id)
+                + (tag == null ? "" : tag);
     }
 
     /** The name of the player in the tab list (null: their plain name, which the game's team colours). */

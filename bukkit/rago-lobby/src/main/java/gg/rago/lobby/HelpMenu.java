@@ -103,7 +103,7 @@ final class HelpMenu implements Listener {
     List<ChatLine> commands() {
         List<ChatLine> lines = new ArrayList<>();
         lines.add(theme("Play", "/play", "/ranked", "/queue leave", "/playagain", "/rejoin", "/replay", "/hypixel import "));
-        lines.add(theme("Friends", "/friend add ", "/msg ", "/r ", "/party invite ", "/pc ", "/chat "));
+        lines.add(theme("Social", "/friend add ", "/msg ", "/r ", "/party invite ", "/pc ", "/chat ", "/clan"));
         lines.add(theme("You", "/profile", "/stats", "/level", "/quests", "/achievements", "/titles", "/display ", "/season"));
         lines.add(theme("Boards", "/top elo", "/top wins", "/top streak", "/top level", "/halloffame"));
         lines.add(theme("Shop", "/shop", "/daily", "/booster", "/pack", "/gift "));

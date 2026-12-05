@@ -47,8 +47,16 @@ commands:
     description: Send a message to your party.
     usage: /pc <message>
   chat:
-    description: Send your chat to your party, or to everyone.
-    usage: /chat <party|all>
+    description: Send your chat to your party, to your clan, or to everyone.
+    usage: /chat <party|clan|all>
+  clan:
+    description: Clans - create one, invite your friends, a tag after your names and a chat of your own.
+    usage: /clan <create|invite|accept|leave|info|list|help> ...
+    aliases: [guild, g]
+  clanchat:
+    description: Send a message to your clan.
+    usage: /gc <message>
+    aliases: [gc]
   hypixel:
     description: Copy your Bed Wars shop and hotbar manager from Hypixel, or see it.
     usage: /hypixel import [name], /hypixel shop

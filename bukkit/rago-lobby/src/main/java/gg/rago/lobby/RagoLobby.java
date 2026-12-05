@@ -92,6 +92,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private NpcSkins npcSkins;
     private AccountSkins accountSkins;
     private Parties parties;
+    /** The clans (/clan), their chat and their tags. */
+    private Clans clans;
     /** RagoBot, invited into the parties (/p invite RagoBot). */
     private RagoBots bots;
     /** outils-owner: of config.yml, read at the start. */
@@ -301,12 +303,15 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         parties = new Parties(this, partyBook, state, ranks);
         parties.setQueues(queues);
         parties.setGate(social::acceptsParty);
+        clans = readClans();
+        ranks.setClanTags(clans::shownTag);
         kits = new KitLayouts(this, writer, this::write);
         hypixel = new HypixelProfiles(this, settings.hypixelKey(), writer, this::write);
         hypixel.setOnImported(id -> gettingStarted(id, GettingStarted.Step.QUICK_BUY));
         kitEditor = new KitEditor(this, settings, kits, state, this::giveHotbar, hypixel);
         menu = new ModeMenu(settings, queues, stats.book());
         scoreboard = new LobbyScoreboard(settings, queues, stats.book(), state, names);
+        scoreboard.setClanTags(clans::shownTag);
         duels = new DuelRequests(settings, state, queues);
         duels.setGate(social::acceptsDuel);
         duels.setFrozen(this::isFrozen);
@@ -401,6 +406,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         getServer().getPluginManager().registerEvents(staff, this);
         getServer().getPluginManager().registerEvents(ranks, this);
         getServer().getPluginManager().registerEvents(parties, this);
+        getServer().getPluginManager().registerEvents(clans, this);
         getServer().getPluginManager().registerEvents(cosmetics, this);
         getServer().getPluginManager().registerEvents(info, this);
         getServer().getPluginManager().registerEvents(new PearlGuard(), this);
@@ -424,7 +430,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         LobbyCommands commands = new LobbyCommands(this);
         for (String name : new String[] {"lobby", "spawn", "playagain", "queue", "play", "ranked", "duel", "hypixel", "party", "pc",
-                "chat", "replay", "privategame", "rejoin"}) {
+                "chat", "replay", "privategame", "rejoin", "clan", "clanchat"}) {
             getCommand(name).setExecutor(commands);
             getCommand(name).setTabCompleter(commands);
         }
@@ -439,6 +445,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             seconds++;
             queues.tick();
             parties.tick();
+            clans.tick();
             social.expire();
             staff.tick(seconds);
             info.tick(seconds);
@@ -1004,6 +1011,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             () -> arrivedOnce.remove(id),
             () -> info.forget(id),
             () -> social.announce(player, false),
+            () -> clans.announce(player, false),
+            () -> clans.forget(id),
             () -> staff.quit(player),
             () -> social.forget(id),
             () -> profiles.forget(id),
@@ -1472,6 +1481,44 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     public Set<UUID> friends(UUID player) {
         PlayerStats profile = stats.book().get(player);
         return profile == null ? Collections.<UUID>emptySet() : Collections.unmodifiableSet(new HashSet<>(profile.friends()));
+    }
+
+    // --- The clans -----------------------------------------------------------------------------
+
+    /**
+     * The clans of clans.yml. If it cannot be read, or only part of it, it is kept aside first
+     * (clans-unreadable-<time>.yml): nothing of it is lost when the clans are written again; if it
+     * cannot even be kept aside, nothing is written over it until the next start.
+     */
+    private Clans readClans() {
+        File file = new File(getDataFolder(), ClanBook.FILE_NAME);
+        ClanBook book = new ClanBook();
+        String problem = null;
+        Exception cause = null;
+        if (file.isFile()) {
+            try {
+                book = ClanBook.fromYaml(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+                if (!book.leftOut().isEmpty()) {
+                    problem = "part of it could not be read (" + String.join("; ", book.leftOut()) + ")";
+                }
+            } catch (IOException | org.bukkit.configuration.InvalidConfigurationException e) {
+                problem = "it could not be read, the clans start empty";
+                cause = e;
+            }
+        }
+        StatsService.Writer saver = this::write;
+        if (problem != null) {
+            File aside = new File(getDataFolder(), "clans-unreadable-" + System.currentTimeMillis() + ".yml");
+            try {
+                Files.copy(file.toPath(), aside.toPath());
+                getLogger().log(Level.SEVERE, ClanBook.FILE_NAME + ": " + problem + "; the file is kept as " + aside.getName(), cause);
+            } catch (IOException copy) {
+                getLogger().log(Level.SEVERE, ClanBook.FILE_NAME + ": " + problem + "; it could not be kept aside, so nothing is"
+                        + " written over it until the next start", cause);
+                saver = (where, text) -> { };
+            }
+        }
+        return new Clans(this, stats, book, file, saver);
     }
 
     // --- The leaderboards of the week -----------------------------------------------------------
@@ -2172,6 +2219,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         visibility.applyVanish(player);
         social.announce(player, true);
+        clans.announce(player, true);
         // back within a minute of leaving: still in their party (the owner's ask of 25/11)
         parties.rejoined(player);
         LobbyWelcome.clearTitle(player);
@@ -2354,6 +2402,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     Parties parties() {
         return parties;
+    }
+
+    /** The clans, null before the start. */
+    Clans clans() {
+        return clans;
     }
 
     /** RagoBot, null before the start. */
