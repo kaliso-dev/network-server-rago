@@ -63,6 +63,10 @@ public final class RagoPractice extends JavaPlugin {
     /** /records and the wall of the records, once the modes are known; null before. */
     private RecordsMenu recordsMenu;
     private TrainingPrefs prefs;
+    /** The courses of Course Maker (courses.yml), or null while the plugin starts. */
+    private PlayerCourses courses;
+    /** How often courses.yml is written, if something changed: ten seconds. */
+    static final long COURSES_SAVE_TICKS = 200L;
     /** The challenge of the day (/challenge). */
     private Challenges challenges;
     private final List<String> hosted = new ArrayList<>();
@@ -147,6 +151,9 @@ public final class RagoPractice extends JavaPlugin {
         RecordCatalog.define(records.book());
         prefs = new TrainingPrefs(this, new File(getDataFolder(), "reglages.yml"));
         prefs.load();
+        courses = new PlayerCourses(this, new File(getDataFolder(), "courses.yml"));
+        courses.load();
+        getServer().getScheduler().runTaskTimer(this, courses::saveIfChanged, COURSES_SAVE_TICKS, COURSES_SAVE_TICKS);
         challenges = new Challenges(this, challengeSettings(config), challengeFile);
 
         spectators = new Spectators(this);
@@ -430,6 +437,10 @@ public final class RagoPractice extends JavaPlugin {
         // Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too
         PillarRace.Settings pillarRace = pillarRace(config);
         register("pillar-race-1v1", (h, m, a, t) -> new PillarRace(h, m, a, t, pillarRace), slots, spacing, false);
+        // Course Maker (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too:
+        // the courses of the players, their votes and the rotation of the week, in courses.yml
+        register("course-maker", (h, m, a, t) -> new CourseMaker(h, m, a, t, courses), slots, spacing, false);
+        getCommand("course").setExecutor(new CourseCommand(this, courses));
     }
 
     /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
@@ -1453,6 +1464,10 @@ public final class RagoPractice extends JavaPlugin {
         if (games != null) {
             games.abortAll();
             games = null;
+        }
+        if (courses != null) {
+            // the drafts and the times of the last seconds: at once
+            courses.saveNow();
         }
         events = null;
         if (lobby != null) {
