@@ -421,6 +421,12 @@ final class BedwarsSettings {
          */
         EMERALD_RUSH("emerald-rush"),
         /**
+         * RBW Roles (the analysis of 5/12): Bed Fight in 2v2 or 4v4, each player of a team in a
+         * different role of Ranked Bed Wars ({@link RbwRole}), chosen during the countdown
+         * (rbw-roles.secondes-choix), with its items at each life.
+         */
+        RBW_ROLES("rbw-roles"),
+        /**
          * Rush Defense (Abel, 2/12): a practice alone on an island of Ranked Bed Wars; a budget of
          * blocks to defend the bed, then waves of a RagoBot that rushes it, a technique more each wave
          * (rush-defense:); the score is the waves held.
@@ -567,6 +573,8 @@ final class BedwarsSettings {
     private Chase chase = Chase.DEFAULT;
     /** swap-bed-fight.secondes-tour: see {@link #swapSeconds}. */
     private int swapSeconds = 20;
+    /** rbw-roles.secondes-choix: see {@link #rolesChoiceSeconds}. */
+    private int rolesChoiceSeconds = 15;
     /** handicap-bed-fight: see {@link HandicapRules}. */
     private HandicapRules handicap = HandicapRules.DEFAULT;
     /** eco-rounds: see {@link EcoRules}. */
@@ -720,6 +728,7 @@ final class BedwarsSettings {
         settings.returnSeconds = returnSeconds;
         settings.rotation = rotation(config);
         settings.swapSeconds = swapSeconds(config);
+        settings.rolesChoiceSeconds = rolesChoiceSeconds(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
@@ -842,6 +851,15 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("swap-bed-fight.secondes-tour: from " + MIN_SWAP_SECONDS + " to " + MAX_SWAP_SECONDS);
         }
         return seconds;
+    }
+
+    /** The longest and shortest time to choose the roles of RBW Roles. */
+    static final int MIN_ROLES_SECONDS = 5;
+    static final int MAX_ROLES_SECONDS = 60;
+
+    /** rbw-roles.secondes-choix: the seconds to choose the roles of RBW Roles before the game (15 by default). */
+    private static int rolesChoiceSeconds(ConfigurationSection config) {
+        return bounded(config, "rbw-roles.secondes-choix", 15, MIN_ROLES_SECONDS, MAX_ROLES_SECONDS);
     }
 
     /** A whole number of the config, from min to max; the default when it is missing. */
@@ -1630,6 +1648,11 @@ final class BedwarsSettings {
     /** The seconds of a turn on the map in Swap Bed Fight, before the next one of the team takes over. */
     int swapSeconds() {
         return swapSeconds;
+    }
+
+    /** The seconds of the countdown of RBW Roles, where the players choose their roles. */
+    int rolesChoiceSeconds() {
+        return rolesChoiceSeconds;
     }
 
     Chase chase() {

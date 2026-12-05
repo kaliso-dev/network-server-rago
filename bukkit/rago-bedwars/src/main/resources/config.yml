@@ -53,6 +53,9 @@ modes:
   eco-rounds-1v1: [BedFight]
   eco-rounds-2v2: [BedFight]
   eco-fixed-budget-1v1: [BedFight]
+  # RBW Roles (the analysis of 5/12): the Bed Fight map
+  rbw-roles-2v2: [BedFight]
+  rbw-roles-4v4: [BedFight]
   # Rising Void (Abel, 2/12): its own island, made by the plugin the first time it is played
   rising-void-1v1: [RisingVoid]
   rising-void-2v2: [RisingVoid]
@@ -175,6 +178,12 @@ modes:
 #              with the player's bank, filled by the rounds, kills, beds and rounds lost; who
 #              survives a round keeps what they did not use
 #   eco-fixed-budget  the same, with the same budget for everyone at each round, nothing kept
+#   rbw-roles  RBW Roles (the analysis of 5/12): Bed Fight in 2v2 or 4v4, each player of a team in a
+#              different role of Ranked Bed Wars, chosen in a menu during the countdown (rbw-roles:
+#              below): the bridger (a second stack of wool and a Bridge Egg at each life), the rusher
+#              (Efficiency II, Speed for 10 seconds at each life), the defender (end stone and planks
+#              at each life, warned when an enemy comes near the bed), the support (a fireball and two
+#              golden apples at each life); the rest as Bed Fight
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -296,6 +305,8 @@ jeux:
   eco-rounds-1v1: eco-rounds
   eco-rounds-2v2: eco-rounds
   eco-fixed-budget-1v1: eco-fixed-budget
+  rbw-roles-2v2: rbw-roles
+  rbw-roles-4v4: rbw-roles
   rising-void-1v1: rising-void
   rising-void-2v2: rising-void
   rising-void-1v1v1v1: rising-void
@@ -419,6 +430,12 @@ rotation-1v2:
 # (5 to 120). To set in game with Abel.
 swap-bed-fight:
   secondes-tour: 20
+
+# RBW Roles (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): secondes-choix, the
+# seconds of the countdown where the players choose their roles (5 to 60), down to 3 once everyone
+# has one; who chose none gets one at the start. To set in game with Abel.
+rbw-roles:
+  secondes-choix: 15
 
 # Bed Fight Handicap (Abel, 2/12): each round is a short Bed Fight: the beds go at lits-detruits
 # seconds (sudden death), nobody wins it at fin-manche; manches-max rounds at most (then the most

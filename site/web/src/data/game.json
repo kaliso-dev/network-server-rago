@@ -86,7 +86,7 @@
       ],
       "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 41,
+      "modes": 43,
       "also": []
     },
     {
@@ -198,7 +198,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 15,
+      "modes": 16,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -214,7 +214,8 @@
         "rising-void-2v2",
         "emerald-rush-2v2",
         "battle-rush-2v2",
-        "mlg-rush-2v2"
+        "mlg-rush-2v2",
+        "rbw-roles-2v2"
       ]
     },
     {
@@ -347,6 +348,15 @@
       "modes": [
         "mlg-rush-1v1",
         "mlg-rush-2v2"
+      ]
+    },
+    {
+      "id": "rbw-roles",
+      "name": "RBW Roles",
+      "description": "Bed fight in 2v2 or 4v4, each player in a role of Ranked Bedwars: bridger, rusher, defender or support.",
+      "modes": [
+        "rbw-roles-2v2",
+        "rbw-roles-4v4"
       ]
     },
     {
@@ -1157,6 +1167,40 @@
       "description": "MLG Rush+, two against two: one rushes, one guards the bed.",
       "plugins": [
         "practice"
+      ]
+    },
+    {
+      "id": "rbw-roles-2v2",
+      "name": "RBW Roles 2v2",
+      "colour": "#55FF55",
+      "icon": "NAME_TAG",
+      "category": "duels",
+      "group": "rbw-roles",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, two against two, each in a role of RBW: pick two of bridger, rusher, defender and support.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rbw-roles-4v4",
+      "name": "RBW Roles 4v4",
+      "colour": "#55FF55",
+      "icon": "NAME_TAG",
+      "category": "duels",
+      "group": "rbw-roles",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, four against four: a bridger, a rusher, a defender and a support in each team.",
+      "plugins": [
+        "bedwars"
       ]
     },
     {

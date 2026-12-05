@@ -114,7 +114,7 @@ categories:
       - "challenge them."
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush, battle-rush,
-      mlg-rush]
+      mlg-rush, rbw-roles]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -182,7 +182,7 @@ categories:
       - "placement..."
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2,
-      battle-rush-2v2, mlg-rush-2v2]
+      battle-rush-2v2, mlg-rush-2v2, rbw-roles-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -331,6 +331,15 @@ groupes:
       - "point lowers the height limit"
       - "and adds a layer to the bed"
       - "of the side that scored."
+  # RBW Roles (the analysis of 5/12): a name tag, the role of each player
+  rbw-roles:
+    nom: "&aRBW Roles"
+    icone: NAME_TAG
+    description:
+      - "Bed fight in 2v2 or 4v4, each"
+      - "player in a role of Ranked"
+      - "Bedwars: bridger, rusher,"
+      - "defender or support."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2124,6 +2133,38 @@ modes:
     description:
       - "MLG Rush+, two against two:"
       - "one rushes, one guards the bed."
+  # RBW Roles (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): Bed Fight in 2v2 or 4v4
+  # with the roles of a team of Ranked Bed Wars (rbw-roles: in the config.yml of rago-bedwars), each
+  # player of a team a different one, chosen in a menu during the countdown; the kit of the bed
+  # fight, as each player arranged it, with the items of the role at each life.
+  rbw-roles-2v2:
+    nom: "&aRBW Roles 2v2"
+    categorie: duels
+    groupe: rbw-roles
+    icone: NAME_TAG
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight, two against two,"
+      - "each in a role of RBW: pick"
+      - "two of bridger, rusher,"
+      - "defender and support."
+  rbw-roles-4v4:
+    nom: "&aRBW Roles 4v4"
+    categorie: duels
+    groupe: rbw-roles
+    icone: NAME_TAG
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight, four against four:"
+      - "a bridger, a rusher, a"
+      - "defender and a support in"
+      - "each team."
   block-fight-1v1:
     nom: "&aBlock placement 1v1"
     categorie: duels

@@ -192,8 +192,16 @@ class BedFightGame extends BedwarsGame {
             }
         }
         efficient(contents);
-        inventory.setContents(arranged(contents, layouts.get(gamer.id)));
+        inventory.setContents(arranged(kitOfLife(contents, gamer), layouts.get(gamer.id)));
         player.updateInventory();
+    }
+
+    /**
+     * The kit of a life, before each item goes where the player had put it: as it is, unless a mode
+     * adds to it (RBW Roles: the items of the player's role).
+     */
+    ItemStack[] kitOfLife(ItemStack[] contents, Gamer gamer) {
+        return contents;
     }
 
     /** The Protection of stuff-ameliore on the armour of the player alone of a 1v2; none on the others (no upgrade). */
