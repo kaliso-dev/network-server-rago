@@ -27,6 +27,8 @@ La dernière version en service est dans **`C:\Users\rgabe\Downloads\rago-serveu
 ## Dernière installation (5/12, 12h41, serveur éteint)
 Commit `01f9883` (PR #101) : serveur éteint depuis le 4/12 à 19h54 (demande d'Abel), personne connecté ; sauvegarde `sauvegarde-avant-ux-2026-12-05\plugins\` ; jars rago-lobby et rago-bedwars (les deux seuls modules changés par la PR) ; `config.yml` de RagoLobby : `annonces:` remplacées par les 15 lignes de la PR (script) ; `config.yml` de RagoBedwars : `retour-secondes: 180` et son commentaire ajoutés après `reapparition-secondes` (script `bw_retour.py`). Serveur **laissé éteint**. Les installations du 29/11 au soir au 4/12 sont dans le [[Journal]] et le [[Serveur de test]].
 
+Commit `d0665fc` (PR #102), le 5/12 à 16h59 : serveur éteint depuis le 4/12 à 19h54 (demande d'Abel), personne connecté ; sauvegarde `sauvegarde-avant-retention-2026-12-05\plugins\` ; jar rago-lobby seul (le seul module changé par la PR) ; aucune config touchée (`series:` absente = les valeurs du fichier fourni) ; classes nouvelles (`Clans`, `HallOfFame`) vérifiées dans le jar en place.
+
 ## Installation de 16h24 (29/11, serveur arrêté proprement puis redémarré)
 Commit `37913e4` (PR #79, My profile) : personne en ligne (ping : 0 joueur ; personne depuis 15h52), arrêt propre à 16h24 (`stop` dans `commandes.txt`). Sauvegarde `sauvegarde-avant-maj-37913e4\plugins\`, identique à l'original. Aucune map ne change. Seul le jar rago-lobby change (le `config.yml` du lobby ne change pas). **Redémarré à 16h24** : démarrage sans erreur.
 

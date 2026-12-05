@@ -24,12 +24,12 @@ Les codes entre crochets renvoient aux sources, en bas.
 | 5 | Spectateur : rien ne dit comment sortir | Minemen : objets « Leave Spectator » et « Spectator Menu » [MS8] | IMPLÉMENTÉ (PR #101) : « Spectating \| /l to leave » au-dessus de la barre d'objets, pas d'objets ([[Replays et spectateurs]]) |
 | 6 | `/report` demande un nom | Minemen : `/report` vise l'adversaire actuel [MS8] | IMPLÉMENTÉ (PR #101) : `/report` seul propose les adversaires de sa partie, ou de la dernière ([[Staff et modération]]) |
 | 7 | Les annonces sont surtout des pubs | Hypixel : astuces dans le chat [HYT] | IMPLÉMENTÉ (PR #101) : 15 astuces ([[Lobby]]) |
-| 8 | La série de victoires ne se voit pas | Minemen : hologrammes « Daily Winstreak » et « Monthly Wins » [MS8][M21] ; Hypixel : une série par mode [HDU] | À CODER (PR B) |
-| 9 | Pas de classement du mois | Minemen : « Monthly Wins » [MS8] | À CODER (PR B) |
-| 10 | Pas de succès (achievements) | Hypixel : succès simples et à paliers, qui donnent des points [HACH] | À CODER (PR B) |
-| 11 | Pas de clans | Hypixel : guildes jusqu'à 125 membres [HGU] ; Minemen : clubs jusqu'à 100 [MSTORE] | À CODER (PR B) |
-| 12 | La saison n'a pas de date de fin (`saison.fin` est vide) | Minemen numérote ses saisons [MS8] ; Pika remet l'ELO à zéro à chaque saison, avec un Hall of Fame [PIKAU] | À CODER (PR B) ; la date de fin est **À VÉRIFIER** auprès d'Abel ([[Files, Ranked et ELO]]) |
-| 13 | Réglages des duels d'Hypixel absents : ping maximum de l'adversaire, rematch automatique, derniers modes joués | Hypixel Duels [HDU] | À CODER (PR B) |
+| 8 | La série de victoires ne se voit pas | Minemen : hologrammes « Daily Winstreak » et « Monthly Wins » [MS8][M21] ; Hypixel : une série par mode [HDU] | IMPLÉMENTÉ (PR #102) : après une partie de file, la série du mode et la meilleure ; les paliers annoncés à tout le serveur (`series:`) ([[Statistiques et classements]]) |
+| 9 | Pas de classement du mois | Minemen : « Monthly Wins » [MS8] | IMPLÉMENTÉ (PR #102) : période Monthly dans les classements et les stats, du 1er du mois ([[Statistiques et classements]]) |
+| 10 | Pas de succès (achievements) | Hypixel : succès simples et à paliers, qui donnent des points [HACH] | IMPLÉMENTÉ (PR #102) : 13 succès à 5 paliers, points de succès et Rago Points, `/achievements` ([[Progression et récompenses]]) |
+| 11 | Pas de clans | Hypixel : guildes jusqu'à 125 membres [HGU] ; Minemen : clubs jusqu'à 100 [MSTORE] | IMPLÉMENTÉ (PR #102) : `/clan` (20 membres au plus), chat de clan, tag après le pseudo ([[Party, amis et messages]]) |
+| 12 | La saison n'a pas de date de fin (`saison.fin` est vide) | Minemen numérote ses saisons [MS8] ; Pika remet l'ELO à zéro à chaque saison, avec un Hall of Fame [PIKAU] | IMPLÉMENTÉ (PR #102) : Hall of Fame (`/halloffame`), la meilleure ELO de chaque mode gardée à la fin d'une saison, rappel des 7 derniers jours ; la date de fin reste **À VÉRIFIER** auprès d'Abel ([[Files, Ranked et ELO]]) |
+| 13 | Réglages des duels d'Hypixel absents : ping maximum de l'adversaire, rematch automatique, derniers modes joués | Hypixel Duels [HDU] | IMPLÉMENTÉ (PR #102) : ping maximum de l'adversaire (files non classées), rematch automatique après un 1v1 non classé, « Played recently » dans la boussole ([[Duels]], [[Boussole et menus]]) |
 | 14 | Ranked Bedwars façon communauté RBW : équipes choisies par deux capitaines, vote entre 5 maps, objets interdits selon la saison, ELO rendu si l'adversaire est banni pour triche | [HN19] [CMC] [HN22] [HN24] [RBWR] | À CODER (PR C) ; ce que le Ranked de Rago interdit déjà est **À VÉRIFIER** |
 
 ## Ranked Bedwars de la communauté (RBW)

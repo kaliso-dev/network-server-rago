@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [lobby, menus, boussole]
-maj: 2026-12-04
+maj: 2026-12-05
 code: bukkit/rago-lobby (ModeMenu, ModeCategory, ModeDisplay, FirstJoinMenu, ClickMenu)
 ---
 # Boussole et menus
@@ -20,6 +20,7 @@ La boussole (1re case de la barre, ou `/play`) ouvre le **sélecteur des modes**
 - **Ordre** : Practice et Duels dans l'ordre d'Abel (27/11), Block clutch en premier ([[Catalogue des modes]]).
 - Son nom dans la couleur de sa catégorie, son format, sa description, le **nombre de joueurs en file** (« In queue: 0 », aussi sous le PNJ : « 1 in queue », plan 3.8), le **Daily Streak** ou, pour un entraînement, le **top 3 Lifetime** de son record (plan 3.4 ; Fast Shop : sa première liste). Un mode avec plusieurs maps prêtes propose de **choisir sa map** ou « Random map » ([[Maps et mondes]]).
 - **« Popular now »** : la ligne du bas montre les modes les plus joués, avec le défi du jour ([[Progression et récompenses]]).
+- **« Played recently »** (PR #102, 5/12) : les deux derniers modes d'où revient le joueur, en premier dans la ligne du bas, avant « Popular now » (`profil.recents`).
 - **« Start here »** : le mode marqué `commencer-ici: true` (le Block clutch) brille.
 
 ## Les catégories spéciales
@@ -30,7 +31,7 @@ La boussole (1re case de la barre, ou `/play`) ouvre le **sélecteur des modes**
 ## Les autres menus
 - **Premier menu** « What do you want to do? » (`FirstJoinMenu`, `premiere-venue:`).
 - **Profil** (tête, `/profile`) : niveau, rang, titre, points, divisions, stats, amis, réglages, titres, boutique ([[Progression et récompenses]]).
-- **Réglages** (`/settings`) : messages, invitations, heure du ciel, Play again, vitesse du lobby. 5 lignes (Abel, 3/12, PR #97) : une ligne vide, les réglages sur deux lignes, une ligne vide, « Go back » au milieu de la dernière.
+- **Réglages** (`/settings`) : messages, invitations, heure du ciel, Play again, vitesse du lobby ; depuis la PR #102 (5/12) aussi **Opponent ping** et **Auto rematch** ([[Duels]]). 6 lignes depuis la PR #102 (5 avant, Abel, 3/12, PR #97) : toujours une ligne vide au-dessus de « Go back », au milieu de la dernière.
 - **Menu d'un joueur** (clic droit sur lui) : sa tête, son rang, son niveau, son ELO, puis duel, stats, invitation en party, demande d'ami, et Staff pour le staff (`PlayerMenu`).
 - **Menu des stats** (PNJ de stats) : les catégories avec leurs totaux, puis leurs modes ([[Statistiques et classements]]).
 - **Menus des entraînements** : un menu Settings (variantes, valeurs, Bot KB…) à la place des colorants, gardé d'une partie à l'autre ([[Entraînements]]).

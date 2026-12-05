@@ -35,3 +35,8 @@ Block Method 1v1 (`block-method-1v1`, PR #61) est dans **Practice** depuis le 28
 
 ## /duel
 `/duel <joueur> [mode]` défie un joueur du lobby ([Accept] / [Deny], une minute, `DuelRequests`) ; le chef d'une party de 2+ qui tape `/duel` sans nom voit les autres parties ([[Party, amis et messages]]). `/duel RagoBot` renvoie vers la party ([[RagoBot]]).
+
+## Réglages des parties non classées (PR #102, 5/12)
+Point 13 de l'[[Analyse face à Minemen et Hypixel]] (règles : choix de Claude) :
+- **Opponent ping** (`/settings`) : le ping le plus haut accepté chez les joueurs rencontrés dans les files non classées (Any, 50 à 300 ms), vérifié dans les deux sens pour chaque paire de joueurs d'une partie, coéquipiers compris ; jamais dans une file classée ; rappelé en entrant dans une file (`profil.reglages.ping-max`, `OpponentPing`).
+- **Auto rematch** (`/settings`) : après un 1v1 non classé, deux joueurs qui l'ont tous les deux rejouent tout de suite ; le premier revenu attend l'autre 5 s, puis reçoit la ligne habituelle ([REMATCH]) (`profil.reglages.revanche`).

@@ -23,12 +23,13 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 | `/queue <mode> [map]`, `/queue leave [mode]` (`/file`, `/q`) | files | tous |
 | `/play [catégorie]` (`/modes`, `/games`, `/jouer`), `/ranked` | la boussole, une catégorie, le menu Ranked | tous |
 | `/duel <joueur> [mode]`, `/duel` (chef de party), `/duel accept|deny <joueur>` | défis, duels entre parties | tous |
-| `/party …` (`/p`), `/pc`, `/chat party|all` | party | tous |
+| `/party …` (`/p`), `/pc`, `/chat party|clan|all` | party, chat du clan | tous |
+| `/clan …` (`/guild`, `/g`), `/gc` (`/clanchat`) | clans (PR #102) : `create`, `invite`, `accept`, `deny`, `leave`, `kick`, `promote`, `demote`, `transfer`, `rename`, `tag`, `disband`, `info`, `list`, `chat` ([[Party, amis et messages]]) ; `/clan forcedisband <clan>` : `rago.staff` | tous |
 | `/privategame` (`/pg`) `team`, `settings` | parties privées | chef de party |
 | `/hypixel import [pseudo]`, `/hypixel shop` | [[Import Hypixel]] | tous |
 | `/replay [code|leave]`, `/spectate <joueur>` (`/spec`) | [[Replays et spectateurs]] | tous |
 | `/lobby modes`, `/lobby setspawn`, `/lobby point <nom>|remove|tp`, `/lobby points`, `/lobby build` | réglage du lobby | `rago.lobby.admin` (sauf `modes`) |
-| `/shop`, `/profile` (`/me`), `/daily`, `/settings`, `/season`, `/level`, `/quests`, `/titles`, `/display`, `/style` (`/badge`), `/booster`, `/pack`, `/stats`, `/top`, `/ping` | profil et progression | tous |
+| `/shop`, `/profile` (`/me`), `/daily`, `/settings`, `/season`, `/level`, `/quests`, `/titles`, `/achievements` (`/ach`, `/succes`), `/halloffame` (`/hof`, `/fame`), `/display`, `/style` (`/badge`), `/booster`, `/pack`, `/stats`, `/top`, `/ping` | profil et progression | tous |
 | `/gift <joueur>` | offrir un rang | PREMIUM+ |
 | `/friend` (`/f`), `/msg` (`/tell`, `/w`), `/reply` (`/r`) | social | tous |
 | `/fly`, `/nick`, `/display message` | avantages | VIP / PREMIUM |

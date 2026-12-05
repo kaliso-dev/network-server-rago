@@ -6,7 +6,7 @@ code: bukkit/rago-lobby
 ---
 # Lobby
 
-Le lobby principal de Rago Practice, joué par le plugin **RagoLobby** (`bukkit/rago-lobby`, le plus gros module : 133 classes, environ 45 200 lignes le 5/12, branche de la PR #101). Tout ce qui n'est pas une partie passe par lui : spawn, PNJ, boussole, files, party, stats, boutique, staff. Les plugins de jeu (RagoPractice, RagoBedwars) lui demandent leurs joueurs et lui rendent les résultats ([[Architecture]]). Détail complet : `bukkit/rago-lobby/README.md` (1 108 lignes). Code : [[Code de rago-lobby]]. Retour à [[Projet]].
+Le lobby principal de Rago Practice, joué par le plugin **RagoLobby** (`bukkit/rago-lobby`, le plus gros module : 140 classes, environ 48 300 lignes le 5/12, branche de la PR #102). Tout ce qui n'est pas une partie passe par lui : spawn, PNJ, boussole, files, party, stats, boutique, staff. Les plugins de jeu (RagoPractice, RagoBedwars) lui demandent leurs joueurs et lui rendent les résultats ([[Architecture]]). Détail complet : `bukkit/rago-lobby/README.md` (1 108 lignes). Code : [[Code de rago-lobby]]. Retour à [[Projet]].
 
 ## Arrivée
 - Au spawn du lobby (monde `lobby`, spawn dans `spawn.yml` du monde, posé par `/lobby setspawn`), en **aventure**, vie et faim pleines. Un titre resté d'un autre serveur est effacé.
@@ -75,6 +75,9 @@ Demande d'Abel du 5/12 (« améliore l'ensemble de l'experience utilisateur pour
 - **Une file sans bouger** (`QueueIdle`) : 5 minutes sans bouger ni rien faire dans une file, et le joueur en sort, avec un bouton par mode pour y revenir ([[Files, Ranked et ELO]]).
 - **`/report` seul** : les adversaires de sa partie, ou de la dernière, à cliquer, puis la raison ([[Staff et modération]]).
 - **Les annonces** : 15 astuces (ci-dessous, « Sidebar, Tab, chat »).
+
+## Rétention (PR #102, 5/12)
+La suite de l'[[Analyse face à Minemen et Hypixel]] (points 8 à 13), **IMPLÉMENTÉ** (PR #102, branche `claude/retention`), pas encore joué en jeu : classements du mois et séries annoncées ([[Statistiques et classements]]), succès ([[Progression et récompenses]]), Hall of Fame et fin de saison ([[Files, Ranked et ELO]]), réglages des parties non classées ([[Duels]], [[Boussole et menus]]), clans ([[Party, amis et messages]]). Le tag du clan s'affiche après le pseudo dans le chat et le Tab ; `/help` : thème « Social » (ancien « Friends ») avec `/clan`, `/halloffame` dans « Boards ».
 
 ## Sidebar, Tab, chat
 - Sidebar (`LobbyScoreboard`) : peu de mots, joueurs en ligne, niveau Network et rang, la file où l'on attend et depuis combien de temps (en jaune ; en file classée, l'ELO des adversaires possibles : « Waiting: 0:42 (1100-1300) », 5/12), l'adresse en bas.

@@ -36,6 +36,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #99 | Lobby: recolour, a clean base as on Hypixel with red for the touch of Rago | `claude/recolor` | pile du 1/12 au 5/12, base `claude/rbw-shared-elo` ; ouverte le 4/12 |
 | #100 | Timed bridge on Bed Fight and Archway, alone; menus: most played first | `claude/timed-bridge-maps` | pile du 1/12 au 5/12, base `claude/recolor` ; ouverte le 4/12 |
 | #101 | Never lost: /help, /rejoin in Bed Wars, queue line, idle queues, /report alone | `claude/ux-not-lost` | pile du 1/12 au 5/12, base `claude/timed-bridge-maps` ; ouverte le 5/12 |
+| #102 | Retention: monthly boards, live win streaks, unranked settings, achievements, Hall of Fame, clans | `claude/retention` | pile du 1/12 au 5/12, base `claude/ux-not-lost` ; ouverte le 5/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |
