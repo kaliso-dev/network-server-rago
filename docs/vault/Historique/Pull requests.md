@@ -47,6 +47,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #110 | Add Pillar Race: pillar up side by side, first on the island scores | `claude/pillar-race` | pile du 1/12 au 5/12, base `claude/rush-to-mid` ; ouverte le 5/12 |
 | #111 | Add Course Maker: players build bridge and clutch courses, vote, weekly rotation | `claude/course-maker` | pile du 1/12 au 6/12, base `claude/pillar-race` ; ouverte le 6/12 |
 | #112 | Add RBW Scenarios: situations of a real game against RagoBot, a record each | `claude/rbw-scenarios` | pile du 1/12 au 6/12, base `claude/course-maker` ; ouverte le 6/12 |
+| #113 | Abel's feedback of 6/12: one start in Course Maker, its own corner, no Fireball Lab, RagoBot last | `claude/abel-feedback-6-12` | pile du 1/12 au 6/12, base `claude/rbw-scenarios` ; ouverte le 6/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |

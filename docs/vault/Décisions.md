@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-12-05
+maj: 2026-12-06
 ---
 # Décisions
 
@@ -88,6 +88,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 04/12 | Timed bridge sur une vraie map : « met une base bedfight comme spawn avec la bonne height limit [...] le joueur doit build jusqu'au top et centre de la map le plus rapide comme si il était en vrai game » ; RBW : « le joueur est sur archway et la meme chose il doit build au top 2 block par 2 block » ; « Le timed birdhe ca ne doit pas etre partager » (zones à 400 blocs) ; menus : « en premier tu mes les plus populaire [...] top bridhe top bedfght », les nouveaux modes à la fin (`ordre:`) (PR #100) | [[Entraînements]], [[Boussole et menus]] |
 | 05/12 | Après l'analyse face à Minemen et Hypixel : « Code tout ce que tu m'as dis » : les points 1 à 7 (PR #101), 8 à 13 (PR B), 14 (PR C) et les 10 modes proposés, une PR par mode | [[Analyse face à Minemen et Hypixel]], [[Idées de nouveaux modes]] |
 | 05/12 | « Pour le /l en duel c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. » : `/rejoin` dans les parties classiques de Bed Wars, abandon immédiat dans les duels même en 2v2 (PR #101) | [[Bed Wars]], [[Duels]] |
+| 06/12 | Après avoir essayé Course Maker (« Bonne idée, un peu comme housing ») : « Il y a juste un bug avec les block d'emrald qui deplace le spawn. et sinon deplace le mod en bas a droite, car c'est pas un mod practice mais un mod a par » ; « Fireball lab : enleve le mod » ; « Tout les mods avec Rago Bot met les a la fin car c'est les moins bien car rago bot est pas encore assez intéliggent » (PR #113) | [[Boussole et menus]], [[Entraînements]], [[RagoBot]] |
 
 ## Abandonné
 - 04/12 : Rush Defense (`rush-defense-solo`, PR #91) hors des menus pour l'instant, Abel : « Deja supprime le mod Rush Defense pour l'instant » (`cache: true`, code gardé ; PR #100).
@@ -126,3 +127,4 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 - 28/11 : les 3 niveaux de Block extend sur BlockClutchExtend (Gold, Diamond, Emerald : le coup vient du regard) : remplacés par la map Double Block Ladder d'Abel (un niveau).
 - 28/11 : Block Method 1v1 dans Duels : déplacé dans Practice (demande d'Abel).
 - 05/12 : confirmation avant de quitter une partie (proposée dans l'analyse du 5/12) : pas faite, remplacée par la règle d'Abel (« Pour le /l en duel c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. »).
+- 06/12 : Fireball Lab (`fireball-lab`, PR #106) retiré des menus, Abel : « Fireball lab : enleve le mod » (PR #113) : enlevé du `config.yml` du lobby (et de sa config en place) et du site ; code et records gardés, branché nulle part (sa rangée d'arènes reste réservée ; `fireball-lab.cartes` n'est plus lu).
