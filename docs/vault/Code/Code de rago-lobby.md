@@ -70,7 +70,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `LobbyNpcs` | 497 | The NPCs and leaderboards of the lobby, standing on the /lobby points named in config.yml. |
 | `LobbyPoints` | 88 | Named spots of the lobby, placed with /lobby point while the map is built and kept in points.yml: where the mode NPCs, the leaderboards and the other decorations will stand once they exist. |
 | `LobbyScoreboard` | 759 | The lobby sidebar: players online, the player's Network level and rank, the queue one waits in and for how long. |
-| `LobbyService` (api) | 424 | The lobby as the game plugins see it, from Bukkit's services manager: getServer().getServicesManager().load(LobbyService.class). |
+| `LobbyService` (api) | 433 | The lobby as the game plugins see it, from Bukkit's services manager: getServer().getServicesManager().load(LobbyService.class). (PR #114 : `openMaps`.) |
 | `LobbySettings` | 1705 | The lobby's config.yml, read and checked once. (PR #100 : `ordre:` d'une catégorie, ses cases d'abord, vérifié ; PR #113 : `boussole.en-bas-a-droite`, les modes à part, vérifiés.) |
 | `LobbyState` | 227 | Where each player is, for the lobby: the lobby world and its spawn, who belongs to a game (which mode, against whom), and who is building in the lobby. |
 | `LobbyText` | 79 | A text of the lobby as config.yml gives it (textes:): lines floating above its point, the same for everyone, as a hologram (FakeHologram); a click does nothing. |
@@ -113,10 +113,10 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `Punishments` | 497 | The sanctions of the staff: bans and mutes (for a time or for good), kicks and warnings, and the history of each player, in plugins/RagoLobby/sanctions.yml. |
 | `Quests` | 353 | The quests (config.yml, quetes:): daily ones and weekly ones, longer and worth more Network XP. |
 | `QuestsNpc` | 216 | The quests NPC of the spawn: a figure in the skin quetes beside the daily reward chest, facing the spawn, with lines above its head that tell each player how many of the daily and weekly quests they have done. |
-| `QueueController` | 1764 | The local queues: the lobby's matchmaker and the game plugins that play each mode. |
+| `QueueController` | 1766 | The local queues: the lobby's matchmaker and the game plugins that play each mode. (PR #114 : passer à une autre map de l'entraînement qu'on joue.) |
 | `QueueIdle` | 125 | A player who waits in a queue without a move for IDLE_MILLIS (away from the keyboard) leaves it, so that nobody gets a game against a player who is not there; a click on the line they get puts them back in it. (Ajoutée après le 25/11 ; lignes comptées le 5/12.) |
 | `RagoBots` | 510 | The RagoBots online: one per party that invited it (/p invite RagoBot), each a player of the server (BotBody) with its mind (BotBrain). |
-| `RagoLobby` | 2512 | RagoLobby: the main lobby of Rago Practice. |
+| `RagoLobby` | 2522 | RagoLobby: the main lobby of Rago Practice. (PR #114 : `openMaps`, le menu des maps d'un mode.) |
 | `RankDef` | 271 | A rank of config.yml (rangs:): its prefix before the name ("§c[ADMIN] "), the colour of the name and of the messages, its permissions (with those of the rank it inherits), and for a rank of the shop its price in Rago Poi |
 | `RankedBans` | 125 | The ranked queues closed for a while to a player who left a ranked game they still played (a forfeit: /spawn, Play again, leaving the server), as on the ranked servers: the game counts as lost, and the queues of the rank |
 | `Ranks` | 279 | Every rank of config.yml (rangs:), the highest first: the order of the list is the order of the tab list, and the rank a player shows is the highest of theirs. |
