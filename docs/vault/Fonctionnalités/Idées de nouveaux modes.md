@@ -10,7 +10,7 @@ Demande d'Abel, 1/12 au soir : « Réfléchis à de nouveaux modes practice, due
 ## Ce qui reste avant la sortie (Abel, 1/12)
 « Une fois les maps finies et intégrées en modes, il ne manquera plus que : fireball, hébergement serveur, IP, site. C'est tout. »
 
-Maps qu'Abel construit lui-même (liste du 29/11 ; aucune nouvelle map dans son dossier depuis le 29/11) :
+Maps qu'Abel construit lui-même (liste du 29/11, redonnée à Abel le 6/12 ; aucune nouvelle map dans son dossier depuis le 29/11) :
 - Block Pattern Practice : maps, niveaux et son explication des patterns.
 - CTF, Parkour Duel, Fireball Fight, Chase Bedwars, Juggernaut.
 - Aussi en attente : la map de Top BedFight 2v2 (prévue par Sofiene), la version d'Attack and Defense voulue par Sofiene, et l'explication d'Abel sur les « mouvements précis » de RagoBot dans Block Method 1v1.
