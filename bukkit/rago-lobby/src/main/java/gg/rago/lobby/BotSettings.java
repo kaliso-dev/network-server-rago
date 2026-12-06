@@ -50,9 +50,11 @@ final class BotSettings {
     /**
      * The modes a player alone plays against a RagoBot that comes by itself (the owner's ask of
      * 28/11: Block Method 1v1, against a RagoBot much weaker than the one of the parties; Abel, 2/12:
-     * Rush Defense, where it rushes the player's bed in waves).
+     * Rush Defense, where it rushes the player's bed in waves; the analysis of 5/12: RBW Scenarios, a
+     * situation of a real game at each try).
      */
-    static final List<String> DEFAULT_SOLO_MODES = Collections.unmodifiableList(Arrays.asList("block-method-1v1", "rush-defense-solo"));
+    static final List<String> DEFAULT_SOLO_MODES = Collections.unmodifiableList(Arrays.asList("block-method-1v1", "rush-defense-solo",
+            "rbw-scenarios"));
 
     /** False: /p invite RagoBot finds nobody. */
     final boolean enabled;

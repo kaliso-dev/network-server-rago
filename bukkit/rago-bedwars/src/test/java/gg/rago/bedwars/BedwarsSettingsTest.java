@@ -97,6 +97,31 @@ class BedwarsSettingsTest {
     }
 
     @Test
+    void scenariosKeepTheirSettingsInBounds() {
+        YamlConfiguration config = new YamlConfiguration();
+        BedwarsSettings.ScenarioRules rules = BedwarsSettings.scenarios(config);
+        assertEquals(60, rules.maxSeconds, "the defaults without the section");
+        assertEquals(12, rules.botVoid);
+        assertEquals(8, rules.back);
+        config.set("rbw-scenarios.secondes-max", 20);
+        config.set("rbw-scenarios.vide-blocs", 30);
+        config.set("rbw-scenarios.retour-blocs", 3);
+        rules = BedwarsSettings.scenarios(config);
+        assertEquals(20, rules.maxSeconds);
+        assertEquals(30, rules.botVoid);
+        assertEquals(3, rules.back);
+        String[][] wrong = {{"secondes-max", "19"}, {"secondes-max", "181"}, {"vide-blocs", "2"}, {"vide-blocs", "31"},
+            {"retour-blocs", "2"}, {"retour-blocs", "31"}};
+        for (String[] value : wrong) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.set("rbw-scenarios." + value[0], Integer.parseInt(value[1]));
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.scenarios(bad),
+                    value[0] + " " + value[1]);
+            assertTrue(error.getMessage().startsWith("rbw-scenarios." + value[0]), error.getMessage());
+        }
+    }
+
+    @Test
     void readsTheBundledConfig() throws Exception {
         BedwarsSettings settings = BedwarsSettings.read(bundled());
         assertEquals(Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4", "top-bridge-1v1",
@@ -111,7 +136,7 @@ class BedwarsSettingsTest {
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
-                "top-bed-fight-1v1",
+                "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
                 "bed-break-simulator-1v3", "bed-break-simulator-1v4", "red-rover-top-bed-fight", "red-rover-top-bridge", "ctf-bridge-1v1",
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
@@ -327,6 +352,12 @@ class BedwarsSettingsTest {
         BedwarsSettings.RushDefenseRules defense = settings.rushDefense();
         assertEquals(30, defense.build, "Rush Defense: 30 seconds to defend the bed (the vault, 2/12)");
         assertEquals(BedwarsSettings.RushDefenseRules.DEFAULT_BLOCKS, defense.blocks);
+        assertEquals(BedwarsSettings.Kind.RBW_SCENARIOS, settings.kind("rbw-scenarios"));
+        assertEquals(settings.mapsOf("ranked-2v2"), settings.mapsOf("rbw-scenarios"), "RBW Scenarios: the islands of Ranked Bed Wars");
+        BedwarsSettings.ScenarioRules scenarios = settings.scenarios();
+        assertEquals(60, scenarios.maxSeconds, "RBW Scenarios: a try of 60 seconds at most (to set with Abel)");
+        assertEquals(12, scenarios.botVoid);
+        assertEquals(8, scenarios.back);
         assertEquals(BedwarsSettings.Kind.BLOCK_METHOD, settings.kind("block-method-1v1"));
         assertEquals(Arrays.asList("GodMethod1", "GodMethod2", "MapV2", "MinemenBedFight"), settings.mapsOf("block-method-1v1"),
                 "the four maps of the owner (28/11), the player chooses among them");

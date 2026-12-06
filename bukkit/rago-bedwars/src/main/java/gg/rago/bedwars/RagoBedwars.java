@@ -45,6 +45,7 @@ public final class RagoBedwars extends JavaPlugin {
     private SeasonBans seasonBans = SeasonBans.defaults();
     private ShopCatalog arenaCatalog;
     private FastShopRecords fastShopRecords;
+    private ScenarioRecords scenarioRecords;
     private ExecutorService io;
     private MapStore maps;
     private Instances instances;
@@ -111,6 +112,8 @@ public final class RagoBedwars extends JavaPlugin {
         // the owner's reset of every player's stats (23/11/2026, RagoLobby does the rest), once
         fastShopRecords.resetOnce(STATS_RESET);
         fastShopRecords.load();
+        scenarioRecords = new ScenarioRecords(new File(getDataFolder(), "rbw-scenarios.yml"), io, getLogger());
+        scenarioRecords.load();
         instances = new Instances(this, container, io, settings.maxGames());
         instances.deleteLeftovers();
         maps.loadAll();
@@ -329,16 +332,27 @@ public final class RagoBedwars extends JavaPlugin {
         return fastShopRecords;
     }
 
+    /** The best times of RBW Scenarios. */
+    ScenarioRecords scenarioRecords() {
+        return scenarioRecords;
+    }
+
     /** Rows of the top under Fast Shop in the menus of the lobby (plan 3.4: a top 3). */
     static final int MODE_TOP = 3;
 
     /**
      * The record the menus of the lobby show under a Fast Shop mode, in the place of its Daily
      * Streak (plan 3.4), lifetime: its first list, the one each game starts on, as a training
-     * shows the variant it starts on. Null for the other modes: they keep their Daily Streak.
+     * shows the variant it starts on; under RBW Scenarios, its first situation, the same way.
+     * Null for the other modes: they keep their Daily Streak.
      */
     ModeRecord modeRecord(String modeId, UUID viewer) {
-        if (settings.kind(modeId) != BedwarsSettings.Kind.FAST_SHOP) {
+        BedwarsSettings.Kind kind = settings.kind(modeId);
+        if (kind == BedwarsSettings.Kind.RBW_SCENARIOS) {
+            ScenarioGame.Situation situation = ScenarioGame.Situation.values()[0];
+            return scenarioRecords.modeRecord(situation.id, situation.label, viewer, MODE_TOP);
+        }
+        if (kind != BedwarsSettings.Kind.FAST_SHOP) {
             return null;
         }
         FastShopGame.Order first = FastShopGame.ORDERS.get(0);

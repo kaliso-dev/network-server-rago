@@ -898,6 +898,10 @@ class BedwarsGame {
     void placed(Player player, Block block) {
     }
 
+    /** A player broke this block, one placed by a player (no longer marked as placed). */
+    void broke(Player player, Block block) {
+    }
+
     /** A player opened the item shop. */
     void shopOpened(Player player) {
     }

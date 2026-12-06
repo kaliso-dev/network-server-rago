@@ -85,7 +85,8 @@ categories:
       - "bridging, extend, bow, aim: one"
       - "skill at a time."
     ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-extend, block-edit, ladder-practice,
-      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice, fireball-lab, course-maker]
+      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice, fireball-lab, course-maker,
+      rbw-scenarios]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -1548,7 +1549,7 @@ ragobot:
   # player does (backwards, sneaking at the edge), breaks the blocks of the player in its way and
   # gets out of a full box. 1v1 modes out of the ranked only.
   seul:
-    modes: [block-method-1v1, rush-defense-solo]
+    modes: [block-method-1v1, rush-defense-solo, rbw-scenarios]
     skill:
       cps: 7
       precision: 0.65
@@ -3546,6 +3547,22 @@ modes:
       - "others' and vote: the most"
       - "liked go into the rotation"
       - "of the week."
+  # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; game sense): alone
+  # against RagoBot (ragobot.seul: above) on an island of Ranked Bed Wars, a situation of a real
+  # game at each try (rbw-scenarios: in config.yml of rago-bedwars), a record for each; no stats.
+  # Last in the Practice, as each new mode.
+  rbw-scenarios:
+    nom: "&aRBW Scenarios"
+    categorie: entrainement
+    icone: REDSTONE_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Situations of a real Ranked"
+      - "Bed Wars game against RagoBot:"
+      - "stop a rush, beat a respawn,"
+      - "save your bed. A record each."
   # The events a PREMIUM player hosts with /host (RagoPractice): hidden from the selector, the
   # players come in with /join while the server is told about it.
   event-sumo:
