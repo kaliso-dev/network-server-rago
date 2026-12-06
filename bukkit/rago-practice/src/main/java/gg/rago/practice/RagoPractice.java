@@ -436,6 +436,10 @@ public final class RagoPractice extends JavaPlugin {
         // the courses of the players, their votes and the rotation of the week, in courses.yml
         register("course-maker", (h, m, a, t) -> new CourseMaker(h, m, a, t, courses), slots, spacing, false);
         getCommand("course").setExecutor(new CourseCommand(this, courses));
+        // Bed Rush (Abel, 6/12: « Nouveau Mod dans bridge Training : Sur des maps bedwars 4s, cassé le lit
+        // adverse le plus rapidement en bridgant »), on the last row too: a copy of each Bed Wars map of
+        // four teams, the map chosen in the lobby
+        registerBedRush(config);
     }
 
     /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
@@ -1364,6 +1368,46 @@ public final class RagoPractice extends JavaPlugin {
         }
         onMaps(register(modeId, (h, m, a, t) -> new MapBridgeTraining(h, m, a, t, courses), copies, MapBridgeTraining.SPACING,
                 false), maps);
+    }
+
+    /**
+     * Bed Rush (section bridge-chrono-bed-rush of config.yml): a copy of each map at least (more when
+     * arenes-max says, up to four), each player alone in a zone BedRush.SPACING from the others, the
+     * map chosen in the lobby. Without a map that works its row stays reserved, so that the other
+     * modes keep their zones.
+     */
+    private void registerBedRush(FileConfiguration config) {
+        String modeId = BedRush.MODE_ID;
+        int below = Math.max(2, Math.min(40, config.getInt(modeId + ".chute", 6)));
+        long limitMs = 1000L * Math.max(10, Math.min(600, config.getInt(modeId + ".limite-secondes", 120)));
+        Map<String, BedRush.Course> courses = new HashMap<>();
+        for (Map<?, ?> entry : config.getMapList(modeId + ".cartes")) {
+            String problem = BedRush.check(entry);
+            if (problem != null) {
+                getLogger().warning(modeId + ".cartes in config.yml: " + problem + ". The map is left out.");
+                continue;
+            }
+            BedRush.Course course = BedRush.courseOf(entry, below, limitMs);
+            courses.put(course.area.map, course);
+        }
+        List<MapZones.ZoneMap> maps = new ArrayList<>();
+        for (MapZones.ZoneMap map : zoneMaps(config, modeId + ".cartes", BedRush.SPACING, "Bed Rush")) {
+            if (courses.containsKey(map.name)) {
+                maps.add(map);
+            }
+        }
+        if (maps.isEmpty()) {
+            hosted.add("(" + modeId + ")");
+            getLogger().warning(modeId + ": no map in config.yml (" + modeId + ".cartes), the mode stays closed.");
+            return;
+        }
+        // zone n holds map n modulo their number: a copy of each map at least, each built from the start
+        int copies = Math.max(maps.size(), Math.min(4 * maps.size(), config.getInt(modeId + ".arenes-max", maps.size())));
+        PracticeHost host = register(modeId, (h, m, a, t) -> new BedRush(h, m, a, t, courses), copies, BedRush.SPACING, false);
+        if (host != null) {
+            host.offerMaps();
+        }
+        onMaps(host, maps);
     }
 
     /** The mode plays on these maps, if it is open and there are some. */

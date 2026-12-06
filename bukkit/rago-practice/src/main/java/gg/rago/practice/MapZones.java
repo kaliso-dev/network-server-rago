@@ -73,6 +73,17 @@ final class MapZones {
         return maps;
     }
 
+    /** The names of the maps, once each, in their order. */
+    List<String> names() {
+        List<String> names = new ArrayList<>();
+        for (ZoneMap map : maps) {
+            if (!names.contains(map.name)) {
+                names.add(map.name);
+            }
+        }
+        return names;
+    }
+
     /** The map of a zone. */
     ZoneMap mapOf(int slot) {
         return maps.get(slot % maps.size());
@@ -130,6 +141,32 @@ final class MapZones {
             buildSome(slot, Integer.MAX_VALUE);
         }
         return slot;
+    }
+
+    /**
+     * A zone of the map with this name (any case) for a new game, now taken: a ready one, else the
+     * lowest free one, built at once. When every zone of that map is in use (or no map has that
+     * name, or null), a zone as {@link #take()} gives one: the caller sees the map in it.
+     */
+    int take(String preferred) {
+        if (preferred != null) {
+            int unbuilt = -1;
+            for (int slot = 0; slot < built.length; slot++) {
+                if (grid.inUse(slot) || !mapOf(slot).name.equalsIgnoreCase(preferred)) {
+                    continue;
+                }
+                if (!ready(slot)) {
+                    unbuilt = unbuilt < 0 ? slot : unbuilt;
+                } else if (grid.take(slot)) {
+                    return slot;
+                }
+            }
+            if (unbuilt >= 0 && grid.take(unbuilt)) {
+                buildSome(unbuilt, Integer.MAX_VALUE);
+                return unbuilt;
+            }
+        }
+        return take();
     }
 
     /** For each map, its lowest free and ready zone, or -1. */

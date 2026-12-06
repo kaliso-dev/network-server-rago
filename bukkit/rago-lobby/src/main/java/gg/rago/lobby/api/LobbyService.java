@@ -84,6 +84,15 @@ public interface LobbyService {
     }
 
     /**
+     * Opens the lobby's menu of the maps of this mode (its host offers two or more, {@link
+     * MatchHost#maps}), in a game too (Bed Rush: its map item): a click on a map takes the player
+     * straight into a game of the mode on that map. False when the mode offers no choice of map.
+     */
+    default boolean openMaps(Player player, String modeId) {
+        return false;
+    }
+
+    /**
      * The seconds a won game lasts after its end, before everyone goes back to the lobby: the
      * winners' victory effect, with Play again and Leave usable at once ({@link EndOfGame}). 0: back
      * to the lobby at once.

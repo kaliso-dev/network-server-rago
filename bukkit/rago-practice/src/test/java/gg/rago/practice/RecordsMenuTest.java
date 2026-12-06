@@ -67,13 +67,22 @@ class RecordsMenuTest {
                 assertEquals(board.id, Records.fromKey(Records.toKey(board.id)), "the file gives it back");
             }
         }
-        assertEquals(21, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
-                + " the timed bridge on Bed Fight and on Archway (4/12), Fireball Lab (5/12)");
+        assertEquals(22, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
+                + " the timed bridge on Bed Fight and on Archway (4/12), Fireball Lab (5/12), Bed Rush (6/12)");
         assertEquals(Arrays.asList("fireball-lab.fireball", "fireball-lab.tnt"), idsOf(RecordCatalog.of("fireball-lab")),
                 "a record for each level of Fireball Lab, its points");
         assertFalse(board("fireball-lab.tnt").timed(), "points: the most is the best");
         assertEquals(Arrays.asList("bridge-chrono-bed-fight.top"), idsOf(RecordCatalog.of("bridge-chrono-bed-fight")));
         assertEquals(Arrays.asList("bridge-chrono-rbw.top"), idsOf(RecordCatalog.of("bridge-chrono-rbw")));
+        // Bed Rush (Abel, 6/12): a board for each map, three rows of six
+        RecordCatalog.Entry rush = RecordCatalog.of("bridge-chrono-bed-rush");
+        assertEquals(18, rush.boards.size());
+        assertEquals("bridge-chrono-bed-rush.aquarium", rush.boards.get(0).id);
+        assertEquals("bridge-chrono-bed-rush.planet98", rush.boards.get(13).id);
+        assertEquals("Treenan", rush.boards.get(17).label);
+        assertTrue(rush.boards.get(0).timed(), "a time: the lowest is the best");
+        assertNull(rush.boards.get(0).challenge, "no challenge of the day on a map");
+        assertArrayEquals(new int[] {6, 6, 6}, rush.rows);
         assertEquals(Arrays.asList("bow-practice.straight", "bow-practice.diagonal", "bow-practice.high"),
                 idsOf(RecordCatalog.of("bow-practice")), "a record for each of its three levels");
         assertEquals(Arrays.asList("block-aim.level1", "block-aim.level2", "block-aim.level3", "block-aim.level4",

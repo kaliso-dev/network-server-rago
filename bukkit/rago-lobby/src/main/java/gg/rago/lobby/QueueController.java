@@ -186,7 +186,7 @@ final class QueueController {
             return;
         }
         if (state.isInGame(player)) {
-            if (!switchGame(player, mode) && !joinFromGame(player, mode, map)) {
+            if (!switchGame(player, mode, map) && !joinFromGame(player, mode, map)) {
                 player.sendMessage(ChatColor.RED + "You are already in a game.");
             }
             return;
@@ -336,9 +336,11 @@ final class QueueController {
      * A player in a game asks for a mode played alone (a training's Trainings menu): they go straight
      * from their game into a game of that mode, without the lobby in between, when the host of their
      * game lets them go ({@link MatchHost#letGo}). False when this does not apply (a mode of several
-     * players, a game that keeps its players): the player stays in their game.
+     * players, a game that keeps its players): the player stays in their game. Map: the one chosen
+     * (null: any); in a mode that offers a choice of maps (Bed Rush), a map, or any, from a game of
+     * that mode starts a new game of it, on that map.
      */
-    private boolean switchGame(Player player, GameMode mode) {
+    private boolean switchGame(Player player, GameMode mode, String map) {
         UUID id = player.getUniqueId();
         String from = state.gameOf(id);
         MatchHost host = hosts.get(mode.id());
@@ -346,13 +348,13 @@ final class QueueController {
                 || settings.privateRoutes().containsKey(mode.id()) || lobby.isFrozen(id) || !isPlayable(mode.id())) {
             return false;
         }
-        if (mode.id().equals(from)) {
+        if (mode.id().equals(from) && mapsOf(mode).size() < 2) {
             player.closeInventory();
             player.sendMessage(ChatColor.GRAY + "You are already playing " + mode.name() + ChatColor.GRAY + ".");
             return true;
         }
         MatchProposal match = new MatchProposal(mode, Collections.singletonList(Collections.singletonList(
-                new QueueEntry(id, settings.defaultRating(), System.currentTimeMillis()))));
+                new QueueEntry(id, settings.defaultRating(), System.currentTimeMillis(), map))));
         if (!ready(host, match)) {
             player.sendMessage(ChatColor.GRAY + "This mode is being prepared: try again in a moment.");
             return true;

@@ -481,7 +481,9 @@ final class RecordsMenu implements CommandExecutor, Listener {
         }
         player.closeInventory();
         wanted.put(player.getUniqueId(), new Wanted(board, System.currentTimeMillis()));
-        player.performCommand("queue " + board.modeId);
+        // Bed Rush: a board is a map, which the lobby gives
+        String map = BedRush.mapOf(board);
+        player.performCommand("queue " + board.modeId + (map == null ? "" : " " + map));
     }
 
     /**

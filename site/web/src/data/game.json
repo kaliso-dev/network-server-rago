@@ -7,6 +7,7 @@
     "bukkit/rago-practice/src/main/java/gg/rago/practice/RagoPractice.java",
     "bukkit/rago-practice/src/main/resources/config.yml",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/SumoHost.java",
+    "bukkit/rago-practice/src/main/java/gg/rago/practice/BedRush.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/EventGame.java",
     "bukkit/rago-lobby/src/main/java/gg/rago/lobby/LobbyGadgets.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/BlockFight.java",
@@ -42,7 +43,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 18,
+      "modes": 19,
       "also": []
     },
     {
@@ -517,11 +518,12 @@
     {
       "id": "timed-bridge",
       "name": "Timed bridge",
-      "description": "Bridge against the clock: the courses, or to the top of the middle of Bed Fight or Archway.",
+      "description": "Bridge against the clock: the courses, to the top of the middle of Bed Fight or Archway, or to the bed of the next base on a Bed Wars map.",
       "modes": [
         "bridge-chrono",
         "bridge-chrono-bed-fight",
-        "bridge-chrono-rbw"
+        "bridge-chrono-rbw",
+        "bridge-chrono-bed-rush"
       ]
     }
   ],
@@ -2528,6 +2530,23 @@
       "event": false,
       "sizeOf": null,
       "description": "From your base of Archway, up to the build limit and over the middle: stairs one block up every two, as fast as you can.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "bridge-chrono-bed-rush",
+      "name": "Timed bridge: Bed Rush",
+      "colour": "#55FFFF",
+      "icon": "WOOL:14",
+      "category": "entrainement",
+      "group": "timed-bridge",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "On a Bed Wars map of four teams: bridge from your base to the next one and break its bed, as fast as you can. A record for each map.",
       "plugins": [
         "practice"
       ]
