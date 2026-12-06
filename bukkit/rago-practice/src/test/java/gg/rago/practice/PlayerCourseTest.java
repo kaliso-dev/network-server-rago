@@ -56,6 +56,30 @@ class PlayerCourseTest {
     }
 
     @Test
+    void aSecondStartIsRefusedTheOldOneIsTakenAwayFirst() {
+        PlayerCourse course = PlayerCourse.starter();
+        assertNotNull(course.check(new Piece(5, 2, 5, PlayerCourse.START, 0)), "one start only (Abel, 6/12)");
+        assertNull(course.check(new Piece(0, 0, 0, PlayerCourse.START, 0)), "the same place");
+        assertNull(course.check(new Piece(5, 2, 5, Material.WOOL, 0)), "the other blocks as before");
+        course.remove(0, 0, 0);
+        assertNull(course.check(new Piece(5, 2, 5, PlayerCourse.START, 0)), "the start taken away: a new one");
+    }
+
+    @Test
+    void theEditorPutsTheMakerOverTheCentreWhereverTheStartIs() {
+        PlayerCourse course = PlayerCourse.starter();
+        assertArrayEquals(new double[] {0.5, 1, 0.5, 180}, course.editorSpawn(), 1e-9, "on the start of a new draft");
+        assertTrue(course.editorFloor());
+        course.remove(0, 0, 0);
+        course.put(new Piece(5, 0, 5, PlayerCourse.START, 2));
+        assertArrayEquals(new double[] {0.5, 1, 0.5, 180}, course.editorSpawn(), 1e-9, "the start moved, not the editor");
+        assertFalse(course.editorFloor(), "nothing under it: flying");
+        course.put(new Piece(0, 1, 0, Material.WOOL, 0));
+        assertArrayEquals(new double[] {0.5, 2, 0.5, 180}, course.editorSpawn(), 1e-9, "over the blocks of the centre");
+        assertTrue(course.editorFloor());
+    }
+
+    @Test
     void aCourseNeedsAStartWithRoomOverItAndAFinish() {
         PlayerCourse course = PlayerCourse.starter();
         assertEquals(1, course.problems().size(), "no finish yet");

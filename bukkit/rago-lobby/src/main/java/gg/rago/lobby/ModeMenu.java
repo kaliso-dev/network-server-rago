@@ -347,6 +347,14 @@ final class ModeMenu {
     }
 
     /**
+     * The slot of the n-th of {@code count} modes apart (boussole.en-bas-a-droite) in a compass of
+     * {@code size} slots: the end of its bottom row, the last in the corner.
+     */
+    static int cornerSlot(int index, int count, int size) {
+        return size - count + index;
+    }
+
+    /**
      * The column (0 to 8) of the n-th of {@code count} in the middle row of the compass and in
      * "Popular now": side by side, in the centre (Abel, 29/11: « centre et réunit les item au
      * centre »; the top row stays one slot apart, {@link #compassColumn}).
@@ -774,6 +782,15 @@ final class ModeMenu {
                 holder.links[slot] = middle.get(i).id();
             }
             fillPopular(inventory, settings.modes(), current, viewer, top.isEmpty() ? 0 : COMPASS_SIZE / 9 - 1);
+            // the modes apart (Course Maker: Abel, 6/12, « c'est pas un mod practice mais un mod a
+            // par »): the bottom right corner, a click joins as in their menu
+            List<String> corner = settings.compassCorner();
+            for (int i = 0; i < corner.size(); i++) {
+                ModeDisplay display = settings.display(corner.get(i));
+                int slot = cornerSlot(i, corner.size(), inventory.getSize());
+                inventory.setItem(slot, icon(display, current.contains(display.mode()), viewer));
+                holder.popular[slot] = corner.get(i);
+            }
             return;
         }
         int last = hasBack(view) ? backSlot(inventory.getSize()) - 4 : inventory.getSize();
@@ -823,7 +840,9 @@ final class ModeMenu {
         List<String> candidates = new ArrayList<>();
         for (ModeDisplay display : modes) {
             String id = display.mode().id();
-            if (!display.hidden() && queues.isPlayable(id) && !settings.privateRoutes().containsKey(id)) {
+            // the modes of the corner (boussole.en-bas-a-droite) have their own place
+            if (!display.hidden() && queues.isPlayable(id) && !settings.privateRoutes().containsKey(id)
+                    && !settings.compassCorner().contains(id)) {
                 candidates.add(id);
             }
         }

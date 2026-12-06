@@ -153,7 +153,11 @@ final class PlayerCourse {
         return pieces.size();
     }
 
-    /** Why this block can't go in the course, or null: in the box, a block of the courses, under the most. */
+    /**
+     * Why this block can't go in the course, or null: in the box, a block of the courses, under the most,
+     * and one start only: a second emerald block does not move the start (Abel, 6/12: the emerald blocks
+     * moved the spawn); the old one is taken away first.
+     */
     String check(Piece piece) {
         if (!allowed(piece.type)) {
             return "Not a block of the courses: build with the blocks of your inventory.";
@@ -164,6 +168,12 @@ final class PlayerCourse {
         }
         if (at(piece.x, piece.y, piece.z) == null && pieces.size() >= MOST_PIECES) {
             return "A course has " + MOST_PIECES + " blocks at most.";
+        }
+        if (piece.type == START) {
+            Piece start = start();
+            if (start != null && (start.x != piece.x || start.y != piece.y || start.z != piece.z)) {
+                return "One start only: to move it, take the emerald block of the course away first (left click).";
+            }
         }
         return null;
     }
@@ -268,6 +278,29 @@ final class PlayerCourse {
             return null;
         }
         return new double[] {start.x + 0.5, start.y + 1, start.z + 0.5, yawOf(start.data)};
+    }
+
+    /**
+     * Where the maker is put in the editor (coming in, after a fall, out of the box, back from a test),
+     * {x, y, z, yaw} from the centre: over the centre, at the first height with room for a player,
+     * facing the north. The start does not move it: it is the start of a run only.
+     */
+    double[] editorSpawn() {
+        return new double[] {0.5, editorY(), 0.5, yawOf(NORTH)};
+    }
+
+    /** True if a block of the course is under the place of the editor; else the maker comes back flying. */
+    boolean editorFloor() {
+        return at(0, editorY() - 1, 0) != null;
+    }
+
+    /** The height of the place of the editor: 1 (over the floor of a new draft), higher if blocks are there. */
+    private int editorY() {
+        int y = 1;
+        while (y < ABOVE && (at(0, y, 0) != null || at(0, y + 1, 0) != null)) {
+            y++;
+        }
+        return y;
     }
 
     /** Under this height (from the centre), a player has fallen. */

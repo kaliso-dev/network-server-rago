@@ -34,6 +34,8 @@ final class LobbySettings {
     private List<String> compassTop = Collections.emptyList();
     /** The categories apart on the right of the middle row of the compass (boussole.a-droite), in order. */
     private List<String> compassRight = Collections.emptyList();
+    /** The modes apart in the bottom right corner of the compass (boussole.en-bas-a-droite), in order. */
+    private List<String> compassCorner = Collections.emptyList();
     /** The billboards of the lobby ({@link Billboards}): none without panneaux:. */
     private List<Billboard> billboards = Collections.emptyList();
     /** The texts of the lobby ({@link LobbyText}): none without textes:. */
@@ -66,6 +68,11 @@ final class LobbySettings {
     static final int MAX_MODES_PER_CATEGORY = 28;
     /** One row: the top row of the compass, where they sit side by side. */
     static final int MAX_CATEGORIES = 9;
+    /**
+     * The modes apart in the bottom right corner of the compass (boussole.en-bas-a-droite), at most:
+     * columns 7 and 8 of its bottom row, "Popular now" taking 1 to 6.
+     */
+    static final int MAX_COMPASS_CORNER = 2;
     /** The lines a click on a product NPC shows in the chat (liens:), at most. */
     static final int MAX_PRODUCT_LINKS = 8;
     /** The slogan of a category, without its colours: one line above an NPC. */
@@ -176,7 +183,8 @@ final class LobbySettings {
         }
         checkKitFrom(modes);
         checkAlso(categories, groups, modes, perCategory);
-        checkOrder(categories, modes);
+        List<String> compassCorner = readCompassCorner(config.getConfigurationSection("boussole"), categories, modes);
+        checkOrder(categories, modes, compassCorner);
         List<LobbyNpc> npcs = readNpcs(config, modes, categories);
         NetworkLevel levels = readLevels(config.getConfigurationSection("niveau"));
         String hypixelKey = config.getString("hypixel.cle-api", "").trim();
@@ -233,6 +241,7 @@ final class LobbySettings {
             settings.firstChoices = Collections.unmodifiableList(firstChoices);
             settings.compassTop = Collections.unmodifiableList(compassTop);
             settings.compassRight = Collections.unmodifiableList(compassRight);
+            settings.compassCorner = Collections.unmodifiableList(compassCorner);
             settings.billboards = billboards;
             settings.texts = Collections.unmodifiableList(texts);
             settings.bots = bots;
@@ -1093,6 +1102,15 @@ final class LobbySettings {
     }
 
     /**
+     * boussole.en-bas-a-droite: the modes apart in the bottom right corner of the compass (Course
+     * Maker: Abel, 6/12, « c'est pas un mod practice mais un mod a par »), out of the menu of their
+     * category and of its counts; empty: none.
+     */
+    List<String> compassCorner() {
+        return compassCorner;
+    }
+
+    /**
      * boussole.a-droite: ids of categories of the middle row (not in haut:), each once, with a free
      * column between them and the others; empty without it.
      */
@@ -1124,6 +1142,50 @@ final class LobbySettings {
                     + " column left between them (8 at most)");
         }
         return right;
+    }
+
+    /**
+     * boussole.en-bas-a-droite: ids of modes (modes:), not hidden, without a group, in no aussi:,
+     * each once, MAX_COMPASS_CORNER at most, with categories (the compass without them shows every
+     * mode at once); empty without it.
+     */
+    static List<String> readCompassCorner(ConfigurationSection compass, List<ModeCategory> categories, List<ModeDisplay> modes) {
+        List<String> corner = new ArrayList<>();
+        if (compass == null) {
+            return corner;
+        }
+        String where = "boussole.en-bas-a-droite";
+        for (String id : compass.getStringList("en-bas-a-droite")) {
+            ModeDisplay display = find(modes, id);
+            if (display == null) {
+                throw new IllegalArgumentException(where + ": \"" + id + "\" is not a mode (modes:)");
+            }
+            if (display.hidden()) {
+                throw new IllegalArgumentException(where + ": \"" + id + "\" is hidden from the selector");
+            }
+            if (display.group() != null) {
+                throw new IllegalArgumentException(where + ": \"" + id + "\" is a mode of the group \"" + display.group()
+                        + "\", which stays in its menu");
+            }
+            for (ModeCategory category : categories) {
+                if (category.also().contains(id)) {
+                    throw new IllegalArgumentException(where + ": \"" + id + "\" is in categories." + category.id()
+                            + ".aussi, which shows it in that menu");
+                }
+            }
+            if (corner.contains(id)) {
+                throw new IllegalArgumentException(where + ": \"" + id + "\" twice");
+            }
+            corner.add(id);
+        }
+        if (!corner.isEmpty() && categories.isEmpty()) {
+            throw new IllegalArgumentException(where + ": without categories, the compass shows every mode at once");
+        }
+        if (corner.size() > MAX_COMPASS_CORNER) {
+            throw new IllegalArgumentException(where + ": " + MAX_COMPASS_CORNER + " at most, the end of the bottom row"
+                    + " (\"Popular now\" in its centre)");
+        }
+        return corner;
     }
 
     /** boussole.haut: ids of categories or groups, each once, a row of 9 at most; empty without it. */
@@ -1432,7 +1494,8 @@ final class LobbySettings {
         List<Entry> entries = new ArrayList<>();
         java.util.Set<String> seen = new java.util.HashSet<>();
         for (ModeDisplay display : ownModes(categoryId)) {
-            if (display.hidden()) {
+            // a mode of the corner of the compass is out of its category's menu
+            if (display.hidden() || (categoryId != null && compassCorner.contains(display.mode().id()))) {
                 continue;
             }
             if (display.group() == null) {
@@ -1455,22 +1518,23 @@ final class LobbySettings {
     }
 
     /**
-     * ordre: of each category: items of its menu, its own (a mode not hidden and without a group,
-     * or a group of its modes) or of aussi:.
+     * ordre: of each category: items of its menu, its own (a mode not hidden, without a group and
+     * not in the corner of the compass, or a group of its modes) or of aussi:.
      */
-    private static void checkOrder(List<ModeCategory> categories, List<ModeDisplay> modes) {
+    private static void checkOrder(List<ModeCategory> categories, List<ModeDisplay> modes, List<String> corner) {
         for (ModeCategory category : categories) {
             for (String id : category.order()) {
                 boolean found = category.also().contains(id);
                 for (ModeDisplay display : modes) {
-                    if (category.id().equals(display.category()) && !display.hidden()
+                    if (category.id().equals(display.category()) && !display.hidden() && !corner.contains(display.mode().id())
                             && (display.group() == null ? display.mode().id().equals(id) : display.group().equals(id))) {
                         found = true;
                     }
                 }
                 if (!found) {
                     throw new IllegalArgumentException("categories." + category.id() + ".ordre: \"" + id + "\" is not an item of"
-                            + " this category (a mode of it not hidden and without a group, a group of its modes, or one of aussi)");
+                            + " this category (a mode of it not hidden, without a group and not in boussole.en-bas-a-droite,"
+                            + " a group of its modes, or one of aussi)");
                 }
             }
         }
@@ -1592,13 +1656,14 @@ final class LobbySettings {
 
     /**
      * The modes of one category (all of them for null), in the order of config.yml, then those of
-     * other categories it shows too (aussi:).
+     * other categories it shows too (aussi:); those of the corner of the compass are apart.
      */
     List<ModeDisplay> modesIn(String categoryId) {
         if (categoryId == null) {
             return modes;
         }
         List<ModeDisplay> result = ownModes(categoryId);
+        result.removeIf(display -> compassCorner.contains(display.mode().id()));
         ModeCategory category = category(categoryId);
         for (String id : category == null ? Collections.<String>emptyList() : category.also()) {
             List<ModeDisplay> more = group(id) != null ? modesOfGroup(id) : Collections.singletonList(display(id));

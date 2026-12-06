@@ -42,7 +42,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 19,
+      "modes": 18,
       "also": []
     },
     {
@@ -156,7 +156,7 @@
           "colour": "#FFFF55"
         }
       ],
-      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2, Chase: each plays alone in turn. Juggernaut: knock him off to take his place. Rotation 2v2 with RagoBot: each plays with each. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two.",
+      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2, Chase: each plays alone in turn. Juggernaut: knock him off to take his place. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two. Rotation 2v2 with RagoBot: each plays with each.",
       "skin": null,
       "modes": 15,
       "also": [
@@ -170,11 +170,11 @@
         "invis-practice-1v2",
         "bed-break-simulator-1v2",
         "top-bed-fight-1v2",
-        "top-bridge-rotation-2v2",
         "block-fight-1v2",
-        "block-fight-rotation-2v2",
         "chase-1v2",
-        "juggernaut"
+        "juggernaut",
+        "top-bridge-rotation-2v2",
+        "block-fight-rotation-2v2"
       ]
     },
     {
@@ -420,8 +420,8 @@
         "block-fight-1v1",
         "block-fight-2v2",
         "block-fight-1v2",
-        "block-fight-rotation-2v2",
-        "juggernaut"
+        "juggernaut",
+        "block-fight-rotation-2v2"
       ]
     },
     {
@@ -1326,23 +1326,6 @@
       ]
     },
     {
-      "id": "block-fight-rotation-2v2",
-      "name": "Block placement Rotation 2v2",
-      "colour": "#55FF55",
-      "icon": "WOOL:4",
-      "category": "duels",
-      "group": "block-placement",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Three friends and RagoBot: the teams change each round, each plays with each, 3 rounds to 100: the most rounds won win.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
       "id": "juggernaut",
       "name": "Juggernaut",
       "colour": "#FF5555",
@@ -1355,6 +1338,23 @@
       "event": false,
       "sizeOf": null,
       "description": "One is the Juggernaut, the two others fight him. Only he scores: a hit +1, void +10. Knock him off: you are the Juggernaut. First to 100.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "block-fight-rotation-2v2",
+      "name": "Block placement Rotation 2v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three friends and RagoBot: the teams change each round, each plays with each, 3 rounds to 100: the most rounds won win.",
       "plugins": [
         "practice"
       ]
@@ -2596,23 +2596,6 @@
       "event": false,
       "sizeOf": null,
       "description": "A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "fireball-lab",
-      "name": "Fireball Lab",
-      "colour": "#55FFFF",
-      "icon": "FIREBALL",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Fireball and TNT jumps on the real Bed Wars maps: over a broken bridge, up onto an island. Land on the gold block: up to 100 points a jump.",
       "plugins": [
         "practice"
       ]

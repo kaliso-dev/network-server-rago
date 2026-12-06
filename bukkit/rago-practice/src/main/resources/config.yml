@@ -564,7 +564,8 @@ mlg-rush:
 # of its islands: over the gap of a broken bridge, or from a bridge up onto an island. Each jump on
 # the next map, a gold block where to land: 50 points on the far side, up to 50 more the nearer the
 # gold block; a series is ten jumps. The fireballs and the TNT are those of the server, no value of
-# their own. Without any of these maps, the plugin's own islands.
+# their own. Without any of these maps, the plugin's own islands. Not read since Fireball Lab left the
+# menus (Abel, 6/12: « Fireball lab : enleve le mod »): its code stays, unplugged.
 fireball-lab:
   cartes: [SkyRise, Archway, Invasion, Antenna, Aquarium, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood,
     Extinction, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
