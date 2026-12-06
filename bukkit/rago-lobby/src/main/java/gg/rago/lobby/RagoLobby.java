@@ -1670,6 +1670,16 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return true;
     }
 
+    @Override
+    public boolean openMaps(Player player, String modeId) {
+        GameMode mode = settings.catalog().get(modeId);
+        if (mode == null || !queues.isPlayable(modeId) || queues.mapsOf(mode).size() < 2) {
+            return false;
+        }
+        menu.openMaps(player, mode);
+        return true;
+    }
+
     /**
      * The player left their game for another one, without the lobby in between (a training to
      * another): they belong to no game for a moment, where they stand, until the next one starts.

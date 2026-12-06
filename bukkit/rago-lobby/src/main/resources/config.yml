@@ -486,8 +486,10 @@ groupes:
     icone: WATCH
     description:
       - "Bridge against the clock: the"
-      - "courses, or to the top of the"
-      - "middle of Bed Fight or Archway."
+      - "courses, to the top of the"
+      - "middle of Bed Fight or Archway,"
+      - "or to the bed of the next base"
+      - "on a Bed Wars map."
 
 # The NPCs of the lobby. Each one stands on a point placed with /lobby point <name> (the key) and
 # opens its modes: a click joins the queue if it has only one, else opens a menu of its modes.
@@ -3440,6 +3442,24 @@ modes:
       - "the middle: stairs one block"
       - "up every two, as fast as you"
       - "can."
+  # Bed Rush (Abel, 6/12: « Nouveau Mod dans bridge Training : Sur des maps bedwars 4s, cassé le lit
+  # adverse le plus rapidement en bridgant »): on the Bed Wars maps of four teams, the map chosen in
+  # its menu, alone on a copy of it (RagoPractice, its maps in its config.yml)
+  bridge-chrono-bed-rush:
+    nom: "&bTimed bridge: Bed Rush"
+    categorie: entrainement
+    groupe: timed-bridge
+    # red wool: the wool of the red base the player starts from
+    icone: "WOOL:14"
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "On a Bed Wars map of four"
+      - "teams: bridge from your base"
+      - "to the next one and break its"
+      - "bed, as fast as you can. A"
+      - "record for each map."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
   # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot

@@ -9,6 +9,7 @@ import gg.rago.lobby.api.ReplaySetup;
 import gg.rago.lobby.api.Replays;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
@@ -43,6 +44,8 @@ final class PracticeHost implements MatchHost {
     private PracticeGame openGame;
     /** The maps copied into the zones of the mode, or null when the mode builds its own arena. */
     private MapZones zones;
+    /** True when the player chooses the map of the zones in the lobby ({@link #offerMaps}). */
+    private boolean mapChoice;
     /** The blocks of each zone as the mode built them, for the replays (zones built alike share one array). */
     private final Map<Integer, int[]> designs = new HashMap<>();
     private int[] lastDesign;
@@ -88,7 +91,20 @@ final class PracticeHost implements MatchHost {
         return zones;
     }
 
+    /**
+     * The player chooses the map of their game among those of the zones, in the lobby's menu of the
+     * maps of the mode (Bed Rush): a game takes a zone of that map when one is free.
+     */
+    void offerMaps() {
+        mapChoice = true;
+    }
+
     // --- MatchHost ------------------------------------------------------------------------------
+
+    @Override
+    public List<String> maps(GameMode mode) {
+        return mapChoice && zones != null ? zones.names() : Collections.<String>emptyList();
+    }
 
     @Override
     public boolean start(MatchProposal match) {
@@ -112,7 +128,8 @@ final class PracticeHost implements MatchHost {
             }
             return true;
         }
-        int slot = zones != null ? zones.take() : grid.acquire();
+        String wanted = mapChoice ? match.map() : null;
+        int slot = zones != null ? zones.take(wanted) : grid.acquire();
         if (slot < 0) {
             return false;
         }
@@ -151,6 +168,15 @@ final class PracticeHost implements MatchHost {
         }
         if (replays != null) {
             record(replays, game, arena, slot);
+        }
+        if (wanted != null && zones != null && !wanted.equalsIgnoreCase(zones.mapOf(slot).name)) {
+            // every copy of the map chosen is in use: another one, said
+            for (List<Player> team : teams) {
+                for (Player player : team) {
+                    player.sendMessage(ChatColor.GRAY + wanted + " is taken right now: you play " + ChatColor.WHITE
+                            + zones.mapOf(slot).name + ChatColor.GRAY + ".");
+                }
+            }
         }
         return true;
     }
