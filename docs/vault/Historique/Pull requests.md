@@ -46,6 +46,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #109 | Add Rush to Mid: hold the diamond, the mid, then the other base | `claude/rush-to-mid` | pile du 1/12 au 5/12, base `claude/bedwars-challenges` ; ouverte le 5/12 |
 | #110 | Add Pillar Race: pillar up side by side, first on the island scores | `claude/pillar-race` | pile du 1/12 au 5/12, base `claude/rush-to-mid` ; ouverte le 5/12 |
 | #111 | Add Course Maker: players build bridge and clutch courses, vote, weekly rotation | `claude/course-maker` | pile du 1/12 au 6/12, base `claude/pillar-race` ; ouverte le 6/12 |
+| #112 | Add RBW Scenarios: situations of a real game against RagoBot, a record each | `claude/rbw-scenarios` | pile du 1/12 au 6/12, base `claude/course-maker` ; ouverte le 6/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |

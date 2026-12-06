@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [ragobot, bot, party]
-maj: 2026-12-04
+maj: 2026-12-06
 code: bukkit/rago-lobby (RagoBots, BotBrain, BotBody, BotSettings)
 ---
 # RagoBot
@@ -15,7 +15,7 @@ Un **adversaire bot** qu'on invite dans sa party (`ragobot:` du `config.yml` du 
 - En Block placement et Block edit, il **pose et casse des blocs par les paquets d'un client**, dans les règles : clutch au-dessus du vide, casse le bloc sous un adversaire hors de portée (laine aux cisailles, end stone à la pioche), saute les marches d'un bloc. Au mur du Block edit (proposition validée le 23/11) : casse le bloc à hauteur de tête, frappe par le trou après son temps de réaction, rebouche. Il ne frappe jamais à travers un bloc.
 - **Ping simulé de 40 ms** (`skill.ping`, demande du 23/11 : sans ping il avait le premier coup à chaque fois) : ses coups visent l'endroit où l'autre était 40 ms plus tôt.
 - Un seul niveau (`skill:`) : CPS 11, précision 0,88, portée 3,0, strafe 0,8, w-tap 0,75, jump reset 0,45, réaction 3 ticks, rotation 30, pomme d'or sous 10 de vie (`soin-a`), 6 blocs par seconde, ping 40. **Valeurs à confirmer en jeu.**
-- **Seul contre lui** (`ragobot.seul.modes`) : Block Method 1v1 et, depuis le 2/12, **Rush Defense** (PR #91, [[Idées de nouveaux modes]] ; hors des menus depuis le 4/12, Abel : « pour l'instant »). Un jeu peut l'envoyer vers un point (`LobbyService.botGoal`) : en Rush Defense il va au lit (pont, puis il creuse la défense à la vitesse de ses outils) tant que le joueur est à plus de 6 blocs, sinon il le combat. **À VÉRIFIER** en jeu.
+- **Seul contre lui** (`ragobot.seul.modes`) : Block Method 1v1, depuis le 2/12 **Rush Defense** (PR #91, [[Idées de nouveaux modes]] ; hors des menus depuis le 4/12, Abel : « pour l'instant ») et, depuis le 6/12, **RBW Scenarios** (PR #112, [[Entraînements]] : il rushe le lit du joueur depuis son pont, ou défend son lit après sa réapparition). Un jeu peut l'envoyer vers un point (`LobbyService.botGoal`) : en Rush Defense il va au lit (pont, puis il creuse la défense à la vitesse de ses outils) tant que le joueur est à plus de 6 blocs, sinon il le combat. **À VÉRIFIER** en jeu.
 
 ## Au lobby
 Depuis le 27/11, un texte flottant présente RagoBot (« /p invite RagoBot · No friends online? RagoBot plays with you, any time. · Every mode, like a real player, 40 ms ping. · Warm up before Ranked, or learn with no pressure. », `textes.ragobot`, point `ragobot`) ([[Lobby]]).

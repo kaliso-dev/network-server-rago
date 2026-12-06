@@ -54,6 +54,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `bow-practice` | Hypixel Bow Practice | solo / ouvert | RagoPractice | A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes. |
 | `fireball-lab` | Fireball Lab | solo, sur une copie d'un côté des maps Bed Wars (PR #106) | RagoPractice | Fireball and TNT jumps on the real Bed Wars maps: over a broken bridge, up onto an island. Land on the gold block: up to 100 points a jump. |
 | `course-maker` | Course Maker | solo, sur une arène vide du plugin (PR #111) | RagoPractice | Build your own bridge or clutch course, play the others' and vote: the most liked go into the rotation of the week. |
+| `rbw-scenarios` | RBW Scenarios | seul contre RagoBot (`ragobot.seul`), sur les maps de Ranked Bed Wars (PR #112) | RagoBedwars | Situations of a real Ranked Bed Wars game against RagoBot: stop a rush, beat a respawn, save your bed. A record each. |
 
 ## Bedwars Modes (`ranked`)
 
