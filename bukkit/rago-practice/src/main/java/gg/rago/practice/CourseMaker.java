@@ -242,9 +242,10 @@ final class CourseMaker extends Training {
     void build() {
     }
 
+    /** A run starts on the emerald block; the editor puts the maker over the centre, wherever the start is. */
     @Override
     Location spawnOf(UUID player) {
-        double[] spawn = course == null ? null : course.spawn();
+        double[] spawn = course == null ? null : state == State.EDIT ? course.editorSpawn() : course.spawn();
         if (spawn == null) {
             return arena.at(0.5, 1, 0.5, 180f);
         }
@@ -284,20 +285,23 @@ final class CourseMaker extends Training {
         }
     }
 
-    /** In the editor the maker may fly; with no start block (taken away) they come back flying, not falling. */
+    /** In the editor the maker may fly; with no block under the place of the editor they come back flying, not falling. */
     @Override
     void effects(Player player) {
         if (state == State.EDIT) {
             player.setAllowFlight(true);
-            player.setFlying(course.start() == null);
+            player.setFlying(!course.editorFloor());
         }
     }
 
-    /** Back at the start of the editor (a fall, out of the box), flying if there is no start block to stand on. */
+    /**
+     * Back at the place of the editor (a fall, out of the box), flying if there is no block to stand on;
+     * after a run done, back on the start.
+     */
     private void backToStart(Player player) {
         player.teleport(spawnOf(me));
         player.setFallDistance(0f);
-        if (state == State.EDIT && course.start() == null) {
+        if (state == State.EDIT && !course.editorFloor()) {
             player.setFlying(true);
         }
     }
@@ -309,7 +313,7 @@ final class CourseMaker extends Training {
         ItemStack[] kit = new ItemStack[SLOTS];
         if (state == State.EDIT) {
             kit[0] = named(PlayerCourse.START, 64, 0, ChatColor.GREEN + "Start", ChatColor.GRAY + "Where the run starts (one only).",
-                    ChatColor.GRAY + "It faces the way you look.");
+                    ChatColor.GRAY + "It faces the way you look.", ChatColor.GRAY + "To move it, take it away first (left click).");
             kit[1] = named(PlayerCourse.FINISH, 64, 0, ChatColor.GOLD + "Finish", ChatColor.GRAY + "Standing on one ends the run.");
             kit[2] = named(PlayerCourse.HIT, 64, 0, ChatColor.RED + "Hit", ChatColor.GRAY + "Hits the player who steps on it",
                     ChatColor.GRAY + "the way you look, as a hit would.");
@@ -449,11 +453,8 @@ final class CourseMaker extends Training {
         Material type = block.getType();
         int data = type == PlayerCourse.START || type == PlayerCourse.HIT ? PlayerCourse.wayOf(player.getLocation().getYaw())
                 : block.getData();
-        PlayerCourse.Piece oldStart = course.put(new PlayerCourse.Piece(x, y, z, type, data));
-        if (oldStart != null) {
-            clear(arena.block(oldStart.x, oldStart.y, oldStart.z));
-            player.sendMessage(ChatColor.YELLOW + "The start is here now, facing the way you look.");
-        }
+        // a second start is refused by canPlace (PlayerCourse#check): this one is the only one, or the same place again
+        course.put(new PlayerCourse.Piece(x, y, z, type, data));
         edited();
     }
 

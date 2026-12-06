@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(135, settings.modes().size(), "RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), Fireball Lab (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(134, settings.modes().size(), "RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -72,7 +72,8 @@ class LobbySettingsTest {
                 + " the Fireball Fight in 1v1, 1v1v1v1, 2v2 and 3v3 too), Red Rover (sumo, block edit, block placement, top bridge),"
                 + " Block Method 1v1 against RagoBot (in the Practice) and Parkour Duel, without the top fight, Block aim and Bow training (the owner, 28/11), the ranked scenarios, the Combo bot, Find Your Sensitivity,"
                 + " KB displace (1v1 and against a bot), Pearl practice or Fireball practice (the owner, 23/11), nor the bridge fight"
-                + " FFA (the owner, 27/11)");
+                + " FFA (the owner, 27/11), nor Fireball Lab (Abel, 6/12: « Fireball lab : enleve le mod »)");
+        assertNull(settings.display("fireball-lab"), "Fireball Lab left the menus (Abel, 6/12)");
         assertNull(settings.display("bridge-fight"), "the bridge fight FFA left the Arenas (the owner, 27/11)");
         assertNull(settings.display("find-your-sensitivity"), "no Find Your Sensitivity in the menus (the owner, 22/11, 19h51)");
         assertNull(settings.display("block-aim"), "no Block aim in the menus (the owner, 28/11): Block Method 1v1 in its place");
@@ -335,8 +336,9 @@ class LobbySettingsTest {
         assertEquals("1v1", settings.display("ranked-1v1").format(), "one Ranked Bedwars 1v1 (Abel, 3/12: the 1v1 RBW left)");
         assertEquals(Arrays.asList("top-bridge-1v1", "top-bridge-2v2", "top-bridge-rotation-2v2"),
                 displayIds(settings.modesOfGroup("top-bridge")));
-        assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2", "block-fight-1v2", "block-fight-rotation-2v2",
-                "juggernaut"), displayIds(settings.modesOfGroup("block-placement")));
+        assertEquals(Arrays.asList("block-fight-1v1", "block-fight-2v2", "block-fight-1v2", "juggernaut",
+                "block-fight-rotation-2v2"), displayIds(settings.modesOfGroup("block-placement")),
+                "the Rotation 2v2 with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin »)");
         assertEquals(Collections.emptyList(), displayIds(settings.modesOfGroup("bridge-fight")),
                 "the Bridge fight left the Duels (the owner, 29/11: \"Supprimer LE MOD BRIDGE FIGHT dans Duel\")");
         for (String hidden : Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2")) {
@@ -459,19 +461,20 @@ class LobbySettingsTest {
                 + " (Abel, 4/12)");
         assertEquals(Arrays.asList("bridge-chrono", "bridge-chrono-bed-fight", "bridge-chrono-rbw"),
                 displayIds(settings.modesOfGroup("timed-bridge")));
-        assertEquals("rbw-scenarios", practice.get(practice.size() - 1).mode.mode().id(),
-                "RBW Scenarios last (the analysis of 5/12; Abel, 4/12: the new modes at the end)");
+        // the modes with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin car c'est les moins
+        // bien car rago bot est pas encore assez intéliggent »), Course Maker apart, in the corner of the compass
+        assertEquals(Arrays.asList("clutch", "timed-bridge", "block-in", "fast-defense", "extend-practice", "block-edit",
+                "ladder-practice", "shop-practice", "aim-trainer", "bow-practice", "block-extend", "block-method-1v1",
+                "block-pattern-practice", "rbw-scenarios"), idsOf(practice), "Block Method 1v1 in the place of Block aim (the"
+                        + " owner, 28/11); the modes of 27/11 and after last (Abel, 4/12), those with RagoBot after them");
         assertEquals(Material.REDSTONE_BLOCK, settings.display("rbw-scenarios").icon(), "RBW Scenarios: a redstone block");
-        assertEquals("course-maker", practice.get(practice.size() - 2).mode.mode().id(), "Course Maker before it (5/12)");
         assertEquals(Material.BOOK, settings.display("course-maker").icon(), "Course Maker: a book, as its editor");
-        assertEquals("fireball-lab", practice.get(practice.size() - 3).mode.mode().id(), "Fireball Lab before them (5/12)");
-        assertEquals(Material.FIREBALL, settings.display("fireball-lab").icon(), "Fireball Lab: a fireball");
-        assertEquals("bow-practice", practice.get(practice.size() - 4).mode.mode().id(), "the bow before them: known everywhere");
-        assertEquals("block-method-1v1", practice.get(practice.size() - 6).mode.mode().id(),
-                "Block Method 1v1 in the place of Block aim (the owner, 28/11), before the aim trainer");
+        assertEquals(Collections.singletonList("course-maker"), settings.compassCorner(), "Course Maker in the bottom right"
+                + " corner of the compass (Abel, 6/12: « c'est pas un mod practice mais un mod a par »)");
+        assertEquals("entrainement", settings.display("course-maker").category(), "its category kept, for its stats");
+        assertFalse(displayIds(settings.modesIn("entrainement")).contains("course-maker"), "out of the counts of the Practice");
         assertTrue(settings.display("rush-defense-solo").hidden(), "Rush Defense (Abel, 2/12) out of the menus for now (Abel, 4/12:"
                 + " « Deja supprime le mod Rush Defense pour l'instant »)");
-        assertEquals("aim-trainer", practice.get(practice.size() - 7).mode.mode().id(), "the modes of 27/11 and after last");
         assertEquals(Material.ENDER_STONE, settings.display("rush-defense-solo").icon(), "the end stone of a bed defense");
         assertEquals(Material.WOOL, settings.group("block-placement").icon(), "a yellow wool (the owner, 27/11)");
         assertEquals(4, settings.group("block-placement").iconData());
@@ -495,6 +498,8 @@ class LobbySettingsTest {
                 shown += entry.group != null ? settings.modesOfGroup(entry.group.id()).size() : 1;
             }
         }
+        // and those of the corner of the compass (Course Maker, Abel, 6/12)
+        shown += settings.compassCorner().size();
         for (String event : Arrays.asList("event-sumo", "event-brackets", "event-lms")) {
             assertTrue(settings.display(event).hidden(), "the events of /host are not in the selector: " + event);
         }
@@ -572,6 +577,38 @@ class LobbySettingsTest {
         YamlConfiguration none = bundledConfig();
         none.set("boussole.a-droite", null);
         assertEquals(Collections.emptyList(), LobbySettings.load(none).compassRight(), "without a-droite: none apart");
+    }
+
+    @Test
+    void courseMakerHasItsOwnPlaceInTheCornerOfTheCompass() throws Exception {
+        // Abel, 6/12: « deplace le mod en bas a droite, car c'est pas un mod practice mais un mod a par »
+        LobbySettings settings = LobbySettings.load(bundledConfig());
+        assertEquals(Collections.singletonList("course-maker"), settings.compassCorner());
+        assertFalse(idsOf(settings.entriesIn("entrainement")).contains("course-maker"), "out of the menu of the Practice");
+        assertTrue(idsOf(settings.entriesIn(null)).contains("course-maker"), "among every mode");
+        YamlConfiguration none = bundledConfig();
+        none.set("boussole.en-bas-a-droite", null);
+        LobbySettings without = LobbySettings.load(none);
+        assertEquals(Collections.emptyList(), without.compassCorner());
+        List<String> practice = idsOf(without.entriesIn("entrainement"));
+        assertEquals("course-maker", practice.get(practice.size() - 1), "without the corner: back in the Practice, after its ordre:");
+        assertTrue(displayIds(without.modesIn("entrainement")).contains("course-maker"));
+        for (Object[] wrong : new Object[][] {{Arrays.asList("nope"), "boussole.en-bas-a-droite: \"nope\" is not a mode"},
+                {Arrays.asList("rush-defense-solo"), "boussole.en-bas-a-droite: \"rush-defense-solo\" is hidden"},
+                {Arrays.asList("top-bridge-1v1"), "boussole.en-bas-a-droite: \"top-bridge-1v1\" is a mode of the group"},
+                {Arrays.asList("chase-1v2"), "boussole.en-bas-a-droite: \"chase-1v2\" is in categories.trois-joueurs.aussi"},
+                {Arrays.asList("course-maker", "course-maker"), "boussole.en-bas-a-droite: \"course-maker\" twice"},
+                {Arrays.asList("course-maker", "rbw-scenarios", "aim-trainer"), "boussole.en-bas-a-droite: 2 at most"}}) {
+            YamlConfiguration yaml = bundledConfig();
+            yaml.set("boussole.en-bas-a-droite", wrong[0]);
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> LobbySettings.load(yaml));
+            assertTrue(error.getMessage().startsWith((String) wrong[1]), error.getMessage());
+        }
+        YamlConfiguration ordered = bundledConfig();
+        ordered.set("categories.entrainement.ordre", Arrays.asList("clutch", "course-maker"));
+        IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> LobbySettings.load(ordered));
+        assertTrue(error.getMessage().startsWith("categories.entrainement.ordre: \"course-maker\" is not an item"),
+                error.getMessage());
     }
 
     @Test
@@ -856,14 +893,15 @@ class LobbySettingsTest {
         List<LobbySettings.Entry> entries = settings.entriesIn("trois-joueurs");
         assertEquals(11, entries.size(),
                 "Red Rover as one item, the three 1v2 in turn, Chase, Juggernaut, the two Rotation 2v2, three 1v2");
-        // the modes played before 29/11 first, the modes of 29/11 last (Abel, 4/12)
+        // the modes played before 29/11 first, the modes of 29/11 last (Abel, 4/12), the two with RagoBot at the very
+        // end (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin »)
         assertEquals(Arrays.asList("red-rover", "bed-fight-1v2", "clutch-scenario-1v2", "invis-practice-1v2",
-                "bed-break-simulator-1v2", "top-bed-fight-1v2", "top-bridge-rotation-2v2", "block-fight-1v2",
-                "block-fight-rotation-2v2", "chase-1v2", "juggernaut"), idsOf(entries));
+                "bed-break-simulator-1v2", "top-bed-fight-1v2", "block-fight-1v2", "chase-1v2", "juggernaut",
+                "top-bridge-rotation-2v2", "block-fight-rotation-2v2"), idsOf(entries));
         assertEquals(Arrays.asList("red-rover-sumo", "red-rover-block-edit", "red-rover-block-placement", "red-rover-top-bridge",
                 "red-rover-top-bed-fight", "bed-fight-1v2", "clutch-scenario-1v2", "invis-practice-1v2", "bed-break-simulator-1v2",
-                "top-bed-fight-1v2", "top-bridge-rotation-2v2", "block-fight-1v2", "block-fight-rotation-2v2", "chase-1v2",
-                "juggernaut"), displayIds(settings.modesIn("trois-joueurs")));
+                "top-bed-fight-1v2", "block-fight-1v2", "chase-1v2", "juggernaut", "top-bridge-rotation-2v2",
+                "block-fight-rotation-2v2"), displayIds(settings.modesIn("trois-joueurs")));
         // the same modes and queues: they stay in their categories
         assertEquals("duels", settings.display("red-rover-sumo").category());
         assertEquals("ranked", settings.display("bed-break-simulator-1v2").category());

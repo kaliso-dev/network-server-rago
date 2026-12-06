@@ -123,6 +123,20 @@ class LayoutTest {
     }
 
     @Test
+    void theModesApartTakeTheBottomRightCorner() {
+        // Course Maker (Abel, 6/12: « deplace le mod en bas a droite »): the last slot of the compass
+        assertEquals(ModeMenu.COMPASS_SIZE - 1, ModeMenu.cornerSlot(0, 1, ModeMenu.COMPASS_SIZE));
+        assertEquals(26, ModeMenu.cornerSlot(0, 1, 27), "the compass of three rows too");
+        assertEquals(ModeMenu.COMPASS_SIZE - 2, ModeMenu.cornerSlot(0, 2, ModeMenu.COMPASS_SIZE));
+        assertEquals(ModeMenu.COMPASS_SIZE - 1, ModeMenu.cornerSlot(1, 2, ModeMenu.COMPASS_SIZE), "the last in the corner");
+        // "Popular now" (the modes played last, the popular ones, the challenge of the day) never reaches them
+        int most = ModeMenu.MAX_RECENT_SHOWN + ModeMenu.MAX_POPULAR + 1;
+        for (int i = 0; i < most; i++) {
+            assertTrue(ModeMenu.popularSlot(i, most) < 9 - LobbySettings.MAX_COMPASS_CORNER, i + " of " + most);
+        }
+    }
+
+    @Test
     void popularNowShowsTheModesWithTheMostPlayers() {
         java.util.Map<String, Integer> playing = new java.util.HashMap<>();
         java.util.Map<String, Integer> waiting = new java.util.HashMap<>();

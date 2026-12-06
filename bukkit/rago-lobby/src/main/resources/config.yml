@@ -61,6 +61,10 @@ replays:
 boussole:
   haut: [classe, double, red-rover, trois-joueurs]
   a-droite: [fun]
+  # en-bas-a-droite: modes apart, their own item at the end of the bottom row (the last in the
+  # corner), out of the menu of their category (Course Maker, Abel, 6/12: « c'est pas un mod
+  # practice mais un mod a par »); two at most.
+  en-bas-a-droite: [course-maker]
 
 # The categories of the selector, one per zone of the lobby, in the order of the menu (9 at most,
 # side by side in the top row of the compass): left to right, as in the lobby. The compass first
@@ -84,9 +88,11 @@ categories:
       - "Clutch, block in, fast defense,"
       - "bridging, extend, bow, aim: one"
       - "skill at a time."
-    ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-extend, block-edit, ladder-practice,
-      shop-practice, aim-trainer, block-method-1v1, block-pattern-practice, bow-practice, fireball-lab, course-maker,
-      rbw-scenarios]
+    # the modes with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin car
+    # c'est les moins bien car rago bot est pas encore assez intéliggent »); Course Maker in the
+    # corner of the compass (boussole: above)
+    ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-edit, ladder-practice, shop-practice,
+      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice, rbw-scenarios]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -160,14 +166,15 @@ categories:
       - "BedFight, Block Placement 1v2,"
       - "Chase: each plays alone in"
       - "turn. Juggernaut: knock him"
-      - "off to take his place."
-      - "Rotation 2v2 with RagoBot:"
-      - "each plays with each. Bed"
+      - "off to take his place. Bed"
       - "Break Simulator, Invis"
       - "Practice, Clutch Scenario: one"
-      - "against two."
-    aussi: [red-rover, bed-fight-1v2, clutch-scenario-1v2, invis-practice-1v2, bed-break-simulator-1v2, top-bed-fight-1v2,
-      top-bridge-rotation-2v2, block-fight-1v2, block-fight-rotation-2v2, chase-1v2, juggernaut]
+      - "against two. Rotation 2v2"
+      - "with RagoBot: each plays with"
+      - "each."
+    # the Rotation 2v2 with RagoBot last (Abel, 6/12: the modes with RagoBot at the end)
+    aussi: [red-rover, bed-fight-1v2, clutch-scenario-1v2, invis-practice-1v2, bed-break-simulator-1v2,
+      top-bed-fight-1v2, block-fight-1v2, chase-1v2, juggernaut, top-bridge-rotation-2v2, block-fight-rotation-2v2]
   # DOUBLE (Abel, 29/11: in place of the category of the parties): every game in 2v2 but those of
   # FUN PRACTICE (a category apart: Abel, 29/11), in the compass only (no NPC). A party queues from any menu: the queue sees how many it is (two
   # players in a 2v2 play as one team against another; a party that fills a game plays it
@@ -2277,24 +2284,6 @@ modes:
       - "one score to 100. In a party"
       - "of 3, each plays alone in turn,"
       - "3 rounds: the most points win."
-  # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
-  # change at each round, each one with each of the three others in turn (block-fight-rotation-2v2
-  # in the config.yml of rago-practice); a party of three without it is asked to invite it
-  block-fight-rotation-2v2:
-    nom: "&aBlock placement Rotation 2v2"
-    categorie: duels
-    groupe: block-placement
-    icone: "WOOL:4"
-    equipes: 2
-    joueurs-par-equipe: 2
-    classe: false
-    # the kit of the block placement 2v2, as each player arranged it
-    kit-de: block-fight-2v2
-    description:
-      - "Three friends and RagoBot: the"
-      - "teams change each round, each"
-      - "plays with each, 3 rounds to"
-      - "100: the most rounds won win."
   # Juggernaut (Abel, 29/11: « Code Juggernaut a la toute fin »): three players as one team, split by
   # RagoPractice (juggernaut in its config.yml): the Juggernaut against the two others, on the maps
   # of the block placement; red, as his name in the game
@@ -2315,6 +2304,25 @@ modes:
       - "scores: a hit +1, void +10."
       - "Knock him off: you are the"
       - "Juggernaut. First to 100."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
+  # change at each round, each one with each of the three others in turn (block-fight-rotation-2v2
+  # in the config.yml of rago-practice); a party of three without it is asked to invite it
+  # Last of the Block placement (Abel, 6/12: the modes with RagoBot at the end)
+  block-fight-rotation-2v2:
+    nom: "&aBlock placement Rotation 2v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # the kit of the block placement 2v2, as each player arranged it
+    kit-de: block-fight-2v2
+    description:
+      - "Three friends and RagoBot: the"
+      - "teams change each round, each"
+      - "plays with each, 3 rounds to"
+      - "100: the most rounds won win."
   top-bridge-ffa:
     nom: "&cTop Bridge FFA"
     categorie: arenes
@@ -3513,27 +3521,12 @@ modes:
       - "knock it off with your bow,"
       - "then hit it twice in the air."
       - "Three levels, the dyes."
-  # Fireball Lab (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), played by
-  # RagoPractice on the Bed Wars maps (fireball-lab: in its config.yml): fireball and TNT jumps at the
-  # real places of the maps, scored on the distance and the landing. Last in the Practice (Abel, 4/12:
-  # the new modes at the end).
-  fireball-lab:
-    nom: "&bFireball Lab"
-    categorie: entrainement
-    icone: FIREBALL
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "Fireball and TNT jumps on the"
-      - "real Bed Wars maps: over a"
-      - "broken bridge, up onto an"
-      - "island. Land on the gold block:"
-      - "up to 100 points a jump."
   # Course Maker (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; after the Technique
   # Maker of Voxyl), played by RagoPractice: the players build bridge and clutch courses, the others
   # play them and vote, and the most liked go into the rotation of the week (courses.yml of
-  # rago-practice; /course). Last in the Practice, as each new mode.
+  # rago-practice; /course). Its own item in the corner of the compass
+  # (boussole: above; Abel, 6/12: « c'est pas un mod practice mais un mod a par »): out of the
+  # menu of the Practice, its category kept for its stats.
   course-maker:
     nom: "&bCourse Maker"
     categorie: entrainement

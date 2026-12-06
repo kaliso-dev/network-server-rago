@@ -424,16 +424,11 @@ public final class RagoPractice extends JavaPlugin {
         PracticeHost mlgRushHost = register("mlg-rush-1v1", (h, m, a, t) -> new MlgRush(h, m, a, t, mlgRush),
                 slots, spacing, false);
         alsoSize(mlgRushHost, "mlg-rush-2v2");
-        // Fireball Lab (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too:
-        // fireball and TNT jumps at the real places of the Bed Wars maps of fireball-lab.cartes, read once
-        List<MapParts.Part> labParts = new ArrayList<>();
-        for (MapParts.Part part : mapParts(config.getStringList("fireball-lab.cartes"), "Fireball Lab")) {
-            if (!part.of(MapParts.Kind.JUMP).isEmpty() || !part.of(MapParts.Kind.CLIMB).isEmpty()) {
-                labParts.add(part);
-            }
-        }
-        MapLoopTraining.Places labPlaces = new MapLoopTraining.Places(labParts, true);
-        register("fireball-lab", (h, m, a, t) -> new FireballLab(h, m, a, t, labPlaces), slots, spacing, false);
+        // Fireball Lab (the analysis of 5/12) left the menus (Abel, 6/12: « Fireball lab : enleve le mod »):
+        // its row stays reserved, so that the other modes keep their zones; its records stay
+        // (RecordCatalog), out of /records and the wall; its code stays, unplugged; the Bed Wars maps of
+        // fireball-lab.cartes are no longer read
+        hosted.add("(fireball-lab)");
         // Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »), on the last row too
         PillarRace.Settings pillarRace = pillarRace(config);
         register("pillar-race-1v1", (h, m, a, t) -> new PillarRace(h, m, a, t, pillarRace), slots, spacing, false);

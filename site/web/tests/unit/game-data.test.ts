@@ -144,11 +144,11 @@ describe('the game data', () => {
     }
     // 3 Players, in the compass only: Red Rover of the Duels, the 1v2 in turn and Chase (Abel, 29/11), the 1v2 of the RBW modes
     const three = categoryOf('trois-joueurs');
-    // the modes of 29/11 last (Abel, 4/12)
+    // the modes of 29/11 last (Abel, 4/12), the two with RagoBot at the very end (Abel, 6/12)
     expect(three.also).toEqual(['red-rover-sumo', 'red-rover-block-edit', 'red-rover-block-placement', 'red-rover-top-bridge',
       'red-rover-top-bed-fight', 'bed-fight-1v2', 'clutch-scenario-1v2', 'invis-practice-1v2', 'bed-break-simulator-1v2',
-      'top-bed-fight-1v2', 'top-bridge-rotation-2v2', 'block-fight-1v2', 'block-fight-rotation-2v2', 'chase-1v2',
-      'juggernaut']);
+      'top-bed-fight-1v2', 'block-fight-1v2', 'chase-1v2', 'juggernaut', 'top-bridge-rotation-2v2',
+      'block-fight-rotation-2v2']);
     // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party), none of Fun Practice;
     // Swap Bed fight in 1v3 only (Abel, 2/12)
     // the most played first, the modes of 2/12 last (Abel, 4/12), then Battle Rush+, MLG Rush+, RBW Roles, Bed Wars
@@ -163,8 +163,9 @@ describe('the game data', () => {
     // the events are those of /host only; a mode out of the selector for good is not on the site
     // (the Bridge fight out of the Duels, the owner, 29/11; 2017 Bedwars, kept for the bots of the CI)
     expect(events.map((mode) => mode.id)).toEqual(['event-sumo', 'event-brackets', 'event-lms']);
-    // Rush Defense out of the menus for now (Abel, 4/12)
-    for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2', 'rush-defense-solo']) {
+    // Rush Defense out of the menus for now (Abel, 4/12), Fireball Lab out (Abel, 6/12)
+    for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2', 'rush-defense-solo',
+      'fireball-lab']) {
       expect(game.modes.some((mode) => mode.id === gone), gone).toBe(false);
     }
     // its ranked one left too (the owner, 29/11)
