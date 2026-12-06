@@ -73,6 +73,8 @@ modes:
   # Rush Defense (Abel, 2/12): alone on an island of Ranked Bed Wars against RagoBot
   rush-defense-solo: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
+  # RBW Scenarios (the analysis of 5/12): alone on an island of Ranked Bed Wars against RagoBot
+  rbw-scenarios: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   top-bed-fight-1v1: [TopBedFight]
   top-bed-fight-1v2: [TopBedFight]
   # Chase (Abel, 29/11): the Bed Wars maps of eight teams (doubles)
@@ -214,6 +216,11 @@ modes:
 #              the bed, then RagoBot rushes it in waves, a technique more each wave (rush-defense:
 #              below); its death or the time of the wave run out holds the wave; the bed broken
 #              ends the game, the score is the waves held. No stats
+#   rbw-scenarios  RBW Scenarios (the analysis of 5/12): a practice alone against RagoBot
+#              (ragobot.seul in the lobby's config.yml), on an island of Ranked Bed Wars, a
+#              situation of a real game at each try (rbw-scenarios: below): Stop the Rush, Beat the
+#              Respawn, Save Your Bed; the book chooses it, the blaze rod starts it again; a record
+#              of time for each (rbw-scenarios.yml). No stats
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -336,6 +343,7 @@ jeux:
   emerald-rush-3v3: emerald-rush
   rush-defense-solo: rush-defense
   block-method-1v1: block-method
+  rbw-scenarios: rbw-scenarios
   top-bed-fight-1v1: top-bed-fight
   top-bed-fight-1v2: top-bed-fight-1v2
   chase-1v2: chase
@@ -476,6 +484,17 @@ rush-to-mid:
   rayon: 3
   minutes-max: 15
   laine-en-plus: 64
+
+# RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
+# RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your
+# Bed), a record for each. secondes-max: the seconds of a try at most, then it is failed (20 to
+# 180); vide-blocs: how far from the edge of the player's island RagoBot starts on its bridge (3
+# to 30); retour-blocs: how far out on their bridge the player starts in Save Your Bed (3 to 30).
+# To set in game with Abel.
+rbw-scenarios:
+  secondes-max: 60
+  vide-blocs: 12
+  retour-blocs: 8
 
 # Bed Fight Handicap (Abel, 2/12): each round is a short Bed Fight: the beds go at lits-detruits
 # seconds (sudden death), nobody wins it at fin-manche; manches-max rounds at most (then the most

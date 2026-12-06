@@ -631,7 +631,7 @@ final class RushDefenseGame extends BedwarsGame {
     }
 
     @SuppressWarnings("deprecation") // Block#getTypeId: the 1.8 block id, for the particles
-    private static void playBreak(Block block) {
+    static void playBreak(Block block) {
         block.getWorld().playEffect(block.getLocation(), Effect.STEP_SOUND, block.getTypeId());
     }
 
@@ -639,7 +639,7 @@ final class RushDefenseGame extends BedwarsGame {
      * The first block on the line from the eyes to this point that stops it (a bed half, a block
      * that is not air nor a plant), and the air block before it (or null); null if none.
      */
-    private static Block[] firstOnTheLine(Location from, Location to, List<Block> halves) {
+    static Block[] firstOnTheLine(Location from, Location to, List<Block> halves) {
         Vector step = to.toVector().subtract(from.toVector());
         double length = step.length();
         int steps = (int) Math.ceil(length / 0.1);
@@ -834,7 +834,7 @@ final class RushDefenseGame extends BedwarsGame {
         return 1;
     }
 
-    private static Sound digSound(Material type) {
+    static Sound digSound(Material type) {
         switch (type) {
             case WOOL:
                 return Sound.DIG_WOOL;

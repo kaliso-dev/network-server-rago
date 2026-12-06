@@ -376,6 +376,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new RushToMidGame(plugin, this, instance, mode.id(), name, sides);
             case RUSH_DEFENSE:
                 return new RushDefenseGame(plugin, this, instance, mode.id(), name, sides);
+            case RBW_SCENARIOS:
+                return new ScenarioGame(plugin, this, instance, mode.id(), name, sides);
             case BLOCK_METHOD:
                 return new BlockMethodGame(plugin, this, instance, mode.id(), name, sides);
             case TOP_BED_FIGHT:
@@ -1448,6 +1450,7 @@ final class BedwarsHost implements MatchHost, Listener {
             return;
         }
         game.instance().unmark(block);
+        game.broke(player, block);
     }
 
     /**
@@ -1793,6 +1796,12 @@ final class BedwarsHost implements MatchHost, Listener {
         if (games.get(player.getUniqueId()) instanceof BlockMethodGame
                 && BlockMethodGame.isTool(event.getItemDrop().getItemStack().getType())) {
             // the blaze rod and the map of Block Method stay in the hotbar
+            event.setCancelled(true);
+            return;
+        }
+        if (games.get(player.getUniqueId()) instanceof ScenarioGame
+                && ScenarioGame.isTool(event.getItemDrop().getItemStack().getType())) {
+            // the blaze rod and the book of RBW Scenarios stay in the hotbar
             event.setCancelled(true);
             return;
         }

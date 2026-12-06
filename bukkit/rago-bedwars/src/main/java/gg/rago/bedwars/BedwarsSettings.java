@@ -445,6 +445,12 @@ final class BedwarsSettings {
          */
         RUSH_DEFENSE("rush-defense"),
         /**
+         * RBW Scenarios (the analysis of 5/12, game sense): alone against RagoBot on an island of
+         * Ranked Bed Wars, a situation of a real game at each try ({@link ScenarioGame}), a record for
+         * each (rbw-scenarios:).
+         */
+        RBW_SCENARIOS("rbw-scenarios"),
+        /**
          * Top Bed Fight: Top Bridge's rounds of one life to 5 points on the bridge a map has on top,
          * the spawns of the map at its ends, in leather armour with the mode's kit.
          */
@@ -591,6 +597,8 @@ final class BedwarsSettings {
     private int challengesChoiceSeconds = 15;
     /** rush-to-mid: see {@link RushToMidRules}. */
     private RushToMidRules rushToMid = RushToMidRules.DEFAULT;
+    /** rbw-scenarios: see {@link ScenarioRules}. */
+    private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
     private HandicapRules handicap = HandicapRules.DEFAULT;
     /** eco-rounds: see {@link EcoRules}. */
@@ -747,6 +755,7 @@ final class BedwarsSettings {
         settings.rolesChoiceSeconds = rolesChoiceSeconds(config);
         settings.challengesChoiceSeconds = challengesChoiceSeconds(config);
         settings.rushToMid = rushToMid(config);
+        settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
@@ -921,6 +930,33 @@ final class BedwarsSettings {
                 bounded(config, at + ".rayon", base.radius, 2, 6),
                 bounded(config, at + ".minutes-max", base.maxMinutes, 5, 30),
                 bounded(config, at + ".laine-en-plus", base.extraWool, 0, 192));
+    }
+
+    /** rbw-scenarios: the settings of RBW Scenarios. */
+    static final class ScenarioRules {
+        static final ScenarioRules DEFAULT = new ScenarioRules(60, 12, 8);
+
+        /** The seconds of a try at most: then it is failed. */
+        final int maxSeconds;
+        /** How far from the edge of the player's island RagoBot starts on its bridge, in blocks. */
+        final int botVoid;
+        /** How far out on their bridge the player starts in Save Your Bed, in blocks. */
+        final int back;
+
+        ScenarioRules(int maxSeconds, int botVoid, int back) {
+            this.maxSeconds = maxSeconds;
+            this.botVoid = botVoid;
+            this.back = back;
+        }
+    }
+
+    /** rbw-scenarios: see {@link ScenarioRules} ({@link ScenarioRules#DEFAULT} for each one missing). */
+    static ScenarioRules scenarios(ConfigurationSection config) {
+        ScenarioRules base = ScenarioRules.DEFAULT;
+        String at = "rbw-scenarios";
+        return new ScenarioRules(bounded(config, at + ".secondes-max", base.maxSeconds, 20, 180),
+                bounded(config, at + ".vide-blocs", base.botVoid, 3, 30),
+                bounded(config, at + ".retour-blocs", base.back, 3, 30));
     }
 
     /** A whole number of the config, from min to max; the default when it is missing. */
@@ -1724,6 +1760,11 @@ final class BedwarsSettings {
     /** The settings of Rush to Mid. */
     RushToMidRules rushToMid() {
         return rushToMid;
+    }
+
+    /** The settings of RBW Scenarios. */
+    ScenarioRules scenarios() {
+        return scenarios;
     }
 
     Chase chase() {

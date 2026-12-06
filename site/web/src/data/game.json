@@ -42,7 +42,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 18,
+      "modes": 19,
       "also": []
     },
     {
@@ -2632,6 +2632,23 @@
       "description": "Build your own bridge or clutch course, play the others' and vote: the most liked go into the rotation of the week.",
       "plugins": [
         "practice"
+      ]
+    },
+    {
+      "id": "rbw-scenarios",
+      "name": "RBW Scenarios",
+      "colour": "#55FF55",
+      "icon": "REDSTONE_BLOCK",
+      "category": "entrainement",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Situations of a real Ranked Bed Wars game against RagoBot: stop a rush, beat a respawn, save your bed. A record each.",
+      "plugins": [
+        "bedwars"
       ]
     },
     {
