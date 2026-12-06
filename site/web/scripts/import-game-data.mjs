@@ -23,6 +23,7 @@ export const SOURCES = {
   practicePlugin: 'bukkit/rago-practice/src/main/java/gg/rago/practice/RagoPractice.java',
   practiceConfig: 'bukkit/rago-practice/src/main/resources/config.yml',
   sumoHost: 'bukkit/rago-practice/src/main/java/gg/rago/practice/SumoHost.java',
+  bedRush: 'bukkit/rago-practice/src/main/java/gg/rago/practice/BedRush.java',
   eventGame: 'bukkit/rago-practice/src/main/java/gg/rago/practice/EventGame.java',
   gadgets: 'bukkit/rago-lobby/src/main/java/gg/rago/lobby/LobbyGadgets.java',
   blockFight: 'bukkit/rago-practice/src/main/java/gg/rago/practice/BlockFight.java',
@@ -163,6 +164,10 @@ function plugins(lobby) {
   // the sumo and the ranked sumo
   for (const sumo of read(SOURCES.sumoHost).matchAll(/MODE_ID\s*=\s*"([a-z0-9-]+)"/g)) {
     practice.add(sumo[1]);
+  }
+  // Bed Rush (Abel, 6/12), registered by registerBedRush(config) under its MODE_ID
+  for (const rush of read(SOURCES.bedRush).matchAll(/MODE_ID\s*=\s*"([a-z0-9-]+)"/g)) {
+    practice.add(rush[1]);
   }
   for (const kind of read(SOURCES.eventGame).matchAll(/^\s*[A-Z_]+\("([a-z0-9-]+)",/gm)) {
     practice.add('event-' + kind[1]);

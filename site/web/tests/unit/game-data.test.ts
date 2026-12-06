@@ -83,6 +83,7 @@ describe('the game data', () => {
     const bedwars = new Set(Object.keys(parse(read(SOURCES.bedwarsConfig)).modes));
     const practice = read(SOURCES.practicePlugin);
     const sumo = read(SOURCES.sumoHost);
+    const bedRush = read(SOURCES.bedRush);
     const events = read(SOURCES.eventGame);
     const hosts = (plugin: string, id: string): boolean =>
       plugin === 'bedwars'
@@ -94,6 +95,8 @@ describe('the game data', () => {
           // Fight, on the host of its 1v1v1
           new RegExp(`(?:alsoRanked|alsoSize)\\([^;]*?,\\s*"${id}"\\);`).test(practice) ||
           sumo.includes(`MODE_ID = "${id}"`) ||
+          // Bed Rush (Abel, 6/12), registered under its MODE_ID
+          bedRush.includes(`MODE_ID = "${id}"`) ||
           (id.startsWith('event-') && events.includes(`("${id.slice('event-'.length)}",`));
     // a private game plays the modes of its list, with the party; Bedwars Normal those of its maps
     const privateGames: Record<string, string[]> = { ...(lobby['parties-privees'] ?? {}) };
