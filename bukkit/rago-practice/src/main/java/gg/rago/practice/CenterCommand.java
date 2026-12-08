@@ -28,7 +28,8 @@ final class CenterCommand implements CommandExecutor {
             ((BlockArena) game).centre(player);
             return true;
         }
-        player.sendMessage(ChatColor.RED + "/" + label + " only works in Arena Free: it takes you back to its centre.");
+        player.sendMessage(ChatColor.RED + "/" + label + " only works in the " + BlockArena.FREE_TITLE
+                + ": it takes you back to its centre.");
         return true;
     }
 }

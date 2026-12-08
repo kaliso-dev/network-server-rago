@@ -269,7 +269,20 @@ class LobbySettingsTest {
                 + " Artemis after the FFA (the owner, 29/11)");
         assertNull(settings.display("ffa-low-mid-artemis").kit(), "Low Mid FFA Artemis: no kit of its own...");
         assertEquals("ffa", settings.kitMode("ffa-low-mid-artemis"), "...the FFA's, as each player arranged it");
-        assertEquals("§cLow Mid FFA Artemis", settings.display("ffa-low-mid-artemis").mode().name());
+        assertEquals("§6Bedwars FFA: Artemis", settings.display("ffa-low-mid-artemis").mode().name(), "Low Mid FFA Artemis"
+                + " before 8/12 (Abel: clearer names, a colour for each mode)");
+        // Abel, 8/12: « Arena Free et Arena Blockplacement c'est la meme arena mais classique sans block et avec block »
+        assertEquals("§aWarm-up Arena: Classic", settings.display("free-ffa").mode().name());
+        assertEquals("§bWarm-up Arena: Blocks", settings.display("block-fight-arena").mode().name());
+        assertEquals("§cBedwars FFA: Archway", settings.display("ffa").mode().name());
+        assertEquals(Arrays.asList("top-bridge-ffa", "ffa", "ffa-low-mid-artemis", "lobby-fight-ffa", "free-ffa",
+                "block-fight-arena"), idsOf(settings.entriesIn("arenes")), "the two maps of the Bedwars FFA side by side,"
+                + " the Warm-up Arena classic and with blocks side by side (Abel, 8/12)");
+        java.util.Set<String> colours = new java.util.HashSet<>();
+        for (LobbySettings.Entry arena : settings.entriesIn("arenes")) {
+            colours.add(arena.mode.mode().name().substring(0, 2));
+        }
+        assertEquals(6, colours.size(), "a colour for each mode of the Arenas (Abel, 8/12)");
         assertEquals("duels", settings.display("lobby-fight-1v1").category(), "Lobby Fight 1v1: a duel");
         assertNull(settings.display("lobby-fight-1v1").kit(), "no kit of its own: Lobby Fight FFA's");
         assertEquals("lobby-fight-ffa", settings.kitMode("lobby-fight-1v1"), "one kit for both Lobby Fights (kit-de:)");
