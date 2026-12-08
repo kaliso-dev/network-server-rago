@@ -223,7 +223,7 @@ class LobbySettingsTest {
     @Test
     void groupsTheBundledModesByCategory() throws Exception {
         LobbySettings settings = LobbySettings.load(bundledConfig());
-        assertEquals(8, settings.categories().size());
+        assertEquals(9, settings.categories().size());
         assertEquals("entrainement", settings.categories().get(0).id(), "left to right: the practice on the left");
         assertEquals("ranked", settings.categories().get(1).id());
         assertEquals("duels", settings.categories().get(2).id(), "the duels");
@@ -235,15 +235,17 @@ class LobbySettingsTest {
         assertEquals("fun", settings.categories().get(4).id(), "FUN PRACTICE (plan 6.1), after the arenas");
         assertEquals("§d§lFun Practice", settings.categories().get(4).name());
         assertEquals("trois-joueurs", settings.categories().get(5).id(), "3 Players (plan 6.6): in the compass only");
+        assertEquals("un-contre-trois", settings.categories().get(6).id(), "1v3 next to it (Abel, 8/12)");
+        assertEquals("§3§l1v3", settings.categories().get(6).name());
         // plan 3.7: the Solo categories, then Double (in place of Party: Abel, 29/11) and Ranked, in the top row
-        assertEquals("double", settings.categories().get(6).id(), "Double, after the Solo categories");
-        assertEquals("§9§lDouble", settings.categories().get(6).name());
-        assertFalse(settings.categories().get(6).party(), "no more category of the parties: a party queues from any menu");
+        assertEquals("double", settings.categories().get(7).id(), "Double, after the Solo categories");
+        assertEquals("§9§lDouble", settings.categories().get(7).name());
+        assertFalse(settings.categories().get(7).party(), "no more category of the parties: a party queues from any menu");
         assertFalse(settings.categories().get(4).stats(), "FUN PRACTICE out of the stats (Abel, 29/11)");
         assertTrue(settings.categories().get(2).stats(), "the Duels in the stats");
-        assertEquals("classe", settings.categories().get(7).id(), "Ranked, last");
-        assertEquals("§6§lRanked", settings.categories().get(7).name());
-        assertFalse(settings.categories().get(7).party());
+        assertEquals("classe", settings.categories().get(8).id(), "Ranked, last");
+        assertEquals("§6§lRanked", settings.categories().get(8).name());
+        assertFalse(settings.categories().get(8).party());
         // Four ways to play: train alone, the RBW modes (not all ranked: no bed on it), duel, the arenas.
         assertEquals("§6§lBedwars Modes", settings.categories().get(1).name(), "RBW Modes before (the owner, 23/11)");
         assertEquals(Material.BED, settings.categories().get(1).icon());
@@ -362,52 +364,41 @@ class LobbySettingsTest {
                 + " (Abel, 4/12: « en premier tu mes les plus populaire les plus joueur et les mods type top bridhe top bedfght »)");
         assertEquals("top-bed-fight", duels.get(1).group.id(), "Top BedFight next, in 1v1 or 1v2");
         assertEquals("bed-fight", duels.get(2).group.id());
-        assertEquals(Arrays.asList("swap-bed-fight-1v3", "handicap-bed-fight", "eco-rounds", "rising-void", "emerald-rush"),
-                idsOf(duels.subList(duels.size() - 10, duels.size() - 5)), "the modes of 2/12 last (Abel, 4/12), then"
-                + " those of 5/12");
-        assertEquals("swap-bed-fight-1v3", duels.get(11).mode.mode().id(), "Swap Bed fight next to them (Abel, 2/12), one item:"
-                + " in 1v3 only (Abel, 2/12: \"met le en mod 1v3 uniquement\")");
+        assertEquals(Arrays.asList("rising-void", "emerald-rush"), idsOf(duels.subList(duels.size() - 4, duels.size() - 2)),
+                "the modes of 2/12 last (Abel, 4/12), then those of 5/12");
+        // Swap Bed fight 1v3 in the category 1v3 (Abel, 8/12: « Décaler dans la catégorie 1v3 »), one item: in 1v3
+        // only (Abel, 2/12: "met le en mod 1v3 uniquement")
+        assertEquals("un-contre-trois", settings.display("swap-bed-fight-1v3").category());
         assertNull(settings.group("swap-bed-fight"), "no group for one mode");
         assertNull(settings.display("swap-bed-fight-2v2"));
         assertNull(settings.display("swap-bed-fight-3v3"));
         assertEquals(Material.WATCH, settings.display("swap-bed-fight-1v3").icon(), "a clock: the swap every 20 seconds");
         assertEquals("1v3", settings.display("swap-bed-fight-1v3").format(), "one team of 4, split by the game");
         assertEquals("bed-fight-1v1", settings.kitMode("swap-bed-fight-1v3"), "the kit of the bed fight");
-        assertEquals("handicap-bed-fight", duels.get(12).group.id(), "Bed fight Handicap after it (Abel, 2/12)");
-        assertEquals(Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2", "handicap-draft-bed-fight-1v1"),
-                displayIds(settings.modesOfGroup("handicap-bed-fight")), "Bed fight Handicap in 1v1, 2v2, and its Draft in 1v1");
-        assertEquals(Material.OBSIDIAN, settings.group("handicap-bed-fight").icon(), "obsidian: the weight of the handicaps");
+        // out of the menus (Abel, 8/12): Bed fight Handicap, Eco Rounds, Battle Rush+, MLG Rush+, Pillar Race, Bed Wars
+        // Challenges, RBW Scenarios; their modes stay, hidden, for their stats and records
+        for (String gone : RETIRED_8_12) {
+            assertTrue(settings.display(gone).hidden(), gone + " out of the menus (Abel, 8/12)");
+        }
+        for (String group : Arrays.asList("handicap-bed-fight", "eco-rounds", "battle-rush", "mlg-rush", "bedwars-challenges")) {
+            assertTrue(settings.modesOfGroup(group).isEmpty(), group + ": no mode left in its item");
+        }
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2", "handicap-draft-bed-fight-1v1")) {
             assertEquals("bed-fight-1v1", settings.kitMode(handicap), handicap + ": the kit of the bed fight");
         }
         assertEquals("bed-fight-1v1", settings.kitMode("block-method-1v1"), "the kit of the bed fight");
-        assertEquals("eco-rounds", duels.get(13).group.id(), "Eco Rounds after them (Abel, 2/12)");
-        assertEquals(Arrays.asList("eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1"),
-                displayIds(settings.modesOfGroup("eco-rounds")), "Eco Rounds in 1v1, 2v2, and its Fixed Budget in 1v1");
-        assertEquals(Material.GOLD_INGOT, settings.group("eco-rounds").icon(), "a gold ingot: the bank");
-        assertEquals("rising-void", duels.get(14).group.id(), "Rising Void after them (Abel, 2/12)");
+        assertEquals("rising-void", duels.get(11).group.id(), "Rising Void after them (Abel, 2/12)");
         assertEquals(Arrays.asList("rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1"),
                 displayIds(settings.modesOfGroup("rising-void")), "Rising Void in 1v1, 2v2 and 1v1v1v1");
         assertEquals(Material.EYE_OF_ENDER, settings.group("rising-void").icon(), "an eye of ender: the void");
         assertEquals("1v1v1v1", settings.display("rising-void-1v1v1v1").format(), "four teams of one");
-        assertEquals("emerald-rush", duels.get(15).group.id(), "Emerald Rush+ after them (Abel, 2/12)");
+        assertEquals("emerald-rush", duels.get(12).group.id(), "Emerald Rush+ after them (Abel, 2/12)");
         assertEquals(Arrays.asList("emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3"),
                 displayIds(settings.modesOfGroup("emerald-rush")), "Emerald Rush+ in 1v1, 2v2 and 3v3");
         assertEquals(Material.EMERALD, settings.group("emerald-rush").icon(), "an emerald");
-        assertEquals("battle-rush", duels.get(16).group.id(), "Battle Rush+ last (the analysis of 5/12; Abel, 4/12: the new"
-                + " modes last)");
-        assertEquals(Arrays.asList("battle-rush-1v1", "battle-rush-2v2"), displayIds(settings.modesOfGroup("battle-rush")),
-                "Battle Rush+ in 1v1 and 2v2");
-        assertEquals(Material.QUARTZ_BLOCK, settings.group("battle-rush").icon(), "quartz, as its islands");
         assertEquals("battle-rush-1v1", settings.kitMode("battle-rush-2v2"), "one kit for both sizes");
-        assertEquals("mlg-rush", duels.get(17).group.id(), "MLG Rush+ after it (the analysis of 5/12)");
-        assertEquals(Arrays.asList("mlg-rush-1v1", "mlg-rush-2v2"), displayIds(settings.modesOfGroup("mlg-rush")),
-                "MLG Rush+ in 1v1 and 2v2");
-        assertEquals(Material.SANDSTONE, settings.group("mlg-rush").icon(), "sandstone, as its bridge");
         assertEquals("mlg-rush-1v1", settings.kitMode("mlg-rush-2v2"), "one kit for both sizes");
-        assertEquals(Material.STONE_SWORD, settings.display("mlg-rush-1v1").kit().item(0).material(),
-                "a stone sword in the place of the knockback stick");
-        assertEquals("rbw-roles", duels.get(18).group.id(), "RBW Roles after it (the analysis of 5/12)");
+        assertEquals("rbw-roles", duels.get(13).group.id(), "RBW Roles after it (the analysis of 5/12)");
         assertEquals(Arrays.asList("rbw-roles-2v2", "rbw-roles-4v4"), displayIds(settings.modesOfGroup("rbw-roles")),
                 "RBW Roles in 2v2 and 4v4");
         assertEquals(Material.NAME_TAG, settings.group("rbw-roles").icon(), "a name tag: the role of each player");
@@ -416,7 +407,7 @@ class LobbySettingsTest {
             assertEquals(2, settings.display(roles).mode().teams(), roles);
         }
         assertEquals(4, settings.display("rbw-roles-4v4").mode().playersPerTeam(), "a role for each of the four");
-        assertEquals("rush-to-mid", duels.get(19).group.id(), "Rush to Mid after it (the analysis of 5/12)");
+        assertEquals("rush-to-mid", duels.get(14).group.id(), "Rush to Mid last (the analysis of 5/12)");
         assertEquals(Arrays.asList("rush-to-mid-1v1", "rush-to-mid-2v2"), displayIds(settings.modesOfGroup("rush-to-mid")),
                 "Rush to Mid in 1v1 and 2v2");
         assertEquals(Material.DIAMOND_BLOCK, settings.group("rush-to-mid").icon(), "a block of diamond: the first goal");
@@ -428,30 +419,14 @@ class LobbySettingsTest {
             assertEquals(2, mode.teams(), rush);
             assertEquals(size.equals("1v1") ? 1 : 2, mode.playersPerTeam(), rush);
         }
-        assertEquals("pillar-race-1v1", duels.get(20).mode.mode().id(), "Pillar Race after it (the analysis of 5/12), 1v1 only");
-        assertEquals(Material.FEATHER, settings.display("pillar-race-1v1").icon(), "a feather: up to the height limit");
-        assertEquals(Material.WOOD_SWORD, settings.display("pillar-race-1v1").kit().item(0).material(), "a sword that only pushes");
-        GameMode pillars = settings.display("pillar-race-1v1").mode();
-        assertFalse(pillars.ranked(), "no ELO");
-        assertEquals(2, pillars.teams());
-        assertEquals(1, pillars.playersPerTeam());
-        // Bed Wars Challenges (the analysis of 5/12): last in the Bedwars Modes, one item for its 1v1 and 2v2
+        // Bed Wars Challenges (the analysis of 5/12) left the Bedwars Modes (Abel, 8/12)
         List<LobbySettings.Entry> bedwarsModes = settings.entriesIn("ranked");
-        assertEquals("bedwars-challenges", bedwarsModes.get(bedwarsModes.size() - 1).group.id(), "last, as each new mode");
-        assertEquals(Arrays.asList("bedwars-challenges-1v1", "bedwars-challenges-2v2"),
-                displayIds(settings.modesOfGroup("bedwars-challenges")), "Bed Wars Challenges in 1v1 and 2v2");
-        assertEquals(Material.FIREWORK, settings.group("bedwars-challenges").icon(), "a firework: the title of a challenge kept");
-        for (String size : Arrays.asList("1v1", "2v2")) {
-            GameMode challenges = settings.display("bedwars-challenges-" + size).mode();
-            assertFalse(challenges.ranked(), size + ": no ELO");
-            assertEquals(2, challenges.teams(), size);
-            assertEquals(size.equals("1v1") ? 1 : 2, challenges.playersPerTeam(), size);
-        }
+        assertFalse(idsOf(bedwarsModes).contains("bedwars-challenges"));
         // the order of Abel (4/12): the most played first, the modes of 27/11 and after last (ordre: of the category)
         assertEquals(Arrays.asList("top-bridge", "top-bed-fight", "bed-fight", "block-placement", "sumo", "boxing", "red-rover",
-                "lobby-fight-1v1", "block-edit-duel", "fireball", "bow-duel", "swap-bed-fight-1v3", "handicap-bed-fight", "eco-rounds",
-                "rising-void", "emerald-rush", "battle-rush", "mlg-rush", "rbw-roles", "rush-to-mid", "pillar-race-1v1"), idsOf(duels),
-                "no Bridge fight any more (the owner, 29/11)");
+                "lobby-fight-1v1", "block-edit-duel", "fireball", "bow-duel", "rising-void", "emerald-rush", "rbw-roles",
+                "rush-to-mid"), idsOf(duels), "no Bridge fight any more (the owner, 29/11); Abel, 8/12: Swap Bed fight 1v3 in"
+                + " the category 1v3, five modes out of the menus");
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch: a sandstone (the owner, 27/11)");
@@ -467,9 +442,9 @@ class LobbySettingsTest {
         // bien car rago bot est pas encore assez intéliggent »), Course Maker apart, in the corner of the compass
         assertEquals(Arrays.asList("clutch", "timed-bridge", "block-in", "fast-defense", "extend-practice", "block-edit",
                 "ladder-practice", "shop-practice", "aim-trainer", "bow-practice", "block-extend", "block-method-1v1",
-                "block-pattern-practice", "rbw-scenarios"), idsOf(practice), "Block Method 1v1 in the place of Block aim (the"
-                        + " owner, 28/11); the modes of 27/11 and after last (Abel, 4/12), those with RagoBot after them");
-        assertEquals(Material.REDSTONE_BLOCK, settings.display("rbw-scenarios").icon(), "RBW Scenarios: a redstone block");
+                "block-pattern-practice"), idsOf(practice), "Block Method 1v1 in the place of Block aim (the owner, 28/11); the"
+                        + " modes of 27/11 and after last (Abel, 4/12), those with RagoBot after them; RBW Scenarios out of the"
+                        + " menus for now (Abel, 8/12: « RBW Scenario : Enlever pour le moment »)");
         assertEquals(Material.BOOK, settings.display("course-maker").icon(), "Course Maker: a book, as its editor");
         assertEquals(Collections.singletonList("course-maker"), settings.compassCorner(), "Course Maker in the bottom right"
                 + " corner of the compass (Abel, 6/12: « c'est pas un mod practice mais un mod a par »)");
@@ -512,10 +487,11 @@ class LobbySettingsTest {
             assertTrue(settings.display(size).hidden(), "played only from Bedwars Normal, not in the selector: " + size);
         }
         assertTrue(settings.display("ffa-archway-partie").hidden(), "played only from FFA Archway, not in the selector");
-        assertEquals(settings.modes().size() - 13, shown,
+        assertEquals(settings.modes().size() - 13 - RETIRED_8_12.size(), shown,
                 "every mode but the hidden ones (the 3 events, the 2 kits of sizes, the 4s and 2s of Bedwars Normal, the game"
                         + " of FFA Archway, 2017 Bedwars 1v1 and 2v2 kept for the bots of the CI, the Bridge fight 1v1 and 2v2"
-                        + " out of the Duels, Rush Defense for now: Abel, 4/12) is in the selector, once");
+                        + " out of the Duels, Rush Defense for now: Abel, 4/12; the 14 modes out of the menus: Abel, 8/12) is"
+                        + " in the selector, once");
         assertInvalid("groupes:\n  g: {}\nmodes:\n  sumo:\n    groupe: autre\n", "modes.sumo.groupe");
     }
 
@@ -541,7 +517,8 @@ class LobbySettingsTest {
         // the owner's ask of 22/11 (19h51): Ranked, Party, Red Rover (a group) and 3 Players on top; Double in
         // place of Party (Abel, 29/11), Fun Practice apart on the right of the middle row
         LobbySettings settings = LobbySettings.load(bundledConfig());
-        assertEquals(Arrays.asList("classe", "double", "red-rover", "trois-joueurs"), settings.compassTop());
+        assertEquals(Arrays.asList("classe", "double", "red-rover", "trois-joueurs", "un-contre-trois"), settings.compassTop(),
+                "1v3 after 3 Players (Abel, 8/12)");
         assertEquals(Collections.singletonList("fun"), settings.compassRight());
         assertNotNull(settings.group("red-rover"), "Red Rover is a group, which the top row opens");
         assertNull(settings.category("red-rover"));
@@ -600,7 +577,7 @@ class LobbySettingsTest {
                 {Arrays.asList("top-bridge-1v1"), "boussole.en-bas-a-droite: \"top-bridge-1v1\" is a mode of the group"},
                 {Arrays.asList("chase-1v2"), "boussole.en-bas-a-droite: \"chase-1v2\" is in categories.trois-joueurs.aussi"},
                 {Arrays.asList("course-maker", "course-maker"), "boussole.en-bas-a-droite: \"course-maker\" twice"},
-                {Arrays.asList("course-maker", "rbw-scenarios", "aim-trainer"), "boussole.en-bas-a-droite: 2 at most"}}) {
+                {Arrays.asList("course-maker", "block-pattern-practice", "aim-trainer"), "boussole.en-bas-a-droite: 2 at most"}}) {
             YamlConfiguration yaml = bundledConfig();
             yaml.set("boussole.en-bas-a-droite", wrong[0]);
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> LobbySettings.load(yaml));
@@ -983,12 +960,10 @@ class LobbySettingsTest {
             assertFalse("double".equals(display.category()), display.mode().id() + ": still in its own category");
         }
         assertEquals(Arrays.asList("ranked-2v2", "top-bridge-2v2", "bed-fight-2v2", "block-fight-2v2", "skyrise-2v2",
-                "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo", "attack-defense-2v2", "handicap-bed-fight-2v2",
-                "eco-rounds-2v2", "rising-void-2v2", "emerald-rush-2v2", "battle-rush-2v2", "mlg-rush-2v2", "rbw-roles-2v2",
-                "bedwars-challenges-2v2", "rush-to-mid-2v2"), doubles.also(), "no mode of FUN"
-                + " PRACTICE, a category apart (Abel, 29/11); Bed fight Handicap 2v2, Eco Rounds 2v2, Rising Void 2v2 and"
-                + " Emerald Rush+ 2v2 (Abel, 2/12), last (Abel, 4/12), then Battle Rush+ 2v2, MLG Rush+ 2v2, RBW Roles"
-                + " 2v2, Bed Wars Challenges 2v2 and Rush to Mid 2v2 (5/12)");
+                "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo", "attack-defense-2v2", "rising-void-2v2",
+                "emerald-rush-2v2", "rbw-roles-2v2", "rush-to-mid-2v2"), doubles.also(), "no mode of FUN PRACTICE, a category"
+                + " apart (Abel, 29/11); Rising Void 2v2 and Emerald Rush+ 2v2 (Abel, 2/12), last (Abel, 4/12), then RBW Roles"
+                + " 2v2 and Rush to Mid 2v2 (5/12); the 2v2 of the modes out of the menus left (Abel, 8/12)");
         for (ModeDisplay display : settings.modes()) {
             String id = display.mode().id();
             boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;
@@ -1320,6 +1295,11 @@ class LobbySettingsTest {
 
     /** The one mode a config needs. */
     private static final String SUMO = "modes:\n  sumo: {}\n";
+    /** The modes out of the menus on 8/12 (Abel): hidden, their code, records and stats kept. */
+    static final List<String> RETIRED_8_12 = Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2",
+            "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1", "battle-rush-1v1",
+            "battle-rush-2v2", "mlg-rush-1v1", "mlg-rush-2v2", "pillar-race-1v1", "bedwars-challenges-1v1",
+            "bedwars-challenges-2v2", "rbw-scenarios");
 
     @Test
     void aWallOfTheSelectorFollowsASelectorOnItsOwnPeriod() throws Exception {

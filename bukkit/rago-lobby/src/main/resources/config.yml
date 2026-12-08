@@ -59,7 +59,7 @@ replays:
 # a-droite: categories of the middle row that stay apart at its right end, a free column between
 # (Fun Practice: Abel, 29/11); the first chest of the kit editor too.
 boussole:
-  haut: [classe, double, red-rover, trois-joueurs]
+  haut: [classe, double, red-rover, trois-joueurs, un-contre-trois]
   a-droite: [fun]
   # en-bas-a-droite: modes apart, their own item at the end of the bottom row (the last in the
   # corner), out of the menu of their category (Course Maker, Abel, 6/12: « c'est pas un mod
@@ -90,9 +90,9 @@ categories:
       - "skill at a time."
     # the modes with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin car
     # c'est les moins bien car rago bot est pas encore assez intéliggent »); Course Maker in the
-    # corner of the compass (boussole: above)
+    # corner of the compass (boussole: above); RBW Scenarios out of the menus (Abel, 8/12)
     ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-edit, ladder-practice, shop-practice,
-      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice, rbw-scenarios]
+      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -111,17 +111,16 @@ categories:
     icone: IRON_SWORD
     slogan: "&aDuel your friends &7or &aanyone"
     description:
-      - "Bed fight, Swap Bed fight, Bed"
-      - "fight Handicap, Eco Rounds,"
-      - "Rising Void, Emerald Rush+, Top"
-      - "BedFight, top bridge, block"
-      - "placement in 1v1 or 2v2; Lobby"
-      - "Fight, sumo, boxing, fireball"
-      - "fight, bow. /duel a player to"
-      - "challenge them."
+      - "Bed fight, Top BedFight, top"
+      - "bridge, block placement, Rising"
+      - "Void, Emerald Rush+ in 1v1 or"
+      - "2v2; Lobby Fight, sumo, boxing,"
+      - "fireball fight, bow. /duel a"
+      - "player to challenge them."
+    # Abel, 8/12: Swap Bed fight 1v3 in the category 1v3, and out of the menus Bed fight Handicap, Eco Rounds,
+    # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, swap-bed-fight-1v3, handicap-bed-fight, eco-rounds, rising-void, emerald-rush, battle-rush,
-      mlg-rush, rbw-roles, rush-to-mid, pillar-race-1v1]
+      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -175,6 +174,21 @@ categories:
     # the Rotation 2v2 with RagoBot last (Abel, 6/12: the modes with RagoBot at the end)
     aussi: [red-rover, bed-fight-1v2, clutch-scenario-1v2, invis-practice-1v2, bed-break-simulator-1v2,
       top-bed-fight-1v2, block-fight-1v2, chase-1v2, juggernaut, top-bridge-rotation-2v2, block-fight-rotation-2v2]
+  # 1v3 (Abel, 8/12: « Swap Bedfight 1v3 : Décaler dans la catégorie 1v3 »): the games of four, one
+  # against three, in the compass only (no NPC), next to 3 Players: Swap Bed fight 1v3, its own (out of
+  # the Duels), and the 1v3 of the RBW modes (aussi:, the same queues, they stay in their category).
+  # Its name, icon, slogan and the 1v3 of the RBW modes: choices of Claude, to confirm.
+  un-contre-trois:
+    nom: "&3&l1v3"
+    icone: "SKULL_ITEM:2"
+    slogan: "&3Four friends&7? &3One &7against &3three"
+    description:
+      - "Swap Bed fight 1v3: one alone"
+      - "against the three others in"
+      - "turn. Clutch Scenario, Invis"
+      - "Practice, Bed Break Simulator:"
+      - "one against three."
+    aussi: [clutch-scenario-1v3, invis-practice-1v3, bed-break-simulator-1v3]
   # DOUBLE (Abel, 29/11: in place of the category of the parties): every game in 2v2 but those of
   # FUN PRACTICE (a category apart: Abel, 29/11), in the compass only (no NPC). A party queues from any menu: the queue sees how many it is (two
   # players in a 2v2 play as one team against another; a party that fills a game plays it
@@ -188,9 +202,9 @@ categories:
       - "Ranked Bedwars, RBW modes,"
       - "Bed fight, Top Bridge, Block"
       - "placement..."
+    # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
-      first-rush-full-duo, attack-defense-2v2, handicap-bed-fight-2v2, eco-rounds-2v2, rising-void-2v2, emerald-rush-2v2,
-      battle-rush-2v2, mlg-rush-2v2, rbw-roles-2v2, bedwars-challenges-2v2, rush-to-mid-2v2]
+      first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -488,7 +502,7 @@ groupes:
       - "Bridge against the clock: the"
       - "courses, to the top of the"
       - "middle of Bed Fight or Archway,"
-      - "or to the bed of the next base"
+      - "or to the bed across the middle"
       - "on a Bed Wars map."
 
 # The NPCs of the lobby. Each one stands on a point placed with /lobby point <name> (the key) and
@@ -1926,10 +1940,11 @@ modes:
   # map at a time, the next one takes over every swap-bed-fight.secondes-tour seconds (config.yml of
   # rago-bedwars); each team plays as one player. The 1v3: one team of 4 here, split by the game,
   # one alone (not one of a party) against the three others in turn. In 1v3 only (Abel, 2/12: « met
-  # le en mod 1v3 uniquement »): one item of the Duels, a clock (the swap every 20 seconds).
+  # le en mod 1v3 uniquement »): a clock (the swap every 20 seconds); in the category 1v3, out of the Duels
+  # (Abel, 8/12: « Décaler dans la catégorie 1v3 »).
   swap-bed-fight-1v3:
     nom: "&aSwap Bed fight 1v3"
-    categorie: duels
+    categorie: un-contre-trois
     icone: WATCH
     equipes: 1
     joueurs-par-equipe: 4
@@ -1953,6 +1968,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « BedFight Handicap : Enlever »): its code, records and stats stay
+    cache: true
     kit-de: bed-fight-1v1
     description:
       - "Bed fight in rounds: each round"
@@ -1967,6 +1984,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
+    # out of the menus (Abel, 8/12: « BedFight Handicap : Enlever »): its code, records and stats stay
+    cache: true
     kit-de: bed-fight-1v1
     description:
       - "Bed fight Handicap, two against"
@@ -1980,6 +1999,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « BedFight Handicap : Enlever »): its code, records and stats stay
+    cache: true
     kit-de: bed-fight-1v1
     description:
       - "Bed fight Handicap, but the"
@@ -1996,6 +2017,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « Eco Round : Enlever »): its code, records and stats stay
+    cache: true
     description:
       - "Bed fight in rounds: before"
       - "each one, buy with your bank."
@@ -2009,6 +2032,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
+    # out of the menus (Abel, 8/12: « Eco Round : Enlever »): its code, records and stats stay
+    cache: true
     description:
       - "Eco Rounds, two against two:"
       - "buy for the rush or save for"
@@ -2021,6 +2046,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « Eco Round : Enlever »): its code, records and stats stay
+    cache: true
     description:
       - "Eco Rounds with the same budget"
       - "for both at each round: only"
@@ -2113,6 +2140,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « Battle Rush : Enlever »): its code, records and stats stay
+    cache: true
     kit: [WOOD_SWORD, SHEARS, "WOOL 64"]
     description:
       - "Bridge across, knock them off,"
@@ -2127,6 +2156,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
+    # out of the menus (Abel, 8/12: « Battle Rush : Enlever »): its code, records and stats stay
+    cache: true
     kit-de: battle-rush-1v1
     description:
       - "Battle Rush+, two against two:"
@@ -2142,6 +2173,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « MLG rush : enlever »): its code, records and stats stay
+    cache: true
     kit: [STONE_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 32"]
     description:
       - "Break their bed: a point. A"
@@ -2157,6 +2190,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
+    # out of the menus (Abel, 8/12: « MLG rush : enlever »): its code, records and stats stay
+    cache: true
     kit-de: mlg-rush-1v1
     description:
       - "MLG Rush+, two against two:"
@@ -2232,6 +2267,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « Pillar Race : Enlever »): its code, records and stats stay
+    cache: true
     kit: [WOOD_SWORD, "WOOL 64"]
     description:
       - "Pillar up side by side to the"
@@ -2861,6 +2898,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « Ranked Bedwars Challenge : Enlever »): its code, records and stats stay
+    cache: true
     description:
       - "Ranked Bedwars, one against"
       - "one, with a challenge: win"
@@ -2873,6 +2912,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
+    # out of the menus (Abel, 8/12: « Ranked Bedwars Challenge : Enlever »): its code, records and stats stay
+    cache: true
     description:
       - "Ranked Bedwars, two against"
       - "two, each with a challenge of"
@@ -3443,8 +3484,9 @@ modes:
       - "up every two, as fast as you"
       - "can."
   # Bed Rush (Abel, 6/12: « Nouveau Mod dans bridge Training : Sur des maps bedwars 4s, cassé le lit
-  # adverse le plus rapidement en bridgant »): on the Bed Wars maps of four teams, the map chosen in
-  # its menu, alone on a copy of it (RagoPractice, its maps in its config.yml)
+  # adverse le plus rapidement en bridgant »): on the Bed Wars maps of four teams, alone on a copy
+  # of it (RagoPractice, its maps in its config.yml), to the bed of the base across (Abel, 8/12: « Doit
+  # casser le lit de la team opposé en face »); Aquarium, DreamGroove once the server has it
   bridge-chrono-bed-rush:
     nom: "&bTimed bridge: Bed Rush"
     categorie: entrainement
@@ -3457,9 +3499,9 @@ modes:
     description:
       - "On a Bed Wars map of four"
       - "teams: bridge from your base"
-      - "to the next one and break its"
-      - "bed, as fast as you can. A"
-      - "record for each map."
+      - "to the one across the middle"
+      - "and break its bed, as fast as"
+      - "you can."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
   # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot
@@ -3571,6 +3613,8 @@ modes:
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « RBW Scenario : Enlever pour le moment »): its code, records and stats stay
+    cache: true
     description:
       - "Situations of a real Ranked"
       - "Bed Wars game against RagoBot:"

@@ -122,8 +122,12 @@ describe('the game data', () => {
     const retired = Object.keys(configModes).filter(
       (id) => configModes[id]?.cache === true && !kitHolders.has(id) && !id.startsWith('event-') && !sizes.has(id),
     );
-    expect(retired.sort()).toEqual(['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2',
-      'rush-defense-solo']);
+    // out of the menus on 8/12 (Abel): Bed fight Handicap, Eco Rounds, Battle Rush+ 2v2 and MLG Rush+ 2v2 (their 1v1
+    // hold their kits), Pillar Race, Bed Wars Challenges, RBW Scenarios
+    expect(retired.sort()).toEqual(['battle-rush-2v2', 'bedwars-challenges-1v1', 'bedwars-challenges-2v2', 'bridge-fight-1v1',
+      'bridge-fight-2v2', 'eco-fixed-budget-1v1', 'eco-rounds-1v1', 'eco-rounds-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2',
+      'handicap-bed-fight-1v1', 'handicap-bed-fight-2v2', 'handicap-draft-bed-fight-1v1', 'mlg-rush-2v2', 'pillar-race-1v1',
+      'rbw-scenarios', 'rush-defense-solo']);
     const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id) && !retired.includes(id));
     expect(game.modes.map((mode) => mode.id).sort()).toEqual(shown.sort());
     for (const mode of game.modes) {
@@ -154,21 +158,24 @@ describe('the game data', () => {
       'block-fight-rotation-2v2']);
     // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party), none of Fun Practice;
     // Swap Bed fight in 1v3 only (Abel, 2/12)
-    // the most played first, the modes of 2/12 last (Abel, 4/12), then Battle Rush+, MLG Rush+, RBW Roles, Bed Wars
-    // Challenges and Rush to Mid (5/12)
+    // the most played first, the modes of 2/12 last (Abel, 4/12), then RBW Roles and Rush to Mid (5/12); the 2v2 of the
+    // modes out of the menus left (Abel, 8/12)
     expect(categoryOf('double').also).toEqual(['ranked-2v2', 'top-bridge-2v2', 'bed-fight-2v2', 'block-fight-2v2', 'skyrise-2v2',
-      'skyrise-resources-2v2', 'first-rush-duo', 'first-rush-full-duo', 'attack-defense-2v2', 'handicap-bed-fight-2v2',
-      'eco-rounds-2v2', 'rising-void-2v2', 'emerald-rush-2v2', 'battle-rush-2v2', 'mlg-rush-2v2', 'rbw-roles-2v2',
-      'bedwars-challenges-2v2', 'rush-to-mid-2v2']);
+      'skyrise-resources-2v2', 'first-rush-duo', 'first-rush-full-duo', 'attack-defense-2v2', 'rising-void-2v2',
+      'emerald-rush-2v2', 'rbw-roles-2v2', 'rush-to-mid-2v2']);
+    // 1v3 (Abel, 8/12: « Décaler dans la catégorie 1v3 »): Swap Bed fight 1v3, its own, and the 1v3 of the RBW modes
+    expect(modeOf('swap-bed-fight-1v3').category).toBe('un-contre-trois');
+    expect(categoryOf('un-contre-trois').also).toEqual(['clutch-scenario-1v3', 'invis-practice-1v3', 'bed-break-simulator-1v3']);
     expect(game.categories.map((category) => category.id)).not.toContain('party');
     const events = game.modes.filter((mode) => mode.event);
     expect(events.every((mode) => lobby.modes[mode.id].cache === true)).toBe(true);
     // the events are those of /host only; a mode out of the selector for good is not on the site
     // (the Bridge fight out of the Duels, the owner, 29/11; 2017 Bedwars, kept for the bots of the CI)
     expect(events.map((mode) => mode.id)).toEqual(['event-sumo', 'event-brackets', 'event-lms']);
-    // Rush Defense out of the menus for now (Abel, 4/12), Fireball Lab out (Abel, 6/12)
+    // Rush Defense out of the menus for now (Abel, 4/12), Fireball Lab out (Abel, 6/12), seven modes out (Abel, 8/12)
     for (const gone of ['bridge-fight-1v1', 'bridge-fight-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2', 'rush-defense-solo',
-      'fireball-lab']) {
+      'fireball-lab', 'handicap-bed-fight-1v1', 'eco-rounds-1v1', 'battle-rush-1v1', 'mlg-rush-1v1', 'pillar-race-1v1',
+      'bedwars-challenges-1v1', 'rbw-scenarios']) {
       expect(game.modes.some((mode) => mode.id === gone), gone).toBe(false);
     }
     // its ranked one left too (the owner, 29/11)
@@ -183,8 +190,8 @@ describe('the game data', () => {
   it('gives each category the skin of its NPC in the lobby, and the skin is rendered', () => {
     // the NPC of FUN PRACTICE has its own skin since 22/11 (fun), Ranked has its NPC since 23/11
     // (ranked); 3 Players is in the compass only, without NPC (the owner's choice, 21/11): no picture;
-    // nor Double (Abel, 29/11: every game in 2v2, in place of Party)
-    const withoutSkinYet = ['trois-joueurs', 'double'];
+    // nor Double (Abel, 29/11: every game in 2v2, in place of Party), nor 1v3 (Abel, 8/12)
+    const withoutSkinYet = ['trois-joueurs', 'un-contre-trois', 'double'];
     for (const category of game.categories) {
       if (withoutSkinYet.includes(category.id)) {
         expect(category.skin, category.id).toBeNull();

@@ -43,7 +43,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 19,
+      "modes": 18,
       "also": []
     },
     {
@@ -63,7 +63,7 @@
       ],
       "description": "Modes close to Ranked Bedwars: Sky Rise, first rush, invis, clutch scenarios, attack and defense, Bed Break Simulator, private games. With the server or your friends. Ranked Bedwars is in Ranked.",
       "skin": "ranked",
-      "modes": 27,
+      "modes": 25,
       "also": []
     },
     {
@@ -85,9 +85,9 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Swap Bed fight, Bed fight Handicap, Eco Rounds, Rising Void, Emerald Rush+, Top BedFight, top bridge, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 46,
+      "modes": 34,
       "also": []
     },
     {
@@ -179,6 +179,42 @@
       ]
     },
     {
+      "id": "un-contre-trois",
+      "name": "1v3",
+      "colour": "#00AAAA",
+      "icon": "SKULL_ITEM:2",
+      "slogan": [
+        {
+          "text": "Four friends",
+          "colour": "#00AAAA"
+        },
+        {
+          "text": "? ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "One ",
+          "colour": "#00AAAA"
+        },
+        {
+          "text": "against ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "three",
+          "colour": "#00AAAA"
+        }
+      ],
+      "description": "Swap Bed fight 1v3: one alone against the three others in turn. Clutch Scenario, Invis Practice, Bed Break Simulator: one against three.",
+      "skin": null,
+      "modes": 4,
+      "also": [
+        "clutch-scenario-1v3",
+        "invis-practice-1v3",
+        "bed-break-simulator-1v3"
+      ]
+    },
+    {
       "id": "double",
       "name": "Double",
       "colour": "#5555FF",
@@ -199,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 18,
+      "modes": 13,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -210,14 +246,9 @@
         "first-rush-duo",
         "first-rush-full-duo",
         "attack-defense-2v2",
-        "handicap-bed-fight-2v2",
-        "eco-rounds-2v2",
         "rising-void-2v2",
         "emerald-rush-2v2",
-        "battle-rush-2v2",
-        "mlg-rush-2v2",
         "rbw-roles-2v2",
-        "bedwars-challenges-2v2",
         "rush-to-mid-2v2"
       ]
     },
@@ -296,26 +327,6 @@
       ]
     },
     {
-      "id": "handicap-bed-fight",
-      "name": "Bed fight Handicap",
-      "description": "Bed fight in rounds: each round won costs you a handicap. Win one with 3 handicaps to win.",
-      "modes": [
-        "handicap-bed-fight-1v1",
-        "handicap-bed-fight-2v2",
-        "handicap-draft-bed-fight-1v1"
-      ]
-    },
-    {
-      "id": "eco-rounds",
-      "name": "Eco Rounds",
-      "description": "Bed fight in rounds: buy before each one with your bank, keep what you did not use.",
-      "modes": [
-        "eco-rounds-1v1",
-        "eco-rounds-2v2",
-        "eco-fixed-budget-1v1"
-      ]
-    },
-    {
       "id": "rising-void",
       "name": "Rising Void",
       "description": "One life while the void rises: climb with your wool, the last one above it wins.",
@@ -336,39 +347,12 @@
       ]
     },
     {
-      "id": "battle-rush",
-      "name": "Battle Rush+",
-      "description": "Bridge across the void and step on their goal. Hits only push; the goal moves and your blocks go sooner each point.",
-      "modes": [
-        "battle-rush-1v1",
-        "battle-rush-2v2"
-      ]
-    },
-    {
-      "id": "mlg-rush",
-      "name": "MLG Rush+",
-      "description": "One narrow bridge, two beds: break theirs to score. Each point lowers the height limit and adds a layer to the bed of the side that scored.",
-      "modes": [
-        "mlg-rush-1v1",
-        "mlg-rush-2v2"
-      ]
-    },
-    {
       "id": "rbw-roles",
       "name": "RBW Roles",
       "description": "Bed fight in 2v2 or 4v4, each player in a role of Ranked Bedwars: bridger, rusher, defender or support.",
       "modes": [
         "rbw-roles-2v2",
         "rbw-roles-4v4"
-      ]
-    },
-    {
-      "id": "bedwars-challenges",
-      "name": "Bed Wars Challenges",
-      "description": "Ranked Bedwars with a challenge you choose: no armour, wool only, one life... Win with it kept for its title.",
-      "modes": [
-        "bedwars-challenges-1v1",
-        "bedwars-challenges-2v2"
       ]
     },
     {
@@ -518,7 +502,7 @@
     {
       "id": "timed-bridge",
       "name": "Timed bridge",
-      "description": "Bridge against the clock: the courses, to the top of the middle of Bed Fight or Archway, or to the bed of the next base on a Bed Wars map.",
+      "description": "Bridge against the clock: the courses, to the top of the middle of Bed Fight or Archway, or to the bed across the middle on a Bed Wars map.",
       "modes": [
         "bridge-chrono",
         "bridge-chrono-bed-fight",
@@ -907,7 +891,7 @@
       "name": "Swap Bed fight 1v3",
       "colour": "#55FF55",
       "icon": "WATCH",
-      "category": "duels",
+      "category": "un-contre-trois",
       "group": null,
       "format": "1v3",
       "ranked": false,
@@ -915,108 +899,6 @@
       "event": false,
       "sizeOf": null,
       "description": "One alone against three who take turns on the map: every 20 seconds the next one takes over where the other stood.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "handicap-bed-fight-1v1",
-      "name": "Bed fight Handicap 1v1",
-      "colour": "#55FF55",
-      "icon": "OBSIDIAN",
-      "category": "duels",
-      "group": "handicap-bed-fight",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Bed fight in rounds: each round you win, you take a handicap (no pickaxe, half the wool...). Win one with 3 handicaps.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "handicap-bed-fight-2v2",
-      "name": "Bed fight Handicap 2v2",
-      "colour": "#55FF55",
-      "icon": "OBSIDIAN",
-      "category": "duels",
-      "group": "handicap-bed-fight",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Bed fight Handicap, two against two: each round won costs your team a handicap.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "handicap-draft-bed-fight-1v1",
-      "name": "Bed fight Handicap Draft 1v1",
-      "colour": "#55FF55",
-      "icon": "OBSIDIAN",
-      "category": "duels",
-      "group": "handicap-bed-fight",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Bed fight Handicap, but the loser of each round chooses the handicap of the winner.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "eco-rounds-1v1",
-      "name": "Eco Rounds 1v1",
-      "colour": "#55FF55",
-      "icon": "GOLD_INGOT",
-      "category": "duels",
-      "group": "eco-rounds",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Bed fight in rounds: before each one, buy with your bank. Survive and keep what you did not use. First to 4 rounds.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "eco-rounds-2v2",
-      "name": "Eco Rounds 2v2",
-      "colour": "#55FF55",
-      "icon": "GOLD_INGOT",
-      "category": "duels",
-      "group": "eco-rounds",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Eco Rounds, two against two: buy for the rush or save for the next round.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "eco-fixed-budget-1v1",
-      "name": "Eco Rounds Fixed Budget 1v1",
-      "colour": "#55FF55",
-      "icon": "GOLD_INGOT",
-      "category": "duels",
-      "group": "eco-rounds",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Eco Rounds with the same budget for both at each round: only what you buy counts.",
       "plugins": [
         "bedwars"
       ]
@@ -1124,74 +1006,6 @@
       ]
     },
     {
-      "id": "battle-rush-1v1",
-      "name": "Battle Rush+ 1v1",
-      "colour": "#55FF55",
-      "icon": "QUARTZ_BLOCK",
-      "category": "duels",
-      "group": "battle-rush",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Bridge across, knock them off, step on their goal: a point. Hits only push. Your blocks go sooner each point. First to 5.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "battle-rush-2v2",
-      "name": "Battle Rush+ 2v2",
-      "colour": "#55FF55",
-      "icon": "QUARTZ_BLOCK",
-      "category": "duels",
-      "group": "battle-rush",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Battle Rush+, two against two: one rushes, one guards the goal.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "mlg-rush-1v1",
-      "name": "MLG Rush+ 1v1",
-      "colour": "#55FF55",
-      "icon": "SANDSTONE",
-      "category": "duels",
-      "group": "mlg-rush",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Break their bed: a point. A stone sword, 32 wool a point. The height limit drops; your bed gets a layer when you score. First to 5.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "mlg-rush-2v2",
-      "name": "MLG Rush+ 2v2",
-      "colour": "#55FF55",
-      "icon": "SANDSTONE",
-      "category": "duels",
-      "group": "mlg-rush",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "MLG Rush+, two against two: one rushes, one guards the bed.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
       "id": "rbw-roles-2v2",
       "name": "RBW Roles 2v2",
       "colour": "#55FF55",
@@ -1257,23 +1071,6 @@
       "description": "Rush to Mid, two against two: one holds, one stops them.",
       "plugins": [
         "bedwars"
-      ]
-    },
-    {
-      "id": "pillar-race-1v1",
-      "name": "Pillar Race 1v1",
-      "colour": "#55FF55",
-      "icon": "FEATHER",
-      "category": "duels",
-      "group": null,
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Pillar up side by side to the height limit, then bridge to the island: first on it scores. Hits only push. First to 5.",
-      "plugins": [
-        "practice"
       ]
     },
     {
@@ -1867,40 +1664,6 @@
       "event": false,
       "sizeOf": "ffa-archway",
       "description": "",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "bedwars-challenges-1v1",
-      "name": "Bed Wars Challenges 1v1",
-      "colour": "#FFAA00",
-      "icon": "FIREWORK",
-      "category": "ranked",
-      "group": "bedwars-challenges",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Ranked Bedwars, one against one, with a challenge: win with it kept for its title.",
-      "plugins": [
-        "bedwars"
-      ]
-    },
-    {
-      "id": "bedwars-challenges-2v2",
-      "name": "Bed Wars Challenges 2v2",
-      "colour": "#FFAA00",
-      "icon": "FIREWORK",
-      "category": "ranked",
-      "group": "bedwars-challenges",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Ranked Bedwars, two against two, each with a challenge of their own, or none.",
       "plugins": [
         "bedwars"
       ]
@@ -2546,7 +2309,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "On a Bed Wars map of four teams: bridge from your base to the next one and break its bed, as fast as you can. A record for each map.",
+      "description": "On a Bed Wars map of four teams: bridge from your base to the one across the middle and break its bed, as fast as you can.",
       "plugins": [
         "practice"
       ]
@@ -2634,23 +2397,6 @@
       "description": "Build your own bridge or clutch course, play the others' and vote: the most liked go into the rotation of the week.",
       "plugins": [
         "practice"
-      ]
-    },
-    {
-      "id": "rbw-scenarios",
-      "name": "RBW Scenarios",
-      "colour": "#55FF55",
-      "icon": "REDSTONE_BLOCK",
-      "category": "entrainement",
-      "group": null,
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "sizeOf": null,
-      "description": "Situations of a real Ranked Bed Wars game against RagoBot: stop a rush, beat a respawn, save your bed. A record each.",
-      "plugins": [
-        "bedwars"
       ]
     },
     {
