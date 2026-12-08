@@ -109,7 +109,7 @@
           "colour": "#FF5555"
         }
       ],
-      "description": "No queue, come and go when you like: the FFA, Low Mid FFA Artemis, Top Bridge FFA, Lobby Fight FFA, block placement arena and Arena Free. Someone to fight at once.",
+      "description": "No queue: jump in, fight, leave when you like. Top Bridge FFA, Bedwars FFA on Archway or Artemis, Lobby Fight FFA, and the Warm-up Arena, classic or with blocks.",
       "skin": "arena",
       "modes": 6,
       "also": []
@@ -1161,7 +1161,7 @@
     {
       "id": "top-bridge-ffa",
       "name": "Top Bridge FFA",
-      "colour": "#FF5555",
+      "colour": "#FFFF55",
       "icon": "LADDER",
       "category": "arenes",
       "group": null,
@@ -1170,14 +1170,14 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "The top bridge of Invasion, free for all: come and go when you like, diamond armour, and back on top at each death.",
+      "description": "Everyone on the top bridge of Invasion, in diamond armour: knock them off; back on top at each death.",
       "plugins": [
         "bedwars"
       ]
     },
     {
       "id": "ffa",
-      "name": "FFA Ranked Bedwars",
+      "name": "Bedwars FFA: Archway",
       "colour": "#FF5555",
       "icon": "DIAMOND_SWORD",
       "category": "arenes",
@@ -1187,15 +1187,15 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Free for all on Archway FFA, in diamond armour: spawn on the top bridge, the emeralds, the diamonds, a base or at random; come and go when you like. A kill heals you and gives your whole kit back.",
+      "description": "Everyone against everyone on Archway, in diamond armour, with fireballs, a pearl and wool. Spawn on the top bridge, the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back.",
       "plugins": [
         "bedwars"
       ]
     },
     {
       "id": "ffa-low-mid-artemis",
-      "name": "Low Mid FFA Artemis",
-      "colour": "#FF5555",
+      "name": "Bedwars FFA: Artemis",
+      "colour": "#FFAA00",
       "icon": "STONE_SWORD",
       "category": "arenes",
       "group": null,
@@ -1204,7 +1204,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Free for all on Low Mid FFA Artemis, in diamond armour: spawn on the emeralds, the diamonds, a base or at random; come and go when you like. A kill heals you and gives your whole kit back.",
+      "description": "The Bedwars FFA on Artemis, a low mid, no top bridge: spawn on the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back.",
       "plugins": [
         "bedwars"
       ]
@@ -1212,7 +1212,7 @@
     {
       "id": "lobby-fight-ffa",
       "name": "Lobby Fight FFA",
-      "colour": "#FF5555",
+      "colour": "#FF55FF",
       "icon": "ENDER_PEARL",
       "category": "arenes",
       "group": null,
@@ -1221,16 +1221,16 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "The FFA in the waiting lobby of Archway FFA, a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears: come and go when you like, fall out of it and you die.",
+      "description": "Fight in the waiting lobby of Archway: a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears. Fall out of it and you die.",
       "plugins": [
         "bedwars"
       ]
     },
     {
       "id": "free-ffa",
-      "name": "Arena Free",
-      "colour": "#FF5555",
-      "icon": "EMERALD",
+      "name": "Warm-up Arena: Classic",
+      "colour": "#55FF55",
+      "icon": "IRON_SWORD",
       "category": "arenes",
       "group": null,
       "format": "FFA",
@@ -1238,7 +1238,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Free for all in the arena, a sword only and Resistance: nobody dies, it is a practice. The slime of the black pit throws you out.",
+      "description": "Warm up with everyone, a sword only: the hits never kill, only the void sends you back. The same arena with blocks: Warm-up Arena: Blocks.",
       "plugins": [
         "practice"
       ]
@@ -1381,8 +1381,8 @@
     },
     {
       "id": "block-fight-arena",
-      "name": "Block placement arena",
-      "colour": "#FF5555",
+      "name": "Warm-up Arena: Blocks",
+      "colour": "#55FFFF",
       "icon": "WOOL:4",
       "category": "arenes",
       "group": null,
@@ -1391,7 +1391,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Block placement in an arena, with everyone: wool and shears, no damage, knock them off. The blocks break after 15 seconds.",
+      "description": "The Warm-up Arena with blocks: wool and shears, the hits only push: knock them off into the void. Your blocks break after 15 seconds.",
       "plugins": [
         "practice"
       ]

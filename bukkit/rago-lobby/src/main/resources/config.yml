@@ -127,13 +127,17 @@ categories:
     icone: "WOOL:14"
     slogan: "&cJump in &7and &cfight now"
     description:
-      - "No queue, come and go when you"
-      - "like: the FFA, Low Mid FFA"
-      - "Artemis, Top Bridge FFA, Lobby"
-      - "Fight FFA, block placement arena"
-      - "and Arena Free. Someone to fight"
-      - "at once."
-    ordre: [top-bridge-ffa, ffa, block-fight-arena, lobby-fight-ffa, free-ffa, ffa-low-mid-artemis]
+      - "No queue: jump in, fight, leave"
+      - "when you like. Top Bridge FFA,"
+      - "Bedwars FFA on Archway or"
+      - "Artemis, Lobby Fight FFA, and"
+      - "the Warm-up Arena, classic or"
+      - "with blocks."
+    # Abel, 8/12 (« arrange toi pour que le PNK Arena soit plus clair, de meilleur nom qui attire les joueur et plus
+    # clair, de meilleur couleur des mod »): a colour for each mode, the two maps of the Bedwars FFA side by side, then
+    # the Warm-up Arena classic and with blocks side by side (« Arena Free et Arena Blockplacement c'est la meme arena
+    # mais classique sans block et avec block »): names, colours and order are choices of Claude, to confirm
+    ordre: [top-bridge-ffa, ffa, ffa-low-mid-artemis, lobby-fight-ffa, free-ffa, block-fight-arena]
   # FUN PRACTICE (plan 6.1): the fun modes, one after the other
   fun:
     nom: "&d&lFun Practice"
@@ -2363,7 +2367,7 @@ modes:
       - "plays with each, 3 rounds to"
       - "100: the most rounds won win."
   top-bridge-ffa:
-    nom: "&cTop Bridge FFA"
+    nom: "&eTop Bridge FFA"
     categorie: arenes
     icone: LADDER
     equipes: 1
@@ -2372,12 +2376,13 @@ modes:
     # the fight kit: diamond leggings and boots, a red leather helmet and chestplate, Protection IV
     kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
     description:
-      - "The top bridge of Invasion, free"
-      - "for all: come and go when you"
-      - "like, diamond armour, and back"
-      - "on top at each death."
+      - "Everyone on the top bridge of"
+      - "Invasion, in diamond armour:"
+      - "knock them off; back on top at"
+      - "each death."
   ffa:
-    nom: "&cFFA Ranked Bedwars"
+    # its name: the FFA with a Bed Wars kit, and its map (Abel, 8/12: names that are clearer); before: FFA Ranked Bedwars
+    nom: "&cBedwars FFA: Archway"
     categorie: arenes
     # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
     icone: DIAMOND_SWORD
@@ -2389,20 +2394,21 @@ modes:
     # IV; the spawns: the top bridge, the emeralds, the diamonds, the bases (Abel, 29/11)
     kit: [STONE_SWORD, "GOLDEN_APPLE 64", "FIREBALL 3", ENDER_PEARL, "WOOL 64", "WOOL 64", SHEARS]
     description:
-      - "Free for all on Archway FFA,"
-      - "in diamond armour: spawn on"
-      - "the top bridge, the emeralds,"
-      - "the diamonds, a base or at"
-      - "random; come and go when you"
-      - "like. A kill heals you and"
-      - "gives your whole kit back."
+      - "Everyone against everyone on"
+      - "Archway, in diamond armour,"
+      - "with fireballs, a pearl and"
+      - "wool. Spawn on the top bridge,"
+      - "the emeralds, the diamonds, a"
+      - "base or at random. A kill heals"
+      - "you and gives your kit back."
   # Low Mid FFA Artemis (the owner's ask of 29/11: « le meme mod que FFA Archway mais sur une
   # differente map et sans top bridge »): the FFA above, its kit as each player arranged it
   # (kit-de: ffa), its armour, damage and rules, on Low Mid FFA Artemis (the owner's Artemis with
   # bridges of wool between its islands): spawn on the emeralds, the diamonds, a base or at
   # random (Abel, 29/11), no top bridge
   ffa-low-mid-artemis:
-    nom: "&cLow Mid FFA Artemis"
+    # before 8/12: Low Mid FFA Artemis
+    nom: "&6Bedwars FFA: Artemis"
     categorie: arenes
     icone: STONE_SWORD
     equipes: 1
@@ -2410,15 +2416,14 @@ modes:
     classe: false
     kit-de: ffa
     description:
-      - "Free for all on Low Mid FFA"
-      - "Artemis, in diamond armour:"
-      - "spawn on the emeralds, the"
-      - "diamonds, a base or at random;"
-      - "come and go when you like. A"
-      - "kill heals you and gives your"
-      - "whole kit back."
+      - "The Bedwars FFA on Artemis, a"
+      - "low mid, no top bridge: spawn"
+      - "on the emeralds, the diamonds,"
+      - "a base or at random. A kill"
+      - "heals you and gives your kit"
+      - "back."
   lobby-fight-ffa:
-    nom: "&cLobby Fight FFA"
+    nom: "&dLobby Fight FFA"
     categorie: arenes
     icone: ENDER_PEARL
     equipes: 1
@@ -2431,27 +2436,28 @@ modes:
     # were), with Haste, and the red leather of the FFA
     kit: [STONE_SWORD, "GOLDEN_APPLE 5", "FIREBALL 3", "ENDER_STONE 12", WOOD_PICKAXE, ENDER_PEARL, "WOOL 64", "WOOL 64", SHEARS]
     description:
-      - "The FFA in the waiting lobby of"
-      - "Archway FFA, a sword, 5 golden"
+      - "Fight in the waiting lobby of"
+      - "Archway: a sword, 5 golden"
       - "apples (back to 5 at each kill),"
       - "3 fireballs, blocks, a pickaxe,"
-      - "a pearl and shears: come and go"
-      - "when you like, fall out of it"
-      - "and you die."
+      - "a pearl and shears. Fall out of"
+      - "it and you die."
+  # the Warm-up Arena, classic (Abel, 8/12: « Arena Free et Arena Blockplacement c'est la meme arena mais classique sans
+  # block et avec block »); before 8/12: Arena Free
   free-ffa:
-    nom: "&cArena Free"
+    nom: "&aWarm-up Arena: Classic"
     categorie: arenes
-    icone: EMERALD
+    icone: IRON_SWORD
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     kit: [IRON_SWORD]
     description:
-      - "Free for all in the arena,"
-      - "a sword only and Resistance:"
-      - "nobody dies, it is a practice."
-      - "The slime of the black pit"
-      - "throws you out."
+      - "Warm up with everyone, a sword"
+      - "only: the hits never kill, only"
+      - "the void sends you back. The"
+      - "same arena with blocks: Warm-up"
+      - "Arena: Blocks."
   # the kit of the invis practice, that its four sizes below play (kit-de: invis-practice): not
   # in the selector (cache: true), its games are the sizes'; in the kit editor, arranged once
   invis-practice:
@@ -2624,18 +2630,20 @@ modes:
       - "A wall of wool between you:"
       - "open, hit, close before they hit"
       - "you back. First to 5."
+  # the Warm-up Arena with blocks (Abel, 8/12); before 8/12: Block placement arena
   block-fight-arena:
-    nom: "&cBlock placement arena"
+    nom: "&bWarm-up Arena: Blocks"
     categorie: arenes
     icone: "WOOL:4"
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "Block placement in an arena,"
-      - "with everyone: wool and shears,"
-      - "no damage, knock them off. The"
-      - "blocks break after 15 seconds."
+      - "The Warm-up Arena with blocks:"
+      - "wool and shears, the hits only"
+      - "push: knock them off into the"
+      - "void. Your blocks break after"
+      - "15 seconds."
   clutch-scenario-1v1:
     nom: "&6Clutch scenario 1v1"
     categorie: ranked

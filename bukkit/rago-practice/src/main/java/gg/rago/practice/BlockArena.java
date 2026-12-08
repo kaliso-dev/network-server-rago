@@ -102,10 +102,15 @@ final class BlockArena extends PracticeGame {
         this.pads = arena.map() != null ? arena.map().copy.find(SLIME_ID) : new ArrayList<>();
     }
 
-    /** The name of the arena in its messages and sidebar. */
+    /** The name of the arena in its messages and sidebar: the same arena, classic or with blocks (Abel, 8/12). */
     private String title() {
-        return free ? "Arena Free" : "Block placement arena";
+        return free ? FREE_TITLE : BLOCKS_TITLE;
     }
+
+    /** Arena Free before 8/12. */
+    static final String FREE_TITLE = "Warm-up Arena: Classic";
+    /** Block placement arena before 8/12. */
+    static final String BLOCKS_TITLE = "Warm-up Arena: Blocks";
 
     /** The kit of Arena Free: a sword, nothing else. */
     static ItemStack[] freeKit() {
@@ -414,11 +419,12 @@ final class BlockArena extends PracticeGame {
     @Override
     void intro(Player player) {
         if (free) {
-            player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + "Arena Free" + ChatColor.GRAY
-                    + " - everyone in one arena, a sword only and Resistance: nobody dies, it is a practice. The"
-                    + " slime in the black pit throws you out of it, /center takes you back to the middle.");
+            player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + FREE_TITLE + ChatColor.GRAY
+                    + " - everyone in one arena, a sword only and Resistance: nobody dies, it is a warm-up. The"
+                    + " slime in the black pit throws you out of it, /center takes you back to the middle. The same"
+                    + " arena with blocks: " + BLOCKS_TITLE + ".");
         } else {
-            player.sendMessage(ChatColor.AQUA + "" + ChatColor.BOLD + "Block placement arena" + ChatColor.GRAY
+            player.sendMessage(ChatColor.AQUA + "" + ChatColor.BOLD + BLOCKS_TITLE + ChatColor.GRAY
                     + " - everyone in one arena, Resistance: the hits only push, knock them off into the void. Build,"
                     + " clutch; your blocks go away after 15 seconds.");
         }

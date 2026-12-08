@@ -17,7 +17,7 @@ commands:
     description: Take the Speed II of the boxing off, or get it back.
     usage: /speed
   center:
-    description: "Back to the centre of Arena Free (not within 5 seconds of a hit)."
+    description: "Back to the centre of the Warm-up Arena: Classic (not within 5 seconds of a hit)."
     usage: /center
     aliases: [centre, middle]
   records:
