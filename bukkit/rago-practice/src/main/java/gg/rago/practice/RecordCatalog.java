@@ -104,12 +104,12 @@ final class RecordCatalog {
         // the timed bridge on a real map (Abel, 4/12): up to the build limit and over the middle
         all.add(entry("bridge-chrono-bed-fight", "Timed bridge: Bed Fight", Material.BED, MapBridgeTraining.VARIANTS));
         all.add(entry("bridge-chrono-rbw", "Timed bridge: RBW", Material.ENDER_STONE, MapBridgeTraining.VARIANTS));
-        // Bed Rush (Abel, 6/12): the bed of the next base broken, a board for each map, three rows of six
+        // Bed Rush (Abel, 6/12): the bed of the base across broken (Abel, 8/12), a board for each map, in one row
         List<Board> rushes = new ArrayList<>();
         for (String map : BedRush.MAPS) {
             rushes.add(new Board(BedRush.MODE_ID, BedRush.TITLE, BedRush.variantOf(map), "", map, false));
         }
-        all.add(new Entry(BedRush.MODE_ID, BedRush.TITLE, Material.WOOL, rushes, rushes.get(0), new int[] {6, 6, 6}));
+        all.add(new Entry(BedRush.MODE_ID, BedRush.TITLE, Material.WOOL, rushes, rushes.get(0)));
         all.add(entry("combo-bot", "Combo bot", Material.SKULL_ITEM, ComboBot.variants()));
         all.add(entry("kb-displace-bot", "KB displace against a bot", Material.STICK, KbDisplaceBot.STILL));
         String edit = "Block edit";

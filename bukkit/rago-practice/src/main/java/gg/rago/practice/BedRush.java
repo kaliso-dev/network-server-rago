@@ -20,11 +20,12 @@ import org.bukkit.inventory.ItemStack;
 /**
  * Bed Rush, the timed bridge on the Bed Wars maps of four teams (Abel, 6/12: « Nouveau Mod dans
  * bridge Training : Sur des maps bedwars 4s, cassé le lit adverse le plus rapidement en
- * bridgant »): from the spawn of the red base, bridge to the blue base, the next one, and break its
- * bed, as fast as possible, as in a real game. Each player plays alone on a copy of the map of his
- * own, copied into the zones of the mode from the start of the server. He chooses the map in the
- * menu of the maps of the mode (in the lobby, or with the map of his hotbar), and each map has its
- * own board of records: the variant of a game is its map. No block goes above the build limit of the
+ * bridgant »): from the spawn of the red base, bridge to the base across the map (Abel, 8/12:
+ * « Doit casser le lit de la team opposé en face »), through the middle, and break its bed, as fast
+ * as possible, as in a real game. Each player plays alone on a copy of the map of his own, copied
+ * into the zones of the mode from the start of the server. With several maps, he chooses the map in
+ * the menu of the maps of the mode (in the lobby, or with the map of his hotbar), and each map has
+ * its own board of records: the variant of a game is its map. No block goes above the build limit of the
  * map (its bedwars.yml). The time runs from the first step (or the first block) to the bed broken.
  */
 final class BedRush extends Training {
@@ -32,12 +33,11 @@ final class BedRush extends Training {
     static final String MODE_ID = "bridge-chrono-bed-rush";
     static final String TITLE = "Timed bridge: Bed Rush";
     /**
-     * The maps of the mode, a board of records each, in the order of /records: the Bed Wars maps of
-     * four teams of the server (not ArchwayFFA, the free for all, nor Rising Void, a mode of its own).
+     * The maps of the mode, a board of records each, in the order of /records (Abel, 8/12: « Uniquement
+     * la map DreamGroove et aquarium »; DreamGroove once the server has it). The records of the 17
+     * other maps of 6/12 stay in the records file, out of /records.
      */
-    static final String[] MAPS = {"Aquarium", "Archway", "Artemis", "Boletum", "Carapace", "Catalyst", "Chained",
-        "Eastwood", "Extinction", "Invasion", "Katsu", "Obelisk", "Paladin", "Planet98", "Rise", "Stonekeep", "Swashbuckle",
-        "Treenan"};
+    static final String[] MAPS = {"Aquarium"};
     /** Ticks from the bed broken back to the spawn. */
     static final long AFTER_FINISH = 40L;
     /** The zones of the players are this far apart, as those of the timed bridge on a map: no one sees another copy. */
@@ -69,7 +69,7 @@ final class BedRush extends Training {
         }
         int[] bed = RagoPractice.numbers(entry.get("lit-cible"), 3);
         if (bed == null) {
-            return "lit-cible: x, y, z of a block of the bed to break (the bed of the blue team in the bedwars.yml)";
+            return "lit-cible: x, y, z of a block of the bed to break (the bed of the team across in the bedwars.yml)";
         }
         int[] zone = RagoPractice.numbers(entry.get("zone"), 6);
         for (int i = 0; i < 3; i++) {
@@ -127,15 +127,22 @@ final class BedRush extends Training {
 
     @Override
     String describe() {
-        return "from the red base, bridge to the blue base, the next one, and break its bed, as fast as you can, as in a real"
+        return "from the red base, bridge to the base across the map and break its bed, as fast as you can, as in a real"
                 + " game. The time runs from your first step.";
     }
 
     @Override
     void intro(Player player) {
         super.intro(player);
-        player.sendMessage(ChatColor.GRAY + "The " + ChatColor.AQUA + "map" + ChatColor.GRAY + " of your hotbar takes you to another"
-                + " map: each one has its own record.");
+        if (severalMaps()) {
+            player.sendMessage(ChatColor.GRAY + "The " + ChatColor.AQUA + "map" + ChatColor.GRAY + " of your hotbar takes you to"
+                    + " another map: each one has its own record.");
+        }
+    }
+
+    /** More than one map to choose from: the map of the hotbar, and its line in the intro. */
+    private boolean severalMaps() {
+        return courses != null && courses.size() > 1;
     }
 
     /** The zone holds the map already: nothing to build. */
@@ -155,12 +162,14 @@ final class BedRush extends Training {
         return arena.floorY() + (course == null ? -8 : course.area.fall);
     }
 
-    /** Red wool, the wool of the red base, as in a game; the map to choose another one. */
+    /** Red wool, the wool of the red base, as in a game; with several maps, the map to choose another one. */
     @Override
     ItemStack[] kit() {
         ItemStack[] kit = new ItemStack[MAP_SLOT + 1];
         kit[0] = stack(Material.WOOL, 14);
-        kit[MAP_SLOT] = named(Material.EMPTY_MAP, 1, 0, MAP_ITEM, ChatColor.GRAY + "Another map: each one has its own record.");
+        if (severalMaps()) {
+            kit[MAP_SLOT] = named(Material.EMPTY_MAP, 1, 0, MAP_ITEM, ChatColor.GRAY + "Another map: each one has its own record.");
+        }
         return kit;
     }
 

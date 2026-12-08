@@ -1,6 +1,7 @@
 package gg.rago.practice;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -16,7 +17,7 @@ import java.util.Map;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
-/** Bed Rush (Abel, 6/12): the bed of the next base broken as fast as possible, on the Bed Wars maps of four teams. */
+/** Bed Rush (Abel, 6/12 and 8/12): the bed of the base across broken as fast as possible, on Bed Wars maps of four teams. */
 class BedRushTest {
 
     private static List<Map<?, ?>> bundledMaps() {
@@ -50,21 +51,21 @@ class BedRushTest {
             double length = Math.sqrt(dx * dx + dz * dz);
             double cos = (-Math.sin(yaw) * dx + Math.cos(yaw) * dz) / length;
             assertTrue(cos > Math.cos(Math.toRadians(2)), name + ": the start looks at the bed (" + cos + ")");
-            assertTrue(length > 40, name + ": the next base is across the void (" + length + ")");
+            assertTrue(length > 80, name + ": the base across the map, over the middle (" + length + ")");
         }
         assertEquals(Arrays.asList(BedRush.MAPS), names, "a board of records for each map of the config, in its order");
     }
 
     @Test
-    void aquariumFromTheRedBaseToTheBlueBed() {
+    void aquariumFromTheRedBaseToTheGreenBedAcross() {
         Map<?, ?> aquarium = bundledMaps().get(0);
         BedRush.Course course = BedRush.courseOf(aquarium, 6, 120_000L);
         assertEquals("Aquarium", course.area.map);
         assertEquals(111, course.area.limit + course.area.originY, "the build limit of its bedwars.yml");
         assertEquals(87 - 6, course.area.fall + course.area.originY, "six blocks under the floor of the bases");
-        assertEquals(49, course.bedX, "the bed of the blue team");
+        assertEquals(0, course.bedX, "the bed of the green team, across the map from the red one (Abel, 8/12)");
         assertEquals(87 - 86, course.bedY);
-        assertEquals(0, course.bedZ);
+        assertEquals(49, course.bedZ);
         assertEquals(120_000L, course.area.limitMs);
     }
 
@@ -85,17 +86,16 @@ class BedRushTest {
 
     @Test
     void aBoardIsAMap() {
-        RecordCatalog.Board planet = null;
-        for (RecordCatalog.Board board : RecordCatalog.of(BedRush.MODE_ID).boards) {
-            if (board.id.equals("bridge-chrono-bed-rush.planet98")) {
-                planet = board;
-            }
-        }
-        assertNotNull(planet);
-        assertEquals("Planet98", BedRush.mapOf(planet), "/records asks the lobby for that map");
+        List<RecordCatalog.Board> boards = RecordCatalog.of(BedRush.MODE_ID).boards;
+        assertEquals(1, boards.size(), "Aquarium only until the server has DreamGroove (Abel, 8/12)");
+        RecordCatalog.Board aquarium = boards.get(0);
+        assertEquals("bridge-chrono-bed-rush.aquarium", aquarium.id, "the board of 6/12: its records stay");
+        assertEquals("Aquarium", BedRush.mapOf(aquarium), "/records asks the lobby for that map");
         assertNull(BedRush.mapOf(RecordCatalog.of("bridge-chrono-rbw").boards.get(0)), "a board of another mode: no map");
         assertEquals("planet98", BedRush.variantOf("Planet98").id);
         assertEquals("Planet98", BedRush.variantOf("Planet98").label, "the sidebar shows the map");
+        assertTrue(RecordCatalog.isRecord("bridge-chrono-bed-rush.aquarium"));
+        assertFalse(RecordCatalog.isRecord("bridge-chrono-bed-rush.planet98"), "the maps of 6/12 left /records");
     }
 
     @Test

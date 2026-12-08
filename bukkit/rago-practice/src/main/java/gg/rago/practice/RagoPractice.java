@@ -1377,6 +1377,10 @@ public final class RagoPractice extends JavaPlugin {
      * modes keep their zones.
      */
     private void registerBedRush(FileConfiguration config) {
+        // the row of the Bed Rush of 6/12 (a copy of each of its 18 maps, built in the world of the arenas on 7/12) stays
+        // reserved: a copy holds no air, so a zone given another map would keep blocks of the old one. The Bed Rush of 8/12
+        // (Abel: « Uniquement la map DreamGroove et aquarium ») takes the next row, new ground.
+        hosted.add("(bed-rush-of-6-12)");
         String modeId = BedRush.MODE_ID;
         int below = Math.max(2, Math.min(40, config.getInt(modeId + ".chute", 6)));
         long limitMs = 1000L * Math.max(10, Math.min(600, config.getInt(modeId + ".limite-secondes", 120)));

@@ -141,7 +141,8 @@ class StatsMenuTest {
         for (ModeCategory category : settings.categories()) {
             categories.add(category.id());
         }
-        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "fun", "trois-joueurs", "double", "classe"),
+        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "fun", "trois-joueurs", "un-contre-trois",
+                "double", "classe"),
                 categories);
         assertTrue(StatsMenu.modesOf(settings.modes(), "trois-joueurs", categories).isEmpty(),
                 "3 Players shows modes of the Duels and the RBW modes (aussi:), none of its own");
@@ -149,9 +150,12 @@ class StatsMenuTest {
         for (ModeCategory category : StatsMenu.withModes(settings.categories(), settings.modes())) {
             buttons.add(category.id());
         }
-        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "classe"), buttons,
+        assertEquals(Arrays.asList("entrainement", "ranked", "duels", "arenes", "un-contre-trois", "classe"), buttons,
                 "no button for 3 Players nor Double: the stats of their modes are in their categories; Ranked (plan 3.7)"
-                + " holds the ranked modes; none for FUN PRACTICE, out of the stats (Abel, 29/11)");
+                + " holds the ranked modes; none for FUN PRACTICE, out of the stats (Abel, 29/11); 1v3 holds Swap Bed fight"
+                + " 1v3, its own (Abel, 8/12)");
+        assertEquals(Arrays.asList("swap-bed-fight-1v3"), ids(StatsMenu.modesOf(settings.modes(), "un-contre-trois", categories)),
+                "the 1v3 of the RBW modes in their category (aussi:)");
         assertTrue(StatsMenu.modesOf(settings.modes(), "double", categories).isEmpty(), "Double has no modes of its own");
         assertTrue(StatsMenu.modesOf(settings.modes(), StatsMenu.OTHER, categories).stream()
                 .noneMatch(display -> "fun".equals(display.category())), "nor are its modes in Other modes");

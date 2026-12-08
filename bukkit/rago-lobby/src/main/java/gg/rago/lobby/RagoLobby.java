@@ -358,7 +358,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         profileMenu.setTitles(titlesMenu);
         challengesMenu = new ChallengesMenu(profiles);
         challengesMenu.setBack((p, right) -> titlesMenu.open(p));
-        challengesMenu.setPlay((p, right) -> openModesOf(p, ChallengesMenu.MODE));
+        // Bed Wars Challenges out of the menus (Abel, 8/12: « Ranked Bedwars Challenge : Enlever »): its titles stay, no Play
+        ModeDisplay challenges = settings.display(ChallengesMenu.MODE);
+        if (challenges != null && !challenges.hidden()) {
+            challengesMenu.setPlay((p, right) -> openModesOf(p, ChallengesMenu.MODE));
+        }
         titlesMenu.setChallenges(challengesMenu);
         achievements = new PlayerAchievements(stats, id -> {
             GameMode mode = settings.catalog().get(id);

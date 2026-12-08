@@ -1,5 +1,6 @@
 package gg.rago.lobby;
 
+import gg.rago.game.GameMode;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -131,8 +132,9 @@ final class KitEditor implements Listener {
 
     /**
      * Of these modes, those that give a kit, in their order; a mode hidden from the selector only
-     * when another mode plays its kit (kit-de:), as the Invis practice: a hidden mode that nobody
-     * plays has no kit to arrange (the Bridge fight 2v2, out of the Duels: the owner, 29/11).
+     * when another mode in the selector plays its kit (kit-de:), as the Invis practice: a hidden mode
+     * that nobody plays has no kit to arrange (the Bridge fight 2v2, out of the Duels: the owner, 29/11),
+     * nor one only hidden modes play (Battle Rush+ and MLG Rush+, out of the menus: Abel, 8/12).
      */
     static List<ModeDisplay> withKits(List<ModeDisplay> all) {
         List<ModeDisplay> modes = new ArrayList<>();
@@ -146,7 +148,7 @@ final class KitEditor implements Listener {
 
     private static boolean playedByAnother(String modeId, List<ModeDisplay> all) {
         for (ModeDisplay display : all) {
-            if (modeId.equals(display.kitFrom())) {
+            if (modeId.equals(display.kitFrom()) && !display.hidden()) {
                 return true;
             }
         }
@@ -217,9 +219,23 @@ final class KitEditor implements Listener {
 
     /** The names of the other modes that play this mode's kit (kit-de:), colours removed. */
     List<String> playedBy(String modeId) {
+        return playedBy(modeId, settings.modes(), settings.privateRoutes());
+    }
+
+    /**
+     * The names of the modes that play this kit (kit-de:), colours removed: those of the selector and
+     * the games of the private games (FFA Archway), not the modes out of the menus (Abel, 8/12).
+     */
+    static List<String> playedBy(String modeId, List<ModeDisplay> modes, Map<String, List<GameMode>> privateRoutes) {
+        java.util.Set<String> privateGames = new java.util.HashSet<>();
+        for (List<GameMode> games : privateRoutes.values()) {
+            for (GameMode game : games) {
+                privateGames.add(game.id());
+            }
+        }
         List<String> names = new ArrayList<>();
-        for (ModeDisplay display : settings.modes()) {
-            if (modeId.equals(display.kitFrom())) {
+        for (ModeDisplay display : modes) {
+            if (modeId.equals(display.kitFrom()) && (!display.hidden() || privateGames.contains(display.mode().id()))) {
                 names.add(ChatColor.stripColor(display.mode().name()));
             }
         }
