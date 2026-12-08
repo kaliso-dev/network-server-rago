@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-12-06
+maj: 2026-12-08
 ---
 # Décisions
 
@@ -90,8 +90,11 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 05/12 | « Pour le /l en duel c'est abandon instant meme en double. Mais dans les partie bedwars le joueur peu rejoin. » : `/rejoin` dans les parties classiques de Bed Wars, abandon immédiat dans les duels même en 2v2 (PR #101) | [[Bed Wars]], [[Duels]] |
 | 06/12 | Après avoir essayé Course Maker (« Bonne idée, un peu comme housing ») : « Il y a juste un bug avec les block d'emrald qui deplace le spawn. et sinon deplace le mod en bas a droite, car c'est pas un mod practice mais un mod a par » ; « Fireball lab : enleve le mod » ; « Tout les mods avec Rago Bot met les a la fin car c'est les moins bien car rago bot est pas encore assez intéliggent » (PR #113) | [[Boussole et menus]], [[Entraînements]], [[RagoBot]] |
 | 06/12 | « Nouveau Mod dans bridge Training : Sur des maps bedwars 4s, cassé le lit adverse le plus rapidement en bridgant. » (avec la capture d'un « BedWars Training » : un Top 10 par map, Best Time, Your Time, Blocks) : Bed Rush, un entraînement du groupe Timed bridge sur les 18 maps Bed Wars à 4 équipes du serveur, de la base rouge au lit de la base bleue, un record par map (PR #114) | [[Entraînements]], [[Records des entraînements]] |
+| 08/12 | « Swap Bedfight 1v3 : Décaler dans la catégorie 1v3 » : une catégorie 1v3 (`un-contre-trois`) dans la boussole, après 3 Players, sans PNJ ; Swap Bed fight 1v3 y va, hors des Duels (PR #115 ; nom, icône, slogan et les 1v3 des modes RBW qu'elle montre : choix de Claude) | [[Boussole et menus]], [[Duels]] |
+| 08/12 | « Timed Bridhe Bed Rush : Uniquement la map DreamGroove et aquarium. Diut casser le lit de la team opposé en face » : Bed Rush de la base rouge au lit de la base verte, en face, par le milieu ; Aquarium seulement tant que le serveur n'a pas DreamGroove ; les records des 17 autres maps gardés, hors de `/records` (PR #115) | [[Entraînements]], [[Records des entraînements]] |
 
 ## Abandonné
+- 08/12 : sept modes retirés des menus (PR #115), Abel : « BedFight Handicap : Enlever », « Eco Round : Enlever », « Battle Rush : Enlever », « MLG rush : enlever », « Pillar Race : Enlever », « Ranked Bedwars Challenge : Enlever », « RBW Scenario : Enlever pour le moment » : Bed fight Handicap (1v1, 2v2, Draft 1v1), Eco Rounds (1v1, 2v2, Fixed Budget 1v1), Battle Rush+ (1v1, 2v2), MLG Rush+ (1v1, 2v2), Pillar Race 1v1, Bed Wars Challenges (1v1, 2v2) et RBW Scenarios ; `cache: true`, code, records et stats gardés (les titres de Bed Wars Challenges restent dans `/titles`, sans bouton Play).
 - 04/12 : Rush Defense (`rush-defense-solo`, PR #91) hors des menus pour l'instant, Abel : « Deja supprime le mod Rush Defense pour l'instant » (`cache: true`, code gardé ; PR #100).
 - 04/12 : le texte blanc après « RAGO » et le titre tout rouge (palette du 22/11, « rouge, blanc, gris ») : Abel : « les couleur sont moche c'est du rouge et du blanc » ; remplacé par la palette du 4/12 (PR #99).
 - 03/12 : deux Ranked Bedwars 1v1, le 1v1 Classique (`ranked-classic-1v1`, dans l'ELO des 2v2/3v3/4v4) et le 1v1 RBW (`ranked-1v1`, son propre ELO, forge lente) (PR #98, 3ac7b1c, installé 07:03) : le 1v1 RBW retiré le jour même, Abel : « Supprime le RBW 1v1, supprime la stats et le mods, il ne sert a rien il y a deja 2 RBW 1v1 ? » ; il reste un Ranked Bedwars 1v1 (`ranked-1v1`) dans l'ELO RBW.

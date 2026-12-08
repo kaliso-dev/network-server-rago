@@ -1,7 +1,7 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-12-06
+maj: 2026-12-08
 ---
 # Pull requests
 
@@ -48,6 +48,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #111 | Add Course Maker: players build bridge and clutch courses, vote, weekly rotation | `claude/course-maker` | pile du 1/12 au 6/12, base `claude/pillar-race` ; ouverte le 6/12 |
 | #112 | Add RBW Scenarios: situations of a real game against RagoBot, a record each | `claude/rbw-scenarios` | pile du 1/12 au 6/12, base `claude/course-maker` ; ouverte le 6/12 |
 | #113 | Abel's feedback of 6/12: one start in Course Maker, its own corner, no Fireball Lab, RagoBot last | `claude/abel-feedback-6-12` | pile du 1/12 au 6/12, base `claude/rbw-scenarios` ; ouverte le 6/12 |
+| #115 | Abel's feedback of 8/12: modes out of the menus, a 1v3 category, Bed Rush across | `claude/abel-feedback-8-12` | pile du 1/12 au 8/12, base `claude/bed-rush` ; ouverte le 8/12 |
 | #114 | Bed Rush: break the bed of the next base against the clock, on the Bed Wars maps of four teams | `claude/bed-rush` | pile du 1/12 au 6/12, base `claude/abel-feedback-6-12` ; ouverte le 6/12 |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
