@@ -65,7 +65,7 @@ test.describe('the page of each of the six', () => {
     await expect(facts).toContainText(`${game.blockPlacement.voidBonus} points to the other side`);
     await expect(facts).toContainText(`${game.pointsToWin['block-fight']} points`);
     const compass = page.locator('section[aria-labelledby="in-game"]');
-    await expect(compass.getByRole('heading', { level: 3 })).toHaveText(['Block placement 1v1', 'Block placement 2v2', 'Block placement arena']);
+    await expect(compass.getByRole('heading', { level: 3 })).toHaveText(['Block placement 1v1', 'Block placement 2v2', 'Warm-up Arena: Blocks']);
   });
 
   test('the page of the block clutch gives the settings of the hit', async ({ page }) => {
