@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-08
+maj: 2026-12-09
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -10,7 +10,7 @@ Tous les modes du jeu au 28/11/2026, lus dans la section `modes:` du `config.yml
 
 **Depuis le 28/11** (ces tableaux ne sont pas encore repris) : au 29/11, commit `c89a450`, le `config.yml` du lobby a **105 modes** (test `LobbySettingsTest`). Les modes à 3 joueurs ajoutés le 29/11 sont décrits dans [[Red Rover et 3 Players]] : `top-bed-fight-1v2` et `red-rover-top-bed-fight` (PR #72), `block-fight-1v2`, `block-fight-rotation-2v2` et `top-bridge-rotation-2v2` (PR #73), **`chase-1v2`** (Chase, PR #74, dans les Bedwars Modes et dans 3 Players), **`juggernaut`** (Juggernaut, PR #75, dans le groupe Block Placement des Duels et dans 3 Players).
 
-**Catégories** (`categories:`) : Practice (`entrainement`, bleu clair), Bedwars Modes (`ranked`, or ; s'appelait « RBW Modes » jusqu'au 23/11), Duels (`duels`, vert), Arenas (`arenes`, rouge), Fun Practice (`fun`, rose), 3 Players (`trois-joueurs`, jaune, qui reprend des modes d'autres catégories par `aussi:`), 1v3 (`un-contre-trois`, cyan foncé, depuis le 8/12 : Swap Bed fight 1v3 et, par `aussi:`, les 1v3 de Clutch Scenario, Invis Practice et Bed Break Simulator), Double (`double`, bleu, tous les 2v2 par `aussi:` sauf ceux de Fun Practice, depuis le 29/11 à la place de Party), Ranked (`classe`, or). Fun Practice est hors des stats (`stats: false`, 29/11). Un **groupe** (`groupes:`) montre plusieurs tailles d'un même jeu comme un seul objet du menu (ex. `bed-fight` : 1v1, 2v2, 1v2).
+**Catégories** (`categories:`) : Practice (`entrainement`, bleu clair), Bedwars Modes (`ranked`, or ; s'appelait « RBW Modes » jusqu'au 23/11), Duels (`duels`, vert), Arenas (`arenes`, rouge ; une couleur par mode depuis le 8/12, PR #116), Fun Practice (`fun`, rose), 3 Players (`trois-joueurs`, jaune, qui reprend des modes d'autres catégories par `aussi:`), 1v3 (`un-contre-trois`, cyan foncé, depuis le 8/12 : Swap Bed fight 1v3 et, par `aussi:`, les 1v3 de Clutch Scenario, Invis Practice et Bed Break Simulator), Double (`double`, bleu, tous les 2v2 par `aussi:` sauf ceux de Fun Practice, depuis le 29/11 à la place de Party), Ranked (`classe`, or). Fun Practice est hors des stats (`stats: false`, 29/11). Un **groupe** (`groupes:`) montre plusieurs tailles d'un même jeu comme un seul objet du menu (ex. `bed-fight` : 1v1, 2v2, 1v2).
 
 **Retirés des menus** (code et records gardés, plus jouables) : Bridge fight FFA (`bridge-fight`, retiré des Arenas le 27/11 et du `config.yml` du lobby : RagoPractice le laisse fermé au démarrage) ; **Bridge fight 1v1 et 2v2** (`bridge-fight-1v1`, `bridge-fight-2v2`, 29/11, PR #65, Abel : « Supprimer LE MOD BRIDGE FIGHT dans Duel » : cachés, stats gardées ; le **Ranked Bridge Fight 1v1** (`ranked-bridge-fight-1v1`) retiré aussi du `config.yml` du lobby, PR #66, son ELO gardé dans les stats) ; 2017 Bedwars (`fast-bedwars-1v1`, `fast-bedwars-2v2`, 27/11 : remplacé par 2012 Bedwars, gardé caché pour les bots de la CI) ; `kb-displace` et KB displace contre un bot, Pearl practice, Fireball practice (23/11) ; Combo bot, Find Your Sensitivity (22/11) ; Bow training (`bow-training`) et Block aim (`block-aim`) (28/11 au soir, liste d'Abel : Block Method 1v1 a pris la place de Block aim dans Practice) ; Rush Defense (4/12, Abel : « pour l'instant ») ; **Fireball Lab** (`fireball-lab`, PR #106 ; retiré le 6/12 par la PR #113, Abel : « Fireball lab : enleve le mod » : enlevé du `config.yml` du lobby et du site ; code et records gardés, branché nulle part) ; **le 8/12** (PR #115, cachés, code, records et stats gardés) : Bed fight Handicap (1v1, 2v2, Draft 1v1), Eco Rounds (1v1, 2v2, Fixed Budget 1v1), Battle Rush+ (1v1, 2v2), MLG Rush+ (1v1, 2v2), Pillar Race 1v1, Bed Wars Challenges (1v1, 2v2) et RBW Scenarios. Voir [[Décisions]].
 
@@ -148,12 +148,12 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 
 | Id | Nom en jeu | Format | Plugin | Ce que c'est (texte du jeu) |
 |---|---|---|---|---|
-| `top-bridge-ffa` | Top Bridge FFA | solo / ouvert | RagoBedwars | The top bridge of Invasion, free for all: come and go when you like, diamond armour, and back on top at each death. |
-| `ffa` | FFA Ranked Bedwars | solo / ouvert | RagoBedwars | Free for all on Archway FFA, in diamond armour: spawn on the top bridge, low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back. |
-| `ffa-low-mid-artemis` | Low Mid FFA Artemis | solo / ouvert | RagoBedwars | Free for all on Low Mid FFA Artemis, in diamond armour: spawn low, mid or at random; come and go when you like. A kill heals you and gives your whole kit back. (29/11, PR #67) |
-| `lobby-fight-ffa` | Lobby Fight FFA | solo / ouvert | RagoBedwars | The FFA in the waiting lobby of Archway FFA, a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears: come and go when you like, fall out of it and you die. |
-| `free-ffa` | Arena Free | solo / ouvert | RagoPractice | Free for all in the arena, a sword only and Resistance: nobody dies, it is a practice. The slime of the black pit throws you out. |
-| `block-fight-arena` | Block placement arena | solo / ouvert | RagoPractice | Block placement in an arena, with everyone: wool and shears, no damage, knock them off. The blocks break after 15 seconds. |
+| `top-bridge-ffa` | Top Bridge FFA | solo / ouvert | RagoBedwars | Everyone on the top bridge of Invasion, in diamond armour: knock them off; back on top at each death. |
+| `ffa` | Bedwars FFA: Archway | solo / ouvert ; avant le 8/12 : FFA Ranked Bedwars (PR #116) | RagoBedwars | Everyone against everyone on Archway, in diamond armour, with fireballs, a pearl and wool. Spawn on the top bridge, the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back. |
+| `ffa-low-mid-artemis` | Bedwars FFA: Artemis | solo / ouvert ; avant le 8/12 : Low Mid FFA Artemis (PR #116) | RagoBedwars | The Bedwars FFA on Artemis, a low mid, no top bridge: spawn on the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back. (29/11, PR #67) |
+| `lobby-fight-ffa` | Lobby Fight FFA | solo / ouvert | RagoBedwars | Fight in the waiting lobby of Archway: a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears. Fall out of it and you die. |
+| `free-ffa` | Warm-up Arena: Classic | solo / ouvert ; avant le 8/12 : Arena Free (PR #116) | RagoPractice | Warm up with everyone, a sword only: the hits never kill, only the void sends you back. The same arena with blocks: Warm-up Arena: Blocks. |
+| `block-fight-arena` | Warm-up Arena: Blocks | solo / ouvert ; avant le 8/12 : Block placement arena (PR #116) | RagoPractice | The Warm-up Arena with blocks: wool and shears, the hits only push: knock them off into the void. Your blocks break after 15 seconds. |
 
 ## Fun Practice (`fun`)
 

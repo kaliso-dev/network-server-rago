@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-12-08
+maj: 2026-12-09
 ---
 # Décisions
 
@@ -92,6 +92,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 06/12 | « Nouveau Mod dans bridge Training : Sur des maps bedwars 4s, cassé le lit adverse le plus rapidement en bridgant. » (avec la capture d'un « BedWars Training » : un Top 10 par map, Best Time, Your Time, Blocks) : Bed Rush, un entraînement du groupe Timed bridge sur les 18 maps Bed Wars à 4 équipes du serveur, de la base rouge au lit de la base bleue, un record par map (PR #114) | [[Entraînements]], [[Records des entraînements]] |
 | 08/12 | « Swap Bedfight 1v3 : Décaler dans la catégorie 1v3 » : une catégorie 1v3 (`un-contre-trois`) dans la boussole, après 3 Players, sans PNJ ; Swap Bed fight 1v3 y va, hors des Duels (PR #115 ; nom, icône, slogan et les 1v3 des modes RBW qu'elle montre : choix de Claude) | [[Boussole et menus]], [[Duels]] |
 | 08/12 | « Timed Bridhe Bed Rush : Uniquement la map DreamGroove et aquarium. Diut casser le lit de la team opposé en face » : Bed Rush de la base rouge au lit de la base verte, en face, par le milieu ; Aquarium seulement tant que le serveur n'a pas DreamGroove ; les records des 17 autres maps gardés, hors de `/records` (PR #115) | [[Entraînements]], [[Records des entraînements]] |
+| 08/12 | « arrange toi pour que le PNK Arena soit plus clair, de meilleur nom qui attire les joueur et plus clair, de meilleur couleur des mod. Arena Free et Arena Blockplacement c'est la meme arena mais classique sans block et avec block » : une couleur par mode des Arenas et des noms plus clairs ; Arena Free et Block placement arena deviennent la même **Warm-up Arena**, « Classic » et « Blocks », côte à côte ; les deux FFA Bed Wars s'appellent « Bedwars FFA: » et leur map (PR #116 ; noms, couleurs, icônes et ordre : choix de Claude à confirmer ([[Questions ouvertes]])) | [[Arènes ouvertes]] |
 
 ## Abandonné
 - 08/12 : sept modes retirés des menus (PR #115), Abel : « BedFight Handicap : Enlever », « Eco Round : Enlever », « Battle Rush : Enlever », « MLG rush : enlever », « Pillar Race : Enlever », « Ranked Bedwars Challenge : Enlever », « RBW Scenario : Enlever pour le moment » : Bed fight Handicap (1v1, 2v2, Draft 1v1), Eco Rounds (1v1, 2v2, Fixed Budget 1v1), Battle Rush+ (1v1, 2v2), MLG Rush+ (1v1, 2v2), Pillar Race 1v1, Bed Wars Challenges (1v1, 2v2) et RBW Scenarios ; `cache: true`, code, records et stats gardés (les titres de Bed Wars Challenges restent dans `/titles`, sans bouton Play).

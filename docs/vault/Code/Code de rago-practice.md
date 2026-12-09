@@ -1,7 +1,7 @@
 ---
 type: code
 tags: [code, rago-practice]
-maj: 2026-12-06
+maj: 2026-12-09
 code: bukkit/rago-practice
 ---
 # Code de rago-practice
@@ -44,7 +44,7 @@ Description = la première phrase de la javadoc de la classe, **en anglais comme
 | `BridgeArena` | 1104 | The bridge fight, a free for all open to everyone like the block placement arena, in Ranked Bedwars gear (iron armour with Protection II, a wooden sword, golden apples), and nobody places blocks. |
 | `BridgeDuel` | 99 | The bridge fight 1v1 or 2v2, apart from the open arena: one platform of the bridge fight, red on the west half and blue on the east one, with its pads and the bridges from the pads to its tips. |
 | `BridgeTraining` | 483 | Timed bridge: from a pad to the green one over 16, 32 or 64 blocks of void, as fast as possible, with any technique (speed bridge, ninja, breezily, god bridge, telly...). (PR #100 : zones à 400 blocs, `SPACING`, pour ne pas être partagé.) |
-| `CenterCommand` | 34 | /center: back to the centre of Arena Free (see BlockArena#centre). |
+| `CenterCommand` | 35 | /center: back to the centre of the Warm-up Arena: Classic (Arena Free before 8/12; see BlockArena#centre). |
 | `Challenges` | 393 | The challenge of the day on the server: /challenge (its training, the top of the day, the player's place and days in a row, a [PLAY] button), the XP of each first score of the day and of the podium when the day turns (an |
 | `ClutchTraining` | 464 | Block clutch: the player stands at the edge of a small Bed Wars island, its bed and defense beside them, and takes a hit that throws them off over the void; they place their wool to save themselves. |
 | `ComboAi` | 289 | The mind of the combo bot, without Bukkit: it plays as a 1.8 player would. |

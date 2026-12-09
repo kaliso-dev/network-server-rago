@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [pilotage, à-décider, à-vérifier]
-maj: 2026-12-08
+maj: 2026-12-09
 ---
 # Questions ouvertes
 
@@ -68,6 +68,7 @@ Beaucoup de réglages ont été choisis par Claude en attendant l'avis de Sofien
 - PR #113 (6/12), retours d'Abel, choix de Claude à confirmer par Abel : Course Maker : un deuxième bloc d'émeraude est refusé (enlever d'abord l'ancien d'un clic gauche) plutôt que de déplacer le départ ; l'éditeur s'ouvre au-dessus du centre de la boîte, plus sur le départ ; son objet au bout de la ligne du bas de la boussole (colonne 9), sa catégorie (Practice) gardée pour ses stats ; deux modes à part au plus ; les « modes avec RagoBot » mis à la fin : Block extend, Block Method 1v1, Block Pattern, RBW Scenarios (Practice), Top Bridge Rotation 2v2 et Block placement Rotation 2v2 (3 Players ; la seconde aussi à la fin du groupe Block placement), pas les modes où une party peut seulement inviter RagoBot, ni Juggernaut ; Fireball Lab : code et records gardés, pas supprimés ([[Boussole et menus]], [[Entraînements]]).
 - PR #114 (6/12), Bed Rush, choix de Claude à confirmer par Abel : de la base rouge au lit de la base bleue (la voisine) sur chaque map ; le chrono dès le premier pas (ou le premier bloc) ; une copie par map (`arenes-max: 18`), une map dont la copie est prise : une autre, avec un message ; 120 s au plus par essai ; tombé à 6 blocs sous le sol des bases ; l'icône en laine rouge ; l'objet « Change map » dans la barre ; pas de défi du jour.
 - PR #115 (8/12), choix de Claude à confirmer par Abel : la catégorie 1v3 s'appelle « 1v3 », icône tête de wither squelette (`SKULL_ITEM:2`), slogan « Four friends? One against three », et montre aussi les 1v3 de Clutch Scenario, Invis Practice et Bed Break Simulator ; Bed Rush part de la base rouge vers la base verte (en face) sur Aquarium.
+- PR #116 (8/12, les Arenas), choix de Claude à confirmer par Abel : les noms « Warm-up Arena: Classic » et « Warm-up Arena: Blocks » (Arena Free et Block placement arena), « Bedwars FFA: Archway » (FFA Ranked Bedwars) et « Bedwars FFA: Artemis » (Low Mid FFA Artemis) ; les couleurs (jaune, rouge, or, violet clair, vert, cyan) ; l'épée en fer de la Warm-up Arena: Classic ; l'ordre Top Bridge FFA, les deux Bedwars FFA, Lobby Fight FFA, la Warm-up Arena classique puis avec blocs.
 - Bed Rush : la map DreamGroove n'est pas sur le PC (ni dans `C:\Users\rgabe\Rago\mondes`) : à demander à Abel, avec son `bedwars.yml` (spawns, lits, limite de hauteur).
 - Retour d'Abel du 8/12 encore sans code, en attente de sa réponse aux propositions : Fireball (« Nouvelle map, apporche différente »), Bow duel (« Enlever ou trouver un truc »), Rising Void (« Sumo avec des block en gros ? »), Emerald Rush (« Je t'envoie les maps, il ne faus pas que ce soit des map bedwars »), Rush to Mid (« faire sur une seule map bedwars adapté. Allonger le temps avant validation, faire uniquement le mid »).
 - Point 14 de l'analyse (PR C) : ce que le Ranked de Rago interdit déjà (objets) n'a pas été regardé ; à vérifier avant de coder les objets interdits par saison ([[Analyse face à Minemen et Hypixel]]).
