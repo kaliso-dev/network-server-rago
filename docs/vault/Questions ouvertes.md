@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [pilotage, à-décider, à-vérifier]
-maj: 2026-12-09
+maj: 2026-12-10
 ---
 # Questions ouvertes
 
@@ -14,10 +14,16 @@ Mode d'emploi (outil ArtifactData, collection `questions`) :
 - **Lire** : au début de chaque tâche, lister les questions `ouverte` qui ont une réponse.
 - **Traiter** : mettre le vault à jour selon la réponse, puis passer la question en `statut: "traitée"` avec `traitement` (une phrase).
 
-**Accès (26/11)** : un fil Rago Hub lancé par Abel n'a pas pu lire cette page (« no access » depuis son compte). Les changements à y faire sont donc préparés ci-dessous et restent à appliquer par un compte qui y a accès.
+**Accès (26/11)** : un fil Rago Hub lancé par Abel n'a pas pu lire cette page (« no access » depuis son compte). Les changements à y faire sont donc préparés ci-dessous et restent à appliquer par un compte qui y a accès. **Le 10/12**, elle était aussi introuvable (« not found ») depuis le compte d'une session cloud lancée dans l'environnement « Rago Hub » : les trois questions sur Rago Hub ci-dessous attendent aussi un compte qui y a accès.
 
 ## Sur la page (posée le 25/11, toujours ouverte)
 - **q127** : quel domaine pour le serveur (`rago.gg` est affiché en jeu), et est-il acheté ? → **reportée, pas tranchée** : domaine, Discord, site et hébergeur mis de côté jusqu'à ce que le serveur soit fini (Abel, 26/11). Reste « ouverte » ([[Hébergement et production]], [[Site]]).
+
+## À poser sur la page (préparées le 10/12 : Rago Hub, À VÉRIFIER)
+Pas encore sur la page (introuvable depuis le compte de la session cloud du 10/12) : à poser par un compte qui y a accès, avec le thème des questions de ce projet, chacune sous le numéro suivant le plus grand `num` de la page. Détail dans [[Rago Hub]].
+- **À quoi sert Rago Hub, et pour quels projets ?** Question : « Rago Hub sert-il seulement aux fils de Rago Practice, ou aussi aux autres projets Rago (Rago Optimizer, Rago Client) ? » Contexte : ce dépôt n'a que le côté session Claude (hook et `hub.py` dans `.claude/`, PR #50 à #52 du 26/11) ; `hub.py fils` donne « l'état de tous les fils du projet ». Choix : « Rago Practice seulement » / « Tous les projets Rago » / « Autre (préciser) ».
+- **Où tourne Rago Hub, et où est son code ?** Question : « Sur quelle machine ou chez quel hébergeur tourne le serveur Rago Hub, où est son code, et qui le maintient ? » Contexte : le 10/12, l'environnement cloud « Rago Hub » n'ouvre le réseau qu'à l'hôte du Hub ; aucun dépôt du Hub n'est visible depuis l'accès GitHub des sessions ; l'adresse ne sera pas écrite dans le vault (dépôt public). Choix : « Un serveur loué (cloud) » / « Le PC d'Abel » / « Le PC de Sofiene » / « Autre (préciser) ».
+- **Les fils sur le PC d'Abel et `HUB_DIRECT`** : Question : « Les sessions Claude du PC d'Abel (commits « Claude (PC d'Abel) » depuis le 28/11) sont-elles lancées par Rago Hub, et avec quelles variables (`HUB_DIRECT`, `HUB_URL`, `HUB_TOKEN`, `HUB_FIL`) ? » Contexte : avec `HUB_DIRECT`, le hook n'envoie rien (v3, PR #52) ; `hub.py` préfère `HUB_URL` et `HUB_TOKEN` à `RAGO_HUB_URL` et `RAGO_HUB_TOKEN` ; l'environnement cloud « Rago Hub » ne donne que les deux `RAGO_HUB_*`. Choix : « Lancées par le Hub, avec HUB_DIRECT » / « Lancées par le Hub, sans HUB_DIRECT » / « Lancées à la main, pas par le Hub ».
 
 ## Répondues le 26/11 (par Abel, dans Rago Hub), vault mis à jour
 À passer en `statut: "traitée"` sur la page (pas encore fait : pas d'accès) :
@@ -73,8 +79,8 @@ Beaucoup de réglages ont été choisis par Claude en attendant l'avis de Sofien
 - Retour d'Abel du 8/12 encore sans code, en attente de sa réponse aux propositions : Fireball (« Nouvelle map, apporche différente »), Bow duel (« Enlever ou trouver un truc »), Rising Void (« Sumo avec des block en gros ? »), Emerald Rush (« Je t'envoie les maps, il ne faus pas que ce soit des map bedwars »), Rush to Mid (« faire sur une seule map bedwars adapté. Allonger le temps avant validation, faire uniquement le mid »).
 - Point 14 de l'analyse (PR C) : ce que le Ranked de Rago interdit déjà (objets) n'a pas été regardé ; à vérifier avant de coder les objets interdits par saison ([[Analyse face à Minemen et Hypixel]]).
 - Saison 2 : la date de fin (`saison.fin` est vide) est à demander à Abel ; le Hall of Fame est codé (PR #102) ([[Files, Ranked et ELO]]).
-- Vault : la PR #85 contient depuis le 5/12 toutes les autres PR de vault (#53, #59, #70 et #81, fusionnées dedans) : fusionner la #85 seule dans `main` suffit ; fermer ensuite les quatre autres ? (Abel ou Sofiene) ([[Branches et PR]])
-- PR #68 (alerte d'achat d'obsidienne pour les mods de test d'Abel, ouverte le 29/11) : **pas dans la pile** #82 → #102 ; installée le 29/11 à 1h41, son jar a été remplacé à 9h54 (`f79dbc1`) et elle est absente de `01f9883` : l'ajouter à la pile ? (Abel) ([[Branches et PR]], [[Bed Wars]])
+- Vault : la PR #85 contient depuis le 5/12 toutes les autres PR de vault (#53, #59, #70 et #81, fusionnées dedans) : fusionner la #85 seule dans `main` suffit ; fermer ensuite les quatre autres ? (Abel ou Sofiene) ; la PR de doc du 10/12 (fiche [[Rago Hub]]) est posée sur la #85 et part avec elle ; tant que rien n'est fusionné, `main` montre le vault du 25/11 ([[Branches et PR]])
+- PR #68 (alerte d'achat d'obsidienne pour les mods de test d'Abel, ouverte le 29/11) : **pas dans la pile** #82 → #116 (vérifié le 10/12) ; installée le 29/11 à 1h41, son jar a été remplacé à 9h54 (`f79dbc1`) et elle est absente de `01f9883` : l'ajouter à la pile ? (Abel) ([[Branches et PR]], [[Bed Wars]])
 - Timed bridge RBW (4/12, PR #100) : « 2 block par 2 block » lu comme un escalier (un bloc plus haut tous les deux), pas imposé par le jeu ; et l'ordre « les plus populaire » des menus, choisi par Claude : à confirmer par Abel ([[Entraînements]], [[Boussole et menus]]).
 - Nouveaux modes : les 12 idées du 1/12 sont écartées par Abel (2/12) ; ses choix parmi les modes inventés sont dans [[Idées de nouveaux modes]]. Sens de « 1v3 » et élimination de toute l'équipe confirmés par Abel ; règles de l'Emerald Rush données par Abel (2/12). Reste **À VÉRIFIER** : les 20 s du Swap Bed Fight en jeu. Les cinq « versions affinées » sont codées (2/12, PR #87 à #91) : tous leurs chiffres (handicaps, banque, vitesse du vide, vies, vagues et blocs de Rush Defense) et le jeu de RagoBot en Rush Defense sont **À VÉRIFIER** en jeu avec Abel ; pas faits : Rush Eco, la party de 8 du Rising Void, les améliorations d'équipe de l'Emerald Rush+, le duo et les deux RagoBot de Rush Defense.
 - Le skin des PNJ lu chez Mojang (`skin-joueur:`) n'a pas été vu en jeu ([[Lobby]]).

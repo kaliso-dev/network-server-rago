@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [pilotage, à-faire]
-maj: 2026-12-08
+maj: 2026-12-10
 ---
 # Prochaines étapes
 
@@ -18,7 +18,7 @@ Ce qui reste à faire avant la sortie publique, dans l'ordre du plan de Sofiene.
 2. **Essai en jeu par Abel** de ce qui est installé (rien n'est encore joué, 28/11) : liste du 27/11 (boussole, icônes, PNJ, textes), 2012 Bedwars, Block edit en barrière, Hypixel Bow Practice, niveau RBW du Block in, Block Pattern Practice, Block Method 1v1, la liste du 28/11 au soir (Block extend sur Double Block Ladder, 2012 Bedwars 1v1 et 2v2, Fun Practice en party, Bow Practice et son `recul`, Fast defense, Block in) ; et la version du 25/11 (Private game, déconnexion en party, duels entre parties) ([[État actuel]]).
 3. **Abel, en jeu** : poser `salle-attente:` sur chaque map de Bedwars Normal (`/bw edit <map>`, debout sur le sol voulu, `/bw lobbyfight`) pour que la party attende au-dessus de sa map ([[Parties privées]]) ; poser les spawns de First Rush (pas encore faits, seules Nebuc et Gelato en ont) ([[Bed Wars]]) ; faire la séance de mesure des boules de feu et de la TNT ([[Boules de feu et TNT]]). Recevoir aussi ce qu'Abel a fini (Top Bed Fight 2v2, Attack and Defense).
 4. Valider les propositions en attente : RagoBot qui suit la map et pose des blocs (Abel a détaillé le 29/11 ce qu'il attend ; PR #80 installée le 29/11, à essayer en jeu, [[RagoBot]]), fireballs de Minemen (23/11) ; le build du lobby est tranché et posé le 29/11 ([[Lobby]]) ; duels entre parties dans tous les modes (25/11) ; étape 8 ([[Questions ouvertes]]).
-5. Fusionner la PR #85 (vault ; elle contient #53, #59, #70 et #81) dans `main` ; décider de fusionner la PR #47 puis la pile #82 → #112 dans `main` (sur demande d'Abel ou de Sofiene) ([[Branches et PR]]).
+5. Fusionner la PR #85 (vault ; elle contient #53, #59, #70 et #81, et la PR de doc du 10/12 posée dessus, fiche [[Rago Hub]]) dans `main` : tant que ce n'est pas fait, `main` montre le vault du 25/11 ; décider de fusionner la PR #47 puis la pile #82 → #116 dans `main` (sur demande d'Abel ou de Sofiene) ([[Branches et PR]]).
 6. Mettre à jour le README de RagoLobby pour la liste du 27/11 et `docs/suivi-sortie-publique.md` pour les 27-28/11 (ceux de RagoPractice et RagoBedwars passent par une PR à part) ([[Bugs et problèmes connus]]).
 
 ## Étapes du plan encore ouvertes

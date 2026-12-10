@@ -1,7 +1,7 @@
 ---
 type: suivi
 tags: [personnes, comptes]
-maj: 2026-11-26
+maj: 2026-12-10
 ---
 # Personnes et comptes
 
@@ -17,7 +17,7 @@ Retour à [[Projet]]. Aucun mot de passe ni secret ici ([[Clés et secrets]]).
 | **jncl** (affiché « directement ») et **nativ** (affiché « woryes ») | modérateurs prévus (plan 5.6C), **retirés** de la salle des remerciements le 22/11 (17h56), gardés en commentaire | `config.yml` du lobby |
 | **lavy** | auteur de la map du ladder practice | [[Entraînements]] |
 | **Flarefin** | les sauts de l'Extend practice viennent de son « Clutch Training » | [[Entraînements]] |
-| Les sessions **Claude** | écrivent le code, les PR (`claude/…`), le suivi, installent sur le serveur de test avec l'accord de Sofiene ou d'Abel ; depuis le 26/11, des fils sont lancés depuis Rago Hub (un chef coordonne les fils) | [[Branches et PR]] |
+| Les sessions **Claude** | écrivent le code, les PR (`claude/…`), le suivi, installent sur le serveur de test avec l'accord de Sofiene ou d'Abel ; depuis le 26/11, des fils sont lancés depuis [[Rago Hub]] (un chef coordonne les fils) ; depuis le 28/11, les commits du vault viennent de sessions sur le PC d'Abel (auteur git « Claude (PC d'Abel) ») ; les deux premiers commits du hook (26/11) sont signés « Rago Hub » | [[Branches et PR]] |
 
 - PC du serveur de test : **« FULL PC GAMER »**, le PC d'Abel ; profil Windows `rgabe` (`C:\Users\rgabe\…`) ; réponse du 26/11 à q123.
 - Comptes de services : GitHub `kaliso-dev` (dépôt `kaliso-dev/network-server-rago`), Netlify (aucun site pour ce projet), Discord `discord.gg/ragooptimizer`.
