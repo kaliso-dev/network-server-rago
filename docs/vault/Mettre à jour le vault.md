@@ -12,7 +12,7 @@ Ce vault est la **mémoire du projet** : la mémoire intégrée de Claude est d�
 ## 1. Avant de commencer
 1. Lire [[Projet]], [[État actuel]], [[Règles de travail]], puis les notes du sujet. Pour coder : [[Reprendre le développement]].
 2. **Comparer avec la réalité** : le code de la bonne branche (aujourd'hui la tête de la pile #82 → #116, posée sur la PR #47, voir [[Branches et PR]]), les PR ouvertes, `docs/suivi-sortie-publique.md`, ce que dit Sofiene. Toute différence est corrigée dans le vault **dans la même tâche**.
-3. **Lire le bon vault** : tant qu'une PR du vault est ouverte (aujourd'hui la #85, et la #117 posée dessus), le vault à jour est sur sa branche, pas sur `main` (qui garde celui du 25/11) ; une mise à jour du vault part de la branche de la plus récente (au 10/12 : la #117, `claude/wizardly-ritchie-iwzq19`) et la prend pour base ([[Branches et PR]]).
+3. **Lire le bon vault** : tant qu'une PR du vault est ouverte (aujourd'hui la #85, la #117 posée dessus, puis la #118 posée sur la #117), le vault à jour est sur sa branche, pas sur `main` (qui garde celui du 25/11) ; une mise à jour du vault part de la branche de la plus récente (au 10/12 : la #118, `claude/peaceful-lamport-o4d80r`) et la prend pour base ([[Branches et PR]]).
 4. Lire les réponses de Sofiene pas encore traitées sur la page « Questions du vault Rago » (mode d'emploi dans [[Questions ouvertes]]) et les appliquer.
 
 ## 2. Pendant le travail : détecter tout changement

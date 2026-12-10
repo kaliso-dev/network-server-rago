@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [maps, mondes, bedwars.yml]
-maj: 2026-11-29
+maj: 2026-12-10
 code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit/rago-practice (MapFinder, MapCopy, MapParts), tools/bedwars-maps, tools/build-tools
 ---
 # Maps et mondes
@@ -9,7 +9,7 @@ code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit
 **Les maps ne sont pas dans le dépôt** : elles sont dans le dossier des mondes du [[Serveur de test]] (`C:\Users\rgabe\Rago\mondes`, sur le PC d'Abel) : maps d'Hypixel, maps construites ou reçues. Les réglages de maps en jeu (`/bw…`) sont faits par Abel. Retour à [[Reprendre le développement]].
 
 ## Les mondes du serveur
-- `lobby` (le lobby, avec `spawn.yml` et `points.yml`), `world` (monde plat du test de knockback), `arenes` (les plateformes du practice, refait à chaque démarrage), `rago_replays` (replays de duels, effacé à chaque démarrage), `bw-demo` (map de démo créée par RagoBedwars), `bw_<map>_<n>` (copies des parties de Bed Wars, supprimées à l'arrêt), mondes de build de RagoBuildTools, et un dossier par map.
+- `lobby` (le lobby, avec `spawn.yml` et `points.yml`), `world` (monde plat du test de knockback), `arenes` (les plateformes du practice, refait à chaque démarrage : `rago-arenas.txt`), `rago_replays` (replays de duels, effacé à chaque démarrage : `rago-replays.txt`), `bw-demo` (map de démo créée par RagoBedwars si elle manque, puis gardée), `bw_<map>_<n>` (copies des parties de Bed Wars, supprimées à l'arrêt, ou au démarrage suivant après un arrêt brutal : `rago-bedwars-copy.txt`), mondes de build de RagoBuildTools, et un dossier par map. Les trois mondes refaits sont reconnus au fichier que leur plugin pose dans leur dossier ; la PR #118 (10/12, pas encore installée) les laisse hors des sauvegardes du lanceur ([[Serveur de test]]).
 - Une map doit venir de Minecraft 1.8 à 1.12 (`/monde import` refuse 1.13+). Les `.schem` (WorldEdit 7) ne se chargent pas.
 
 ## Les maps attendues par les modes
@@ -26,7 +26,8 @@ code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit
 | 2012 Bedwars (27/11) | **Bedwars2012** : la map « Rush » de Dono9999, adaptée (2 bases gardées, mid à émeraudes, 2 îles à diamants ; le lobby en redstone retiré), dans `C:\Users\rgabe\Rago\mondes\Bedwars2012` ; prête au démarrage du 28/11 (« Game world bw_Bedwars2012_1 ready ») ([[Bed Wars]]) |
 | Bed Fight, Top BedFight | map Bed Fight du propriétaire |
 | Block Method 1v1 (28/11) | **GodMethod1**, **GodMethod2**, **MapV2**, **MinemenBedFight** : les 4 maps d'Abel (« Map 1 God method », « Map 2 god Method », « Map 3 v 2 », « eu_minemen_club », dossier « Server Map/Nouvelle Map/Block Method 1v1 » de CapCut), deux îles face à face, chaque spawn sur le bloc de laine seul de sa base, ni forge ni shop (`block-method-1v1:` du `config.yml` de RagoBedwars) |
-| CTF | CtfBridge et CtfCastle (construites par le plugin, à valider) |
+| CTF | CtfBridge et CtfCastle (construites par RagoBedwars si leur monde manque, puis gardées telles quelles ; à valider) |
+| Rising Void (PR #89, 2/12) | **RisingVoid** : construite par RagoBedwars si son monde manque, puis gardée telle quelle (code `0338d4f`) |
 | Practice | BlockClutchNew, **Double Block Ladder** (Block extend depuis le 28/11 au soir : map d'Abel, « map made by: galexz » ; remplace BlockClutchExtend, plus utilisée), KbDisplace, Block Edit Practice, Bridge Fight Plateform (Bridge fight 1v1 et 2v2 ; le FFA est fermé depuis le 27/11), Arena (l'arène verte), arènes Boxing Minemen 2022 (Cobble, Shy Guy, Redstone, Cave, Fishtank, Goku, Lollipop, Pokemon), sumo (Ponsen, Fort Royale, White Crystal, Space Mine, Sumo), maps de block placement (`block-fight.cartes`), map du ladder de lavy, Ultimate Block-In Practice (Block in) |
 | Hypixel Bow Practice (28/11) | **BowPractice**, la map d'Abel (section `bow-practice`), copiée une fois dans `arenes` : « Copied for Hypixel Bow Practice from the map "BowPractice": 5923 blocks » au démarrage du 28/11 ; les marqueurs de la map (blocs d'or, de diamant, d'émeraude des 3 niveaux) remplacés par laine, herbe, terre et andésite sur le PC d'Abel ([[Entraînements]]) |
 | Block in, niveau RBW defense (28/11) | **Block In Practice RBW**, la map d'Abel (section `block-in.rbw`), copiée une fois à côté de l'île du Block in : « Copied for the RBW level of the block in from the map "Block In Practice RBW": 1374 blocks » au démarrage du 28/11 ([[Entraînements]]) |

@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [installation, serveur-de-test, procédure]
-maj: 2026-12-06
+maj: 2026-12-10
 ---
 # Installer une version sur le serveur de test
 
@@ -116,4 +116,4 @@ Commit `03beb92` (PR #55 à #57, fusionnées le matin) : sauvegarde `sauvegarde-
 Le PC est celui d'**Abel**, « FULL PC GAMER », profil Windows `rgabe` (réponse du 26/11 à q123). Depuis le 27/11 (OBSERVÉ), les installations sont faites par une **session Claude Code qui tourne sur ce PC** : clone de travail `C:\Users\rgabe\rago-serveur-code`, `git push` par Git Credential Manager. Les installations d'avant le 27/11 ont été faites depuis d'autres sessions (accès au dossier ou Remote Control ; moyen exact non noté). Sans accès, préparer le zip et le mode d'emploi pour qu'Abel l'installe sur son PC.
 
 ## Revenir en arrière
-Arrêter le serveur, remettre les jars et configs de `sauvegarde-avant-maj-<sha>`. Les mondes : sauvegardes automatiques zip du lanceur dans `C:\Users\rgabe\Rago\sauvegardes`.
+Arrêter le serveur, remettre les jars et configs de `sauvegarde-avant-maj-<sha>`. Les mondes : sauvegardes automatiques zip du lanceur dans `C:\Users\rgabe\Rago\sauvegardes`, faites quand le serveur est lancé par `lancer.ps1` (pour `rago-outils\serveur.ps1` : À VÉRIFIER, [[Serveur de test]]) ; avec la PR #118, une fois installée, `arenes`, `rago_replays` et les copies `bw_…` n'y sont plus : les plugins les refont au démarrage.
