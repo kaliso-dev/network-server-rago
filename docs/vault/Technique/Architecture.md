@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [architecture, modules]
-maj: 2026-11-28
+maj: 2026-12-10
 ---
 # Architecture
 
@@ -39,6 +39,9 @@ Un serveur **PandaSpigot 1.8.8 build 226**, joué en **1.8.9**, avec les plugins
 | kb-control / kb-analyzer / kb-recorder | 7 / 13 / 13 | 1 751 / 2 318 / 1 276 | 5 / 3 / 4 |
 
 (« Tests » = nombre de fichiers de tests JUnit.)
+
+## À côté du jeu : le dossier `.claude/` (Rago Hub)
+Le dossier `.claude/` de `main` (PR #50 à #52) ne tourne pas dans le serveur Minecraft : c'est le hook des sessions Claude Code (`.claude/settings.json`, `.claude/hooks/rago-hub-report.py`) et l'outil `.claude/hooks/hub.py`, qui relient les fils de travail de Claude à Rago Hub. Sans les variables du Hub, il ne fait rien. Il n'est ni sur la branche de la PR #47 ni dans la pile #82 → #116. Détail : [[Rago Hub]].
 
 ## Plus tard (prévu, pas fait)
 Le plan v1 prévoit un réseau : proxy Velocity avec matchmaker, lobby-01, games-01, MariaDB 11, Redis 7, `rago-api`, TCPShield, BungeeGuard ; modules `rago-core`, `rago-arena`, `rago-ranked`, `rago-stats`, `rago-cosmetics`, `rago-proxy`, `rago-data`, `rago-api`. **Aucun n'existe**. Le côté `MatchHost` des plugins de jeu ne devrait pas changer quand les files passeront au proxy. Voir [[Hébergement et production]].

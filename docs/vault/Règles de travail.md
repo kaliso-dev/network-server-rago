@@ -1,7 +1,7 @@
 ---
 type: règle
 tags: [règle]
-maj: 2026-11-26
+maj: 2026-12-10
 ---
 # Règles de travail
 
@@ -34,5 +34,5 @@ Règles en vigueur au 26/11/2026 pour ce dépôt. Elles viennent du `README.md` 
 ## PR et commits
 - Commits : en **anglais**, une phrase qui décrit l'effet (« Party: a member who disconnects has 60 seconds to rejoin ») ; une demande de Sofiene est souvent citée « (the owner, 23/11) ».
 - Titres et descriptions de PR : en **français** (« Pourquoi », « Changements », « Tests », avec ce qui n'est pas testé en jeu).
-- Branches `claude/…`, PR vers `main` ; pas de branche de staging dans ce dépôt ([[Branches et PR]]). Le vault vit sur `main` : chaque mise à jour du vault passe par une petite PR vers `main` (choix d'Abel du 26/11).
+- Branches `claude/…`, PR vers `main` ; pas de branche de staging dans ce dépôt ([[Branches et PR]]). Le vault vit sur `main` : chaque mise à jour du vault passe par une petite PR vers `main` (choix d'Abel du 26/11) ; tant qu'une PR du vault est ouverte, la suivante part de sa branche et la prend pour base (au 10/12 : la #85, et la #117 posée dessus, [[Branches et PR]]).
 - Le document de suivi `docs/suivi-sortie-publique.md` est mis à jour à chaque demande (statut, commit, test, installation) : c'est le journal détaillé ; ce vault en donne l'état.

@@ -1,7 +1,7 @@
 ---
 type: suivi
 tags: [sources]
-maj: 2026-11-29
+maj: 2026-12-10
 ---
 # Sources
 
@@ -33,4 +33,4 @@ Téléchargés pour les anges du lobby v2 ([[Lobby]]), gardés seulement si la l
 - Le PC d'Abel « FULL PC GAMER » (serveur de test, maps, données des joueurs) : [[Serveur de test]]. Ses maps sources : `C:\Users\rgabe\AppData\Local\CapCut\Videos\Server Map` (dont `Nouvelle Map\2012 bw`, la source de la map Bedwars2012) et `C:\Users\rgabe\AppData\Roaming\.rago\game\saves`.
 - **Vidéo « Block Method » d'Abel** : `C:\Users\rgabe\AppData\Local\CapCut\Videos\Server Map\Nouvelle Map\Block Method.mp4` (environ 202 s) : 34 techniques numérotées avec un adversaire (#1 à #34, de 3 s à 153 s), puis un carton « All the techniques shown can be combined… », 4 « Pattern #1 » à « #4 » solo sans adversaire et une séquence finale sans titre. Source de Block Pattern Practice et de Block Method 1v1 ([[Entraînements]], [[RagoBot]]).
 - Pages des plugins de fireball proposés par Abel (avis du 28/11) : spigotmc, ressource 130703 (« BedWars1058 DirectionalFireballs ») ; builtbybit, ressource 64851 (« Fireball Launcher », illisible : Cloudflare 403) ([[Boules de feu et TNT]]).
-- **Rago Hub** (depuis le 26/11) : les fils de travail lancés par Abel ou le chef, leur mémoire commune et leurs comptes rendus (outil `.claude/hooks/hub.py` sur `main`). Les réponses d'Abel du 26/11 y ont été données ([[Personnes et comptes]]).
+- **Rago Hub** (depuis le 26/11) : les fils de travail lancés par Abel ou le chef, leur mémoire commune et leurs comptes rendus (outil `.claude/hooks/hub.py` sur `main`). Les réponses d'Abel du 26/11 y ont été données ([[Personnes et comptes]]). Ce qu'on sait du Hub vient du code de `.claude/` et des descriptions des PR #50 à #52 ; son code à lui n'est pas dans ce dépôt ([[Rago Hub]]).
