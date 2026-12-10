@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-12-09
+maj: 2026-12-10
 ---
 # Décisions
 
@@ -81,7 +81,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 28/11 | Liste d'Abel du soir : Block extend refait sur sa map **Double Block Ladder** (RagoBot frappe en Knockback II, double extend, « SAVED! » puis retour ; le sol = retour tout de suite, coup une seconde après) ; **2012 Bedwars en 1v1 et 2v2** ; **tous les modes Fun Practice en party** ; Hypixel Bow Practice : partout sauf sur les ponts, plus de recul, plus de temps dans le vide ; **Bow training retiré** ; **Block aim remplacé par Block Method 1v1**, déplacé de Duels dans Practice ; Fast defense RBW tournée de 90° ; Block in RBW : une seule couche de verre | [[Entraînements]], [[Fun Practice]], [[Bed Wars]] |
 | 29/11 | Modes « 2v2 à 3 » (Abel : « Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2 ») : Bed Fight 1v2 en rotation, Top BedFight 1v2 « en tenaille », Red Rover Top BedFight (PR #72), Block Placement 1v2, Block placement et Top Bridge Rotation 2v2 avec RagoBot (PR #73). Chacun est seul à son tour ; les valeurs sont des valeurs de départ, à régler en jeu ; Juggernaut attend sa réponse | [[Red Rover et 3 Players]] |
 
-## Décembre (1/12 au 5/12)
+## Décembre (1/12 au 10/12)
 | Date | Décision | Note |
 |---|---|---|
 | 04/12 | Recolor : « toujours le rouge pour la touche rago mais on garde une base clean comme hypixel » : RAGO rouge, PRACTICE jaune, texte gris, valeurs aqua, party et amis en jaune, MOTD centré (PR #99) | [[Lobby]] |
@@ -93,6 +93,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 08/12 | « Swap Bedfight 1v3 : Décaler dans la catégorie 1v3 » : une catégorie 1v3 (`un-contre-trois`) dans la boussole, après 3 Players, sans PNJ ; Swap Bed fight 1v3 y va, hors des Duels (PR #115 ; nom, icône, slogan et les 1v3 des modes RBW qu'elle montre : choix de Claude) | [[Boussole et menus]], [[Duels]] |
 | 08/12 | « Timed Bridhe Bed Rush : Uniquement la map DreamGroove et aquarium. Diut casser le lit de la team opposé en face » : Bed Rush de la base rouge au lit de la base verte, en face, par le milieu ; Aquarium seulement tant que le serveur n'a pas DreamGroove ; les records des 17 autres maps gardés, hors de `/records` (PR #115) | [[Entraînements]], [[Records des entraînements]] |
 | 08/12 | « arrange toi pour que le PNK Arena soit plus clair, de meilleur nom qui attire les joueur et plus clair, de meilleur couleur des mod. Arena Free et Arena Blockplacement c'est la meme arena mais classique sans block et avec block » : une couleur par mode des Arenas et des noms plus clairs ; Arena Free et Block placement arena deviennent la même **Warm-up Arena**, « Classic » et « Blocks », côte à côte ; les deux FFA Bed Wars s'appellent « Bedwars FFA: » et leur map (PR #116 ; noms, couleurs, icônes et ordre : choix de Claude à confirmer ([[Questions ouvertes]])) | [[Arènes ouvertes]] |
+| 10/12 | Abel, réponse à la proposition du 10/12 sur les sauvegardes du lanceur du serveur de test : « A » : les mondes que les plugins refont à chaque démarrage (`arenes`, `rago_replays`, copies `bw_<map>_<n>`) ne sont plus copiés ; pas d'option B (sauter la sauvegarde quand rien n'a changé : le serveur réécrit au moins le `level.dat` des mondes chargés à chaque arrêt) ; toujours 10 sauvegardes gardées (PR #118) | [[Serveur de test]] |
 
 ## Abandonné
 - 08/12 : sept modes retirés des menus (PR #115), Abel : « BedFight Handicap : Enlever », « Eco Round : Enlever », « Battle Rush : Enlever », « MLG rush : enlever », « Pillar Race : Enlever », « Ranked Bedwars Challenge : Enlever », « RBW Scenario : Enlever pour le moment » : Bed fight Handicap (1v1, 2v2, Draft 1v1), Eco Rounds (1v1, 2v2, Fixed Budget 1v1), Battle Rush+ (1v1, 2v2), MLG Rush+ (1v1, 2v2), Pillar Race 1v1, Bed Wars Challenges (1v1, 2v2) et RBW Scenarios ; `cache: true`, code, records et stats gardés (les titres de Bed Wars Challenges restent dans `/titles`, sans bouton Play).
