@@ -5,7 +5,7 @@ maj: 2026-12-10
 ---
 # Pull requests
 
-Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres, branches et états revérifiés sur GitHub le 10/12 : 116 PR, 41 ouvertes, plus la PR de doc du 10/12). État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
+Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres, branches et états revérifiés sur GitHub le 10/12 : 117 PR, 42 ouvertes, la #117 comprise). État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
 
 ## Ouvertes
 | PR | Titre | Branche | Note |
@@ -17,7 +17,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres,
 | #70 | Vault : PR #68 (alerte d'achat d'obsidienne des mods de test d'Abel), installée à 1h41 | `claude/vault-29-11-obby-alert` | vault (la PR #68), base `claude/vault-28-11` ; ouverte le 29/11 |
 | #81 | Vault: lobby decor v9 installed on the test server | `claude/vault-lobby-v3-29-11` | vault (décor du lobby, serveur de test des 1 et 2/12), base `main` ; ouverte le 29/11 |
 | #85 | Vault: the whole vault, 26/11 to 5/12 (holds #53, #59, #70 and #81) | `claude/vault-modes-1-12` | vault du 26/11 au 9/12 (dernier envoi le 9/12), base `main` ; **contient depuis le 5/12 les PR de vault #53, #59, #70 et #81** ; ouverte le 1/12 (d'abord sous le titre « Vault: research on popular modes and 12 new mode ideas (1/12) ») |
-| (cette PR) | Vault : fiche Rago Hub, état des PR au 10/12 | `claude/wizardly-ritchie-iwzq19` | vault, **base `claude/vault-modes-1-12`** (posée sur la #85) ; fiche [[Rago Hub]], titres et états des PR revérifiés ; ouverte le 10/12 |
+| #117 | Vault : fiche Rago Hub et état des PR au 10/12 (posée sur la #85) | `claude/wizardly-ritchie-iwzq19` | vault et `CLAUDE.md`, **base `claude/vault-modes-1-12`** (posée sur la #85 : à fusionner dans sa branche avant elle, ou à recibler sur `main` après) ; fiche [[Rago Hub]], titres et états des PR revérifiés ; ouverte le 10/12 |
 | #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 |
 | #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 |
 | #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 |
