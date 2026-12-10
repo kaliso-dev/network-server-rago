@@ -207,13 +207,17 @@ Tes mondes ne sont pas dans ce dossier, mais dans le dossier Rago de ton dossier
 Il contient :
 
 - mondes : un dossier par monde (world est le monde du test de knockback, lobby le lobby,
-  arenes les plateformes des duels et bw-demo la map de démo de Bed Wars ; les dossiers bw_...
-  sont les copies où se jouent les parties de Bed Wars, supprimées à l'arrêt du serveur ou au
-  lancement suivant) ;
+  arenes les plateformes des duels, refaites à chaque démarrage, et bw-demo la map de démo de Bed
+  Wars ; les dossiers bw_... sont les copies où se jouent les parties de Bed Wars, supprimées à
+  l'arrêt du serveur ou au lancement suivant, et rago_replays la scène des replays, effacée à
+  chaque démarrage) ;
 - schematics : les schematics de WorldEdit ;
 - sauvegardes : une copie des mondes et des schematics faite à chaque lancement du serveur, avant
   qu'il démarre. Les 10 plus récentes sont gardées. Sur Windows ce sont des fichiers .zip, sur Mac
-  des .tar.gz.
+  des .tar.gz. Les mondes que les plugins refont à chaque démarrage n'y sont pas : arenes,
+  rago_replays et les copies bw_... (le fichier rago-arenas.txt, rago-replays.txt ou
+  rago-bedwars-copy.txt dans leur dossier le dit, et le lanceur affiche ceux qu'il laisse de
+  côté). Ne construis rien dans ces mondes : rien n'y est gardé.
 
 Pendant que le serveur tourne, tous les mondes sont aussi écrits sur le disque toutes les
 2 minutes, et /monde save le fait tout de suite. Si quelque chose casse un build, //undo de
@@ -221,7 +225,8 @@ WorldEdit annule les dernières modifications.
 
 Pour revenir à une sauvegarde : arrête le serveur, renomme le dossier mondes (par exemple en
 mondes-avant), puis décompresse la sauvegarde dans le dossier Rago (sur Windows : clic droit,
-Extraire tout, en choisissant le dossier Rago). Elle recrée les dossiers mondes et schematics.
+Extraire tout, en choisissant le dossier Rago). Elle recrée les dossiers mondes et schematics ;
+arenes, qui n'y est pas, est refait au démarrage.
 
 Pour envoyer une map : arrête le serveur, puis compresse le dossier du monde (dans mondes) ou
 envoie la dernière sauvegarde.
@@ -258,8 +263,9 @@ hexagone rouge), ce mode d'emploi renommé LISEZ-MOI.txt, et les jars de RagoCom
 RagoBuildTools (tools/build-tools), de RagoLobby (bukkit/rago-lobby), de RagoPractice
 (bukkit/rago-practice) et de RagoBedwars (bukkit/rago-bedwars) dans plugins/. Elle démarre le serveur deux fois, sur Linux et Windows,
 avec Java 8 et Java 21 : elle vérifie que les plugins s'activent, qu'un monde créé au premier
-lancement est retrouvé au second, et que le second lancement le sauvegarde. Le lobby et le duel
-sumo sont joués par deux bots dans un autre test (tools/lobby-check).
+lancement est retrouvé au second, et que le second lancement le sauvegarde, sans les mondes que
+les plugins refont à chaque démarrage. Le lobby et le duel sumo sont joués par deux bots dans un
+autre test (tools/lobby-check).
 
 Les deux scripts téléchargent le build 226 de PandaSpigot (celui sur lequel passe le test de
 contrôle), WorldEdit 6.1 et PacketEvents 2.14.0, et vérifient leur somme SHA-256. La CI vérifie

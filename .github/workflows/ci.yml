@@ -422,7 +422,7 @@ jobs:
             echo "::error::the launchers do not pin the SHA-256 of WorldEdit 6.1 ($sha256)"; exit 1; }
 
       # Two launches, as a builder does: the first creates a build world, the second must find it
-      # again and start with a backup of it.
+      # again and start with a backup of it, without the worlds the plugins make again at each start.
       - name: Start the server twice (Linux)
         if: runner.os == 'Linux'
         working-directory: kit
@@ -481,6 +481,13 @@ jobs:
           stop_server 1
           [ -f "$data/mondes/ci/level.dat" ] || fail "the world ci was not saved in $data/mondes"
           expect 'generateur: vide' "$data/mondes/ci/rago-monde.yml"
+          # Left out of the next backup: the arenas, made by RagoPractice at the first launch, and
+          # a game world and a replay world put here by hand, each with the file of its plugin.
+          [ -f "$data/mondes/arenes/rago-arenas.txt" ] || fail "RagoPractice did not mark its world arenes"
+          mkdir -p "$data/mondes/bw_ci_1/region" "$data/mondes/rago_replays"
+          printf 'not a real region\n' > "$data/mondes/bw_ci_1/region/r.0.0.mca"
+          printf 'ci\n' > "$data/mondes/bw_ci_1/rago-bedwars-copy.txt"
+          printf 'ci\n' > "$data/mondes/rago_replays/rago-replays.txt"
 
           start_server 2
           expect '[RagoBuildTools] World ci loaded' logs/latest.log
@@ -494,6 +501,19 @@ jobs:
           expect 'mondes/ci/level.dat' backup.txt
           expect 'mondes/ci/rago-monde.yml' backup.txt
           expect 'schematics/ci-test.schematic' backup.txt
+          expect 'mondes/lobby/level.dat' backup.txt
+          expect 'mondes/bw-demo/bedwars.yml' backup.txt
+          if grep -E '^mondes/(arenes|rago_replays|bw_[^/]*)(/|$)' backup.txt; then
+            fail "the backup holds worlds the plugins make again at each start"
+          fi
+          said=$(grep -F 'made again by the plugins at each start: ' launch-2.log) \
+            || fail "the launcher did not say which worlds it left out of the backup"
+          for name in arenes bw_ci_1 rago_replays; do
+            case ", ${said#*at each start: }, " in
+              *", $name, "*) ;;
+              *) fail "not said to be left out of the backup: $name ($said)" ;;
+            esac
+          done
           stop_server 2
 
       - name: Start the server twice (Windows)
@@ -546,6 +566,14 @@ jobs:
           $config = Get-Content plugins/WorldEdit/config.yml -Raw
           if (-not $config.Contains("dir: '$($data.Replace('\', '/'))/schematics'")) { Fail "WorldEdit config.yml: $config" }
           Move-Item logs/latest.log logs/launch-1.log
+          # Left out of the next backup: the arenas, made by RagoPractice at the first launch, and
+          # a game world and a replay world put here by hand, each with the file of its plugin.
+          $worlds = Join-Path $data 'mondes'
+          if (-not (Test-Path -LiteralPath (Join-Path $worlds 'arenes\rago-arenas.txt'))) { Fail 'RagoPractice did not mark its world arenes' }
+          New-Item -ItemType Directory -Force -Path (Join-Path $worlds 'bw_ci_1\region'), (Join-Path $worlds 'rago_replays') | Out-Null
+          Set-Content -LiteralPath (Join-Path $worlds 'bw_ci_1\region\r.0.0.mca') -Value 'not a real region'
+          Set-Content -LiteralPath (Join-Path $worlds 'bw_ci_1\rago-bedwars-copy.txt') -Value 'ci'
+          Set-Content -LiteralPath (Join-Path $worlds 'rago_replays\rago-replays.txt') -Value 'ci'
 
           Invoke-Launch 2
           $archive = Get-ChildItem -LiteralPath (Join-Path $data 'sauvegardes') -Filter 'mondes-*.zip' |
@@ -556,6 +584,19 @@ jobs:
           $zip = [IO.Compression.ZipFile]::OpenRead($archive.FullName)
           try { $entries = @($zip.Entries | ForEach-Object { $_.FullName }) } finally { $zip.Dispose() }
           if (-not ($entries | Where-Object { $_ -like 'mondes/world/*' })) { Fail "the backup has no mondes/world: $entries" }
+          # The server is killed, not stopped: the lobby may have no level.dat yet, but its folder is there.
+          foreach ($kept in 'mondes/lobby/*', 'mondes/bw-demo/level.dat') {
+            if (-not ($entries | Where-Object { $_ -like $kept })) { Fail "the backup has no ${kept}: $entries" }
+          }
+          $remade = @($entries | Where-Object { $_ -match '^mondes/(arenes|rago_replays|bw_[^/]*)/' })
+          if ($remade.Count -gt 0) { Fail "the backup holds worlds the plugins make again at each start: $remade" }
+          $said = @(Get-Content -LiteralPath launch-2.log | Select-String -Pattern 'made again by the plugins at each start: ' -SimpleMatch)
+          if ($said.Count -eq 0) { Fail 'the launcher did not say which worlds it left out of the backup' }
+          $line = $said[0].Line
+          $names = @($line.Substring($line.IndexOf('at each start: ') + 'at each start: '.Length).Trim() -split ', ')
+          foreach ($name in 'arenes', 'bw_ci_1', 'rago_replays') {
+            if ($names -notcontains $name) { Fail "not said to be left out of the backup: $name ($line)" }
+          }
           exit 0
 
       - uses: actions/upload-artifact@v7
