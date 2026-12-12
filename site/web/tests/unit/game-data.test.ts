@@ -159,10 +159,11 @@ describe('the game data', () => {
     // Double, in the compass only: every game in 2v2 (Abel, 29/11, in place of Party), none of Fun Practice;
     // Swap Bed fight in 1v3 only (Abel, 2/12)
     // the most played first, the modes of 2/12 last (Abel, 4/12), then RBW Roles and Rush to Mid (5/12); the 2v2 of the
-    // modes out of the menus left (Abel, 8/12); Tower Fast 2v2 last (Abel, 12/12: « jouable en 1v1 et double »)
+    // modes out of the menus left (Abel, 8/12); Tower Fast 2v2 (Abel, 12/12: « jouable en 1v1 et double »), then Fireball Royale 2v2
     expect(categoryOf('double').also).toEqual(['ranked-2v2', 'top-bridge-2v2', 'bed-fight-2v2', 'block-fight-2v2', 'skyrise-2v2',
       'skyrise-resources-2v2', 'first-rush-duo', 'first-rush-full-duo', 'attack-defense-2v2', 'rising-void-2v2',
-      'emerald-rush-2v2', 'rbw-roles-2v2', 'rush-to-mid-2v2', 'tower-fast-2v2']);
+      'emerald-rush-2v2', 'rbw-roles-2v2', 'rush-to-mid-2v2', 'tower-fast-2v2',
+      'fireball-royale-2v2']);
     // 1v3 (Abel, 8/12: « Décaler dans la catégorie 1v3 »): Swap Bed fight 1v3, its own, and the 1v3 of the RBW modes
     expect(modeOf('swap-bed-fight-1v3').category).toBe('un-contre-trois');
     expect(categoryOf('un-contre-trois').also).toEqual(['clutch-scenario-1v3', 'invis-practice-1v3', 'bed-break-simulator-1v3']);

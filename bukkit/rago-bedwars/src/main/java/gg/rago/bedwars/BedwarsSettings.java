@@ -446,6 +446,13 @@ final class BedwarsSettings {
          */
         TOWER_FAST("tower-fast"),
         /**
+         * Fireball Royale (Abel, 12/12: Fireball Fight x Bed Wars): on a map of Ranked Bedwars or of
+         * First Rush, the beds and no forge, shop or upgrade; fireballs and wool given again, loot
+         * chests at the forges and the generators, then a sudden death with a closing zone
+         * ({@link FireballRoyaleGame}, fireball-royale:).
+         */
+        FIREBALL_ROYALE("fireball-royale"),
+        /**
          * Rush Defense (Abel, 2/12): a practice alone on an island of Ranked Bed Wars; a budget of
          * blocks to defend the bed, then waves of a RagoBot that rushes it, a technique more each wave
          * (rush-defense:); the score is the waves held.
@@ -606,6 +613,8 @@ final class BedwarsSettings {
     private RushToMidRules rushToMid = RushToMidRules.DEFAULT;
     /** tower-fast: see {@link TowerFastRules}. */
     private TowerFastRules towerFast = TowerFastRules.DEFAULT;
+    /** fireball-royale: see {@link FireballRoyaleRules}. */
+    private FireballRoyaleRules fireballRoyale = FireballRoyaleRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -765,6 +774,7 @@ final class BedwarsSettings {
         settings.challengesChoiceSeconds = challengesChoiceSeconds(config);
         settings.rushToMid = rushToMid(config);
         settings.towerFast = towerFast(config);
+        settings.fireballRoyale = fireballRoyale(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -980,6 +990,75 @@ final class BedwarsSettings {
                 bounded(config, at + ".minutes-max", base.maxMinutes, 3, 30),
                 bounded(config, at + ".briques-par-kill", base.bricksPerKill, 0, 64),
                 bounded(config, at + ".pomme-milieu-secondes", base.midAppleSeconds, 0, 300));
+    }
+
+    /** fireball-royale: the settings of Fireball Royale, in seconds, items and blocks. */
+    static final class FireballRoyaleRules {
+        static final FireballRoyaleRules DEFAULT = new FireballRoyaleRules(3, 6, 8, 32, 8, 64, 3, 120, 300, 180, 20, 2, 600);
+
+        /** The fireballs of each life. */
+        final int fireballsStart;
+        /** The fireballs a player holds at most by the recharge (a kill or a chest gives more). */
+        final int fireballsMax;
+        /** A fireball and wool come back every this many seconds. */
+        final int rechargeSeconds;
+        /** The wool of each life. */
+        final int woolStart;
+        /** The wool given at each recharge. */
+        final int woolGiven;
+        /** The wool a player holds at most by the recharge. */
+        final int woolMax;
+        /** The fireballs a kill gives the killer. */
+        final int fireballsPerKill;
+        /** When the chests of the middle come; 0: at the start. */
+        final int middleChests;
+        /** When the beds go and the zone starts to close (the sudden death). */
+        final int suddenDeath;
+        /** The seconds the zone takes to close. */
+        final int zoneClosing;
+        /** The side of the zone once closed, in blocks. */
+        final int zoneFinal;
+        /** The health points a player out of the zone loses each second (2: a heart). */
+        final int zoneDamage;
+        /** The end: the team still in with the most kills wins, else it is a draw. */
+        final int duration;
+
+        FireballRoyaleRules(int fireballsStart, int fireballsMax, int rechargeSeconds, int woolStart, int woolGiven, int woolMax,
+                int fireballsPerKill, int middleChests, int suddenDeath, int zoneClosing, int zoneFinal, int zoneDamage,
+                int duration) {
+            this.fireballsStart = fireballsStart;
+            this.fireballsMax = fireballsMax;
+            this.rechargeSeconds = rechargeSeconds;
+            this.woolStart = woolStart;
+            this.woolGiven = woolGiven;
+            this.woolMax = woolMax;
+            this.fireballsPerKill = fireballsPerKill;
+            this.middleChests = middleChests;
+            this.suddenDeath = suddenDeath;
+            this.zoneClosing = zoneClosing;
+            this.zoneFinal = zoneFinal;
+            this.zoneDamage = zoneDamage;
+            this.duration = duration;
+        }
+    }
+
+    /** fireball-royale: see {@link FireballRoyaleRules} ({@link FireballRoyaleRules#DEFAULT} for each one missing). */
+    static FireballRoyaleRules fireballRoyale(ConfigurationSection config) {
+        FireballRoyaleRules base = FireballRoyaleRules.DEFAULT;
+        String at = "fireball-royale";
+        return new FireballRoyaleRules(bounded(config, at + ".boules-depart", base.fireballsStart, 0, 16),
+                bounded(config, at + ".boules-max", base.fireballsMax, 1, 32),
+                bounded(config, at + ".recharge-secondes", base.rechargeSeconds, 2, 60),
+                bounded(config, at + ".laine-depart", base.woolStart, 0, 64),
+                bounded(config, at + ".laine-recharge", base.woolGiven, 0, 64),
+                bounded(config, at + ".laine-max", base.woolMax, 0, 256),
+                bounded(config, at + ".boules-par-kill", base.fireballsPerKill, 0, 16),
+                bounded(config, at + ".coffres-milieu-secondes", base.middleChests, 0, 1800),
+                bounded(config, at + ".mort-subite-secondes", base.suddenDeath, 30, 3600),
+                bounded(config, at + ".zone-fermeture-secondes", base.zoneClosing, 10, 600),
+                bounded(config, at + ".zone-taille-finale", base.zoneFinal, 4, 200),
+                bounded(config, at + ".zone-degats", base.zoneDamage, 1, 20),
+                bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
     }
 
     /** rbw-scenarios: the settings of RBW Scenarios. */
@@ -1815,6 +1894,11 @@ final class BedwarsSettings {
     /** The settings of Tower Fast. */
     TowerFastRules towerFast() {
         return towerFast;
+    }
+
+    /** The settings of Fireball Royale. */
+    FireballRoyaleRules fireballRoyale() {
+        return fireballRoyale;
     }
 
     /** The settings of RBW Scenarios. */

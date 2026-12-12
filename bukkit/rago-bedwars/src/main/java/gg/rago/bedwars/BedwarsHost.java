@@ -376,6 +376,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new RushToMidGame(plugin, this, instance, mode.id(), name, sides);
             case TOWER_FAST:
                 return new TowerFastGame(plugin, this, instance, mode.id(), name, sides);
+            case FIREBALL_ROYALE:
+                return new FireballRoyaleGame(plugin, this, instance, mode.id(), name, sides);
             case RUSH_DEFENSE:
                 return new RushDefenseGame(plugin, this, instance, mode.id(), name, sides);
             case RBW_SCENARIOS:

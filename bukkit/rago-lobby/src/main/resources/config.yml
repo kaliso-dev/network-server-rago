@@ -120,7 +120,7 @@ categories:
     # Abel, 8/12: Swap Bed fight 1v3 in the category 1v3, and out of the menus Bed fight Handicap, Eco Rounds,
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast]
+      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -209,7 +209,7 @@ categories:
     # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
-      tower-fast-2v2]
+      tower-fast-2v2, fireball-royale-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -394,6 +394,15 @@ groupes:
       - "and 2v2: drop into the other"
       - "pool to score, bricks to tower"
       - "and block, no bed."
+  # Fireball Royale (Abel, 12/12): blaze powder, fire without the fireball of the Fireball fight
+  fireball-royale:
+    nom: "&aFireball Royale"
+    icone: BLAZE_POWDER
+    description:
+      - "Bed Wars with fireballs and no"
+      - "shop: loot chests, then the"
+      - "zone closes. 1v1, 2v2, four or"
+      - "eight players."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2299,6 +2308,57 @@ modes:
     description:
       - "Tower Fast, two against two:"
       - "one attacks, one defends."
+  # Fireball Royale (Abel, 12/12: « Créer un mod Fireball Fight x Bedwars, une fireball royale comme minemen mais en mieux »):
+  # Bed Wars with fireballs and no shop on the maps of Ranked Bedwars (those of First Rush with eight
+  # players): loot chests, then the sudden death and a closing zone (fireball-royale: in the config.yml of
+  # rago-bedwars). Four and eight players each for themselves. Last in the Duels, as each new mode
+  fireball-royale-1v1:
+    nom: "&aFireball Royale 1v1"
+    categorie: duels
+    groupe: fireball-royale
+    icone: BLAZE_POWDER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Fireball Royale, one against"
+      - "one: loot, fireballs, beds,"
+      - "then the zone closes."
+  fireball-royale-2v2:
+    nom: "&aFireball Royale 2v2"
+    categorie: duels
+    groupe: fireball-royale
+    icone: BLAZE_POWDER
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Fireball Royale, two against"
+      - "two: the last team in wins."
+  fireball-royale-1v1v1v1:
+    nom: "&aFireball Royale 1v1v1v1"
+    categorie: duels
+    groupe: fireball-royale
+    icone: BLAZE_POWDER
+    equipes: 4
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Fireball Royale, four players,"
+      - "each for themselves."
+  fireball-royale-8:
+    nom: "&aFireball Royale 8 Players"
+    categorie: duels
+    groupe: fireball-royale
+    icone: BLAZE_POWDER
+    equipes: 8
+    joueurs-par-equipe: 1
+    format: 8 players
+    classe: false
+    description:
+      - "Fireball Royale, eight players"
+      - "each for themselves, on a map"
+      - "of First Rush."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

@@ -10,6 +10,7 @@ import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -135,6 +136,7 @@ class BedwarsSettingsTest {
                 "rbw-roles-2v2", "rbw-roles-4v4", "bedwars-challenges-1v1", "bedwars-challenges-2v2", "rush-to-mid-1v1",
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
+                "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -348,6 +350,26 @@ class BedwarsSettingsTest {
         assertEquals(10, tower.maxMinutes);
         assertEquals(16, tower.bricksPerKill, "16 bricks a kill, as the TowerFast of Seaven");
         assertEquals(30, tower.midAppleSeconds);
+        // Fireball Royale (Abel, 12/12): the maps of Ranked Bedwars, those of First Rush with eight players
+        List<String> rbw = settings.mapsOf("rush-to-mid-1v1");
+        assertEquals(20, rbw.size(), "the 20 maps of Ranked Bedwars");
+        List<String> fourIslands = new ArrayList<>(rbw);
+        fourIslands.removeAll(Arrays.asList("Antenna", "Lectus"));
+        for (String royale : Arrays.asList("fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1")) {
+            assertEquals(BedwarsSettings.Kind.FIREBALL_ROYALE, settings.kind(royale), royale);
+            assertEquals(royale.endsWith("1v1v1v1") ? fourIslands : rbw, settings.mapsOf(royale),
+                    royale + (royale.endsWith("1v1v1v1") ? ": the 18 maps of four islands (Antenna and Lectus have two)" : ""));
+            assertFalse(settings.allForges(royale) || settings.allShops(royale), royale + ": no economy");
+            assertFalse(settings.neighbours(royale), royale + ": the islands across from each other");
+        }
+        assertEquals(BedwarsSettings.Kind.FIREBALL_ROYALE, settings.kind("fireball-royale-8"));
+        assertEquals(settings.mapsOf("first-rush"), settings.mapsOf("fireball-royale-8"), "eight players: the maps of First Rush");
+        assertEquals(10, settings.mapsOf("fireball-royale-8").size());
+        BedwarsSettings.FireballRoyaleRules royale = settings.fireballRoyale();
+        assertEquals(3, royale.fireballsStart, "3 fireballs a life (a choice of Claude)");
+        assertEquals(120, royale.middleChests, "the middle chests at 2:00");
+        assertEquals(300, royale.suddenDeath, "the sudden death at 5:00");
+        assertEquals(600, royale.duration);
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
