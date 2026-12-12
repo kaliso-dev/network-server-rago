@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [files, matchmaking, ranked, elo, saisons]
-maj: 2026-12-05
+maj: 2026-12-12
 code: game/rago-game-model (Matchmaker, ModeQueue, RatingWindow), bukkit/rago-lobby (QueueController, EloLadder, StatsBook, Season, RankedBans)
 ---
 # Files, Ranked et ELO
@@ -14,6 +14,7 @@ Retour à [[Catalogue des modes]]. Code : [[Code de rago-game-model]], [[Code de
 - Un joueur seul attend dans **3 files au plus** (`MAX_QUEUES`) ; la première partie trouvée le sort des autres ; « Leave the queue » (colorant rouge) ou `/queue leave` les quitte toutes. Les entraînements ne comptent pas dans les trois : on garde sa place en s'entraînant, et la partie trouvée sort de l'entraînement directement. Une party n'attend que dans une file.
 - Choix de map : un mode à plusieurs maps prêtes ouvre « Random map » ou une map précise (`/queue <mode> <map>`) ; on ne joue qu'avec ceux qui ont choisi la même map ou n'importe laquelle.
 - Partie impossible (aucune arène ou copie libre) : les joueurs gardent leur place.
+- **`/forcestart [mode]`** (PR #123, 12/12 ; Abel : « Pour pouvoir tester les mods, créé une commande admin /forcestart qui permet de lancer de force le mod de jeu meme si il n'y a pas tout les jouers, ca me permet de tester les mod de jeu de 2+ avec mon pote ou de tester les maps tout seuls. ») : pour les admins (`rago.admin` : owner, admin, dev ou op ; les autres lisent « Unknown command »). Depuis le lobby, la file où l'admin attend part tout de suite avec les joueurs qui y sont, l'admin seul aussi ; avec un mode, l'admin entre d'abord dans sa file. La party de l'admin reste ensemble ; chaque autre joueur (ou party) prend l'équipe la moins remplie qui a de la place : deux joueurs seuls dans une file 2v2 jouent 1 contre 1 (`Matchmaker.force`, `MatchProposal.forced`). Seuls les joueurs dans le lobby sont pris. Partie privée : ni stats, ni ELO, ni série de victoires ; en Ranked, ni vote de map ni draft. Seulement les modes dont la partie continue avec moins de joueurs (`BedwarsHost.FORCIBLE`, choix de Claude) : Bedwars Normal, Ranked Bedwars, SkyRise, First Rush, 2012 Bedwars, Fast Bed Wars, Tower Fast, Fireball Royale et Battle Royale ; les autres répondent « needs all its players » (les tours, les rôles, l'attaque contre la défense… demandent tous les joueurs). Sur la plateforme du Battle Royale, `/forcestart` fait partir la descente 5 s après avec les joueurs présents, même seul ([[Duels]]).
 
 ## Le Ranked
 - **Catégorie Ranked** (`classe`, `/ranked`, PNJ Ranked sur le point `prive` depuis le 23/11) : Ranked Bedwars 1v1 à 4v4 (`ranked-1v1` à `ranked-4v4`, un seul ELO, RBW) et cinq duels classés en 1v1 (`ranked-bed-fight-1v1`, `ranked-top-bridge-1v1`, `ranked-block-fight-1v1`, `ranked-sumo`, `ranked-boxing` ; `ranked-bridge-fight-1v1` retiré le 29/11, PR #66, Abel : « Oui enleve le aussi », son ELO gardé dans les stats sans être montré), chacun le même jeu que son mode non classé (même map, `kit-de:`), avec sa file et son ELO.

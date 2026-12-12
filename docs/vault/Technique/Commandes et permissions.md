@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [commandes, permissions]
-maj: 2026-12-09
+maj: 2026-12-12
 ---
 # Commandes et permissions
 
@@ -12,6 +12,7 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 - `rago.lobby.admin` (lobby : spawn, points, build), `rago.combat.admin` (`/kb`), `rago.bedwars.admin` (`/bw`), `rago.build.admin` et `rago.build.construire` (outils de build).
 - `rago.practice.mods` (op par défaut ; PR #68, pas encore fusionnée, installée sur le serveur de test) : le joueur reçoit, sur le canal `rago:practice`, les achats d'obsidienne de ses ennemis pour les mods de test d'Abel ([[Bed Wars]]).
 - `/owner` : seulement le compte de `outils-owner.compte` avec `rago.admin` ([[Outils Owner]]).
+- `/forcestart` : `rago.admin` ; les autres lisent « Unknown command » (PR #123, [[Files, Ranked et ELO]]).
 
 ## RagoLobby
 | Commande (alias) | Effet | Qui |
@@ -38,6 +39,7 @@ Tout est en anglais en jeu ; les anciens mots français (`quitter`, `accepter`, 
 | `/ban`, `/unban`, `/mutechat` | modération | `rago.mod` |
 | `/rank`, `/points`, `/booster give`, `/pack give`, `/style give|take` | administration (aussi console) | `rago.admin` |
 | `/owner reach|scaffold|off` | [[Outils Owner]] | compte Owner |
+| `/forcestart [mode]` | lancer tout de suite la file où l'on attend, avec les joueurs du lobby qui y sont, seul aussi (avec un mode : entrer d'abord dans sa file) ; sur la plateforme du Battle Royale, la descente part 5 s après ; partie privée (ni stats ni ELO) ; seulement les modes dont la partie continue avec moins de joueurs (PR #123, 12/12, [[Files, Ranked et ELO]]) | `rago.admin` |
 
 ## RagoPractice
 `/challenge` (`/defi`, `/dc` : défi du jour), `/aimtop`, `/speed` (Boxing : couper ou rendre la Speed), `/center` (`/centre` : Warm-up Arena: Classic, Arena Free avant le 8/12), `/records [joueur]` (`/pb`), `/host [sumo|brackets|lms]` (`rago.perk.host`), `/event [leave|cancel]`, `/join`, `/matchinv <code>` (inventaire de fin d'un duel), `/course` (`/courses`, `/coursemaker` : Course Maker, le menu des parcours ; `name <nom>` nomme son parcours, `play <numéro>` en joue un, `vote <numéro> like|dislike`, `remove <numéro>` enlève un de ses parcours, ou n'importe lequel avec `rago.course.manage`, op par défaut ; une confirmation d'abord ; [[Entraînements]]).
