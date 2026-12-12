@@ -18,7 +18,8 @@ import org.bukkit.scheduler.BukkitTask;
 /**
  * Top Bridge, as the owner plays it: no bed, no forge, no shop, only the fight on the platform of
  * the top bridge (the one he built on Antenna, on any map). The players start on top, each team on
- * its half, with the mode's kit (the lobby's kit editor: a stone sword and a stack of golden apples),
+ * its half, with the mode's kit (the lobby's kit editor: a stone sword, a stack of golden apples and
+ * 10 wool to clutch, Abel 12/12),
  * diamond leggings and boots with a leather helmet and chestplate in the team's colour, Protection
  * IV; one who falls off the platform is dead, as in the void.
  *
@@ -50,8 +51,11 @@ class TopBridgeGame extends BedwarsGame {
     static final long BETWEEN_TICKS = 20L;
     /** Between the end of a round and the next one: a tick, to be out of the event of the death. */
     static final long NEXT_ROUND_TICKS = 1L;
-    /** The kit when the lobby has none for the mode: the owner's fight kit. */
-    private static final ItemStack[] DEFAULT_KIT = {new ItemStack(Material.STONE_SWORD), new ItemStack(Material.GOLDEN_APPLE, 64)};
+    /** The wool of the kit, to clutch back on the bridge after a hit (Abel, 12/12: « 10 block pour pouvoir laisser le joeur clutch »). */
+    static final int CLUTCH_WOOL = 10;
+    /** The kit when the lobby has none for the mode: the owner's fight kit, and the wool to clutch. */
+    static final ItemStack[] DEFAULT_KIT = {new ItemStack(Material.STONE_SWORD), new ItemStack(Material.GOLDEN_APPLE, 64),
+            new ItemStack(Material.WOOL, CLUTCH_WOOL)};
 
     /** The private top bridge of a party (the Private games): the practice without rounds. */
     final boolean practice;

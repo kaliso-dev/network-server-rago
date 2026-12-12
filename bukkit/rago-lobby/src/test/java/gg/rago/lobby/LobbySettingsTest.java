@@ -480,6 +480,13 @@ class LobbySettingsTest {
         assertTrue(LobbySettings.load(withModeNpcs()).npc("partieprivee").modeIds().contains("bedwars-normal"));
         assertTrue(settings.display("top-bridge-1v1").kit() != null, "the kit of the rounds, arranged in the kit editor");
         assertEquals(Material.STONE_SWORD, settings.display("top-bridge-ffa").kit().item(0).material(), "the fight kit");
+        // Abel, 12/12: « Dans les mods top fight rajoute des block, 10 block pour pouvoir laisser le joeur clutch »
+        for (String topBridge : Arrays.asList("top-bridge-1v1", "top-bridge-2v2", "top-bridge-ffa")) {
+            assertEquals(KitItem.parse("WOOL 10"), settings.display(topBridge).kit().item(2), topBridge + ": 10 wool to clutch");
+            assertNull(settings.display(topBridge).kit().item(3), topBridge + ": nothing more");
+        }
+        assertEquals("top-bridge-1v1", settings.kitMode("ranked-top-bridge-1v1"), "the wool of Top Bridge 1v1 too");
+        assertEquals("top-bridge-2v2", settings.kitMode("top-bridge-rotation-2v2"), "the wool of Top Bridge 2v2 too");
         int shown = 0;
         for (ModeCategory category : settings.categories()) {
             List<LobbySettings.Entry> entries = settings.entriesIn(category.id());

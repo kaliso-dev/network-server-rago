@@ -188,7 +188,10 @@ class LobbyFightTest {
         assertEquals(64, full.get(1).getAmount(), "a stack of golden apples");
         assertEquals(3, full.get(2).getAmount(), "3 fireballs");
         assertEquals(Material.ENDER_PEARL, full.get(3).getType());
-        assertEquals(2, FfaGame.fightKit(false).size(), "on the top bridge: the sword and the apples");
+        List<ItemStack> bridge = FfaGame.fightKit(false);
+        assertEquals(3, bridge.size(), "on the top bridge: the sword, the apples and the wool to clutch");
+        assertEquals(Material.WOOL, bridge.get(2).getType());
+        assertEquals(10, bridge.get(2).getAmount(), "Abel, 12/12: « 10 block pour pouvoir laisser le joeur clutch »");
         assertEquals(-90f, LobbyFight.yaw(1, 0), 1e-3, "east");
         assertEquals(0f, LobbyFight.yaw(0, 1), 1e-3, "south");
         assertEquals(180f, Math.abs(LobbyFight.yaw(0, -1)), 1e-3, "north");

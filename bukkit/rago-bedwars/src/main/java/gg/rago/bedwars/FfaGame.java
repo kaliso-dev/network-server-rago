@@ -565,12 +565,15 @@ final class FfaGame extends BedwarsGame {
 
     /**
      * The owner's fight kit, when the lobby has none for the mode: a stone sword and a stack of
-     * golden apples; the FFA's (full) adds 3 fireballs, a pearl, 2 stacks of wool and shears.
+     * golden apples; on the top bridge, 10 wool to clutch (Abel, 12/12); the FFA's (full) adds 3
+     * fireballs, a pearl, 2 stacks of wool and shears.
      */
     static List<ItemStack> fightKit(boolean full) {
         List<ItemStack> items = new ArrayList<>(java.util.Arrays.asList(new ItemStack(Material.STONE_SWORD),
                 new ItemStack(Material.GOLDEN_APPLE, 64)));
-        if (full) {
+        if (!full) {
+            items.add(new ItemStack(Material.WOOL, TopBridgeGame.CLUTCH_WOOL));
+        } else {
             items.add(new ItemStack(Material.FIREBALL, 3));
             items.add(new ItemStack(Material.ENDER_PEARL));
             items.add(new ItemStack(Material.WOOL, 64));
