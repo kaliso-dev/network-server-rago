@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt]
+      bed-hunt, bridge-race]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -2436,6 +2436,23 @@ modes:
     description:
       - "Bed Hunt, two against two:"
       - "one guards, one hunts."
+  # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): an open game on RagoSkyway, a map of its
+  # own the plugin makes (bridge-race: in the config.yml of rago-bedwars): 2 to 8 players bridge east from
+  # island to island and knock each other into the void, each fall costs a life. One mode, so no group of its
+  # own; one team here, the game puts each in a colour of its own. Last in the Duels, as each new mode
+  bridge-race:
+    nom: "&aBridge Race"
+    categorie: duels
+    icone: GOLD_BLOCK
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "2 to 8 players bridge from"
+      - "island to island and knock"
+      - "each other off. Limited lives:"
+      - "first on the Summit wins."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

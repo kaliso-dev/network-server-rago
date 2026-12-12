@@ -83,6 +83,9 @@ modes:
   # the plugin makes the first time it is played (as TowerFast)
   bed-hunt-1v1: [RagoWilds]
   bed-hunt-2v2: [RagoWilds]
+  # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): RagoSkyway, islands in the sky in a
+  # row the plugin makes the first time it is played (as TowerFast)
+  bridge-race: [RagoSkyway]
   # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
   emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -248,6 +251,12 @@ modes:
 #              loot chests in the buildings, at the tops and in the depths; each team hides its
 #              bed in the valley first, then the hunt: the beds beat, a kill shows the victim's
 #              bed, later every bed is shown, then they go (bed-hunt: below)
+#   bridge-race  Bridge Race (Abel, 12/12: a race of bridges to a far island, with limited lives):
+#              on RagoSkyway, islands in the sky the plugin makes, an open game of 2 to 8 players
+#              each for themselves; they bridge east from island to island with their wool and
+#              knock each other into the void with bare hands; each island is a checkpoint (the
+#              wool full again, the place one comes back to), each fall costs a life; the first on
+#              the Summit wins (bridge-race: below)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -393,6 +402,7 @@ jeux:
   battle-royale-duo: battle-royale
   bed-hunt-1v1: bed-hunt
   bed-hunt-2v2: bed-hunt
+  bridge-race: bridge-race
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -621,6 +631,23 @@ bed-hunt:
   lits-reveles-secondes: 360
   mort-subite-secondes: 540
   duree-secondes: 720
+
+# Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): an open game of joueurs-min to
+# joueurs-max players (2 to 8, each on a pad of the Gate); it starts attente-secondes (5 to 300) after
+# joueurs-min are in, attente-pleine-secondes (3 to 60) once full. Each player has vies lives (1 to 20) and
+# laine wool (16 to 64), full again at each checkpoint; after a fall a player comes back on the last
+# checkpoint they reached in reapparition-secondes (0 to 10). At duree-secondes (120 to 3600) the player still
+# in who went the farthest wins, else it is a draw. Limited lives: Abel's; the values are choices of Claude,
+# to set in game with Abel.
+bridge-race:
+  joueurs-min: 2
+  joueurs-max: 8
+  attente-secondes: 30
+  attente-pleine-secondes: 10
+  vies: 3
+  laine: 64
+  reapparition-secondes: 3
+  duree-secondes: 480
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

@@ -171,8 +171,10 @@ final class LobbySettings {
                             + "\" are all of one category");
                 }
             }
-            // one item in the category's menu: the mode, or its group the first time
-            if (display.category() != null && (display.group() == null || groupsSeen.add(display.group()))) {
+            // one item in the category's menu: the mode, or its group the first time; a hidden mode (cache:
+            // true) is not in the menu, so it takes no room there
+            if (display.category() != null && !display.hidden()
+                    && (display.group() == null || groupsSeen.add(display.group()))) {
                 int count = perCategory.merge(display.category(), 1, Integer::sum);
                 if (count > MAX_MODES_PER_CATEGORY) {
                     throw new IllegalArgumentException("modes." + id + ".categorie: " + MAX_MODES_PER_CATEGORY

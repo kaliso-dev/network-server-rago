@@ -155,7 +155,7 @@ final class BedwarsHost implements MatchHost, Listener {
     static final Set<BedwarsSettings.Kind> FORCIBLE = Collections.unmodifiableSet(EnumSet.of(BedwarsSettings.Kind.CLASSIC,
             BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
             BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE,
-            BedwarsSettings.Kind.BED_HUNT));
+            BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -449,6 +449,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new BattleRoyaleGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
             case BED_HUNT:
                 return new BedHuntGame(plugin, this, instance, mode.id(), name, sides);
+            case BRIDGE_RACE:
+                return new BridgeRaceGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }

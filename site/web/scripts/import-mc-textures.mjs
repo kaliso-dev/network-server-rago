@@ -57,6 +57,7 @@ const ITEMS = {
   FIREWORK: { item: 'items/fireworks.png' },
   GLOWSTONE_DUST: { item: 'items/glowstone_dust.png' },
   GOLD_AXE: { item: 'items/gold_axe.png' },
+  GOLD_BLOCK: { block: { top: 'blocks/gold_block.png', side: 'blocks/gold_block.png' } },
   GOLD_INGOT: { item: 'items/gold_ingot.png' },
   GOLD_PICKAXE: { item: 'items/gold_pickaxe.png' },
   GOLD_SWORD: { item: 'items/gold_sword.png' },
