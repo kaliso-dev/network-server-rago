@@ -120,7 +120,7 @@ categories:
     # Abel, 8/12: Swap Bed fight 1v3 in the category 1v3, and out of the menus Bed fight Handicap, Eco Rounds,
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid]
+      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -208,7 +208,8 @@ categories:
       - "placement..."
     # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
-      first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2]
+      first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
+      tower-fast-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -384,6 +385,15 @@ groupes:
       - "Ranked Bedwars and hold it 3"
       - "seconds: your diamond, the"
       - "mid, then the other base."
+  # Tower Fast (Abel, 12/12): a block of bricks, the blocks of the kit
+  tower-fast:
+    nom: "&aTower Fast"
+    icone: BRICK
+    description:
+      - "The TowerFast of Seaven in 1v1"
+      - "and 2v2: drop into the other"
+      - "pool to score, bricks to tower"
+      - "and block, no bed."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2260,6 +2270,35 @@ modes:
     description:
       - "Rush to Mid, two against two:"
       - "one holds, one stops them."
+  # Tower Fast (Abel, 12/12: « Intégrer un mod Tower Fast comme Seaven Games mais jouable en 1v1 et double »): the
+  # TowerFast of Seaven Games (4v4 only there) on its own map, made by the plugin (tower-fast: in the
+  # config.yml of rago-bedwars): drop into the pool of the other team to score, first to 5 in 1v1 and
+  # 7 in 2v2; the kit of TowerFast at each life. Last in the Duels, as each new mode
+  tower-fast-1v1:
+    nom: "&aTower Fast 1v1"
+    categorie: duels
+    groupe: tower-fast
+    icone: BRICK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # with full leather armour in the colour of the team; 16 bricks and the golden apples of the victim for a kill
+    kit: [STONE_SWORD, "GOLDEN_APPLE 4", "BRICK 64", IRON_PICKAXE]
+    description:
+      - "Tower Fast, one against one:"
+      - "first to 5 points."
+  tower-fast-2v2:
+    nom: "&aTower Fast 2v2"
+    categorie: duels
+    groupe: tower-fast
+    icone: BRICK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: tower-fast-1v1
+    description:
+      - "Tower Fast, two against two:"
+      - "one attacks, one defends."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

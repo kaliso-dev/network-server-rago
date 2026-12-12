@@ -82,11 +82,12 @@ final class MapStore {
     }
 
     /**
-     * True for a map made for its own modes, with no bed (Capture the Flag, Rising Void): only the
-     * modes that name it play on it, never a game of Bed Wars.
+     * True for a map made for its own modes, with no bed (Capture the Flag, Rising Void, Tower Fast):
+     * only the modes that name it play on it, never a game of Bed Wars.
      */
     static boolean ownModesOnly(String world) {
-        return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world);
+        return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world)
+                || TowerFastMap.WORLD.equalsIgnoreCase(world);
     }
 
     /**

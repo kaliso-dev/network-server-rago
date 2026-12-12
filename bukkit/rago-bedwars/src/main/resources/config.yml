@@ -66,6 +66,9 @@ modes:
   rising-void-1v1: [RisingVoid]
   rising-void-2v2: [RisingVoid]
   rising-void-1v1v1v1: [RisingVoid]
+  # Tower Fast (Abel, 12/12): its own map, made by the plugin the first time it is played
+  tower-fast-1v1: [TowerFast]
+  tower-fast-2v2: [TowerFast]
   # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
   emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -203,6 +206,13 @@ modes:
 #              point is a race to a goal held with no enemy in it to score: the diamond generator
 #              of the team's side, then the middle of the map, then the other base, and again; one
 #              comes back after a death, the map is made as it was after each point
+#   tower-fast  Tower Fast (Abel, 12/12: the TowerFast of Seaven Games, 4v4 there, in 1v1 and 2v2):
+#              on the map TowerFast, made by the plugin, two bases each with its pool (a dry pit in
+#              its middle) joined to a middle island by bridges; no bed: drop into the other team's
+#              pool to score, back to the spawn after; nobody builds in or over a pool, the build
+#              limit a few blocks over the bases; the kit of TowerFast at each life (a stone sword,
+#              4 golden apples, 64 bricks, an iron pickaxe), bricks and the victim's golden apples
+#              for a kill, a golden apple in the middle now and then (tower-fast: below)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -338,6 +348,8 @@ jeux:
   rising-void-1v1: rising-void
   rising-void-2v2: rising-void
   rising-void-1v1v1v1: rising-void
+  tower-fast-1v1: tower-fast
+  tower-fast-2v2: tower-fast
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -484,6 +496,20 @@ rush-to-mid:
   rayon: 3
   minutes-max: 15
   laine-en-plus: 64
+
+# Tower Fast (Abel, 12/12: « Intégrer un mod Tower Fast comme Seaven Games mais jouable en 1v1 et double »): the points to win, a
+# 1v1 (points-victoire-1v1) and a 2v2 (points-victoire-equipes), 1 to 20; minutes-max, the minutes of
+# play at most, then the team ahead wins, else a draw (3 to 30); briques-par-kill, the bricks a kill
+# gives (0 to 64), with the golden apples of the victim, one at least; pomme-milieu-secondes, a golden
+# apple in the middle every this many seconds while none lies there (0: none, up to 300). The
+# TowerFast of Seaven is first to 10 in 20 minutes in 4v4, with 16 bricks a kill; first to 5 and 7 in
+# 10 minutes is a choice of Claude for the 1v1 and the 2v2. To set in game with Abel.
+tower-fast:
+  points-victoire-1v1: 5
+  points-victoire-equipes: 7
+  minutes-max: 10
+  briques-par-kill: 16
+  pomme-milieu-secondes: 30
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

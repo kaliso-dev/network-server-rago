@@ -128,6 +128,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(CtfMaps.CASTLE, CtfMaps::castlePlan, CtfMaps::castleLayout);
         // the map of Rising Void, the same way
         ctfMap(RisingVoidMap.WORLD, RisingVoidMap::plan, RisingVoidMap::layout);
+        // the map of Tower Fast, the same way
+        ctfMap(TowerFastMap.WORLD, TowerFastMap::plan, TowerFastMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
