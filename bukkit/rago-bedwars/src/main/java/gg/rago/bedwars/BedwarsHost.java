@@ -992,6 +992,10 @@ final class BedwarsHost implements MatchHost, Listener {
         // the void; in a game played on the top bridge, a fall off its platform (not for a spectator)
         if (to.getY() < game.instance().map().voidY() || (to.getY() < game.fallLine()
                 && event.getPlayer().getGameMode() != org.bukkit.GameMode.SPECTATOR)) {
+            if (game instanceof BattleRoyaleGame && ((BattleRoyaleGame) game).rescueGlider(event.getPlayer())) {
+                // a glider of the Battle Royale that a lag carried past its rescue: put down on an island
+                return;
+            }
             game.kill(event.getPlayer(), null, true);
         }
     }
@@ -1630,7 +1634,7 @@ final class BedwarsHost implements MatchHost, Listener {
             return;
         }
         if (event.getAction() == Action.RIGHT_CLICK_BLOCK && CHESTS.contains(event.getClickedBlock().getType())
-                && !(player.isSneaking() && item != null && item.getType().isBlock())) {
+                && !(player.isSneaking() && item != null && (item.getType().isBlock() || BattleRoyaleGame.isTeamBed(item)))) {
             // the chests of the islands and the ender chests, those of this game
             event.setCancelled(true);
             if (playing(player) == game) {

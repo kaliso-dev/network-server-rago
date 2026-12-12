@@ -125,6 +125,11 @@ final class BattleRoyaleGame extends BedwarsGame {
     private final Map<Long, Inventory> loot = new HashMap<>();
     /** The players still gliding down, and when they jumped. */
     private final Map<UUID, Long> gliding = new HashMap<>();
+    /**
+     * The gliders the server has seen in the air: only then is the client's word that one stands on
+     * something taken (in the first ticks after the floor goes, the client still says it stands on it).
+     */
+    private final Set<UUID> airborne = new HashSet<>();
     /** Where each player whose team's bed was used comes back (its place). */
     private final Map<UUID, Location> respawnAt = new HashMap<>();
     /** The teams whose bed is gone (used, broken, or taken by the zone): no bed to put any more. */
@@ -234,6 +239,7 @@ final class BattleRoyaleGame extends BedwarsGame {
             cancel(old.respawn);
         }
         gliding.remove(id);
+        airborne.remove(id);
         respawnAt.remove(id);
         outside.remove(id);
     }
@@ -339,6 +345,7 @@ final class BattleRoyaleGame extends BedwarsGame {
     @Override
     void left(Gamer gamer) {
         gliding.remove(gamer.id);
+        airborne.remove(gamer.id);
         respawnAt.remove(gamer.id);
         outside.remove(gamer.id);
         if (phase != Phase.WAITING) {
@@ -434,6 +441,7 @@ final class BattleRoyaleGame extends BedwarsGame {
             instance.build(block, Material.AIR, (byte) 0);
         }
         platform.clear();
+        airborne.clear();
         long now = System.currentTimeMillis();
         for (Gamer gamer : gamers.values()) {
             Player player = Bukkit.getPlayer(gamer.id);
@@ -465,17 +473,23 @@ final class BattleRoyaleGame extends BedwarsGame {
             if (gamer == null || player == null || !present(gamer) || gamer.eliminated || gamer.respawning
                     || player.getGameMode() == GameMode.SPECTATOR) {
                 it.remove();
+                airborne.remove(entry.getKey());
                 continue;
             }
             player.setFallDistance(0f);
-            if (landed(player)) {
+            if (!isOnGround(player)) {
+                airborne.add(gamer.id);
+            }
+            if (landed(player, airborne.contains(gamer.id))) {
                 it.remove();
+                airborne.remove(gamer.id);
                 continue;
             }
             Location at = player.getLocation();
             boolean late = now - entry.getValue() > royale.glideSeconds * 1000L;
             if (late || at.getY() < rescue) {
                 it.remove();
+                airborne.remove(gamer.id);
                 putDown(player, late);
                 continue;
             }
@@ -490,11 +504,37 @@ final class BattleRoyaleGame extends BedwarsGame {
         return new Vector(-Math.sin(radians) * forward, -(diving ? DIVE_DOWN : GLIDE_DOWN), Math.cos(radians) * forward);
     }
 
-    /** True once a glider stands on something, or is in water or lava. */
-    @SuppressWarnings("deprecation") // Entity#isOnGround: told by the client, enough to stop a glide
-    private static boolean landed(Player player) {
+    /**
+     * True once a glider stands on something, or is in water or lava. The client's word that it stands
+     * counts only once the server has seen the glider in the air ({@link #airborne}); the blocks under
+     * its feet are the server's own.
+     */
+    private static boolean landed(Player player, boolean seenInAir) {
         Block feet = player.getLocation().getBlock();
-        return player.isOnGround() || feet.isLiquid() || feet.getRelative(BlockFace.DOWN).getType().isSolid();
+        return landed(isOnGround(player), seenInAir, feet.isLiquid(), feet.getRelative(BlockFace.DOWN).getType().isSolid());
+    }
+
+    /** The rule of {@link #landed(Player, boolean)}: the client's word, once seen in the air, or the server's blocks. */
+    static boolean landed(boolean clientOnGround, boolean seenInAir, boolean inLiquid, boolean solidUnder) {
+        return (seenInAir && clientOnGround) || inLiquid || solidUnder;
+    }
+
+    @SuppressWarnings("deprecation") // Entity#isOnGround: told by the client
+    private static boolean isOnGround(Player player) {
+        return player.isOnGround();
+    }
+
+    /**
+     * A glider below the void (a lag carried them past the rescue height between two ticks): put down on
+     * the nearest island rather than killed. False if the player does not glide.
+     */
+    boolean rescueGlider(Player player) {
+        if (gliding.remove(player.getUniqueId()) == null) {
+            return false;
+        }
+        airborne.remove(player.getUniqueId());
+        putDown(player, false);
+        return true;
     }
 
     /** A glider who would miss the islands (or glides too long): on the nearest spawn of the four maps. */
@@ -873,11 +913,29 @@ final class BattleRoyaleGame extends BedwarsGame {
         return false;
     }
 
-    /** Where the bed was, for a player coming back on it; else the team's spawn. */
+    /**
+     * Where the bed was, for a player coming back on it, if still free and on something; else (built
+     * over, or what it stood on broken) the nearest island. Without a bed, the team's spawn.
+     */
     @Override
     Location spawnOf(Gamer gamer) {
         Location bed = respawnAt.get(gamer.id);
-        return bed != null ? bed.clone() : super.spawnOf(gamer);
+        if (bed == null) {
+            return super.spawnOf(gamer);
+        }
+        Block feet = bed.getBlock();
+        if (!feet.getType().isSolid() && !feet.getRelative(BlockFace.UP).getType().isSolid()
+                && feet.getRelative(BlockFace.DOWN).getType().isSolid()) {
+            return bed.clone();
+        }
+        MapPoint spot = nearest(points(BattleRoyaleMaps.SPAWNS), bed.getX(), bed.getZ());
+        if (spot == null) {
+            return bed.clone();
+        }
+        Location to = spot.in(instance.world());
+        to.setYaw(bed.getYaw());
+        to.setPitch(0f);
+        return to;
     }
 
     @Override
@@ -934,7 +992,8 @@ final class BattleRoyaleGame extends BedwarsGame {
         if (!wall && !named(item, Material.WOOD_STAIRS, RAMP_NAME)) {
             return false;
         }
-        if (opensChest(player, player.getTargetBlock((Set<Material>) null, 5))) {
+        // a chest within reach opens (the click is on it); further, the build goes on
+        if (opensChest(player, player.getTargetBlock((Set<Material>) null, 4))) {
             return false;
         }
         Gamer gamer = gamers.get(player.getUniqueId());
@@ -1287,6 +1346,7 @@ final class BattleRoyaleGame extends BedwarsGame {
         glide = null;
         loot.clear();
         gliding.clear();
+        airborne.clear();
         respawnAt.clear();
         bedsGone.clear();
         outside.clear();

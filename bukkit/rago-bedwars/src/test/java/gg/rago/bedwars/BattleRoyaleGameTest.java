@@ -49,6 +49,16 @@ class BattleRoyaleGameTest {
     }
 
     @Test
+    void aGliderLandsOnlyOnceSeenInTheAir() {
+        // the first tick after the floor goes: the client still says it stands on the platform
+        assertFalse(BattleRoyaleGame.landed(true, false, false, false), "not on the floor just gone");
+        assertFalse(BattleRoyaleGame.landed(false, true, false, false), "in the air");
+        assertTrue(BattleRoyaleGame.landed(true, true, false, false), "on the ground, once seen in the air");
+        assertTrue(BattleRoyaleGame.landed(true, false, false, true), "the server sees a block under the feet");
+        assertTrue(BattleRoyaleGame.landed(false, false, true, false), "in water or lava");
+    }
+
+    @Test
     void theGlideGoesTheWayThePlayerLooksAndDivesWhenSneaking() {
         Vector south = BattleRoyaleGame.glideVelocity(0f, false);
         assertEquals(0, south.getX(), 1e-9);
