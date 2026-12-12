@@ -122,6 +122,8 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `rbw-roles-4v4` | RBW Roles 4v4 | 4v4 ; groupe `rbw-roles` (PR #107) | RagoBedwars | Bed fight, four against four: a bridger, a rusher, a defender and a support in each team. |
 | `rush-to-mid-1v1` | Rush to Mid 1v1 | 1v1 ; groupe `rush-to-mid` (PR #109) | RagoBedwars | Rush to Mid, one against one: bridge fast, hold the goal. |
 | `rush-to-mid-2v2` | Rush to Mid 2v2 | 2v2 ; groupe `rush-to-mid` (PR #109) | RagoBedwars | Rush to Mid, two against two: one holds, one stops them. |
+| `tower-fast-1v1` | Tower Fast 1v1 | 1v1 ; groupe `tower-fast` (PR #120, 12/12) | RagoBedwars | Tower Fast, one against one: first to 5 points. |
+| `tower-fast-2v2` | Tower Fast 2v2 | 2v2 ; groupe `tower-fast` (PR #120, 12/12) | RagoBedwars | Tower Fast, two against two: one attacks, one defends. |
 | `pillar-race-1v1` | Pillar Race 1v1 | 1v1 (PR #110) ; **caché depuis le 8/12** (`cache: true`, Abel : « Pillar Race : Enlever » ; PR #115) | RagoPractice | Pillar up side by side to the height limit, then bridge to the island: first on it scores. Hits only push. First to 5. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `block-fight-1v1` | Block placement 1v1 | 1v1 ; groupe `block-placement` | RagoPractice | On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100. |

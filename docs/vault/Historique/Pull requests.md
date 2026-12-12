@@ -48,6 +48,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #111 | Add Course Maker: players build bridge and clutch courses, vote, weekly rotation | `claude/course-maker` | pile du 1/12 au 6/12, base `claude/pillar-race` ; ouverte le 6/12 |
 | #112 | Add RBW Scenarios: situations of a real game against RagoBot, a record each | `claude/rbw-scenarios` | pile du 1/12 au 6/12, base `claude/course-maker` ; ouverte le 6/12 |
 | #113 | Abel's feedback of 6/12: one start in Course Maker, its own corner, no Fireball Lab, RagoBot last | `claude/abel-feedback-6-12` | pile du 1/12 au 6/12, base `claude/rbw-scenarios` ; ouverte le 6/12 |
+| #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
 | #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
 | #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |
 | #115 | Abel's feedback of 8/12: modes out of the menus, a 1v3 category, Bed Rush across | `claude/abel-feedback-8-12` | pile du 1/12 au 8/12, base `claude/bed-rush` ; ouverte le 8/12 |
