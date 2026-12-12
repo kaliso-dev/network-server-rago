@@ -59,6 +59,8 @@ final class BattleRoyaleGame extends BedwarsGame {
 
     /** The game starts once two teams are in (and battle-royale.joueurs-min players). */
     static final int MIN_TEAMS = 2;
+    /** The seconds before the drop once an admin forced the start (/forcestart). */
+    static final int FORCED_WAIT_SECONDS = 5;
     /**
      * What the loot chests hold, by tier (the chests of the islands, those of their tops and
      * depths, those of the keep and the shrines, the supply drops): ids of the items of the shop,
@@ -143,6 +145,8 @@ final class BattleRoyaleGame extends BedwarsGame {
     private BukkitTask glide;
     /** The seconds before the start once two teams are in; -1 while it waits for them. */
     private int waitLeft = -1;
+    /** True once an admin forced the start (/forcestart): it starts with the players there, alone too. */
+    private boolean forced;
     /** The middle of the zone (x, z) and its side at the start. */
     private double zoneX;
     private double zoneZ;
@@ -299,15 +303,34 @@ final class BattleRoyaleGame extends BedwarsGame {
                 + "/spawn takes you back to the lobby.");
     }
 
+    /**
+     * /forcestart: the drop comes in {@value #FORCED_WAIT_SECONDS} seconds with the players on the
+     * platform, however few (alone too). False once the game has started.
+     */
+    @Override
+    boolean forceStart() {
+        if (phase != Phase.WAITING || waiting == null) {
+            return false;
+        }
+        forced = true;
+        if (waitLeft < 0 || waitLeft > FORCED_WAIT_SECONDS) {
+            waitLeft = FORCED_WAIT_SECONDS;
+        }
+        broadcast(ChatColor.YELLOW + "An admin started the Battle Royale with the " + present().size() + " player"
+                + (present().size() > 1 ? "s" : "") + " here!", Sound.NOTE_PLING);
+        sidebars();
+        return true;
+    }
+
     private void waitingSecond() {
         if (phase != Phase.WAITING) {
             return;
         }
-        if (teamsHere() < MIN_TEAMS || present().size() < royale.minPlayers) {
-            if (present().isEmpty()) {
-                close();
-                return;
-            }
+        if (present().isEmpty()) {
+            close();
+            return;
+        }
+        if (!forced && (teamsHere() < MIN_TEAMS || present().size() < royale.minPlayers)) {
             if (waitLeft >= 0) {
                 waitLeft = -1;
                 broadcast(ChatColor.YELLOW + "Not enough players any more: waiting for more.", null);

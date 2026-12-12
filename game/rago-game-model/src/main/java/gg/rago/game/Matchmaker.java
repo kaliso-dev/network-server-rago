@@ -10,6 +10,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiPredicate;
+import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 
 /**
@@ -308,6 +309,70 @@ public final class Matchmaker {
     /** How many players wait, in one queue or more. */
     public int waitingTotal() {
         return queuesOf.size();
+    }
+
+    /**
+     * The match an admin starts now in this mode's queue (/forcestart): the player with their party
+     * first, then the others in the order they came, each player alone or party together in a team
+     * ({@link #spread}). Only the players {@code available} (online, in the lobby). Null if the player
+     * does not wait in this queue, or is not available. The entries stay in the queue: the match takes
+     * its players out of it when it starts.
+     */
+    public MatchProposal force(UUID player, String modeId, Predicate<UUID> available) {
+        ModeQueue queue = queues.get(modeId);
+        if (queue == null || !isWaiting(player, modeId)) {
+            return null;
+        }
+        List<QueueEntry> first = queue.withParty(player);
+        Set<UUID> taken = new HashSet<>();
+        for (QueueEntry entry : first) {
+            if (!available.test(entry.player())) {
+                return null;
+            }
+            taken.add(entry.player());
+        }
+        Map<UUID, List<QueueEntry>> others = new LinkedHashMap<>();
+        for (QueueEntry entry : queue.entries()) {
+            if (!taken.contains(entry.player())) {
+                others.computeIfAbsent(entry.unit(), unit -> new ArrayList<>()).add(entry);
+            }
+        }
+        List<List<QueueEntry>> units = new ArrayList<>();
+        units.add(first);
+        for (List<QueueEntry> unit : others.values()) {
+            boolean all = true;
+            for (QueueEntry entry : unit) {
+                all &= available.test(entry.player());
+            }
+            if (all) {
+                units.add(unit);
+            }
+        }
+        return MatchProposal.forced(queue.mode(), spread(queue.mode(), units));
+    }
+
+    /**
+     * Puts these units (a player alone, or a party together) into the mode's teams, in their order:
+     * each in the first of the teams with the fewest players that has room for it, so that two
+     * players alone play against each other. A unit with room nowhere stays out.
+     */
+    static List<List<QueueEntry>> spread(GameMode mode, List<List<QueueEntry>> units) {
+        List<List<QueueEntry>> teams = new ArrayList<>();
+        for (int i = 0; i < mode.teams(); i++) {
+            teams.add(new ArrayList<>());
+        }
+        for (List<QueueEntry> unit : units) {
+            List<QueueEntry> best = null;
+            for (List<QueueEntry> team : teams) {
+                if (team.size() + unit.size() <= mode.playersPerTeam() && (best == null || team.size() < best.size())) {
+                    best = team;
+                }
+            }
+            if (best != null) {
+                best.addAll(unit);
+            }
+        }
+        return teams;
     }
 
     /**

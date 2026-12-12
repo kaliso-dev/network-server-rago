@@ -1044,6 +1044,79 @@ final class QueueController {
         return false;
     }
 
+    /**
+     * /forcestart [mode], for an admin (Abel, 12/12: « créé une commande admin /forcestart qui permet
+     * de lancer de force le mod de jeu meme si il n'y a pas tout les jouers, ca me permet de tester les
+     * mod de jeu de 2+ avec mon pote ou de tester les maps tout seuls »). In a game that waits for its
+     * players (the platform of the Battle Royale): it starts now. In the lobby: the queue the admin
+     * waits in (that of the mode named, joined first if need be; else the first one) starts now with
+     * the players in it, the admin's party and those in the lobby, each alone in a team of their own
+     * as long as there are teams ({@link gg.rago.game.Matchmaker#force}). A private game: no stats, no
+     * ELO. Only for the modes whose host plays with fewer players ({@link MatchHost#forcible}).
+     */
+    void forceStart(Player admin, GameMode mode) {
+        UUID id = admin.getUniqueId();
+        if (heldOf(id) != null) {
+            admin.sendMessage(ChatColor.GRAY + "Your ranked game starts in a moment.");
+            return;
+        }
+        if (state.isInGame(admin)) {
+            String from = state.gameOf(id);
+            MatchHost host = from == null ? null : hosts.get(from);
+            boolean started;
+            try {
+                started = host != null && host.forceStart(admin);
+            } catch (RuntimeException e) {
+                logger.log(Level.WARNING, "The mode " + from + " could not force the start of its game", e);
+                started = false;
+            }
+            if (!started) {
+                admin.sendMessage(ChatColor.RED + "Your game waits for nobody: nothing to start. " + ChatColor.GRAY
+                        + "From the lobby (/l), join a queue, then /forcestart.");
+            }
+            return;
+        }
+        if (mode != null && !matchmaker.isWaiting(id, mode.id())) {
+            join(admin, mode);
+            if (!matchmaker.isWaiting(id, mode.id())) {
+                // joining told why not (a mode played with a party, a private game...)
+                return;
+            }
+        }
+        GameMode target = mode != null ? mode : matchmaker.queueOf(id);
+        if (target == null) {
+            admin.sendMessage(ChatColor.RED + "You wait in no queue. " + ChatColor.GRAY
+                    + "Join a mode first (compass or /queue <mode>), then /forcestart; or /forcestart <mode>.");
+            return;
+        }
+        MatchHost host = hosts.get(target.id());
+        MatchProposal match = host == null ? null : matchmaker.force(id, target.id(), other -> {
+            Player player = Bukkit.getPlayer(other);
+            return player != null && state.isInLobby(player) && heldOf(other) == null;
+        });
+        if (match == null) {
+            admin.sendMessage(ChatColor.RED + ChatColor.stripColor(target.name()) + " cannot start now.");
+            return;
+        }
+        boolean forcible;
+        try {
+            forcible = host.forcible(match);
+        } catch (RuntimeException e) {
+            logger.log(Level.WARNING, "The mode " + target.id() + " could not tell if it starts with fewer players", e);
+            forcible = false;
+        }
+        if (!forcible) {
+            admin.sendMessage(ChatColor.RED + ChatColor.stripColor(target.name()) + " needs all its players: "
+                    + "/forcestart does not start it.");
+            return;
+        }
+        int players = match.players().size();
+        tell(match, ChatColor.GOLD + admin.getName() + ChatColor.YELLOW + " force-started " + target.name() + ChatColor.YELLOW
+                + " with " + players + " player" + (players > 1 ? "s" : "") + ChatColor.GRAY + " (counts in no stats).");
+        logger.info(admin.getName() + " force-started " + target.id() + " with " + match.players());
+        startDirect(match, true, false);
+    }
+
     int waiting(String modeId) {
         return matchmaker.waiting(modeId);
     }

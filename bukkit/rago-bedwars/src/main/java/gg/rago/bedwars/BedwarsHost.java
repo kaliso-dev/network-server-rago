@@ -147,6 +147,26 @@ final class BedwarsHost implements MatchHost, Listener {
 
     // --- MatchHost ------------------------------------------------------------------------------
 
+    /**
+     * The kinds of game an admin may start with fewer players than their mode has, alone too
+     * (/forcestart, Abel 12/12): their games play on with one team, or with teams not full. The
+     * others need all their players (turns, roles, an attacker and a defender...).
+     */
+    static final Set<BedwarsSettings.Kind> FORCIBLE = Collections.unmodifiableSet(EnumSet.of(BedwarsSettings.Kind.CLASSIC,
+            BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
+            BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE));
+
+    @Override
+    public boolean forcible(MatchProposal match) {
+        return FORCIBLE.contains(plugin.settings().kind(match.mode().id()));
+    }
+
+    @Override
+    public boolean forceStart(Player player) {
+        BedwarsGame game = games.get(player.getUniqueId());
+        return game != null && game.forceStart();
+    }
+
     @Override
     public boolean ready(MatchProposal match) {
         List<BedwarsMap> maps = mapsOf(match);
@@ -259,6 +279,10 @@ final class BedwarsHost implements MatchHost, Listener {
                 }
                 joinable.join(side);
             }
+            if (match.forced()) {
+                // /forcestart: the open game starts now with the players there
+                joinable.forceStart();
+            }
             return true;
         }
         PrivateWaitingLobby waitedOn = waitingOn(sides, maps);
@@ -316,6 +340,10 @@ final class BedwarsHost implements MatchHost, Listener {
         for (Player player : joining) {
             toldNoMap.remove(player.getUniqueId());
             game.join(player);
+        }
+        if (match.forced()) {
+            // /forcestart: a game that waits for its players (the Battle Royale) starts now with these
+            game.forceStart();
         }
         // a private game of Bedwars Normal: its players came from its waiting lobby, now on the map
         for (UUID id : game.players()) {

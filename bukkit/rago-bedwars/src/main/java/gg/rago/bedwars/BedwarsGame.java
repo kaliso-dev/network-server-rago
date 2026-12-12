@@ -889,6 +889,14 @@ class BedwarsGame {
         return false;
     }
 
+    /**
+     * /forcestart (an admin, Abel 12/12): a game that waits for its players starts now with the
+     * players there. False, by default: this game waits for nobody.
+     */
+    boolean forceStart() {
+        return false;
+    }
+
     /** A player joins this game while it is on. Only when {@link #joinable()}. */
     void join(Player player) {
         throw new IllegalStateException(modeId + " cannot be joined while it is on");

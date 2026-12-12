@@ -56,6 +56,23 @@ public interface MatchHost {
     }
 
     /**
+     * True if this host plays this match an admin forces (/forcestart, {@link MatchProposal#forced}):
+     * fewer players than the mode has, teams not full, maybe one team only. The lobby then calls
+     * {@link #start} with it. False, the default: the games of this host need all their players.
+     */
+    default boolean forcible(MatchProposal match) {
+        return false;
+    }
+
+    /**
+     * /forcestart in a game: the admin's game, which waits for its players (the platform of the
+     * Battle Royale), starts now with the players there. False, the default, if it waits for nobody.
+     */
+    default boolean forceStart(Player player) {
+        return false;
+    }
+
+    /**
      * The player goes from their game straight into a game of another mode (from a training to
      * another, with the training's Trainings menu, or into the match found in a queue they wait in
      * while they train): the host lets them go at once, without a word and without sending them to

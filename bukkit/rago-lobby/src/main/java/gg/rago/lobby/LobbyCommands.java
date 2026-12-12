@@ -96,6 +96,8 @@ final class LobbyCommands implements TabExecutor {
             case "playagain":
                 lobby.playAgainNow(player);
                 return true;
+            case "forcestart":
+                return forceStart(player, args);
             case "queue":
                 return queue(player, args);
             case "play":
@@ -353,6 +355,26 @@ final class LobbyCommands implements TabExecutor {
         }
     }
 
+    /**
+     * /forcestart [mode], for the admins (rago.admin, as plugin.yml asks): the queue they wait in, or
+     * the game that waits for its players, starts now with the players there ({@link QueueController#forceStart}).
+     */
+    private boolean forceStart(Player player, String[] args) {
+        if (args.length > 1) {
+            return false;
+        }
+        GameMode mode = null;
+        if (args.length == 1) {
+            mode = lobby.mode(args[0].toLowerCase(java.util.Locale.ROOT));
+            if (mode == null) {
+                player.sendMessage(ChatColor.RED + "Unknown mode. The modes: " + modeIds());
+                return true;
+            }
+        }
+        lobby.queues().forceStart(player, mode);
+        return true;
+    }
+
     private String modeIds() {
         List<String> ids = new ArrayList<>();
         for (GameMode mode : lobby.settings().catalog().all()) {
@@ -450,8 +472,10 @@ final class LobbyCommands implements TabExecutor {
             options.add("shop");
         } else if (command.getName().equals("play")) {
             options.addAll(LobbyWelcome.ids(lobby.settings().categories()));
-        } else if (command.getName().equals("queue")) {
-            options.add("leave");
+        } else if (command.getName().equals("queue") || command.getName().equals("forcestart")) {
+            if (command.getName().equals("queue")) {
+                options.add("leave");
+            }
             for (GameMode mode : lobby.settings().catalog().all()) {
                 options.add(mode.id());
             }
