@@ -184,6 +184,10 @@
       "top": "/mc/blocks/sandstone_top.png",
       "side": "/mc/blocks/sandstone_normal.png"
     },
+    "SAPLING": {
+      "kind": "item",
+      "src": "/mc/items/sapling.png"
+    },
     "SHEARS": {
       "kind": "item",
       "src": "/mc/items/shears.png"

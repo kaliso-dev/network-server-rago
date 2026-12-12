@@ -535,7 +535,15 @@ final class BedwarsSettings {
          * chests and supply drops, a bed to put anywhere for one more life, quick builds, a closing
          * zone ({@link BattleRoyaleGame}, battle-royale:).
          */
-        BATTLE_ROYALE("battle-royale");
+        BATTLE_ROYALE("battle-royale"),
+        /**
+         * Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la
+         * map et tuer l'adversaire et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu
+         * cacher notre lit dans tout la map »): on its own map, the Rago Wilds ({@link BedHuntMap}),
+         * each team hides its bed anywhere, then hunts the others' with no block to place
+         * ({@link BedHuntGame}, bed-hunt:).
+         */
+        BED_HUNT("bed-hunt");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -624,6 +632,8 @@ final class BedwarsSettings {
     private FireballRoyaleRules fireballRoyale = FireballRoyaleRules.DEFAULT;
     /** battle-royale: see {@link BattleRoyaleRules}. */
     private BattleRoyaleRules battleRoyale = BattleRoyaleRules.DEFAULT;
+    /** bed-hunt: see {@link BedHuntRules}. */
+    private BedHuntRules bedHunt = BedHuntRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -785,6 +795,7 @@ final class BedwarsSettings {
         settings.towerFast = towerFast(config);
         settings.fireballRoyale = fireballRoyale(config);
         settings.battleRoyale = battleRoyale(config);
+        settings.bedHunt = bedHunt(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -1144,6 +1155,58 @@ final class BedwarsSettings {
                 bounded(config, at + ".zone-fermeture-secondes", base.zoneClosing, 10, 600),
                 bounded(config, at + ".zone-degats", base.zoneDamage, 1, 20),
                 duration);
+    }
+
+    /**
+     * The times of Bed Hunt (bed-hunt:), in seconds of game: the teams hide their beds until
+     * cache-secondes; then each bed beats every battement-secondes, every bed is shown from
+     * lits-reveles-secondes and the beds go at mort-subite-secondes; the game ends at duree-secondes.
+     * Choices of Claude, to set in game with Abel.
+     */
+    static final class BedHuntRules {
+        static final BedHuntRules DEFAULT = new BedHuntRules(60, 20, 15, 360, 540, 720);
+
+        /** The time to hide the beds (cache-secondes). */
+        final int hideSeconds;
+        /** Each bed beats every this many seconds of the hunt (battement-secondes). */
+        final int heartbeatSeconds;
+        /** A kill shows the victim's bed to the killer's team on its Tracker this long (revele-kill-secondes; 0: never). */
+        final int killRevealSeconds;
+        /** Every bed is shown from this second on (lits-reveles-secondes)... */
+        final int revealSeconds;
+        /** ...and the beds go at this one (mort-subite-secondes). */
+        final int suddenDeath;
+        /** The end (duree-secondes): the team with the most players left wins, then the one with the most kills. */
+        final int duration;
+
+        BedHuntRules(int hideSeconds, int heartbeatSeconds, int killRevealSeconds, int revealSeconds, int suddenDeath,
+                int duration) {
+            this.hideSeconds = hideSeconds;
+            this.heartbeatSeconds = heartbeatSeconds;
+            this.killRevealSeconds = killRevealSeconds;
+            this.revealSeconds = revealSeconds;
+            this.suddenDeath = suddenDeath;
+            this.duration = duration;
+        }
+    }
+
+    /** bed-hunt: see {@link BedHuntRules} ({@link BedHuntRules#DEFAULT} for each one missing). */
+    static BedHuntRules bedHunt(ConfigurationSection config) {
+        BedHuntRules base = BedHuntRules.DEFAULT;
+        String at = "bed-hunt";
+        BedHuntRules rules = new BedHuntRules(
+                bounded(config, at + ".cache-secondes", base.hideSeconds, 10, 600),
+                bounded(config, at + ".battement-secondes", base.heartbeatSeconds, 5, 300),
+                bounded(config, at + ".revele-kill-secondes", base.killRevealSeconds, 0, 300),
+                bounded(config, at + ".lits-reveles-secondes", base.revealSeconds, 0, 3600),
+                bounded(config, at + ".mort-subite-secondes", base.suddenDeath, 0, 3600),
+                bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
+        if (rules.hideSeconds >= rules.revealSeconds || rules.revealSeconds >= rules.suddenDeath
+                || rules.suddenDeath >= rules.duration) {
+            throw new IllegalArgumentException(at + ": cache-secondes < lits-reveles-secondes < mort-subite-secondes"
+                    + " < duree-secondes, one after the other");
+        }
+        return rules;
     }
 
     /**
@@ -2037,6 +2100,11 @@ final class BedwarsSettings {
     /** The settings of the Battle Royale and of its maps. */
     BattleRoyaleRules battleRoyale() {
         return battleRoyale;
+    }
+
+    /** The times of Bed Hunt. */
+    BedHuntRules bedHunt() {
+        return bedHunt;
     }
 
     /** The settings of RBW Scenarios. */

@@ -132,6 +132,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(TowerFastMap.WORLD, TowerFastMap::plan, TowerFastMap::layout);
         // the map of the Battle Royale, the same way
         ctfMap(BattleRoyaleMap.WORLD, BattleRoyaleMap::plan, BattleRoyaleMap::layout);
+        // the map of Bed Hunt, the same way
+        ctfMap(BedHuntMap.WORLD, BedHuntMap::plan, BedHuntMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);

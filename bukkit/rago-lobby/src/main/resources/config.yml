@@ -120,7 +120,8 @@ categories:
     # Abel, 8/12: Swap Bed fight 1v3 in the category 1v3, and out of the menus Bed fight Handicap, Eco Rounds,
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale]
+      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
+      bed-hunt]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -209,7 +210,7 @@ categories:
     # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
-      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo]
+      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -412,6 +413,15 @@ groupes:
       - "on the Rago Isles: loot, put"
       - "your bed, the zone closes."
       - "Solo or duo."
+  # Bed Hunt (Abel, 12/12): a sapling, for the wild valley the beds hide in
+  bed-hunt:
+    nom: "&aBed Hunt"
+    icone: SAPLING
+    description:
+      - "Hide your bed anywhere in a"
+      - "wild valley, then hunt the"
+      - "enemy bed. No blocks, no"
+      - "bridges: loot and listen."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2399,6 +2409,33 @@ modes:
       - "Battle Royale, two by two:"
       - "up to eight teams, the last"
       - "team standing wins."
+  # Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer l'adversaire
+  # et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout la map »): on
+  # RagoWilds, a valley the plugin makes (bed-hunt: in the config.yml of rago-bedwars): each team hides its bed,
+  # then hunts the other one; no block to place; the kit and the Tracker come from the game. Last in the Duels,
+  # as each new mode
+  bed-hunt-1v1:
+    nom: "&aBed Hunt 1v1"
+    categorie: duels
+    groupe: bed-hunt
+    icone: SAPLING
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Bed Hunt, one against one:"
+      - "hide your bed, find theirs."
+  bed-hunt-2v2:
+    nom: "&aBed Hunt 2v2"
+    categorie: duels
+    groupe: bed-hunt
+    icone: SAPLING
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Bed Hunt, two against two:"
+      - "one guards, one hunts."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its
