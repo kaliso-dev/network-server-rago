@@ -137,6 +137,7 @@ class BedwarsSettingsTest {
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
+                "battle-royale-solo", "battle-royale-duo",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -370,6 +371,24 @@ class BedwarsSettingsTest {
         assertEquals(120, royale.middleChests, "the middle chests at 2:00");
         assertEquals(300, royale.suddenDeath, "the sudden death at 5:00");
         assertEquals(600, royale.duration);
+        // Battle Royale (Abel, 12/12): the maps the plugin makes at each start, one game kind for the solo and the duo
+        BedwarsSettings.BattleRoyaleRules battle = settings.battleRoyale();
+        List<String> mixed = new ArrayList<>();
+        for (int i = 1; i <= battle.mixes; i++) {
+            mixed.add(BattleRoyaleMaps.PREFIX + i);
+        }
+        for (String royal : Arrays.asList("battle-royale-solo", "battle-royale-duo")) {
+            assertEquals(BedwarsSettings.Kind.BATTLE_ROYALE, settings.kind(royal), royal);
+            assertEquals(mixed, settings.mapsOf(royal), royal + ": the maps made at the start, as many as melanges");
+            assertFalse(settings.allForges(royal) || settings.allShops(royal), royal + ": no economy");
+        }
+        assertEquals(BedwarsSettings.BattleRoyaleRules.DEFAULT.maps, battle.maps, "the 18 maps of four islands");
+        assertEquals(30, battle.waitSeconds, "a choice of Claude, to set with Abel");
+        assertEquals(25, battle.glideSeconds);
+        assertArrayEquals(new int[] {120, 240, 360}, battle.zoneSteps);
+        assertArrayEquals(new int[] {200, 64, 20}, battle.zoneSizes);
+        assertArrayEquals(new int[] {150, 270, 390}, battle.supplyDrops);
+        assertEquals(600, battle.duration);
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -548,7 +567,7 @@ class BedwarsSettingsTest {
         assertEquals(BedwarsSettings.Kind.INVIS, settings.kind("invis-practice"));
         assertEquals(BedwarsSettings.Kind.CLASSIC, settings.kind("ranked-1v1"), "not listed: a classic game");
         YamlConfiguration wrong = new YamlConfiguration();
-        wrong.loadFromString("jeux:\n  ffa: battle-royale");
+        wrong.loadFromString("jeux:\n  ffa: hide-and-seek");
         IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.read(wrong));
         assertTrue(error.getMessage().startsWith("jeux.ffa: "), error.getMessage());
         YamlConfiguration list = new YamlConfiguration();

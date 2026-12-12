@@ -528,7 +528,14 @@ final class BedwarsSettings {
          */
         BEDWARS_2012("bedwars-2012"),
         /** The same without the diamond and emerald generators: the forges of the bases only. */
-        BEDWARS_2012_CLASSIC("bedwars-2012-classique");
+        BEDWARS_2012_CLASSIC("bedwars-2012-classique"),
+        /**
+         * The Battle Royale (Abel, 12/12): on a world made of four maps of Ranked Bedwars
+         * ({@link BattleRoyaleMaps}), an open game of up to eight teams that waits on a platform in
+         * the sky, a gliding drop, loot chests and supply drops, a bed to put anywhere for one more
+         * life, quick builds, a closing zone ({@link BattleRoyaleGame}, battle-royale:).
+         */
+        BATTLE_ROYALE("battle-royale");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {

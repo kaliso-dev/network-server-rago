@@ -894,6 +894,13 @@ class BedwarsGame {
         throw new IllegalStateException(modeId + " cannot be joined while it is on");
     }
 
+    /** The players of a side of the lobby's match join this game while it is on: each on their own, unless a mode keeps them together. */
+    void join(List<Player> side) {
+        for (Player player : side) {
+            join(player);
+        }
+    }
+
     /** A player placed this block (it is marked as placed already). */
     void placed(Player player, Block block) {
     }

@@ -63,7 +63,7 @@ final class FireballRoyaleGame extends BedwarsGame {
     /** The armour items of the loot, by tier of armour (1 chainmail, 2 iron, 3 diamond). */
     private static final Material[] ARMOUR_ITEMS = {null, Material.CHAINMAIL_BOOTS, Material.IRON_BOOTS,
         Material.DIAMOND_BOOTS};
-    private static final String[] ARMOUR_NAMES = {"Leather Armor", "Chainmail Armor", "Iron Armor", "Diamond Armor"};
+    static final String[] ARMOUR_NAMES = {"Leather Armor", "Chainmail Armor", "Iron Armor", "Diamond Armor"};
     /** The best armour: diamond. */
     static final int TOP_ARMOUR = 3;
     /** The zone at its start holds the whole map: its farthest points, and this many blocks around them. */
@@ -307,7 +307,8 @@ final class FireballRoyaleGame extends BedwarsGame {
         return 0;
     }
 
-    private static ItemStack armourItem(int tier) {
+    /** The item of the loot that gives this tier of armour, worn once taken ({@link #wearFound}). */
+    static ItemStack armourItem(int tier) {
         ItemStack item = new ItemStack(ARMOUR_ITEMS[tier]);
         ItemMeta meta = item.getItemMeta();
         if (meta != null) {
@@ -346,29 +347,37 @@ final class FireballRoyaleGame extends BedwarsGame {
             if (player == null || gamer.eliminated || gamer.respawning || !present(gamer)) {
                 continue;
             }
-            PlayerInventory inventory = player.getInventory();
-            ItemStack[] contents = inventory.getContents();
-            int best = 0;
-            for (int slot = 0; slot < contents.length; slot++) {
-                int tier = contents[slot] == null ? 0 : armourTier(contents[slot].getType());
-                if (tier > 0) {
-                    best = Math.max(best, tier);
-                    inventory.setItem(slot, null);
-                }
-            }
-            if (best == 0) {
-                continue;
-            }
-            if (best > gamer.armor) {
-                gamer.armor = best;
-                wearArmor(player, gamer);
-                player.sendMessage(ChatColor.GREEN + "You now wear " + ARMOUR_NAMES[best] + "!");
-                player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1.5f);
-            } else {
-                player.sendMessage(ChatColor.GRAY + "Your armour is as good already.");
-            }
-            player.updateInventory();
+            wearFound(this, player, gamer);
         }
+    }
+
+    /**
+     * The armour items of the loot in this player's inventory go: the best is worn if better than
+     * theirs (Fireball Royale, the Battle Royale).
+     */
+    static void wearFound(BedwarsGame game, Player player, Gamer gamer) {
+        PlayerInventory inventory = player.getInventory();
+        ItemStack[] contents = inventory.getContents();
+        int best = 0;
+        for (int slot = 0; slot < contents.length; slot++) {
+            int tier = contents[slot] == null ? 0 : armourTier(contents[slot].getType());
+            if (tier > 0) {
+                best = Math.max(best, tier);
+                inventory.setItem(slot, null);
+            }
+        }
+        if (best == 0) {
+            return;
+        }
+        if (best > gamer.armor) {
+            gamer.armor = best;
+            game.wearArmor(player, gamer);
+            player.sendMessage(ChatColor.GREEN + "You now wear " + ARMOUR_NAMES[best] + "!");
+            player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1.5f);
+        } else {
+            player.sendMessage(ChatColor.GRAY + "Your armour is as good already.");
+        }
+        player.updateInventory();
     }
 
     // --- The fireballs and the wool given again, the sudden death, the zone, the end ----------

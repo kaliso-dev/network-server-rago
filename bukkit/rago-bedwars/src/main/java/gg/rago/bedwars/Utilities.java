@@ -393,7 +393,7 @@ final class Utilities {
 
     /** A block of a special item, where a player could put it: in the air, never in a player. True if it went. */
     @SuppressWarnings("deprecation") // Block#setTypeIdAndData: the 1.8 way to set a block with its data
-    private boolean place(Player player, Block block, Material type, byte data) {
+    boolean place(Player player, Block block, Material type, byte data) {
         if (block.getY() < 0 || block.getY() > 255 || block.getType() != Material.AIR || game.cannotBuildAt(block) != null
                 || occupied(block)) {
             return false;
