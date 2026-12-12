@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 34,
+      "modes": 36,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 13,
+      "modes": 14,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -249,7 +249,8 @@
         "rising-void-2v2",
         "emerald-rush-2v2",
         "rbw-roles-2v2",
-        "rush-to-mid-2v2"
+        "rush-to-mid-2v2",
+        "tower-fast-2v2"
       ]
     },
     {
@@ -362,6 +363,15 @@
       "modes": [
         "rush-to-mid-1v1",
         "rush-to-mid-2v2"
+      ]
+    },
+    {
+      "id": "tower-fast",
+      "name": "Tower Fast",
+      "description": "The TowerFast of Seaven in 1v1 and 2v2: drop into the other pool to score, bricks to tower and block, no bed.",
+      "modes": [
+        "tower-fast-1v1",
+        "tower-fast-2v2"
       ]
     },
     {
@@ -1069,6 +1079,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Rush to Mid, two against two: one holds, one stops them.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "tower-fast-1v1",
+      "name": "Tower Fast 1v1",
+      "colour": "#55FF55",
+      "icon": "BRICK",
+      "category": "duels",
+      "group": "tower-fast",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Tower Fast, one against one: first to 5 points.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "tower-fast-2v2",
+      "name": "Tower Fast 2v2",
+      "colour": "#55FF55",
+      "icon": "BRICK",
+      "category": "duels",
+      "group": "tower-fast",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Tower Fast, two against two: one attacks, one defends.",
       "plugins": [
         "bedwars"
       ]

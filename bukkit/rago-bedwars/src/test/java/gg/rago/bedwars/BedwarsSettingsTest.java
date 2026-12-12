@@ -134,7 +134,7 @@ class BedwarsSettingsTest {
                 "handicap-draft-bed-fight-1v1", "eco-rounds-1v1", "eco-rounds-2v2", "eco-fixed-budget-1v1",
                 "rbw-roles-2v2", "rbw-roles-4v4", "bedwars-challenges-1v1", "bedwars-challenges-2v2", "rush-to-mid-1v1",
                 "rush-to-mid-2v2",
-                "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1",
+                "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -335,6 +335,19 @@ class BedwarsSettingsTest {
             assertEquals(BedwarsSettings.Kind.RISING_VOID, settings.kind(rising), rising);
             assertEquals(Collections.singletonList(RisingVoidMap.WORLD), settings.mapsOf(rising), rising + ": its own island");
         }
+        // Tower Fast (Abel, 12/12): its own map, made by the plugin
+        for (String tower : Arrays.asList("tower-fast-1v1", "tower-fast-2v2")) {
+            assertEquals(BedwarsSettings.Kind.TOWER_FAST, settings.kind(tower), tower);
+            assertEquals(Collections.singletonList(TowerFastMap.WORLD), settings.mapsOf(tower), tower + ": its own map");
+            assertFalse(settings.allForges(tower) || settings.allShops(tower), tower + ": no economy");
+        }
+        assertTrue(settings.playsMap(TowerFastMap.WORLD), "the map is made the first time it is played");
+        BedwarsSettings.TowerFastRules tower = settings.towerFast();
+        assertEquals(5, tower.pointsToWin(1), "Tower Fast 1v1: first to 5");
+        assertEquals(7, tower.pointsToWin(2), "Tower Fast 2v2: first to 7");
+        assertEquals(10, tower.maxMinutes);
+        assertEquals(16, tower.bricksPerKill, "16 bricks a kill, as the TowerFast of Seaven");
+        assertEquals(30, tower.midAppleSeconds);
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");

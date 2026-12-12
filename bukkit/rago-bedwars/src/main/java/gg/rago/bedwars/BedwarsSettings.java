@@ -439,6 +439,13 @@ final class BedwarsSettings {
          */
         RUSH_TO_MID("rush-to-mid"),
         /**
+         * Tower Fast (Abel, 12/12: the TowerFast of Seaven Games in 1v1 and 2v2): on its own map, made
+         * by the plugin ({@link TowerFastMap}), no bed; drop into the pool of the other team to score
+         * ({@link TowerFastGame}), the kit of TowerFast at each life, bricks and golden apples for each
+         * kill (tower-fast:).
+         */
+        TOWER_FAST("tower-fast"),
+        /**
          * Rush Defense (Abel, 2/12): a practice alone on an island of Ranked Bed Wars; a budget of
          * blocks to defend the bed, then waves of a RagoBot that rushes it, a technique more each wave
          * (rush-defense:); the score is the waves held.
@@ -597,6 +604,8 @@ final class BedwarsSettings {
     private int challengesChoiceSeconds = 15;
     /** rush-to-mid: see {@link RushToMidRules}. */
     private RushToMidRules rushToMid = RushToMidRules.DEFAULT;
+    /** tower-fast: see {@link TowerFastRules}. */
+    private TowerFastRules towerFast = TowerFastRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -755,6 +764,7 @@ final class BedwarsSettings {
         settings.rolesChoiceSeconds = rolesChoiceSeconds(config);
         settings.challengesChoiceSeconds = challengesChoiceSeconds(config);
         settings.rushToMid = rushToMid(config);
+        settings.towerFast = towerFast(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -930,6 +940,46 @@ final class BedwarsSettings {
                 bounded(config, at + ".rayon", base.radius, 2, 6),
                 bounded(config, at + ".minutes-max", base.maxMinutes, 5, 30),
                 bounded(config, at + ".laine-en-plus", base.extraWool, 0, 192));
+    }
+
+    /** tower-fast: the settings of Tower Fast. */
+    static final class TowerFastRules {
+        static final TowerFastRules DEFAULT = new TowerFastRules(5, 7, 10, 16, 30);
+
+        /** The points a team of one needs to win (1v1). */
+        final int pointsToWinAlone;
+        /** The points a team of two or more needs to win (2v2). */
+        final int pointsToWinTeams;
+        /** The minutes of play at most: then the team ahead wins, or it is a draw. */
+        final int maxMinutes;
+        /** The bricks a kill gives the killer. */
+        final int bricksPerKill;
+        /** A golden apple appears in the middle every this many seconds; 0: never. */
+        final int midAppleSeconds;
+
+        TowerFastRules(int pointsToWinAlone, int pointsToWinTeams, int maxMinutes, int bricksPerKill, int midAppleSeconds) {
+            this.pointsToWinAlone = pointsToWinAlone;
+            this.pointsToWinTeams = pointsToWinTeams;
+            this.maxMinutes = maxMinutes;
+            this.bricksPerKill = bricksPerKill;
+            this.midAppleSeconds = midAppleSeconds;
+        }
+
+        /** The points to win a game whose biggest team has this many players. */
+        int pointsToWin(int teamSize) {
+            return teamSize > 1 ? pointsToWinTeams : pointsToWinAlone;
+        }
+    }
+
+    /** tower-fast: see {@link TowerFastRules} ({@link TowerFastRules#DEFAULT} for each one missing). */
+    static TowerFastRules towerFast(ConfigurationSection config) {
+        TowerFastRules base = TowerFastRules.DEFAULT;
+        String at = "tower-fast";
+        return new TowerFastRules(bounded(config, at + ".points-victoire-1v1", base.pointsToWinAlone, 1, 20),
+                bounded(config, at + ".points-victoire-equipes", base.pointsToWinTeams, 1, 20),
+                bounded(config, at + ".minutes-max", base.maxMinutes, 3, 30),
+                bounded(config, at + ".briques-par-kill", base.bricksPerKill, 0, 64),
+                bounded(config, at + ".pomme-milieu-secondes", base.midAppleSeconds, 0, 300));
     }
 
     /** rbw-scenarios: the settings of RBW Scenarios. */
@@ -1760,6 +1810,11 @@ final class BedwarsSettings {
     /** The settings of Rush to Mid. */
     RushToMidRules rushToMid() {
         return rushToMid;
+    }
+
+    /** The settings of Tower Fast. */
+    TowerFastRules towerFast() {
+        return towerFast;
     }
 
     /** The settings of RBW Scenarios. */
