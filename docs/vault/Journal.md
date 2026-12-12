@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [journal]
-maj: 2026-12-12
+maj: 2026-12-13
 ---
 # Journal
 
@@ -9,6 +9,7 @@ Une ligne datée par événement marquant, la plus récente en haut. L'histoire 
 
 | Date | Événement | Note |
 |---|---|---|
+| 12/12 | **PR #125** (Bridge Race, `claude/bridge-race` sur la #124, `cdc1455`) : Abel, « Bridge Race pas mal avec vie limité », puis « Build Bridge Race pendant que je test le server » : `bridge-race` sur `RagoSkyway`, six îles volantes faites par le plugin ; 2 à 8 joueurs, 3 vies, le premier sur le Summit gagne ; correctif du lobby : un mode caché (`cache: true`) ne compte plus dans les 28 cases du menu d'une catégorie (avec Bridge Race, les Duels dépassaient 28 en comptant leurs modes cachés, alors qu'ils montrent 20 cases) ; CI 14/14 verte ; installée le 13/12 à 0h13, une fois Abel parti (il testait le serveur, de 23h49 à 23h57) : serveur arrêté à 0h13, redémarré à 0h14 | [[Duels]], [[Serveur de test]] |
 | 12/12 | **PR #124** (Bed Hunt, `claude/bed-hunt` sur la #123, `f5bfb2f`) : le mode d'Abel, « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer l'adversaire et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout la map, » : `bed-hunt-1v1` et `bed-hunt-2v2` sur `RagoWilds`, une vallée de survie faite par le plugin ; chaque équipe cache son lit, puis la chasse ; CI 14/14 verte (après l'image de l'icône pour le site) ; installée à 23h13 (serveur arrêté à 23h13, personne connecté), serveur redémarré à 23h13 | [[Duels]], [[Serveur de test]] |
 | 12/12 | **PR #123** (`/forcestart`, `claude/forcestart` sur la #122, `7e5b756`) : Abel : « Pour pouvoir tester les mods, créé une commande admin /forcestart qui permet de lancer de force le mod de jeu meme si il n'y a pas tout les jouers, ca me permet de tester les mod de jeu de 2+ avec mon pote ou de tester les maps tout seuls. » ; `/forcestart [mode]` (`rago.admin`) lance la file où l'on attend avec les joueurs présents, seul aussi ; sur la plateforme du Battle Royale, la descente part 5 s après ; partie privée, sans stats ni ELO ; seulement les modes dont la partie continue avec moins de joueurs ; CI 14/14 verte ; installée à 22h35 (jars rago-lobby et rago-bedwars, serveur éteint, personne connecté, sauvegarde `sauvegarde-avant-forcestart-2026-12-12`), puis **serveur démarré à 22h35** (Abel : « Mais oui une fois la commande créé lance le server ») ; choix de Claude à confirmer ([[Questions ouvertes]]) | Abel, 12/12 |
 | 12/12 | Abel sur les autres idées du 12/12 : Rail Rush oui, « Rail Rush pas mal : a condition de créé une map unique » ; Bridge Race oui, « Bridge Race pas mal avec vie limité » ; « les autres mods abandonne » (Fireball Defense, Last Stand, Block-in Escape) ; une idée à lui : cacher son lit sur une map de survie, sans blocs ; ordre : choix de Claude, Abel n'a pas donné d'ordre : son mode d'abord, puis Rail Rush, puis Bridge Race | [[Idées de nouveaux modes]], [[Décisions]] |

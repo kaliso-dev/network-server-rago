@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [modes, idées, recherche, ranked-bedwars, minemen, hypixel]
-maj: 2026-12-12
+maj: 2026-12-13
 ---
 # Idées de nouveaux modes (recherche du 1/12)
 
@@ -24,7 +24,7 @@ Abel, 12/12 : « OK j'ai bien reflechit sur le serveur et si on veut se faire un
 
 **Autres idées uniques** (complètes et ciblées comme Top Fight et Top BedFight). Abel, 12/12 : « Rail Rush pas mal : a condition de créé une map unique », « Bridge Race pas mal avec vie limité », « les autres mods abandonne » (Fireball Defense, Last Stand et Block-in Escape : [[Décisions]], Abandonné) :
 - **Rail Rush** (2v2, 4v4, complet) : chaque équipe pose les rails (block placement) pour amener son chariot de TNT jusqu'à la base adverse ; l'autre équipe casse les rails et se défend. **Accepté par Abel, sur une map unique faite pour lui** : à faire.
-- **Bridge Race Royale** (8 joueurs, complet) : course de bridge vers une île lointaine en se tapant dessus ; le premier arrivé gagne, les tombés reviennent au dernier point de passage. **Accepté par Abel, avec des vies limitées** : à faire.
+- **Bridge Race Royale** (8 joueurs, complet) : course de bridge vers une île lointaine en se tapant dessus ; le premier arrivé gagne, les tombés reviennent au dernier point de passage. **Accepté par Abel, avec des vies limitées** : **fait le 12/12, Bridge Race** (PR #125, [[Duels]]), avant Rail Rush à la demande d'Abel (« Build Bridge Race pendant que je test le server »).
 
 **Idée d'Abel (12/12)** : « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer l'adversaire et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout la map, » Pas de bridge ni de blocs : chaque équipe cache son lit où elle veut sur une map de survie, puis il faut tuer l'adversaire et trouver et casser son lit. **Fait le 12/12 : Bed Hunt** (PR #124, [[Duels]]), le premier des trois (choix de Claude, Abel n'a pas donné d'ordre : son mode d'abord, puis Rail Rush, puis Bridge Race ; [[Questions ouvertes]]).
 

@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-12
+maj: 2026-12-13
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -132,6 +132,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `battle-royale-duo` | Battle Royale Duo | 2 joueurs par équipe, 4 à 16 joueurs (8 équipes au plus), format « Duo » ; groupe `battle-royale` ; map `RagoIsles` (PR #122, 12/12) | RagoBedwars | Battle Royale, two by two: up to eight teams, the last team standing wins. |
 | `bed-hunt-1v1` | Bed Hunt 1v1 | 1v1 ; groupe `bed-hunt` ; map `RagoWilds` (PR #124, 12/12) | RagoBedwars | Bed Hunt, one against one: hide your bed, find theirs. |
 | `bed-hunt-2v2` | Bed Hunt 2v2 | 2v2 ; groupe `bed-hunt` ; map `RagoWilds` (PR #124, 12/12) | RagoBedwars | Bed Hunt, two against two: one guards, one hunts. |
+| `bridge-race` | Bridge Race | 1 joueur par équipe, 2 à 8 joueurs, format « Solo » ; map `RagoSkyway` (PR #125, 12/12) | RagoBedwars | 2 to 8 players bridge from island to island and knock each other off. Limited lives: first on the Summit wins. |
 | `pillar-race-1v1` | Pillar Race 1v1 | 1v1 (PR #110) ; **caché depuis le 8/12** (`cache: true`, Abel : « Pillar Race : Enlever » ; PR #115) | RagoPractice | Pillar up side by side to the height limit, then bridge to the island: first on it scores. Hits only push. First to 5. |
 | `top-bed-fight-1v1` | Top BedFight 1v1 | 1v1 | RagoBedwars | On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins. |
 | `block-fight-1v1` | Block placement 1v1 | 1v1 ; groupe `block-placement` | RagoPractice | On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100. |
