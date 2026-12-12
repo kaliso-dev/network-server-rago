@@ -69,6 +69,12 @@ modes:
   # Tower Fast (Abel, 12/12): its own map, made by the plugin the first time it is played
   tower-fast-1v1: [TowerFast]
   tower-fast-2v2: [TowerFast]
+  # Fireball Royale (Abel, 12/12): the maps of Ranked Bedwars (in 1v1v1v1, the 18 of four islands: Antenna
+  # and Lectus have two); with eight players, those of First Rush
+  fireball-royale-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  fireball-royale-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  fireball-royale-1v1v1v1: [Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  fireball-royale-8: [Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc]
   # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
   emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -213,6 +219,13 @@ modes:
 #              limit a few blocks over the bases; the kit of TowerFast at each life (a stone sword,
 #              4 golden apples, 64 bricks, an iron pickaxe), bricks and the victim's golden apples
 #              for a kill, a golden apple in the middle now and then (tower-fast: below)
+#   fireball-royale  Fireball Royale (Abel, 12/12: Fireball Fight x Bed Wars): on a map of Ranked
+#              Bedwars or of First Rush, the beds and no forge, shop or upgrade; the kit of Bed Wars
+#              with fireballs and wool at each life, both given again every few seconds; loot
+#              chests on the islands, at the diamonds and, later, at the emeralds of the middle; a
+#              kill gives fireballs, a bed a better armour; then the sudden death: the beds go and
+#              the world border closes on the middle, out of it one loses health (fireball-royale:
+#              below)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -350,6 +363,10 @@ jeux:
   rising-void-1v1v1v1: rising-void
   tower-fast-1v1: tower-fast
   tower-fast-2v2: tower-fast
+  fireball-royale-1v1: fireball-royale
+  fireball-royale-2v2: fireball-royale
+  fireball-royale-1v1v1v1: fireball-royale
+  fireball-royale-8: fireball-royale
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -510,6 +527,31 @@ tower-fast:
   minutes-max: 10
   briques-par-kill: 16
   pomme-milieu-secondes: 30
+
+# Fireball Royale (Abel, 12/12: « Créer un mod Fireball Fight x Bedwars, une fireball royale comme minemen mais en mieux »): Bed Wars
+# with fireballs and no shop. Each life starts with boules-depart fireballs (0 to 16) and laine-depart wool
+# (0 to 64); every recharge-secondes (2 to 60) a fireball and laine-recharge wool (0 to 64) come back, up to
+# boules-max fireballs (1 to 32) and laine-max wool (0 to 256); a kill gives boules-par-kill fireballs (0 to
+# 16). Loot chests stand on the islands and at the diamonds from the start, at the emeralds of the middle
+# from coffres-milieu-secondes (0: from the start, up to 1800). At mort-subite-secondes (30 to 3600) the beds
+# go and the zone closes: the world border shrinks to zone-taille-finale blocks (4 to 200) in
+# zone-fermeture-secondes (10 to 600), and out of it a player loses zone-degats health points a second (1 to
+# 20; 2 is a heart). At duree-secondes (120 to 3600) the team still in with the most kills wins, else it is
+# a draw. All these values are choices of Claude, to set in game with Abel.
+fireball-royale:
+  boules-depart: 3
+  boules-max: 6
+  recharge-secondes: 8
+  laine-depart: 32
+  laine-recharge: 8
+  laine-max: 64
+  boules-par-kill: 3
+  coffres-milieu-secondes: 120
+  mort-subite-secondes: 300
+  zone-fermeture-secondes: 180
+  zone-taille-finale: 20
+  zone-degats: 2
+  duree-secondes: 600
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

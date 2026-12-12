@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 36,
+      "modes": 40,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 14,
+      "modes": 15,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -250,7 +250,8 @@
         "emerald-rush-2v2",
         "rbw-roles-2v2",
         "rush-to-mid-2v2",
-        "tower-fast-2v2"
+        "tower-fast-2v2",
+        "fireball-royale-2v2"
       ]
     },
     {
@@ -372,6 +373,17 @@
       "modes": [
         "tower-fast-1v1",
         "tower-fast-2v2"
+      ]
+    },
+    {
+      "id": "fireball-royale",
+      "name": "Fireball Royale",
+      "description": "Bed Wars with fireballs and no shop: loot chests, then the zone closes. 1v1, 2v2, four or eight players.",
+      "modes": [
+        "fireball-royale-1v1",
+        "fireball-royale-2v2",
+        "fireball-royale-1v1v1v1",
+        "fireball-royale-8"
       ]
     },
     {
@@ -1113,6 +1125,74 @@
       "event": false,
       "sizeOf": null,
       "description": "Tower Fast, two against two: one attacks, one defends.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-1v1",
+      "name": "Fireball Royale 1v1",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, one against one: loot, fireballs, beds, then the zone closes.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-2v2",
+      "name": "Fireball Royale 2v2",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, two against two: the last team in wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-1v1v1v1",
+      "name": "Fireball Royale 1v1v1v1",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "1v1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, four players, each for themselves.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-8",
+      "name": "Fireball Royale 8 Players",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "8 players",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, eight players each for themselves, on a map of First Rush.",
       "plugins": [
         "bedwars"
       ]
