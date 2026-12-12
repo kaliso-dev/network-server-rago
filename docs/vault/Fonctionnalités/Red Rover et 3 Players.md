@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [red-rover, 3-players, 1v2]
-maj: 2026-11-29
+maj: 2026-12-12
 code: game/rago-game-model (RedRoverRotation, LoneRotation, PairRotation, TeamRounds), bukkit/rago-practice (RedRover, RedRoverTurns, Duel.asRedRover, BlockFight, BlockFightTurns), bukkit/rago-bedwars (RedRoverTopBridgeGame, RedRoverTopBedFightGame, LoneTurns, PairTurns, TopBridgeRotationGame, TopBedFightLoneGame)
 ---
 # Red Rover et 3 Players
@@ -18,7 +18,7 @@ Trois joueurs (une party de 3 ou la file) en **1v1 chacun leur tour** ; celui qu
 | Red Rover Block Placement (`red-rover-block-placement`) | RagoPractice | premier à `points-par-1v1-block-placement` (10) points (coup +1, vide +10) |
 | Red Rover Top Bridge (`red-rover-top-bridge`) | RagoBedwars | premier à `points-par-1v1-top-bridge` manches d'une vie (1) |
 
-Réglages communs dans `red-rover:` du `config.yml` de RagoPractice (RagoBedwars les lit là) : `variante` `points` (premier à `points-pour-gagner` 1v1 gagnés, 3) ou `elimination` ; `reste` `gagnant` ou `perdant` (qui reste pour le 1v1 suivant) ; `secondes-par-1v1` 90 (au bout, le plus de coups gagne). Celui qui quitte est éliminé. À la fin : **top 3** (« 1st - Alice - 3 1v1 won »), calculé par `RedRoverRotation.top`. Kits : ceux du block edit, du block placement 1v1 et du Top Bridge 1v1 rangés par le joueur (`kit-de:`). Valeurs **à régler avec Sofiene**. [[RagoBot]] peut être le 3e joueur.
+Réglages communs dans `red-rover:` du `config.yml` de RagoPractice (RagoBedwars les lit là) : `variante` `points` (premier à `points-pour-gagner` 1v1 gagnés, 3) ou `elimination` ; `reste` `gagnant` ou `perdant` (qui reste pour le 1v1 suivant) ; `secondes-par-1v1` 90 (au bout, le plus de coups gagne). Celui qui quitte est éliminé. À la fin : **top 3** (« 1st - Alice - 3 1v1 won »), calculé par `RedRoverRotation.top`. Kits : ceux du block edit, du block placement 1v1 et du Top Bridge 1v1 rangés par le joueur (`kit-de:`) ; celui du Top Bridge 1v1 a 10 laines depuis le 12/12 (PR #119). Valeurs **à régler avec Sofiene**. [[RagoBot]] peut être le 3e joueur.
 
 ## La catégorie 3 Players (plan 6.6)
 `trois-joueurs`, **dans la boussole seulement, sans PNJ** (choix du 21/11), sur la ligne du haut. Elle n'a pas de modes à elle : par `aussi:` elle montre Red Rover, Bed fight 1v2, Top BedFight 1v2, Block Placement 1v2, Block placement Rotation 2v2, Top Bridge Rotation 2v2, Bed Break Simulator 1v2, Invis practice 1v2 et Clutch scenario 1v2 (PR #72 et #73 pour les nouveaux) ([[Bed Wars]], [[Duels]]). Ces modes restent dans leur catégorie et y gardent leurs stats. Son nom, son slogan et sa description sont **à confirmer** (README de RagoLobby).

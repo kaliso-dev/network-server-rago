@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-09
+maj: 2026-12-12
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -128,8 +128,8 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `block-fight-2v2` | Block placement 2v2 | 2v2 ; groupe `block-placement` | RagoPractice | Block placement, two against two: each hit is a point, the void costs 10. First to 100. |
 | `bridge-fight-1v1` | Bridge fight 1v1 | 1v1 ; groupe `bridge-fight` ; **caché depuis le 29/11** (PR #65) | RagoPractice | A real 1v1 on a platform of its own, no blocks: a kill or a fall is a point. First to 5. |
 | `bridge-fight-2v2` | Bridge fight 2v2 | 2v2 ; groupe `bridge-fight` ; **caché depuis le 29/11** (PR #65) | RagoPractice | The bridge fight, two against two on one platform: when a whole team is out, the other scores. First to 5. |
-| `top-bridge-1v1` | Top Bridge 1v1 | 1v1 ; groupe `top-bridge` | RagoBedwars | On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, the first to 5 points wins. |
-| `top-bridge-2v2` | Top Bridge 2v2 | 2v2 ; groupe `top-bridge` | RagoBedwars | Top Bridge, two against two: the first team to 5 points. |
+| `top-bridge-1v1` | Top Bridge 1v1 | 1v1 ; groupe `top-bridge` ; 10 laines depuis le 12/12 (PR #119) | RagoBedwars | On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, 10 wool to clutch. The first to 5 points wins. |
+| `top-bridge-2v2` | Top Bridge 2v2 | 2v2 ; groupe `top-bridge` ; 10 laines depuis le 12/12 (PR #119) | RagoBedwars | Top Bridge, two against two, 10 wool to clutch: the first team to 5 points. |
 | `block-edit-duel` | Block edit 1v1 | 1v1 | RagoPractice | A wall of wool between you: open, hit, close before they hit you back. First to 5. |
 | `lobby-fight-1v1` | Lobby Fight 1v1 | 1v1 | RagoBedwars | In the waiting lobby of Archway FFA, with the kit of Lobby Fight: rounds of one life, knock them out; the first to 3 points wins. |
 | `red-rover-sumo` | Red Rover Sumo | 1v1v1 ; groupe `red-rover` | RagoPractice | Three players, 1v1 in turn on the sumo platform: who waits watches the 1v1. |
@@ -148,7 +148,7 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 
 | Id | Nom en jeu | Format | Plugin | Ce que c'est (texte du jeu) |
 |---|---|---|---|---|
-| `top-bridge-ffa` | Top Bridge FFA | solo / ouvert | RagoBedwars | Everyone on the top bridge of Invasion, in diamond armour: knock them off; back on top at each death. |
+| `top-bridge-ffa` | Top Bridge FFA | solo / ouvert ; 10 laines depuis le 12/12 (PR #119) | RagoBedwars | Everyone on the top bridge of Invasion, in diamond armour, 10 wool to clutch: knock them off; back on top at each death. |
 | `ffa` | Bedwars FFA: Archway | solo / ouvert ; avant le 8/12 : FFA Ranked Bedwars (PR #116) | RagoBedwars | Everyone against everyone on Archway, in diamond armour, with fireballs, a pearl and wool. Spawn on the top bridge, the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back. |
 | `ffa-low-mid-artemis` | Bedwars FFA: Artemis | solo / ouvert ; avant le 8/12 : Low Mid FFA Artemis (PR #116) | RagoBedwars | The Bedwars FFA on Artemis, a low mid, no top bridge: spawn on the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back. (29/11, PR #67) |
 | `lobby-fight-ffa` | Lobby Fight FFA | solo / ouvert | RagoBedwars | Fight in the waiting lobby of Archway: a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears. Fall out of it and you die. |

@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [duels, practice]
-maj: 2026-12-05
+maj: 2026-12-12
 code: bukkit/rago-practice (Duel, PracticeGame, SumoHost…), bukkit/rago-bedwars (Bed Fight, Top Bridge…)
 ---
 # Duels
@@ -32,7 +32,7 @@ La catégorie **Duels** (`duels`) : des 1v1 et 2v2 par la file ou par `/duel <jo
 ## Les duels de RagoBedwars
 - **Bed fight 1v1 / 2v2 / 1v2** (`bed-fight-*`) : deux îles face à face (map Bed Fight du propriétaire), un lit chacune sous sa défense (bois et end stone) ; on revient tant que son lit tient ; kit épée, pioche, hache en bois, cisailles, 64 laine ; pas de dégâts de chute ; **protection au respawn 1,5 s** coupée dès qu'on frappe (durée de Minemen, TESTÉ EN JEU) ; chaque mort fait sonner le ding pour toute la partie. **1v2** (22/11) : le joueur seul, tiré au sort, a un meilleur stuff (`stuff-ameliore:` : jambières et bottes en fer, épée en pierre, à confirmer).
 - **Top BedFight 1v1** (`top-bed-fight-1v1`) : sur le pont en haut de la map Bed Fight, à la limite de hauteur ; manches d'une vie, premier à 5. Le 2v2 attend la map de Sofiene.
-- **Top Bridge 1v1 / 2v2** (`top-bridge-*`) : la plateforme du top bridge d'Antenna (17 blocs de large) posée au-dessus du milieu des 20 maps RBW ; pas de lit, pas de forge, manches d'une vie, premier à 5 points ; kit épée en pierre et 64 pommes d'or.
+- **Top Bridge 1v1 / 2v2** (`top-bridge-*`) : la plateforme du top bridge d'Antenna (17 blocs de large) posée au-dessus du milieu des 20 maps RBW ; pas de lit, pas de forge, manches d'une vie, premier à 5 points ; kit épée en pierre, 64 pommes d'or et, depuis le 12/12, **10 laines** pour clutcher (Abel : « Dans les mods top fight rajoute des block, 10 block pour pouvoir laisser le joeur clutch » ; PR #119) ; Ranked Top Bridge 1v1 et Top Bridge Rotation 2v2 prennent ce kit (`kit-de:`).
 - **Lobby Fight 1v1** (`lobby-fight-1v1`) : dans le lobby d'attente d'Archway FFA avec le kit du Lobby Fight, manches d'une vie, premier à 3 ([[Arènes ouvertes]]).
 - Red Rover : [[Red Rover et 3 Players]].
 
