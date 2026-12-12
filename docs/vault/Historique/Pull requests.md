@@ -51,6 +51,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #121 | Fireball Royale: Bed Wars with fireballs, loot and a closing zone | `claude/fireball-royale` | pile du 1/12 au 12/12, base `claude/tower-fast` ; ouverte le 12/12 |
 | #122 | Battle Royale: a new mode in Solo and Duo, 4 to 16 players on its own map, the Rago Isles | `claude/battle-royale` | pile du 1/12 au 12/12, base `claude/fireball-royale` ; ouverte le 12/12 |
 | #123 | /forcestart: admins start a queue now with the players there | `claude/forcestart` | pile du 1/12 au 12/12, base `claude/battle-royale` ; ouverte le 12/12 |
+| #124 | Bed Hunt: hide your bed in a wild valley, then hunt the enemy bed | `claude/bed-hunt` | pile du 1/12 au 12/12, base `claude/forcestart` ; ouverte le 12/12 |
 | #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
 | #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
 | #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |
