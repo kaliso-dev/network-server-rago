@@ -528,7 +528,14 @@ final class BedwarsSettings {
          */
         BEDWARS_2012("bedwars-2012"),
         /** The same without the diamond and emerald generators: the forges of the bases only. */
-        BEDWARS_2012_CLASSIC("bedwars-2012-classique");
+        BEDWARS_2012_CLASSIC("bedwars-2012-classique"),
+        /**
+         * The Battle Royale (Abel, 12/12): on its own map, the Rago Isles ({@link BattleRoyaleMap}),
+         * an open game of 4 to 16 players that waits on a platform in the sky, a gliding drop, loot
+         * chests and supply drops, a bed to put anywhere for one more life, quick builds, a closing
+         * zone ({@link BattleRoyaleGame}, battle-royale:).
+         */
+        BATTLE_ROYALE("battle-royale");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -615,6 +622,8 @@ final class BedwarsSettings {
     private TowerFastRules towerFast = TowerFastRules.DEFAULT;
     /** fireball-royale: see {@link FireballRoyaleRules}. */
     private FireballRoyaleRules fireballRoyale = FireballRoyaleRules.DEFAULT;
+    /** battle-royale: see {@link BattleRoyaleRules}. */
+    private BattleRoyaleRules battleRoyale = BattleRoyaleRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -775,6 +784,7 @@ final class BedwarsSettings {
         settings.rushToMid = rushToMid(config);
         settings.towerFast = towerFast(config);
         settings.fireballRoyale = fireballRoyale(config);
+        settings.battleRoyale = battleRoyale(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -1059,6 +1069,129 @@ final class BedwarsSettings {
                 bounded(config, at + ".zone-taille-finale", base.zoneFinal, 4, 200),
                 bounded(config, at + ".zone-degats", base.zoneDamage, 1, 20),
                 bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
+    }
+
+    /** battle-royale: the settings of the Battle Royale, in players, seconds and blocks. */
+    static final class BattleRoyaleRules {
+        /** The most players a game holds: a colour each in the solo. */
+        static final int MOST_PLAYERS = TeamColor.values().length;
+        static final BattleRoyaleRules DEFAULT = new BattleRoyaleRules(4, 16, 30, 10, 25, 32,
+                new int[] {150, 270, 390}, new int[] {120, 240, 360}, new int[] {160, 80, 24}, 60, 1, 600);
+
+        /** The game starts once this many players are in (joueurs-min), of two teams at least... */
+        final int minPlayers;
+        /** ...and holds this many at most (joueurs-max). */
+        final int maxPlayers;
+        /** It starts this many seconds once enough players are in (attente-secondes)... */
+        final int waitSeconds;
+        /** ...or this many once it is full (attente-pleine-secondes). */
+        final int fullWaitSeconds;
+        /** A player still gliding after this many seconds is put down on the nearest island (plane-secondes). */
+        final int glideSeconds;
+        /** The wool of the start (laine-depart). */
+        final int wool;
+        /** When the supply drops fall (ravitaillements-secondes), from the drop. */
+        final int[] supplyDrops;
+        /** When the zone closes a step more (zone-paliers-secondes), from the drop. */
+        final int[] zoneSteps;
+        /** The side of the zone once each step is closed (zone-tailles), in blocks. */
+        final int[] zoneSizes;
+        /** The seconds a step takes to close (zone-fermeture-secondes). */
+        final int zoneClosing;
+        /** The health a player out of the zone loses each second at the first step (zone-degats), more at each step. */
+        final int zoneDamage;
+        /** The end (duree-secondes): the team still in with the most kills wins, else it is a draw. */
+        final int duration;
+
+        BattleRoyaleRules(int minPlayers, int maxPlayers, int waitSeconds, int fullWaitSeconds, int glideSeconds, int wool,
+                int[] supplyDrops, int[] zoneSteps, int[] zoneSizes, int zoneClosing, int zoneDamage, int duration) {
+            this.minPlayers = minPlayers;
+            this.maxPlayers = maxPlayers;
+            this.waitSeconds = waitSeconds;
+            this.fullWaitSeconds = fullWaitSeconds;
+            this.glideSeconds = glideSeconds;
+            this.wool = wool;
+            this.supplyDrops = supplyDrops.clone();
+            this.zoneSteps = zoneSteps.clone();
+            this.zoneSizes = zoneSizes.clone();
+            this.zoneClosing = zoneClosing;
+            this.zoneDamage = zoneDamage;
+            this.duration = duration;
+        }
+    }
+
+    /** battle-royale: see {@link BattleRoyaleRules} ({@link BattleRoyaleRules#DEFAULT} for each one missing). */
+    static BattleRoyaleRules battleRoyale(ConfigurationSection config) {
+        BattleRoyaleRules base = BattleRoyaleRules.DEFAULT;
+        String at = "battle-royale";
+        int most = bounded(config, at + ".joueurs-max", base.maxPlayers, 2, BattleRoyaleRules.MOST_PLAYERS);
+        int duration = bounded(config, at + ".duree-secondes", base.duration, 120, 3600);
+        int[] steps = ascending(config, at + ".zone-paliers-secondes", base.zoneSteps, 0, duration);
+        int[] sizes = descending(config, at + ".zone-tailles", base.zoneSizes, 4, 2000);
+        if (sizes.length != steps.length) {
+            throw new IllegalArgumentException(at + ".zone-tailles: one side for each of zone-paliers-secondes ("
+                    + steps.length + ")");
+        }
+        return new BattleRoyaleRules(
+                bounded(config, at + ".joueurs-min", Math.min(base.minPlayers, most), 2, most),
+                most,
+                bounded(config, at + ".attente-secondes", base.waitSeconds, 5, 300),
+                bounded(config, at + ".attente-pleine-secondes", base.fullWaitSeconds, 3, 60),
+                bounded(config, at + ".plane-secondes", base.glideSeconds, 5, 60),
+                bounded(config, at + ".laine-depart", base.wool, 0, 64),
+                ascending(config, at + ".ravitaillements-secondes", base.supplyDrops, 0, duration),
+                steps, sizes,
+                bounded(config, at + ".zone-fermeture-secondes", base.zoneClosing, 10, 600),
+                bounded(config, at + ".zone-degats", base.zoneDamage, 1, 20),
+                duration);
+    }
+
+    /**
+     * A list of whole numbers of the config (the default when it is missing), each from min to max,
+     * sorted from the smallest (a number given twice is refused).
+     */
+    static int[] ascending(ConfigurationSection config, String path, int[] otherwise, int min, int max) {
+        int[] values = numbers(config, path, otherwise, min, max);
+        Arrays.sort(values);
+        for (int i = 1; i < values.length; i++) {
+            if (values[i] == values[i - 1]) {
+                throw new IllegalArgumentException(path + ": " + values[i] + " twice");
+            }
+        }
+        return values;
+    }
+
+    /** The same, sorted from the largest. */
+    static int[] descending(ConfigurationSection config, String path, int[] otherwise, int min, int max) {
+        int[] values = ascending(config, path, otherwise, min, max);
+        for (int i = 0; i < values.length / 2; i++) {
+            int swap = values[i];
+            values[i] = values[values.length - 1 - i];
+            values[values.length - 1 - i] = swap;
+        }
+        return values;
+    }
+
+    private static int[] numbers(ConfigurationSection config, String path, int[] otherwise, int min, int max) {
+        if (!config.isSet(path)) {
+            return otherwise.clone();
+        }
+        List<?> list = config.isList(path) ? config.getList(path) : null;
+        if (list == null) {
+            throw new IllegalArgumentException(path + ": a list of whole numbers, for example [120, 240]");
+        }
+        int[] values = new int[list.size()];
+        for (int i = 0; i < values.length; i++) {
+            Object value = list.get(i);
+            if (!(value instanceof Integer)) {
+                throw new IllegalArgumentException(path + ": a list of whole numbers, for example [120, 240]");
+            }
+            values[i] = (Integer) value;
+            if (values[i] < min || values[i] > max) {
+                throw new IllegalArgumentException(path + ": each from " + min + " to " + max);
+            }
+        }
+        return values;
     }
 
     /** rbw-scenarios: the settings of RBW Scenarios. */
@@ -1899,6 +2032,11 @@ final class BedwarsSettings {
     /** The settings of Fireball Royale. */
     FireballRoyaleRules fireballRoyale() {
         return fireballRoyale;
+    }
+
+    /** The settings of the Battle Royale and of its maps. */
+    BattleRoyaleRules battleRoyale() {
+        return battleRoyale;
     }
 
     /** The settings of RBW Scenarios. */

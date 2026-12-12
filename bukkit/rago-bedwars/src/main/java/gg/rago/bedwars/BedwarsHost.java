@@ -251,12 +251,13 @@ final class BedwarsHost implements MatchHost, Listener {
         boolean partyFfa = kind == BedwarsSettings.Kind.FFA && plugin.lobby().inPrivateGame(firstPlayer(sides));
         BedwarsGame joinable = kind == BedwarsSettings.Kind.CLASSIC || partyFfa ? null : joinable(mode.id(), maps);
         if (joinable != null) {
-            // an open game with room, an invis practice still waiting for its players: in it at once
+            // an open game with room, an invis practice still waiting for its players: in it at once,
+            // each side together (a team of the Battle Royale)
             for (List<Player> side : sides) {
                 for (Player player : side) {
                     toldNoMap.remove(player.getUniqueId());
-                    joinable.join(player);
                 }
+                joinable.join(side);
             }
             return true;
         }
@@ -415,6 +416,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new Bedwars2012Game(plugin, this, instance, mode.id(), name, sides, true);
             case BEDWARS_2012_CLASSIC:
                 return new Bedwars2012Game(plugin, this, instance, mode.id(), name, sides, false);
+            case BATTLE_ROYALE:
+                return new BattleRoyaleGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }
@@ -989,6 +992,10 @@ final class BedwarsHost implements MatchHost, Listener {
         // the void; in a game played on the top bridge, a fall off its platform (not for a spectator)
         if (to.getY() < game.instance().map().voidY() || (to.getY() < game.fallLine()
                 && event.getPlayer().getGameMode() != org.bukkit.GameMode.SPECTATOR)) {
+            if (game instanceof BattleRoyaleGame && ((BattleRoyaleGame) game).rescueGlider(event.getPlayer())) {
+                // a glider of the Battle Royale that a lag carried past its rescue: put down on an island
+                return;
+            }
             game.kill(event.getPlayer(), null, true);
         }
     }
@@ -1567,13 +1574,18 @@ final class BedwarsHost implements MatchHost, Listener {
      */
     @EventHandler(priority = EventPriority.LOW)
     public void onHideBed(PlayerInteractEvent event) {
-        if (event.getAction() != Action.RIGHT_CLICK_BLOCK || !Bedwars2012Game.isBedToHide(event.getItem())) {
+        if (event.getAction() != Action.RIGHT_CLICK_BLOCK) {
             return;
         }
         BedwarsGame game = games.get(event.getPlayer().getUniqueId());
-        if (game instanceof Bedwars2012Game) {
+        if (game instanceof Bedwars2012Game && Bedwars2012Game.isBedToHide(event.getItem())) {
             event.setCancelled(true);
             ((Bedwars2012Game) game).hideBed(event.getPlayer(), event.getClickedBlock(), event.getBlockFace());
+        } else if (game instanceof BattleRoyaleGame && BattleRoyaleGame.isTeamBed(event.getItem())
+                && !BattleRoyaleGame.opensChest(event.getPlayer(), event.getClickedBlock())) {
+            // the team's bed of the Battle Royale, put where the player clicks (a chest opens instead)
+            event.setCancelled(true);
+            ((BattleRoyaleGame) game).putBed(event.getPlayer(), event.getClickedBlock(), event.getBlockFace());
         }
     }
 
@@ -1622,7 +1634,7 @@ final class BedwarsHost implements MatchHost, Listener {
             return;
         }
         if (event.getAction() == Action.RIGHT_CLICK_BLOCK && CHESTS.contains(event.getClickedBlock().getType())
-                && !(player.isSneaking() && item != null && item.getType().isBlock())) {
+                && !(player.isSneaking() && item != null && (item.getType().isBlock() || BattleRoyaleGame.isTeamBed(item)))) {
             // the chests of the islands and the ender chests, those of this game
             event.setCancelled(true);
             if (playing(player) == game) {
@@ -1806,6 +1818,12 @@ final class BedwarsHost implements MatchHost, Listener {
         if (games.get(player.getUniqueId()) instanceof ScenarioGame
                 && ScenarioGame.isTool(event.getItemDrop().getItemStack().getType())) {
             // the blaze rod and the book of RBW Scenarios stay in the hotbar
+            event.setCancelled(true);
+            return;
+        }
+        if (games.get(player.getUniqueId()) instanceof BattleRoyaleGame
+                && BattleRoyaleGame.isTeamBed(event.getItemDrop().getItemStack())) {
+            // the bed of a team of the Battle Royale: nobody picks it up, so it stays with its player
             event.setCancelled(true);
             return;
         }

@@ -120,7 +120,7 @@ categories:
     # Abel, 8/12: Swap Bed fight 1v3 in the category 1v3, and out of the menus Bed fight Handicap, Eco Rounds,
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
-      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale]
+      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -209,7 +209,7 @@ categories:
     # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
-      tower-fast-2v2, fireball-royale-2v2]
+      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -403,6 +403,15 @@ groupes:
       - "shop: loot chests, then the"
       - "zone closes. 1v1, 2v2, four or"
       - "eight players."
+  # Battle Royale (Abel, 12/12): a feather, for the glide down from the sky
+  battle-royale:
+    nom: "&aBattle Royale"
+    icone: FEATHER
+    description:
+      - "4 to 16 players glide down"
+      - "on the Rago Isles: loot, put"
+      - "your bed, the zone closes."
+      - "Solo or duo."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2359,6 +2368,37 @@ modes:
       - "Fireball Royale, eight players"
       - "each for themselves, on a map"
       - "of First Rush."
+  # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »,
+  # then « De 4 a 16 joueurs »): an open game on RagoIsles, a map of its own the plugin makes (battle-royale: in
+  # the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the sky, glide down, loot, put their
+  # bed, and the zone closes; one team here, the game puts each in a colour of its own. Last in the Duels, as
+  # each new mode
+  battle-royale-solo:
+    nom: "&aBattle Royale Solo"
+    categorie: duels
+    groupe: battle-royale
+    icone: FEATHER
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Battle Royale, each for"
+      - "themselves: 4 to 16 players,"
+      - "the last one standing wins."
+  battle-royale-duo:
+    nom: "&aBattle Royale Duo"
+    categorie: duels
+    groupe: battle-royale
+    icone: FEATHER
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "Battle Royale, two by two:"
+      - "up to eight teams, the last"
+      - "team standing wins."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

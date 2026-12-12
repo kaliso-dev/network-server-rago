@@ -747,6 +747,20 @@ final class BedwarsMap {
         return Collections.unmodifiableMap(spawnChoices);
     }
 
+    /**
+     * Sets the points of a spawn to choose (apparitions:), a new name coming last; the map of the
+     * Battle Royale keeps there the points of its loot ({@link BattleRoyaleMap}).
+     */
+    void putSpawnChoice(String name, List<MapPoint> points) {
+        if (name.trim().isEmpty() || points.isEmpty()) {
+            throw new IllegalArgumentException("apparitions." + name + ": a name and a list of points (x, y, z, yaw)");
+        }
+        if (!spawnChoices.containsKey(name) && spawnChoices.size() == MAX_SPAWN_CHOICES) {
+            throw new IllegalArgumentException("apparitions: " + MAX_SPAWN_CHOICES + " spawns at most to choose from");
+        }
+        spawnChoices.put(name, new ArrayList<>(points));
+    }
+
     void setSpectators(MapPoint spectators) {
         this.spectators = spectators;
     }

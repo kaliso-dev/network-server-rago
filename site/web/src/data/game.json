@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 40,
+      "modes": 42,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 15,
+      "modes": 16,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -251,7 +251,8 @@
         "rbw-roles-2v2",
         "rush-to-mid-2v2",
         "tower-fast-2v2",
-        "fireball-royale-2v2"
+        "fireball-royale-2v2",
+        "battle-royale-duo"
       ]
     },
     {
@@ -384,6 +385,15 @@
         "fireball-royale-2v2",
         "fireball-royale-1v1v1v1",
         "fireball-royale-8"
+      ]
+    },
+    {
+      "id": "battle-royale",
+      "name": "Battle Royale",
+      "description": "4 to 16 players glide down on the Rago Isles: loot, put your bed, the zone closes. Solo or duo.",
+      "modes": [
+        "battle-royale-solo",
+        "battle-royale-duo"
       ]
     },
     {
@@ -1193,6 +1203,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Fireball Royale, eight players each for themselves, on a map of First Rush.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "battle-royale-solo",
+      "name": "Battle Royale Solo",
+      "colour": "#55FF55",
+      "icon": "FEATHER",
+      "category": "duels",
+      "group": "battle-royale",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Battle Royale, each for themselves: 4 to 16 players, the last one standing wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "battle-royale-duo",
+      "name": "Battle Royale Duo",
+      "colour": "#55FF55",
+      "icon": "FEATHER",
+      "category": "duels",
+      "group": "battle-royale",
+      "format": "Duo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Battle Royale, two by two: up to eight teams, the last team standing wins.",
       "plugins": [
         "bedwars"
       ]
