@@ -1170,7 +1170,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Everyone on the top bridge of Invasion, in diamond armour: knock them off; back on top at each death.",
+      "description": "Everyone on the top bridge of Invasion, in diamond armour, 10 wool to clutch: knock them off; back on top at each death.",
       "plugins": [
         "bedwars"
       ]
@@ -1323,7 +1323,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, the first to 5 points wins.",
+      "description": "On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, 10 wool to clutch. The first to 5 points wins.",
       "plugins": [
         "bedwars"
       ]
@@ -1340,7 +1340,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Top Bridge, two against two: the first team to 5 points.",
+      "description": "Top Bridge, two against two, 10 wool to clutch: the first team to 5 points.",
       "plugins": [
         "bedwars"
       ]

@@ -2373,13 +2373,14 @@ modes:
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
-    # the fight kit: diamond leggings and boots, a red leather helmet and chestplate, Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
+    # the fight kit: diamond leggings and boots, a red leather helmet and chestplate, Protection IV;
+    # 10 wool to clutch (Abel, 12/12: « Dans les mods top fight rajoute des block, 10 block pour pouvoir laisser le joeur clutch »)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "WOOL 10"]
     description:
       - "Everyone on the top bridge of"
-      - "Invasion, in diamond armour:"
-      - "knock them off; back on top at"
-      - "each death."
+      - "Invasion, in diamond armour,"
+      - "10 wool to clutch: knock them"
+      - "off; back on top at each death."
   ffa:
     # its name: the FFA with a Bed Wars kit, and its map (Abel, 8/12: names that are clearer); before: FFA Ranked Bedwars
     nom: "&cBedwars FFA: Archway"
@@ -2578,13 +2579,15 @@ modes:
     joueurs-par-equipe: 1
     classe: false
     # the fight kit: diamond leggings and boots, a leather helmet and chestplate in the team's
-    # colour, all with Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
+    # colour, all with Protection IV; 10 wool to clutch (Abel, 12/12: « Dans les mods top fight rajoute des block, 10 block pour pouvoir laisser le joeur clutch »);
+    # Ranked Top Bridge 1v1 and Red Rover Top Bridge play this kit (kit-de:)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "WOOL 10"]
     description:
       - "On top of the top bridge of"
       - "Antenna, on the 20 RBW maps:"
       - "no bed, rounds of one life,"
-      - "the first to 5 points wins."
+      - "10 wool to clutch. The first"
+      - "to 5 points wins."
   top-bridge-2v2:
     nom: "&aTop Bridge 2v2"
     categorie: duels
@@ -2594,11 +2597,13 @@ modes:
     joueurs-par-equipe: 2
     classe: false
     # the fight kit: diamond leggings and boots, a leather helmet and chestplate in the team's
-    # colour, all with Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
+    # colour, all with Protection IV; 10 wool to clutch (Abel, 12/12, as Top Bridge 1v1); Top Bridge
+    # Rotation 2v2 plays this kit (kit-de:)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "WOOL 10"]
     description:
-      - "Top Bridge, two against two:"
-      - "the first team to 5 points."
+      - "Top Bridge, two against two,"
+      - "10 wool to clutch: the first"
+      - "team to 5 points."
   # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
   # change at each round, each one with each of the three others in turn (rotation-2v2 in the
   # config.yml of rago-bedwars); a party of three without it is asked to invite it
