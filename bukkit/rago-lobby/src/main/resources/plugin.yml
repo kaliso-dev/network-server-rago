@@ -251,6 +251,14 @@ commands:
     usage: /owner
     permission: rago.admin
     permission-message: 'Unknown command. Type "/help" for help.'
+  # Abel, 12/12: « une commande admin /forcestart qui permet de lancer de force le mod de jeu meme si il
+  # n'y a pas tout les jouers »: the admins (rago.admin) start the queue they wait in now, with the
+  # players there, alone too; or the Battle Royale that waits on its platform. Hidden from the others.
+  forcestart:
+    description: Start the queue you wait in now, with the players there (admins, to test the modes and maps).
+    usage: /forcestart [mode]
+    permission: rago.admin
+    permission-message: 'Unknown command. Type "/help" for help.'
 permissions:
   rago.lobby.admin:
     description: Place the lobby spawn and points, and edit the lobby in build mode.

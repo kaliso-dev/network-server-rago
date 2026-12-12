@@ -443,7 +443,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         LobbyCommands commands = new LobbyCommands(this);
         for (String name : new String[] {"lobby", "spawn", "playagain", "queue", "play", "ranked", "duel", "hypixel", "party", "pc",
-                "chat", "replay", "privategame", "rejoin", "clan", "clanchat"}) {
+                "chat", "replay", "privategame", "rejoin", "clan", "clanchat", "forcestart"}) {
             getCommand(name).setExecutor(commands);
             getCommand(name).setTabCompleter(commands);
         }
