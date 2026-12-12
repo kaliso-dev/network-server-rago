@@ -543,7 +543,15 @@ final class BedwarsSettings {
          * each team hides its bed anywhere, then hunts the others' with no block to place
          * ({@link BedHuntGame}, bed-hunt:).
          */
-        BED_HUNT("bed-hunt");
+        BED_HUNT("bed-hunt"),
+        /**
+         * Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): on its own map, the Rago
+         * Skyway ({@link BridgeRaceMap}), an open game of 2 to 8 players, each for themselves, who
+         * bridge from island to island and knock each other into the void: the first on the Summit
+         * wins, the fallen come back on their last checkpoint while they have lives
+         * ({@link BridgeRaceGame}, bridge-race:).
+         */
+        BRIDGE_RACE("bridge-race");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -634,6 +642,8 @@ final class BedwarsSettings {
     private BattleRoyaleRules battleRoyale = BattleRoyaleRules.DEFAULT;
     /** bed-hunt: see {@link BedHuntRules}. */
     private BedHuntRules bedHunt = BedHuntRules.DEFAULT;
+    /** bridge-race: see {@link BridgeRaceRules}. */
+    private BridgeRaceRules bridgeRace = BridgeRaceRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -796,6 +806,7 @@ final class BedwarsSettings {
         settings.fireballRoyale = fireballRoyale(config);
         settings.battleRoyale = battleRoyale(config);
         settings.bedHunt = bedHunt(config);
+        settings.bridgeRace = bridgeRace(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -1207,6 +1218,61 @@ final class BedwarsSettings {
                     + " < duree-secondes, one after the other");
         }
         return rules;
+    }
+
+    /**
+     * bridge-race: the settings of Bridge Race, in players, lives, wool and seconds. Choices of
+     * Claude, to set in game with Abel (« avec vie limité »: the lives).
+     */
+    static final class BridgeRaceRules {
+        /** The most players a game holds: a pad each on the Gate. */
+        static final int MOST_PLAYERS = BridgeRaceMap.TEAMS.length;
+        static final BridgeRaceRules DEFAULT = new BridgeRaceRules(2, 8, 30, 10, 3, 64, 3, 480);
+
+        /** The game starts once this many players are in (joueurs-min)... */
+        final int minPlayers;
+        /** ...and holds this many at most (joueurs-max). */
+        final int maxPlayers;
+        /** It starts this many seconds once enough players are in (attente-secondes)... */
+        final int waitSeconds;
+        /** ...or this many once it is full (attente-pleine-secondes). */
+        final int fullWaitSeconds;
+        /** The lives of each player (vies): each fall or death costs one, none left and they are out. */
+        final int lives;
+        /** The wool of the kit (laine), full again at each checkpoint reached and at each life. */
+        final int wool;
+        /** The seconds before a fallen player is back on their last checkpoint (reapparition-secondes). */
+        final int respawnSeconds;
+        /** The end (duree-secondes): the player still in who went the farthest wins, else it is a draw. */
+        final int duration;
+
+        BridgeRaceRules(int minPlayers, int maxPlayers, int waitSeconds, int fullWaitSeconds, int lives, int wool,
+                int respawnSeconds, int duration) {
+            this.minPlayers = minPlayers;
+            this.maxPlayers = maxPlayers;
+            this.waitSeconds = waitSeconds;
+            this.fullWaitSeconds = fullWaitSeconds;
+            this.lives = lives;
+            this.wool = wool;
+            this.respawnSeconds = respawnSeconds;
+            this.duration = duration;
+        }
+    }
+
+    /** bridge-race: see {@link BridgeRaceRules} ({@link BridgeRaceRules#DEFAULT} for each one missing). */
+    static BridgeRaceRules bridgeRace(ConfigurationSection config) {
+        BridgeRaceRules base = BridgeRaceRules.DEFAULT;
+        String at = "bridge-race";
+        int most = bounded(config, at + ".joueurs-max", base.maxPlayers, 2, BridgeRaceRules.MOST_PLAYERS);
+        return new BridgeRaceRules(
+                bounded(config, at + ".joueurs-min", Math.min(base.minPlayers, most), 2, most),
+                most,
+                bounded(config, at + ".attente-secondes", base.waitSeconds, 5, 300),
+                bounded(config, at + ".attente-pleine-secondes", base.fullWaitSeconds, 3, 60),
+                bounded(config, at + ".vies", base.lives, 1, 20),
+                bounded(config, at + ".laine", base.wool, 16, 64),
+                bounded(config, at + ".reapparition-secondes", base.respawnSeconds, 0, 10),
+                bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
     }
 
     /**
@@ -2105,6 +2171,11 @@ final class BedwarsSettings {
     /** The times of Bed Hunt. */
     BedHuntRules bedHunt() {
         return bedHunt;
+    }
+
+    /** The settings of Bridge Race. */
+    BridgeRaceRules bridgeRace() {
+        return bridgeRace;
     }
 
     /** The settings of RBW Scenarios. */

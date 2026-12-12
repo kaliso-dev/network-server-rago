@@ -88,6 +88,11 @@
       "kind": "item",
       "src": "/mc/items/gold_axe.png"
     },
+    "GOLD_BLOCK": {
+      "kind": "block",
+      "top": "/mc/blocks/gold_block.png",
+      "side": "/mc/blocks/gold_block.png"
+    },
     "GOLD_INGOT": {
       "kind": "item",
       "src": "/mc/items/gold_ingot.png"

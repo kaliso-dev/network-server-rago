@@ -137,7 +137,7 @@ class BedwarsSettingsTest {
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
-                "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2",
+                "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -399,6 +399,19 @@ class BedwarsSettingsTest {
         assertEquals(360, hunting.revealSeconds, "every bed shown at 6:00");
         assertEquals(540, hunting.suddenDeath, "the beds go at 9:00");
         assertEquals(720, hunting.duration, "the end at 12:00");
+        // Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): its own map made by the plugin
+        assertEquals(BedwarsSettings.Kind.BRIDGE_RACE, settings.kind("bridge-race"));
+        assertEquals(Arrays.asList(BridgeRaceMap.WORLD), settings.mapsOf("bridge-race"), "the Rago Skyway");
+        assertFalse(settings.allForges("bridge-race") || settings.allShops("bridge-race"), "no economy");
+        BedwarsSettings.BridgeRaceRules race = settings.bridgeRace();
+        assertEquals(2, race.minPlayers, "two players, to race (a choice of Claude, to set with Abel)");
+        assertEquals(8, race.maxPlayers, "eight: the vault's Bridge Race Royale");
+        assertEquals(30, race.waitSeconds);
+        assertEquals(10, race.fullWaitSeconds);
+        assertEquals(3, race.lives, "Abel, 12/12: limited lives; three, a choice of Claude");
+        assertEquals(64, race.wool);
+        assertEquals(3, race.respawnSeconds);
+        assertEquals(480, race.duration, "the end at 8:00");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -578,6 +591,29 @@ class BedwarsSettingsTest {
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.battleRoyale(bad),
                     wrong);
             assertTrue(error.getMessage().startsWith("battle-royale.joueurs-m"), error.getMessage());
+        }
+    }
+
+    @Test
+    void theBridgeRaceHoldsFromTwoToEightPlayers() throws Exception {
+        BedwarsSettings.BridgeRaceRules defaults = BedwarsSettings.bridgeRace(new YamlConfiguration());
+        assertEquals(BedwarsSettings.BridgeRaceRules.DEFAULT.lives, defaults.lives, "the defaults when bridge-race: is missing");
+        assertEquals(BridgeRaceMap.TEAMS.length, BedwarsSettings.BridgeRaceRules.MOST_PLAYERS, "one pad of the Gate each");
+        YamlConfiguration few = new YamlConfiguration();
+        few.loadFromString("bridge-race:\n  joueurs-max: 3\n  vies: 1\n  laine: 16\n  reapparition-secondes: 0\n");
+        BedwarsSettings.BridgeRaceRules small = BedwarsSettings.bridgeRace(few);
+        assertEquals(3, small.maxPlayers);
+        assertEquals(2, small.minPlayers);
+        assertEquals(1, small.lives, "one life: the first fall is the last");
+        assertEquals(16, small.wool);
+        assertEquals(0, small.respawnSeconds, "back at once");
+        for (String wrong : new String[] {"joueurs-max: 9", "joueurs-min: 1", "joueurs-min: 5\n  joueurs-max: 4", "vies: 0",
+                "laine: 65", "reapparition-secondes: 11", "duree-secondes: 60"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("bridge-race:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.bridgeRace(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("bridge-race."), error.getMessage());
         }
     }
 

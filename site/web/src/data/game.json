@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 44,
+      "modes": 45,
       "also": []
     },
     {
@@ -1281,6 +1281,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Bed Hunt, two against two: one guards, one hunts.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bridge-race",
+      "name": "Bridge Race",
+      "colour": "#55FF55",
+      "icon": "GOLD_BLOCK",
+      "category": "duels",
+      "group": null,
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "2 to 8 players bridge from island to island and knock each other off. Limited lives: first on the Summit wins.",
       "plugins": [
         "bedwars"
       ]
