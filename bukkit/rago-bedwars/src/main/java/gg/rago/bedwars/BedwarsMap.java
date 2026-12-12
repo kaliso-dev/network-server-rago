@@ -747,6 +747,20 @@ final class BedwarsMap {
         return Collections.unmodifiableMap(spawnChoices);
     }
 
+    /**
+     * Sets the points of a spawn to choose (apparitions:), a new name coming last; the maps of the
+     * Battle Royale keep there the points of their loot ({@link BattleRoyaleMaps}).
+     */
+    void putSpawnChoice(String name, List<MapPoint> points) {
+        if (name.trim().isEmpty() || points.isEmpty()) {
+            throw new IllegalArgumentException("apparitions." + name + ": a name and a list of points (x, y, z, yaw)");
+        }
+        if (!spawnChoices.containsKey(name) && spawnChoices.size() == MAX_SPAWN_CHOICES) {
+            throw new IllegalArgumentException("apparitions: " + MAX_SPAWN_CHOICES + " spawns at most to choose from");
+        }
+        spawnChoices.put(name, new ArrayList<>(points));
+    }
+
     void setSpectators(MapPoint spectators) {
         this.spectators = spectators;
     }
@@ -835,6 +849,11 @@ final class BedwarsMap {
     /** What each game's copy leaves out (retirer:), often nothing. */
     List<Removal> removals() {
         return Collections.unmodifiableList(removals);
+    }
+
+    /** One more box each game's copy leaves out (retirer:). */
+    void addRemoval(Removal removal) {
+        removals.add(removal);
     }
 
     /** A copy, for a game: what the map was when the game's world was copied. */
