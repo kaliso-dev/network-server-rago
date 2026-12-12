@@ -1,34 +1,43 @@
 ---
 type: pilotage
 tags: [pilotage, à-faire]
-maj: 2026-11-25
+maj: 2026-12-08
 ---
 # Prochaines étapes
 
-Ce qui reste à faire avant la sortie publique, dans l'ordre du plan de Sofiene. Le détail tâche par tâche : [[Plan de sortie publique]]. Ce qui attend Sofiene : [[État actuel]]. Retour à [[Projet]].
+Ce qui reste à faire avant la sortie publique, dans l'ordre du plan de Sofiene. Le détail tâche par tâche : [[Plan de sortie publique]]. Ce qui attend Abel et Sofiene : [[État actuel]]. Retour à [[Projet]].
 
 ## Tout de suite
-1. **Essai en jeu** par Sofiene de la version installée le 25/11 (`2de1bca`), puis traiter sa liste de retours (c'est le rythme depuis le 22/11 : une liste datée, un commit par point, CI, installation après son accord).
-2. **Poser `salle-attente:` sur chaque map de Bedwars Normal** (`/bw edit <map>`, debout sur le sol voulu, `/bw lobbyfight`) pour que la party attende au-dessus de sa map ([[Parties privées]]).
-3. Valider les propositions en attente : RagoBot qui suit la map et pose des blocs, build du lobby, fireballs de Minemen (23/11) ; duels entre parties dans tous les modes (25/11) ; étape 8 ([[Questions ouvertes]]).
-4. Décider de fusionner la PR #47 dans `main` (et de fermer #48 et #10) ([[Branches et PR]]).
+**Retours d'Abel du 8/12** : les retraits des menus, la catégorie 1v3 et Bed Rush sont faits (PR #115, installée le 8/12) ; restent, après sa réponse aux propositions : Rush to Mid sur une seule map Bed Wars adaptée, le milieu seulement, plus long à tenir, plus de techniques ; Rising Void en sumo de blocs sans dégâts ; Fireball (nouvelle map, autre approche) ; Bow duel (enlever ou une idée) ; Emerald Rush sur les maps qu'Abel envoie (pas des maps Bed Wars) ; DreamGroove pour Bed Rush ([[Questions ouvertes]]).
+
+**Depuis le 5/12** (Abel : « Code tout ce que tu m'as dis ») : coder le plan de l'[[Analyse face à Minemen et Hypixel]], une PR par sujet, sur la pile après la #101 : **rétention** faite (PR #102, 5/12 : série de victoires en direct, classements du mois, succès et leur menu, clans `/clan`, fin de saison et Hall of Fame, écart de ping, revanche automatique, « joués récemment ») ; **Ranked Bedwars** fait (PR #103, 5/12 : draft des capitaines, vote de map, objets interdits par saison, ELO rendu) ; ensuite **neuf modes, une PR chacun**, chacun à la fin de sa catégorie : **Battle Rush+** et **MLG Rush+** faits (PR #104 et #105, 5/12 : 1v1 et 2v2 à la fin des Duels), **Fireball Lab** fait (PR #106, 5/12), puis retiré des menus (PR #113, 6/12, Abel : « Fireball lab : enleve le mod »), **RBW Roles** fait (PR #107, 5/12 : 2v2 et 4v4 à la fin des Duels), **Bed Wars Challenges** fait (PR #108, 5/12 : 1v1 et 2v2 à la fin des Bedwars Modes), **Rush to Mid** fait (PR #109, 5/12 : 1v1 et 2v2 à la fin des Duels), **Pillar Race** fait (PR #110, 5/12 : 1v1 à la fin des Duels), **Course Maker** fait (PR #111, 6/12 ; à part, en bas à droite de la boussole, depuis la PR #113), **RBW Scenarios** fait (PR #112, 6/12 : à la fin de la Practice ; « tenir un 2v1 » reste à faire : il faut deux RagoBots dans une partie, à voir avec Abel). L'UX (points 1 à 7, PR #101) est faite et installée (5/12). Les retours d'Abel du 6/12 (Course Maker, Fireball Lab, les modes avec RagoBot à la fin) : PR #113, faite et installée le 6/12.
+
+**Plan d'Abel du 29/11 avant la release** (maps qu'il construit, Pattern Method, RagoBot, lobby, fireballs de Hypixel, hébergement, domaine, Discord et DA) : [[Plan de sortie publique]], section « Plan d'Abel avant la release ».
+
+1. **Block Method** : Block Pattern Practice (10 premières techniques, PR #58) et Block Method 1v1 (PR #61) sont installés depuis le 28/11 : Abel les essaie et dit ce qu'il faut changer (formes des techniques, force de RagoBot) ; les 4 « Pattern » solo attendent qu'Abel les construise sur une map ou les décrive ; Block Method 1v1 est dans Practice depuis la PR #62 ; RagoBot « aux trajets précis » : Abel les explique plus tard (28/11 dans la nuit) ; il construit les Pattern ([[Entraînements]], [[Questions ouvertes]]).
+2. **Essai en jeu par Abel** de ce qui est installé (rien n'est encore joué, 28/11) : liste du 27/11 (boussole, icônes, PNJ, textes), 2012 Bedwars, Block edit en barrière, Hypixel Bow Practice, niveau RBW du Block in, Block Pattern Practice, Block Method 1v1, la liste du 28/11 au soir (Block extend sur Double Block Ladder, 2012 Bedwars 1v1 et 2v2, Fun Practice en party, Bow Practice et son `recul`, Fast defense, Block in) ; et la version du 25/11 (Private game, déconnexion en party, duels entre parties) ([[État actuel]]).
+3. **Abel, en jeu** : poser `salle-attente:` sur chaque map de Bedwars Normal (`/bw edit <map>`, debout sur le sol voulu, `/bw lobbyfight`) pour que la party attende au-dessus de sa map ([[Parties privées]]) ; poser les spawns de First Rush (pas encore faits, seules Nebuc et Gelato en ont) ([[Bed Wars]]) ; faire la séance de mesure des boules de feu et de la TNT ([[Boules de feu et TNT]]). Recevoir aussi ce qu'Abel a fini (Top Bed Fight 2v2, Attack and Defense).
+4. Valider les propositions en attente : RagoBot qui suit la map et pose des blocs (Abel a détaillé le 29/11 ce qu'il attend ; PR #80 installée le 29/11, à essayer en jeu, [[RagoBot]]), fireballs de Minemen (23/11) ; le build du lobby est tranché et posé le 29/11 ([[Lobby]]) ; duels entre parties dans tous les modes (25/11) ; étape 8 ([[Questions ouvertes]]).
+5. Fusionner la PR #85 (vault ; elle contient #53, #59, #70 et #81) dans `main` ; décider de fusionner la PR #47 puis la pile #82 → #112 dans `main` (sur demande d'Abel ou de Sofiene) ([[Branches et PR]]).
+6. Mettre à jour le README de RagoLobby pour la liste du 27/11 et `docs/suivi-sortie-publique.md` pour les 27-28/11 (ceux de RagoPractice et RagoBedwars passent par une PR à part) ([[Bugs et problèmes connus]]).
 
 ## Étapes du plan encore ouvertes
 | Étape | Reste à faire | Statut |
 |---|---|---|
-| 2.6 / 2.7 Fireballs et TNT | mesurer sur Hypixel (ou Minemen) avec kb-recorder 0.2.0, puis régler | BLOQUÉ ([[Boules de feu et TNT]]) |
+| 2.6 / 2.7 Fireballs et TNT | séance de mesure d'Abel sur Hypixel (ou Minemen) avec kb-recorder 0.2.0, puis régler ; les deux plugins de fireball proposés par Abel : avis du 28/11, ne pas les installer | BLOQUÉ ([[Boules de feu et TNT]]) |
+| Block Method (liste d'Abel du 27/11) | Block Pattern Practice : 10 techniques installées le 28/11 (PR #58), à régler en jeu ; les 24 autres techniques ensuite ; Block Method 1v1 fait et installé le 28/11 (PR #61), dans Practice depuis la PR #62 ; ses trajets précis : à préciser par Abel ; les 4 « Pattern » solo : attendent Abel (map à construire ou description) | EN COURS ([[Entraînements]], [[Duels]]) |
 | 2.8 Fast Shop et API Hypixel | une clé API Hypixel valide ; Sofiene refait une demande | BLOQUÉ ([[Import Hypixel]]) |
-| 1.7 Spawns First Rush | fait sur Nebuc et Gelato ; les autres maps attendent le point Hypixel de référence (`/bw spawn red` sur une île, recopié sur les 7 autres) | À FAIRE ([[Bed Wars]]) |
+| 1.7 Spawns First Rush | fait sur Nebuc et Gelato ; sur les autres maps, les spawns sont **à poser en jeu par Abel** (pas encore faits au 26/11 ; le point Hypixel de référence par `/bw spawn red` sur une île, recopié sur les 7 autres) | À FAIRE ([[Bed Wars]]) |
 | 2.3 Bed Break | plateforme de départ à tester en jeu | À TESTER |
-| 5.2 Build monumental « RAGO PRACTICE » du lobby | proposition du 23/11 à valider (image de référence reçue) | BLOQUÉ ([[Lobby]]) |
-| Top Bed Fight 2v2 | la map de Sofiene | BLOQUÉ |
-| Attack and Defense | la vision de Sofiene | BLOQUÉ |
+| 5.2 Build monumental « RAGO PRACTICE » du lobby | **lobby v2** posé le 29/11 à 19h59 (tours géantes, trois anges, nuages, brouillard, seulement l'île ; demande d'Abel) : son avis en jeu attendu ; le texte monumental « RAGO PRACTICE » de la proposition du 23/11 : **À VÉRIFIER** avec Abel | EN COURS ([[Lobby]]) |
+| Top Bed Fight 2v2 | la map est finie (Abel, 26/11) ; il l'envoie | BLOQUÉ (envoi d'Abel) |
+| Attack and Defense | fini de son côté (Abel, 26/11) ; il l'envoie | BLOQUÉ (envoi d'Abel) |
 | 6.5.3 RagoBot | étapes 4 à 6 de l'ordre (déplacement sur la map, blocs, combo) | BLOQUÉ ([[RagoBot]]) |
 | 7.2 Rejoindre une partie en cours (admin) | proposition du 22/11 : `/join <joueur>`, partie non comptée | BLOQUÉ |
 | 7.3 Anticheat | proposition du 22/11 : Grim (gratuit, Java 17+), alertes seules pendant un essai | BLOQUÉ |
 | 7.4 FPS benchmark | PNJ `fpsbenchmark`, faux joueurs par paquets | BLOQUÉ |
-| 8.1 Hébergeur européen ≤ 30 €/mois | comparatif d'offres réelles | À FAIRE ([[Hébergement et production]]) |
-| 8.2 Site | vérifier, liens, Netlify, domaine (à acheter par Sofiene) | À FAIRE ([[Site]]) |
+| 8.1 Hébergeur européen ≤ 30 €/mois | comparatif d'offres réelles ; **mis de côté jusqu'à ce que le serveur soit fini** (Abel, 26/11) | DÉCIDÉ : mis de côté ([[Hébergement et production]]) |
+| 8.2 Site | vérifier, liens (invitation Discord), Netlify, domaine ; **mis de côté jusqu'à ce que le serveur soit fini** (Abel, 26/11) | DÉCIDÉ : mis de côté ([[Site]]) |
 | 9 Sécurité, tests finaux | modes, stats, lobby, social, performances | À FAIRE |
 
 ## Plus tard (prévu dans le code ou l'architecture, pas commencé)
