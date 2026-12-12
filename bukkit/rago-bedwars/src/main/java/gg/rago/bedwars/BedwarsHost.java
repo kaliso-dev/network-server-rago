@@ -154,7 +154,8 @@ final class BedwarsHost implements MatchHost, Listener {
      */
     static final Set<BedwarsSettings.Kind> FORCIBLE = Collections.unmodifiableSet(EnumSet.of(BedwarsSettings.Kind.CLASSIC,
             BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
-            BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE));
+            BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE,
+            BedwarsSettings.Kind.BED_HUNT));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -446,6 +447,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new Bedwars2012Game(plugin, this, instance, mode.id(), name, sides, false);
             case BATTLE_ROYALE:
                 return new BattleRoyaleGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
+            case BED_HUNT:
+                return new BedHuntGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }
@@ -1614,6 +1617,11 @@ final class BedwarsHost implements MatchHost, Listener {
             // the team's bed of the Battle Royale, put where the player clicks (a chest opens instead)
             event.setCancelled(true);
             ((BattleRoyaleGame) game).putBed(event.getPlayer(), event.getClickedBlock(), event.getBlockFace());
+        } else if (game instanceof BedHuntGame && BedHuntGame.isBedToHide(event.getItem())
+                && !BattleRoyaleGame.opensChest(event.getPlayer(), event.getClickedBlock())) {
+            // the bed of a team of Bed Hunt, hidden where the player clicks (a chest opens instead)
+            event.setCancelled(true);
+            ((BedHuntGame) game).putBed(event.getPlayer(), event.getClickedBlock(), event.getBlockFace());
         }
     }
 
@@ -1662,7 +1670,8 @@ final class BedwarsHost implements MatchHost, Listener {
             return;
         }
         if (event.getAction() == Action.RIGHT_CLICK_BLOCK && CHESTS.contains(event.getClickedBlock().getType())
-                && !(player.isSneaking() && item != null && (item.getType().isBlock() || BattleRoyaleGame.isTeamBed(item)))) {
+                && !(player.isSneaking() && item != null && (item.getType().isBlock() || BattleRoyaleGame.isTeamBed(item)
+                        || BedHuntGame.isBedToHide(item)))) {
             // the chests of the islands and the ender chests, those of this game
             event.setCancelled(true);
             if (playing(player) == game) {
@@ -1852,6 +1861,11 @@ final class BedwarsHost implements MatchHost, Listener {
         if (games.get(player.getUniqueId()) instanceof BattleRoyaleGame
                 && BattleRoyaleGame.isTeamBed(event.getItemDrop().getItemStack())) {
             // the bed of a team of the Battle Royale: nobody picks it up, so it stays with its player
+            event.setCancelled(true);
+            return;
+        }
+        if (games.get(player.getUniqueId()) instanceof BedHuntGame && BedHuntGame.keeps(event.getItemDrop().getItemStack())) {
+            // the bed to hide and the Tracker of Bed Hunt stay with their player
             event.setCancelled(true);
             return;
         }

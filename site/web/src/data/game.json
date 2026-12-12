@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 42,
+      "modes": 44,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 16,
+      "modes": 17,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -252,7 +252,8 @@
         "rush-to-mid-2v2",
         "tower-fast-2v2",
         "fireball-royale-2v2",
-        "battle-royale-duo"
+        "battle-royale-duo",
+        "bed-hunt-2v2"
       ]
     },
     {
@@ -394,6 +395,15 @@
       "modes": [
         "battle-royale-solo",
         "battle-royale-duo"
+      ]
+    },
+    {
+      "id": "bed-hunt",
+      "name": "Bed Hunt",
+      "description": "Hide your bed anywhere in a wild valley, then hunt the enemy bed. No blocks, no bridges: loot and listen.",
+      "modes": [
+        "bed-hunt-1v1",
+        "bed-hunt-2v2"
       ]
     },
     {
@@ -1237,6 +1247,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Battle Royale, two by two: up to eight teams, the last team standing wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bed-hunt-1v1",
+      "name": "Bed Hunt 1v1",
+      "colour": "#55FF55",
+      "icon": "SAPLING",
+      "category": "duels",
+      "group": "bed-hunt",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed Hunt, one against one: hide your bed, find theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bed-hunt-2v2",
+      "name": "Bed Hunt 2v2",
+      "colour": "#55FF55",
+      "icon": "SAPLING",
+      "category": "duels",
+      "group": "bed-hunt",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed Hunt, two against two: one guards, one hunts.",
       "plugins": [
         "bedwars"
       ]

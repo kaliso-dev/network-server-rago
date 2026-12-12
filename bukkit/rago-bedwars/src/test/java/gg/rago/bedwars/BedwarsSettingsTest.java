@@ -137,7 +137,7 @@ class BedwarsSettingsTest {
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
-                "battle-royale-solo", "battle-royale-duo",
+                "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -386,6 +386,19 @@ class BedwarsSettingsTest {
         assertArrayEquals(new int[] {160, 80, 24}, battle.zoneSizes);
         assertArrayEquals(new int[] {150, 270, 390}, battle.supplyDrops);
         assertEquals(600, battle.duration);
+        // Bed Hunt (Abel, 12/12): its own map made by the plugin, one game kind for the 1v1 and the 2v2
+        for (String hunt : Arrays.asList("bed-hunt-1v1", "bed-hunt-2v2")) {
+            assertEquals(BedwarsSettings.Kind.BED_HUNT, settings.kind(hunt), hunt);
+            assertEquals(Arrays.asList(BedHuntMap.WORLD), settings.mapsOf(hunt), hunt + ": the Rago Wilds");
+            assertFalse(settings.allForges(hunt) || settings.allShops(hunt), hunt + ": no economy");
+        }
+        BedwarsSettings.BedHuntRules hunting = settings.bedHunt();
+        assertEquals(60, hunting.hideSeconds, "a minute to hide the beds (a choice of Claude, to set with Abel)");
+        assertEquals(20, hunting.heartbeatSeconds);
+        assertEquals(15, hunting.killRevealSeconds);
+        assertEquals(360, hunting.revealSeconds, "every bed shown at 6:00");
+        assertEquals(540, hunting.suddenDeath, "the beds go at 9:00");
+        assertEquals(720, hunting.duration, "the end at 12:00");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -565,6 +578,30 @@ class BedwarsSettingsTest {
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.battleRoyale(bad),
                     wrong);
             assertTrue(error.getMessage().startsWith("battle-royale.joueurs-m"), error.getMessage());
+        }
+    }
+
+    @Test
+    void theTimesOfBedHuntComeOneAfterTheOther() throws Exception {
+        YamlConfiguration none = new YamlConfiguration();
+        BedwarsSettings.BedHuntRules defaults = BedwarsSettings.bedHunt(none);
+        assertEquals(BedwarsSettings.BedHuntRules.DEFAULT.hideSeconds, defaults.hideSeconds, "the defaults when bed-hunt: is missing");
+        assertEquals(BedwarsSettings.BedHuntRules.DEFAULT.duration, defaults.duration);
+        YamlConfiguration quick = new YamlConfiguration();
+        quick.loadFromString("bed-hunt:\n  cache-secondes: 20\n  revele-kill-secondes: 0\n  lits-reveles-secondes: 60\n"
+                + "  mort-subite-secondes: 90\n  duree-secondes: 150\n");
+        BedwarsSettings.BedHuntRules fast = BedwarsSettings.bedHunt(quick);
+        assertEquals(20, fast.hideSeconds);
+        assertEquals(0, fast.killRevealSeconds, "0: a kill shows no bed");
+        assertEquals(60, fast.revealSeconds);
+        assertEquals(90, fast.suddenDeath);
+        assertEquals(150, fast.duration);
+        for (String wrong : new String[] {"lits-reveles-secondes: 30", "mort-subite-secondes: 300", "duree-secondes: 500"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("bed-hunt:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.bedHunt(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("bed-hunt"), error.getMessage());
         }
     }
 

@@ -79,6 +79,10 @@ modes:
   # map the plugin makes the first time it is played (as TowerFast)
   battle-royale-solo: [RagoIsles]
   battle-royale-duo: [RagoIsles]
+  # Bed Hunt (Abel, 12/12: « on doit cache notre lit dans la map »): RagoWilds, the valley of a survival world
+  # the plugin makes the first time it is played (as TowerFast)
+  bed-hunt-1v1: [RagoWilds]
+  bed-hunt-2v2: [RagoWilds]
   # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
   emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -238,6 +242,12 @@ modes:
 #              drops; the team's bed goes where a player of it puts it, for one life more; quick
 #              builds (a wall, a ramp); the zone closes on the Crown or one of the eight islands
 #              (battle-royale: below)
+#   bed-hunt  Bed Hunt (Abel, 12/12: a survival map, the team's bed hidden anywhere in it): on
+#              RagoWilds, a valley of a survival world the plugin makes, two teams; no block to
+#              place, no bridge, no shop: the wooden sword, the leather armour, a Tracker, and
+#              loot chests in the buildings, at the tops and in the depths; each team hides its
+#              bed in the valley first, then the hunt: the beds beat, a kill shows the victim's
+#              bed, later every bed is shown, then they go (bed-hunt: below)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -381,6 +391,8 @@ jeux:
   fireball-royale-8: fireball-royale
   battle-royale-solo: battle-royale
   battle-royale-duo: battle-royale
+  bed-hunt-1v1: bed-hunt
+  bed-hunt-2v2: bed-hunt
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -592,6 +604,23 @@ battle-royale:
   zone-fermeture-secondes: 60
   zone-degats: 1
   duree-secondes: 600
+
+# Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer
+# l'adversaire et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout
+# la map »), in seconds of game. The teams hide their beds until cache-secondes (10 to 600; the hunt begins
+# sooner once every team hid its own); then each bed beats every battement-secondes (5 to 300); a kill
+# shows the victim's bed to the killer's team for revele-kill-secondes (0: never, up to 300); every bed is
+# shown from lits-reveles-secondes (0 to 3600); the beds go at mort-subite-secondes (0 to 3600); at
+# duree-secondes (120 to 3600) the team with the most players left wins, then the one with the most kills,
+# else it is a draw. cache-secondes < lits-reveles-secondes < mort-subite-secondes < duree-secondes. All
+# these values are choices of Claude, to set in game with Abel.
+bed-hunt:
+  cache-secondes: 60
+  battement-secondes: 20
+  revele-kill-secondes: 15
+  lits-reveles-secondes: 360
+  mort-subite-secondes: 540
+  duree-secondes: 720
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your
