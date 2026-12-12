@@ -34,35 +34,36 @@ import org.bukkit.util.Vector;
 
 /**
  * The Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en
- * mod minecraft »), on a world made of four maps of Ranked Bedwars ({@link BattleRoyaleMaps}). An
- * open game: the teams (one player in the solo, two in the duo) come while it waits on a platform of
- * glass in the sky over the middle of the world, up to eight (a colour each); it starts
- * battle-royale.attente-secondes after the second team comes, sooner once full. Then the floor of the
- * platform goes and everyone glides down: forward the way they look, slowly down; sneaking, a dive.
- * A player about to fall into the void, or still in the air after plane-secondes, is put down on the
- * nearest island. Each life starts with a wooden sword, the leather armour of the team, its wool,
- * an Instant Wall and an Instant Ramp (a wall of wool or a ramp of stairs, at once, in front of the
- * player). No shop, no forge: loot chests stand at the forges of the four maps (tier 1), at their
- * diamonds (tier 2) and at their emeralds (tier 3); supply drops (tier 4) fall in the zone at
+ * mod minecraft », then « De 4 a 16 joueurs comme une partie de bedwars, non pas sur une map bedwars,
+ * a toi de créé une map »), on the Rago Isles ({@link BattleRoyaleMap}), a map of its own. An open
+ * game for battle-royale.joueurs-min to joueurs-max players (4 to 16): the teams (one player in the
+ * solo, two in the duo) come while it waits on a platform of glass in the sky over the middle of the
+ * map, a colour each; it starts battle-royale.attente-secondes once enough players are in, sooner
+ * once full. Then the floor of the platform goes and everyone glides down: forward the way they look,
+ * slowly down; sneaking, a dive. A player about to fall into the void, or still in the air after
+ * plane-secondes, is put down on the nearest island. Each life starts with a wooden sword, the
+ * leather armour of the team, its wool, an Instant Wall and an Instant Ramp (a wall of wool or a ramp
+ * of stairs, at once, in front of the player). No shop, no forge: loot chests stand in the buildings
+ * and on the islets (tier 1), at the tops and in the depths of the islands (tier 2), on the keep of
+ * the Crown and in the two shrines of the sky (tier 3); supply drops (tier 4) fall in the zone at
  * ravitaillements-secondes. An armour found is worn at once and kept, as in Bed Wars. The team's bed
  * goes where a player of it puts it: a player of the team who dies while it stands comes back on its
  * place once, and it is gone; a bed broken gives its breaker loot; at the last step of the zone the
  * beds go. A death without a bed is the end, and the killer takes what the victim found. The zone
- * (the world border, only the game's own damage) closes around the middle of one of the four maps at
- * zone-paliers-secondes, to zone-tailles; out of it a player loses zone-degats health each second,
- * more at each step. The last team standing wins; at duree-secondes, the team still in with the most
- * kills, else it is a draw. No ELO. Main thread only.
+ * (the world border, only the game's own damage) closes around one of the middles of the map (the
+ * Crown or one of its eight islands) at zone-paliers-secondes, to zone-tailles; out of it a player
+ * loses zone-degats health each second, more at each step. The last team standing wins; at
+ * duree-secondes, the team still in with the most kills, else it is a draw. No ELO. Main thread only.
  */
 final class BattleRoyaleGame extends BedwarsGame {
 
-    /** Eight teams at most: a colour each. */
-    static final int MAX_TEAMS = 8;
-    /** The game starts once two teams are in. */
+    /** The game starts once two teams are in (and battle-royale.joueurs-min players). */
     static final int MIN_TEAMS = 2;
     /**
-     * What the loot chests hold, by tier (the forges of the four maps, their diamonds, their
-     * emeralds, the supply drops): ids of the items of the shop, each with its amount if more than
-     * one, and "wall" and "ramp" (the quick builds); a chest gets {@link #DRAWS} of them, drawn at
+     * What the loot chests hold, by tier (the chests of the islands, those of their tops and
+     * depths, those of the keep and the shrines, the supply drops): ids of the items of the shop,
+     * each with its amount if more than one, and "wall" and "ramp" (the quick builds); a chest gets
+     * {@link #DRAWS} of them, drawn at
      * random. The armours (chainmail, iron_boots, diamond_boots) are worn once taken. Choices of
      * Claude, to set in game with Abel.
      */
@@ -78,7 +79,7 @@ final class BattleRoyaleGame extends BedwarsGame {
     /** How many items a loot chest of each tier holds. */
     static final int[] DRAWS = {3, 4, 5, 6};
     /** The names of the loot chests, by tier. */
-    private static final String[] CHEST_NAMES = {"Base Chest", "Diamond Chest", "Middle Chest", "Supply Drop"};
+    private static final String[] CHEST_NAMES = {"Island Chest", "Treasure Chest", "Royal Chest", "Supply Drop"};
     /** The tier of the loot a bed broken gives its breaker: the emeralds'. */
     static final int BED_LOOT_TIER = 3;
 
@@ -117,6 +118,8 @@ final class BattleRoyaleGame extends BedwarsGame {
     private static final String CROSS = "✘";
 
     private final BedwarsSettings.BattleRoyaleRules royale;
+    /** The players of a team: one in the solo, two in the duo. */
+    private final int teamSize;
     /** True on a world of the Battle Royale: the platform in the sky and the gliding drop; false on another map (the demo). */
     private final boolean sky;
     /** The blocks of the platform and its fence, built for the wait, gone at the drop. */
@@ -152,10 +155,11 @@ final class BattleRoyaleGame extends BedwarsGame {
     private int dropAt = -1;
 
     BattleRoyaleGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
-            List<List<Player>> sides) {
+            List<List<Player>> sides, int teamSize) {
         super(plugin, host, instance, modeId, modeName, sides);
         this.royale = settings.battleRoyale();
-        this.sky = BattleRoyaleMaps.isBattleRoyaleMap(instance.map().world());
+        this.teamSize = Math.max(1, teamSize);
+        this.sky = BattleRoyaleMap.isBattleRoyaleMap(instance.map().world());
         for (Team team : teams) {
             // no bed until a player of the team puts it
             team.bed = false;
@@ -187,10 +191,15 @@ final class BattleRoyaleGame extends BedwarsGame {
         return false;
     }
 
-    /** Open while it waits, with room and a free colour for one more team. */
+    /** Open while it waits, with room for one more team. */
     @Override
     boolean joinable() {
-        return phase == Phase.WAITING && waiting != null && teamsHere() < maxTeams() && freeColour() != null;
+        return phase == Phase.WAITING && waiting != null && roomForATeam();
+    }
+
+    /** Room for one more team: its players within battle-royale.joueurs-max, a team under the most, a free colour. */
+    private boolean roomForATeam() {
+        return present().size() + teamSize <= royale.maxPlayers && teamsHere() < maxTeams() && freeColour() != null;
     }
 
     @Override
@@ -219,10 +228,9 @@ final class BattleRoyaleGame extends BedwarsGame {
             waitHere(player, gamer);
             names.add(gamer.coloured());
         }
-        int count = teamsHere();
         broadcast(String.join(ChatColor.GRAY + ", ", names) + ChatColor.GRAY + " joined the Battle Royale (" + ChatColor.WHITE
-                + count + "/" + maxTeams() + ChatColor.GRAY + " teams).", Sound.CLICK);
-        if (count >= maxTeams() && waitLeft > royale.fullWaitSeconds) {
+                + present().size() + "/" + royale.maxPlayers + ChatColor.GRAY + " players).", Sound.CLICK);
+        if (!roomForATeam() && waitLeft > royale.fullWaitSeconds) {
             waitLeft = royale.fullWaitSeconds;
         }
         sidebars();
@@ -244,9 +252,9 @@ final class BattleRoyaleGame extends BedwarsGame {
         outside.remove(id);
     }
 
-    /** The teams of this many colours at most: eight, or the teams of the map (the demo map). */
+    /** The teams at most: as many as battle-royale.joueurs-max holds, a colour of the map each. */
     private int maxTeams() {
-        return Math.min(MAX_TEAMS, instance.map().completeTeams().size());
+        return Math.min(instance.map().completeTeams().size(), Math.max(1, royale.maxPlayers / teamSize));
     }
 
     /** The first colour of the map no team has, or null. */
@@ -284,9 +292,10 @@ final class BattleRoyaleGame extends BedwarsGame {
         player.setGameMode(GameMode.ADVENTURE);
         player.teleport(spawnOf(gamer));
         player.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "Battle Royale" + ChatColor.YELLOW + " on " + ChatColor.WHITE
-                + instance.map().world() + ChatColor.YELLOW + ": " + MIN_TEAMS + " to " + maxTeams() + " teams, the last one "
-                + "standing wins.");
-        player.sendMessage(ChatColor.GRAY + "It starts " + royale.waitSeconds + " seconds after the second team joins. "
+                + instance.map().world() + ChatColor.YELLOW + ": " + royale.minPlayers + " to " + royale.maxPlayers
+                + " players, the last team standing wins.");
+        player.sendMessage(ChatColor.GRAY + "It starts " + royale.waitSeconds + " seconds once " + royale.minPlayers
+                + " players are in. "
                 + "/spawn takes you back to the lobby.");
     }
 
@@ -294,21 +303,20 @@ final class BattleRoyaleGame extends BedwarsGame {
         if (phase != Phase.WAITING) {
             return;
         }
-        int count = teamsHere();
-        if (count < MIN_TEAMS) {
+        if (teamsHere() < MIN_TEAMS || present().size() < royale.minPlayers) {
             if (present().isEmpty()) {
                 close();
                 return;
             }
             if (waitLeft >= 0) {
                 waitLeft = -1;
-                broadcast(ChatColor.YELLOW + "Not enough teams any more: waiting for another one.", null);
+                broadcast(ChatColor.YELLOW + "Not enough players any more: waiting for more.", null);
             }
             sidebars();
             return;
         }
         if (waitLeft < 0) {
-            waitLeft = count >= maxTeams() ? royale.fullWaitSeconds : royale.waitSeconds;
+            waitLeft = roomForATeam() ? royale.waitSeconds : royale.fullWaitSeconds;
         }
         if (waitLeft <= 0) {
             startGame();
@@ -537,10 +545,10 @@ final class BattleRoyaleGame extends BedwarsGame {
         return true;
     }
 
-    /** A glider who would miss the islands (or glides too long): on the nearest spawn of the four maps. */
+    /** A glider who would miss the islands (or glides too long): on the nearest landing of the map. */
     private void putDown(Player player, boolean late) {
         Location at = player.getLocation();
-        MapPoint spot = nearest(points(BattleRoyaleMaps.SPAWNS), at.getX(), at.getZ());
+        MapPoint spot = nearest(points(BattleRoyaleMap.LANDINGS), at.getX(), at.getZ());
         if (spot == null) {
             return;
         }
@@ -571,7 +579,7 @@ final class BattleRoyaleGame extends BedwarsGame {
     }
 
     /**
-     * The points of the four maps kept in the map of the Battle Royale (Bases, Middles, Spawns); on
+     * The points kept in the map of the Battle Royale (Chests, Middles, Landings); on
      * another map (the demo), the like of its own: its forges, its emeralds (else the spectator point)
      * and the spawns of its teams.
      */
@@ -582,7 +590,7 @@ final class BattleRoyaleGame extends BedwarsGame {
             return kept;
         }
         List<MapPoint> points = new ArrayList<>();
-        if (BattleRoyaleMaps.MIDDLES.equals(name)) {
+        if (BattleRoyaleMap.MIDDLES.equals(name)) {
             points.addAll(map.emeralds());
             if (points.isEmpty()) {
                 points.add(map.spectatorPoint());
@@ -591,7 +599,7 @@ final class BattleRoyaleGame extends BedwarsGame {
         }
         for (TeamColor color : map.completeTeams()) {
             BedwarsMap.Team team = map.teams().get(color);
-            MapPoint point = BattleRoyaleMaps.BASES.equals(name) ? team.generator : team.spawn;
+            MapPoint point = BattleRoyaleMap.CHESTS.equals(name) ? team.generator : team.spawn;
             if (point != null) {
                 points.add(point);
             }
@@ -627,7 +635,7 @@ final class BattleRoyaleGame extends BedwarsGame {
         for (Team team : teams) {
             team.bed = false;
         }
-        for (MapPoint point : points(BattleRoyaleMaps.BASES)) {
+        for (MapPoint point : points(BattleRoyaleMap.CHESTS)) {
             lootChest(point, 1);
         }
         for (MapPoint point : map.diamonds()) {
@@ -636,13 +644,13 @@ final class BattleRoyaleGame extends BedwarsGame {
         for (MapPoint point : map.emeralds()) {
             lootChest(point, 3);
         }
-        List<MapPoint> middles = points(BattleRoyaleMaps.MIDDLES);
+        List<MapPoint> middles = points(BattleRoyaleMap.MIDDLES);
         MapPoint centre = middles.get(ThreadLocalRandom.current().nextInt(middles.size()));
         zoneX = centre.x();
         zoneZ = centre.z();
         List<MapPoint> all = new ArrayList<>(middles);
-        all.addAll(points(BattleRoyaleMaps.BASES));
-        all.addAll(points(BattleRoyaleMaps.SPAWNS));
+        all.addAll(points(BattleRoyaleMap.CHESTS));
+        all.addAll(points(BattleRoyaleMap.LANDINGS));
         all.addAll(map.diamonds());
         all.addAll(map.emeralds());
         zoneStart = zoneSide(all, zoneX, zoneZ, ZONE_MARGIN);
@@ -928,7 +936,7 @@ final class BattleRoyaleGame extends BedwarsGame {
                 && feet.getRelative(BlockFace.DOWN).getType().isSolid()) {
             return bed.clone();
         }
-        MapPoint spot = nearest(points(BattleRoyaleMaps.SPAWNS), bed.getX(), bed.getZ());
+        MapPoint spot = nearest(points(BattleRoyaleMap.LANDINGS), bed.getX(), bed.getZ());
         if (spot == null) {
             return bed.clone();
         }
@@ -1146,9 +1154,9 @@ final class BattleRoyaleGame extends BedwarsGame {
         return chest != null ? chest : super.chest(block, gamer);
     }
 
-    /** A supply drop: a chest of the best loot on the ground at the middle of a map in the zone, struck by a lightning. */
+    /** A supply drop: a chest of the best loot on the ground at one of the middles in the zone, struck by a lightning. */
     private void supplyDrop() {
-        List<MapPoint> middles = new ArrayList<>(points(BattleRoyaleMaps.MIDDLES));
+        List<MapPoint> middles = new ArrayList<>(points(BattleRoyaleMap.MIDDLES));
         double side = instance.world().getWorldBorder().getSize();
         List<MapPoint> inside = new ArrayList<>();
         for (MapPoint point : middles) {
@@ -1386,9 +1394,9 @@ final class BattleRoyaleGame extends BedwarsGame {
     List<String> lines(Gamer viewer) {
         List<String> lines = new ArrayList<>();
         if (phase == Phase.WAITING) {
-            lines.add(ChatColor.WHITE + "Teams: " + ChatColor.GREEN + teamsHere() + ChatColor.GRAY + "/" + maxTeams());
+            lines.add(ChatColor.WHITE + "Players: " + ChatColor.GREEN + present().size() + ChatColor.GRAY + "/" + royale.maxPlayers);
             lines.add(waitLeft >= 0 ? ChatColor.WHITE + "Starts in " + ChatColor.GREEN + clock(waitLeft + 1)
-                    : ChatColor.WHITE + "Waiting for a team...");
+                    : ChatColor.WHITE + "Waiting for players...");
             lines.add("");
             lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
             return lines;
@@ -1422,8 +1430,9 @@ final class BattleRoyaleGame extends BedwarsGame {
         player.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + modeName + ChatColor.YELLOW + " on " + ChatColor.WHITE
                 + instance.map().world() + ChatColor.YELLOW + ": you are in the " + gamer.team.color.coloured() + ChatColor.YELLOW
                 + " team.");
-        player.sendMessage(ChatColor.YELLOW + "No shop: loot chests stand at the forges (tier 1), the diamonds (2) and the "
-                + "emeralds (3) of the four maps, and supply drops fall in the zone. An armour found is worn at once.");
+        player.sendMessage(ChatColor.YELLOW + "No shop: loot chests stand in the buildings and on the islets (tier 1), at "
+                + "the tops and in the depths (2), on the keep and the shrines in the sky (3), and supply drops fall in "
+                + "the zone. An armour found is worn at once.");
         player.sendMessage(ChatColor.GRAY + "Put your team's bed anywhere: the next of your team to die comes back on it, once. "
                 + "The zone closes from " + clock(royale.zoneSteps.length > 0 ? royale.zoneSteps[0] : royale.duration)
                 + "; at its last step the beds go. The last team standing wins.");

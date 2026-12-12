@@ -408,10 +408,10 @@ groupes:
     nom: "&aBattle Royale"
     icone: FEATHER
     description:
-      - "Up to eight teams glide down"
-      - "on four maps of Ranked Bedwars:"
-      - "loot, put your bed, the zone"
-      - "closes. Solo or duo."
+      - "4 to 16 players glide down"
+      - "on the Rago Isles: loot, put"
+      - "your bed, the zone closes."
+      - "Solo or duo."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2368,10 +2368,11 @@ modes:
       - "Fireball Royale, eight players"
       - "each for themselves, on a map"
       - "of First Rush."
-  # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »): an
-  # open game on a map the plugin makes of four maps of Ranked Bedwars (battle-royale: in the config.yml of
-  # rago-bedwars): up to eight teams wait on a platform in the sky, glide down, loot, put their bed, and the
-  # zone closes; one team here, the game puts each in a colour of its own. Last in the Duels, as each new mode
+  # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »,
+  # then « De 4 a 16 joueurs »): an open game on RagoIsles, a map of its own the plugin makes (battle-royale: in
+  # the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the sky, glide down, loot, put their
+  # bed, and the zone closes; one team here, the game puts each in a colour of its own. Last in the Duels, as
+  # each new mode
   battle-royale-solo:
     nom: "&aBattle Royale Solo"
     categorie: duels
@@ -2383,8 +2384,8 @@ modes:
     classe: false
     description:
       - "Battle Royale, each for"
-      - "themselves: up to eight"
-      - "players, the last one wins."
+      - "themselves: 4 to 16 players,"
+      - "the last one standing wins."
   battle-royale-duo:
     nom: "&aBattle Royale Duo"
     categorie: duels
@@ -2397,7 +2398,7 @@ modes:
     description:
       - "Battle Royale, two by two:"
       - "up to eight teams, the last"
-      - "one standing wins."
+      - "team standing wins."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

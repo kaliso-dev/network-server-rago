@@ -180,7 +180,7 @@ final class FfaGame extends BedwarsGame {
     void join(Player player) {
         UUID id = player.getUniqueId();
         forget(id);
-        TeamColor[] palette = TeamColor.values();
+        TeamColor[] palette = TeamColor.CLASSIC;
         TeamColor color = palette[colours++ % palette.length];
         Team team = new Team(color, instance.map().teams().containsKey(color) ? instance.map().teams().get(color)
                 : islands.get(0).points);

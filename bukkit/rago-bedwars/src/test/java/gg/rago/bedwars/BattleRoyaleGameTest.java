@@ -83,11 +83,11 @@ class BattleRoyaleGameTest {
         assertEquals(1, BattleRoyaleGame.platformPart(BattleRoyaleGame.PLATFORM_RADIUS, 0));
         assertEquals(2, BattleRoyaleGame.platformPart(BattleRoyaleGame.FENCE_RADIUS, 0), "the fence around it");
         assertEquals(0, BattleRoyaleGame.platformPart(BattleRoyaleGame.FENCE_RADIUS + 1, 0), "nothing out of it");
-        // every spawn of the sky (a ring around the middle, see BattleRoyaleMaps) stands on the floor, inside the fence
-        for (int angle = 0; angle < 360; angle += 45) {
-            double radians = Math.toRadians(angle);
-            int dx = (int) Math.round(BattleRoyaleMaps.SKY_RING * Math.cos(radians));
-            int dz = (int) Math.round(BattleRoyaleMaps.SKY_RING * Math.sin(radians));
+        // every spawn of the sky (sixteen on a ring around the middle, see BattleRoyaleMapTest) stands on the floor
+        for (int i = 0; i < 16; i++) {
+            double radians = 2 * Math.PI * i / 16;
+            int dx = (int) Math.floor(0.5 + BattleRoyaleMap.SKY_RING * Math.cos(radians));
+            int dz = (int) Math.floor(0.5 + BattleRoyaleMap.SKY_RING * Math.sin(radians));
             assertEquals(1, BattleRoyaleGame.platformPart(dx, dz), "the spawn at " + dx + ", " + dz);
         }
         // nobody walks off the floor: each of its blocks has only floor or fence around it
@@ -189,12 +189,25 @@ class BattleRoyaleGameTest {
     }
 
     @Test
-    void theWorldsOfTheBattleRoyaleArePlayedWithTheSky() {
-        assertTrue(BattleRoyaleMaps.isBattleRoyaleMap("BattleRoyale-1"));
-        assertTrue(BattleRoyaleMaps.isBattleRoyaleMap(BattleRoyaleMaps.world(RULES.mixes)));
-        assertFalse(BattleRoyaleMaps.isBattleRoyaleMap("Aquarium"), "another map: no platform, no glide");
-        assertEquals(8, BattleRoyaleGame.MAX_TEAMS, "a colour each");
-        assertNotNull(TeamColor.values()[BattleRoyaleGame.MAX_TEAMS - 1], "as many colours as teams");
+    void theMapOfTheBattleRoyaleIsPlayedWithTheSkyByFourToSixteenPlayers() {
+        assertTrue(BattleRoyaleMap.isBattleRoyaleMap(BattleRoyaleMap.WORLD));
+        assertFalse(BattleRoyaleMap.isBattleRoyaleMap("Aquarium"), "another map: no platform, no glide");
+        assertEquals(4, RULES.minPlayers, "Abel, 12/12: « De 4 a 16 joueurs »");
+        assertEquals(16, RULES.maxPlayers);
+        assertEquals(16, BedwarsSettings.BattleRoyaleRules.MOST_PLAYERS, "a colour each in the solo");
         assertEquals(2, BattleRoyaleGame.MIN_TEAMS);
+        // sixteen colours, a wool each; Bed Wars and the FFA keep their eight
+        java.util.Set<Short> wools = new java.util.HashSet<>();
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (TeamColor color : TeamColor.values()) {
+            assertTrue(wools.add(color.woolData()), color + ": a wool of its own");
+            assertTrue(ids.add(color.id()), color + ": an id of its own");
+            assertSame(color, TeamColor.byId(color.id()));
+        }
+        assertEquals(16, wools.size());
+        assertEquals(8, TeamColor.CLASSIC.length);
+        for (int i = 0; i < TeamColor.CLASSIC.length; i++) {
+            assertSame(TeamColor.values()[i], TeamColor.CLASSIC[i], "the eight of Bed Wars first");
+        }
     }
 }

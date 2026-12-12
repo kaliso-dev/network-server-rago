@@ -130,10 +130,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(RisingVoidMap.WORLD, RisingVoidMap::plan, RisingVoidMap::layout);
         // the map of Tower Fast, the same way
         ctfMap(TowerFastMap.WORLD, TowerFastMap::plan, TowerFastMap::layout);
-        // the maps of the Battle Royale, made again at each start of maps of Ranked Bedwars drawn each time
-        BedwarsSettings.BattleRoyaleRules royale = settings.battleRoyale();
-        new BattleRoyaleMaps(this, maps, io, container).makeAll(royale.maps, royale.mixes, royale.mapsPerMix,
-                royale.gapChunks, settings::playsMap);
+        // the map of the Battle Royale, the same way
+        ctfMap(BattleRoyaleMap.WORLD, BattleRoyaleMap::plan, BattleRoyaleMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
@@ -198,8 +196,7 @@ public final class RagoBedwars extends JavaPlugin {
         for (String mode : hosted) {
             List<String> missing = new ArrayList<>();
             for (String map : settings.mapsOf(mode)) {
-                // the maps of the Battle Royale are being made: they say it themselves
-                if ((maps.get(map) == null || !maps.get(map).playable()) && !BattleRoyaleMaps.isBattleRoyaleMap(map)) {
+                if (maps.get(map) == null || !maps.get(map).playable()) {
                     missing.add(map);
                 }
             }

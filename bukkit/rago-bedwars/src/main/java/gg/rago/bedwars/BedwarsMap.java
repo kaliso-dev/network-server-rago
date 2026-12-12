@@ -748,8 +748,8 @@ final class BedwarsMap {
     }
 
     /**
-     * Sets the points of a spawn to choose (apparitions:), a new name coming last; the maps of the
-     * Battle Royale keep there the points of their loot ({@link BattleRoyaleMaps}).
+     * Sets the points of a spawn to choose (apparitions:), a new name coming last; the map of the
+     * Battle Royale keeps there the points of its loot ({@link BattleRoyaleMap}).
      */
     void putSpawnChoice(String name, List<MapPoint> points) {
         if (name.trim().isEmpty() || points.isEmpty()) {
@@ -849,11 +849,6 @@ final class BedwarsMap {
     /** What each game's copy leaves out (retirer:), often nothing. */
     List<Removal> removals() {
         return Collections.unmodifiableList(removals);
-    }
-
-    /** One more box each game's copy leaves out (retirer:). */
-    void addRemoval(Removal removal) {
-        removals.add(removal);
     }
 
     /** A copy, for a game: what the map was when the game's world was copied. */

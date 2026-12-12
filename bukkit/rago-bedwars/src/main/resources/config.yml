@@ -75,10 +75,10 @@ modes:
   fireball-royale-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   fireball-royale-1v1v1v1: [Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   fireball-royale-8: [Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc]
-  # Battle Royale (Abel, 12/12): the maps the plugin makes at each start, each of four maps of Ranked
-  # Bedwars (battle-royale: below): BattleRoyale-1 to BattleRoyale-<melanges>
-  battle-royale-solo: [BattleRoyale-1, BattleRoyale-2, BattleRoyale-3]
-  battle-royale-duo: [BattleRoyale-1, BattleRoyale-2, BattleRoyale-3]
+  # Battle Royale (Abel, 12/12: « non pas sur une map bedwars, a toi de créé une map »): RagoIsles, the
+  # map the plugin makes the first time it is played (as TowerFast)
+  battle-royale-solo: [RagoIsles]
+  battle-royale-duo: [RagoIsles]
   # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
   emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -230,13 +230,14 @@ modes:
 #              kill gives fireballs, a bed a better armour; then the sudden death: the beds go and
 #              the world border closes on the middle, out of it one loses health (fireball-royale:
 #              below)
-#   battle-royale  Battle Royale (Abel, 12/12: a battle royale in Minecraft): on a map the plugin
-#              makes of four maps of Ranked Bedwars, an open game: up to eight teams (one player
-#              in the solo, two in the duo) wait on a platform in the sky, then glide down to
-#              the islands; no shop, forge or upgrade: loot chests at the forges, the diamonds
-#              and the emeralds of the four maps, supply drops; the team's bed goes where a
-#              player of it puts it, for one life more; quick builds (a wall, a ramp); the zone
-#              closes on the middle of one of the four maps (battle-royale: below)
+#   battle-royale  Battle Royale (Abel, 12/12: a battle royale in Minecraft): on RagoIsles, a map
+#              of its own the plugin makes, an open game of 4 to 16 players (one in a team in the
+#              solo, two in the duo) who wait on a platform in the sky, then glide down to the
+#              islands; no shop, forge or upgrade: loot chests in the buildings and on the islets,
+#              at the tops and in the depths, on the keep and the shrines in the sky, supply
+#              drops; the team's bed goes where a player of it puts it, for one life more; quick
+#              builds (a wall, a ramp); the zone closes on the Crown or one of the eight islands
+#              (battle-royale: below)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -567,29 +568,27 @@ fireball-royale:
   duree-secondes: 600
 
 # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »):
-# the maps of the Battle Royale are made again at each start of the server, melanges of them (0 to 9;
-# BattleRoyale-1 and on, in modes: above), each of cartes-par-melange maps (2 to 4) drawn among cartes (maps
-# of Ranked Bedwars of four islands), side by side two by two with ecart-chunks chunks of void between them
-# (0 to 8). An open game: it starts attente-secondes (5 to 300) after its second team comes, or
-# attente-pleine-secondes (3 to 60) once it has eight; a player still gliding after plane-secondes (5 to 60)
+# then « De 4 a 16 joueurs comme une partie de bedwars, non pas sur une map bedwars, a toi de créé une map ».
+# Its map, RagoIsles, is made by the plugin the first time a mode of modes: above plays it. An open game of
+# joueurs-min (2 to joueurs-max) to joueurs-max players (2 to 16, a colour each in the solo), two teams at
+# least: it starts attente-secondes (5 to 300) once joueurs-min players are in, or attente-pleine-secondes
+# (3 to 60) once it has no room for one more team; a player still gliding after plane-secondes (5 to 60)
 # is put down on the nearest island. Each life starts with laine-depart wool (0 to 64). From the drop: the
 # supply drops fall at ravitaillements-secondes; the zone closes at zone-paliers-secondes, to the sides of
 # zone-tailles (one for each, 4 to 2000 blocks), each in zone-fermeture-secondes (10 to 600); out of it a
 # player loses zone-degats health points a second (1 to 20; 2 is a heart) times the step; at the last step
 # the beds go. At duree-secondes (120 to 3600) the team still in with the most kills wins, else it is a
-# draw. All these values are choices of Claude, to set in game with Abel.
+# draw. 4 to 16 players: Abel's; the other values are choices of Claude, to set in game with Abel.
 battle-royale:
-  cartes: [Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
-  melanges: 3
-  cartes-par-melange: 4
-  ecart-chunks: 1
+  joueurs-min: 4
+  joueurs-max: 16
   attente-secondes: 30
   attente-pleine-secondes: 10
   plane-secondes: 25
   laine-depart: 32
   ravitaillements-secondes: [150, 270, 390]
   zone-paliers-secondes: [120, 240, 360]
-  zone-tailles: [200, 64, 20]
+  zone-tailles: [160, 80, 24]
   zone-fermeture-secondes: 60
   zone-degats: 1
   duree-secondes: 600

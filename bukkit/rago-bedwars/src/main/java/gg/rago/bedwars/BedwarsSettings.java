@@ -530,10 +530,10 @@ final class BedwarsSettings {
         /** The same without the diamond and emerald generators: the forges of the bases only. */
         BEDWARS_2012_CLASSIC("bedwars-2012-classique"),
         /**
-         * The Battle Royale (Abel, 12/12): on a world made of four maps of Ranked Bedwars
-         * ({@link BattleRoyaleMaps}), an open game of up to eight teams that waits on a platform in
-         * the sky, a gliding drop, loot chests and supply drops, a bed to put anywhere for one more
-         * life, quick builds, a closing zone ({@link BattleRoyaleGame}, battle-royale:).
+         * The Battle Royale (Abel, 12/12): on its own map, the Rago Isles ({@link BattleRoyaleMap}),
+         * an open game of 4 to 16 players that waits on a platform in the sky, a gliding drop, loot
+         * chests and supply drops, a bed to put anywhere for one more life, quick builds, a closing
+         * zone ({@link BattleRoyaleGame}, battle-royale:).
          */
         BATTLE_ROYALE("battle-royale");
 
@@ -1071,24 +1071,18 @@ final class BedwarsSettings {
                 bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
     }
 
-    /** battle-royale: the settings of the Battle Royale and of its maps, in seconds and blocks. */
+    /** battle-royale: the settings of the Battle Royale, in players, seconds and blocks. */
     static final class BattleRoyaleRules {
-        /** The maps of Ranked Bedwars of four islands, those the maps of the Battle Royale are made of by default. */
-        static final List<String> MAPS = Collections.unmodifiableList(Arrays.asList("Aquarium", "Archway", "Artemis",
-                "Boletum", "Carapace", "Catalyst", "Chained", "Eastwood", "Extinction", "Invasion", "Katsu", "Obelisk",
-                "Paladin", "Planet98", "Rise", "Stonekeep", "Swashbuckle", "Treenan"));
-        static final BattleRoyaleRules DEFAULT = new BattleRoyaleRules(MAPS, 3, 4, 1, 30, 10, 25, 32,
-                new int[] {150, 270, 390}, new int[] {120, 240, 360}, new int[] {200, 64, 20}, 60, 1, 600);
+        /** The most players a game holds: a colour each in the solo. */
+        static final int MOST_PLAYERS = TeamColor.values().length;
+        static final BattleRoyaleRules DEFAULT = new BattleRoyaleRules(4, 16, 30, 10, 25, 32,
+                new int[] {150, 270, 390}, new int[] {120, 240, 360}, new int[] {160, 80, 24}, 60, 1, 600);
 
-        /** The maps the maps of the Battle Royale are made of (cartes), drawn again at each start. */
-        final List<String> maps;
-        /** How many maps of the Battle Royale are made at each start (melanges): BattleRoyale-1 and on. */
-        final int mixes;
-        /** The maps each is made of (cartes-par-melange), two by two. */
-        final int mapsPerMix;
-        /** The chunks of void between two of them (ecart-chunks). */
-        final int gapChunks;
-        /** The game starts this many seconds after its second team comes (attente-secondes)... */
+        /** The game starts once this many players are in (joueurs-min), of two teams at least... */
+        final int minPlayers;
+        /** ...and holds this many at most (joueurs-max). */
+        final int maxPlayers;
+        /** It starts this many seconds once enough players are in (attente-secondes)... */
         final int waitSeconds;
         /** ...or this many once it is full (attente-pleine-secondes). */
         final int fullWaitSeconds;
@@ -1109,13 +1103,10 @@ final class BedwarsSettings {
         /** The end (duree-secondes): the team still in with the most kills wins, else it is a draw. */
         final int duration;
 
-        BattleRoyaleRules(List<String> maps, int mixes, int mapsPerMix, int gapChunks, int waitSeconds, int fullWaitSeconds,
-                int glideSeconds, int wool, int[] supplyDrops, int[] zoneSteps, int[] zoneSizes, int zoneClosing,
-                int zoneDamage, int duration) {
-            this.maps = Collections.unmodifiableList(new ArrayList<>(maps));
-            this.mixes = mixes;
-            this.mapsPerMix = mapsPerMix;
-            this.gapChunks = gapChunks;
+        BattleRoyaleRules(int minPlayers, int maxPlayers, int waitSeconds, int fullWaitSeconds, int glideSeconds, int wool,
+                int[] supplyDrops, int[] zoneSteps, int[] zoneSizes, int zoneClosing, int zoneDamage, int duration) {
+            this.minPlayers = minPlayers;
+            this.maxPlayers = maxPlayers;
             this.waitSeconds = waitSeconds;
             this.fullWaitSeconds = fullWaitSeconds;
             this.glideSeconds = glideSeconds;
@@ -1133,7 +1124,7 @@ final class BedwarsSettings {
     static BattleRoyaleRules battleRoyale(ConfigurationSection config) {
         BattleRoyaleRules base = BattleRoyaleRules.DEFAULT;
         String at = "battle-royale";
-        List<String> maps = config.isSet(at + ".cartes") ? config.getStringList(at + ".cartes") : base.maps;
+        int most = bounded(config, at + ".joueurs-max", base.maxPlayers, 2, BattleRoyaleRules.MOST_PLAYERS);
         int duration = bounded(config, at + ".duree-secondes", base.duration, 120, 3600);
         int[] steps = ascending(config, at + ".zone-paliers-secondes", base.zoneSteps, 0, duration);
         int[] sizes = descending(config, at + ".zone-tailles", base.zoneSizes, 4, 2000);
@@ -1141,10 +1132,9 @@ final class BedwarsSettings {
             throw new IllegalArgumentException(at + ".zone-tailles: one side for each of zone-paliers-secondes ("
                     + steps.length + ")");
         }
-        return new BattleRoyaleRules(maps,
-                bounded(config, at + ".melanges", base.mixes, 0, 9),
-                bounded(config, at + ".cartes-par-melange", base.mapsPerMix, 2, 4),
-                bounded(config, at + ".ecart-chunks", base.gapChunks, 0, 8),
+        return new BattleRoyaleRules(
+                bounded(config, at + ".joueurs-min", Math.min(base.minPlayers, most), 2, most),
+                most,
                 bounded(config, at + ".attente-secondes", base.waitSeconds, 5, 300),
                 bounded(config, at + ".attente-pleine-secondes", base.fullWaitSeconds, 3, 60),
                 bounded(config, at + ".plane-secondes", base.glideSeconds, 5, 60),

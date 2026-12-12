@@ -417,7 +417,7 @@ final class BedwarsHost implements MatchHost, Listener {
             case BEDWARS_2012_CLASSIC:
                 return new Bedwars2012Game(plugin, this, instance, mode.id(), name, sides, false);
             case BATTLE_ROYALE:
-                return new BattleRoyaleGame(plugin, this, instance, mode.id(), name, sides);
+                return new BattleRoyaleGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }

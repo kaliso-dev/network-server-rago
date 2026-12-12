@@ -87,7 +87,7 @@ final class MapStore {
      */
     static boolean ownModesOnly(String world) {
         return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world)
-                || TowerFastMap.WORLD.equalsIgnoreCase(world) || BattleRoyaleMaps.isBattleRoyaleMap(world);
+                || TowerFastMap.WORLD.equalsIgnoreCase(world) || BattleRoyaleMap.isBattleRoyaleMap(world);
     }
 
     /**
