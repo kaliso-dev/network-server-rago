@@ -80,6 +80,8 @@ const ITEMS = {
   REDSTONE: { item: 'items/redstone_dust.png' },
   REDSTONE_BLOCK: { block: { top: 'blocks/redstone_block.png', side: 'blocks/redstone_block.png' } },
   SANDSTONE: { block: { top: 'blocks/sandstone_top.png', side: 'blocks/sandstone_normal.png' } },
+  // the oak sapling, flat as the inventory draws it (icone of Bed Hunt, 12/12: the wild valley the beds hide in)
+  SAPLING: { item: 'blocks/sapling_oak.png' },
   SHEARS: { item: 'items/shears.png' },
   SKULL_ITEM: { head: 'entity/skeleton/skeleton.png' },
   SLIME_BALL: { item: 'items/slimeball.png' },
