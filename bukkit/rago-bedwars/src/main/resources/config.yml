@@ -86,8 +86,9 @@ modes:
   # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): RagoSkyway, islands in the sky in a
   # row the plugin makes the first time it is played (as TowerFast)
   bridge-race: [RagoSkyway]
-  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): RagoRailway, two
-  # stations over the void and an island between them, made by the plugin the first time it is played
+  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: checkpoints,
+  # a bigger map): RagoRailway, two stations, two halts and the Junction over the void, made by the plugin
+  # the first time it is played
   rail-rush-2v2: [RagoRailway]
   rail-rush-4v4: [RagoRailway]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
@@ -262,11 +263,14 @@ modes:
 #              knock each other into the void with bare hands; each island is a checkpoint (the
 #              wool full again, the place one comes back to), each fall costs a life; the first on
 #              the Summit wins (bridge-race: below)
-#   rail-rush  Rail Rush (Abel, 12/12: a cart of TNT on rails the team lays, on a map of its own):
-#              on RagoRailway, a map of two stations the plugin makes; each team lays rails from
-#              its station over the void to the gold depot of the other base, its cart of TNT
-#              following them on its own; the rails a cart has reached stay, the others both
-#              teams break; the first cart in the other depot wins (rail-rush: below)
+#   rail-rush  Rail Rush (Abel, 12/12: a cart of TNT on rails the team lays, on a map of its own;
+#              13/12: checkpoints): on RagoRailway, a map the plugin makes; each team lays rails
+#              on its own line over the four gaps, from its station across the West Halt, the
+#              Junction and the East Halt (its three checkpoints) to the gold depot of the other
+#              base, its cart of TNT following them on its own; the track a cart went over is
+#              locked (nobody, no blast breaks it); at each checkpoint the team respawns there
+#              with its rails and wool back; catwalks, girders and stepping stones of the map
+#              cross every gap; the first cart in the other depot wins (rail-rush: below)
 #   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
@@ -666,8 +670,9 @@ bridge-race:
 # in chariot-ticks-par-bloc ticks (2 to 100; 20: a block a second). Every recharge-secondes seconds (0 to
 # 120; 0: never) each player gets rails-recharge rails (0 to 64) and laine-recharge wool (0 to 64), up to
 # rails-max (1 to 256) and laine-max (0 to 256) in their inventory. At duree-secondes (120 to 3600) the cart
-# closer to its depot wins, else it is a draw. All these values are choices of Claude, to set in game with
-# Abel.
+# closer to its depot wins, else it is a draw. At each checkpoint (13/12) the players of the team get their
+# rails and wool back up to rails-max and laine-max. All these values are choices of Claude, to set in game
+# with Abel.
 rail-rush:
   rails-max: 32
   laine-max: 64

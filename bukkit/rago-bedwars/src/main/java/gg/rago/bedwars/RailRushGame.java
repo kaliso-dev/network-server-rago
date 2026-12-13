@@ -24,16 +24,25 @@ import org.bukkit.material.MaterialData;
 import org.bukkit.util.Vector;
 
 /**
- * Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »), in 2v2 and
- * 4v4 on its own map, the Rago Railway ({@link RailRushMap}). Each team has a cart of TNT at the back
- * of its station and lays rails from the end of its station's rails, over the void, across the middle
- * and into the other base, up to the depot of gold at the end of its line there. The cart follows the
- * rails on its own, rail-rush.chariot-ticks-par-bloc ticks a block (a block a second), and the first
- * in the depot of the other team blows it up and wins. The rails a cart has reached, and the block
- * under each, are locked: nobody breaks them any more. Both teams break the others as any block
- * placed by a player (a rail over the void falls with the wool under it), and a rail laid beside the
- * end of a track turns it, as in vanilla: the cart follows any track, slopes and curves too, and waits
- * where it stops. Nobody rides, pushes or breaks a cart (BedwarsHost).
+ * Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: « il
+ * faut des checkpoint et a chaque checkpoint du train le chemin du train devient incassable »), in
+ * 2v2 and 4v4 on its own map, the Rago Railway ({@link RailRushMap}). Each team has a cart of TNT at
+ * the back of its station and lays rails over the gaps of the map, from its station across the three
+ * islands between (their rails are there) to the depot of gold at the end of its line in the other
+ * base. The cart follows the rails on its own, rail-rush.chariot-ticks-par-bloc ticks a block (a block
+ * a second), and the first in the depot of the other team blows it up and wins.
+ *
+ * <p>What keeps it playable: a team lays rails on its own line only, at the height of the track, so
+ * a track is always straight and nobody turns the rails of another ({@link RailRushMap#refusedRail});
+ * a laid rail is put straight a tick later, whatever vanilla made of it. The rails a cart has reached
+ * and the block under each are locked: nobody breaks them, no blast takes them (BedwarsHost asks
+ * {@link #cannotBreak} for both), and the wool under them turns to andesite, so the locked track shows.
+ * The blocks of the map never break. The three islands on the way are the checkpoints of a team: when
+ * its cart gets onto the rails of one, everything behind is locked, its signal there takes the team's
+ * colour, the team respawns on its pad there from then on and gets its rails and wool back to the
+ * most. The map's catwalks, girders and stepping stones cross every gap, whatever the others break.
+ * The rest is broken as any block placed by a player (a rail over the void falls with the wool under
+ * it). Nobody rides, pushes or breaks a cart (BedwarsHost); nothing goes on a spawn pad.
  *
  * <p>No bed: a death is never the last, the player comes back {@value BedFightGame#RESPAWN_SECONDS}
  * seconds later at most with the kit of Rail Rush again (the lobby's kit editor; else
@@ -47,6 +56,22 @@ final class RailRushGame extends BedFightGame {
     /** The kit of Rail Rush when the lobby has none for the mode: the materials, with their amount. */
     static final String[] RAIL_KIT = {"WOOD_SWORD", "WOOD_PICKAXE", "SHEARS", "RAILS 32", "WOOL 64"};
     static final String LOCKED = "The cart went over this track: it stays.";
+    static final String ON_SPAWN = "You can't place blocks on a spawn!";
+
+    /** The blocks nobody breaks any more: each rail a cart reached and the block under it. */
+    static final class Locks {
+        private final Set<Long> keys = new HashSet<>();
+
+        /** The rail there and the block under it are locked. */
+        void rail(int x, int y, int z) {
+            keys.add(Instance.key(x, y, z));
+            keys.add(Instance.key(x, y - 1, z));
+        }
+
+        boolean locked(int x, int y, int z) {
+            return keys.contains(Instance.key(x, y, z));
+        }
+    }
 
     /** The cart of a team on its track. */
     private static final class Cart {
@@ -60,6 +85,8 @@ final class RailRushGame extends BedFightGame {
         RailRushTrack.Spot to;
         double progress;
         Minecart entity;
+        /** How many of its checkpoints it reached (0 to 3): its team respawns on its pad at the last. */
+        int checkpoints;
 
         Cart(Team team, int side) {
             this.team = team;
@@ -74,8 +101,7 @@ final class RailRushGame extends BedFightGame {
 
     private final BedwarsSettings.RailRushRules rules;
     private final List<Cart> carts = new ArrayList<>();
-    /** The blocks nobody breaks any more: each rail a cart reached and the block under it. */
-    private final Set<Long> locked = new HashSet<>();
+    private final Locks locks = new Locks();
     /** The names floating over the depots. */
     private final List<ArmorStand> labels = new ArrayList<>();
 
@@ -161,10 +187,70 @@ final class RailRushGame extends BedFightGame {
         player.updateInventory();
     }
 
-    /** A rail a cart has reached, and the block under it, stay. */
+    /** A rail a cart has reached, and the block under it, stay: no player and no blast breaks them. */
     @Override
     String cannotBreak(Block block) {
-        return locked.contains(Instance.key(block.getX(), block.getY(), block.getZ())) ? LOCKED : null;
+        return locks.locked(block.getX(), block.getY(), block.getZ()) ? LOCKED : null;
+    }
+
+    /** The blocks of the railway never break, whatever the rules of the game. */
+    @Override
+    boolean breaksMap(Block block) {
+        return false;
+    }
+
+    /** Rails on the team's own line only, at the height of the track; nothing on a spawn pad. */
+    @Override
+    String refusedPlace(Player player, Block block) {
+        if (RailRushMap.onSpawn(block.getX(), block.getY(), block.getZ())) {
+            return ON_SPAWN;
+        }
+        if (block.getType() != Material.RAILS) {
+            return null;
+        }
+        Gamer gamer = gamer(player.getUniqueId());
+        return gamer == null ? "" : RailRushMap.refusedRail(RailRushMap.side(gamer.team.color), block.getY(), block.getZ());
+    }
+
+    /**
+     * A rail laid on a line goes along it, a tick later (vanilla shapes it after the event, a lone
+     * rail across the line): a track is always straight.
+     */
+    @Override
+    @SuppressWarnings("deprecation") // Block#getData and setData: the shape of a rail in 1.8
+    void placed(Player player, Block block) {
+        if (block.getType() != Material.RAILS) {
+            return;
+        }
+        final int x = block.getX();
+        final int y = block.getY();
+        final int z = block.getZ();
+        later(1L, () -> {
+            Block rail = instance.world().getBlockAt(x, y, z);
+            if (rail.getType() == Material.RAILS && rail.getData() != 1) {
+                rail.setData((byte) 1, false);
+            }
+        });
+    }
+
+    /** At the start, at the back of the base; once its cart reached a checkpoint, on the team's pad there. */
+    @Override
+    Location spawnOf(Gamer gamer) {
+        Cart cart = cartOf(gamer.team);
+        if (cart == null || cart.checkpoints == 0) {
+            return super.spawnOf(gamer);
+        }
+        int[] pad = RailRushMap.pad(cart.side, cart.checkpoints - 1);
+        return new Location(instance.world(), pad[0] + 0.5, RailRushMap.Y, pad[1] + 0.5, cart.side < 0 ? -90f : 90f, 0f);
+    }
+
+    private Cart cartOf(Team team) {
+        for (Cart cart : carts) {
+            if (cart.team == team) {
+                return cart;
+            }
+        }
+        return null;
     }
 
     // --- The carts ------------------------------------------------------------------------------
@@ -220,14 +306,62 @@ final class RailRushGame extends BedFightGame {
         lock(cart.at);
         if (RailRushMap.inDepot(-cart.side, cart.at.x, cart.at.z)) {
             arrived(cart);
-        } else if (cart.toGo() != before) {
+            return;
+        }
+        int passed = RailRushMap.checkpointsPassed(cart.side, cart.at.x);
+        while (cart.checkpoints < passed) {
+            checkpoint(cart, cart.checkpoints);
+        }
+        if (cart.toGo() != before) {
             sidebars();
         }
     }
 
+    /**
+     * The rail a cart reached and the block under it are locked; that block, wool laid by a player,
+     * turns to andesite, as the track beds of the map: the locked track shows.
+     */
+    @SuppressWarnings("deprecation") // Block#setTypeIdAndData: the 1.8 way to set a block with its data
     private void lock(RailRushTrack.Spot rail) {
-        locked.add(Instance.key(rail.x, rail.y, rail.z));
-        locked.add(Instance.key(rail.x, rail.y - 1, rail.z));
+        locks.rail(rail.x, rail.y, rail.z);
+        Block under = instance.world().getBlockAt(rail.x, rail.y - 1, rail.z);
+        if (instance.isPlaced(under) && under.getType() != Material.STONE) {
+            // still marked as placed: the rollback takes it away
+            under.setTypeIdAndData(Material.STONE.getId(), (byte) 5, false);
+        }
+    }
+
+    /**
+     * The cart got onto the rails of this checkpoint: the track behind it stays (it is locked rail by
+     * rail), its signal takes the team's colour, its team respawns on its pad there and gets its
+     * rails and wool back to the most; everyone hears it.
+     */
+    private void checkpoint(Cart cart, int index) {
+        cart.checkpoints = index + 1;
+        int[] signal = RailRushMap.signal(cart.side, index);
+        Block lamp = instance.world().getBlockAt(signal[0], signal[1], signal[2]);
+        instance.build(lamp, Material.WOOL, (byte) cart.team.color.woolData());
+        instance.world().playEffect(lamp.getLocation().add(0.5, 0.5, 0.5), Effect.MOBSPAWNER_FLAMES, 0);
+        String name = RailRushMap.checkpointName(cart.side, index);
+        broadcast(ChatColor.YELLOW + "The " + cart.team.color.coloured() + ChatColor.YELLOW + " cart reached the "
+                + ChatColor.WHITE + name + ChatColor.YELLOW + " (checkpoint " + cart.checkpoints + "/"
+                + RailRushMap.CHECKPOINTS.length + "): its track behind is locked.", Sound.LEVEL_UP);
+        for (Gamer gamer : gamers.values()) {
+            Player player = Bukkit.getPlayer(gamer.id);
+            if (player == null || host.gameOf(gamer.id) != this) {
+                continue;
+            }
+            if (gamer.team == cart.team) {
+                player.sendTitle(ChatColor.GREEN + "" + ChatColor.BOLD + "CHECKPOINT", ChatColor.YELLOW + name
+                        + ": track locked, you respawn here");
+                if (alive(gamer) != null) {
+                    refill(player, gamer, Material.RAILS, rules.railsMax, rules.railsMax);
+                    refill(player, gamer, Material.WOOL, rules.woolMax, rules.woolMax);
+                }
+            } else {
+                player.sendTitle("", cart.team.color.coloured() + ChatColor.YELLOW + " cart at the " + name);
+            }
+        }
     }
 
     /** The cart where it is on its rails, its entity made again if it went (its chunk loaded). */
@@ -397,8 +531,11 @@ final class RailRushGame extends BedFightGame {
                 + gamer.team.color.coloured() + ChatColor.GREEN + " team. Lay rails from your station to the gold depot of the "
                 + enemyOf(gamer.team).color.coloured() + ChatColor.GREEN + " base: your cart of TNT follows them on its own and"
                 + " wins when it gets there.");
-        player.sendMessage(ChatColor.GRAY + "Break their rails before their cart gets to them: a rail a cart has reached stays."
-                + " A rail needs a block under it (wool over the void). No bed: you come back after a death"
+        player.sendMessage(ChatColor.GRAY + "Rails go on your line only, on a block (wool over the void). Break their rails"
+                + " before their cart gets to them: the track a cart went over is locked, it turns to stone. Each halt your"
+                + " cart reaches (" + RailRushMap.CHECKPOINTS.length + " checkpoints) is where you respawn, with your rails"
+                + " and wool back. The catwalks, girders and stepping stones of the map always cross the gaps.");
+        player.sendMessage(ChatColor.GRAY + "No bed: you come back after a death"
                 + (rules.rechargeSeconds > 0 ? ", and rails and wool come back every " + rules.rechargeSeconds + " s" : "")
                 + ". At " + clock(rules.duration) + ", the cart closer to its depot wins. /spawn takes you back to the lobby.");
     }
@@ -408,9 +545,13 @@ final class RailRushGame extends BedFightGame {
         List<String> lines = new ArrayList<>();
         lines.add(ChatColor.WHITE + "Time left: " + ChatColor.GREEN + clock(Math.max(0, rules.duration - seconds)));
         lines.add("");
+        int checkpoints = RailRushMap.CHECKPOINTS.length;
         for (Cart cart : carts) {
             lines.add(cart.team.color.letter() + " " + ChatColor.WHITE + cart.team.color.displayName() + " cart: "
                     + ChatColor.GREEN + cart.toGo() + " to go" + (cart.team == viewer.team ? ChatColor.GRAY + " YOU" : ""));
+            lines.add(ChatColor.GRAY + "  Halts " + ChatColor.WHITE + cart.checkpoints + "/" + checkpoints
+                    + (cart.checkpoints < checkpoints ? ChatColor.GRAY + " next " + ChatColor.WHITE
+                            + RailRushMap.checkpointName(cart.side, cart.checkpoints) : ""));
         }
         lines.add("");
         lines.add(ChatColor.WHITE + "Kills: " + ChatColor.GREEN + viewer.kills);
