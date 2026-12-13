@@ -18,10 +18,11 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, « plus Bedwars »), 1v1, 2v2 or 3v3 on a
- * map of Ranked Bed Wars. Each team has lives (emerald-rush.vies-depart), shared by its players,
- * and an emerald block where its bed was, to defend as a bed. The generators of the middle give an
- * emerald every milieu-secondes, those of the diamond islands every cote-secondes; emeralds brought
+ * Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, « plus Bedwars »), 1v1, 2v2 or 3v3 on
+ * its own map, the Rago Quarry ({@link EmeraldRushMap}). Each team has lives
+ * (emerald-rush.vies-depart), shared by its players, and an emerald block at its bed point, to defend
+ * as a bed. The generator of the Quarry, in the middle (the map's emeralds), gives an emerald every
+ * milieu-secondes, those of the two Geodes (the map's diamonds) every cote-secondes; emeralds brought
  * back next to the team's emerald block give lives (one for emeraudes-par-vie of them). A death
  * costs the team a life; the emerald block broken too (two in the overtime), and it comes back,
  * bare, retour-bloc-secondes later. The shop of the island is paid in lives. A team with no life
@@ -80,7 +81,7 @@ final class EmeraldRushGame extends BedwarsGame {
         }
     }
 
-    /** The beds go; an emerald block of each team stands where its bed was. */
+    /** The beds go (a map of Bed Wars has some); an emerald block of each team stands at its bed point. */
     @Override
     void setUp() {
         World world = instance.world();
@@ -361,8 +362,8 @@ final class EmeraldRushGame extends BedwarsGame {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + " on " + ChatColor.WHITE
                 + instance.map().world() + ChatColor.GREEN + ": you are in the " + gamer.team.color.coloured()
                 + ChatColor.GREEN + " team, with " + rush.startLives + " lives.");
-        player.sendMessage(ChatColor.YELLOW + "Take the emeralds of the middle and of the diamond islands, bring them back"
-                + " next to your emerald block: " + rush.emeraldsPerLife + " for a life. A death costs a life, your emerald"
+        player.sendMessage(ChatColor.YELLOW + "Take the emeralds of the Quarry, in the middle, and of the two Geodes, bring"
+                + " them back next to your emerald block: " + rush.emeraldsPerLife + " for a life. A death costs a life, your emerald"
                 + " block broken too. The shop is paid in lives.");
         player.sendMessage(ChatColor.GRAY + "With no life left, your next death is final. Overtime at "
                 + clock(rush.overtime) + ": no more shop, a block broken costs 2 lives. /spawn takes you back to the lobby.");
