@@ -77,6 +77,8 @@ const ITEMS = {
   // a potion without data is the water bottle: its overlay tinted with the colour of water
   POTION: { item: 'items/potion_bottle_drinkable.png', under: 'items/potion_overlay.png', tint: 0x385dc6 },
   QUARTZ_BLOCK: { block: { top: 'blocks/quartz_block_top.png', side: 'blocks/quartz_block_side.png' } },
+  // a rail, flat as the inventory draws it (icone of Rail Rush, 12/12: the track each team lays)
+  RAILS: { item: 'blocks/rail_normal.png' },
   RED_ROSE: { item: 'blocks/flower_rose.png' },
   REDSTONE: { item: 'items/redstone_dust.png' },
   REDSTONE_BLOCK: { block: { top: 'blocks/redstone_block.png', side: 'blocks/redstone_block.png' } },

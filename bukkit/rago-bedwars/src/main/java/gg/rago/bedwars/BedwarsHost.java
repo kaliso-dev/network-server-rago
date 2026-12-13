@@ -91,6 +91,10 @@ import org.bukkit.event.player.PlayerPickupItemEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.event.player.PlayerRespawnEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
+import org.bukkit.event.vehicle.VehicleDamageEvent;
+import org.bukkit.event.vehicle.VehicleDestroyEvent;
+import org.bukkit.event.vehicle.VehicleEnterEvent;
+import org.bukkit.event.vehicle.VehicleEntityCollisionEvent;
 import org.bukkit.event.weather.WeatherChangeEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.inventory.InventoryHolder;
@@ -155,7 +159,7 @@ final class BedwarsHost implements MatchHost, Listener {
     static final Set<BedwarsSettings.Kind> FORCIBLE = Collections.unmodifiableSet(EnumSet.of(BedwarsSettings.Kind.CLASSIC,
             BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
             BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE,
-            BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE));
+            BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE, BedwarsSettings.Kind.RAIL_RUSH));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -451,6 +455,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new BedHuntGame(plugin, this, instance, mode.id(), name, sides);
             case BRIDGE_RACE:
                 return new BridgeRaceGame(plugin, this, instance, mode.id(), name, sides);
+            case RAIL_RUSH:
+                return new RailRushGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }
@@ -1474,6 +1480,14 @@ final class BedwarsHost implements MatchHost, Listener {
             event.setCancelled(true);
             return;
         }
+        String kept = game.cannotBreak(block);
+        if (kept != null) {
+            event.setCancelled(true);
+            if (!kept.isEmpty()) {
+                player.sendMessage(ChatColor.RED + kept);
+            }
+            return;
+        }
         BedwarsGame.Team bed = game.bedTeam(block);
         if (bed != null) {
             event.setCancelled(true);
@@ -2050,6 +2064,40 @@ final class BedwarsHost implements MatchHost, Listener {
         if (isGameWorld(event.getLocation().getWorld())
                 && event.getSpawnReason() != CreatureSpawnEvent.SpawnReason.CUSTOM) {
             event.setCancelled(true);
+        }
+    }
+
+    /**
+     * The vehicles of a game world, the carts of Rail Rush (the only ones there): nobody breaks them,
+     * rides them or pushes them, they go where their game puts them.
+     */
+    @EventHandler(ignoreCancelled = true)
+    public void onVehicleDamage(VehicleDamageEvent event) {
+        if (isGameWorld(event.getVehicle().getWorld())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onVehicleDestroy(VehicleDestroyEvent event) {
+        if (isGameWorld(event.getVehicle().getWorld())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onVehicleEnter(VehicleEnterEvent event) {
+        if (isGameWorld(event.getVehicle().getWorld())) {
+            event.setCancelled(true);
+        }
+    }
+
+    @EventHandler(ignoreCancelled = true)
+    public void onVehicleCollision(VehicleEntityCollisionEvent event) {
+        if (isGameWorld(event.getVehicle().getWorld())) {
+            event.setCancelled(true);
+            event.setCollisionCancelled(true);
+            event.setPickupCancelled(true);
         }
     }
 

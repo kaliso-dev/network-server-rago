@@ -1555,6 +1555,14 @@ class BedwarsGame {
         return null;
     }
 
+    /**
+     * Why no player may break this block, whoever placed it (the track a cart of Rail Rush went over):
+     * null when the usual rules decide, "" to say nothing.
+     */
+    String cannotBreak(Block block) {
+        return null;
+    }
+
     /** True if this player may not pick up this item (a challenge of Bed Wars Challenges). */
     boolean refusesPickup(Player player, Item item) {
         return false;

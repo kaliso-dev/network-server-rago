@@ -551,7 +551,14 @@ final class BedwarsSettings {
          * wins, the fallen come back on their last checkpoint while they have lives
          * ({@link BridgeRaceGame}, bridge-race:).
          */
-        BRIDGE_RACE("bridge-race");
+        BRIDGE_RACE("bridge-race"),
+        /**
+         * Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): on its
+         * own map, the Rago Railway ({@link RailRushMap}), each team lays rails for its cart of TNT
+         * from its station to the depot of the other base, and breaks the other team's rails: the
+         * first cart in the other depot wins ({@link RailRushGame}, rail-rush:).
+         */
+        RAIL_RUSH("rail-rush");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -644,6 +651,8 @@ final class BedwarsSettings {
     private BedHuntRules bedHunt = BedHuntRules.DEFAULT;
     /** bridge-race: see {@link BridgeRaceRules}. */
     private BridgeRaceRules bridgeRace = BridgeRaceRules.DEFAULT;
+    /** rail-rush: see {@link RailRushRules}. */
+    private RailRushRules railRush = RailRushRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -807,6 +816,7 @@ final class BedwarsSettings {
         settings.battleRoyale = battleRoyale(config);
         settings.bedHunt = bedHunt(config);
         settings.bridgeRace = bridgeRace(config);
+        settings.railRush = railRush(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -1272,6 +1282,54 @@ final class BedwarsSettings {
                 bounded(config, at + ".vies", base.lives, 1, 20),
                 bounded(config, at + ".laine", base.wool, 16, 64),
                 bounded(config, at + ".reapparition-secondes", base.respawnSeconds, 0, 10),
+                bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
+    }
+
+    /**
+     * rail-rush: the settings of Rail Rush, in rails, wool, ticks and seconds. Choices of Claude, to
+     * set in game with Abel.
+     */
+    static final class RailRushRules {
+        static final RailRushRules DEFAULT = new RailRushRules(32, 64, 10, 8, 16, 20, 600);
+
+        /** A refill gives rails up to this many in the inventory (rails-max)... */
+        final int railsMax;
+        /** ...and wool up to this many (laine-max). */
+        final int woolMax;
+        /** Each player gets a refill every this many seconds (recharge-secondes; 0: never)... */
+        final int rechargeSeconds;
+        /** ...of this many rails (rails-recharge)... */
+        final int railsRecharge;
+        /** ...and this much wool (laine-recharge). */
+        final int woolRecharge;
+        /** A cart rolls a block in this many ticks (chariot-ticks-par-bloc; 20: a block a second). */
+        final int ticksPerBlock;
+        /** The end (duree-secondes): the cart closer to its depot wins, else it is a draw. */
+        final int duration;
+
+        RailRushRules(int railsMax, int woolMax, int rechargeSeconds, int railsRecharge, int woolRecharge, int ticksPerBlock,
+                int duration) {
+            this.railsMax = railsMax;
+            this.woolMax = woolMax;
+            this.rechargeSeconds = rechargeSeconds;
+            this.railsRecharge = railsRecharge;
+            this.woolRecharge = woolRecharge;
+            this.ticksPerBlock = ticksPerBlock;
+            this.duration = duration;
+        }
+    }
+
+    /** rail-rush: see {@link RailRushRules} ({@link RailRushRules#DEFAULT} for each one missing). */
+    static RailRushRules railRush(ConfigurationSection config) {
+        RailRushRules base = RailRushRules.DEFAULT;
+        String at = "rail-rush";
+        return new RailRushRules(
+                bounded(config, at + ".rails-max", base.railsMax, 1, 256),
+                bounded(config, at + ".laine-max", base.woolMax, 0, 256),
+                bounded(config, at + ".recharge-secondes", base.rechargeSeconds, 0, 120),
+                bounded(config, at + ".rails-recharge", base.railsRecharge, 0, 64),
+                bounded(config, at + ".laine-recharge", base.woolRecharge, 0, 64),
+                bounded(config, at + ".chariot-ticks-par-bloc", base.ticksPerBlock, 2, 100),
                 bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
     }
 
@@ -2176,6 +2234,11 @@ final class BedwarsSettings {
     /** The settings of Bridge Race. */
     BridgeRaceRules bridgeRace() {
         return bridgeRace;
+    }
+
+    /** The settings of Rail Rush. */
+    RailRushRules railRush() {
+        return railRush;
     }
 
     /** The settings of RBW Scenarios. */
