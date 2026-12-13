@@ -1658,6 +1658,17 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return state.isInGame(player);
     }
 
+    /** Read on the player's connection (see TeleportCheck). */
+    private TeleportCheck teleports;
+
+    @Override
+    public boolean teleportTaken(Player player) {
+        if (teleports == null) {
+            teleports = new TeleportCheck(getLogger());
+        }
+        return teleports.taken(player);
+    }
+
     @Override
     public boolean queue(Player player, String modeId) {
         GameMode mode = settings.catalog().get(modeId);

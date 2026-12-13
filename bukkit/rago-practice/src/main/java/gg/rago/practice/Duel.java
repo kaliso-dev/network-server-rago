@@ -49,6 +49,12 @@ abstract class Duel extends PracticeGame {
         this.target = target;
     }
 
+    /** A duel waits for the clients of its players before its first countdown. */
+    @Override
+    boolean waitsForClients() {
+        return true;
+    }
+
     /**
      * This duel played as a Red Rover named so ("Red Rover Block Edit"), its teams split a player a
      * side ({@link RedRover#alone}): before the game begins.

@@ -807,7 +807,7 @@ final class BedwarsHost implements MatchHost, Listener {
             // in the waiting lobby of their private game, or nowhere: back to the lobby
             leaveWaiting(player.getUniqueId());
             plugin.lobby().sendToLobby(player);
-        } else if (game.mayComeBack(player) && game.bedStands(player.getUniqueId())) {
+        } else if (!game.waitingForClients() && game.mayComeBack(player) && game.bedStands(player.getUniqueId())) {
             // a game of Bed Wars (not a duel) goes on without them and waits for them, as after a
             // disconnection: they come back with /rejoin (with no bed: out of the game, as before)
             games.remove(player.getUniqueId());
@@ -815,7 +815,7 @@ final class BedwarsHost implements MatchHost, Listener {
             game.away(player, true);
             plugin.lobby().sendToLobby(player);
         } else {
-            game.leave(player, true);
+            game.leaveOrCallOff(player, true);
         }
     }
 
@@ -1007,6 +1007,9 @@ final class BedwarsHost implements MatchHost, Listener {
             }
             return;
         }
+        if (game.phase() == Phase.STARTING) {
+            game.clientMoved(event.getPlayer());
+        }
         Location from = event.getFrom();
         Location to = event.getTo();
         Location unstuck = game.unstuck(event.getPlayer(), to);
@@ -1053,7 +1056,7 @@ final class BedwarsHost implements MatchHost, Listener {
                 && !player.getWorld().equals(game.instance().world())) {
             Bukkit.getScheduler().runTask(plugin, () -> {
                 if (player.isOnline() && games.get(player.getUniqueId()) == game) {
-                    game.leave(player, true);
+                    game.leaveOrCallOff(player, true);
                 }
             });
         }
@@ -2010,10 +2013,10 @@ final class BedwarsHost implements MatchHost, Listener {
         leaveWaiting(event.getPlayer().getUniqueId());
         BedwarsGame game = games.get(event.getPlayer().getUniqueId());
         if (game != null) {
-            if (game.mayComeBack(event.getPlayer())) {
+            if (!game.waitingForClients() && game.mayComeBack(event.getPlayer())) {
                 game.away(event.getPlayer());
             } else {
-                game.leave(event.getPlayer(), false);
+                game.leaveOrCallOff(event.getPlayer(), false);
             }
         }
     }

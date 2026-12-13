@@ -48,6 +48,17 @@ public interface LobbyService {
     boolean isInGame(Player player);
 
     /**
+     * True once the player's client has taken their last teleport (it answered it from the place
+     * it was sent to); until then the server takes none of its moves. A client far behind on what
+     * the server sends it (a slow connection) still shows the place before, the lobby, while the
+     * server has the player at the start of a game: see {@link ClientsWait}. True for a RagoBot,
+     * and where it cannot be known (another server).
+     */
+    default boolean teleportTaken(Player player) {
+        return true;
+    }
+
+    /**
      * The player leaves their game as with /spawn: a forfeit while they still play (the game's
      * host ends their part), then the lobby spawn. Out of a game, the lobby spawn only. The event
      * of /host takes its players out of their games this way when it starts.
