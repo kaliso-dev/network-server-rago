@@ -55,6 +55,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #125 | Bridge Race: bridge from island to island to the Summit, with limited lives | `claude/bridge-race` | pile du 1/12 au 12/12, base `claude/bed-hunt` ; ouverte le 12/12 |
 | #126 | Rail Rush: lay rails for a cart of TNT to the other depot, on a map of its own | `claude/rail-rush` | pile du 1/12 au 13/12, base `claude/bridge-race` ; ouverte le 13/12 |
 | #127 | Games wait for every player's client before the countdown | `claude/party-load-wait` | pile du 1/12 au 13/12, base `claude/rail-rush` ; ouverte le 13/12 |
+| #128 | Emerald Rush+: its own map, the Rago Quarry | `claude/emerald-rush-map` | pile du 1/12 au 13/12, base `claude/party-load-wait` ; ouverte le 13/12 |
 | #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
 | #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
 | #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |
