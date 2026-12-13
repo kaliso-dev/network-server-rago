@@ -415,7 +415,8 @@ final class BedwarsSettings {
         RISING_VOID("rising-void"),
         /**
          * Emerald Rush+ (Abel, 2/12): on its own map, the Rago Quarry, emeralds from the Quarry in the
-         * middle (fast) and the two Geodes (slower) brought back to the team's emerald block give lives; the lives
+         * middle (fast) and the Geodes, one by each camp (slower), brought back to the team's emerald
+         * block give lives; the lives
          * pay the shop; a death or the emerald block broken costs one (emerald-rush:); a team with
          * no life left is out at its next death.
          */
@@ -1608,7 +1609,7 @@ final class BedwarsSettings {
             DEFAULT_SHOP = Collections.unmodifiableMap(shop);
         }
 
-        static final EmeraldRushRules DEFAULT = new EmeraldRushRules(5, 2, 10, 20, 20, 600, 900, 32, DEFAULT_SHOP);
+        static final EmeraldRushRules DEFAULT = new EmeraldRushRules(5, 2, 10, 20, 20, 600, 900, 64, DEFAULT_SHOP);
 
         /** The lives of each team at the start. */
         final int startLives;
@@ -1624,7 +1625,7 @@ final class BedwarsSettings {
         final int overtime;
         /** The end: the team with the most lives wins. */
         final int end;
-        /** The wool of each player at the start. */
+        /** The wool each life of a player starts with, in the kit (Abel, 13/12: 64). */
         final int startWool;
         /** The shop: ids of the shop and their price in lives, in this order. */
         final Map<String, Integer> shop;

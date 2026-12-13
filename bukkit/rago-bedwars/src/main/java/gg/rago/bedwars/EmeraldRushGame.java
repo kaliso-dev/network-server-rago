@@ -22,12 +22,13 @@ import org.bukkit.inventory.ItemStack;
  * its own map, the Rago Quarry ({@link EmeraldRushMap}). Each team has lives
  * (emerald-rush.vies-depart), shared by its players, and an emerald block at its bed point, to defend
  * as a bed. The generator of the Quarry, in the middle (the map's emeralds), gives an emerald every
- * milieu-secondes, those of the two Geodes (the map's diamonds) every cote-secondes; emeralds brought
- * back next to the team's emerald block give lives (one for emeraudes-par-vie of them). A death
- * costs the team a life; the emerald block broken too (two in the overtime), and it comes back,
- * bare, retour-bloc-secondes later. The shop of the island is paid in lives. A team with no life
- * left is out at the next death of each player; the last team standing wins, or at fin-secondes
- * the one with the most lives. Main thread only.
+ * milieu-secondes, that of the Geode of each team, beside its camp (the map's diamonds), every
+ * cote-secondes; emeralds brought back next to the team's emerald block give lives (one for
+ * emeraudes-par-vie of them). Each life starts with the kit: the armour, the wooden sword, a wooden
+ * pickaxe at least and laine-depart wool. A death costs the team a life; the emerald block broken
+ * too (two in the overtime), and it comes back, bare, retour-bloc-secondes later. The shop of the
+ * island is paid in lives. A team with no life left is out at the next death of each player; the
+ * last team standing wins, or at fin-secondes the one with the most lives. Main thread only.
  */
 final class EmeraldRushGame extends BedwarsGame {
 
@@ -99,15 +100,28 @@ final class EmeraldRushGame extends BedwarsGame {
         }
     }
 
-    /** Wool to start: to bridge to the emeralds before buying anything. */
+    /**
+     * The kit of each life (Abel, 13/12: « il faut un quit de base, 64 block Pioche en Bois et épée
+     * en bois »): the armour and the wooden sword of Bed Wars, the pickaxe ({@link #kitPickaxe}), and
+     * laine-depart wool of the team, to bridge to the emeralds before buying anything.
+     */
     @Override
     void giveKit(Player player, Gamer gamer) {
+        gamer.pickaxe = kitPickaxe(gamer.pickaxe);
         bedwarsKit(player, gamer);
-        if (phase == Phase.STARTING && rush.startWool > 0) {
+        if (rush.startWool > 0) {
             give(player, gamer, new ItemStack(Material.WOOL, rush.startWool, gamer.team.color.woolData()),
                     ShopItem.Category.BLOCKS);
             player.updateInventory();
         }
+    }
+
+    /**
+     * The tier of the pickaxe a life starts with: the wooden one (0) at least, kept for good; one
+     * bought loses a tier at each death, as in Bed Wars, down to it.
+     */
+    static int kitPickaxe(int tier) {
+        return Math.max(0, tier);
     }
 
     // --- Lives ------------------------------------------------------------------------------------
@@ -362,9 +376,9 @@ final class EmeraldRushGame extends BedwarsGame {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + " on " + ChatColor.WHITE
                 + instance.map().world() + ChatColor.GREEN + ": you are in the " + gamer.team.color.coloured()
                 + ChatColor.GREEN + " team, with " + rush.startLives + " lives.");
-        player.sendMessage(ChatColor.YELLOW + "Take the emeralds of the Quarry, in the middle, and of the two Geodes, bring"
-                + " them back next to your emerald block: " + rush.emeraldsPerLife + " for a life. A death costs a life, your emerald"
-                + " block broken too. The shop is paid in lives.");
+        player.sendMessage(ChatColor.YELLOW + "Take the emeralds of the Quarry, in the middle, and of the Geodes (yours is on"
+                + " the right of your camp), bring them back next to your emerald block: " + rush.emeraldsPerLife
+                + " for a life. A death costs a life, your emerald block broken too. The shop is paid in lives.");
         player.sendMessage(ChatColor.GRAY + "With no life left, your next death is final. Overtime at "
                 + clock(rush.overtime) + ": no more shop, a block broken costs 2 lives. /spawn takes you back to the lobby.");
     }

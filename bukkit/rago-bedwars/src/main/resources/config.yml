@@ -91,7 +91,7 @@ modes:
   rail-rush-2v2: [RagoRailway]
   rail-rush-4v4: [RagoRailway]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
-  # mining camps, the Quarry in the middle and two Geodes, made by the plugin the first time it is played
+  # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
   emerald-rush-2v2: [RagoQuarry]
   emerald-rush-3v3: [RagoQuarry]
@@ -274,8 +274,8 @@ modes:
 #   emerald-rush  Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): on
 #              RagoQuarry, a map the plugin makes; lives for each team (emerald-rush: below), an
 #              emerald block in the place of the bed; the emeralds of the Quarry (the middle) and
-#              of the two Geodes brought back next to it give lives; a death or the block broken
-#              costs one; the shop is paid in lives
+#              of the Geodes (one by each camp) brought back next to it give lives; a death or the
+#              block broken costs one; the shop is paid in lives
 #   rush-defense  Rush Defense (Abel, 2/12): a practice alone against RagoBot (ragobot.seul in the
 #              lobby's config.yml), on an island of Ranked Bed Wars: a budget of blocks to defend
 #              the bed, then RagoBot rushes it in waves, a technique more each wave (rush-defense:
@@ -749,8 +749,9 @@ rising-void:
 # cote-secondes at each Geode; emeraudes-par-vie emeralds brought back next to the emerald block of the
 # team make a life. A death costs a life, the emerald block broken too (2 in the overtime), and it
 # comes back bare retour-bloc-secondes later. From overtime-secondes no more shop; at fin-secondes
-# the team with the most lives wins. laine-depart: the wool of each player at the start. boutique:
-# the ids of the shop sold, and their price in lives. To set in game with Abel.
+# the team with the most lives wins. laine-depart: the wool each life starts with (0 to 64), in the kit
+# with the wooden sword and pickaxe. boutique: the ids of the shop sold, and their price in lives. To
+# set in game with Abel.
 emerald-rush:
   vies-depart: 5
   emeraudes-par-vie: 2
@@ -759,7 +760,7 @@ emerald-rush:
   retour-bloc-secondes: 20
   overtime-secondes: 600
   fin-secondes: 900
-  laine-depart: 32
+  laine-depart: 64
   boutique:
     wool: 1
     end_stone: 1

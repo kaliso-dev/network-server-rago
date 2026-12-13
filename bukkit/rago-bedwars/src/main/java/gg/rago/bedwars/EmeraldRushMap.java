@@ -7,12 +7,18 @@ import org.bukkit.Material;
  * aussi »; the one he had was the copy of another server's map, so this one is the plugin's own): an
  * original map made by the plugin the first time a mode plays it (as the Rago Railway), for this mode
  * alone. Two mining camps face to face over the void, red in the west and blue in the east; in the
- * middle the Quarry, a round island dug in terraces down to its emerald generator, a crane over it;
- * north and south the two Geodes, small islands with a slower generator in a ring of crystals. Each
- * camp is a plateau of stone edged with its colour: the team's emerald block on a platform of
- * prismarine in front, with room around it for a defence; the spawn on its wool behind, the shop on
- * its left, a pile of ore on its right; at the back a cliff of rock, the mouth of a mine in it. Under
- * each island hangs its rock, ores in it. The design is a starting value, to confirm with Abel.
+ * middle the Quarry, a round island dug in terraces down to its emerald generator, a crane over it,
+ * sludge on its second terrace. Each camp is a plateau of stone edged with its colour: the team's
+ * emerald block on a platform of prismarine in front, with room around it for a defence; the spawn on
+ * its wool behind, the shop on its left, a pile of ore on its right; at the back a cliff of rock, the
+ * mouth of a mine in it. Abel's second look (13/12: « je verras plus l'ile des diamants pres de la
+ * base du joueurs [...] essay de rajuter des structure pense au gameplay »): each team has its own
+ * Geode, a small island with a slower generator in a ring of crystals, five blocks of void off the
+ * right of its camp (the enemy may raid it); on the left of each camp a Gantry, an old conveyor on
+ * trestles from a tower of the camp to a tower on the Quarry's rim, a ladder up each, broken in the
+ * middle; on the way from the Quarry to each Geode an Outcrop, a rock with a stack on it; beside
+ * each lane from a camp to the Quarry, a Boulder lower than the bridges. Under each island hangs its
+ * rock, ores in it. The design is a starting value, to confirm with Abel.
  */
 final class EmeraldRushMap {
 
@@ -22,7 +28,8 @@ final class EmeraldRushMap {
     static final int Y = FLOOR + 1;
 
     // The camps, along x. In a camp, u = side * x is the distance from the middle and v = side * z:
-    // both camps are the same, the one turned half a turn around the middle from the other.
+    // both camps are the same, the one turned half a turn around the middle from the other. What
+    // stands by a camp (its Geode, Gantry, Outcrop and Boulder) is placed in the same way.
 
     /** Each camp, from u CAMP_FRONT (towards the middle) to CLIFF_BACK, v -CAMP_HALF to CAMP_HALF, its corners cut. */
     static final int CAMP_FRONT = 26;
@@ -49,12 +56,44 @@ final class EmeraldRushMap {
     static final int[] TERRACES = {7, 5, 2};
     /** The bottom of the pit, the generator of the middle on it. */
     static final int PIT = FLOOR - TERRACES.length;
+    /** The sludge (soul sand) of the Quarry: patches on its second terrace, at its four corners (x, z, both signs). */
+    static final int[][] SLUDGE = {{3, 3}, {4, 3}, {3, 4}};
 
-    /** The Geodes, discs of this radius, north (z -GEODE_Z) and south. */
-    static final int GEODE_Z = 27;
+    /** The Geode of a team, a disc of this radius on the right of its camp (v negative), its generator in its middle. */
+    static final int GEODE_U = 31;
+    static final int GEODE_V = -20;
     static final int GEODE_RADIUS = 5;
-    /** The crystals of a Geode, around its generator but on the side away from the middle: a, b, height. */
+    /**
+     * The crystals of a Geode, around its generator but on the side away from its camp: a (along u,
+     * towards the back of the camp), b (away from the camp), height.
+     */
     private static final int[][] CRYSTALS = {{0, 4, 5}, {2, 4, 3}, {-2, 4, 3}, {4, 2, 3}, {-4, 2, 3}, {4, -2, 1}, {-4, -2, 1}};
+
+    /** The deck of a Gantry, two blocks wide (v GANTRY_V and the next), at this height: a fireball jump over the floor. */
+    static final int GANTRY_Y = Y + 4;
+    static final int GANTRY_V = 6;
+    /** Its towers, two blocks square: one in the front left corner of the camp, one on the rim of the Quarry. */
+    static final int CAMP_TOWER_U = 27;
+    static final int QUARRY_TOWER_U = 8;
+    /** The deck broken from u BREAK_FROM to BREAK_TO: too long to jump, to bridge or to cross with a fireball. */
+    static final int BREAK_FROM = 15;
+    static final int BREAK_TO = 19;
+    /** The trestles under the deck, legs hanging into the void. */
+    static final int[] TRESTLES = {12, 22};
+
+    /** The Outcrop on the way from the Quarry to the Geode of a team: a disc of rock, a stack of rock on it. */
+    static final int OUTCROP_U = 18;
+    static final int OUTCROP_V = -14;
+    static final int OUTCROP_RADIUS = 3;
+    /** The stack, two blocks square, on the side of the Outcrop away from the lane, this high. */
+    static final int STACK_U = OUTCROP_U;
+    static final int STACK_V = OUTCROP_V - 2;
+    static final int STACK_HEIGHT = 4;
+
+    /** The Boulder beside the lane of a team, two blocks square, its top under the bridges. */
+    static final int BOULDER_U = 18;
+    static final int BOULDER_V = -5;
+    static final int BOULDER_TOP = FLOOR - 3;
 
     /** No block higher than this many blocks over the floor. */
     static final int BUILD_ABOVE = 10;
@@ -77,11 +116,13 @@ final class EmeraldRushMap {
     static CtfMaps.Plan plan() {
         CtfMaps.Plan plan = new CtfMaps.Plan();
         quarry(plan);
-        for (int side : SIDES) {
-            geode(plan, side);
-        }
         for (TeamColor color : TEAMS) {
-            camp(plan, side(color), color.woolData());
+            int side = side(color);
+            camp(plan, side, color.woolData());
+            geode(plan, side);
+            gantry(plan, side);
+            outcrop(plan, side);
+            boulder(plan, side);
         }
         return plan;
     }
@@ -120,6 +161,12 @@ final class EmeraldRushMap {
         return 2 + (int) Math.round(most * Math.max(0, 1 - e)) + (roll < 35 ? 1 : 0);
     }
 
+    /** The data of a ladder on the block next to it, towards u (1) or away from it (-1), on this side. */
+    static int ladder(int side, int towards) {
+        // 4: facing west, on the block in the east of it; 5: facing east, on the block in the west of it
+        return side * towards > 0 ? 4 : 5;
+    }
+
     // --- The Quarry ---------------------------------------------------------------------------------
 
     /** True if the column (x, z) is in the Quarry. */
@@ -146,7 +193,9 @@ final class EmeraldRushMap {
     /**
      * The Quarry: its rim of stone, its terraces of andesite and polished andesite, a vein of emerald
      * ore here and there on the step of each, the bottom of the pit of prismarine, emerald ore around
-     * a sea lantern under the generator; its rock under it; a crane and a lamp post on its rim.
+     * a sea lantern under the generator; its rock under it; a crane on its rim; patches of sludge on
+     * its second terrace, at its corners, off the ways to the camps: who walks in them is slowed, to
+     * be pushed in or kept out of.
      */
     private static void quarry(CtfMaps.Plan plan) {
         for (int x = -QUARRY_RADIUS; x <= QUARRY_RADIUS; x++) {
@@ -184,9 +233,15 @@ final class EmeraldRushMap {
                 }
             }
         }
+        for (int sx : SIDES) {
+            for (int sz : SIDES) {
+                for (int[] patch : SLUDGE) {
+                    plan.set(sx * patch[0], FLOOR - 2, sz * patch[1], Material.SOUL_SAND);
+                }
+            }
+        }
         for (int side : SIDES) {
             crane(plan, side);
-            lamp(plan, side * 7, side * 7, 3);
         }
     }
 
@@ -223,10 +278,11 @@ final class EmeraldRushMap {
     }
 
     /**
-     * The Geode of this side (north for -1, south for 1; a and b from its middle, turned as the camps):
-     * a rim of cobblestone, a ring of polished diorite, the inside of prismarine, a sea lantern under
-     * the generator; crystals of dark prismarine and green glass around it on the side away from the
-     * middle; its rock under it, a crystal hanging at its bottom.
+     * The Geode of the team of this side, on the right of its camp, five blocks of void from it (a
+     * along u from its middle, b away from the camp): a rim of cobblestone, a ring of polished diorite,
+     * the inside of prismarine, a sea lantern under the generator; crystals of dark prismarine and
+     * green glass around it on the side away from the camp, cover and something to build against;
+     * its rock under it, a crystal hanging at its bottom.
      */
     private static void geode(CtfMaps.Plan plan, int side) {
         for (int a = -GEODE_RADIUS; a <= GEODE_RADIUS; a++) {
@@ -234,8 +290,8 @@ final class EmeraldRushMap {
                 if (!inGeode(a, b)) {
                     continue;
                 }
-                int x = side * a;
-                int z = side * (GEODE_Z + b);
+                int x = side * (GEODE_U + a);
+                int z = side * (GEODE_V - b);
                 int ring = a * a + b * b;
                 int roll = noise(a, FLOOR, b, 2);
                 boolean edge = !inGeode(a + 1, b) || !inGeode(a - 1, b) || !inGeode(a, b + 1) || !inGeode(a, b - 1);
@@ -259,12 +315,112 @@ final class EmeraldRushMap {
             }
         }
         for (int[] crystal : CRYSTALS) {
-            int x = side * crystal[0];
-            int z = side * (GEODE_Z + crystal[1]);
+            int x = side * (GEODE_U + crystal[0]);
+            int z = side * (GEODE_V - crystal[1]);
             int height = crystal[2];
             plan.set(x, Y, z, Material.PRISMARINE, 2);
             for (int y = Y + 1; y < Y + height; y++) {
                 plan.set(x, y, z, Material.STAINED_GLASS, y == Y + height - 1 ? 5 : 13);
+            }
+        }
+    }
+
+    // --- The Gantries -------------------------------------------------------------------------------
+
+    /**
+     * The Gantry of this side, on the left of the lane of its camp: a deck of dark oak, two blocks
+     * wide, from the top of a tower in the front left corner of the camp to the top of a tower on the
+     * rim of the Quarry, a fireball jump over the floor; a ladder up each tower; the deck broken over
+     * the middle of the void, its broken ends hanging; trestles under it, their legs hanging into the
+     * void, to build against or clutch on. The way over the void, a loop with the bridges under it.
+     */
+    private static void gantry(CtfMaps.Plan plan, int side) {
+        for (int u = QUARRY_TOWER_U; u <= CAMP_TOWER_U + 1; u++) {
+            if (u >= BREAK_FROM && u <= BREAK_TO) {
+                continue;
+            }
+            for (int v = GANTRY_V; v <= GANTRY_V + 1; v++) {
+                plan.set(side * u, GANTRY_Y, side * v, Material.WOOD, 5);
+            }
+        }
+        // the towers, a lamp in the corner of each facing the void
+        for (int tower : new int[] {QUARRY_TOWER_U, CAMP_TOWER_U}) {
+            plan.fill(side * tower, Y, side * GANTRY_V, side * (tower + 1), GANTRY_Y - 1, side * (GANTRY_V + 1),
+                    Material.LOG_2, 1);
+        }
+        plan.set(side * (QUARRY_TOWER_U + 1), Y + 2, side * (GANTRY_V + 1), Material.GLOWSTONE);
+        plan.set(side * CAMP_TOWER_U, Y + 2, side * (GANTRY_V + 1), Material.GLOWSTONE);
+        // the ladders: up the back of the tower of the camp, up the inside of that of the Quarry
+        for (int y = Y; y <= GANTRY_Y; y++) {
+            plan.set(side * (CAMP_TOWER_U + 2), y, side * GANTRY_V, Material.LADDER, ladder(side, -1));
+            plan.set(side * (QUARRY_TOWER_U - 1), y, side * GANTRY_V, Material.LADDER, ladder(side, 1));
+        }
+        // the trestles: two legs each, fences under the deck on both sides
+        for (int u : TRESTLES) {
+            for (int v = GANTRY_V; v <= GANTRY_V + 1; v++) {
+                plan.fill(side * u, FLOOR - 5, side * v, side * u, GANTRY_Y - 1, side * v, Material.LOG_2, 1);
+                plan.set(side * (u - 1), GANTRY_Y - 1, side * v, Material.DARK_OAK_FENCE);
+                plan.set(side * (u + 1), GANTRY_Y - 1, side * v, Material.DARK_OAK_FENCE);
+            }
+        }
+        // the broken ends hang
+        plan.fill(side * (BREAK_FROM - 1), GANTRY_Y - 2, side * (GANTRY_V + 1), side * (BREAK_FROM - 1), GANTRY_Y - 1,
+                side * (GANTRY_V + 1), Material.DARK_OAK_FENCE, 0);
+        plan.fill(side * (BREAK_TO + 1), GANTRY_Y - 2, side * GANTRY_V, side * (BREAK_TO + 1), GANTRY_Y - 1,
+                side * GANTRY_V, Material.DARK_OAK_FENCE, 0);
+    }
+
+    // --- The Outcrops and the Boulders --------------------------------------------------------------
+
+    /**
+     * The Outcrop of this side, on the way from the Quarry to the Geode of its team: a disc of rock
+     * edged with cobblestone, a stack of rock on its side away from the lane (cover, something to
+     * build against, a fireball jump to its top); its rock under it.
+     */
+    private static void outcrop(CtfMaps.Plan plan, int side) {
+        for (int a = -OUTCROP_RADIUS; a <= OUTCROP_RADIUS; a++) {
+            for (int b = -OUTCROP_RADIUS; b <= OUTCROP_RADIUS; b++) {
+                if (!within(a, b, OUTCROP_RADIUS)) {
+                    continue;
+                }
+                int u = OUTCROP_U + a;
+                int v = OUTCROP_V + b;
+                int roll = noise(u, FLOOR, v, 5);
+                boolean edge = !within(a + 1, b, OUTCROP_RADIUS) || !within(a - 1, b, OUTCROP_RADIUS)
+                        || !within(a, b + 1, OUTCROP_RADIUS) || !within(a, b - 1, OUTCROP_RADIUS);
+                if (edge) {
+                    plan.set(side * u, FLOOR, side * v, roll < 30 ? Material.MOSSY_COBBLESTONE : Material.COBBLESTONE);
+                } else {
+                    plan.set(side * u, FLOOR, side * v, Material.STONE, roll < 30 ? 5 : 0);
+                }
+                double e = (a * a + b * b) / (double) (OUTCROP_RADIUS * OUTCROP_RADIUS + OUTCROP_RADIUS);
+                int bottom = FLOOR - hanging(e, 5, noise(u, 0, v, 5)) - 1;
+                for (int y = FLOOR - 1; y >= bottom; y--) {
+                    rock(plan, side * u, y, side * v, noise(u, y, v, 5));
+                }
+            }
+        }
+        for (int u = STACK_U; u <= STACK_U + 1; u++) {
+            for (int v = STACK_V; v <= STACK_V + 1; v++) {
+                for (int y = Y; y < Y + STACK_HEIGHT; y++) {
+                    rock(plan, side * u, y, side * v, noise(u, y, v, 6));
+                }
+            }
+        }
+    }
+
+    /**
+     * The Boulder beside the lane of this side, on its right, three blocks under the bridges: who is
+     * knocked off may land on it rather than in the void, and is stuck there, to be boxed in.
+     */
+    private static void boulder(CtfMaps.Plan plan, int side) {
+        for (int u = BOULDER_U; u <= BOULDER_U + 1; u++) {
+            for (int v = BOULDER_V; v <= BOULDER_V + 1; v++) {
+                plan.set(side * u, BOULDER_TOP, side * v, Material.MOSSY_COBBLESTONE);
+                int bottom = BOULDER_TOP - 3 - noise(u, 0, v, 7) % 3;
+                for (int y = BOULDER_TOP - 1; y >= bottom; y--) {
+                    rock(plan, side * u, y, side * v, noise(u, y, v, 7));
+                }
             }
         }
     }
@@ -302,8 +458,9 @@ final class EmeraldRushMap {
 
     /**
      * The camp of this side: its plateau edged with the team's clay, the path of polished andesite
-     * down its line, the platform of the emerald block, the spawn, the shop, two lamp posts in front,
-     * the pile of ore; the cliff at its back with the mouth of the mine; its rock under it.
+     * down its line, the platform of the emerald block, the spawn, the shop, a lamp post in its front
+     * right corner (the tower of the Gantry in the left one), the pile of ore; the cliff at its back
+     * with the mouth of the mine; its rock under it.
      */
     private static void camp(CtfMaps.Plan plan, int side, int colour) {
         for (int u = CAMP_FRONT; u <= CLIFF_BACK; u++) {
@@ -349,9 +506,7 @@ final class EmeraldRushMap {
             }
         }
         mine(plan, side);
-        for (int v : new int[] {-7, 7}) {
-            lamp(plan, side * (CAMP_FRONT + 2), side * v, 2);
-        }
+        lamp(plan, side * (CAMP_FRONT + 2), side * -7, 2);
         lamp(plan, side * (SHOP_U + 1), side * (SHOP_V + 2), 3);
         // the pile of ore on the right of the spawn
         plan.set(side * (SPAWN_U - 1), Y, side * -6, Material.COAL_ORE);
@@ -392,7 +547,8 @@ final class EmeraldRushMap {
      * The points of the map: each spawn on its wool, facing the middle; the bed point where the
      * emerald block of the team stands (on its platform); the shop at its stall; the forge point on
      * the spawn (no forge in Emerald Rush+); the generator of the Quarry (map's emeralds, the fast one)
-     * at the bottom of its pit, those of the Geodes (map's diamonds, the slower ones) in their middle.
+     * at the bottom of its pit, that of the Geode of each team (map's diamonds, the slower ones) in its
+     * middle.
      */
     static void layout(BedwarsMap map) {
         for (TeamColor color : TEAMS) {
@@ -408,8 +564,9 @@ final class EmeraldRushMap {
         map.emeralds().clear();
         map.emeralds().add(new MapPoint(0.5, PIT + 1, 0.5, 0f, 0f));
         map.diamonds().clear();
-        for (int side : SIDES) {
-            map.diamonds().add(new MapPoint(0.5, Y, side * GEODE_Z + 0.5, 0f, 0f));
+        for (TeamColor color : TEAMS) {
+            int side = side(color);
+            map.diamonds().add(new MapPoint(side * GEODE_U + 0.5, Y, side * GEODE_V + 0.5, 0f, 0f));
         }
         map.setSpectators(new MapPoint(0.5, FLOOR + 25, 0.5, 0f, 90f));
         map.setBuildLimit(BUILD_LIMIT);
