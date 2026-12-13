@@ -1,8 +1,11 @@
 package gg.rago.practice;
 
+import gg.rago.lobby.api.ClientsWait;
 import gg.rago.lobby.api.EndOfGame;
 import gg.rago.lobby.api.ReplayRecording;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -55,6 +58,9 @@ final class SumoMatch implements Spectators.Watched {
     private final MatchRecap recap = new MatchRecap();
     private Phase phase = Phase.COUNTDOWN;
     private BukkitTask countdown;
+    /** Before the first countdown: the wait for the clients of both players (see waitForClients); null once over. */
+    private ClientsWait clients;
+    private BukkitTask clientsTask;
     /** The rounds started: the first one waits 3 seconds, the next ones a second. */
     private int round;
     /** The recording of the duel for /replay, or null. */
@@ -187,6 +193,106 @@ final class SumoMatch implements Spectators.Watched {
             }
         }
         cancelCountdown();
+        if (round == 1) {
+            waitForClients(count);
+            return;
+        }
+        countDown(count);
+    }
+
+    /**
+     * Before the first countdown, the duel waits until the client of both players is on the
+     * platform (see ClientsWait): checked every tick; the one there is told whom they wait for;
+     * past the time, the duel is called off, without a result.
+     */
+    private void waitForClients(final int count) {
+        clients = new ClientsWait(System.currentTimeMillis());
+        clientsTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (phase != Phase.COUNTDOWN || clients == null) {
+                cancelClients();
+                return;
+            }
+            long now = System.currentTimeMillis();
+            List<String> missing = new ArrayList<>();
+            for (int side = 0; side < 2; side++) {
+                UUID id = players[side];
+                Player player = Bukkit.getPlayer(id);
+                if (player == null || host.matchOf(id) != this || clients.isThere(id)) {
+                    continue;
+                }
+                if (player.getWorld().equals(centre.getWorld()) && plugin.lobby().teleportTaken(player)) {
+                    clients.there(id);
+                } else {
+                    missing.add(names[side]);
+                }
+            }
+            if (missing.isEmpty()) {
+                if (clients.waited(now) >= ClientsWait.FIRST_TELL_MS) {
+                    plugin.getLogger().info(modeId + ": the duel waited " + clients.waited(now) / 1000.0
+                            + " s for the clients of its players to load the map.");
+                }
+                cancelClients();
+                clients = null;
+                countDown(count);
+                return;
+            }
+            if (clients.overdue(now)) {
+                callOff(ClientsWait.tooSlowLine(missing));
+                return;
+            }
+            String line = ClientsWait.waitingLine(missing, clients.secondsLeft(now));
+            for (UUID id : players) {
+                Player player = Bukkit.getPlayer(id);
+                if (player != null && host.matchOf(id) == this && clients.tellNow(id, now)) {
+                    player.sendMessage(line);
+                }
+            }
+        }, 1L, 1L);
+    }
+
+    /** A player of the duel moved: their client took its teleport (the server takes no move before). */
+    void clientMoved(Player player) {
+        if (clients != null && phase == Phase.COUNTDOWN && sideOf(player.getUniqueId()) >= 0
+                && player.getWorld().equals(centre.getWorld())) {
+            clients.there(player.getUniqueId());
+        }
+    }
+
+    private void cancelClients() {
+        if (clientsTask != null) {
+            clientsTask.cancel();
+            clientsTask = null;
+        }
+    }
+
+    /**
+     * The duel is called off before its start (see waitForClients): nobody wins or loses; both
+     * read the line and go back to the lobby.
+     */
+    private void callOff(String line) {
+        if (phase == Phase.ENDED) {
+            return;
+        }
+        plugin.getLogger().info(modeId + ": " + ChatColor.stripColor(line));
+        clients = null;
+        phase = Phase.ENDED;
+        cancelCountdown();
+        cancelClients();
+        if (replay != null) {
+            replay.cancel();
+            replay = null;
+        }
+        for (UUID id : players) {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null && host.matchOf(id) == this) {
+                player.sendMessage(line);
+            }
+        }
+        Bukkit.getScheduler().runTaskLater(plugin, this::backToLobby, 1L);
+    }
+
+    /** The countdown of the round, then the fight. */
+    private void countDown(final int count) {
         countdown = Bukkit.getScheduler().runTaskTimer(plugin, new Runnable() {
             private int left = count;
 
@@ -254,6 +360,18 @@ final class SumoMatch implements Spectators.Watched {
     void leave(Player player, boolean toLobbyNow) {
         int side = sideOf(player.getUniqueId());
         if (side < 0) {
+            return;
+        }
+        if (clients != null && phase == Phase.COUNTDOWN && host.matchOf(player.getUniqueId()) == this) {
+            // before the first countdown, while a client is not there: nobody wins or loses
+            String line = ClientsWait.leftLine(names[side]);
+            player.sendMessage(line);
+            plugin.spectators().playerLeft(this, player);
+            host.release(player.getUniqueId());
+            if (toLobbyNow) {
+                plugin.lobby().sendToLobby(player);
+            }
+            callOff(line);
             return;
         }
         plugin.spectators().playerLeft(this, player);
@@ -340,6 +458,7 @@ final class SumoMatch implements Spectators.Watched {
     void abort() {
         phase = Phase.ENDED;
         cancelCountdown();
+        cancelClients();
         if (replay != null) {
             replay.cancel();
             replay = null;

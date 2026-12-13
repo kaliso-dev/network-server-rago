@@ -198,6 +198,9 @@ final class PracticeGames implements Listener {
         if (game == null) {
             return;
         }
+        if (game.phase == PracticeGame.Phase.COUNTDOWN) {
+            game.clientMoved(player);
+        }
         Location from = event.getFrom();
         Location to = event.getTo();
         if (spectating(player)) {
@@ -938,7 +941,7 @@ final class PracticeGames implements Listener {
     public void onQuit(PlayerQuitEvent event) {
         PracticeGame game = byPlayer.get(event.getPlayer().getUniqueId());
         if (game != null) {
-            game.leave(event.getPlayer(), false);
+            game.leaveOrCallOff(event.getPlayer(), false);
         }
     }
 }

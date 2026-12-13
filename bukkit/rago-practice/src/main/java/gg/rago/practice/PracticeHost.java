@@ -256,7 +256,7 @@ final class PracticeHost implements MatchHost {
         if (game == null) {
             plugin.lobby().sendToLobby(player);
         } else {
-            game.leave(player, true);
+            game.leaveOrCallOff(player, true);
         }
     }
 

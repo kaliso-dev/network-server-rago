@@ -1,6 +1,7 @@
 package gg.rago.practice;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.ClientsWait;
 import gg.rago.lobby.api.EndOfGame;
 import gg.rago.lobby.api.ReplayRecording;
 import java.util.ArrayList;
@@ -88,6 +89,9 @@ abstract class PracticeGame implements Spectators.Watched {
     private BukkitTask clock;
     private BukkitTask countdown;
     private BukkitTask ticker;
+    /** Before the first countdown: the wait for the clients of the players (see waitForClients); null once over. */
+    private ClientsWait clients;
+    private BukkitTask clientsTask;
     /** The recording of the game for /replay, or null. */
     private ReplayRecording replay;
 
@@ -477,6 +481,150 @@ abstract class PracticeGame implements Spectators.Watched {
             placeAtStart(player);
         }
         int count = roundCountdown();
+        if (round == 1 && waitsForClients() && online().size() > 1) {
+            waitForClients(count);
+            return;
+        }
+        countDown(count);
+    }
+
+    /**
+     * True if the first countdown waits until the client of every player is at their start (see
+     * ClientsWait): a game against others (a duel), not a training.
+     */
+    boolean waitsForClients() {
+        return false;
+    }
+
+    /**
+     * Before the first countdown, the game waits until the client of every player is at their
+     * start (see ClientsWait): checked every tick; those there are told whom they wait for; past
+     * the time, the game is called off, without a result. Meanwhile one who sinks under their
+     * start goes back on it (see unstuck).
+     */
+    private void waitForClients(final int count) {
+        clients = new ClientsWait(System.currentTimeMillis());
+        unstickUntil = Long.MAX_VALUE;
+        clientsTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (phase != Phase.COUNTDOWN || clients == null) {
+                cancel(clientsTask);
+                return;
+            }
+            long now = System.currentTimeMillis();
+            List<Player> missing = missingClients();
+            if (missing.isEmpty()) {
+                if (clients.waited(now) >= ClientsWait.FIRST_TELL_MS) {
+                    plugin.getLogger().info(mode.id() + ": the game waited " + clients.waited(now) / 1000.0
+                            + " s for the clients of its players to load the map.");
+                }
+                cancel(clientsTask);
+                clientsTask = null;
+                clients = null;
+                countDown(count);
+                return;
+            }
+            if (clients.overdue(now)) {
+                callOff(ClientsWait.tooSlowLine(namesOf(missing)));
+                return;
+            }
+            String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
+            for (Player player : online()) {
+                if (clients.tellNow(player.getUniqueId(), now)) {
+                    player.sendMessage(line);
+                }
+            }
+        }, 1L, 1L);
+    }
+
+    /**
+     * The players still in the game whose client is not at their start yet (it has not taken the
+     * teleport there); one who is now is no longer waited for.
+     */
+    private List<Player> missingClients() {
+        List<Player> missing = new ArrayList<>();
+        for (Player player : online()) {
+            UUID id = player.getUniqueId();
+            if (clients.isThere(id)) {
+                continue;
+            }
+            if (inStartWorld(player) && plugin.lobby().teleportTaken(player)) {
+                clients.there(id);
+            } else {
+                missing.add(player);
+            }
+        }
+        return missing;
+    }
+
+    /** True if the player is in the world of their start (the server has them there), or has none. */
+    private boolean inStartWorld(Player player) {
+        Location start = startOf.get(player.getUniqueId());
+        return start == null || start.getWorld() == null || player.getWorld().equals(start.getWorld());
+    }
+
+    /**
+     * A player of the game moved: their client took its teleport (the server takes no move before),
+     * so it is at its start if in its world. The game's own teleports (kept still) would hide it
+     * from waitForClients for a moment.
+     */
+    void clientMoved(Player player) {
+        if (clients != null && phase == Phase.COUNTDOWN && host.gameOf(player.getUniqueId()) == this
+                && inStartWorld(player)) {
+            clients.there(player.getUniqueId());
+        }
+    }
+
+    private static List<String> namesOf(List<Player> players) {
+        List<String> names = new ArrayList<>();
+        for (Player player : players) {
+            names.add(player.getName());
+        }
+        return names;
+    }
+
+    /**
+     * The game is called off before its start (see waitForClients): nobody wins or loses; everyone
+     * reads the line and goes back to the lobby.
+     */
+    void callOff(String line) {
+        if (phase == Phase.ENDED) {
+            return;
+        }
+        plugin.getLogger().info(mode.id() + ": " + ChatColor.stripColor(line));
+        clients = null;
+        for (Player player : online()) {
+            player.sendMessage(line);
+        }
+        phase = Phase.ENDED;
+        stopTasks();
+        cancelReplay();
+        ended();
+        Bukkit.getScheduler().runTaskLater(plugin, this::backToLobby, 1L);
+    }
+
+    /**
+     * The player leaves the game (/spawn, out of the server). While the game still waits for a
+     * client before its first countdown, it is called off: nobody wins or loses (the ones who stay
+     * have not played). Otherwise as the game says ({@link #leave}).
+     */
+    final void leaveOrCallOff(Player player, boolean toLobby) {
+        UUID id = player.getUniqueId();
+        if (clients != null && phase == Phase.COUNTDOWN && host.gameOf(id) == this) {
+            String line = ClientsWait.leftLine(nameOf(id));
+            player.sendMessage(line);
+            plugin.spectators().playerLeft(this, player);
+            host.release(id);
+            if (toLobby) {
+                plugin.lobby().sendToLobby(player);
+            }
+            callOff(line);
+            return;
+        }
+        leave(player, toLobby);
+    }
+
+    /** The countdown of the round, then the fight. */
+    private void countDown(final int count) {
         if (round == 1) {
             // just come from the lobby's world: a client sinks into the map while its chunks have
             // not come yet (down through the block under its start); during the countdown and a
@@ -804,6 +952,7 @@ abstract class PracticeGame implements Spectators.Watched {
     }
 
     private void stopTasks() {
+        cancel(clientsTask);
         cancel(countdown);
         cancel(clock);
         cancel(ticker);

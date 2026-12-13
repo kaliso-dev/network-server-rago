@@ -2,6 +2,7 @@ package gg.rago.bedwars;
 
 import gg.rago.bedwars.ShopItem.Category;
 import gg.rago.bedwars.ShopItem.Currency;
+import gg.rago.lobby.api.ClientsWait;
 import gg.rago.lobby.api.EndOfGame;
 import gg.rago.lobby.api.FireballAim;
 import gg.rago.lobby.api.ReplayRecording;
@@ -192,6 +193,9 @@ class BedwarsGame {
     private BukkitTask clock;
     private BukkitTask ticker;
     private BukkitTask countdown;
+    /** Before the countdown: the wait for the clients of the players (see waitForClients); null once over. */
+    private ClientsWait clients;
+    private BukkitTask clientsTask;
     /** The seconds left in the countdown before the game (or a round): see {@link #shortenCountdown}. */
     int countdownLeft;
     /** The tasks of a kind of game (its rounds, its waiting room): stopped with the game. */
@@ -406,6 +410,157 @@ class BedwarsGame {
         repeat(2L, 2L, this::hideArmour);
         final int total = countdownSeconds();
         countdownLeft = total;
+        if (gamers.size() > 1) {
+            waitForClients(total);
+        } else {
+            countDown(total);
+        }
+        sidebars();
+    }
+
+    /**
+     * Before the countdown, the game waits until the client of every player is at their start (see
+     * ClientsWait): checked every tick; those there are told whom they wait for; past the time, the
+     * game is called off, without a result. Those there may sink back onto their spawn until the
+     * countdown, and a while after it (see unstuck).
+     */
+    private void waitForClients(final int total) {
+        clients = new ClientsWait(System.currentTimeMillis());
+        clientsTask = repeat(1L, 1L, () -> {
+            if (phase != Phase.STARTING || clients == null) {
+                cancel(clientsTask);
+                return;
+            }
+            long now = System.currentTimeMillis();
+            List<Gamer> missing = missingClients();
+            if (missing.isEmpty()) {
+                if (clients.waited(now) >= ClientsWait.FIRST_TELL_MS) {
+                    plugin.getLogger().info(modeId + ": the game waited " + clients.waited(now) / 1000.0
+                            + " s for the clients of its players to load the map.");
+                }
+                cancel(clientsTask);
+                clientsTask = null;
+                clients = null;
+                for (Gamer gamer : gamers.values()) {
+                    if (gamer.unstickUntil == Long.MAX_VALUE) {
+                        gamer.unstickUntil = now + UNSTICK_MS;
+                    }
+                }
+                countDown(total);
+                return;
+            }
+            if (clients.overdue(now)) {
+                callOff(ClientsWait.tooSlowLine(namesOf(missing)));
+                return;
+            }
+            String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
+            for (Gamer gamer : present()) {
+                if (clients.tellNow(gamer.id, now)) {
+                    Bukkit.getPlayer(gamer.id).sendMessage(line);
+                }
+            }
+        });
+    }
+
+    /**
+     * The players still in the game whose client is not at their start yet (it has not taken the
+     * teleport there); one who is now is no longer waited for.
+     */
+    private List<Gamer> missingClients() {
+        List<Gamer> missing = new ArrayList<>();
+        for (Gamer gamer : present()) {
+            if (clients.isThere(gamer.id)) {
+                continue;
+            }
+            Player player = Bukkit.getPlayer(gamer.id);
+            if (inPlaceWorld(player, gamer) && plugin.lobby().teleportTaken(player)) {
+                there(gamer);
+            } else {
+                missing.add(gamer);
+            }
+        }
+        return missing;
+    }
+
+    /** True if the player is in the world of their start (the server has them there). */
+    private boolean inPlaceWorld(Player player, Gamer gamer) {
+        World start = gamer.placedAt != null ? gamer.placedAt.getWorld() : instance.world();
+        return start == null || player.getWorld().equals(start);
+    }
+
+    private void there(Gamer gamer) {
+        clients.there(gamer.id);
+        // until the countdown (then UNSTICK_MS more): a client just there may not have its chunks yet
+        gamer.unstickUntil = Long.MAX_VALUE;
+    }
+
+    /**
+     * A player of the game moved: their client took its teleport (the server takes no move before),
+     * so it is at its start if in its world. The game's own teleports (kept still) would hide it
+     * from waitForClients for a moment.
+     */
+    void clientMoved(Player player) {
+        if (!waitingForClients()) {
+            return;
+        }
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (gamer != null && !clients.isThere(gamer.id) && host.gameOf(gamer.id) == this && inPlaceWorld(player, gamer)) {
+            there(gamer);
+        }
+    }
+
+    /** True while the game waits for the client of a player before its countdown. */
+    boolean waitingForClients() {
+        return clients != null && phase == Phase.STARTING;
+    }
+
+    private static List<String> namesOf(List<Gamer> gamers) {
+        List<String> names = new ArrayList<>();
+        for (Gamer gamer : gamers) {
+            names.add(gamer.name);
+        }
+        return names;
+    }
+
+    /**
+     * The game is called off before its start (see waitForClients): nobody wins or loses; everyone
+     * reads the line and goes back to the lobby.
+     */
+    void callOff(String line) {
+        if (phase == Phase.ENDED) {
+            return;
+        }
+        plugin.getLogger().info(modeId + ": " + ChatColor.stripColor(line));
+        clients = null;
+        for (Gamer gamer : present()) {
+            Bukkit.getPlayer(gamer.id).sendMessage(line);
+        }
+        close();
+    }
+
+    /**
+     * The player leaves the game (/spawn, out of the server, out of its world). While the game
+     * still waits for a client before its countdown, it is called off: nobody wins or loses (the
+     * ones who stay have not played). Otherwise as the game says ({@link #leave}).
+     */
+    final void leaveOrCallOff(Player player, boolean toLobby) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (waitingForClients() && gamer != null && host.gameOf(gamer.id) == this) {
+            String line = ClientsWait.leftLine(gamer.name);
+            player.sendMessage(line);
+            plugin.watchers().playerLeft(this, player);
+            host.release(gamer.id);
+            if (toLobby) {
+                plugin.lobby().sendToLobby(player);
+            }
+            callOff(line);
+            return;
+        }
+        leave(player, toLobby);
+    }
+
+    /** The countdown, from {@link #countdownLeft}; at its end, the game is on. */
+    private void countDown(final int total) {
         countdown = Bukkit.getScheduler().runTaskTimer(plugin, new Runnable() {
             @Override
             public void run() {
@@ -445,7 +600,6 @@ class BedwarsGame {
                 started();
             }
         }, 0L, 20L);
-        sidebars();
     }
 
     /**

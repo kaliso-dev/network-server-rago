@@ -237,6 +237,9 @@ final class SumoHost implements MatchHost, Listener {
         if (duel == null) {
             return;
         }
+        if (duel.phase() == SumoMatch.Phase.COUNTDOWN) {
+            duel.clientMoved(event.getPlayer());
+        }
         Location from = event.getFrom();
         Location to = event.getTo();
         if (duel.phase() == SumoMatch.Phase.COUNTDOWN

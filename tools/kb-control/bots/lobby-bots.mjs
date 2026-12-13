@@ -26,7 +26,10 @@
 //      Network level to the Elo, the FKDR, the kills (a click on their period line: the kills of the
 //      week) and the games played; the sumo of the Duels NPC shows RagoUn first in the top win
 //      streaks of the day;
-//   5. a second duel, which RagoUn leaves with /spawn: RagoDeux wins by forfeit;
+//   5. a second duel, while the client of RagoDeux is far behind (its moves held back, as a slow
+//      link did on 12-13/12): the duel waits for it, RagoUn reads whom it waits for, leaves with
+//      /spawn: the duel is called off, nobody wins; a third one waits until the moves of RagoDeux
+//      come, then counts down, and RagoUn leaves it with /spawn: RagoDeux wins by forfeit;
 //   6. RagoUn challenges RagoDeux with /duel, RagoDeux accepts, then leaves with /spawn;
 //   7. a game of Ranked Bedwars 1v1 on the demo map of RagoBedwars: both type /queue ranked-1v1,
 //      start on their islands with a wooden sword and leather armour, the sidebar lists the teams;
@@ -1056,6 +1059,9 @@ async function playParty (one, two) {
   await chatLine(two, /Private game of your party in .*: RagoUn vs RagoDeux\./, 5000, fromTwo)
   await chatLine(one, /Sumo duel against RagoDeux/, 10000, fromOne)
   await chatLine(two, /Sumo duel against RagoUn/, 10000, fromTwo)
+  // the countdown starts once the clients of both are on the platform; leaving before calls the
+  // duel off (nobody wins): a forfeit is during the countdown
+  await chatLine(two, /^3\.\.\.$/, 10000, fromTwo)
   two.chat('/spawn')
   await chatLine(one, /Victory!.*RagoDeux gave up/, 5000, fromOne)
   await expectInLobby(one, 'after the private game')
@@ -1368,6 +1374,24 @@ function stop (bot) {
   bot.clearControlStates()
 }
 
+/**
+ * Holds back the moves of the bot (or lets them go again): as a client far behind on what the
+ * server sends it, that has not taken its last teleport yet (12-13/12: a slow link). The server
+ * takes no move from a client until it answers its last teleport, so the bot stays where the server
+ * put it; once let go, its next move (one a second at least) answers it.
+ */
+function holdMoves (bot, hold) {
+  if (hold) {
+    const write = Object.getPrototypeOf(bot._client).write
+    bot._client.write = function (name, params) {
+      if (['flying', 'position', 'look', 'position_look'].includes(name)) return
+      return write.call(this, name, params)
+    }
+  } else {
+    delete bot._client.write
+  }
+}
+
 // The Daily Chest: its centre, where the reel stops, and the pointer above it with the chances.
 const DAILY_CENTRE = 13
 const DAILY_POINTER = 4
@@ -1513,14 +1537,45 @@ async function main () {
   log('the Duels NPC counts nobody in its queue again')
   await checkStats(one, two)
 
-  // 5. A forfeit.
+  // 5. A client far behind (12-13/12: a slow link): it has not taken the teleport to the duel, so
+  // the server keeps it still there while it sees the lobby. The duel waits for it, the one there
+  // reads whom it waits for; one who leaves then calls the duel off: nobody wins or loses.
   fromOne = mark(one)
   fromTwo = mark(two)
+  holdMoves(two, true)
   one.chat('/queue sumo')
   // The French name of the first version still works.
   two.chat('/file sumo')
   await chatLine(one, /Sumo duel against RagoDeux/, 10000, fromOne)
   await chatLine(two, /Sumo duel against RagoUn/, 10000, fromTwo)
+  await chatLine(one, /^Waiting for RagoDeux to load the map\.\.\. \(the game is called off in \d+ s\)$/, 10000, fromOne)
+  await sleep(1000)
+  const early = chats.get(one.username).slice(fromOne).find((line) => /^3\.\.\.$|Fight!/.test(line))
+  if (early != null) throw new Error(`the duel did not wait for the client of RagoDeux: ${early}`)
+  one.chat('/spawn')
+  await chatLine(one, /^Game called off: RagoUn left before the start\. Nobody wins or loses\.$/, 5000, fromOne)
+  await chatLine(two, /^Game called off: RagoUn left before the start\. Nobody wins or loses\.$/, 5000, fromTwo)
+  holdMoves(two, false)
+  await expectInLobby(one, 'after /spawn in a duel that waited')
+  await expectInLobby(two, 'after the duel called off')
+  await sleep(1000)
+  const result = chats.get(two.username).slice(fromTwo).find((line) => /Victory!|Defeat|gave up/.test(line))
+  if (result != null) throw new Error(`a result for a duel called off: ${result}`)
+  log('a client far behind: the duel waited for it, RagoUn read whom it waited for, left: called off, nobody won')
+
+  // 5b. A forfeit: the duel waits for the client of RagoDeux, then counts down once its moves come
+  // (a forfeit is during the countdown, leaving before calls the duel off).
+  fromOne = mark(one)
+  fromTwo = mark(two)
+  holdMoves(two, true)
+  one.chat('/queue sumo')
+  two.chat('/queue sumo')
+  await chatLine(one, /Sumo duel against RagoDeux/, 10000, fromOne)
+  await chatLine(two, /Sumo duel against RagoUn/, 10000, fromTwo)
+  await chatLine(one, /^Waiting for RagoDeux to load the map/, 10000, fromOne)
+  holdMoves(two, false)
+  await chatLine(one, /^3\.\.\.$/, 10000, fromOne)
+  log('the duel counted down once the client of RagoDeux took its teleport')
   one.chat('/spawn')
   await expectInLobby(one, 'after /spawn in a duel')
   await chatLine(two, /Victory!.*RagoUn gave up/, 5000, fromTwo)
@@ -1535,6 +1590,9 @@ async function main () {
   two.chat('/duel accept RagoUn')
   await chatLine(one, /Sumo duel against RagoDeux/, 10000, fromOne)
   await chatLine(two, /Sumo duel against RagoUn/, 10000, fromTwo)
+  // the countdown starts once the clients of both are on the platform; leaving before calls the
+  // duel off (nobody wins): a forfeit is during the countdown
+  await chatLine(two, /^3\.\.\.$/, 10000, fromTwo)
   two.chat('/spawn')
   await chatLine(one, /Victory!.*RagoDeux gave up/, 5000, fromOne)
   await expectInLobby(one, 'after the /duel match')
