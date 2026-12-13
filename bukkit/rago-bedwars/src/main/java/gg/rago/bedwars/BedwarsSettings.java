@@ -414,8 +414,8 @@ final class BedwarsSettings {
          */
         RISING_VOID("rising-void"),
         /**
-         * Emerald Rush+ (Abel, 2/12): on a map of Ranked Bed Wars, emeralds from the middle (fast) and
-         * the diamond islands (slower) brought back to the team's emerald block give lives; the lives
+         * Emerald Rush+ (Abel, 2/12): on its own map, the Rago Quarry, emeralds from the Quarry in the
+         * middle (fast) and the two Geodes (slower) brought back to the team's emerald block give lives; the lives
          * pay the shop; a death or the emerald block broken costs one (emerald-rush:); a team with
          * no life left is out at its next death.
          */
@@ -1614,9 +1614,9 @@ final class BedwarsSettings {
         final int startLives;
         /** The emeralds brought back for one life. */
         final int emeraldsPerLife;
-        /** An emerald every this many seconds at each generator of the middle... */
+        /** An emerald every this many seconds at each generator of the middle (the Quarry's)... */
         final int midSeconds;
-        /** ...and at each diamond island. */
+        /** ...and at each generator of a diamond island (a Geode's). */
         final int sideSeconds;
         /** A broken emerald block comes back (bare) after this long. */
         final int blockBack;

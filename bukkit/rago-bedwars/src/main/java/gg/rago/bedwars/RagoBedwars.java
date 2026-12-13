@@ -137,6 +137,8 @@ public final class RagoBedwars extends JavaPlugin {
         // the map of Bridge Race, the same way
         ctfMap(BridgeRaceMap.WORLD, BridgeRaceMap::plan, BridgeRaceMap::layout);
         ctfMap(RailRushMap.WORLD, RailRushMap::plan, RailRushMap::layout);
+        // the map of Emerald Rush+, the same way
+        ctfMap(EmeraldRushMap.WORLD, EmeraldRushMap::plan, EmeraldRushMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);

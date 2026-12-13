@@ -90,10 +90,11 @@ modes:
   # stations over the void and an island between them, made by the plugin the first time it is played
   rail-rush-2v2: [RagoRailway]
   rail-rush-4v4: [RagoRailway]
-  # Emerald Rush+ (Abel, 2/12): the maps of Ranked Bed Wars
-  emerald-rush-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
-  emerald-rush-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
-  emerald-rush-3v3: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
+  # mining camps, the Quarry in the middle and two Geodes, made by the plugin the first time it is played
+  emerald-rush-1v1: [RagoQuarry]
+  emerald-rush-2v2: [RagoQuarry]
+  emerald-rush-3v3: [RagoQuarry]
   # Rush Defense (Abel, 2/12): alone on an island of Ranked Bed Wars against RagoBot
   rush-defense-solo: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
@@ -270,10 +271,11 @@ modes:
 #              one layer at a time (rising-void: below), the players climb with their wool, given
 #              a little at a time; supply chests higher and higher; a point to the highest player
 #              now and then; the last team standing wins, or the most points at the end
-#   emerald-rush  Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): lives for
-#              each team (emerald-rush: below), an emerald block in the place of the bed; the
-#              emeralds of the middle and of the diamond islands brought back next to it give
-#              lives; a death or the block broken costs one; the shop is paid in lives
+#   emerald-rush  Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): on
+#              RagoQuarry, a map the plugin makes; lives for each team (emerald-rush: below), an
+#              emerald block in the place of the bed; the emeralds of the Quarry (the middle) and
+#              of the two Geodes brought back next to it give lives; a death or the block broken
+#              costs one; the shop is paid in lives
 #   rush-defense  Rush Defense (Abel, 2/12): a practice alone against RagoBot (ragobot.seul in the
 #              lobby's config.yml), on an island of Ranked Bed Wars: a budget of blocks to defend
 #              the bed, then RagoBot rushes it in waves, a technique more each wave (rush-defense:
@@ -743,8 +745,8 @@ rising-void:
   duree-secondes: 360
 
 # Emerald Rush+ (Abel, 2/12), times in seconds: vies-depart lives for each team (1 to 50), shared by
-# its players; an emerald every milieu-secondes at each generator of the middle, every cote-secondes
-# at each diamond island; emeraudes-par-vie emeralds brought back next to the emerald block of the
+# its players; an emerald every milieu-secondes at the generator of the Quarry (the middle), every
+# cote-secondes at each Geode; emeraudes-par-vie emeralds brought back next to the emerald block of the
 # team make a life. A death costs a life, the emerald block broken too (2 in the overtime), and it
 # comes back bare retour-bloc-secondes later. From overtime-secondes no more shop; at fin-secondes
 # the team with the most lives wins. laine-depart: the wool of each player at the start. boutique:

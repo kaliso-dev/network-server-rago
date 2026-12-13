@@ -433,7 +433,8 @@ class BedwarsSettingsTest {
         assertEquals(64, rising.woolMax, "64 wool at most");
         for (String rush : Arrays.asList("emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3")) {
             assertEquals(BedwarsSettings.Kind.EMERALD_RUSH, settings.kind(rush), rush);
-            assertEquals(settings.mapsOf("ranked-2v2"), settings.mapsOf(rush), rush + ": the maps of Ranked Bed Wars");
+            // its own map made by the plugin (Abel, 13/12: « Integre la nouvelle map Emerald Rush aussi »)
+            assertEquals(Arrays.asList(EmeraldRushMap.WORLD), settings.mapsOf(rush), rush + ": the Rago Quarry");
         }
         BedwarsSettings.EmeraldRushRules rush = settings.emeraldRush();
         assertEquals(5, rush.startLives, "Emerald Rush+: 5 lives a team to start (to set with Abel)");
