@@ -240,13 +240,11 @@ final class SumoMatch implements Spectators.Watched {
                 callOff(ClientsWait.tooSlowLine(missing));
                 return;
             }
-            if (clients.tellNow(now)) {
-                String line = ClientsWait.waitingLine(missing, clients.secondsLeft(now));
-                for (UUID id : players) {
-                    Player player = Bukkit.getPlayer(id);
-                    if (player != null && host.matchOf(id) == this && clients.isThere(id)) {
-                        player.sendMessage(line);
-                    }
+            String line = ClientsWait.waitingLine(missing, clients.secondsLeft(now));
+            for (UUID id : players) {
+                Player player = Bukkit.getPlayer(id);
+                if (player != null && host.matchOf(id) == this && clients.tellNow(id, now)) {
+                    player.sendMessage(line);
                 }
             }
         }, 1L, 1L);

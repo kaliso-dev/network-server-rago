@@ -39,13 +39,22 @@ class ClientsWaitTest {
 
     @Test
     void aClientInTimeIsNeverMentionedThenEveryFewSeconds() {
-        ClientsWait wait = new ClientsWait(10_000L);
-        assertFalse(wait.tellNow(10_000L));
-        assertFalse(wait.tellNow(10_000L + ClientsWait.FIRST_TELL_MS - 1), "a client in time: nothing said");
-        assertTrue(wait.tellNow(10_000L + ClientsWait.FIRST_TELL_MS), "a client late: those there are told");
-        assertFalse(wait.tellNow(10_000L + ClientsWait.FIRST_TELL_MS + 1));
-        assertFalse(wait.tellNow(10_000L + ClientsWait.FIRST_TELL_MS + ClientsWait.TELL_EVERY_MS - 1));
-        assertTrue(wait.tellNow(10_000L + ClientsWait.FIRST_TELL_MS + ClientsWait.TELL_EVERY_MS), "told again");
+        long start = 10_000L;
+        long late = start + ClientsWait.FIRST_TELL_MS;
+        ClientsWait wait = new ClientsWait(start);
+        wait.there(LEADER);
+        assertFalse(wait.tellNow(LEADER, start));
+        assertFalse(wait.tellNow(LEADER, late - 1), "a client in time: nothing said");
+        assertTrue(wait.tellNow(LEADER, late), "a client late: the one there is told");
+        assertFalse(wait.tellNow(MEMBER, late), "the one not there is not told");
+        assertFalse(wait.tellNow(LEADER, late + 1));
+        assertFalse(wait.tellNow(LEADER, late + ClientsWait.TELL_EVERY_MS - 1));
+        assertTrue(wait.tellNow(LEADER, late + ClientsWait.TELL_EVERY_MS), "told again");
+        // one who comes after the first time is told at once, then on their own clock
+        wait.there(MEMBER);
+        assertTrue(wait.tellNow(MEMBER, late + 2_000L), "told as soon as there");
+        assertFalse(wait.tellNow(MEMBER, late + ClientsWait.TELL_EVERY_MS + 1));
+        assertTrue(wait.tellNow(MEMBER, late + 2_000L + ClientsWait.TELL_EVERY_MS));
     }
 
     @Test

@@ -527,12 +527,10 @@ abstract class PracticeGame implements Spectators.Watched {
                 callOff(ClientsWait.tooSlowLine(namesOf(missing)));
                 return;
             }
-            if (clients.tellNow(now)) {
-                String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
-                for (Player player : online()) {
-                    if (clients.isThere(player.getUniqueId())) {
-                        player.sendMessage(line);
-                    }
+            String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
+            for (Player player : online()) {
+                if (clients.tellNow(player.getUniqueId(), now)) {
+                    player.sendMessage(line);
                 }
             }
         }, 1L, 1L);

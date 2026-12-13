@@ -453,12 +453,10 @@ class BedwarsGame {
                 callOff(ClientsWait.tooSlowLine(namesOf(missing)));
                 return;
             }
-            if (clients.tellNow(now)) {
-                String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
-                for (Gamer gamer : present()) {
-                    if (clients.isThere(gamer.id)) {
-                        Bukkit.getPlayer(gamer.id).sendMessage(line);
-                    }
+            String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
+            for (Gamer gamer : present()) {
+                if (clients.tellNow(gamer.id, now)) {
+                    Bukkit.getPlayer(gamer.id).sendMessage(line);
                 }
             }
         });
