@@ -230,12 +230,14 @@ modes:
 #              of the team's side, then the middle of the map, then the other base, and again; one
 #              comes back after a death, the map is made as it was after each point
 #   tower-fast  Tower Fast (Abel, 12/12: the TowerFast of Seaven Games, 4v4 there, in 1v1 and 2v2):
-#              on the map TowerFast, made by the plugin, two bases each with its pool (a dry pit in
-#              its middle) joined to a middle island by bridges; no bed: drop into the other team's
-#              pool to score, back to the spawn after; nobody builds in or over a pool, the build
-#              limit a few blocks over the bases; the kit of TowerFast at each life (a stone sword,
-#              4 golden apples, 64 bricks, an iron pickaxe), bricks and the victim's golden apples
-#              for a kill, a golden apple in the middle now and then (tower-fast: below)
+#              on the map TowerFast, made by the plugin, two bases each with its pool (a dry pit) behind
+#              a wall of cobwebs (cut, they grow back; two doors; ramparts to drop in behind), joined
+#              through a middle island by a bridge, two high walkways and ramps between them; no bed:
+#              drop into the other team's pool to score, back to the spawn after; nobody builds in or
+#              over a pool, the build limit a few blocks over the bases; the kit of TowerFast at each
+#              life (a stone sword, 4 golden apples, 64 bricks, an iron pickaxe), bricks and the
+#              victim's golden apples for a kill, a golden apple in the middle now and then
+#              (tower-fast: below)
 #   fireball-royale  Fireball Royale (Abel, 12/12: Fireball Fight x Bed Wars): on a map of Ranked
 #              Bedwars or of First Rush, the beds and no forge, shop or upgrade; the kit of Bed Wars
 #              with fireballs and wool at each life, both given again every few seconds; loot

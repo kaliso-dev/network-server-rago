@@ -106,7 +106,11 @@ class TowerFastGameTest {
             // along z 0, but over the pools (walked round, z 2 is their rim)
             int z = pool ? TowerFastMap.POOL_HALF + 1 : 0;
             assertTrue(plan.solid(x, TowerFastMap.FLOOR, z), "a way from spawn to spawn at x " + x);
-            assertNull(plan.at(x, TowerFastMap.Y, z), "nothing to climb on the way at x " + x);
+            for (int y = TowerFastMap.Y; y <= TowerFastMap.Y + 1; y++) {
+                CtfMaps.Piece piece = plan.at(x, y, z);
+                assertTrue(piece == null || piece.material == Material.WEB && Math.abs(x) == TowerFastMap.WEB_X,
+                        "nothing to climb on the way at x " + x + ", but the cobwebs in front of the pools");
+            }
         }
         assertEquals(Material.GOLD_BLOCK, plan.at(0, TowerFastMap.FLOOR, 0).material, "the gold of the middle");
         assertNull(plan.at(TowerFastMap.MID_RADIUS + 1, TowerFastMap.FLOOR, TowerFastMap.BRIDGE_HALF + 1), "a bridge of 3");
@@ -119,18 +123,30 @@ class TowerFastGameTest {
     @Test
     void theMapIsTheSameOnBothSides() {
         CtfMaps.Plan plan = TowerFastMap.plan();
-        for (int x = 0; x <= TowerFastMap.POOL_X + TowerFastMap.BASE_HALF + 1; x++) {
-            for (int y = TowerFastMap.FLOOR - 8; y <= TowerFastMap.FLOOR + TowerFastMap.TOWER_HEIGHT + 1; y++) {
-                for (int z = -TowerFastMap.BASE_HALF - 1; z <= TowerFastMap.BASE_HALF + 1; z++) {
-                    CtfMaps.Piece east = plan.at(x, y, z);
-                    CtfMaps.Piece west = plan.at(-x, y, z);
-                    assertEquals(east == null, west == null, "a mirror at " + x + " " + y + " " + z);
-                    if (east != null && east.material != Material.STAINED_CLAY && east.material != Material.WOOL
-                            && east.material != Material.STAINED_GLASS) {
-                        assertEquals(east.material, west.material, "the same block at " + x + " " + y + " " + z);
-                    }
-                }
+        int red = TeamColor.RED.woolData();
+        int blue = TeamColor.BLUE.woolData();
+        for (java.util.Map.Entry<Long, CtfMaps.Piece> entry : plan.blocks.entrySet()) {
+            int x = Instance.xOf(entry.getKey());
+            int y = Instance.yOf(entry.getKey());
+            int z = Instance.zOf(entry.getKey());
+            CtfMaps.Piece piece = entry.getValue();
+            // turned half a turn: the same block, stairs turned, the colour of the other team
+            CtfMaps.Piece turned = plan.at(-x, y, -z);
+            assertNotNull(turned, "half a turn at " + x + " " + y + " " + z);
+            assertEquals(piece.material, turned.material, "the same block half a turn away from " + x + " " + y + " " + z);
+            int data = piece.data;
+            if (piece.material == Material.SANDSTONE_STAIRS) {
+                data = data & 4 | (data & 3) ^ 1;
+            } else if (piece.data == red || piece.data == blue) {
+                boolean coloured = piece.material == Material.STAINED_CLAY || piece.material == Material.WOOL
+                        || piece.material == Material.STAINED_GLASS;
+                data = coloured ? piece.data == red ? blue : red : data;
             }
+            assertEquals(data, turned.data, "turned at " + x + " " + y + " " + z);
+            // and its mirror: the same block, the lanes the same each side of z 0
+            CtfMaps.Piece mirror = plan.at(-x, y, z);
+            assertNotNull(mirror, "a mirror at " + x + " " + y + " " + z);
+            assertEquals(piece.material, mirror.material, "the same block in the mirror at " + x + " " + y + " " + z);
         }
     }
 
@@ -153,6 +169,23 @@ class TowerFastGameTest {
         assertFalse(TowerFastMap.overPool(pool.blockX() + 2, top, pool.blockZ(), pool), "on the rim: blocks go");
         assertFalse(TowerFastMap.overPool(pool.blockX(), top - TowerFastMap.POOL_DEPTH - 1, pool.blockZ(), pool),
                 "the bottom is the map's");
+    }
+
+    @Test
+    void theCobwebsOfTheWallsGrowBackWhereNobodyStands() {
+        assertEquals(8, TowerFastGame.WEB_REGROW_SECONDS, "8 seconds (a choice of Claude)");
+        assertFalse(TowerFastGame.regrows(100, 100), "just cut");
+        assertFalse(TowerFastGame.regrows(100, 107));
+        assertTrue(TowerFastGame.regrows(100, 108), "8 seconds later");
+        assertTrue(TowerFastGame.regrows(100, 130), "later, once its place is free");
+        // a player whose feet are at (x, y, z) in the place of the cobweb at (25, 65, 0)
+        assertTrue(TowerFastGame.inBlock(25.5, 65, 0.5, 25, 65, 0), "standing in it");
+        assertTrue(TowerFastGame.inBlock(25.5, 64.5, 0.5, 25, 66, 0), "the head in the upper one");
+        assertTrue(TowerFastGame.inBlock(24.8, 65, 0.5, 25, 65, 0), "half in it");
+        assertFalse(TowerFastGame.inBlock(24.6, 65, 0.5, 25, 65, 0), "just in front of it");
+        assertFalse(TowerFastGame.inBlock(25.5, 66, 0.5, 25, 65, 0), "over it");
+        assertFalse(TowerFastGame.inBlock(25.5, 63.1, 0.5, 25, 65, 0), "under it");
+        assertFalse(TowerFastGame.inBlock(25.5, 65, 1.4, 25, 65, 0), "beside it");
     }
 
     @Test
