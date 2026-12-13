@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 45,
+      "modes": 47,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 17,
+      "modes": 18,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -253,7 +253,8 @@
         "tower-fast-2v2",
         "fireball-royale-2v2",
         "battle-royale-duo",
-        "bed-hunt-2v2"
+        "bed-hunt-2v2",
+        "rail-rush-2v2"
       ]
     },
     {
@@ -404,6 +405,15 @@
       "modes": [
         "bed-hunt-1v1",
         "bed-hunt-2v2"
+      ]
+    },
+    {
+      "id": "rail-rush",
+      "name": "Rail Rush",
+      "description": "Lay rails over the void: your cart of TNT follows them to the enemy depot. Break their rails first. 2v2 or 4v4.",
+      "modes": [
+        "rail-rush-2v2",
+        "rail-rush-4v4"
       ]
     },
     {
@@ -1298,6 +1308,40 @@
       "event": false,
       "sizeOf": null,
       "description": "2 to 8 players bridge from island to island and knock each other off. Limited lives: first on the Summit wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rail-rush-2v2",
+      "name": "Rail Rush 2v2",
+      "colour": "#55FF55",
+      "icon": "RAILS",
+      "category": "duels",
+      "group": "rail-rush",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rail Rush, two against two: one lays rails, one breaks.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rail-rush-4v4",
+      "name": "Rail Rush 4v4",
+      "colour": "#55FF55",
+      "icon": "RAILS",
+      "category": "duels",
+      "group": "rail-rush",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rail Rush, four against four: lay, break, defend the depot.",
       "plugins": [
         "bedwars"
       ]

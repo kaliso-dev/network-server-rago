@@ -137,7 +137,8 @@ class BedwarsSettingsTest {
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
-                "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race",
+                "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
+                "rail-rush-4v4",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -412,6 +413,20 @@ class BedwarsSettingsTest {
         assertEquals(64, race.wool);
         assertEquals(3, race.respawnSeconds);
         assertEquals(480, race.duration, "the end at 8:00");
+        // Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): its own map made by the plugin
+        for (String rush : Arrays.asList("rail-rush-2v2", "rail-rush-4v4")) {
+            assertEquals(BedwarsSettings.Kind.RAIL_RUSH, settings.kind(rush), rush);
+            assertEquals(Arrays.asList(RailRushMap.WORLD), settings.mapsOf(rush), "the Rago Railway");
+            assertFalse(settings.allForges(rush) || settings.allShops(rush), "no economy");
+        }
+        BedwarsSettings.RailRushRules rails = settings.railRush();
+        assertEquals(32, rails.railsMax, "a choice of Claude, to set with Abel");
+        assertEquals(64, rails.woolMax);
+        assertEquals(10, rails.rechargeSeconds);
+        assertEquals(8, rails.railsRecharge);
+        assertEquals(16, rails.woolRecharge);
+        assertEquals(20, rails.ticksPerBlock, "a block a second");
+        assertEquals(600, rails.duration, "the end at 10:00");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -614,6 +629,28 @@ class BedwarsSettingsTest {
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.bridgeRace(bad),
                     wrong);
             assertTrue(error.getMessage().startsWith("bridge-race."), error.getMessage());
+        }
+    }
+
+    @Test
+    void theRulesOfRailRushStayInTheirBounds() throws Exception {
+        BedwarsSettings.RailRushRules defaults = BedwarsSettings.railRush(new YamlConfiguration());
+        assertEquals(BedwarsSettings.RailRushRules.DEFAULT.ticksPerBlock, defaults.ticksPerBlock,
+                "the defaults when rail-rush: is missing");
+        assertEquals(BedwarsSettings.RailRushRules.DEFAULT.duration, defaults.duration);
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("rail-rush:\n  recharge-secondes: 0\n  chariot-ticks-par-bloc: 10\n  rails-max: 64\n");
+        BedwarsSettings.RailRushRules faster = BedwarsSettings.railRush(set);
+        assertEquals(0, faster.rechargeSeconds, "no refill");
+        assertEquals(10, faster.ticksPerBlock, "two blocks a second");
+        assertEquals(64, faster.railsMax);
+        for (String wrong : new String[] {"rails-max: 0", "laine-max: 257", "recharge-secondes: 121", "rails-recharge: 65",
+                "laine-recharge: -1", "chariot-ticks-par-bloc: 1", "duree-secondes: 60"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("rail-rush:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.railRush(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("rail-rush."), error.getMessage());
         }
     }
 

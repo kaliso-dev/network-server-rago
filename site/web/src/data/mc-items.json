@@ -171,6 +171,10 @@
       "top": "/mc/blocks/quartz_block_top.png",
       "side": "/mc/blocks/quartz_block_side.png"
     },
+    "RAILS": {
+      "kind": "item",
+      "src": "/mc/items/rails.png"
+    },
     "RED_ROSE": {
       "kind": "item",
       "src": "/mc/items/red_rose.png"

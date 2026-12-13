@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race]
+      bed-hunt, bridge-race, rail-rush]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -210,7 +210,7 @@ categories:
     # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
-      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2]
+      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -422,6 +422,15 @@ groupes:
       - "wild valley, then hunt the"
       - "enemy bed. No blocks, no"
       - "bridges: loot and listen."
+  # Rail Rush (Abel, 12/12): rails, for the track each team lays for its cart
+  rail-rush:
+    nom: "&aRail Rush"
+    icone: RAILS
+    description:
+      - "Lay rails over the void: your"
+      - "cart of TNT follows them to"
+      - "the enemy depot. Break their"
+      - "rails first. 2v2 or 4v4."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2453,6 +2462,35 @@ modes:
       - "island to island and knock"
       - "each other off. Limited lives:"
       - "first on the Summit wins."
+  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): on RagoRailway, a map of
+  # its own the plugin makes (rail-rush: in the config.yml of rago-bedwars): each team lays rails for its cart of
+  # TNT from its station over the void to the gold depot of the other base, and breaks the other team's rails;
+  # the first cart in the other depot wins. Last in the Duels, as each new mode
+  rail-rush-2v2:
+    nom: "&aRail Rush 2v2"
+    categorie: duels
+    groupe: rail-rush
+    icone: RAILS
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # with full leather armour in the colour of the team; rails and wool come back every 10 seconds
+    kit: [WOOD_SWORD, WOOD_PICKAXE, SHEARS, "RAILS 32", "WOOL 64"]
+    description:
+      - "Rail Rush, two against two:"
+      - "one lays rails, one breaks."
+  rail-rush-4v4:
+    nom: "&aRail Rush 4v4"
+    categorie: duels
+    groupe: rail-rush
+    icone: RAILS
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: rail-rush-2v2
+    description:
+      - "Rail Rush, four against four:"
+      - "lay, break, defend the depot."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its
