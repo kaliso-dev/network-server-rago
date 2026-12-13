@@ -1,7 +1,9 @@
 package gg.rago.bedwars;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -14,45 +16,72 @@ import org.junit.jupiter.api.Test;
 
 class RushGoalTest {
 
+    /** The spawns of the two teams of Aquarium in a 1v1 or a 2v2 (red and green), and its two emerald generators. */
+    private static final double[] RED = {0.5, -54.5};
+    private static final double[] GREEN = {0.5, 55.5};
+    private static final List<double[]> EMERALDS = Arrays.asList(new double[] {-9.5, -10.5}, new double[] {8.5, 11.5});
+
     @Test
-    void theGoalChangesAtEachPoint() {
-        // the plan of 5/12: the diamond, the mid, then the other base, and again
-        assertEquals(Arrays.asList(RushGoal.DIAMOND, RushGoal.MID, RushGoal.BASE, RushGoal.DIAMOND, RushGoal.MID,
-                RushGoal.BASE, RushGoal.DIAMOND), Arrays.asList(RushGoal.of(0, true), RushGoal.of(1, true), RushGoal.of(2, true),
-                RushGoal.of(3, true), RushGoal.of(4, true), RushGoal.of(5, true), RushGoal.of(6, true)));
-        // a map without diamonds: the mid and the base
-        assertEquals(Arrays.asList(RushGoal.MID, RushGoal.BASE, RushGoal.MID, RushGoal.BASE),
-                Arrays.asList(RushGoal.of(0, false), RushGoal.of(1, false), RushGoal.of(2, false), RushGoal.of(3, false)));
-        assertThrows(IllegalArgumentException.class, () -> RushGoal.of(-1, true));
-        for (RushGoal goal : RushGoal.values()) {
-            assertFalse(goal.title.isEmpty());
-            assertFalse(goal.what.isEmpty());
+    void everyRoundIsPlayedAtTheMidOfAquariumAsFarFromBothBases() {
+        // Abel, 13/12: « enleve l'ile au diamnt chaque round ca doit se joeur au mid »
+        double[] mid = RushGoal.mid(RED, GREEN, EMERALDS);
+        assertArrayEquals(new double[] {-0.5, 0.5}, mid, 1e-9, "the centre of the hole between the emerald generators");
+        assertEquals(distance(RED, mid), distance(GREEN, mid), 1e-9, "as far from both bases");
+        assertArrayEquals(mid, RushGoal.mid(GREEN, RED, EMERALDS), 1e-9, "the same whichever team comes first");
+        // a map without emeralds, or whose emeralds are not between the spawns: halfway
+        assertArrayEquals(new double[] {0.5, 0.5}, RushGoal.mid(RED, GREEN, Collections.<double[]>emptyList()), 1e-9);
+        assertArrayEquals(new double[] {0.5, 0.5}, RushGoal.mid(RED, GREEN, Arrays.asList(new double[] {40, 40},
+                new double[] {30, 40})), 1e-9);
+    }
+
+    @Test
+    void theMidIsHeldFiveSecondsMoreAtEachRound() {
+        // Abel, 13/12: « une zone de 5 seconde puis 10 puis 15 », « chaque manche +5 secondes »
+        BedwarsSettings.RushToMidRules rules = BedwarsSettings.RushToMidRules.DEFAULT;
+        int[] holds = new int[5];
+        for (int round = 1; round <= holds.length; round++) {
+            holds[round - 1] = RushGoal.holdSeconds(rules.holdSeconds, rules.moreSeconds, round);
         }
+        assertArrayEquals(new int[] {5, 10, 15, 20, 25}, holds);
+        assertEquals(3, RushGoal.holdSeconds(3, 0, 7), "nothing more: the same at each round");
+        assertThrows(IllegalArgumentException.class, () -> RushGoal.holdSeconds(5, 5, 0));
     }
 
     @Test
-    void eachTeamRacesToTheDiamondNearestItsSpawn() {
-        List<double[]> diamonds = Arrays.asList(new double[] {50.5, 0.5}, new double[] {-49.5, 0.5}, new double[] {0.5, 50.5},
-                new double[] {0.5, -49.5});
-        assertEquals(1, RushGoal.nearest(diamonds, -72.5, 14.5), "the diamond of the yellow side");
-        assertEquals(0, RushGoal.nearest(diamonds, 73.5, -13.5), "the diamond of the blue side");
-        assertEquals(3, RushGoal.nearest(diamonds, -13.5, -72.5));
-        // a tie: the first of the map
-        assertEquals(0, RushGoal.nearest(Arrays.asList(new double[] {10, 0}, new double[] {-10, 0}), 0, 0));
-        assertEquals(-1, RushGoal.nearest(Collections.<double[]>emptyList(), 0, 0), "a map without diamonds");
+    void theMostRoundsWinFirstToThreeIsABestOfFive() {
+        assertEquals(3, BedwarsSettings.RushToMidRules.DEFAULT.pointsToWin, "first to 3 rounds");
+        assertEquals(5, RushGoal.mostRounds(3, 2), "a best of 5");
+        assertEquals(1, RushGoal.mostRounds(1, 2));
+        // the time is up: the team ahead in rounds wins, else a draw
+        assertEquals(1, RushGoal.ahead(new int[] {1, 2}));
+        assertEquals(0, RushGoal.ahead(new int[] {2, 0}));
+        assertEquals(-1, RushGoal.ahead(new int[] {2, 2}), "level: a draw");
+        assertEquals(-1, RushGoal.ahead(new int[] {0, 0}));
     }
 
     @Test
-    void aPlayerIsInTheZoneOnItsFloorAndALittleAbove() {
-        // a zone of radius 3 around (0.5, 0.5), its floor at 65 (the feet of a player standing on it)
-        assertTrue(RushGoal.inZone(0.5, 65, 0.5, 0.5, 65, 0.5, 3));
-        assertTrue(RushGoal.inZone(3.4, 65, 0.5, 0.5, 65, 0.5, 3), "on its edge");
-        assertFalse(RushGoal.inZone(3.6, 65, 0.5, 0.5, 65, 0.5, 3), "just out of it");
-        assertFalse(RushGoal.inZone(2.8, 65, 2.8, 0.5, 65, 0.5, 3), "out of the disc, in its square");
-        assertTrue(RushGoal.inZone(0.5, 64, 0.5, 0.5, 65, 0.5, 3), "a block lower");
-        assertFalse(RushGoal.inZone(0.5, 63.9, 0.5, 0.5, 65, 0.5, 3), "falling under it");
-        assertTrue(RushGoal.inZone(0.5, 69.5, 0.5, 0.5, 65, 0.5, 3), "on blocks placed in it");
-        assertFalse(RushGoal.inZone(0.5, 70, 0.5, 0.5, 65, 0.5, 3), "too high over it");
+    void theZoneGoesFromItsLowestFloorToALittleOverItsHighest() {
+        assertArrayEquals(new int[] {87, 93}, RushGoal.span(new int[] {88, Integer.MIN_VALUE, 87, 93, 91}),
+                "the hole of Aquarium: its edges at 87 to 93, nothing in its middle");
+        assertArrayEquals(new int[] {65, 65}, RushGoal.span(new int[] {65}));
+        assertNull(RushGoal.span(new int[] {Integer.MIN_VALUE, Integer.MIN_VALUE}), "the void only");
+        assertNull(RushGoal.span(new int[0]));
+    }
+
+    @Test
+    void aPlayerIsInTheZoneOnItsFloorsAndALittleAbove() {
+        // a zone of radius 5 around (-0.5, 0.5), its floors from 87 to 93
+        assertTrue(RushGoal.inZone(-0.5, 87, 0.5, -0.5, 87, 93, 0.5, 5));
+        assertTrue(RushGoal.inZone(4.4, 90, 0.5, -0.5, 87, 93, 0.5, 5), "on its edge");
+        assertFalse(RushGoal.inZone(4.6, 90, 0.5, -0.5, 87, 93, 0.5, 5), "just out of it");
+        assertFalse(RushGoal.inZone(3.5, 90, 4.5, -0.5, 87, 93, 0.5, 5), "out of the disc, in its square");
+        assertTrue(RushGoal.inZone(-0.5, 86, 0.5, -0.5, 87, 93, 0.5, 5), "a block under its lowest floor");
+        assertFalse(RushGoal.inZone(-0.5, 85.9, 0.5, -0.5, 87, 93, 0.5, 5), "falling in the hole");
+        assertTrue(RushGoal.inZone(-0.5, 97.5, 0.5, -0.5, 87, 93, 0.5, 5), "on blocks placed over its highest floor");
+        assertFalse(RushGoal.inZone(-0.5, 98, 0.5, -0.5, 87, 93, 0.5, 5), "too high over it");
+        // one floor: as a disc on the ground
+        assertTrue(RushGoal.inZone(0.5, 64, 0.5, 0.5, 65, 65, 0.5, 3));
+        assertFalse(RushGoal.inZone(0.5, 70, 0.5, 0.5, 65, 65, 0.5, 3));
     }
 
     @Test
@@ -69,7 +98,7 @@ class RushGoalTest {
     }
 
     @Test
-    void theFloorOfAZoneIsTheGroundNearestUnderItsPoint() {
+    void theFloorOfAColumnIsTheGroundNearestUnderItsPoint() {
         // the ground at 64, nothing over it: one stands at 65
         Set<Integer> island = column(60, 61, 62, 63, 64);
         assertEquals(65, RushGoal.floor(65, 3, 10, island::contains), "the point at the feet");
@@ -89,6 +118,10 @@ class RushGoalTest {
         // the ground just under the bottom of the search, and over the top
         assertEquals(55, RushGoal.floor(65, 3, 10, column(54)::contains));
         assertEquals(68, RushGoal.floor(65, 3, 10, column(67)::contains));
+    }
+
+    private static double distance(double[] from, double[] to) {
+        return Math.hypot(from[0] - to[0], from[1] - to[1]);
     }
 
     private static Set<Integer> column(Integer... solid) {

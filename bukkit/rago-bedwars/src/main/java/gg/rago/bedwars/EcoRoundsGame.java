@@ -297,7 +297,7 @@ final class EcoRoundsGame extends RoundsBedFightGame {
     }
 
     /** The coins of the bank into the inventory; what has no room stays in the bank. */
-    private static void fill(Player player, int[] bank) {
+    static void fill(Player player, int[] bank) {
         PlayerInventory inventory = player.getInventory();
         for (int i = 0; i < COINS.length; i++) {
             if (bank[i] <= 0) {
@@ -313,7 +313,7 @@ final class EcoRoundsGame extends RoundsBedFightGame {
     }
 
     /** The coins of the inventory back into the bank. */
-    private static void collect(Player player, int[] bank) {
+    static void collect(Player player, int[] bank) {
         PlayerInventory inventory = player.getInventory();
         for (int i = 0; i < COINS.length; i++) {
             bank[i] += BedwarsGame.count(player, COINS[i]);

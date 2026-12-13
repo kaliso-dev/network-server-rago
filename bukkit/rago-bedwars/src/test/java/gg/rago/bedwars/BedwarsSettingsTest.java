@@ -78,21 +78,37 @@ class BedwarsSettingsTest {
     void rushToMidKeepsItsSettingsInBounds() {
         YamlConfiguration config = new YamlConfiguration();
         BedwarsSettings.RushToMidRules rules = BedwarsSettings.rushToMid(config);
-        assertEquals(5, rules.pointsToWin, "the defaults without the section");
-        assertEquals(3, rules.holdSeconds);
-        config.set("rush-to-mid.secondes-tenir", 5);
-        config.set("rush-to-mid.laine-en-plus", 0);
-        rules = BedwarsSettings.rushToMid(config);
+        assertEquals(3, rules.pointsToWin, "the defaults without the section");
         assertEquals(5, rules.holdSeconds);
+        assertEquals(5, rules.moreSeconds);
+        config.set("rush-to-mid.secondes-tenir", 8);
+        config.set("rush-to-mid.secondes-en-plus", 0);
+        config.set("rush-to-mid.laine-en-plus", 0);
+        config.set("rush-to-mid.depart", Arrays.asList(48, 6, 1));
+        config.set("rush-to-mid.boutique", Arrays.asList("wool", "fireball"));
+        rules = BedwarsSettings.rushToMid(config);
+        assertEquals(8, rules.holdSeconds);
+        assertEquals(0, rules.moreSeconds, "the same hold at each round");
         assertEquals(0, rules.extraWool, "no wool more: the kit of the bed fight alone");
-        String[][] wrong = {{"points-victoire", "0"}, {"points-victoire", "16"}, {"secondes-tenir", "0"}, {"secondes-tenir", "11"},
-            {"rayon", "1"}, {"rayon", "7"}, {"minutes-max", "4"}, {"minutes-max", "31"}, {"laine-en-plus", "-1"},
-            {"laine-en-plus", "193"}};
+        assertEquals("[48, 6, 1]", Arrays.toString(rules.start));
+        assertEquals(Arrays.asList("wool", "fireball"), rules.shop);
+        String[][] wrong = {{"points-victoire", "0"}, {"points-victoire", "16"}, {"secondes-tenir", "0"}, {"secondes-tenir", "31"},
+            {"secondes-en-plus", "-1"}, {"secondes-en-plus", "31"}, {"rayon", "1"}, {"rayon", "9"}, {"minutes-max", "4"},
+            {"minutes-max", "31"}, {"laine-en-plus", "-1"}, {"laine-en-plus", "193"}, {"secondes-achat", "2"},
+            {"secondes-achat", "31"}};
         for (String[] value : wrong) {
             YamlConfiguration bad = new YamlConfiguration();
             bad.set("rush-to-mid." + value[0], Integer.parseInt(value[1]));
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.rushToMid(bad),
                     value[0] + " " + value[1]);
+            assertTrue(error.getMessage().startsWith("rush-to-mid." + value[0]), error.getMessage());
+        }
+        for (Object[] value : new Object[][] {{"depart", Arrays.asList(1, 2)}, {"kill", Arrays.asList(1, -1, 0)},
+            {"boutique", Arrays.asList()}}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.set("rush-to-mid." + value[0], value[1]);
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.rushToMid(bad),
+                    String.valueOf(value[0]));
             assertTrue(error.getMessage().startsWith("rush-to-mid." + value[0]), error.getMessage());
         }
     }
@@ -297,20 +313,22 @@ class BedwarsSettingsTest {
                     challenges + ": every forge and every shop of the map, as Ranked Bedwars");
         }
         assertEquals(15, settings.challengesChoiceSeconds(), "Bed Wars Challenges: 15 seconds to choose the challenges");
-        // Rush to Mid (the analysis of 5/12): the maps of Ranked Bedwars, no forge nor shop of its own
+        // Rush to Mid (Abel, 13/12: « 1 seule map : Aquarium »): no forge nor shopkeeper, its shop before each round
         for (String size : Arrays.asList("1v1", "2v2")) {
             String rush = "rush-to-mid-" + size;
             assertEquals(BedwarsSettings.Kind.RUSH_TO_MID, settings.kind(rush), rush);
-            assertEquals(settings.mapsOf("ranked-" + size), settings.mapsOf(rush), rush + ": the maps of the RBW queue");
-            assertEquals(20, settings.mapsOf(rush).size(), rush);
-            assertFalse(settings.allForges(rush) || settings.allShops(rush), rush + ": no economy");
+            assertEquals(Collections.singletonList("Aquarium"), settings.mapsOf(rush), rush + ": Aquarium only");
+            assertFalse(settings.allForges(rush) || settings.allShops(rush), rush + ": no forge, no shopkeeper");
         }
         BedwarsSettings.RushToMidRules toMid = settings.rushToMid();
-        assertEquals(5, toMid.pointsToWin, "Rush to Mid: first to 5 points");
-        assertEquals(3, toMid.holdSeconds, "a goal held 3 seconds (the plan of 5/12)");
-        assertEquals(3, toMid.radius);
+        assertEquals(3, toMid.pointsToWin, "Rush to Mid: first to 3 rounds, a best of 5");
+        assertEquals(5, toMid.holdSeconds, "the mid held 5 seconds in the first round (Abel, 13/12)...");
+        assertEquals(5, toMid.moreSeconds, "...and 5 more at each round: 10, 15...");
+        assertEquals(5, toMid.radius, "the hole of Aquarium and its edges");
         assertEquals(15, toMid.maxMinutes);
         assertEquals(64, toMid.extraWool, "a stack of wool more than the bed fight");
+        assertEquals(8, toMid.buySeconds, "8 seconds of shop before each round");
+        assertEquals(BedwarsSettings.RushToMidRules.DEFAULT_SHOP, toMid.shop);
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2")) {
             assertEquals(BedwarsSettings.Kind.HANDICAP_BED_FIGHT, settings.kind(handicap), handicap);
             assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(handicap), handicap + ": the map of the bed fight");
@@ -353,7 +371,7 @@ class BedwarsSettingsTest {
         assertEquals(16, tower.bricksPerKill, "16 bricks a kill, as the TowerFast of Seaven");
         assertEquals(30, tower.midAppleSeconds);
         // Fireball Royale (Abel, 12/12): the maps of Ranked Bedwars, those of First Rush with eight players
-        List<String> rbw = settings.mapsOf("rush-to-mid-1v1");
+        List<String> rbw = settings.mapsOf("ranked-1v1");
         assertEquals(20, rbw.size(), "the 20 maps of Ranked Bedwars");
         List<String> fourIslands = new ArrayList<>(rbw);
         fourIslands.removeAll(Arrays.asList("Antenna", "Lectus"));

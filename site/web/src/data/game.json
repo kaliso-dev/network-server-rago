@@ -363,7 +363,7 @@
     {
       "id": "rush-to-mid",
       "name": "Rush to Mid",
-      "description": "Race to the goal on a map of Ranked Bedwars and hold it 3 seconds: your diamond, the mid, then the other base.",
+      "description": "Every round at the mid of Aquarium: hold it 5 seconds, then 10, then 15. Buy items before each round.",
       "modes": [
         "rush-to-mid-1v1",
         "rush-to-mid-2v2"
@@ -1103,7 +1103,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Rush to Mid, one against one: bridge fast, hold the goal.",
+      "description": "Rush to Mid, one against one: hold the mid, first to 3.",
       "plugins": [
         "bedwars"
       ]
@@ -1120,7 +1120,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Rush to Mid, two against two: one holds, one stops them.",
+      "description": "Rush to Mid, two against two: one holds the mid, one fights.",
       "plugins": [
         "bedwars"
       ]

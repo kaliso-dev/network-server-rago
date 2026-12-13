@@ -424,7 +424,7 @@ class LobbySettingsTest {
         assertEquals("rush-to-mid", duels.get(14).group.id(), "Rush to Mid last (the analysis of 5/12)");
         assertEquals(Arrays.asList("rush-to-mid-1v1", "rush-to-mid-2v2"), displayIds(settings.modesOfGroup("rush-to-mid")),
                 "Rush to Mid in 1v1 and 2v2");
-        assertEquals(Material.DIAMOND_BLOCK, settings.group("rush-to-mid").icon(), "a block of diamond: the first goal");
+        assertEquals(Material.DIAMOND_BLOCK, settings.group("rush-to-mid").icon(), "a block of diamond: its icon kept");
         for (String size : Arrays.asList("1v1", "2v2")) {
             String rush = "rush-to-mid-" + size;
             assertEquals("bed-fight-1v1", settings.kitMode(rush), rush + ": the kit of the bed fight");
