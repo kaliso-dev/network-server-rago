@@ -7,10 +7,11 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.Arrays;
+import org.bukkit.Material;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
-/** Emerald Rush+ (Abel, 2/12), without a server: lives for emeralds, the shop in lives, the settings. */
+/** Emerald Rush+ (Abel, 2/12), without a server: lives for emeralds, the shop in lives, the kit, the settings. */
 class EmeraldRushGameTest {
 
     private static final BedwarsSettings.EmeraldRushRules RUSH = BedwarsSettings.EmeraldRushRules.DEFAULT;
@@ -36,6 +37,20 @@ class EmeraldRushGameTest {
         assertNull(rush.byId("bow"), "no bow");
         assertNotNull(rush.byId("jump"), "the jump boost of the vault");
         assertNotNull(rush.byId("tnt"));
+        assertNotNull(rush.byId("fireball"), "fireballs and TNT for the structures of the map (Abel, 13/12)");
+    }
+
+    @Test
+    void eachLifeStartsWithTheKitOfAbel() {
+        // « il faut un quit de base, 64 block Pioche en Bois et épée en bois » (Abel, 13/12)
+        assertEquals(64, RUSH.startWool, "64 wool of the team");
+        assertEquals(0, EmeraldRushGame.kitPickaxe(-1), "no pickaxe bought: the wooden one");
+        assertEquals(0, EmeraldRushGame.kitPickaxe(0), "the wooden one kept after a death");
+        assertEquals(2, EmeraldRushGame.kitPickaxe(2), "one bought kept, a tier lost at each death as in Bed Wars");
+        ShopCatalog rush = ShopCatalog.standard().only(RUSH.shop.keySet());
+        assertEquals(Material.WOOD_PICKAXE, rush.pickaxes().get(0).material(), "tier 0: the wooden pickaxe");
+        assertEquals(Material.IRON_PICKAXE, rush.pickaxes().get(1).material(), "the first one the shop sells then");
+        assertEquals(0, rush.pickaxes().get(0).tier());
     }
 
     @Test
@@ -45,6 +60,7 @@ class EmeraldRushGameTest {
         assertEquals(2, read.emeraldsPerLife);
         assertEquals(600, read.overtime);
         assertEquals(900, read.end);
+        assertEquals(64, read.startWool, "64 wool in the kit of each life (Abel, 13/12)");
         assertEquals(RUSH.shop, read.shop);
         YamlConfiguration config = new YamlConfiguration();
         config.set("emerald-rush.vies-depart", 3);

@@ -440,6 +440,7 @@ class BedwarsSettingsTest {
         assertEquals(5, rush.startLives, "Emerald Rush+: 5 lives a team to start (to set with Abel)");
         assertEquals(BedwarsSettings.EmeraldRushRules.DEFAULT_SHOP, rush.shop);
         assertEquals(600, rush.overtime, "overtime at 10 minutes (the vault, 2/12)");
+        assertEquals(64, rush.startWool, "64 wool in the kit of each life (Abel, 13/12)");
         assertEquals(BedwarsSettings.Kind.RUSH_DEFENSE, settings.kind("rush-defense-solo"));
         assertEquals(settings.mapsOf("ranked-2v2"), settings.mapsOf("rush-defense-solo"), "Rush Defense: the islands of Ranked Bed Wars");
         BedwarsSettings.RushDefenseRules defense = settings.rushDefense();
