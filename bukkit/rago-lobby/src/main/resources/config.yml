@@ -2449,8 +2449,9 @@ modes:
       - "one guards, one hunts."
   # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): an open game on RagoSkyway, a map of its
   # own the plugin makes (bridge-race: in the config.yml of rago-bedwars): 2 to 8 players bridge east from
-  # island to island and knock each other into the void, each fall costs a life. One mode, so no group of its
-  # own; one team here, the game puts each in a colour of its own. Last in the Duels, as each new mode
+  # island to island and knock each other into the void, each fall costs a life, the Storm behind them. One
+  # mode, so no group of its own; one team here, the game puts each in a colour of its own. Last in the Duels,
+  # as each new mode
   bridge-race:
     nom: "&aBridge Race"
     categorie: duels
@@ -2462,7 +2463,8 @@ modes:
     description:
       - "2 to 8 players bridge from"
       - "island to island and knock"
-      - "each other off. Limited lives:"
+      - "each other off, the Storm"
+      - "behind them. Limited lives:"
       - "first on the Summit wins."
   # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: checkpoints): on
   # RagoRailway, a map of its own the plugin makes (rail-rush: in the config.yml of rago-bedwars): each team lays

@@ -1234,13 +1234,17 @@ final class BedwarsSettings {
     }
 
     /**
-     * bridge-race: the settings of Bridge Race, in players, lives, wool and seconds. Choices of
-     * Claude, to set in game with Abel (« avec vie limité »: the lives).
+     * bridge-race: the settings of Bridge Race, in players, lives, wool, seconds and the Storm.
+     * Choices of Claude, to set in game with Abel (« avec vie limité »: the lives; 13/12, « une zone qui
+     * arrive derriere pour forcer les joueur a avancé »: the Storm; « pourquoi pas rajouter des
+     * item a voir »: the items of the perches).
      */
     static final class BridgeRaceRules {
-        /** The most players a game holds: a pad each on the Gate. */
+        /** The most players a game holds: a slot each on the Gate. */
         static final int MOST_PLAYERS = BridgeRaceMap.TEAMS.length;
-        static final BridgeRaceRules DEFAULT = new BridgeRaceRules(2, 8, 30, 10, 3, 64, 3, 480);
+        /** The Storm goes a block a second at most: slower than anyone who bridges. */
+        static final int FASTEST_STORM = 60;
+        static final BridgeRaceRules DEFAULT = new BridgeRaceRules(2, 8, 30, 10, 3, 64, 3, 480, 60, 30, 5, true);
 
         /** The game starts once this many players are in (joueurs-min)... */
         final int minPlayers;
@@ -1258,9 +1262,17 @@ final class BedwarsSettings {
         final int respawnSeconds;
         /** The end (duree-secondes): the player still in who went the farthest wins, else it is a draw. */
         final int duration;
+        /** The Storm rises behind the Gate this many seconds after the start (zone-debut-secondes)... */
+        final int stormStart;
+        /** ...and comes east this many blocks a minute (zone-blocs-par-minute), up to the last checkpoint... */
+        final int stormSpeed;
+        /** ...and a player in it this many seconds in a row loses a life (zone-secondes). */
+        final int stormSeconds;
+        /** The block of emerald of each perch gives its item, a Fireball or a Bridge Egg (objets). */
+        final boolean items;
 
         BridgeRaceRules(int minPlayers, int maxPlayers, int waitSeconds, int fullWaitSeconds, int lives, int wool,
-                int respawnSeconds, int duration) {
+                int respawnSeconds, int duration, int stormStart, int stormSpeed, int stormSeconds, boolean items) {
             this.minPlayers = minPlayers;
             this.maxPlayers = maxPlayers;
             this.waitSeconds = waitSeconds;
@@ -1269,6 +1281,10 @@ final class BedwarsSettings {
             this.wool = wool;
             this.respawnSeconds = respawnSeconds;
             this.duration = duration;
+            this.stormStart = stormStart;
+            this.stormSpeed = stormSpeed;
+            this.stormSeconds = stormSeconds;
+            this.items = items;
         }
     }
 
@@ -1283,9 +1299,13 @@ final class BedwarsSettings {
                 bounded(config, at + ".attente-secondes", base.waitSeconds, 5, 300),
                 bounded(config, at + ".attente-pleine-secondes", base.fullWaitSeconds, 3, 60),
                 bounded(config, at + ".vies", base.lives, 1, 20),
-                bounded(config, at + ".laine", base.wool, 16, 64),
+                bounded(config, at + ".laine", base.wool, BridgeRaceMap.LEAST_WOOL, 64),
                 bounded(config, at + ".reapparition-secondes", base.respawnSeconds, 0, 10),
-                bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
+                bounded(config, at + ".duree-secondes", base.duration, 120, 3600),
+                bounded(config, at + ".zone-debut-secondes", base.stormStart, 0, 3600),
+                bounded(config, at + ".zone-blocs-par-minute", base.stormSpeed, 6, BridgeRaceRules.FASTEST_STORM),
+                bounded(config, at + ".zone-secondes", base.stormSeconds, 2, 30),
+                config.getBoolean(at + ".objets", base.items));
     }
 
     /**

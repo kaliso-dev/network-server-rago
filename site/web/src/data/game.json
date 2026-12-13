@@ -1307,7 +1307,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "2 to 8 players bridge from island to island and knock each other off. Limited lives: first on the Summit wins.",
+      "description": "2 to 8 players bridge from island to island and knock each other off, the Storm behind them. Limited lives: first on the Summit wins.",
       "plugins": [
         "bedwars"
       ]

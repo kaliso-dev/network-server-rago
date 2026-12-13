@@ -259,10 +259,12 @@ modes:
 #              bed, later every bed is shown, then they go (bed-hunt: below)
 #   bridge-race  Bridge Race (Abel, 12/12: a race of bridges to a far island, with limited lives):
 #              on RagoSkyway, islands in the sky the plugin makes, an open game of 2 to 8 players
-#              each for themselves; they bridge east from island to island with their wool and
-#              knock each other into the void with bare hands; each island is a checkpoint (the
-#              wool full again, the place one comes back to), each fall costs a life; the first on
-#              the Summit wins (bridge-race: below)
+#              each for themselves, side by side on the start line; they bridge east from island
+#              to island with their wool and knock each other into the void with bare hands; each
+#              island is a checkpoint (the wool full again, the place one comes back to), each fall
+#              costs a life; the Storm comes from behind and costs a life to whoever stays in it;
+#              high roads, broken spans and perches (a Fireball or a Bridge Egg) on the way; the
+#              first on the Summit wins (bridge-race: below)
 #   rail-rush  Rail Rush (Abel, 12/12: a cart of TNT on rails the team lays, on a map of its own;
 #              13/12: checkpoints): on RagoRailway, a map the plugin makes; each team lays rails
 #              on its own line over the four gaps, from its station across the West Halt, the
@@ -651,12 +653,17 @@ bed-hunt:
   duree-secondes: 720
 
 # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): an open game of joueurs-min to
-# joueurs-max players (2 to 8, each on a pad of the Gate); it starts attente-secondes (5 to 300) after
-# joueurs-min are in, attente-pleine-secondes (3 to 60) once full. Each player has vies lives (1 to 20) and
-# laine wool (16 to 64), full again at each checkpoint; after a fall a player comes back on the last
-# checkpoint they reached in reapparition-secondes (0 to 10). At duree-secondes (120 to 3600) the player still
-# in who went the farthest wins, else it is a draw. Limited lives: Abel's; the values are choices of Claude,
-# to set in game with Abel.
+# joueurs-max players (2 to 8, side by side on the start line of the Gate, centred whatever their number); it
+# starts attente-secondes (5 to 300) after joueurs-min are in, attente-pleine-secondes (3 to 60) once full. Each
+# player has vies lives (1 to 20) and laine wool (32 to 64: the longest crossing takes 28), full again at each
+# checkpoint; after a fall a player comes back on the last checkpoint they reached in reapparition-secondes
+# (0 to 10). The Storm (Abel, 13/12: « une zone qui arrive derriere pour forcer les joueur a avancé ») rises
+# behind the Gate zone-debut-secondes (0 to 3600) after the start and comes east zone-blocs-par-minute blocks a
+# minute (6 to 60: a block a second at most), up to the last checkpoint; zone-secondes (2 to 30) in it in
+# a row cost a life, and a checkpoint it reached is gone (the fallen come back on the first one ahead of it).
+# objets (true or false): the block of emerald of each perch gives a Fireball or a Bridge Egg, once a life. At
+# duree-secondes (120 to 3600) the player still in who went the farthest wins, else it is a draw. Limited
+# lives: Abel's; the values are choices of Claude, to set in game with Abel.
 bridge-race:
   joueurs-min: 2
   joueurs-max: 8
@@ -666,6 +673,10 @@ bridge-race:
   laine: 64
   reapparition-secondes: 3
   duree-secondes: 480
+  zone-debut-secondes: 60
+  zone-blocs-par-minute: 30
+  zone-secondes: 5
+  objets: true
 
 # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): a cart rolls a block
 # in chariot-ticks-par-bloc ticks (2 to 100; 20: a block a second). Every recharge-secondes seconds (0 to

@@ -1626,8 +1626,7 @@ class BedwarsGame {
         boolean out = finalDeath(gamer);
         // the last death of a round is not a final kill: the player plays the next round
         boolean finalKill = out && finalKillsCounted();
-        String how = voidDeath ? (author == null ? " fell into the void." : " was knocked into the void by ")
-                : (author == null ? " died." : " was killed by ");
+        String how = how(gamer, author, voidDeath);
         // a final kill shows the killer's own count, as on Hypixel: "X was Y's final #41,000. FINAL KILL!"
         String line = finalKill && author != null
                 ? KillLines.finalKill(gamer.coloured(), author.coloured(), plugin.lobby().recordFinalKill(modeId, author.id))
@@ -1687,6 +1686,15 @@ class BedwarsGame {
             respawnLater(victim, gamer);
         }
         sidebars();
+    }
+
+    /**
+     * How a death reads in the chat, after the victim's name (and before the author's, if any): a mode
+     * may tell its own.
+     */
+    String how(Gamer victim, Gamer author, boolean voidDeath) {
+        return voidDeath ? (author == null ? " fell into the void." : " was knocked into the void by ")
+                : (author == null ? " died." : " was killed by ");
     }
 
     /**
