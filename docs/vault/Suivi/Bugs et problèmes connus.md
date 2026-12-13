@@ -22,6 +22,7 @@ Retour à [[État actuel]]. Les corrections passées et leur détail sont dans l
 | `/speed` déclaré par RagoPractice et RagoBuildTools (alias) | À VÉRIFIER en jeu ([[Commandes et permissions]]) |
 | Discord du site (`discord.gg/FXcvN7mWX`) différent de celui du jeu (`discord.gg/ragooptimizer`) | mis de côté avec le site jusqu'à ce que le serveur soit fini (Abel, 26/11) ([[Site]]) |
 | Beaucoup de fonctions **TESTÉ EN CI** mais jamais jouées en jeu depuis le 23/11 | versions installées le 25/11, le 27/11 et le 28/11 (`03beb92` puis `d050af8`) : Abel n'a encore rien testé en jeu (28/11) ([[État actuel]]) |
+| En party, un joueur dans la partie pour les autres mais au lobby sur son écran, qui gagne quand les autres quittent (12-13/12, Abel) | corrigé le 13/12 (PR #127, installée ; a6acea4) : la partie attend le jeu de chaque joueur, 60 s au plus ; **à vérifier en jeu** avec l'ami d'Abel |
 
 ## Documentation dépassée dans le dépôt
 - `README.md` racine : dit « Jalon en cours : M1 Labo KB », que RagoPractice ne joue que le sumo, et que stats, Ranked, cosmétiques sont « à venir » : **dépassé** (tout cela existe depuis les PR #9 à #46, 11-14/11). À réécrire (petite PR doc, sur demande).
