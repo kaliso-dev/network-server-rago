@@ -271,10 +271,11 @@ modes:
 #              locked (nobody, no blast breaks it); at each checkpoint the team respawns there
 #              with its rails and wool back; catwalks, girders and stepping stones of the map
 #              cross every gap; the first cart in the other depot wins (rail-rush: below)
-#   rising-void  Rising Void (Abel, 2/12): on the island of RisingVoid, one life; the void rises
-#              one layer at a time (rising-void: below), the players climb with their wool, given
-#              a little at a time; supply chests higher and higher; a point to the highest player
-#              now and then; the last team standing wins, or the most points at the end
+#   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
+#              blows only push) and only the void takes a player out; it rises one layer at a time
+#              (rising-void: below); wool that never runs out, but built at most a few blocks above
+#              the void; the edge closes in; supply chests with items; the last team above the
+#              void wins, or at the end the most players still in, then the most knock-offs
 #   emerald-rush  Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): on
 #              RagoQuarry, a map the plugin makes; lives for each team (emerald-rush: below), an
 #              emerald block in the place of the bed; the emeralds of the Quarry (the middle) and
@@ -730,23 +731,26 @@ eco-rounds:
   boutique: [wool, end_stone, plank, stone_sword, iron_sword, chainmail, iron_boots, diamond_boots, pickaxe,
     ender_pearl, fireball, tnt]
 
-# Rising Void (Abel, 2/12), in seconds: a calm at the start (calme-secondes, 0 to 300), then the
-# void rises one block every montee-secondes (2 to 60); the layer it eats next turns to red glass
-# alerte-secondes before (0: no warning). A supply chest every coffre-secondes (an ender pearl, a
-# fireball or a Jump potion, and wool), above the highest player. Wool: laine-depart at the start,
-# laine-donnee more every laine-secondes, laine-max at most in the inventory. A point to the
-# highest player every point-secondes; at duree-secondes (60 to 3600), the most points win. To set
-# in game with Abel.
+# Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items), in seconds: a calm at
+# the start (calme-secondes, 0 to 300), then the void rises one block every montee-secondes (2 to
+# 60); the layer it eats next, and the strip the edge leaves next, turn to red glass alerte-secondes
+# before (0: no warning). Nobody is hurt: the blows only push. Each player always holds laine wool
+# (16 to 64, topped up after each block) but builds at most hauteur-max blocks above the void (4 to
+# 64). After the calm, every bord-secondes (0: never) the edge of the arena comes in by 2 blocks,
+# down to bord-min blocks from the middle (3 to 22). Every coffre-secondes (5 to 300) a supply chest
+# for each team, at the same place from each start, with two items (fireball, TNT, ender pearl, Jump
+# or Speed potion). A player knocked into the void is a point for who hit them last. At
+# duree-secondes (60 to 3600), the team with the most players still in wins, then the most points.
+# To set in game with Abel.
 rising-void:
   calme-secondes: 30
   montee-secondes: 8
   alerte-secondes: 3
   coffre-secondes: 30
-  laine-secondes: 10
-  laine-donnee: 16
-  laine-depart: 32
-  laine-max: 64
-  point-secondes: 15
+  laine: 64
+  hauteur-max: 12
+  bord-secondes: 40
+  bord-min: 8
   duree-secondes: 360
 
 # Emerald Rush+ (Abel, 2/12), times in seconds: vies-depart lives for each team (1 to 50), shared by

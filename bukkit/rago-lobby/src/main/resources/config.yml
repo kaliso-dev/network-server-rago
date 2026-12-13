@@ -329,9 +329,9 @@ groupes:
     nom: "&aRising Void"
     icone: EYE_OF_ENDER
     description:
-      - "One life while the void rises:"
-      - "climb with your wool, the last"
-      - "one above it wins."
+      - "No damage, endless wool: knock"
+      - "them into the rising void."
+      - "The last one above it wins."
   # Emerald Rush+ (Abel, 2/12): an emerald
   emerald-rush:
     nom: "&aEmerald Rush+"
@@ -2103,8 +2103,8 @@ modes:
       - "Eco Rounds with the same budget"
       - "for both at each round: only"
       - "what you buy counts."
-  # Rising Void (Abel, 2/12: « bien, à peaufiner »): one life on an island while the void rises
-  # (rising-void: in config.yml of rago-bedwars); climb with your wool, supply chests above.
+  # Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items): the void rises
+  # (rising-void: in config.yml of rago-bedwars); the blows only push, the last above it wins.
   rising-void-1v1:
     nom: "&aRising Void 1v1"
     categorie: duels
@@ -2114,10 +2114,10 @@ modes:
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "One life on an island: the"
-      - "void rises a block at a time."
-      - "Climb with your wool, take the"
-      - "supply chests. Last one wins."
+      - "Nobody gets hurt: hits only"
+      - "push. The void rises, your"
+      - "wool never runs out. Knock"
+      - "your foe in: last one wins."
   rising-void-2v2:
     nom: "&aRising Void 2v2"
     categorie: duels
@@ -2128,8 +2128,9 @@ modes:
     classe: false
     description:
       - "Rising Void, two against two:"
-      - "the last team above the void"
-      - "wins."
+      - "endless wool, hits that only"
+      - "push; the last team above"
+      - "the void wins."
   rising-void-1v1v1v1:
     nom: "&aRising Void 1v1v1v1"
     categorie: duels
@@ -2140,8 +2141,9 @@ modes:
     classe: false
     description:
       - "Rising Void, four players,"
-      - "each for themselves: the last"
-      - "one above the void wins."
+      - "each for themselves: endless"
+      - "wool, hits that only push."
+      - "Last one above the void wins."
   # Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): emeralds brought back
   # to the team's emerald block give lives, which pay the shop (emerald-rush: in config.yml of
   # rago-bedwars); a death or the block broken costs one.

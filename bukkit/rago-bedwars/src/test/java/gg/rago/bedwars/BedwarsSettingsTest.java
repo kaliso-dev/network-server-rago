@@ -430,7 +430,8 @@ class BedwarsSettingsTest {
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
-        assertEquals(64, rising.woolMax, "64 wool at most");
+        assertEquals(64, rising.wool, "64 wool, never running out (Abel, 13/12)");
+        assertEquals(12, rising.height, "built at most 12 blocks above the void");
         for (String rush : Arrays.asList("emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3")) {
             assertEquals(BedwarsSettings.Kind.EMERALD_RUSH, settings.kind(rush), rush);
             // its own map made by the plugin (Abel, 13/12: « Integre la nouvelle map Emerald Rush aussi »)

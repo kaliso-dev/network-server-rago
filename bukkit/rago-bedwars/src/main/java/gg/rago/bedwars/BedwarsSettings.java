@@ -407,10 +407,12 @@ final class BedwarsSettings {
         /** Eco Rounds, Fixed Budget: everyone has eco-rounds.budget-fixe at each round, nothing kept. */
         ECO_FIXED("eco-fixed-budget"),
         /**
-         * Rising Void (Abel, 2/12): on the island of RisingVoid, one life, the void eating the map
-         * layer after layer from below (rising-void:); wool given in small amounts, supply chests
-         * higher and higher, a point to the highest player now and then; the last team standing
-         * wins, or the most points at the end.
+         * Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items): on the
+         * island of RisingVoid, the void eating the map layer after layer from below
+         * (rising-void:); nobody is hurt, only the void eliminates; wool that never runs out, but
+         * never more than a few blocks above the void; the edge of the arena closes in; supply
+         * chests with items; the last team above the void wins, or at the end the most players
+         * still in, then the most knock-offs.
          */
         RISING_VOID("rising-void"),
         /**
@@ -1537,42 +1539,39 @@ final class BedwarsSettings {
                 coins(config, at + ".budget-fixe", base.fixed), Collections.unmodifiableList(new ArrayList<>(shop)));
     }
 
-    /** rising-void: the settings of Rising Void, in seconds. */
+    /** rising-void: the settings of Rising Void, times in seconds. */
     static final class RisingVoidRules {
-        static final RisingVoidRules DEFAULT = new RisingVoidRules(30, 8, 3, 30, 10, 16, 32, 64, 15, 360);
+        static final RisingVoidRules DEFAULT = new RisingVoidRules(30, 8, 3, 30, 64, 12, 40, 8, 360);
 
         /** The calm at the start, before the void rises. */
         final int calm;
         /** Then it rises by one block every this many seconds. */
         final int rise;
-        /** The layer it eats next turns to red glass this long before. */
+        /** The layer it eats next, and the strip the edge takes next, turn to red glass this long before. */
         final int warning;
-        /** A supply chest every this many seconds, higher than the highest player. */
+        /** A supply chest every this many seconds, within reach above the void. */
         final int chest;
-        /** Wool given every this many seconds... */
-        final int woolEvery;
-        /** ...this much of it... */
-        final int woolGiven;
-        /** ...after this much at the start... */
-        final int woolStart;
-        /** ...up to this much in the inventory. */
-        final int woolMax;
-        /** A point to the highest player every this many seconds. */
-        final int point;
-        /** The end of the game: the most points win it. */
+        /** The wool each player holds, always: topped up after each block placed. */
+        final int wool;
+        /** Nobody places a block more than this many blocks above the void. */
+        final int height;
+        /** After the calm, the edge of the arena comes in by 2 blocks every this many seconds (0: never)... */
+        final int edgeEvery;
+        /** ...down to this many blocks from the middle. */
+        final int edgeMin;
+        /** The end of the game: the team with the most players still in wins, then the most knock-offs. */
         final int duration;
 
-        RisingVoidRules(int calm, int rise, int warning, int chest, int woolEvery, int woolGiven, int woolStart,
-                int woolMax, int point, int duration) {
+        RisingVoidRules(int calm, int rise, int warning, int chest, int wool, int height, int edgeEvery, int edgeMin,
+                int duration) {
             this.calm = calm;
             this.rise = rise;
             this.warning = warning;
             this.chest = chest;
-            this.woolEvery = woolEvery;
-            this.woolGiven = woolGiven;
-            this.woolStart = woolStart;
-            this.woolMax = woolMax;
-            this.point = point;
+            this.wool = wool;
+            this.height = height;
+            this.edgeEvery = edgeEvery;
+            this.edgeMin = edgeMin;
             this.duration = duration;
         }
     }
@@ -1582,14 +1581,13 @@ final class BedwarsSettings {
         RisingVoidRules base = RisingVoidRules.DEFAULT;
         String at = "rising-void";
         int rise = bounded(config, at + ".montee-secondes", base.rise, 2, 60);
-        int woolMax = bounded(config, at + ".laine-max", base.woolMax, 1, 576);
         return new RisingVoidRules(bounded(config, at + ".calme-secondes", base.calm, 0, 300), rise,
                 bounded(config, at + ".alerte-secondes", base.warning, 0, rise - 1),
                 bounded(config, at + ".coffre-secondes", base.chest, 5, 300),
-                bounded(config, at + ".laine-secondes", base.woolEvery, 1, 120),
-                bounded(config, at + ".laine-donnee", base.woolGiven, 1, 64),
-                bounded(config, at + ".laine-depart", base.woolStart, 0, woolMax), woolMax,
-                bounded(config, at + ".point-secondes", base.point, 1, 300),
+                bounded(config, at + ".laine", base.wool, 16, 64),
+                bounded(config, at + ".hauteur-max", base.height, 4, 64),
+                bounded(config, at + ".bord-secondes", base.edgeEvery, 0, 300),
+                bounded(config, at + ".bord-min", base.edgeMin, 3, RisingVoidMap.ARENA),
                 bounded(config, at + ".duree-secondes", base.duration, 60, 3600));
     }
 
