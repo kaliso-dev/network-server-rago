@@ -413,6 +413,10 @@ class BedwarsSettingsTest {
         assertEquals(64, race.wool);
         assertEquals(3, race.respawnSeconds);
         assertEquals(480, race.duration, "the end at 8:00");
+        assertEquals(60, race.stormStart, "Abel, 13/12: a zone from behind; the Storm rises at 1:00");
+        assertEquals(30, race.stormSpeed, "half a block a second: behind the last checkpoint at 5:24");
+        assertEquals(5, race.stormSeconds);
+        assertTrue(race.items, "Abel, 13/12: « pourquoi pas rajouter des items »");
         // Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): its own map made by the plugin
         for (String rush : Arrays.asList("rail-rush-2v2", "rail-rush-4v4")) {
             assertEquals(BedwarsSettings.Kind.RAIL_RUSH, settings.kind(rush), rush);
@@ -616,17 +620,23 @@ class BedwarsSettingsTest {
     void theBridgeRaceHoldsFromTwoToEightPlayers() throws Exception {
         BedwarsSettings.BridgeRaceRules defaults = BedwarsSettings.bridgeRace(new YamlConfiguration());
         assertEquals(BedwarsSettings.BridgeRaceRules.DEFAULT.lives, defaults.lives, "the defaults when bridge-race: is missing");
-        assertEquals(BridgeRaceMap.TEAMS.length, BedwarsSettings.BridgeRaceRules.MOST_PLAYERS, "one pad of the Gate each");
+        assertEquals(BridgeRaceMap.TEAMS.length, BedwarsSettings.BridgeRaceRules.MOST_PLAYERS, "one colour each");
         YamlConfiguration few = new YamlConfiguration();
-        few.loadFromString("bridge-race:\n  joueurs-max: 3\n  vies: 1\n  laine: 16\n  reapparition-secondes: 0\n");
+        few.loadFromString("bridge-race:\n  joueurs-max: 3\n  vies: 1\n  laine: 32\n  reapparition-secondes: 0\n"
+                + "  zone-debut-secondes: 0\n  zone-blocs-par-minute: 60\n  zone-secondes: 2\n  objets: false\n");
         BedwarsSettings.BridgeRaceRules small = BedwarsSettings.bridgeRace(few);
         assertEquals(3, small.maxPlayers);
         assertEquals(2, small.minPlayers);
         assertEquals(1, small.lives, "one life: the first fall is the last");
-        assertEquals(16, small.wool);
+        assertEquals(BridgeRaceMap.LEAST_WOOL, small.wool, "the least: enough for the longest crossing");
         assertEquals(0, small.respawnSeconds, "back at once");
+        assertEquals(0, small.stormStart, "the Storm from the start");
+        assertEquals(BedwarsSettings.BridgeRaceRules.FASTEST_STORM, small.stormSpeed, "a block a second, the fastest");
+        assertEquals(2, small.stormSeconds);
+        assertFalse(small.items, "no item on the perches");
         for (String wrong : new String[] {"joueurs-max: 9", "joueurs-min: 1", "joueurs-min: 5\n  joueurs-max: 4", "vies: 0",
-                "laine: 65", "reapparition-secondes: 11", "duree-secondes: 60"}) {
+                "laine: 65", "laine: 31", "reapparition-secondes: 11", "duree-secondes: 60", "zone-debut-secondes: -1",
+                "zone-blocs-par-minute: 61", "zone-blocs-par-minute: 5", "zone-secondes: 1", "zone-secondes: 31"}) {
             YamlConfiguration bad = new YamlConfiguration();
             bad.loadFromString("bridge-race:\n  " + wrong + "\n");
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.bridgeRace(bad),
