@@ -1097,7 +1097,9 @@ final class BedwarsHost implements MatchHost, Listener {
             event.setCancelled(true);
             return;
         }
-        if (event.getCause() == EntityDamageEvent.DamageCause.FALL && !game.fallDamage()) {
+        if (event.getCause() == EntityDamageEvent.DamageCause.FALL
+                && (!game.fallDamage() || game.windBoost.cushions(victim.getUniqueId(), System.currentTimeMillis()))) {
+            // no fall damage in this mode, or the fall after a Wind Boost
             event.setCancelled(true);
             return;
         }
@@ -1759,6 +1761,14 @@ final class BedwarsHost implements MatchHost, Listener {
                 event.setUseItemInHand(placesOn(event.getClickedBlock().getType(), player.isSneaking())
                         ? Event.Result.ALLOW : Event.Result.DENY);
             }
+        }
+        if (right && WindBoost.is(item)) {
+            // a Wind Boost (a chest clicked with it in hand opened above): the player is thrown where they look
+            event.setCancelled(true);
+            if (playing(player) == game) {
+                game.windBoost(player);
+            }
+            return;
         }
         if (item != null && item.getType() == Material.FIREBALL
                 && (event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)) {

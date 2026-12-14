@@ -334,7 +334,7 @@
     {
       "id": "rising-void",
       "name": "Rising Void",
-      "description": "No damage, endless wool: knock them into the rising void. The last one above it wins.",
+      "description": "No damage, endless wool: knock them into the rising void. A pearl and Wind Boosts to come back. Last one wins.",
       "modes": [
         "rising-void-1v1",
         "rising-void-2v2",

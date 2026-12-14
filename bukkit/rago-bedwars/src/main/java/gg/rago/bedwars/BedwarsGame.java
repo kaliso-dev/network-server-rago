@@ -202,6 +202,8 @@ class BedwarsGame {
     private final List<BukkitTask> tasks = new ArrayList<>();
     /** The Bedbugs, the Dream Defenders, the Bridge Eggs, the Pop-up Towers, the Magic Milk. */
     final Utilities utilities = new Utilities(this);
+    /** The Wind Boosts thrown in this game: the wait between two, the falls that do not hurt. */
+    final WindBoost windBoost = new WindBoost();
     /** The chests of the map as the players fill them in this game: the map's own stay empty. */
     private final Map<Block, Inventory> chests = new HashMap<>();
     /** The invisible players, whose armour the others do not see. */
@@ -1449,6 +1451,41 @@ class BedwarsGame {
     }
 
     /**
+     * A right click with a Wind Boost ({@link WindBoost}): a player in the game, not out nor waiting
+     * to come back, is thrown the way they look, once the wait since their last throw is over, unless
+     * the mode refuses it ({@link #cannotWindBoost}); one is used.
+     */
+    void windBoost(Player player) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (gamer == null || phase != Phase.PLAYING || gamer.eliminated || gamer.respawning || !present(gamer)) {
+            return;
+        }
+        String refused = cannotWindBoost(player, gamer);
+        if (refused != null) {
+            if (!refused.isEmpty()) {
+                player.sendMessage(ChatColor.RED + refused);
+            }
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (!windBoost.ready(player.getUniqueId(), now)) {
+            return;
+        }
+        ItemStack hand = player.getItemInHand();
+        if (hand != null && hand.getAmount() > 1) {
+            hand.setAmount(hand.getAmount() - 1);
+        } else {
+            player.setItemInHand(null);
+        }
+        windBoost.launch(player, now);
+    }
+
+    /** Why this player may not throw a Wind Boost now (null when they may, "" to say nothing): a mode may say. */
+    String cannotWindBoost(Player player, Gamer gamer) {
+        return null;
+    }
+
+    /**
      * Why no block can be placed there (null when one can, "" to say nothing): above the build
      * limit or under the map's lowest (hauteur-min), off the islands of a map that lists them
      * (iles:), or too close to a spawn or a generator.
@@ -2319,6 +2356,7 @@ class BedwarsGame {
 
     void cleanUp() {
         utilities.clear();
+        windBoost.clear();
         chests.clear();
         for (Generator generator : generators) {
             generator.remove();
