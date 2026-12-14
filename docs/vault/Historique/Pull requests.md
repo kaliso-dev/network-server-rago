@@ -1,7 +1,7 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-12-13
+maj: 2026-12-14
 ---
 # Pull requests
 
@@ -56,6 +56,12 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #126 | Rail Rush: lay rails for a cart of TNT to the other depot, on a map of its own | `claude/rail-rush` | pile du 1/12 au 13/12, base `claude/bridge-race` ; ouverte le 13/12 |
 | #127 | Games wait for every player's client before the countdown | `claude/party-load-wait` | pile du 1/12 au 13/12, base `claude/rail-rush` ; ouverte le 13/12 |
 | #128 | Emerald Rush+: its own map, the Rago Quarry | `claude/emerald-rush-map` | pile du 1/12 au 13/12, base `claude/party-load-wait` ; ouverte le 13/12 |
+| #129 | Emerald Rush+ v2: a Geode by each camp, gameplay structures, the kit of each life | `claude/emerald-rush-v2` | pile du 1/12 au 13/12, base `claude/emerald-rush-map` ; ouverte le 13/12 |
+| #130 | Rail Rush: checkpoints, a locked track and a bigger map with ways across | `claude/rail-rush-checkpoints` | pile du 1/12 au 13/12, base `claude/emerald-rush-v2` ; ouverte le 13/12 |
+| #131 | Rising Void v2: no damage, endless wool, map structures, supply items | `claude/rising-void-sumo` | pile du 1/12 au 13/12, base `claude/rail-rush-checkpoints` ; ouverte le 13/12 |
+| #132 | Bridge Race v2: a fair start, the Storm, bigger islands with high roads, spans and perches | `claude/bridge-race-v2` | pile du 1/12 au 13/12, base `claude/rising-void-sumo` ; ouverte le 13/12 |
+| #133 | Tower Fast: a new map with three ways and a wall of cobwebs before each pool | `claude/tower-fast-map-v2` | pile du 1/12 au 13/12, base `claude/bridge-race-v2` ; ouverte le 13/12 |
+| #134 | Rush to Mid v2: Aquarium only, every round at the mid, longer holds, a shop | `claude/rush-to-mid-v2` | pile du 1/12 au 13/12, base `claude/tower-fast-map-v2` ; ouverte le 13/12 |
 | #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
 | #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
 | #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |
