@@ -30,13 +30,19 @@ import org.bukkit.inventory.meta.ItemMeta;
 
 /**
  * Fireball Royale (Abel, 12/12: « Créer un mod Fireball Fight x Bedwars, une fireball royale comme
- * minemen mais en mieux »): Bed Wars with fireballs and no shop, on a map of Ranked Bedwars (1v1, 2v2,
- * four players each for themselves) or of First Rush (eight). No forge, no shop, no upgrade: each
- * life starts with the kit of Bed Wars, fireballs and wool, and the fireballs and the wool come back
- * every fireball-royale.recharge-secondes seconds, up to a most. Loot chests stand where the forges
- * and the generators would: one on each island (tier 1), one at each diamond generator (tier 2),
- * and, from coffres-milieu-secondes, one at each emerald generator of the middle (tier 3, the best;
- * the diamond chests are full again then). An armour found in a chest is worn at once and kept for
+ * minemen mais en mieux »; 14/12: « notre propre map fireball royale optimisée pour les fireball, un
+ * bedwars mais avec des fireball et le kit bedfight »): Bed Wars with fireballs and no shop, on Rago
+ * Blaze, its own map made by the plugin ({@link RagoBlazeMap}: 1v1, 2v2, four players each for
+ * themselves, eight). No forge, no shop, no upgrade: each life starts with the kit of Bed Fight (as
+ * the player arranged it in the lobby, kit-de: in the lobby's config.yml) and fireballs, and the
+ * fireballs and the wool come back every fireball-royale.recharge-secondes seconds, up to a most.
+ * Each bed stands in a defense of Bed Fight, end stone and planks, freed at the start
+ * ({@link Defense#free}): a fireball blows the planks away, never the end stone. The stuff comes from
+ * loot chests (a choice of Claude: on the way of the fights, no economy to learn), where the map has
+ * its generators: one on each island (tier 1, end stone among it), one on each watchtower (the
+ * diamond points, tier 2, blast-proof glass among it), and, from coffres-milieu-secondes, one in each
+ * forge of the middle (the emerald points, tier 3, the best; the watchtower chests are full again
+ * then). An armour found in a chest is worn at once and kept for
  * the game, as an armour bought in Bed Wars. A kill gives boules-par-kill fireballs, a bed broken a
  * better armour. At mort-subite-secondes the beds go and the zone closes: the world border of the
  * copy of the map shrinks from around the whole map to zone-taille-finale blocks around its middle
@@ -49,17 +55,19 @@ final class FireballRoyaleGame extends BedwarsGame {
     /**
      * What the loot chests hold, by tier (the islands, the diamonds, the middle): ids of the items
      * of the shop, each with its amount if more than one; a chest gets {@link #DRAWS} of them, drawn
-     * at random. The armours (chainmail, iron_boots, diamond_boots) are worn once taken.
+     * at random. The armours (chainmail, iron_boots, diamond_boots) are worn once taken. The shears
+     * are in the kit of Bed Fight: end stone instead (a fireball never breaks it), and blast-proof
+     * glass on the watchtowers (14/12, a choice of Claude).
      */
     static final String[][] LOOT = {
-        {"stone_sword", "chainmail", "wool 16", "fireball 2", "golden_apple", "shears", "speed"},
-        {"iron_sword", "iron_boots", "fireball 3", "golden_apple 2", "ender_pearl", "tnt", "jump", "bridge_egg"},
+        {"stone_sword", "chainmail", "wool 16", "fireball 2", "golden_apple", "end_stone 8", "speed"},
+        {"iron_sword", "iron_boots", "fireball 3", "golden_apple 2", "ender_pearl", "tnt", "jump", "bridge_egg", "glass 4"},
         {"diamond_sword", "diamond_boots", "fireball 5", "ender_pearl 2", "tnt 2", "invisibility", "golden_apple 3"},
     };
     /** How many items a loot chest of each tier holds. */
     static final int[] DRAWS = {3, 4, 5};
     /** The names of the loot chests, by tier. */
-    private static final String[] CHEST_NAMES = {"Island Chest", "Diamond Chest", "Middle Chest"};
+    private static final String[] CHEST_NAMES = {"Island Chest", "Watchtower Chest", "Middle Chest"};
     /** The armour items of the loot, by tier of armour (1 chainmail, 2 iron, 3 diamond). */
     private static final Material[] ARMOUR_ITEMS = {null, Material.CHAINMAIL_BOOTS, Material.IRON_BOOTS,
         Material.DIAMOND_BOOTS};
@@ -112,10 +120,18 @@ final class FireballRoyaleGame extends BedwarsGame {
         return false;
     }
 
-    /** The loot chests of the islands and the diamonds; the zone is measured on the map. */
+    /**
+     * The defenses of the beds of the map become as if placed (a fireball blows the planks away); the
+     * loot chests of the islands and the diamonds; the zone is measured on the map.
+     */
     @Override
     void setUp() {
         World world = instance.world();
+        for (Team team : teams) {
+            if (team.points != null && team.points.bed != null) {
+                Defense.free(instance, team.points.bed.blockIn(world));
+            }
+        }
         world.getWorldBorder().reset();
         BedwarsMap map = instance.map();
         List<MapPoint> points = new ArrayList<>();
@@ -148,10 +164,27 @@ final class FireballRoyaleGame extends BedwarsGame {
         }
     }
 
-    /** The kit of Bed Wars (the sword, the armour, the tools kept), the fireballs and the wool of the start. */
+    /**
+     * The kit of Bed Fight at each life, as the player arranged it in the lobby (else its default:
+     * wooden sword, pickaxe and axe, shears, 64 wool), the tools with Efficiency I; the armour found
+     * or won kept; the fireballs of the start, and the wool of laine-depart if any.
+     */
     @Override
     void giveKit(Player player, Gamer gamer) {
-        bedwarsKit(player, gamer);
+        PlayerInventory inventory = player.getInventory();
+        inventory.clear();
+        wearArmor(player, gamer);
+        ItemStack[] kit = lobbyKit(player, gamer);
+        if (kit != null) {
+            inventory.setContents(kit);
+        } else {
+            for (ItemStack item : BedFightGame.defaultKit()) {
+                inventory.addItem(kitItem(item, gamer));
+            }
+        }
+        ItemStack[] contents = inventory.getContents();
+        BedFightGame.efficient(contents);
+        inventory.setContents(contents);
         if (royale.fireballsStart > 0) {
             give(player, gamer, fireballs(gamer, royale.fireballsStart), Category.UTILITY);
         }
@@ -335,7 +368,8 @@ final class FireballRoyaleGame extends BedwarsGame {
         }
         if (announce) {
             broadcast(ChatColor.AQUA + "" + ChatColor.BOLD + "The middle chests are here! " + ChatColor.GRAY
-                    + "The best loot is at the emeralds, and the diamond chests are full again.", Sound.CHEST_OPEN);
+                    + "The best loot is in the forges of the middle, and the watchtower chests are full again.",
+                    Sound.CHEST_OPEN);
         }
     }
 
@@ -610,11 +644,12 @@ final class FireballRoyaleGame extends BedwarsGame {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + " on " + ChatColor.WHITE
                 + instance.map().world() + ChatColor.GREEN + ": you are in the " + gamer.team.color.coloured()
                 + ChatColor.GREEN + " team.");
-        player.sendMessage(ChatColor.YELLOW + "No shop: a fireball and " + royale.woolGiven + " wool come back every "
-                + royale.rechargeSeconds + " seconds (" + royale.fireballsMax + " fireballs and " + royale.woolMax
-                + " wool at most). Loot chests stand on the islands and at the diamonds; "
-                + (royale.middleChests > 0 ? "those of the middle come at " + clock(royale.middleChests) + "."
-                : "the best ones in the middle."));
+        player.sendMessage(ChatColor.YELLOW + "The kit of Bed Fight and no shop: a fireball and " + royale.woolGiven
+                + " wool come back every " + royale.rechargeSeconds + " seconds (" + royale.fireballsMax + " fireballs and "
+                + royale.woolMax + " wool at most). Your bed is in end stone and planks: fireballs blow the planks away, "
+                + "never the end stone. Loot chests stand on the islands and on the watchtowers; "
+                + (royale.middleChests > 0 ? "those of the forges in the middle come at " + clock(royale.middleChests) + "."
+                : "the best ones in the forges of the middle."));
         player.sendMessage(ChatColor.GRAY + "A kill gives " + royale.fireballsPerKill + " fireballs, a bed a better armour. At "
                 + clock(royale.suddenDeath) + " the beds go and the zone closes: out of it you lose health. The last team "
                 + "standing wins. /spawn takes you back to the lobby.");

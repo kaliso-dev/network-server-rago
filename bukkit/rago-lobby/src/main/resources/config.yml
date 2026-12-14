@@ -400,10 +400,11 @@ groupes:
     nom: "&aFireball Royale"
     icone: BLAZE_POWDER
     description:
-      - "Bed Wars with fireballs and no"
-      - "shop: loot chests, then the"
-      - "zone closes. 1v1, 2v2, four or"
-      - "eight players."
+      - "Bed Wars with fireballs and the"
+      - "kit of Bed Fight on Rago Blaze:"
+      - "loot chests, then the zone"
+      - "closes. 1v1, 2v2, four or eight"
+      - "players."
   # Battle Royale (Abel, 12/12): a feather, for the glide down from the sky
   battle-royale:
     nom: "&aBattle Royale"
@@ -2339,13 +2340,15 @@ modes:
       - "Tower Fast, two against two:"
       - "one attacks, one defends."
   # Fireball Royale (Abel, 12/12: « Créer un mod Fireball Fight x Bedwars, une fireball royale comme minemen mais en mieux »):
-  # Bed Wars with fireballs and no shop on the maps of Ranked Bedwars (those of First Rush with eight
-  # players): loot chests, then the sudden death and a closing zone (fireball-royale: in the config.yml of
-  # rago-bedwars). Four and eight players each for themselves. Last in the Duels, as each new mode
+  # Bed Wars with fireballs and no shop on Rago Blaze, its own map made by the plugin, with the kit of Bed
+  # Fight as each player arranged it (14/12, kit-de:): loot chests, then the sudden death and a closing zone
+  # (fireball-royale: in the config.yml of rago-bedwars). Four and eight players each for themselves. Last
+  # in the Duels, as each new mode
   fireball-royale-1v1:
     nom: "&aFireball Royale 1v1"
     categorie: duels
     groupe: fireball-royale
+    kit-de: bed-fight-1v1
     icone: BLAZE_POWDER
     equipes: 2
     joueurs-par-equipe: 1
@@ -2358,6 +2361,7 @@ modes:
     nom: "&aFireball Royale 2v2"
     categorie: duels
     groupe: fireball-royale
+    kit-de: bed-fight-1v1
     icone: BLAZE_POWDER
     equipes: 2
     joueurs-par-equipe: 2
@@ -2369,6 +2373,7 @@ modes:
     nom: "&aFireball Royale 1v1v1v1"
     categorie: duels
     groupe: fireball-royale
+    kit-de: bed-fight-1v1
     icone: BLAZE_POWDER
     equipes: 4
     joueurs-par-equipe: 1
@@ -2380,6 +2385,7 @@ modes:
     nom: "&aFireball Royale 8 Players"
     categorie: duels
     groupe: fireball-royale
+    kit-de: bed-fight-1v1
     icone: BLAZE_POWDER
     equipes: 8
     joueurs-par-equipe: 1
@@ -2387,8 +2393,8 @@ modes:
     classe: false
     description:
       - "Fireball Royale, eight players"
-      - "each for themselves, on a map"
-      - "of First Rush."
+      - "each for themselves: every"
+      - "island of Rago Blaze."
   # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »,
   # then « De 4 a 16 joueurs »): an open game on RagoIsles, a map of its own the plugin makes (battle-royale: in
   # the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the sky, glide down, loot, put their

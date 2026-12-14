@@ -463,7 +463,9 @@ class LobbySettingsTest {
             assertFalse(mode.ranked(), royaleIds[i] + ": no ELO for now");
             assertEquals(royales[i][0], mode.teams(), royaleIds[i]);
             assertEquals(royales[i][1], mode.playersPerTeam(), royaleIds[i]);
-            assertNull(settings.display(royaleIds[i]).kit(), royaleIds[i] + ": the game gives its kit");
+            assertNull(settings.display(royaleIds[i]).kit(), royaleIds[i] + ": no kit of its own");
+            assertEquals("bed-fight-1v1", settings.display(royaleIds[i]).kitFrom(), royaleIds[i] + ": the kit of Bed Fight (14/12)");
+            assertEquals("bed-fight-1v1", settings.kitMode(royaleIds[i]), royaleIds[i] + ": as each player arranged it");
         }
         assertEquals("1v1v1v1", settings.display("fireball-royale-1v1v1v1").format(), "four players each for themselves");
         assertEquals("8 players", settings.display("fireball-royale-8").format(), "eight players each for themselves");

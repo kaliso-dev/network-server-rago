@@ -450,9 +450,10 @@ final class BedwarsSettings {
          */
         TOWER_FAST("tower-fast"),
         /**
-         * Fireball Royale (Abel, 12/12: Fireball Fight x Bed Wars): on a map of Ranked Bedwars or of
-         * First Rush, the beds and no forge, shop or upgrade; fireballs and wool given again, loot
-         * chests at the forges and the generators, then a sudden death with a closing zone
+         * Fireball Royale (Abel, 12/12: Fireball Fight x Bed Wars; 14/12: its own map and the kit of
+         * Bed Fight): on Rago Blaze ({@link RagoBlazeMap}), the beds in a defense of Bed Fight and no
+         * forge, shop or upgrade; fireballs and wool given again, loot chests on the islands, the
+         * watchtowers and in the middle, then a sudden death with a closing zone
          * ({@link FireballRoyaleGame}, fireball-royale:).
          */
         FIREBALL_ROYALE("fireball-royale"),
@@ -1082,7 +1083,7 @@ final class BedwarsSettings {
 
     /** fireball-royale: the settings of Fireball Royale, in seconds, items and blocks. */
     static final class FireballRoyaleRules {
-        static final FireballRoyaleRules DEFAULT = new FireballRoyaleRules(3, 6, 8, 32, 8, 64, 3, 120, 300, 180, 20, 2, 600);
+        static final FireballRoyaleRules DEFAULT = new FireballRoyaleRules(3, 6, 8, 0, 8, 64, 3, 120, 300, 180, 20, 2, 600);
 
         /** The fireballs of each life. */
         final int fireballsStart;
@@ -1090,7 +1091,7 @@ final class BedwarsSettings {
         final int fireballsMax;
         /** A fireball and wool come back every this many seconds. */
         final int rechargeSeconds;
-        /** The wool of each life. */
+        /** The wool of each life on top of the 64 of the kit of Bed Fight (none by default, 14/12). */
         final int woolStart;
         /** The wool given at each recharge. */
         final int woolGiven;
