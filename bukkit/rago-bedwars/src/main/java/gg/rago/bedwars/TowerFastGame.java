@@ -1,8 +1,11 @@
 package gg.rago.bedwars;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.GameMode;
@@ -22,12 +25,14 @@ import org.bukkit.util.Vector;
 /**
  * Tower Fast (Abel, 12/12: « Intégrer un mod Tower Fast comme Seaven Games mais jouable en 1v1 et
  * double »): the TowerFast of Seaven Games, played there in 4v4 only, in 1v1 and 2v2, on its own map
- * made by the plugin ({@link TowerFastMap}). Two bases face to face, each with its pool in its middle
- * (a dry pit where the bed of the team would be), joined to the middle by bridges already built. A
- * player who drops into the pool of the other team scores a point for their team and goes back to
- * their spawn, as they are; one who falls into their own pool goes back to their spawn too, without
- * a point. Nobody places a block in a pool or over it, and nobody builds higher than the build limit
- * of the map, a few blocks over the bases (the anti-tower).
+ * made by the plugin ({@link TowerFastMap}). Two bases face to face, each with its pool (a dry pit
+ * where the bed of the team would be) behind a wall of cobwebs, joined through the middle by a bridge,
+ * two high walkways and ramps between them. A player who drops into the pool of the other team scores
+ * a point for their team and goes back to their spawn, as they are; one who falls into their own pool
+ * goes back to their spawn too, without a point. Nobody places a block in a pool or over it, and nobody
+ * builds higher than the build limit of the map, a few blocks over the bases (the anti-tower). A
+ * cobweb of the walls may be cut (a sword cuts one at once): it grows back
+ * {@value #WEB_REGROW_SECONDS} seconds later, once its place is empty again.
  *
  * <p>No bed: a death is never the last, the player comes back {@value BedFightGame#RESPAWN_SECONDS}
  * seconds later at most with the kit of Tower Fast again (the lobby's kit editor; else
@@ -46,6 +51,11 @@ final class TowerFastGame extends BedFightGame {
     static final int APPLES_PER_KILL = 1;
     /** A golden apple of the middle lies there while one is this close to its point. */
     static final double APPLE_THERE = 1.5;
+    /** A cobweb of the walls grows back this many seconds after it was cut, once nobody and nothing is in its place. */
+    static final int WEB_REGROW_SECONDS = 8;
+    /** Half the width of a player and their height, to know if one stands in the place of a cobweb. */
+    private static final double PLAYER_HALF = 0.3;
+    private static final double PLAYER_HEIGHT = 1.8;
 
     private final BedwarsSettings.TowerFastRules rules;
     /** The points of each team. */
@@ -54,6 +64,8 @@ final class TowerFastGame extends BedFightGame {
     private final int toWin;
     /** The names floating over the pools and the middle. */
     private final List<ArmorStand> labels = new ArrayList<>();
+    /** The cobwebs of the walls cut, by place ({@link Instance#key}), with the second of play they were cut at. */
+    private final Map<Long, Integer> cutWebs = new HashMap<>();
 
     TowerFastGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
@@ -187,6 +199,67 @@ final class TowerFastGame extends BedFightGame {
         return null;
     }
 
+    /**
+     * The cobwebs of the walls in front of the pools may be cut (the rollback puts them back), and
+     * grow back {@value #WEB_REGROW_SECONDS} seconds later ({@link #regrowWebs}); the rest of the map as in any game.
+     */
+    @Override
+    boolean breaksMap(Block block) {
+        if (block.getType() == Material.WEB && TowerFastMap.wallWeb(block.getX(), block.getY(), block.getZ())) {
+            cutWebs.put(Instance.key(block.getX(), block.getY(), block.getZ()), seconds);
+            return true;
+        }
+        return super.breaksMap(block);
+    }
+
+    /**
+     * The cobwebs cut {@value #WEB_REGROW_SECONDS} seconds ago or more grow back, each where its place is
+     * empty and no player stands in it (a brick put there keeps it away until it is broken).
+     */
+    private void regrowWebs() {
+        if (cutWebs.isEmpty()) {
+            return;
+        }
+        World world = instance.world();
+        Iterator<Map.Entry<Long, Integer>> cuts = cutWebs.entrySet().iterator();
+        while (cuts.hasNext()) {
+            Map.Entry<Long, Integer> cut = cuts.next();
+            if (!regrows(cut.getValue(), seconds)) {
+                continue;
+            }
+            long key = cut.getKey();
+            Block block = world.getBlockAt(Instance.xOf(key), Instance.yOf(key), Instance.zOf(key));
+            if (block.getType() != Material.AIR || someoneIn(world, block)) {
+                continue;
+            }
+            block.setType(Material.WEB, false);
+            cuts.remove();
+        }
+    }
+
+    /** True if a cobweb cut at this second of play grows back at this one. */
+    static boolean regrows(int cutAt, int now) {
+        return now - cutAt >= WEB_REGROW_SECONDS;
+    }
+
+    /** True if a player in this world, not watching, stands in this block. */
+    private static boolean someoneIn(World world, Block block) {
+        for (Player player : world.getPlayers()) {
+            Location at = player.getLocation();
+            if (player.getGameMode() != GameMode.SPECTATOR
+                    && inBlock(at.getX(), at.getY(), at.getZ(), block.getX(), block.getY(), block.getZ())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** True if a player whose feet are at (x, y, z) is partly in the block at (bx, by, bz). */
+    static boolean inBlock(double x, double y, double z, int bx, int by, int bz) {
+        return x + PLAYER_HALF > bx && x - PLAYER_HALF < bx + 1 && z + PLAYER_HALF > bz && z - PLAYER_HALF < bz + 1
+                && y + PLAYER_HEIGHT > by && y < by + 1;
+    }
+
     // --- The pools ------------------------------------------------------------------------------
 
     /** Who is down in a pool, four times a second: a point in the other team's, back home from one's own. */
@@ -277,9 +350,13 @@ final class TowerFastGame extends BedFightGame {
         }
     }
 
-    /** A golden apple on the gold of the middle every tower-fast.pomme-milieu-secondes seconds, while none lies there. */
+    /**
+     * The cobwebs cut long enough ago grow back; a golden apple on the gold of the middle every
+     * tower-fast.pomme-milieu-secondes seconds, while none lies there.
+     */
     @Override
     void everySecond() {
+        regrowWebs();
         if (!applesDueAt(rules.midAppleSeconds, seconds)) {
             return;
         }
@@ -324,6 +401,7 @@ final class TowerFastGame extends BedFightGame {
     void cleanUp() {
         super.cleanUp();
         removeLabels();
+        cutWebs.clear();
     }
 
     // --- Points ---------------------------------------------------------------------------------
@@ -384,6 +462,9 @@ final class TowerFastGame extends BedFightGame {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + ": you are in the "
                 + gamer.team.color.coloured() + ChatColor.GREEN + " team. Drop into the " + enemyOf(gamer.team).color.coloured()
                 + ChatColor.GREEN + " pool, the pit in the middle of their base, to score; first to " + toWin + " points.");
+        player.sendMessage(ChatColor.GRAY + "A wall of cobwebs guards each pool: cut through it with your sword (it grows back),"
+                + " take one of its two doors, or drop in behind it from the ramparts. The bridge is quick, the walkways go"
+                + " high, the ramps join them.");
         player.sendMessage(ChatColor.GRAY + "No bed: you come back after a death with your kit (edit it in the lobby). A kill"
                 + " gives you " + rules.bricksPerKill + " bricks and the golden apples of the victim. Nobody builds in or over"
                 + " a pool, and the build limit is low: no tower to the sky. /spawn takes you back to the lobby.");
