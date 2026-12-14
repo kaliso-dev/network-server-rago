@@ -10,7 +10,6 @@ import java.io.FileInputStream;
 import java.io.InputStreamReader;
 import java.io.Reader;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -370,23 +369,18 @@ class BedwarsSettingsTest {
         assertEquals(10, tower.maxMinutes);
         assertEquals(16, tower.bricksPerKill, "16 bricks a kill, as the TowerFast of Seaven");
         assertEquals(30, tower.midAppleSeconds);
-        // Fireball Royale (Abel, 12/12): the maps of Ranked Bedwars, those of First Rush with eight players
-        List<String> rbw = settings.mapsOf("ranked-1v1");
-        assertEquals(20, rbw.size(), "the 20 maps of Ranked Bedwars");
-        List<String> fourIslands = new ArrayList<>(rbw);
-        fourIslands.removeAll(Arrays.asList("Antenna", "Lectus"));
-        for (String royale : Arrays.asList("fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1")) {
+        // Fireball Royale (Abel, 12/12; 14/12: its own map): Rago Blaze, made by the plugin, for the four modes
+        for (String royale : Arrays.asList("fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1",
+                "fireball-royale-8")) {
             assertEquals(BedwarsSettings.Kind.FIREBALL_ROYALE, settings.kind(royale), royale);
-            assertEquals(royale.endsWith("1v1v1v1") ? fourIslands : rbw, settings.mapsOf(royale),
-                    royale + (royale.endsWith("1v1v1v1") ? ": the 18 maps of four islands (Antenna and Lectus have two)" : ""));
+            assertEquals(Arrays.asList(RagoBlazeMap.WORLD), settings.mapsOf(royale), royale + ": Rago Blaze");
             assertFalse(settings.allForges(royale) || settings.allShops(royale), royale + ": no economy");
             assertFalse(settings.neighbours(royale), royale + ": the islands across from each other");
         }
-        assertEquals(BedwarsSettings.Kind.FIREBALL_ROYALE, settings.kind("fireball-royale-8"));
-        assertEquals(settings.mapsOf("first-rush"), settings.mapsOf("fireball-royale-8"), "eight players: the maps of First Rush");
-        assertEquals(10, settings.mapsOf("fireball-royale-8").size());
+        assertTrue(settings.playsMap(RagoBlazeMap.WORLD), "the map is made the first time it is played");
         BedwarsSettings.FireballRoyaleRules royale = settings.fireballRoyale();
         assertEquals(3, royale.fireballsStart, "3 fireballs a life (a choice of Claude)");
+        assertEquals(0, royale.woolStart, "the 64 wool of the kit of Bed Fight, nothing more");
         assertEquals(120, royale.middleChests, "the middle chests at 2:00");
         assertEquals(300, royale.suddenDeath, "the sudden death at 5:00");
         assertEquals(600, royale.duration);

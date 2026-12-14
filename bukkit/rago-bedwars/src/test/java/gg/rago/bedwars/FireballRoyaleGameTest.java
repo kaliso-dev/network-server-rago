@@ -46,6 +46,27 @@ class FireballRoyaleGameTest {
     }
 
     @Test
+    void theLootGivesWhatTheKitOfBedFightHasNot() {
+        Set<String> kit = new HashSet<>();
+        for (String item : BedFightGame.KIT) {
+            kit.add(item.split(" ")[0]);
+        }
+        assertTrue(kit.containsAll(Arrays.asList("WOOD_SWORD", "WOOD_PICKAXE", "WOOD_AXE", "SHEARS", "WOOL")),
+                "each life: the kit of Bed Fight");
+        Set<String> island = new HashSet<>();
+        for (String entry : FireballRoyaleGame.LOOT[0]) {
+            island.add(FireballRoyaleGame.lootId(entry));
+        }
+        assertFalse(island.contains("shears"), "the shears are in the kit");
+        assertTrue(island.contains("end_stone"), "end stone on the islands: a fireball never breaks it");
+        Set<String> tower = new HashSet<>();
+        for (String entry : FireballRoyaleGame.LOOT[1]) {
+            tower.add(FireballRoyaleGame.lootId(entry));
+        }
+        assertTrue(tower.contains("glass"), "blast-proof glass on the watchtowers");
+    }
+
+    @Test
     void eachTierHasItsArmourWornOnceTakenAndABedGivesABetterOne() {
         int[] armours = new int[FireballRoyaleGame.LOOT.length];
         for (int tier = 0; tier < FireballRoyaleGame.LOOT.length; tier++) {
@@ -113,7 +134,7 @@ class FireballRoyaleGameTest {
         assertEquals(3, rules.fireballsStart, "a choice of Claude");
         assertEquals(6, rules.fireballsMax);
         assertEquals(8, rules.rechargeSeconds);
-        assertEquals(32, rules.woolStart);
+        assertEquals(0, rules.woolStart, "the kit of Bed Fight brings its 64 wool (14/12)");
         assertEquals(8, rules.woolGiven);
         assertEquals(64, rules.woolMax);
         assertEquals(3, rules.fireballsPerKill);
