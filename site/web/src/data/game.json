@@ -410,7 +410,7 @@
     {
       "id": "rail-rush",
       "name": "Rail Rush",
-      "description": "Lay rails over the void: your cart of TNT follows them to the enemy depot. Break their rails first. 2v2 or 4v4.",
+      "description": "Lay rails over the void: your cart of TNT rolls to the enemy depot. Each halt it reaches locks your track. 2v2 or 4v4.",
       "modes": [
         "rail-rush-2v2",
         "rail-rush-4v4"
@@ -1324,7 +1324,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Rail Rush, two against two: one lays rails, one breaks.",
+      "description": "Rail Rush, two against two: escort your cart, halt to halt.",
       "plugins": [
         "bedwars"
       ]
@@ -1341,7 +1341,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Rail Rush, four against four: lay, break, defend the depot.",
+      "description": "Rail Rush, four against four: lay, break, hold the halts.",
       "plugins": [
         "bedwars"
       ]

@@ -1594,7 +1594,8 @@ final class BedwarsHost implements MatchHost, Listener {
 
     /**
      * Explosions only break placed blocks, never the blast-proof glass, obsidian or beds; nor end
-     * stone for a fireball, as on Hypixel (TNT breaks it).
+     * stone for a fireball, as on Hypixel (TNT breaks it); nor what the game keeps (the locked track
+     * of Rail Rush).
      */
     @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
     public void onExplode(EntityExplodeEvent event) {
@@ -1608,7 +1609,7 @@ final class BedwarsHost implements MatchHost, Listener {
         for (Iterator<Block> it = event.blockList().iterator(); it.hasNext();) {
             Block block = it.next();
             if (game == null || !game.instance().isPlaced(block) || BLAST_PROOF.contains(block.getType())
-                    || (fireball && block.getType() == Material.ENDER_STONE)) {
+                    || (fireball && block.getType() == Material.ENDER_STONE) || game.cannotBreak(block) != null) {
                 it.remove();
             } else {
                 game.instance().unmark(block);

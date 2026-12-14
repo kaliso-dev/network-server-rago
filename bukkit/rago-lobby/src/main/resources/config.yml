@@ -428,9 +428,9 @@ groupes:
     icone: RAILS
     description:
       - "Lay rails over the void: your"
-      - "cart of TNT follows them to"
-      - "the enemy depot. Break their"
-      - "rails first. 2v2 or 4v4."
+      - "cart of TNT rolls to the enemy"
+      - "depot. Each halt it reaches"
+      - "locks your track. 2v2 or 4v4."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2462,10 +2462,11 @@ modes:
       - "island to island and knock"
       - "each other off. Limited lives:"
       - "first on the Summit wins."
-  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): on RagoRailway, a map of
-  # its own the plugin makes (rail-rush: in the config.yml of rago-bedwars): each team lays rails for its cart of
-  # TNT from its station over the void to the gold depot of the other base, and breaks the other team's rails;
-  # the first cart in the other depot wins. Last in the Duels, as each new mode
+  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: checkpoints): on
+  # RagoRailway, a map of its own the plugin makes (rail-rush: in the config.yml of rago-bedwars): each team lays
+  # rails on its line for its cart of TNT, from its station over four gaps and three halts (its checkpoints: the
+  # track behind locked, the team respawns there) to the gold depot of the other base, and breaks the other
+  # team's rails ahead of their cart; the first cart in the other depot wins. Last in the Duels, as each new mode
   rail-rush-2v2:
     nom: "&aRail Rush 2v2"
     categorie: duels
@@ -2478,7 +2479,7 @@ modes:
     kit: [WOOD_SWORD, WOOD_PICKAXE, SHEARS, "RAILS 32", "WOOL 64"]
     description:
       - "Rail Rush, two against two:"
-      - "one lays rails, one breaks."
+      - "escort your cart, halt to halt."
   rail-rush-4v4:
     nom: "&aRail Rush 4v4"
     categorie: duels
@@ -2490,7 +2491,7 @@ modes:
     kit-de: rail-rush-2v2
     description:
       - "Rail Rush, four against four:"
-      - "lay, break, defend the depot."
+      - "lay, break, hold the halts."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

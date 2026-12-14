@@ -1,13 +1,14 @@
 package gg.rago.bedwars;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.bukkit.Material;
 import org.bukkit.inventory.ItemStack;
 import org.junit.jupiter.api.Test;
 
-/** Rail Rush (Abel, 12/12), without a server: its kit, its refills, the cart ahead when time is up. */
+/** Rail Rush (Abel, 12/12 and 13/12), without a server: its kit, its refills, the locked track, the cart ahead when time is up. */
 class RailRushGameTest {
 
     private static final BedwarsSettings.RailRushRules RULES = BedwarsSettings.RailRushRules.DEFAULT;
@@ -61,10 +62,29 @@ class RailRushGameTest {
     void theRulesLeaveTimeToLayTheWholeTrack() {
         int blocks = RailRushMap.toGo(-1, -RailRushMap.START_X);
         assertTrue(blocks * RULES.ticksPerBlock / 20 < RULES.duration / 2, "the cart rolls the whole way in less than half the time");
-        int toLay = RailRushMap.BASE_FRONT + RailRushMap.DEPOT_X - RailRushMap.DEPOT_HALF;
-        assertEquals(49, toLay, "the rails to lay: from x 21, past the front of its base, to x 27, the gold of the other depot");
+        int toLay = 4 * RailRushMap.GAP + RailRushMap.DEPOT_X - RailRushMap.DEPOT_HALF - RailRushMap.BASE_FRONT + 1;
+        assertEquals(47, toLay, "the rails to lay: the four gaps, and into the other base up to the gold of its depot");
         assertTrue(2 * RULES.railsMax >= toLay, "two players carry enough rails at the start to lay it all");
+        assertTrue(RULES.railsMax >= RailRushMap.GAP && RULES.woolMax >= RailRushMap.GAP,
+                "a player alone carries a gap's rails and wool, and gets them back at each checkpoint");
         assertTrue(RULES.rechargeSeconds > 0 && RULES.railsRecharge > 0 && RULES.woolRecharge > 0, "and the rails come back");
         assertTrue(RULES.duration > 60, "a minute warned before the end");
+    }
+
+    @Test
+    void theRailACartReachedAndTheBlockUnderItAreLockedNothingElse() {
+        RailRushGame.Locks locks = new RailRushGame.Locks();
+        int y = RailRushMap.Y;
+        assertFalse(locks.locked(-40, y, -5), "nothing locked at first");
+        locks.rail(-40, y, -5);
+        assertTrue(locks.locked(-40, y, -5), "the rail");
+        assertTrue(locks.locked(-40, y - 1, -5), "the wool under it: a rail over the void does not fall");
+        assertFalse(locks.locked(-39, y, -5), "the next rail is still to fight for");
+        assertFalse(locks.locked(-40, y, -4), "not beside it");
+        assertFalse(locks.locked(-40, y + 1, -5), "not over it");
+        assertFalse(locks.locked(-40, y - 2, -5), "not further down");
+        locks.rail(-39, y, -5);
+        assertTrue(locks.locked(-39, y, -5) && locks.locked(-40, y, -5), "for good, rail after rail");
+        assertTrue(RailRushGame.LOCKED.length() > 0, "a player who tries is told why");
     }
 }
