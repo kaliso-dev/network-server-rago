@@ -388,17 +388,20 @@ class BedwarsSettingsTest {
         BedwarsSettings.BattleRoyaleRules battle = settings.battleRoyale();
         for (String royal : Arrays.asList("battle-royale-solo", "battle-royale-duo")) {
             assertEquals(BedwarsSettings.Kind.BATTLE_ROYALE, settings.kind(royal), royal);
-            assertEquals(Arrays.asList(BattleRoyaleMap.WORLD), settings.mapsOf(royal), royal + ": the Rago Isles");
+            assertEquals(Arrays.asList(BattleRoyaleMap.WORLD), settings.mapsOf(royal), royal + ": the Rago Atlas");
             assertFalse(settings.allForges(royal) || settings.allShops(royal), royal + ": no economy");
         }
         assertEquals(4, battle.minPlayers, "Abel, 12/12: « De 4 a 16 joueurs »");
         assertEquals(16, battle.maxPlayers);
         assertEquals(30, battle.waitSeconds, "a choice of Claude, to set with Abel");
         assertEquals(25, battle.glideSeconds);
-        assertArrayEquals(new int[] {120, 240, 360}, battle.zoneSteps);
-        assertArrayEquals(new int[] {160, 80, 24}, battle.zoneSizes);
-        assertArrayEquals(new int[] {150, 270, 390}, battle.supplyDrops);
-        assertEquals(600, battle.duration);
+        assertEquals(32, battle.wool);
+        assertEquals(1, battle.pearls, "Abel, 13/12: pearls and Wind Boosts, the main items");
+        assertEquals(2, battle.windBoosts);
+        assertArrayEquals(new int[] {150, 300, 420, 540}, battle.zoneSteps);
+        assertArrayEquals(new int[] {260, 150, 70, 24}, battle.zoneSizes);
+        assertArrayEquals(new int[] {120, 270, 390, 510}, battle.supplyDrops);
+        assertEquals(720, battle.duration);
         // Bed Hunt (Abel, 12/12): its own map made by the plugin, one game kind for the 1v1 and the 2v2
         for (String hunt : Arrays.asList("bed-hunt-1v1", "bed-hunt-2v2")) {
             assertEquals(BedwarsSettings.Kind.BED_HUNT, settings.kind(hunt), hunt);
@@ -617,8 +620,14 @@ class BedwarsSettingsTest {
         assertEquals(3, three.maxPlayers);
         assertEquals(3, three.minPlayers, "never more players to start than it holds");
         YamlConfiguration test = new YamlConfiguration();
-        test.loadFromString("battle-royale:\n  joueurs-min: 2\n");
-        assertEquals(2, BedwarsSettings.battleRoyale(test).minPlayers, "two players, to try it");
+        test.loadFromString("battle-royale:\n  joueurs-min: 2\n  perles-depart: 0\n  vents-depart: 16\n");
+        BedwarsSettings.BattleRoyaleRules tried = BedwarsSettings.battleRoyale(test);
+        assertEquals(2, tried.minPlayers, "two players, to try it");
+        assertEquals(0, tried.pearls, "no pearl at the start");
+        assertEquals(16, tried.windBoosts);
+        YamlConfiguration many = new YamlConfiguration();
+        many.loadFromString("battle-royale:\n  vents-depart: 17\n");
+        assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.battleRoyale(many), "16 Wind Boosts at most");
         for (String wrong : new String[] {"joueurs-max: 17", "joueurs-min: 1", "joueurs-min: 9\n  joueurs-max: 8"}) {
             YamlConfiguration bad = new YamlConfiguration();
             bad.loadFromString("battle-royale:\n  " + wrong + "\n");

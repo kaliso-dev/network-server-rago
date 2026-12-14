@@ -35,24 +35,31 @@ import org.bukkit.util.Vector;
 /**
  * The Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en
  * mod minecraft », then « De 4 a 16 joueurs comme une partie de bedwars, non pas sur une map bedwars,
- * a toi de créé une map »), on the Rago Isles ({@link BattleRoyaleMap}), a map of its own. An open
- * game for battle-royale.joueurs-min to joueurs-max players (4 to 16): the teams (one player in the
- * solo, two in the duo) come while it waits on a platform of glass in the sky over the middle of the
- * map, a colour each; it starts battle-royale.attente-secondes once enough players are in, sooner
- * once full. Then the floor of the platform goes and everyone glides down: forward the way they look,
- * slowly down; sneaking, a dive. A player about to fall into the void, or still in the air after
- * plane-secondes, is put down on the nearest island. Each life starts with a wooden sword, the
- * leather armour of the team, its wool, an Instant Wall and an Instant Ramp (a wall of wool or a ramp
- * of stairs, at once, in front of the player). No shop, no forge: loot chests stand in the buildings
- * and on the islets (tier 1), at the tops and in the depths of the islands (tier 2), on the keep of
- * the Crown and in the two shrines of the sky (tier 3); supply drops (tier 4) fall in the zone at
- * ravitaillements-secondes. An armour found is worn at once and kept, as in Bed Wars. The team's bed
- * goes where a player of it puts it: a player of the team who dies while it stands comes back on its
- * place once, and it is gone; a bed broken gives its breaker loot; at the last step of the zone the
- * beds go. A death without a bed is the end, and the killer takes what the victim found. The zone
- * (the world border, only the game's own damage) closes around one of the middles of the map (the
- * Crown or one of its eight islands) at zone-paliers-secondes, to zone-tailles; out of it a player
- * loses zone-degats health each second, more at each step. The last team standing wins; at
+ * a toi de créé une map »; 13/12, the v3: « la map beaucoup plus grande, avec des régions », no
+ * instant builds, pearls and Wind Boosts as the main items, « une shears, quelques blocs et une
+ * pioche de base », « la possibilité de casser la map », balanced loot that never one-taps), on the
+ * Rago Atlas ({@link BattleRoyaleMap}), a map of its own in nine named regions. An open game for
+ * battle-royale.joueurs-min to joueurs-max players (4 to 16): the teams (one player in the solo, two
+ * in the duo) come while it waits on a platform of glass in the sky over the Citadel, a colour each;
+ * it starts battle-royale.attente-secondes once enough players are in, sooner once full. Then the
+ * floor of the platform goes and everyone glides down: forward the way they look, slowly down;
+ * sneaking, a dive. A player about to fall into the void, or still in the air after plane-secondes,
+ * is put down on the nearest land. Each life starts with a wooden sword, the leather armour of the
+ * team, shears, a wooden pickaxe, laine-depart wool of the team, perles-depart ender pearls and
+ * vents-depart Wind Boosts ({@link WindBoost}). The map breaks ({@link #breaksMap}): its blocks drop
+ * as in survival, so a player mines blocks to build with; the chests, the obsidian, the barriers and
+ * the beds stay. No shop, no forge: loot chests stand in the buildings and on the islets (tier 1), in
+ * the best places of each region (tier 2), on the spire, the temple and the shrines in the sky (tier
+ * 3); supply drops (tier 4) fall in the zone at ravitaillements-secondes. The loot is of blocks, rods,
+ * bridge eggs, pearls and Wind Boosts above all, the swords no better than iron and the armour no
+ * better than diamond: no item kills at a blow. An armour found is worn at once and kept, as in Bed
+ * Wars. The team's bed goes where a player of it puts it: a player of the team who dies while it
+ * stands comes back on its place once, and it is gone; a bed broken gives its breaker loot; at the
+ * last step of the zone the beds go. A death without a bed is the end, and the killer takes what the
+ * victim found. The zone (the world border, only the game's own damage) starts over the whole map,
+ * then closes at zone-paliers-secondes to zone-tailles and moves at each step toward one of the
+ * middles of the map drawn at the start ({@link #stepCentre}), which every player is told; out of it a
+ * player loses zone-degats health each second, more at each step. The last team standing wins; at
  * duree-secondes, the team still in with the most kills, else it is a draw. No ELO. Main thread only.
  */
 final class BattleRoyaleGame extends BedwarsGame {
@@ -61,25 +68,32 @@ final class BattleRoyaleGame extends BedwarsGame {
     static final int MIN_TEAMS = 2;
     /** The seconds before the drop once an admin forced the start (/forcestart). */
     static final int FORCED_WAIT_SECONDS = 5;
+    /** The id in the loot of the Wind Boosts ({@link WindBoost}). */
+    static final String WIND_BOOST = "wind_boost";
+    /** The id in the loot of a fishing rod (its pull is the server's). */
+    static final String ROD = "rod";
     /**
-     * What the loot chests hold, by tier (the chests of the islands, those of their tops and
-     * depths, those of the keep and the shrines, the supply drops): ids of the items of the shop,
-     * each with its amount if more than one, and "wall" and "ramp" (the quick builds); a chest gets
-     * {@link #DRAWS} of them, drawn at
-     * random. The armours (chainmail, iron_boots, diamond_boots) are worn once taken. Choices of
-     * Claude, to set in game with Abel.
+     * What the loot chests hold, by tier (the chests of the buildings and the islets, those of the
+     * best places of each region, those of the spire, the temple and the shrines, the supply drops):
+     * ids of the items of the shop, each with its amount if more than one, and {@value #WIND_BOOST}
+     * (Wind Boosts) and {@value #ROD} (a fishing rod); a chest gets {@link #DRAWS} of them, drawn at
+     * random. The armours (chainmail, iron_boots, diamond_boots) are worn once taken. Abel, 13/12:
+     * balanced, nothing that kills at a blow (no sword better than iron, no TNT), the blocks, the rod,
+     * the eggs, the pearls and the Wind Boosts first (« inspire-toi du blitz d'hypixel, mais focus
+     * block placement, rod et œuf »). The amounts are choices of Claude, to set in game with Abel.
      */
     static final String[][] LOOT = {
-        {"stone_sword", "wool 16", "golden_apple", "chainmail", "shears", "arrow 8", "wall", "ramp", "speed"},
-        {"iron_sword", "iron_boots", "bow", "arrow 12", "ender_pearl", "golden_apple 2", "wall 2", "ramp 2", "tower",
-            "fireball 2"},
-        {"diamond_sword", "diamond_boots", "bow", "arrow 16", "ender_pearl 2", "golden_apple 3", "tnt 2", "invisibility",
-            "fireball 3", "jump"},
-        {"diamond_sword", "diamond_boots", "ender_pearl 3", "golden_apple 5", "invisibility", "fireball 5", "tower 2",
-            "wall 4", "ramp 3", "tnt 3"},
+        {"stone_sword", "chainmail", "wool 24", "plank 16", "bridge_egg", ROD, WIND_BOOST + " 2", "ender_pearl",
+            "golden_apple", "arrow 6"},
+        {"iron_sword", "iron_boots", "bow", "arrow 10", WIND_BOOST + " 3", "ender_pearl 2", "bridge_egg 2",
+            "golden_apple 2", "wool 32", "end_stone 12", ROD, "speed", "fireball"},
+        {"iron_sword", "diamond_boots", "bow", "arrow 16", "ender_pearl 3", WIND_BOOST + " 4", "bridge_egg 3",
+            "golden_apple 3", "jump", "fireball 2", "obsidian 4"},
+        {"iron_sword", "diamond_boots", "ender_pearl 4", WIND_BOOST + " 5", "golden_apple 4", "bridge_egg 4",
+            "invisibility", "fireball 3", "speed", "wool 64"},
     };
     /** How many items a loot chest of each tier holds. */
-    static final int[] DRAWS = {3, 4, 5, 6};
+    static final int[] DRAWS = {4, 5, 6, 7};
     /** The names of the loot chests, by tier. */
     private static final String[] CHEST_NAMES = {"Island Chest", "Treasure Chest", "Royal Chest", "Supply Drop"};
     /** The tier of the loot a bed broken gives its breaker: the emeralds'. */
@@ -108,14 +122,10 @@ final class BattleRoyaleGame extends BedwarsGame {
     static final int LANDING_RADIUS = 6;
     /** The place of the last supply drop is in the sidebar this long. */
     static final int DROP_SHOWN_SECONDS = 45;
-    /** Instant Wall: three wide, three high, this far in front of the player. */
-    static final int WALL_AHEAD = 2;
-    /** Instant Ramp: three wide, this many steps up. */
-    static final int RAMP_STEPS = 5;
+    /** A player is told the name of the region they come into, not twice within this many seconds. */
+    static final int REGION_TOLD_SECONDS = 10;
 
     static final String BED_NAME = ChatColor.GREEN + "Team Bed" + ChatColor.GRAY + " (right click on a block)";
-    static final String WALL_NAME = ChatColor.AQUA + "Instant Wall" + ChatColor.GRAY + " (right click)";
-    static final String RAMP_NAME = ChatColor.AQUA + "Instant Ramp" + ChatColor.GRAY + " (right click)";
     private static final String CHECK = "✔";
     private static final String CROSS = "✘";
 
@@ -147,10 +157,23 @@ final class BattleRoyaleGame extends BedwarsGame {
     private int waitLeft = -1;
     /** True once an admin forced the start (/forcestart): it starts with the players there, alone too. */
     private boolean forced;
-    /** The middle of the zone (x, z) and its side at the start. */
+    /** The middle of the zone (x, z) now, and its side at the start. */
     private double zoneX;
     private double zoneZ;
     private double zoneStart;
+    /** Where the zone goes (x, z): a middle of the map drawn at the start, its last step around it. */
+    private double targetX;
+    private double targetZ;
+    /** The zone moving: from (x, z), by (x, z), from this second, over this many; moveSeconds 0 when still. */
+    private double moveFromX;
+    private double moveFromZ;
+    private double moveByX;
+    private double moveByZ;
+    private int moveFrom;
+    private int moveSeconds;
+    /** The region each player was last told they came into, and when. */
+    private final Map<UUID, BattleRoyaleMap.Region> regionOf = new HashMap<>();
+    private final Map<UUID, Integer> regionToldAt = new HashMap<>();
     /** 0 before the zone closes; then the step it closes to (1 for the first). */
     private int zoneStep;
     /** The last supply drop: where (x, z) and when, or -1. */
@@ -668,21 +691,58 @@ final class BattleRoyaleGame extends BedwarsGame {
             lootChest(point, 3);
         }
         List<MapPoint> middles = points(BattleRoyaleMap.MIDDLES);
-        MapPoint centre = middles.get(ThreadLocalRandom.current().nextInt(middles.size()));
-        zoneX = centre.x();
-        zoneZ = centre.z();
         List<MapPoint> all = new ArrayList<>(middles);
         all.addAll(points(BattleRoyaleMap.CHESTS));
         all.addAll(points(BattleRoyaleMap.LANDINGS));
         all.addAll(map.diamonds());
         all.addAll(map.emeralds());
+        // the zone starts over the whole map, then goes toward a middle drawn now
+        double[] centre = boxCentre(all);
+        zoneX = centre[0];
+        zoneZ = centre[1];
         zoneStart = zoneSide(all, zoneX, zoneZ, ZONE_MARGIN);
+        MapPoint target = middles.isEmpty() ? null : middles.get(ThreadLocalRandom.current().nextInt(middles.size()));
+        targetX = target == null ? zoneX : target.x();
+        targetZ = target == null ? zoneZ : target.z();
+        moveSeconds = 0;
         WorldBorder border = world.getWorldBorder();
         border.setCenter(zoneX, zoneZ);
         border.setDamageAmount(0);
         border.setDamageBuffer(NO_BORDER_DAMAGE);
         border.setWarningDistance(0);
         border.setSize(zoneStart);
+    }
+
+    /** The middle (x, z) of the box around these points; (0, 0) without any. */
+    static double[] boxCentre(List<MapPoint> points) {
+        if (points.isEmpty()) {
+            return new double[] {0, 0};
+        }
+        double minX = Double.MAX_VALUE;
+        double maxX = -Double.MAX_VALUE;
+        double minZ = Double.MAX_VALUE;
+        double maxZ = -Double.MAX_VALUE;
+        for (MapPoint point : points) {
+            minX = Math.min(minX, point.x());
+            maxX = Math.max(maxX, point.x());
+            minZ = Math.min(minZ, point.z());
+            maxZ = Math.max(maxZ, point.z());
+        }
+        return new double[] {(minX + maxX) / 2, (minZ + maxZ) / 2};
+    }
+
+    /**
+     * Where the middle of the zone goes when it closes from this side to the next: as near the target
+     * (tx, tz) as it can while the smaller square stays in the one it closes from (at most half the
+     * difference of the sides on each axis), so nobody inside is left out by the move alone.
+     */
+    static double[] stepCentre(double x, double z, double side, double next, double tx, double tz) {
+        double room = Math.max(0, (side - next) / 2);
+        return new double[] {x + clamp(tx - x, room), z + clamp(tz - z, room)};
+    }
+
+    private static double clamp(double value, double room) {
+        return Math.max(-room, Math.min(room, value));
     }
 
     /** The side of the square around (x, z) that holds all these points, with this margin around them. */
@@ -694,15 +754,25 @@ final class BattleRoyaleGame extends BedwarsGame {
         return 2 * (far + margin);
     }
 
-    /** The wooden sword, the armour of the player, the wool of the start, a wall, a ramp, and the bed while the team has it in hand. */
+    /**
+     * The wooden sword, the armour of the player, shears and a wooden pickaxe (Abel, 13/12: « une
+     * shears, quelques blocs et une pioche de base »), the wool, the ender pearls and the Wind Boosts
+     * of the start, and the bed while the team has it in hand.
+     */
     @Override
     void giveKit(Player player, Gamer gamer) {
+        gamer.shears = true;
+        gamer.pickaxe = Math.max(0, gamer.pickaxe);
         bedwarsKit(player, gamer);
         if (royale.wool > 0) {
             give(player, gamer, new ItemStack(Material.WOOL, royale.wool, gamer.team.color.woolData()), Category.BLOCKS);
         }
-        give(player, gamer, wallItem(1), null);
-        give(player, gamer, rampItem(1), null);
+        if (royale.pearls > 0) {
+            give(player, gamer, new ItemStack(Material.ENDER_PEARL, royale.pearls), Category.UTILITY);
+        }
+        if (royale.windBoosts > 0) {
+            give(player, gamer, WindBoost.item(royale.windBoosts), null);
+        }
         if (bedInHand(gamer.team)) {
             give(player, gamer, bedItem(), null);
         }
@@ -768,9 +838,14 @@ final class BattleRoyaleGame extends BedwarsGame {
         }
     }
 
-    /** What a death takes away rather than gives: the wooden sword of the kit, the bed. */
+    /** What a death takes away rather than gives: the wooden sword, the shears and the wooden pickaxe of the kit, the bed. */
     static boolean keptOnDeath(ItemStack item) {
-        return item.getType() == Material.WOOD_SWORD || isTeamBed(item);
+        return keptOnDeath(item.getType()) || isTeamBed(item);
+    }
+
+    /** The items of the kit that every life starts with again: nobody takes them. */
+    static boolean keptOnDeath(Material type) {
+        return type == Material.WOOD_SWORD || type == Material.SHEARS || type == Material.WOOD_PICKAXE;
     }
 
     /** Into the player's inventory, or at their feet without room. */
@@ -994,70 +1069,9 @@ final class BattleRoyaleGame extends BedwarsGame {
         }
     }
 
-    // --- The quick builds -------------------------------------------------------------------------
+    // --- The map breaks, the Wind Boosts ------------------------------------------------------------
 
-    static ItemStack wallItem(int amount) {
-        return named(new ItemStack(Material.CLAY_BRICK, amount), WALL_NAME, "A wall of wool, 3 by 3,", "at once in front of you.");
-    }
-
-    static ItemStack rampItem(int amount) {
-        return named(new ItemStack(Material.WOOD_STAIRS, amount), RAMP_NAME, "A ramp of stairs, 3 wide,", "at once in front of you.");
-    }
-
-    private static ItemStack named(ItemStack item, String name, String... lore) {
-        ItemMeta meta = item.getItemMeta();
-        meta.setDisplayName(name);
-        List<String> lines = new ArrayList<>();
-        for (String line : lore) {
-            lines.add(ChatColor.GRAY + line);
-        }
-        meta.setLore(lines);
-        item.setItemMeta(meta);
-        return item;
-    }
-
-    /** A right click with a quick build: built at once in front of the player (not when they look at a chest, which opens). */
-    @Override
-    boolean use(Player player, ItemStack item) {
-        boolean wall = named(item, Material.CLAY_BRICK, WALL_NAME);
-        if (!wall && !named(item, Material.WOOD_STAIRS, RAMP_NAME)) {
-            return false;
-        }
-        // a chest within reach opens (the click is on it); further, the build goes on
-        if (opensChest(player, player.getTargetBlock((Set<Material>) null, 4))) {
-            return false;
-        }
-        Gamer gamer = gamers.get(player.getUniqueId());
-        if (gamer == null || phase != Phase.PLAYING || gamer.eliminated || gamer.respawning) {
-            return true;
-        }
-        int[] forward = Utilities.forward(player.getLocation().getYaw());
-        Block feet = player.getLocation().getBlock();
-        int placed = 0;
-        for (int[] piece : wall ? wallPieces() : rampPieces()) {
-            // to the right of someone who looks along (fx, fz): (-fz, fx)
-            Block block = feet.getRelative(piece[0] * -forward[1] + piece[2] * forward[0], piece[1],
-                    piece[0] * forward[0] + piece[2] * forward[1]);
-            if (wall ? utilities.place(player, block, Material.WOOL, (byte) gamer.team.color.woolData())
-                    : utilities.place(player, block, Material.WOOD_STAIRS, stairsData(forward[0], forward[1]))) {
-                placed++;
-            }
-        }
-        if (placed == 0) {
-            player.sendMessage(ChatColor.RED + "No room for it here!");
-            return true;
-        }
-        ItemStack hand = player.getItemInHand();
-        if (hand.getAmount() > 1) {
-            hand.setAmount(hand.getAmount() - 1);
-        } else {
-            player.setItemInHand(null);
-        }
-        player.getWorld().playSound(player.getLocation(), wall ? Sound.DIG_WOOL : Sound.DIG_WOOD, 1f, 1f);
-        return true;
-    }
-
-    /** True if a right click of this player on this block opens a chest (not sneaking): a quick build or the bed waits. */
+    /** True if a right click of this player on this block opens a chest (not sneaking): the bed waits. */
     static boolean opensChest(Player player, Block block) {
         if (block == null || player.isSneaking()) {
             return false;
@@ -1066,37 +1080,49 @@ final class BattleRoyaleGame extends BedwarsGame {
         return type == Material.CHEST || type == Material.TRAPPED_CHEST || type == Material.ENDER_CHEST;
     }
 
-    /** The blocks of an Instant Wall from the player's feet: {right, up, forward}. */
-    static List<int[]> wallPieces() {
-        List<int[]> pieces = new ArrayList<>();
-        for (int up = 0; up < 3; up++) {
-            for (int right = -1; right <= 1; right++) {
-                pieces.add(new int[] {right, up, WALL_AHEAD});
-            }
+    /**
+     * On the map of the Battle Royale, while the game is on, any block of it breaks (Abel, 13/12: « la
+     * possibilité de casser la map ») and drops as in survival, under the build limit, but those
+     * that stay ({@link #staysInMap}); the rollback puts them back. On another map (the demo), as
+     * any game.
+     */
+    @Override
+    boolean breaksMap(Block block) {
+        if (!sky) {
+            return super.breaksMap(block);
         }
-        return pieces;
+        return phase == Phase.PLAYING && block.getY() <= instance.map().buildLimit() && !staysInMap(block.getType());
     }
 
-    /** The blocks of an Instant Ramp from the player's feet: {right, up, forward}, a step up each block forward. */
-    static List<int[]> rampPieces() {
-        List<int[]> pieces = new ArrayList<>();
-        for (int step = 0; step < RAMP_STEPS; step++) {
-            for (int right = -1; right <= 1; right++) {
-                pieces.add(new int[] {right, step, step + 1});
-            }
+    /**
+     * The blocks of the map nobody breaks: the loot chests, the beds, the barriers and the bedrock,
+     * and the obsidian (the lining of the crater of Emberforge: its lava stays in).
+     */
+    static boolean staysInMap(Material type) {
+        switch (type) {
+            case CHEST:
+            case TRAPPED_CHEST:
+            case ENDER_CHEST:
+            case BED_BLOCK:
+            case BARRIER:
+            case BEDROCK:
+            case OBSIDIAN:
+                return true;
+            default:
+                return false;
         }
-        return pieces;
     }
 
-    /** The 1.8 data of stairs climbed going this way: 0 east, 1 west, 2 south, 3 north. */
-    static byte stairsData(int fx, int fz) {
-        if (fx > 0) {
-            return 0;
-        }
-        if (fx < 0) {
-            return 1;
-        }
-        return (byte) (fz > 0 ? 2 : 3);
+    /** On the map of the Battle Royale, blocks go anywhere under the build limit: its chests are no spawns. */
+    @Override
+    boolean protectsSpawns() {
+        return !sky;
+    }
+
+    /** No Wind Boost while gliding down: the glide steers the player until they land. */
+    @Override
+    String cannotWindBoost(Player player, Gamer gamer) {
+        return gliding.containsKey(player.getUniqueId()) ? "Land first!" : null;
     }
 
     // --- The loot chests --------------------------------------------------------------------------
@@ -1144,15 +1170,15 @@ final class BattleRoyaleGame extends BedwarsGame {
         }
     }
 
-    /** The item of an entry of the loot ("wall 2"): a quick build, an armour to wear, white wool, or the item of the shop. */
+    /** The item of an entry of the loot ("wind_boost 2"): Wind Boosts, a rod, an armour to wear, white wool, or the item of the shop. */
     private ItemStack lootItem(String entry) {
         String id = FireballRoyaleGame.lootId(entry);
         int amount = FireballRoyaleGame.lootAmount(entry);
-        if ("wall".equals(id)) {
-            return wallItem(amount);
+        if (WIND_BOOST.equals(id)) {
+            return WindBoost.item(amount);
         }
-        if ("ramp".equals(id)) {
-            return rampItem(amount);
+        if (ROD.equals(id)) {
+            return new ItemStack(Material.FISHING_ROD);
         }
         int armour = FireballRoyaleGame.armourOfLoot(id);
         if (armour > 0) {
@@ -1272,15 +1298,30 @@ final class BattleRoyaleGame extends BedwarsGame {
         }
     }
 
-    /** A step of the zone: the border closes to its side; at the last one, every bed goes. */
+    /**
+     * A step of the zone: the border closes to its side and its middle moves toward the target
+     * ({@link #stepCentre}), both over zone-fermeture-secondes; at the last one, every bed goes.
+     */
     private void closeZone(int step) {
         zoneStep = step + 1;
         WorldBorder border = instance.world().getWorldBorder();
-        border.setSize(Math.min(border.getSize(), royale.zoneSizes[step]), royale.zoneClosing);
+        double side = border.getSize();
+        double next = Math.min(side, royale.zoneSizes[step]);
+        double[] to = stepCentre(zoneX, zoneZ, side, next, targetX, targetZ);
+        moveFromX = zoneX;
+        moveFromZ = zoneZ;
+        moveByX = to[0] - zoneX;
+        moveByZ = to[1] - zoneZ;
+        moveFrom = seconds;
+        moveSeconds = Math.max(1, royale.zoneClosing);
+        border.setSize(next, royale.zoneClosing);
         boolean last = step == royale.zoneSteps.length - 1;
-        broadcast(ChatColor.RED + "" + ChatColor.BOLD + "THE ZONE CLOSES! " + ChatColor.GRAY + "To " + royale.zoneSizes[step]
-                + " blocks in " + royale.zoneClosing + " seconds: out of it, you lose health.", Sound.ENDERDRAGON_GROWL);
-        title(ChatColor.RED + "" + ChatColor.BOLD + "THE ZONE CLOSES", ChatColor.WHITE + "Stay inside!");
+        String toward = toward();
+        broadcast(ChatColor.RED + "" + ChatColor.BOLD + "THE ZONE CLOSES! " + ChatColor.GRAY + "To " + (int) next + " blocks"
+                + (toward == null ? "" : " toward " + ChatColor.WHITE + toward + ChatColor.GRAY) + " in " + royale.zoneClosing
+                + " seconds: out of it, you lose health.", Sound.ENDERDRAGON_GROWL);
+        title(ChatColor.RED + "" + ChatColor.BOLD + "THE ZONE CLOSES",
+                ChatColor.WHITE + (toward == null ? "Stay inside!" : "Toward " + toward));
         if (last) {
             for (Team team : teams) {
                 if (team.bed) {
@@ -1300,9 +1341,19 @@ final class BattleRoyaleGame extends BedwarsGame {
         sidebars();
     }
 
-    /** Each second: the players out of the zone lose health, more at each step (a lethal loss is a death, by the host). */
+    /** The region the zone goes toward, on the map of the Battle Royale; null elsewhere. */
+    private String toward() {
+        return sky ? BattleRoyaleMap.region(targetX, targetZ).title : null;
+    }
+
+    /**
+     * Each second: the middle of the zone moves on; each player who comes into a region is told its
+     * name; the players out of the zone lose health, more at each step (a lethal loss is a death, by
+     * the host).
+     */
     @Override
     void everySecond() {
+        moveZone();
         double side = instance.world().getWorldBorder().getSize();
         int damage = zoneDamage(royale.zoneDamage, zoneStep);
         for (Gamer gamer : gamers.values()) {
@@ -1315,6 +1366,7 @@ final class BattleRoyaleGame extends BedwarsGame {
                 outside.remove(gamer.id);
                 continue;
             }
+            tellRegion(player);
             Location at = player.getLocation();
             if (!outside(at.getX(), at.getZ(), zoneX, zoneZ, side)) {
                 outside.remove(gamer.id);
@@ -1324,6 +1376,46 @@ final class BattleRoyaleGame extends BedwarsGame {
                 player.sendMessage(ChatColor.RED + "You are out of the zone: get back in!");
             }
             player.damage(damage);
+        }
+    }
+
+    /** The middle of the zone this second, while it moves: the border follows. */
+    private void moveZone() {
+        if (moveSeconds <= 0) {
+            return;
+        }
+        int elapsed = seconds - moveFrom;
+        zoneX = moved(moveFromX, moveByX, elapsed, moveSeconds);
+        zoneZ = moved(moveFromZ, moveByZ, elapsed, moveSeconds);
+        instance.world().getWorldBorder().setCenter(zoneX, zoneZ);
+        if (elapsed >= moveSeconds) {
+            moveSeconds = 0;
+        }
+    }
+
+    /** A move from this place by this much over total seconds, after elapsed seconds: at the same pace, never past its end. */
+    static double moved(double from, double by, int elapsed, int total) {
+        if (total <= 0 || elapsed >= total) {
+            return from + by;
+        }
+        return from + by * Math.max(0, elapsed) / total;
+    }
+
+    /** On the map of the Battle Royale, a player who comes into a region (not gliding) sees its name, not twice in a row. */
+    private void tellRegion(Player player) {
+        UUID id = player.getUniqueId();
+        if (!sky || gliding.containsKey(id)) {
+            return;
+        }
+        Location at = player.getLocation();
+        BattleRoyaleMap.Region region = BattleRoyaleMap.region(at.getX(), at.getZ());
+        if (region == regionOf.put(id, region)) {
+            return;
+        }
+        Integer told = regionToldAt.get(id);
+        if (told == null || seconds - told >= REGION_TOLD_SECONDS) {
+            regionToldAt.put(id, seconds);
+            player.sendTitle("", ChatColor.GOLD + region.title);
         }
     }
 
@@ -1382,6 +1474,9 @@ final class BattleRoyaleGame extends BedwarsGame {
         bedsGone.clear();
         outside.clear();
         platform.clear();
+        regionOf.clear();
+        regionToldAt.clear();
+        moveSeconds = 0;
         zoneStep = 0;
         dropAt = -1;
         instance.world().getWorldBorder().reset();
@@ -1441,8 +1536,15 @@ final class BattleRoyaleGame extends BedwarsGame {
             if (dropAt >= 0 && seconds - dropAt < DROP_SHOWN_SECONDS) {
                 lines.add(ChatColor.WHITE + "Drop: " + ChatColor.GOLD + dropX + ", " + dropZ);
             } else {
+                String toward = zoneStep > 0 ? toward() : null;
                 lines.add(ChatColor.WHITE + "Zone: " + (zoneStep > 0 ? ChatColor.RED : ChatColor.GREEN)
-                        + (int) Math.ceil(instance.world().getWorldBorder().getSize()) + " blocks");
+                        + (int) Math.ceil(instance.world().getWorldBorder().getSize())
+                        + (toward == null ? " blocks" : ChatColor.GRAY + " > " + ChatColor.YELLOW + toward));
+            }
+            Player player = Bukkit.getPlayer(viewer.id);
+            if (sky && player != null) {
+                Location at = player.getLocation();
+                lines.add(ChatColor.WHITE + "Region: " + ChatColor.GREEN + BattleRoyaleMap.region(at.getX(), at.getZ()).title);
             }
         }
         return lines;
@@ -1451,13 +1553,17 @@ final class BattleRoyaleGame extends BedwarsGame {
     @Override
     void welcome(Player player, Gamer gamer) {
         player.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + modeName + ChatColor.YELLOW + " on " + ChatColor.WHITE
-                + instance.map().world() + ChatColor.YELLOW + ": you are in the " + gamer.team.color.coloured() + ChatColor.YELLOW
-                + " team.");
-        player.sendMessage(ChatColor.YELLOW + "No shop: loot chests stand in the buildings and on the islets (tier 1), at "
-                + "the tops and in the depths (2), on the keep and the shrines in the sky (3), and supply drops fall in "
-                + "the zone. An armour found is worn at once.");
+                + (sky ? "the Rago Atlas" : instance.map().world()) + ChatColor.YELLOW + ": you are in the "
+                + gamer.team.color.coloured() + ChatColor.YELLOW + " team.");
+        player.sendMessage(ChatColor.YELLOW + "No shop: loot chests stand in the buildings and on the islets (tier 1), in "
+                + "the best places of each region (2), on the spire, the temple and the shrines in the sky (3), and supply "
+                + "drops fall in the zone. An armour found is worn at once.");
+        if (sky) {
+            player.sendMessage(ChatColor.AQUA + "The map breaks: mine it with your pickaxe and shears for blocks. Ender "
+                    + "pearls and Wind Boosts (right click: a gust throws you where you look) take you from region to region.");
+        }
         player.sendMessage(ChatColor.GRAY + "Put your team's bed anywhere: the next of your team to die comes back on it, once. "
                 + "The zone closes from " + clock(royale.zoneSteps.length > 0 ? royale.zoneSteps[0] : royale.duration)
-                + "; at its last step the beds go. The last team standing wins.");
+                + " and moves toward a region; at its last step the beds go. The last team standing wins.");
     }
 }

@@ -75,10 +75,11 @@ modes:
   fireball-royale-2v2: [RagoBlaze]
   fireball-royale-1v1v1v1: [RagoBlaze]
   fireball-royale-8: [RagoBlaze]
-  # Battle Royale (Abel, 12/12: « non pas sur une map bedwars, a toi de créé une map »): RagoIsles, the
-  # map the plugin makes the first time it is played (as TowerFast)
-  battle-royale-solo: [RagoIsles]
-  battle-royale-duo: [RagoIsles]
+  # Battle Royale (Abel, 12/12: « non pas sur une map bedwars, a toi de créé une map »; 13/12: « la map
+  # beaucoup plus grande, avec des régions »): RagoAtlas, the map the plugin makes the first time it is
+  # played (as TowerFast)
+  battle-royale-solo: [RagoAtlas]
+  battle-royale-duo: [RagoAtlas]
   # Bed Hunt (Abel, 12/12: « on doit cache notre lit dans la map »): RagoWilds, the valley of a survival world
   # the plugin makes the first time it is played (as TowerFast)
   bed-hunt-1v1: [RagoWilds]
@@ -246,14 +247,15 @@ modes:
 #              kill gives fireballs, a bed a better armour; then the sudden death: the beds go and
 #              the world border closes on the middle, out of it one loses health (fireball-royale:
 #              below)
-#   battle-royale  Battle Royale (Abel, 12/12: a battle royale in Minecraft): on RagoIsles, a map
-#              of its own the plugin makes, an open game of 4 to 16 players (one in a team in the
-#              solo, two in the duo) who wait on a platform in the sky, then glide down to the
-#              islands; no shop, forge or upgrade: loot chests in the buildings and on the islets,
-#              at the tops and in the depths, on the keep and the shrines in the sky, supply
-#              drops; the team's bed goes where a player of it puts it, for one life more; quick
-#              builds (a wall, a ramp); the zone closes on the Crown or one of the eight islands
-#              (battle-royale: below)
+#   battle-royale  Battle Royale (Abel, 12/12: a battle royale in Minecraft; 13/12: the v3): on
+#              RagoAtlas, a map of its own the plugin makes, in nine named regions, an open game
+#              of 4 to 16 players (one in a team in the solo, two in the duo) who wait on a
+#              platform in the sky, then glide down; shears, a wooden pickaxe, wool, ender pearls
+#              and Wind Boosts to start; the map breaks (its chests and obsidian stay); no shop,
+#              forge or upgrade: loot chests in the buildings and on the islets, in the best places
+#              of each region, on the spire, the temple and the shrines in the sky, supply drops;
+#              the team's bed goes where a player of it puts it, for one life more; the zone moves
+#              toward one of the regions as it closes (battle-royale: below)
 #   bed-hunt  Bed Hunt (Abel, 12/12: a survival map, the team's bed hidden anywhere in it): on
 #              RagoWilds, a valley of a survival world the plugin makes, two teams; no block to
 #              place, no bridge, no shop: the wooden sword, the leather armour, a Tracker; then
@@ -633,17 +635,21 @@ fireball-royale:
   duree-secondes: 600
 
 # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »):
-# then « De 4 a 16 joueurs comme une partie de bedwars, non pas sur une map bedwars, a toi de créé une map ».
-# Its map, RagoIsles, is made by the plugin the first time a mode of modes: above plays it. An open game of
-# joueurs-min (2 to joueurs-max) to joueurs-max players (2 to 16, a colour each in the solo), two teams at
-# least: it starts attente-secondes (5 to 300) once joueurs-min players are in, or attente-pleine-secondes
-# (3 to 60) once it has no room for one more team; a player still gliding after plane-secondes (5 to 60)
-# is put down on the nearest island. Each life starts with laine-depart wool (0 to 64). From the drop: the
-# supply drops fall at ravitaillements-secondes; the zone closes at zone-paliers-secondes, to the sides of
-# zone-tailles (one for each, 4 to 2000 blocks), each in zone-fermeture-secondes (10 to 600); out of it a
-# player loses zone-degats health points a second (1 to 20; 2 is a heart) times the step; at the last step
-# the beds go. At duree-secondes (120 to 3600) the team still in with the most kills wins, else it is a
-# draw. 4 to 16 players: Abel's; the other values are choices of Claude, to set in game with Abel.
+# then « De 4 a 16 joueurs comme une partie de bedwars, non pas sur une map bedwars, a toi de créé une map »;
+# 13/12, the v3: a much bigger map in regions, no instant builds, pearls and Wind Boosts as the main items,
+# shears, some blocks and a basic pickaxe, a map that breaks, balanced loot. Its map, RagoAtlas, is made by
+# the plugin the first time a mode of modes: above plays it. An open game of joueurs-min (2 to joueurs-max)
+# to joueurs-max players (2 to 16, a colour each in the solo), two teams at least: it starts
+# attente-secondes (5 to 300) once joueurs-min players are in, or attente-pleine-secondes (3 to 60) once it
+# has no room for one more team; a player still gliding after plane-secondes (5 to 60) is put down on the
+# nearest land. Each life starts with shears, a wooden pickaxe, laine-depart wool (0 to 64), perles-depart
+# ender pearls and vents-depart Wind Boosts (0 to 16 each). From the drop: the supply drops fall at
+# ravitaillements-secondes; the zone starts over the whole map, closes at zone-paliers-secondes to the sides
+# of zone-tailles (one for each, 4 to 2000 blocks), each in zone-fermeture-secondes (10 to 600), and moves
+# toward a region drawn at the start; out of it a player loses zone-degats health points a second (1 to 20;
+# 2 is a heart) times the step; at the last step the beds go. At duree-secondes (120 to 3600) the team still
+# in with the most kills wins, else it is a draw. 4 to 16 players: Abel's; the other values are choices of
+# Claude, to set in game with Abel.
 battle-royale:
   joueurs-min: 4
   joueurs-max: 16
@@ -651,12 +657,14 @@ battle-royale:
   attente-pleine-secondes: 10
   plane-secondes: 25
   laine-depart: 32
-  ravitaillements-secondes: [150, 270, 390]
-  zone-paliers-secondes: [120, 240, 360]
-  zone-tailles: [160, 80, 24]
+  perles-depart: 1
+  vents-depart: 2
+  ravitaillements-secondes: [120, 270, 390, 510]
+  zone-paliers-secondes: [150, 300, 420, 540]
+  zone-tailles: [260, 150, 70, 24]
   zone-fermeture-secondes: 60
   zone-degats: 1
-  duree-secondes: 600
+  duree-secondes: 720
 
 # Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer
 # l'adversaire et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout

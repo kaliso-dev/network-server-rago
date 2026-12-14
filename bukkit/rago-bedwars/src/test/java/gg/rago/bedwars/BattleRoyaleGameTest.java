@@ -12,30 +12,41 @@ import java.util.Collections;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import org.bukkit.Material;
 import org.bukkit.util.Vector;
 import org.junit.jupiter.api.Test;
 
-/** The Battle Royale (Abel, 12/12), without a server: its loot, its glide, its platform, its quick builds, its zone, its sidebar. */
+/** The Battle Royale (Abel, 12/12; v3 13/12), without a server: its loot, its glide, its platform, its map that breaks, its zone, its sidebar. */
 class BattleRoyaleGameTest {
 
     private static final BedwarsSettings.BattleRoyaleRules RULES = BedwarsSettings.BattleRoyaleRules.DEFAULT;
 
     @Test
-    void theLootIsMadeOfTheItemsOfTheShopAndTheQuickBuilds() {
+    void theLootIsMadeOfTheItemsOfTheShopWindBoostsAndRodsAndNeverKillsAtABlow() {
         ShopCatalog catalog = ShopCatalog.standard();
-        assertEquals(4, BattleRoyaleGame.LOOT.length, "the forges, the diamonds, the emeralds, the supply drops");
+        assertEquals(4, BattleRoyaleGame.LOOT.length, "the buildings and islets, the best places, the sky, the supply drops");
         assertEquals(4, BattleRoyaleGame.DRAWS.length);
         int[] armours = new int[BattleRoyaleGame.LOOT.length];
         for (int tier = 0; tier < BattleRoyaleGame.LOOT.length; tier++) {
             Set<String> ids = new HashSet<>();
+            boolean windBoosts = false;
+            boolean blocks = false;
             for (String entry : BattleRoyaleGame.LOOT[tier]) {
                 String id = FireballRoyaleGame.lootId(entry);
-                boolean ours = "wall".equals(id) || "ramp".equals(id) || FireballRoyaleGame.armourOfLoot(id) > 0;
-                assertTrue(ours || catalog.byId(id) != null, entry + ": a quick build, an armour or an item of the shop");
+                boolean ours = BattleRoyaleGame.WIND_BOOST.equals(id) || BattleRoyaleGame.ROD.equals(id)
+                        || FireballRoyaleGame.armourOfLoot(id) > 0;
+                assertTrue(ours || catalog.byId(id) != null, entry + ": Wind Boosts, a rod, an armour or an item of the shop");
                 assertTrue(ids.add(id), entry + ": once in its tier");
                 assertTrue(FireballRoyaleGame.lootAmount(entry) >= 1, entry);
                 armours[tier] = Math.max(armours[tier], FireballRoyaleGame.armourOfLoot(id));
+                windBoosts |= BattleRoyaleGame.WIND_BOOST.equals(id);
+                blocks |= Arrays.asList("wool", "plank", "end_stone", "obsidian").contains(id);
+                // Abel, 13/12: « des stuffs équilibrés et qui vont pas one tap les joueurs »; the instant builds are gone
+                assertFalse(Arrays.asList("diamond_sword", "tnt", "tower", "wall", "ramp").contains(id), entry + ": not in the v3");
             }
+            assertTrue(windBoosts && ids.contains("ender_pearl") && ids.contains("bridge_egg") && ids.contains("golden_apple"),
+                    "tier " + (tier + 1) + ": Wind Boosts, pearls, eggs in every tier");
+            assertTrue(blocks, "tier " + (tier + 1) + ": blocks in every tier");
             assertTrue(BattleRoyaleGame.DRAWS[tier] <= BattleRoyaleGame.LOOT[tier].length,
                     "a chest of tier " + (tier + 1) + " never holds the same item twice");
             assertTrue(BattleRoyaleGame.DRAWS[tier] <= 27, "a chest holds them all");
@@ -44,8 +55,28 @@ class BattleRoyaleGameTest {
             }
         }
         assertEquals(Arrays.asList(1, 2, 3, 3), Arrays.asList(armours[0], armours[1], armours[2], armours[3]),
-                "chainmail at the forges, iron at the diamonds, diamond at the emeralds and in the supply drops");
+                "chainmail in the buildings, iron in the best places, diamond in the sky and in the supply drops");
+        assertTrue(Arrays.asList(BattleRoyaleGame.LOOT[0]).contains(BattleRoyaleGame.ROD), "a rod from the first chests");
         assertTrue(BattleRoyaleGame.BED_LOOT_TIER >= 1 && BattleRoyaleGame.BED_LOOT_TIER <= BattleRoyaleGame.LOOT.length);
+    }
+
+    @Test
+    void theKitStaysWithItsOwnerAndTheMapBreaksButItsChestsAndItsObsidian() {
+        // the kit comes back with each life: nobody takes it
+        assertTrue(BattleRoyaleGame.keptOnDeath(Material.WOOD_SWORD));
+        assertTrue(BattleRoyaleGame.keptOnDeath(Material.SHEARS));
+        assertTrue(BattleRoyaleGame.keptOnDeath(Material.WOOD_PICKAXE));
+        assertFalse(BattleRoyaleGame.keptOnDeath(Material.IRON_SWORD), "what was found goes to the killer");
+        assertFalse(BattleRoyaleGame.keptOnDeath(Material.ENDER_PEARL));
+        assertFalse(BattleRoyaleGame.keptOnDeath(WindBoost.MATERIAL));
+        for (Material kept : new Material[] {Material.CHEST, Material.TRAPPED_CHEST, Material.ENDER_CHEST, Material.BED_BLOCK,
+            Material.BARRIER, Material.BEDROCK, Material.OBSIDIAN}) {
+            assertTrue(BattleRoyaleGame.staysInMap(kept), kept + " stays");
+        }
+        for (Material broken : new Material[] {Material.GRASS, Material.DIRT, Material.STONE, Material.SAND, Material.LOG,
+            Material.LEAVES, Material.WOOD, Material.SNOW_BLOCK, Material.PACKED_ICE, Material.NETHERRACK, Material.EMERALD_BLOCK}) {
+            assertFalse(BattleRoyaleGame.staysInMap(broken), broken + " breaks");
+        }
     }
 
     @Test
@@ -108,33 +139,6 @@ class BattleRoyaleGameTest {
     }
 
     @Test
-    void theQuickBuildsGoInFrontOfThePlayer() {
-        List<int[]> wall = BattleRoyaleGame.wallPieces();
-        assertEquals(9, wall.size(), "a wall of 3 by 3");
-        Set<String> seen = new HashSet<>();
-        for (int[] piece : wall) {
-            assertEquals(BattleRoyaleGame.WALL_AHEAD, piece[2], "all at the same distance in front");
-            assertTrue(piece[0] >= -1 && piece[0] <= 1 && piece[1] >= 0 && piece[1] <= 2);
-            assertTrue(seen.add(piece[0] + "," + piece[1]), "each block once");
-        }
-        List<int[]> ramp = BattleRoyaleGame.rampPieces();
-        assertEquals(3 * BattleRoyaleGame.RAMP_STEPS, ramp.size(), "three wide");
-        for (int[] piece : ramp) {
-            assertEquals(piece[2] - 1, piece[1], "a step up for each block forward, from the feet");
-            assertTrue(piece[0] >= -1 && piece[0] <= 1);
-        }
-        // the stairs climb the way the player looks
-        assertEquals(0, BattleRoyaleGame.stairsData(1, 0), "east");
-        assertEquals(1, BattleRoyaleGame.stairsData(-1, 0), "west");
-        assertEquals(2, BattleRoyaleGame.stairsData(0, 1), "south");
-        assertEquals(3, BattleRoyaleGame.stairsData(0, -1), "north");
-        int[] south = Utilities.forward(0f);
-        assertEquals(2, BattleRoyaleGame.stairsData(south[0], south[1]), "looking south (yaw 0)");
-        int[] west = Utilities.forward(90f);
-        assertEquals(1, BattleRoyaleGame.stairsData(west[0], west[1]), "looking west (yaw 90)");
-    }
-
-    @Test
     void theZoneHoldsEveryPointThenHurtsMoreAtEachStep() {
         List<MapPoint> points = Arrays.asList(new MapPoint(-95.5, 74, -178.5, 0f, 0f), new MapPoint(164.5, 66, -82.5, 0f, 0f),
                 new MapPoint(-127.5, 93, 144.5, 0f, 0f), new MapPoint(112.5, 71, 183.5, 0f, 0f));
@@ -155,23 +159,70 @@ class BattleRoyaleGameTest {
         assertEquals(4, BattleRoyaleGame.zoneDamage(2, 2));
         assertTrue(RULES.zoneSteps[RULES.zoneSteps.length - 1] + RULES.zoneClosing < RULES.duration,
                 "the zone closed before the end");
+        double[] centre = BattleRoyaleGame.boxCentre(points);
+        assertEquals((-127.5 + 164.5) / 2, centre[0], 1e-9, "the middle of the box around the points");
+        assertEquals((-178.5 + 183.5) / 2, centre[1], 1e-9);
+        assertEquals(0, BattleRoyaleGame.boxCentre(Collections.<MapPoint>emptyList())[0], 1e-9);
         for (int i = 1; i < RULES.zoneSizes.length; i++) {
             assertTrue(RULES.zoneSizes[i] < RULES.zoneSizes[i - 1], "smaller at each step");
         }
     }
 
     @Test
+    void theZoneMovesTowardItsTargetWithoutLeavingAnyoneOutByTheMoveAlone() {
+        // the target in reach: the zone goes right over it
+        double[] near = BattleRoyaleGame.stepCentre(0, 0, 300, 200, 30, -20);
+        assertEquals(30, near[0], 1e-9);
+        assertEquals(-20, near[1], 1e-9);
+        // too far for one step: as far as the smaller square stays in the larger one
+        double[] far = BattleRoyaleGame.stepCentre(0, 0, 300, 200, 140, -90);
+        assertEquals(50, far[0], 1e-9, "half the difference of the sides at most");
+        assertEquals(-50, far[1], 1e-9);
+        assertEquals(10, BattleRoyaleGame.stepCentre(10, 0, 24, 24, 100, 0)[0], 1e-9, "the same side: no move");
+        // from the start over the whole map, step by step, the last square holds the target
+        double x = 0;
+        double z = 0;
+        double side = 372;
+        double tx = -144.5;
+        double tz = 139.5;
+        for (int size : RULES.zoneSizes) {
+            double[] next = BattleRoyaleGame.stepCentre(x, z, side, size, tx, tz);
+            // every corner of the new square was in the old one
+            assertTrue(Math.abs(next[0] - x) + size / 2.0 <= side / 2.0 + 1e-9);
+            assertTrue(Math.abs(next[1] - z) + size / 2.0 <= side / 2.0 + 1e-9);
+            // and so is each square on the way, the middle and the side going at the same pace
+            for (int second = 0; second <= RULES.zoneClosing; second += 5) {
+                double cx = BattleRoyaleGame.moved(x, next[0] - x, second, RULES.zoneClosing);
+                double cz = BattleRoyaleGame.moved(z, next[1] - z, second, RULES.zoneClosing);
+                double s = side + (size - side) * second / RULES.zoneClosing;
+                assertTrue(Math.abs(cx - x) + s / 2 <= side / 2 + 1e-9, "on the way, at " + second + " s");
+                assertTrue(Math.abs(cz - z) + s / 2 <= side / 2 + 1e-9);
+            }
+            x = next[0];
+            z = next[1];
+            side = size;
+        }
+        assertFalse(BattleRoyaleGame.outside(tx, tz, x, z, side), "the last zone holds its target");
+        assertEquals(15, BattleRoyaleGame.moved(10, 10, 30, 60), 1e-9, "half way at half the time");
+        assertEquals(20, BattleRoyaleGame.moved(10, 10, 90, 60), 1e-9, "never past its end");
+        assertEquals(10, BattleRoyaleGame.moved(10, 10, -5, 60), 1e-9, "not before it starts");
+        assertEquals(20, BattleRoyaleGame.moved(10, 10, 0, 0), 1e-9, "no time: at once");
+    }
+
+    @Test
     void theSidebarShowsTheNextStep() {
-        assertTrue(BattleRoyaleGame.next(RULES, 0).contains("Zone closes in"), "first the zone");
+        assertTrue(BattleRoyaleGame.next(RULES, 0).contains("Supply drop in"), "first a supply drop (2:00)");
         assertTrue(BattleRoyaleGame.next(RULES, 0).endsWith("2:00"));
-        assertTrue(BattleRoyaleGame.next(RULES, 130).contains("Supply drop in"), "then the first supply drop");
+        assertTrue(BattleRoyaleGame.next(RULES, 130).contains("Zone closes in"), "then the zone (2:30)");
         assertTrue(BattleRoyaleGame.next(RULES, 130).endsWith("0:20"));
-        assertTrue(BattleRoyaleGame.next(RULES, 150).contains("Zone closes in"));
-        assertTrue(BattleRoyaleGame.next(RULES, 365).contains("Supply drop in"), "the zone closed: the last drop");
-        assertTrue(BattleRoyaleGame.next(RULES, 365).endsWith("0:25"));
-        assertTrue(BattleRoyaleGame.next(RULES, 400).contains("Ends in"), "then the end");
-        assertTrue(BattleRoyaleGame.next(RULES, 400).endsWith("3:20"));
-        assertTrue(BattleRoyaleGame.next(RULES, 700).endsWith("0:00"), "never under 0");
+        assertTrue(BattleRoyaleGame.next(RULES, 150).contains("Supply drop in"));
+        assertTrue(BattleRoyaleGame.next(RULES, 500).contains("Supply drop in"), "the last drop before the last step");
+        assertTrue(BattleRoyaleGame.next(RULES, 500).endsWith("0:10"));
+        assertTrue(BattleRoyaleGame.next(RULES, 520).contains("Zone closes in"), "the last step");
+        assertTrue(BattleRoyaleGame.next(RULES, 520).endsWith("0:20"));
+        assertTrue(BattleRoyaleGame.next(RULES, 600).contains("Ends in"), "then the end");
+        assertTrue(BattleRoyaleGame.next(RULES, 600).endsWith("2:00"));
+        assertTrue(BattleRoyaleGame.next(RULES, 800).endsWith("0:00"), "never under 0");
         assertEquals(240, BattleRoyaleGame.firstAfter(new int[] {120, 240}, 120), "after, not at");
         assertEquals(-1, BattleRoyaleGame.firstAfter(new int[] {120, 240}, 240));
         assertEquals(-1, BattleRoyaleGame.firstAfter(new int[0], 0));

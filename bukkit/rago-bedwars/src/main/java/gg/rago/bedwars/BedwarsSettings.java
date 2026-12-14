@@ -535,9 +535,9 @@ final class BedwarsSettings {
         /** The same without the diamond and emerald generators: the forges of the bases only. */
         BEDWARS_2012_CLASSIC("bedwars-2012-classique"),
         /**
-         * The Battle Royale (Abel, 12/12): on its own map, the Rago Isles ({@link BattleRoyaleMap}),
+         * The Battle Royale (Abel, 12/12): on its own map, the Rago Atlas ({@link BattleRoyaleMap}),
          * an open game of 4 to 16 players that waits on a platform in the sky, a gliding drop, loot
-         * chests and supply drops, a bed to put anywhere for one more life, quick builds, a closing
+         * chests and supply drops, a bed to put anywhere for one more life, a map that breaks, a closing
          * zone ({@link BattleRoyaleGame}, battle-royale:).
          */
         BATTLE_ROYALE("battle-royale"),
@@ -1154,8 +1154,8 @@ final class BedwarsSettings {
     static final class BattleRoyaleRules {
         /** The most players a game holds: a colour each in the solo. */
         static final int MOST_PLAYERS = TeamColor.values().length;
-        static final BattleRoyaleRules DEFAULT = new BattleRoyaleRules(4, 16, 30, 10, 25, 32,
-                new int[] {150, 270, 390}, new int[] {120, 240, 360}, new int[] {160, 80, 24}, 60, 1, 600);
+        static final BattleRoyaleRules DEFAULT = new BattleRoyaleRules(4, 16, 30, 10, 25, 32, 1, 2,
+                new int[] {120, 270, 390, 510}, new int[] {150, 300, 420, 540}, new int[] {260, 150, 70, 24}, 60, 1, 720);
 
         /** The game starts once this many players are in (joueurs-min), of two teams at least... */
         final int minPlayers;
@@ -1169,6 +1169,10 @@ final class BedwarsSettings {
         final int glideSeconds;
         /** The wool of the start (laine-depart). */
         final int wool;
+        /** The ender pearls of the start (perles-depart). */
+        final int pearls;
+        /** The Wind Boosts of the start (vents-depart). */
+        final int windBoosts;
         /** When the supply drops fall (ravitaillements-secondes), from the drop. */
         final int[] supplyDrops;
         /** When the zone closes a step more (zone-paliers-secondes), from the drop. */
@@ -1183,13 +1187,16 @@ final class BedwarsSettings {
         final int duration;
 
         BattleRoyaleRules(int minPlayers, int maxPlayers, int waitSeconds, int fullWaitSeconds, int glideSeconds, int wool,
-                int[] supplyDrops, int[] zoneSteps, int[] zoneSizes, int zoneClosing, int zoneDamage, int duration) {
+                int pearls, int windBoosts, int[] supplyDrops, int[] zoneSteps, int[] zoneSizes, int zoneClosing, int zoneDamage,
+                int duration) {
             this.minPlayers = minPlayers;
             this.maxPlayers = maxPlayers;
             this.waitSeconds = waitSeconds;
             this.fullWaitSeconds = fullWaitSeconds;
             this.glideSeconds = glideSeconds;
             this.wool = wool;
+            this.pearls = pearls;
+            this.windBoosts = windBoosts;
             this.supplyDrops = supplyDrops.clone();
             this.zoneSteps = zoneSteps.clone();
             this.zoneSizes = zoneSizes.clone();
@@ -1218,6 +1225,8 @@ final class BedwarsSettings {
                 bounded(config, at + ".attente-pleine-secondes", base.fullWaitSeconds, 3, 60),
                 bounded(config, at + ".plane-secondes", base.glideSeconds, 5, 60),
                 bounded(config, at + ".laine-depart", base.wool, 0, 64),
+                bounded(config, at + ".perles-depart", base.pearls, 0, 16),
+                bounded(config, at + ".vents-depart", base.windBoosts, 0, 16),
                 ascending(config, at + ".ravitaillements-secondes", base.supplyDrops, 0, duration),
                 steps, sizes,
                 bounded(config, at + ".zone-fermeture-secondes", base.zoneClosing, 10, 600),

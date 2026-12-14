@@ -8,72 +8,182 @@ import java.util.Set;
 import org.bukkit.Material;
 
 /**
- * The map of the Battle Royale (Abel, 12/12: « De 4 a 16 joueurs comme une partie de bedwars, non
- * pas sur une map bedwars, a toi de créé une map »): the Rago Isles, an original map made by the
- * plugin the first time a mode plays it (as the map of Tower Fast), for 4 to 16 players. Islands
- * over the void, their tops all at {@link #FLOOR}:
+ * The map of the Battle Royale (Abel, 12/12: « a toi de créé une map »; 13/12: « la map beaucoup plus
+ * grande, avec des régions etc. »): the Rago Atlas, an original map made by the plugin the first time a
+ * mode plays it, for 4 to 16 players. Nine regions over the void, each its own ground, relief, buildings
+ * and loot, their ground at {@link #FLOOR}:
  *
  * <ul>
- *   <li>in the middle, <b>the Crown</b>: a ruined castle, its walls, its four towers and its keep,
- *       the best chest of the map on the roof of the keep, right under the platform of the wait;</li>
- *   <li>around it, eight islands of their own, each a place to land: the Frost Spires (east, ice
- *       crystals and a grotto), the Village (four houses around a well), the Mine (south, a shaft down
- *       to a chamber), the Sun Temple (a pyramid of sandstone), the Ruins (west), the Sky Docks (an
- *       airship at its pier), the Lighthouse (north) and the Farm (a barn and a windmill);</li>
- *   <li>sixteen islets between them, as stepping stones: a bridge from the Crown to four of them,
- *       the rest to bridge; over two islets of the ring, a shrine in the sky with a chest of the best
- *       loot, to tower up to.</li>
+ *   <li><b>the Citadel</b>, in the middle: its walls, four towers and a spire with the best chest at its
+ *       top, right under the platform of the wait; a bridge from each gate to the islet in front of it;</li>
+ *   <li>around it ({@link #RING} out on the axes, {@link #DIAGONAL} on each axis on the diagonals):
+ *       <b>Frostpeak</b> (north: a snowy mountain, an ice cave under its peak, a frozen lake),
+ *       <b>Emberforge</b> (a volcano and its crater of lava, a forge, spikes of obsidian),
+ *       <b>Willowmere</b> (east: ponds, willows, huts on stilts, a mill on a hill), <b>the Amber
+ *       Dunes</b> (a pyramid, an oasis, ruins), <b>Old Harbor</b> (south: a quay, warehouses, a
+ *       lighthouse, a ship at anchor), <b>Thornwood</b> (a forest, a giant tree with a tree house and
+ *       rope bridges), <b>Quarry Hollow</b> (west: an open pit in steps, a crane, a mine) and
+ *       <b>Skyreach Gardens</b> (a garden, and islets floating up to a temple);</li>
+ *   <li>islets between them as stepping stones; over two of the outer ones, a shrine in the sky that a
+ *       Wind Boost straight up reaches.</li>
  * </ul>
  *
- * <p>The game puts the loot chests: {@link #CHESTS} (tier 1) in the buildings and on islets, the
- * diamonds of the map (tier 2) at the tops and in the depths, its emeralds (tier 3) on the keep and
- * the two shrines. The zone closes on one of the {@link #MIDDLES} (the Crown and the eight islands),
- * where the supply drops fall; a glider about to miss the islands is put down on the nearest of the
- * {@link #LANDINGS}. The platform of the wait hangs {@value #SKY_ABOVE} blocks over the build limit,
- * over the Crown, sixteen spawns around its middle (a colour each). Made with a fixed seed: the same
- * map each time. The design is a starting value, to confirm with Abel.
+ * <p>The game puts the loot chests: {@link #CHESTS} (tier 1) in the buildings and on the islets, the
+ * diamonds of the map (tier 2) in the best places of each region, its emeralds (tier 3) on the spire,
+ * the temple and the two shrines. The zone closes toward one of the {@link #MIDDLES} (one a region,
+ * open to the sky), where the supply drops fall; a glider about to miss the land is put down on the
+ * nearest of the {@link #LANDINGS}. The platform of the wait hangs {@value #SKY_ABOVE} blocks over the
+ * build limit, over the Citadel, sixteen spawns around its middle (a colour each). Made with a fixed
+ * seed: the same map each time. The design is a starting value, to confirm with Abel.
  */
 final class BattleRoyaleMap {
 
-    static final String WORLD = "RagoIsles";
+    static final String WORLD = "RagoAtlas";
     /** The points of the map kept besides those of Bed Wars (apparitions: in its bedwars.yml). */
     static final String CHESTS = "Chests";
     static final String MIDDLES = "Middles";
     static final String LANDINGS = "Landings";
-    /** The top of the islands: players stand one block over it. */
+    /** The ground of the regions: players stand one block over it. */
     static final int FLOOR = 64;
     static final int Y = FLOOR + 1;
+    /** The eight regions around the Citadel: their middles this far out on the axes, this far on each axis on the diagonals. */
+    static final int RING = 140;
+    static final int DIAGONAL = 100;
     /**
-     * The eight islands around the Crown: their middles this far from the middle of the map (those on
-     * the diagonals at {@link #DIAGONAL} on each axis). Four blocks of void at least between an island
-     * and an islet: to bridge, or to tower.
+     * The islets: on the axes at INNER (a bridge from the Citadel) and at OUTPOST, on the diagonals at
+     * STEP and STEP_FAR on each axis, and between the regions at OUTER from the middle.
      */
-    static final int RING = 62;
-    static final int DIAGONAL = 44;
-    /** The islets between the Crown and the eight islands, and those between the eight islands. */
-    static final int INNER = 37;
-    static final int OUTER = 66;
-    /** The shrines in the sky: their floor this high over the islets under them. */
+    static final int INNER = 62;
+    static final int OUTPOST = 90;
+    static final int STEP = 40;
+    static final int STEP_FAR = 66;
+    static final int OUTER = 150;
+    /** The shrines in the sky: their floor this high over the islets under them (a Wind Boost straight up rises about 15). */
     static final int SHRINE_ABOVE = 14;
+    /** The top of the spire of the Citadel, its chest one higher. */
+    static final int SPIRE_TOP = FLOOR + 38;
     /** No block over this height (the anti-tower)... */
-    static final int BUILD_LIMIT = FLOOR + 40;
+    static final int BUILD_LIMIT = FLOOR + 48;
     /** ...and the void kills under this one. */
     static final int VOID_Y = FLOOR - 40;
     /** The floor of the platform of the wait, this high over the build limit... */
-    static final int SKY_ABOVE = 30;
+    static final int SKY_ABOVE = 48;
     static final int SKY = BUILD_LIMIT + SKY_ABOVE;
     /** ...its spawns on a ring of this radius around its middle. */
     static final int SKY_RING = 5;
     static final int SPECTATORS_ABOVE = 12;
-    /** The seed of the map (the day of Abel's word): the same map each time it is made. */
+    /** The seed of the Design of any map (kept: Bed Hunt's map is made with it too)... */
     private static final long SEED = 1212L;
+    /** ...and that of the Atlas (the day of Abel's word for it): the same map each time it is made. */
+    private static final long ATLAS_SEED = 1312L;
+    /** How fast the body of an island thins toward its edge: the higher, the more pointed under it. */
+    private static final double TAPER = 1.4;
     /** The flowers of the grass (poppy, azure bluet, red tulip, white tulip, oxeye daisy). */
     private static final int[] FLOWERS = {0, 3, 4, 6, 8};
+    /** The four ways along the axes, and the four diagonals. */
+    private static final int[][] AXES = {{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+    private static final int[][] DIAGONALS = {{1, 1}, {-1, 1}, {-1, -1}, {1, -1}};
+
+    // Frostpeak: its peak from the middle of the region, how high and how wide
+    private static final int PEAK_X = -8;
+    private static final int PEAK_Z = -4;
+    private static final int PEAK = 24;
+    private static final double PEAK_RADIUS = 20;
+    // Emberforge: its volcano
+    private static final int VOLCANO_X = 6;
+    private static final int VOLCANO_Z = -6;
+    private static final int VOLCANO = 22;
+    private static final double VOLCANO_RADIUS = 17;
+    private static final double CRATER = 4;
+    private static final int CRATER_DEPTH = 3;
+    // Thornwood: its giant tree and the floor of the tree house
+    private static final int GIANT_X = -2;
+    private static final int GIANT_Z = -4;
+    private static final int TREE_HOUSE = FLOOR + 14;
+    // Quarry Hollow: its pit (four steps of three down) and the hill of its mine
+    private static final int PIT_X = 4;
+    private static final int PIT_Z = -4;
+    private static final double PIT_RADIUS = 13;
+    private static final int PIT_STEPS = 4;
+    private static final int PIT_STEP = 3;
+    private static final int MINE_X = -16;
+    private static final int MINE_Z = 8;
+    // Willowmere: the hill of its mill
+    private static final int MILL_X = 16;
+    private static final int MILL_Z = -12;
 
     /** The ground of an island: its top and what is under it. */
     enum Ground {
-        GRASS, SAND, SNOW, STONE
+        GRASS, SAND, SNOW, STONE, EMBER
     }
+
+    /** The regions of the map, by the middle of their land: the sidebar names where a player is. */
+    enum Region {
+        CITADEL("The Citadel", 0, 0),
+        FROSTPEAK("Frostpeak", 0, -RING),
+        EMBERFORGE("Emberforge", DIAGONAL, -DIAGONAL),
+        WILLOWMERE("Willowmere", RING, 0),
+        AMBER_DUNES("Amber Dunes", DIAGONAL, DIAGONAL),
+        OLD_HARBOR("Old Harbor", 0, RING),
+        THORNWOOD("Thornwood", -DIAGONAL, DIAGONAL),
+        QUARRY_HOLLOW("Quarry Hollow", -RING, 0),
+        SKYREACH_GARDENS("Skyreach Gardens", -DIAGONAL, -DIAGONAL);
+
+        final String title;
+        final int x;
+        final int z;
+
+        Region(String title, int x, int z) {
+            this.title = title;
+            this.x = x;
+            this.z = z;
+        }
+    }
+
+    /** The height of a region's land over its ground at (dx, dz) from its middle, t its part of the way to the edge (0 to 1). */
+    interface Relief {
+        double height(int dx, int dz, double t);
+    }
+
+    private static final Relief FLAT = (dx, dz, t) -> 0;
+
+    /** Something put on the ground of a region at (x, z), the top block there at ground. */
+    private interface Planter {
+        void plant(int x, int ground, int z);
+    }
+
+    /** The look of a house: its walls, corners, roof, floor and windows. */
+    private static final class Style {
+        final Material wall;
+        final int wallData;
+        final Material corner;
+        final int cornerData;
+        final Material roof;
+        final int roofData;
+        final Material floor;
+        final int floorData;
+        final Material window;
+
+        Style(Material wall, int wallData, Material corner, int cornerData, Material roof, int roofData, Material floor,
+                int floorData, Material window) {
+            this.wall = wall;
+            this.wallData = wallData;
+            this.corner = corner;
+            this.cornerData = cornerData;
+            this.roof = roof;
+            this.roofData = roofData;
+            this.floor = floor;
+            this.floorData = floorData;
+            this.window = window;
+        }
+    }
+
+    private static final Style STONE_HOUSE = new Style(Material.COBBLESTONE, 0, Material.LOG, 0, Material.WOOD, 1,
+            Material.WOOD, 0, Material.THIN_GLASS);
+    private static final Style SPRUCE_HOUSE = new Style(Material.WOOD, 1, Material.LOG, 1, Material.WOOD, 5,
+            Material.WOOD, 1, Material.THIN_GLASS);
+    private static final Style FORGE = new Style(Material.NETHER_BRICK, 0, Material.NETHER_BRICK, 0, Material.NETHER_BRICK, 0,
+            Material.NETHER_BRICK, 0, Material.NETHER_FENCE);
 
     private BattleRoyaleMap() {
     }
@@ -83,6 +193,20 @@ final class BattleRoyaleMap {
         return WORLD.equalsIgnoreCase(world);
     }
 
+    /** The region nearest to (x, z): its name on the sidebar. */
+    static Region region(double x, double z) {
+        Region nearest = Region.CITADEL;
+        double best = Double.MAX_VALUE;
+        for (Region region : Region.values()) {
+            double distance = (x - region.x) * (x - region.x) + (z - region.z) * (z - region.z);
+            if (distance < best) {
+                best = distance;
+                nearest = region;
+            }
+        }
+        return nearest;
+    }
+
     /** The blocks of the map. */
     static CtfMaps.Plan plan() {
         return design().plan;
@@ -90,7 +214,7 @@ final class BattleRoyaleMap {
 
     /**
      * The points of the map: sixteen teams (a colour each) waiting on the platform in the sky, their
-     * bed point its middle; the chests, middles and landings of the islands.
+     * bed point its middle; the chests, middles and landings of the regions.
      */
     static void layout(BedwarsMap map) {
         Design design = design();
@@ -101,7 +225,7 @@ final class BattleRoyaleMap {
             double dx = Math.cos(angle);
             double dz = Math.sin(angle);
             BedwarsMap.Team team = map.team(colours[i]);
-            // looking out, at the islands
+            // looking out, at the regions
             float yaw = (float) ((Math.toDegrees(Math.atan2(-dx, dz)) + 360) % 360);
             team.spawn = new MapPoint(Math.floor(0.5 + SKY_RING * dx) + 0.5, SKY + 1, Math.floor(0.5 + SKY_RING * dz) + 0.5,
                     Math.round(yaw), 0f);
@@ -126,22 +250,22 @@ final class BattleRoyaleMap {
     /** The map: its blocks and its points, the same each time. */
     static Design design() {
         Design d = new Design();
-        crown(d);
-        frost(d, RING, 0);
-        village(d, DIAGONAL, DIAGONAL);
-        mine(d, 0, RING);
-        temple(d, -DIAGONAL, DIAGONAL);
-        ruins(d, -RING, 0);
-        docks(d, -DIAGONAL, -DIAGONAL);
-        lighthouse(d, 0, -RING);
-        farm(d, DIAGONAL, -DIAGONAL);
-        innerIslets(d);
-        outerIslets(d);
-        // a bridge from each gate of the Crown to the islet in front of it; the rest is to bridge
-        bridge(d, 0, 0, INNER, 0);
-        bridge(d, 0, 0, 0, INNER);
-        bridge(d, 0, 0, -INNER, 0);
-        bridge(d, 0, 0, 0, -INNER);
+        d.random.setSeed(ATLAS_SEED);
+        citadel(d);
+        frostpeak(d);
+        emberforge(d);
+        willowmere(d);
+        amberDunes(d);
+        oldHarbor(d);
+        thornwood(d);
+        quarryHollow(d);
+        skyreachGardens(d);
+        islets(d);
+        // a bridge from each gate of the Citadel to the islet in front of it; the rest is to bridge
+        for (int[] way : AXES) {
+            bridge(d, 0, 0, way[0] * INNER, way[1] * INNER);
+        }
+        settle(d);
         decorate(d);
         return d;
     }
@@ -156,6 +280,8 @@ final class BattleRoyaleMap {
         final List<MapPoint> landings = new ArrayList<>();
         final Set<Long> reserved = new HashSet<>();
         final Random random = new Random(SEED);
+        /** Circles {x, z, radius} where no tree grows: the places kept free and the buildings. */
+        final List<int[]> open = new ArrayList<>();
 
         void set(int x, int y, int z, Material material, int data) {
             plan.set(x, y, z, material, data);
@@ -191,6 +317,7 @@ final class BattleRoyaleMap {
         void chest(int x, int y, int z, int tier) {
             clear(x, y, z, x, y, z);
             reserved.add(Instance.key(x, y, z));
+            keepClear(x, z, 2);
             MapPoint point = new MapPoint(x + 0.5, y, z + 0.5, 0f, 0f);
             (tier == 1 ? chests : tier == 2 ? diamonds : emeralds).add(point);
         }
@@ -198,6 +325,7 @@ final class BattleRoyaleMap {
         /** A middle of the zone at (x, z), where a supply drop falls: on the ground, open to the sky. */
         void middle(int x, int z) {
             reserved.add(Instance.key(x, Y, z));
+            keepClear(x, z, 4);
             middles.add(new MapPoint(x + 0.5, Y, z + 0.5, 0f, 0f));
         }
 
@@ -205,11 +333,30 @@ final class BattleRoyaleMap {
         void landing(int x, int y, int z) {
             reserved.add(Instance.key(x, y, z));
             reserved.add(Instance.key(x, y + 1, z));
+            keepClear(x, z, 2);
             landings.add(new MapPoint(x + 0.5, y, z + 0.5, 0f, 0f));
+        }
+
+        /** No tree within radius of (x, z). */
+        void keepClear(int x, int z, int radius) {
+            open.add(new int[] {x, z, radius});
+        }
+
+        /** True if a tree may grow at (x, z): this far at least out of each circle kept free. */
+        boolean clearOf(int x, int z, int margin) {
+            for (int[] circle : open) {
+                long dx = x - circle[0];
+                long dz = z - circle[1];
+                long reach = circle[2] + margin;
+                if (dx * dx + dz * dz <= reach * reach) {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 
-    // --- Islands --------------------------------------------------------------------------------------
+    // --- Land ---------------------------------------------------------------------------------------
 
     /**
      * An island around (cx, cz): its top at top, its edge this far from its middle (wavier the rougher
@@ -217,6 +364,14 @@ final class BattleRoyaleMap {
      * hanging under it.
      */
     static void island(Design d, int cx, int cz, int radius, int top, int depth, Ground ground, double rough) {
+        land(d, cx, cz, radius, top, depth, ground, rough, FLAT);
+    }
+
+    /**
+     * The land of a region around (cx, cz): an island of ground at base (as {@link #island}), raised or
+     * dug by its relief (a pit keeps three blocks under its floor at least).
+     */
+    static void land(Design d, int cx, int cz, int radius, int base, int depth, Ground ground, double rough, Relief relief) {
         Random random = d.random;
         double p1 = random.nextDouble() * 2 * Math.PI;
         double p2 = random.nextDouble() * 2 * Math.PI;
@@ -232,18 +387,21 @@ final class BattleRoyaleMap {
                     continue;
                 }
                 double t = distance / edge;
-                int length = 1 + (int) Math.round((depth - 1) * Math.pow(1 - t * t, 0.8)) + random.nextInt(2);
+                int length = 1 + (int) Math.round((depth - 1) * Math.pow(1 - t * t, TAPER)) + random.nextInt(2);
                 if (t < 0.7 && random.nextInt(12) == 0) {
                     length += 2 + random.nextInt(4);
                 }
+                int rise = (int) Math.round(relief.height(dx, dz, t));
+                int top = base + rise;
                 // two blocks at least: sand and gravel never stand on the void
-                column(d, cx + dx, cz + dz, top, Math.max(2, length), ground);
+                int bottom = Math.min(base - Math.max(2, length) + 1, top - (rise < 0 ? 3 : 1));
+                column(d, cx + dx, cz + dz, top, top - bottom + 1, ground, rise);
             }
         }
     }
 
-    /** A column of an island: its top, three blocks under it, then rock with a few ores. */
-    private static void column(Design d, int x, int z, int top, int length, Ground ground) {
+    /** A column of land, from its top down: the top of its ground, three blocks under it, then rock with a few ores. */
+    private static void column(Design d, int x, int z, int top, int length, Ground ground, int rise) {
         Random random = d.random;
         for (int i = 0; i < length; i++) {
             int y = top - i;
@@ -260,14 +418,36 @@ final class BattleRoyaleMap {
                         d.set(x, y, z, roll < 5 ? Material.STONE : roll < 7 ? Material.COBBLESTONE : roll < 9 ? Material.GRAVEL
                                 : Material.STONE, roll == 9 ? 5 : 0);
                         break;
+                    case EMBER:
+                        d.set(x, y, z, random.nextInt(12) == 0 ? Material.COAL_BLOCK : Material.NETHERRACK);
+                        break;
                     default:
                         d.set(x, y, z, Material.GRASS);
                 }
             } else if (i <= 3) {
-                d.set(x, y, z, ground == Ground.SAND ? Material.SANDSTONE : ground == Ground.STONE ? Material.STONE : Material.DIRT);
+                switch (ground) {
+                    case SAND:
+                        d.set(x, y, z, Material.SANDSTONE);
+                        break;
+                    case STONE:
+                        d.set(x, y, z, Material.STONE);
+                        break;
+                    case SNOW:
+                        d.set(x, y, z, rise >= 3 ? Material.STONE : Material.DIRT);
+                        break;
+                    case EMBER:
+                        // the strata of the volcano: black, red and orange clay
+                        d.set(x, y, z, Material.STAINED_CLAY, new int[] {15, 14, 1}[(y / 2) % 3]);
+                        break;
+                    default:
+                        d.set(x, y, z, Material.DIRT);
+                }
             } else {
                 int roll = random.nextInt(200);
-                if (roll < 6) {
+                if (ground == Ground.EMBER) {
+                    d.set(x, y, z, roll < 100 ? Material.NETHERRACK : roll < 160 ? Material.STONE : roll < 185
+                            ? Material.STAINED_CLAY : Material.COAL_ORE, roll >= 160 && roll < 185 ? 15 : 0);
+                } else if (roll < 6) {
                     d.set(x, y, z, Material.COAL_ORE);
                 } else if (roll < 9) {
                     d.set(x, y, z, Material.IRON_ORE);
@@ -284,9 +464,45 @@ final class BattleRoyaleMap {
         }
     }
 
-    /** An islet: a small island, wavy. */
+    /** An islet: a small island at the ground of the regions, wavy. */
     private static void islet(Design d, int x, int z, int radius, Ground ground) {
         island(d, x, z, radius, FLOOR, radius + 3, ground, 0.2);
+    }
+
+    /** A hill of this height around (hx, hz) (from the middle of its region), flat on its top, this wide. */
+    private static double hill(int dx, int dz, int hx, int hz, double radius, double height) {
+        double distance = Math.hypot(dx - hx, dz - hz);
+        return distance >= radius ? 0 : Math.min(height, height * 1.8 * (1 - distance / radius));
+    }
+
+    /** 0 within r of one of these points {x, z, r} (from the middle of the region), 1 from 5 blocks further, smooth between. */
+    private static double flatness(int dx, int dz, int[][] flats) {
+        double flatness = 1;
+        for (int[] flat : flats) {
+            double distance = Math.hypot(dx - flat[0], dz - flat[1]);
+            flatness = Math.min(flatness, Math.max(0, Math.min(1, (distance - flat[2]) / 5)));
+        }
+        return flatness;
+    }
+
+    /** The highest block at (x, z), or {@link #VOID_Y} if none. */
+    static int top(Design d, int x, int z) {
+        for (int y = BUILD_LIMIT; y > VOID_Y; y--) {
+            if (d.plan.at(x, y, z) != null) {
+                return y;
+            }
+        }
+        return VOID_Y;
+    }
+
+    /** A loot chest on the ground at (x, z). */
+    private static void chestOnTop(Design d, int x, int z, int tier) {
+        d.chest(x, top(d, x, z) + 1, z, tier);
+    }
+
+    /** A landing on the ground at (x, z). */
+    private static void landingOnTop(Design d, int x, int z) {
+        d.landing(x, top(d, x, z) + 1, z);
     }
 
     /**
@@ -313,786 +529,1278 @@ final class BattleRoyaleMap {
         }
     }
 
-    // --- The Crown --------------------------------------------------------------------------------
-
-    /** The Crown: the island in the middle, its ruined castle and its keep. */
-    private static void crown(Design d) {
-        island(d, 0, 0, 22, FLOOR, 26, Ground.GRASS, 0.1);
-        // the paths: old stone bricks from the edge of the island through the gates to the keep, three wide
-        for (int i = -26; i <= 26; i++) {
-            for (int w = -1; w <= 1; w++) {
-                d.pave(i, w, Material.SMOOTH_BRICK, oldBrick(d.random));
-                d.pave(w, i, Material.SMOOTH_BRICK, oldBrick(d.random));
+    /**
+     * Plants on the ground of a region: tries this many places within radius of (cx, cz), where the
+     * top block is on (or anything if null) and each circle kept free is margin blocks away at least.
+     */
+    private static void scatter(Design d, int cx, int cz, int radius, int tries, Material on, int margin, Planter planter) {
+        for (int i = 0; i < tries; i++) {
+            int x = cx + d.random.nextInt(2 * radius + 1) - radius;
+            int z = cz + d.random.nextInt(2 * radius + 1) - radius;
+            if ((x - cx) * (x - cx) + (z - cz) * (z - cz) > radius * radius || !d.clearOf(x, z, margin)) {
+                continue;
             }
-        }
-        int wall = 13;
-        // the curtain wall: six high with its battlements, a gate four high in the middle of each side, two breaches
-        for (int a = -wall; a <= wall; a++) {
-            int[][] sides = {{a, -wall}, {wall, a}, {-a, wall}, {-wall, -a}};
-            for (int s = 0; s < sides.length; s++) {
-                int x = sides[s][0];
-                int z = sides[s][1];
-                boolean breach = (s == 0 && a >= 5 && a <= 8) || (s == 2 && a >= 4 && a <= 6);
-                int height = breach ? 2 + Math.abs(a) % 2 : 6;
-                boolean gate = Math.abs(a) <= 1;
-                for (int y = Y; y < Y + height; y++) {
-                    if (!(gate && y < Y + 4)) {
-                        d.set(x, y, z, Material.SMOOTH_BRICK, oldBrick(d.random));
-                    }
-                }
-                if (!breach && (a & 1) == 0) {
-                    d.set(x, Y + height, z, Material.SMOOTH_BRICK, oldBrick(d.random));
-                }
+            int ground = top(d, x, z);
+            CtfMaps.Piece piece = d.plan.at(x, ground, z);
+            if (piece == null || (on != null && piece.material != on)) {
+                continue;
             }
+            planter.plant(x, ground, z);
+            d.keepClear(x, z, 1);
         }
-        // the four towers at its corners: the north-west and south-east ones open on top, the others under a red roof
-        for (int sx = -1; sx <= 1; sx += 2) {
-            for (int sz = -1; sz <= 1; sz += 2) {
-                cornerTower(d, sx * wall, sz * wall, sx, sz, sx == sz);
-            }
-        }
-        keep(d);
-        // the courtyard: two oaks, a chest
-        tree(d, 8, FLOOR, -8, 5, false);
-        tree(d, -8, FLOOR, -8, 5, false);
-        d.chest(-9, Y, 9, 1);
-        d.middle(0, 9);
-        d.landing(0, Y, -9);
-        d.landing(9, Y, 0);
-    }
-
-    /** Stone bricks as an old castle has them: some mossy, some cracked. */
-    private static int oldBrick(Random random) {
-        int roll = random.nextInt(10);
-        return roll < 7 ? 0 : roll < 9 ? 1 : 2;
     }
 
     /**
-     * A round tower at a corner of the castle, ten high, on a footing under the edge of the island.
-     * Open: a door from the courtyard, a ladder up to its top, a chest of tier 2 there between its
-     * battlements. Else a red roof.
+     * A house over (x1..x2, z1..z2): the ground made flat and its floor at FLOOR, its walls from Y up
+     * height blocks, a door two high in the middle of the side door faces (0 east, 1 south, 2 west, 3
+     * north), a window in the middle of each other side, a roof over its walls and a light in it.
      */
-    private static void cornerTower(Design d, int tx, int tz, int sx, int sz, boolean open) {
-        int top = Y + 9;
-        for (int dx = -3; dx <= 3; dx++) {
-            for (int dz = -3; dz <= 3; dz++) {
-                int r2 = dx * dx + dz * dz;
-                if (r2 > 10) {
+    private static void house(Design d, int x1, int z1, int x2, int z2, int height, Style style, int door) {
+        int top = Y + height - 1;
+        for (int x = x1; x <= x2; x++) {
+            for (int z = z1; z <= z2; z++) {
+                d.clear(x, Y, z, x, top + 3, z);
+                d.set(x, FLOOR, z, style.floor, style.floorData);
+                for (int y = FLOOR - 1; y >= FLOOR - 3 && d.plan.at(x, y, z) == null; y--) {
+                    d.set(x, y, z, Material.COBBLESTONE);
+                }
+                boolean wallX = x == x1 || x == x2;
+                boolean wallZ = z == z1 || z == z2;
+                if (!wallX && !wallZ) {
                     continue;
                 }
-                for (int y = FLOOR; y >= FLOOR - 4; y--) {
-                    d.add(tx + dx, y, tz + dz, Material.STONE, 0);
-                }
-                d.set(tx + dx, FLOOR, tz + dz, Material.SMOOTH_BRICK, 0);
                 for (int y = Y; y <= top; y++) {
-                    if (r2 <= 2 && y < top) {
-                        d.clear(tx + dx, y, tz + dz, tx + dx, y, tz + dz);
+                    if (wallX && wallZ) {
+                        d.set(x, y, z, style.corner, style.cornerData);
                     } else {
-                        d.set(tx + dx, y, tz + dz, Material.SMOOTH_BRICK, oldBrick(d.random));
+                        d.set(x, y, z, style.wall, style.wallData);
                     }
-                }
-                if (open && r2 >= 7 && ((dx + dz) & 1) == 0) {
-                    d.set(tx + dx, top + 1, tz + dz, Material.SMOOTH_BRICK, 0);
                 }
             }
         }
-        if (open) {
-            // the door, from the courtyard
-            d.clear(tx - 3 * sx, Y, tz - sz, tx - 2 * sx, Y + 1, tz - sz);
-            for (int y = Y; y <= top; y++) {
-                d.set(tx + sx, y, tz, Material.LADDER, sx > 0 ? 4 : 5);
+        int mx = (x1 + x2) / 2;
+        int mz = (z1 + z2) / 2;
+        int[][] sides = {{x2, mz}, {mx, z2}, {x1, mz}, {mx, z1}};
+        for (int side = 0; side < 4; side++) {
+            int x = sides[side][0];
+            int z = sides[side][1];
+            if (side == door) {
+                d.clear(x, Y, z, x, Y + 1, z);
+            } else {
+                d.set(x, Y + 1, z, style.window, 0);
             }
-            d.chest(tx - sx, top + 1, tz - sz, 2);
-        } else {
-            for (int layer = 0; layer < 4; layer++) {
-                int radius = 3 - layer;
-                for (int dx = -radius; dx <= radius; dx++) {
-                    for (int dz = -radius; dz <= radius; dz++) {
-                        if (dx * dx + dz * dz <= radius * radius + radius) {
-                            d.set(tx + dx, top + 1 + layer, tz + dz, Material.STAINED_CLAY, 14);
+        }
+        for (int x = x1 - 1; x <= x2 + 1; x++) {
+            for (int z = z1 - 1; z <= z2 + 1; z++) {
+                d.set(x, top + 1, z, style.roof, style.roofData);
+                if (x > x1 && x < x2 && z > z1 && z < z2) {
+                    d.set(x, top + 2, z, style.roof, style.roofData);
+                }
+            }
+        }
+        d.set(mx, top + 1, mz, Material.GLOWSTONE);
+        d.keepClear(mx, mz, Math.max(x2 - x1, z2 - z1) / 2 + 2);
+    }
+
+    /** A pond around (x, z): water two deep on clay, a ring of sand; never where the island is too thin. */
+    private static void pond(Design d, int x, int z, int radius, boolean lilies) {
+        int ring = radius + 1;
+        for (int dx = -ring; dx <= ring; dx++) {
+            for (int dz = -ring; dz <= ring; dz++) {
+                int r2 = dx * dx + dz * dz;
+                if (r2 <= radius * radius && d.plan.at(x + dx, FLOOR - 2, z + dz) != null) {
+                    d.set(x + dx, FLOOR, z + dz, Material.STATIONARY_WATER);
+                    d.set(x + dx, FLOOR - 1, z + dz, Material.STATIONARY_WATER);
+                    d.set(x + dx, FLOOR - 2, z + dz, Material.CLAY);
+                    if (lilies && d.random.nextInt(7) == 0) {
+                        d.set(x + dx, Y, z + dz, Material.WATER_LILY);
+                    }
+                } else if (r2 <= ring * ring && d.random.nextInt(3) > 0) {
+                    d.pave(x + dx, z + dz, Material.SAND, 0);
+                }
+            }
+        }
+        d.keepClear(x, z, radius + 1);
+    }
+
+    // --- The Citadel --------------------------------------------------------------------------------
+
+    /** The top of the walls of the Citadel and of its towers. */
+    private static final int WALL_TOP = Y + 4;
+    private static final int TOWER_TOP = Y + 8;
+
+    /** The Citadel: walls with four gates and four towers, its spire, a well and the barracks. */
+    private static void citadel(Design d) {
+        Random random = d.random;
+        land(d, 0, 0, 28, FLOOR, 11, Ground.GRASS, 0.08, FLAT);
+        // the roads, from the spire out through the gates to the edge
+        for (int i = 5; i <= 28; i++) {
+            for (int w = -1; w <= 1; w++) {
+                for (int[] way : AXES) {
+                    d.pave(way[0] * i - way[1] * w, way[1] * i + way[0] * w,
+                            random.nextInt(4) == 0 ? Material.MOSSY_COBBLESTONE : Material.COBBLESTONE, 0);
+                }
+            }
+        }
+        // the walls, two thick, a gate in the middle of each, a breach in each
+        for (int x = -13; x <= 13; x++) {
+            for (int z = -13; z <= 13; z++) {
+                int ring = Math.max(Math.abs(x), Math.abs(z));
+                if (ring < 12) {
+                    continue;
+                }
+                int along = Math.abs(x) >= 12 ? z : x;
+                boolean breach = (Math.abs(along) == 6 || Math.abs(along) == 7) && (along > 0) == (x + z > 0);
+                boolean gate = Math.min(Math.abs(x), Math.abs(z)) <= 1;
+                int height = breach ? WALL_TOP - 2 : WALL_TOP;
+                for (int y = Y; y <= height; y++) {
+                    if (!gate || y > Y + 2) {
+                        d.set(x, y, z, Material.SMOOTH_BRICK, oldBrick(random));
+                    }
+                }
+                if (ring == 13 && !breach && Math.floorMod(along, 2) == 0) {
+                    d.set(x, height + 1, z, Material.SMOOTH_BRICK, 0);
+                }
+            }
+        }
+        // a ladder up each wall, on its inner side
+        for (int y = Y; y <= WALL_TOP; y++) {
+            d.set(11, y, 5, Material.LADDER, 4);
+            d.set(-11, y, -5, Material.LADDER, 5);
+            d.set(-5, y, 11, Material.LADDER, 2);
+            d.set(5, y, -11, Material.LADDER, 3);
+        }
+        // the four towers, a room in each, its door on the courtyard
+        for (int sx = -1; sx <= 1; sx += 2) {
+            for (int sz = -1; sz <= 1; sz += 2) {
+                int tx = 12 * sx;
+                int tz = 12 * sz;
+                for (int y = Y; y <= TOWER_TOP; y++) {
+                    for (int dx = -2; dx <= 2; dx++) {
+                        for (int dz = -2; dz <= 2; dz++) {
+                            d.set(tx + dx, y, tz + dz, Material.SMOOTH_BRICK, oldBrick(random));
                         }
                     }
                 }
+                for (int dx = -2; dx <= 2; dx++) {
+                    for (int dz = -2; dz <= 2; dz++) {
+                        if ((Math.abs(dx) == 2 || Math.abs(dz) == 2) && Math.floorMod(dx + dz, 2) == 0) {
+                            d.set(tx + dx, TOWER_TOP + 1, tz + dz, Material.SMOOTH_BRICK, 0);
+                        }
+                        d.pave(tx + dx, tz + dz, Material.SMOOTH_BRICK, 0);
+                    }
+                }
+                d.clear(tx - 1, Y, tz - 1, tx + 1, Y + 3, tz + 1);
+                d.set(tx, Y + 4, tz, Material.GLOWSTONE);
+                d.clear(tx - 2 * sx, Y, tz - sz, tx - 2 * sx, Y + 1, tz - sz);
+                d.clear(tx - sx, Y, tz - 2 * sz, tx - sx, Y + 1, tz - 2 * sz);
+                if (sx == sz) {
+                    d.chest(tx, Y, tz, 1);
+                }
+                d.keepClear(tx, tz, 4);
             }
         }
+        spire(d);
+        // the barracks (tier 2) and the well
+        house(d, -9, -9, -4, -5, 4, STONE_HOUSE, 0);
+        d.chest(-7, Y, -7, 2);
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx == 0 && dz == 0) {
+                    d.set(6, FLOOR, -7, Material.STATIONARY_WATER);
+                    d.set(6, FLOOR - 1, -7, Material.STATIONARY_WATER);
+                    continue;
+                }
+                d.set(6 + dx, FLOOR, -7 + dz, Material.COBBLESTONE);
+                d.set(6 + dx, Y, -7 + dz, Material.COBBLESTONE);
+                if (dx != 0 && dz != 0) {
+                    d.fill(6 + dx, Y + 1, -7 + dz, 6 + dx, Y + 2, -7 + dz, Material.FENCE, 0);
+                }
+                d.set(6 + dx, Y + 3, -7 + dz, Material.WOOD_STEP, 1);
+            }
+        }
+        d.set(6, Y + 3, -7, Material.WOOD_STEP, 1);
+        d.keepClear(6, -7, 3);
+        d.middle(7, 7);
+        d.landing(-6, Y, 6);
+        d.landing(20, Y, 6);
+        d.landing(-6, Y, 20);
+        for (int[] spot : new int[][] {{17, -16}, {-16, 15}, {-15, -17}, {17, 15}}) {
+            tree(d, spot[0], FLOOR, spot[1], 5, spot[0] < 0);
+        }
+    }
+
+    /** A stone brick of old walls: mostly plain, some mossy, some cracked. */
+    private static int oldBrick(Random random) {
+        int roll = random.nextInt(10);
+        return roll < 6 ? 0 : roll < 8 ? 1 : 2;
     }
 
     /**
-     * The keep: 11 by 11, sixteen high, two floors and a roof with battlements, a door in each side,
-     * windows of iron bars, a ladder up its west wall. A chest of tier 1 on its ground floor, one of
-     * tier 2 on its second floor, the best of the map (tier 3) on its roof.
+     * The spire in the middle of the Citadel: a round tower up to {@link #SPIRE_TOP}, a ladder inside
+     * on its north wall, windows; on its top a floor wider than it, battlements, and the best chest of
+     * the map (tier 3) on an emerald block.
      */
-    private static void keep(Design d) {
-        int k = 5;
-        int roof = Y + 16;
-        for (int y = FLOOR; y <= roof; y++) {
-            for (int x = -k; x <= k; x++) {
-                for (int z = -k; z <= k; z++) {
-                    boolean edge = Math.abs(x) == k || Math.abs(z) == k;
-                    if (y == FLOOR) {
-                        d.set(x, y, z, Material.SMOOTH_BRICK, edge ? 0 : 3);
-                    } else if (edge) {
-                        boolean corner = Math.abs(x) == k && Math.abs(z) == k;
-                        d.set(x, y, z, Material.SMOOTH_BRICK, corner ? 3 : oldBrick(d.random));
-                    } else if (y == Y + 5 || y == Y + 10) {
-                        d.set(x, y, z, Material.WOOD, 1);
-                    } else if (y == roof) {
-                        d.set(x, y, z, Material.SMOOTH_BRICK, 0);
-                    } else {
-                        d.clear(x, y, z, x, y, z);
+    private static void spire(Design d) {
+        Random random = d.random;
+        for (int y = Y; y <= SPIRE_TOP; y++) {
+            for (int x = -4; x <= 4; x++) {
+                for (int z = -4; z <= 4; z++) {
+                    int r2 = x * x + z * z;
+                    if (r2 > 8 && r2 <= 18) {
+                        d.set(x, y, z, Material.SMOOTH_BRICK, (y - Y) % 8 == 7 ? 3 : random.nextInt(12) == 0 ? 2 : 0);
+                    } else if (r2 <= 8 && y == Y) {
+                        d.set(x, FLOOR, z, Material.SMOOTH_BRICK, 0);
                     }
                 }
             }
         }
-        for (int x = -k; x <= k; x++) {
-            for (int z = -k; z <= k; z++) {
-                if ((Math.abs(x) == k || Math.abs(z) == k) && ((x + z) & 1) == 0) {
-                    d.set(x, roof + 1, z, Material.SMOOTH_BRICK, 0);
+        d.clear(0, Y, 3, 0, Y + 1, 4);
+        for (int y = Y + 6; y + 1 < SPIRE_TOP - 1; y += 7) {
+            d.clear(3, y, 0, 4, y + 1, 0);
+            d.clear(-4, y, 0, -3, y + 1, 0);
+            d.clear(0, y, 3, 0, y + 1, 4);
+        }
+        for (int x = -5; x <= 5; x++) {
+            for (int z = -5; z <= 5; z++) {
+                int r2 = x * x + z * z;
+                if (r2 > 30) {
+                    continue;
+                }
+                d.set(x, SPIRE_TOP, z, Material.SMOOTH_BRICK, 0);
+                if (r2 > 20 && Math.floorMod(x + z, 2) == 0) {
+                    d.set(x, SPIRE_TOP + 1, z, Material.SMOOTH_BRICK, 0);
                 }
             }
         }
-        int[][] sides = {{0, -k}, {k, 0}, {0, k}, {-k, 0}};
-        for (int[] side : sides) {
-            d.clear(side[0], Y, side[1], side[0], Y + 1, side[1]);
-            d.set(side[0], Y + 7, side[1], Material.IRON_FENCE);
-            d.set(side[0], Y + 12, side[1], Material.IRON_FENCE);
+        for (int y = Y; y <= SPIRE_TOP; y++) {
+            d.set(0, y, -2, Material.LADDER, 3);
         }
-        for (int y : new int[] {Y + 5, Y + 10}) {
-            d.set(2, y, -2, Material.GLOWSTONE);
-            d.set(-2, y, -2, Material.GLOWSTONE);
-            d.set(2, y, 2, Material.GLOWSTONE);
-        }
-        for (int y = Y; y <= roof; y++) {
-            d.set(-k + 1, y, 2, Material.LADDER, 5);
-        }
-        d.chest(3, Y, -3, 1);
-        d.chest(3, Y + 11, 3, 2);
-        d.chest(0, roof + 1, 0, 3);
-    }
-
-    // --- The eight islands ------------------------------------------------------------------------
-
-    /** The Frost Spires: snow, crystals of ice, a grotto open to the west with a chest of tier 2 at its back. */
-    private static void frost(Design d, int cx, int cz) {
-        island(d, cx, cz, 12, FLOOR, 18, Ground.SNOW, 0.15);
-        int gx = cx + 3;
-        for (int dx = -6; dx <= 6; dx++) {
-            for (int dy = 0; dy <= 6; dy++) {
-                for (int dz = -6; dz <= 6; dz++) {
-                    double r = Math.sqrt(dx * dx + dy * dy * 1.4 + dz * dz);
-                    if (r > 5.5) {
-                        continue;
-                    }
-                    if (r > 4) {
-                        d.set(gx + dx, Y + dy, cz + dz, d.random.nextInt(3) == 0 ? Material.PACKED_ICE : Material.SNOW_BLOCK);
-                    } else {
-                        d.clear(gx + dx, Y + dy, cz + dz, gx + dx, Y + dy, cz + dz);
-                    }
-                }
-            }
-        }
-        d.clear(gx - 6, Y, cz, gx - 4, Y + 1, cz);
-        d.set(gx, Y + 4, cz, Material.SEA_LANTERN);
-        d.chest(gx + 2, Y, cz, 2);
-        spike(d, cx - 4, cz - 7, 11);
-        spike(d, cx + 5, cz + 7, 13);
-        spike(d, cx - 7, cz + 5, 8);
-        spike(d, cx + 7, cz - 5, 9);
-        spruce(d, cx - 1, FLOOR, cz + 9, 6);
-        spruce(d, cx + 1, FLOOR, cz - 9, 5);
-        d.chest(cx - 5, Y, cz - 3, 1);
-        d.middle(cx - 8, cz);
-        d.landing(cx - 6, Y, cz + 2);
-    }
-
-    /** A crystal of ice: a spike this high, wide at its foot, light blue glass at its heart and its tip. */
-    private static void spike(Design d, int x, int z, int height) {
-        for (int i = 0; i < height; i++) {
-            int radius = i < height / 3 ? 2 : i < 2 * height / 3 ? 1 : 0;
-            for (int dx = -radius; dx <= radius; dx++) {
-                for (int dz = -radius; dz <= radius; dz++) {
-                    if (Math.abs(dx) + Math.abs(dz) > radius) {
-                        continue;
-                    }
-                    boolean glass = (dx == 0 && dz == 0 && i > 1) || i >= height - 2;
-                    d.set(x + dx, Y + i, z + dz, glass ? Material.STAINED_GLASS : Material.PACKED_ICE, glass ? 3 : 0);
-                }
-            }
-        }
-    }
-
-    /** The Village: four houses around a well, gravel paths, lamps; a chest of tier 1 in each house. */
-    private static void village(Design d, int cx, int cz) {
-        island(d, cx, cz, 13, FLOOR, 16, Ground.GRASS, 0.1);
-        for (int i = -12; i <= 12; i++) {
-            d.pave(cx + i, cz, Material.GRAVEL, 0);
-            d.pave(cx, cz + i, Material.GRAVEL, 0);
-        }
-        // the well: water three deep in a ring of cobblestone, four posts and a roof of oak slabs
-        d.fill(cx - 1, Y, cz - 1, cx + 1, Y, cz + 1, Material.COBBLESTONE, 0);
-        d.fill(cx, FLOOR - 1, cz, cx, Y, cz, Material.STATIONARY_WATER, 0);
         for (int sx = -1; sx <= 1; sx += 2) {
             for (int sz = -1; sz <= 1; sz += 2) {
-                d.fill(cx + sx, Y + 1, cz + sz, cx + sx, Y + 2, cz + sz, Material.FENCE, 0);
+                d.set(3 * sx, SPIRE_TOP + 1, 3 * sz, Material.SEA_LANTERN);
             }
         }
-        d.fill(cx - 1, Y + 3, cz - 1, cx + 1, Y + 3, cz + 1, Material.WOOD_STEP, 0);
-        house(d, cx - 8, cz - 8, true, Material.WOOD, 0, Material.STAINED_CLAY, 14);
-        house(d, cx + 4, cz - 8, true, Material.WOOD, 2, Material.WOOD, 5);
-        house(d, cx - 8, cz + 4, false, Material.WOOD, 2, Material.WOOD, 5);
-        house(d, cx + 4, cz + 4, false, Material.WOOD, 0, Material.STAINED_CLAY, 14);
-        lamp(d, cx - 3, cz - 3);
-        lamp(d, cx + 3, cz + 3);
-        tree(d, cx + 11, FLOOR, cz - 2, 5, false);
-        tree(d, cx - 2, FLOOR, cz + 11, 6, true);
-        d.middle(cx - 3, cz + 1);
-        d.landing(cx + 3, Y, cz - 2);
+        d.set(0, SPIRE_TOP, 0, Material.EMERALD_BLOCK);
+        d.chest(0, SPIRE_TOP + 1, 0, 3);
+        d.keepClear(0, 0, 6);
     }
 
-    /**
-     * A house of 5 by 5 from (x0, z0): a row of cobblestone, walls of planks between logs, a window
-     * on each side, a pyramid roof, its door to the south (or the north), a chest of tier 1 at its back.
-     */
-    private static void house(Design d, int x0, int z0, boolean doorSouth, Material walls, int wallData, Material roof,
-            int roofData) {
-        for (int y = Y; y <= Y + 3; y++) {
-            for (int x = x0; x <= x0 + 4; x++) {
-                for (int z = z0; z <= z0 + 4; z++) {
-                    boolean edgeX = x == x0 || x == x0 + 4;
-                    boolean edgeZ = z == z0 || z == z0 + 4;
-                    if (!edgeX && !edgeZ) {
-                        d.clear(x, y, z, x, y, z);
-                    } else if (edgeX && edgeZ) {
-                        d.set(x, y, z, Material.LOG, 0);
-                    } else {
-                        d.set(x, y, z, y == Y ? Material.COBBLESTONE : walls, y == Y ? 0 : wallData);
-                    }
-                }
+    // --- Frostpeak ----------------------------------------------------------------------------------
+
+    /** Frostpeak: a snowy mountain, the ice cave under its peak, the frozen lake, a cabin, a camp, spruces. */
+    private static void frostpeak(Design d) {
+        final int cx = 0;
+        final int cz = -RING;
+        land(d, cx, cz, 30, FLOOR, 11, Ground.SNOW, 0.12, (dx, dz, t) -> {
+            double s = Math.hypot(dx - PEAK_X, dz - PEAK_Z) / PEAK_RADIUS;
+            if (s >= 1) {
+                return 0;
             }
-        }
-        d.fill(x0 + 1, FLOOR, z0 + 1, x0 + 3, FLOOR, z0 + 3, Material.WOOD, 0);
-        for (int layer = 0; layer < 4; layer++) {
-            int inset = layer - 1;
-            d.fill(x0 + inset, Y + 4 + layer, z0 + inset, x0 + 4 - inset, Y + 4 + layer, z0 + 4 - inset, roof, roofData);
-        }
-        d.set(x0 + 2, Y + 4, z0 + 2, Material.GLOWSTONE);
-        int door = doorSouth ? z0 + 4 : z0;
-        int back = doorSouth ? z0 + 1 : z0 + 3;
-        d.clear(x0 + 2, Y, door, x0 + 2, Y + 1, door);
-        d.set(x0, Y + 1, z0 + 2, Material.THIN_GLASS);
-        d.set(x0 + 4, Y + 1, z0 + 2, Material.THIN_GLASS);
-        d.set(x0 + 2, Y + 1, doorSouth ? z0 : z0 + 4, Material.THIN_GLASS);
-        d.chest(x0 + 2, Y, back, 1);
-    }
-
-    /** A lamp post: a fence, glowstone on it. */
-    private static void lamp(Design d, int x, int z) {
-        d.fill(x, Y, z, x, Y + 1, z, Material.FENCE, 0);
-        d.set(x, Y + 2, z, Material.GLOWSTONE);
-    }
-
-    /**
-     * The Mine: a rocky hill, a smithy (a chest of tier 1), and a shaft with a ladder down to a
-     * chamber of ores deep in the island, a chest of tier 2 there.
-     */
-    private static void mine(Design d, int cx, int cz) {
-        island(d, cx, cz, 13, FLOOR, 22, Ground.STONE, 0.12);
-        // the hill, to the south
+            return Math.max(0, PEAK * Math.pow(1 - s, 1.2) + 1.5 * Math.sin(dx * 0.6) * Math.cos(dz * 0.5) * (1 - s));
+        });
+        int px = cx + PEAK_X;
+        int pz = cz + PEAK_Z;
+        // the frozen lake: packed ice (never water when broken), the middle of the region on it
+        int lx = cx + 14;
+        int lz = cz + 12;
         for (int dx = -6; dx <= 6; dx++) {
             for (int dz = -6; dz <= 6; dz++) {
-                double r = Math.sqrt(dx * dx + dz * dz) / 6.5;
-                int height = (int) Math.round(5 * (1 - r * r));
-                for (int y = 1; y <= height; y++) {
-                    if (d.plan.at(cx + 2 + dx, FLOOR, cz + 7 + dz) == null) {
-                        break;
-                    }
-                    int roll = d.random.nextInt(10);
-                    Material rock = y == height && roll < 3 ? Material.GRAVEL : roll < 6 ? Material.STONE : Material.COBBLESTONE;
-                    d.set(cx + 2 + dx, FLOOR + y, cz + 7 + dz, rock, rock == Material.STONE && roll == 5 ? 5 : 0);
+                if (dx * dx + dz * dz <= 36 && top(d, lx + dx, lz + dz) == FLOOR) {
+                    d.set(lx + dx, FLOOR, lz + dz, Material.PACKED_ICE);
                 }
             }
         }
-        // the chamber: 9 by 9, four high, its walls of ores, glowstone in its ceiling, beams, rails
-        int floor = FLOOR - 10;
-        Material[] ores = {Material.IRON_ORE, Material.GOLD_ORE, Material.DIAMOND_ORE, Material.REDSTONE_ORE,
-            Material.LAPIS_ORE, Material.COAL_ORE};
-        for (int x = cx - 5; x <= cx + 5; x++) {
-            for (int z = cz - 4; z <= cz + 6; z++) {
-                for (int y = floor; y <= floor + 5; y++) {
-                    boolean inside = x > cx - 5 && x < cx + 5 && z > cz - 4 && z < cz + 6 && y > floor && y < floor + 5;
-                    if (inside) {
-                        d.clear(x, y, z, x, y, z);
-                    } else if (d.random.nextInt(4) == 0) {
-                        d.set(x, y, z, ores[d.random.nextInt(ores.length)]);
-                    } else {
-                        d.set(x, y, z, Material.STONE, d.random.nextInt(3) == 0 ? 5 : 0);
-                    }
-                }
-            }
-        }
-        for (int[] spot : new int[][] {{cx - 2, cz}, {cx + 2, cz + 3}, {cx, cz + 4}}) {
-            d.set(spot[0], floor + 5, spot[1], Material.GLOWSTONE);
-        }
-        for (int z : new int[] {cz - 1, cz + 3}) {
-            d.fill(cx - 4, floor + 1, z, cx - 4, floor + 3, z, Material.FENCE, 0);
-            d.fill(cx + 4, floor + 1, z, cx + 4, floor + 3, z, Material.FENCE, 0);
-            d.fill(cx - 4, floor + 4, z, cx + 4, floor + 4, z, Material.WOOD, 0);
-        }
-        d.fill(cx - 3, floor + 1, cz + 1, cx + 3, floor + 1, cz + 1, Material.RAILS, 1);
-        d.chest(cx + 3, floor + 1, cz + 5, 2);
-        // the shaft: 3 by 3 from the top down to the chamber, its ladder on its north side, a frame of logs over it
-        d.clear(cx - 1, floor + 5, cz - 3, cx + 1, FLOOR, cz - 1);
-        for (int y = floor + 1; y <= FLOOR; y++) {
-            d.set(cx, y, cz - 3, Material.LADDER, 3);
-        }
-        for (int sx = -2; sx <= 2; sx += 4) {
-            for (int sz = -4; sz <= 0; sz += 4) {
-                d.fill(cx + sx, Y, cz + sz, cx + sx, Y + 2, cz + sz, Material.LOG, 0);
-            }
-        }
-        d.fill(cx - 2, Y + 3, cz - 4, cx + 2, Y + 3, cz - 4, Material.LOG, 4);
-        d.fill(cx - 2, Y + 3, cz, cx + 2, Y + 3, cz, Material.LOG, 4);
-        // the smithy: four posts and a roof of slabs over an anvil, a furnace, a table, a cauldron
-        int sx0 = cx + 4;
-        int sz0 = cz - 7;
-        for (int x : new int[] {sx0, sx0 + 4}) {
-            for (int z : new int[] {sz0, sz0 + 4}) {
-                d.fill(x, Y, z, x, Y + 2, z, Material.LOG, 0);
-            }
-        }
-        d.fill(sx0, Y + 3, sz0, sx0 + 4, Y + 3, sz0 + 4, Material.STEP, 3);
-        d.fill(sx0 + 1, FLOOR, sz0 + 1, sx0 + 3, FLOOR, sz0 + 3, Material.COBBLESTONE, 0);
-        d.set(sx0 + 1, Y, sz0 + 1, Material.ANVIL, 0);
-        d.set(sx0 + 3, Y, sz0 + 1, Material.FURNACE, 3);
-        d.set(sx0 + 3, Y, sz0 + 3, Material.WORKBENCH);
-        d.set(sx0 + 1, Y, sz0 + 3, Material.CAULDRON);
-        d.chest(sx0 + 2, Y, sz0 + 1, 1);
-        d.middle(cx - 6, cz - 5);
-        d.landing(cx - 5, Y, cz - 1);
-    }
-
-    /**
-     * The Sun Temple: sand, cacti and palms around a pyramid of sandstone, its stairs on the north
-     * side up to a shrine on its top (a chest of tier 2 on gold), a room in its heart (a chest of tier
-     * 1), its way in from the east.
-     */
-    private static void temple(Design d, int cx, int cz) {
-        island(d, cx, cz, 13, FLOOR, 16, Ground.SAND, 0.12);
-        int px = cx + 1;
-        int pz = cz + 1;
-        for (int tier = 0; tier < 4; tier++) {
-            int half = 5 - tier;
-            int y = Y + tier * 2;
-            d.fill(px - half, y, pz - half, px + half, y, pz + half, Material.SANDSTONE, 2);
-            d.fill(px - half, y + 1, pz - half, px + half, y + 1, pz + half, Material.SANDSTONE, 1);
-            d.fill(px - half + 1, y + 1, pz - half + 1, px + half - 1, y + 1, pz + half - 1, Material.SANDSTONE, 0);
-        }
-        int top = Y + 7;
-        // the stairs, up the north side
-        for (int i = 0; i < 8; i++) {
-            int z = pz - 9 + i;
+        d.middle(lx, lz);
+        d.keepClear(lx, lz, 7);
+        // the ice cave: a tunnel from the south into the mountain, a chamber under the peak, walls of packed ice
+        Set<Long> cave = new HashSet<>();
+        for (int z = pz + 2; z <= pz + 19; z++) {
             for (int x = px - 1; x <= px + 1; x++) {
-                if (i > 0) {
-                    d.fill(x, Y, z, x, Y + i - 1, z, Material.SANDSTONE, 0);
-                }
-                d.set(x, Y + i, z, Material.SANDSTONE_STAIRS, 2);
-                d.clear(x, Y + i + 1, z, x, Y + i + 2, z);
-            }
-        }
-        // the shrine on the top
-        for (int sx = -2; sx <= 2; sx += 4) {
-            for (int sz = -2; sz <= 2; sz += 4) {
-                d.fill(px + sx, top + 1, pz + sz, px + sx, top + 3, pz + sz, Material.SANDSTONE, 1);
-            }
-        }
-        d.fill(px - 2, top + 4, pz - 2, px + 2, top + 4, pz + 2, Material.STEP, 1);
-        d.set(px, top, pz, Material.GOLD_BLOCK);
-        d.chest(px, top + 1, pz, 2);
-        // the room in its heart, its way in from the east
-        d.clear(px - 1, Y, pz - 1, px + 1, Y + 2, pz + 1);
-        d.clear(px + 2, Y, pz, px + 5, Y + 1, pz);
-        d.fill(px - 1, FLOOR, pz - 1, px + 5, FLOOR, pz + 1, Material.SANDSTONE, 2);
-        d.set(px, Y + 3, pz, Material.GLOWSTONE);
-        d.chest(px - 1, Y, pz, 1);
-        cactus(d, cx - 8, cz + 3, 3);
-        cactus(d, cx - 5, cz - 8, 2);
-        cactus(d, cx + 8, cz - 3, 3);
-        palm(d, cx - 7, FLOOR, cz - 4, 6);
-        palm(d, cx + 7, FLOOR, cz + 8, 5);
-        d.middle(cx - 7, cz + 6);
-        d.landing(cx - 7, Y, cz + 2);
-    }
-
-    /** A cactus this high, on the sand. */
-    private static void cactus(Design d, int x, int z, int height) {
-        d.fill(x, Y, z, x, Y + height - 1, z, Material.CACTUS, 0);
-    }
-
-    /**
-     * The Ruins: the broken walls of an old hall, its columns, an arch to the east, cobwebs in two
-     * corners, a dead tree; two chests of tier 1.
-     */
-    private static void ruins(Design d, int cx, int cz) {
-        island(d, cx, cz, 13, FLOOR, 16, Ground.GRASS, 0.15);
-        int x1 = cx - 5;
-        int x2 = cx + 5;
-        int z1 = cz - 4;
-        int z2 = cz + 4;
-        for (int x = x1; x <= x2; x++) {
-            for (int z = z1; z <= z2; z++) {
-                boolean edge = x == x1 || x == x2 || z == z1 || z == z2;
-                if (!edge) {
-                    int roll = d.random.nextInt(10);
-                    d.set(x, FLOOR, z, roll < 4 ? Material.SMOOTH_BRICK : roll < 7 ? Material.MOSSY_COBBLESTONE
-                            : roll < 9 ? Material.GRAVEL : Material.GRASS, roll < 2 ? 1 : roll < 4 ? 2 : 0);
-                    continue;
-                }
-                // the doorways, in the middle of each side; elsewhere from one to four high
-                if ((z == cz && (x == x1 || x == x2)) || (x == cx && (z == z1 || z == z2))) {
-                    continue;
-                }
-                int height = 1 + d.random.nextInt(4);
-                for (int y = Y; y < Y + height; y++) {
-                    boolean moss = d.random.nextInt(3) == 0;
-                    d.set(x, y, z, moss ? Material.MOSSY_COBBLESTONE : Material.SMOOTH_BRICK, moss ? 0 : 1 + d.random.nextInt(2));
+                for (int y = Y; y <= Y + 2; y++) {
+                    cave.add(Instance.key(x, y, z));
                 }
             }
         }
-        int[][] columns = {{cx - 2, cz - 2, 5}, {cx + 2, cz - 2, 2}, {cx - 2, cz + 2, 4}, {cx + 2, cz + 2, 5}};
-        for (int[] column : columns) {
-            d.fill(column[0], Y, column[1], column[0], Y + column[2] - 1, column[1], Material.QUARTZ_BLOCK, 2);
-        }
-        // the arch, east of the hall
-        d.fill(x2 + 3, Y, cz - 2, x2 + 3, Y + 3, cz - 2, Material.SMOOTH_BRICK, 3);
-        d.fill(x2 + 3, Y, cz + 2, x2 + 3, Y + 3, cz + 2, Material.SMOOTH_BRICK, 3);
-        d.fill(x2 + 3, Y + 4, cz - 2, x2 + 3, Y + 4, cz + 2, Material.SMOOTH_BRICK, 1);
-        d.set(x1 + 1, Y, z1 + 1, Material.WEB);
-        d.set(x2 - 1, Y, z2 - 1, Material.WEB);
-        // a dead oak
-        d.fill(cx - 8, Y, cz - 6, cx - 8, Y + 4, cz - 6, Material.LOG, 0);
-        d.set(cx - 9, Y + 3, cz - 6, Material.LOG, 4);
-        d.set(cx - 7, Y + 4, cz - 6, Material.LOG, 4);
-        d.set(cx - 8, Y + 4, cz - 7, Material.LOG, 8);
-        boulder(d, cx + 7, cz + 7);
-        d.chest(cx - 3, Y, cz + 3, 1);
-        d.chest(cx + 3, Y, cz - 3, 1);
-        d.middle(cx, cz);
-        d.landing(cx + 1, Y, cz + 1);
-    }
-
-    /**
-     * The Sky Docks: a pier of oak planks out over the void to the west, an airship moored north of
-     * it (a chest of tier 2 on its deck, a gangway to it), a hut (a chest of tier 1).
-     */
-    private static void docks(Design d, int cx, int cz) {
-        island(d, cx, cz, 12, FLOOR, 16, Ground.GRASS, 0.12);
-        // the airship: its hull of spruce, pointed at both ends, its deck level with the pier
-        int x1 = cx - 28;
-        int x2 = cx - 14;
-        int mid = cx - 21;
-        int hz = cz - 7;
-        // the pier, five wide, a rail on each side but at the gangway, lamps at its end
-        for (int x = cx - 26; x <= cx - 6; x++) {
-            for (int z = cz - 2; z <= cz + 2; z++) {
-                if (d.plan.at(x, FLOOR, z) != null) {
-                    continue;
-                }
-                d.set(x, FLOOR, z, Material.WOOD, 0);
-                boolean gangway = z == cz - 2 && (x == mid || x == mid + 1);
-                if (Math.abs(z - cz) == 2 && !gangway) {
-                    d.set(x, Y, z, Material.FENCE);
-                }
-                if (Math.abs(z - cz) == 2 && (x - cx) % 4 == 0) {
-                    d.fill(x, FLOOR - 4, z, x, FLOOR - 1, z, Material.LOG, 0);
-                }
-            }
-        }
-        lamp(d, cx - 26, cz - 2);
-        lamp(d, cx - 26, cz + 2);
-        for (int x = x1; x <= x2; x++) {
-            int fromEnd = Math.min(x - x1, x2 - x);
-            int half = fromEnd == 0 ? 0 : fromEnd == 1 ? 1 : 2;
-            for (int z = hz - half; z <= hz + half; z++) {
-                d.set(x, FLOOR, z, Material.WOOD, 1);
-                boolean rim = Math.abs(z - hz) == half;
-                if (rim && !(z == hz + half && (x == mid || x == mid + 1))) {
-                    d.set(x, Y, z, Material.WOOD, 1);
-                }
-                if (half >= 1 && Math.abs(z - hz) < half) {
-                    d.set(x, FLOOR - 1, z, Material.WOOD, 1);
-                }
-            }
-        }
-        d.fill(mid, FLOOR, hz + 3, mid + 1, FLOOR, cz - 3, Material.WOOD, 1);
-        d.fill(mid, Y, hz, mid, Y + 9, hz, Material.LOG, 1);
-        // the balloon over it: white wool, a red band, four ropes down to the rim
-        int by = Y + 13;
-        for (int dx = -8; dx <= 8; dx++) {
-            for (int dy = -3; dy <= 3; dy++) {
-                for (int dz = -3; dz <= 3; dz++) {
-                    double e = dx * dx / 64.0 + dy * dy / 9.0 + dz * dz / 9.0;
-                    if (e <= 1) {
-                        d.set(mid + dx, by + dy, hz + dz, Material.WOOL, dy == 0 ? 14 : 0);
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                if (dx * dx + dz * dz <= 20) {
+                    for (int y = Y; y <= Y + 3; y++) {
+                        cave.add(Instance.key(px + dx, y, pz + dz));
                     }
                 }
             }
         }
-        for (int x : new int[] {mid - 4, mid + 4}) {
-            for (int z : new int[] {hz - 2, hz + 2}) {
-                d.fill(x, Y + 1, z, x, by - 2, z, Material.SPRUCE_FENCE, 0);
+        for (long key : cave) {
+            d.plan.blocks.remove(key);
+        }
+        int[][] sides = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
+        for (long key : cave) {
+            for (int[] side : sides) {
+                int x = Instance.xOf(key) + side[0];
+                int y = Instance.yOf(key) + side[1];
+                int z = Instance.zOf(key) + side[2];
+                if (!cave.contains(Instance.key(x, y, z)) && d.plan.at(x, y, z) != null) {
+                    d.set(x, y, z, Material.PACKED_ICE);
+                }
             }
         }
-        d.chest(mid + 4, Y, hz, 2);
-        // the hut
-        house(d, cx + 1, cz - 4, false, Material.WOOD, 1, Material.WOOD, 5);
-        tree(d, cx + 6, FLOOR, cz + 6, 5, false);
-        d.middle(cx + 2, cz + 6);
-        d.landing(cx - 3, Y, cz + 3);
+        for (int[] lamp : new int[][] {{2, 2}, {-2, 2}, {2, -2}, {-2, -2}}) {
+            d.set(px + lamp[0], Y + 4, pz + lamp[1], Material.GLOWSTONE);
+        }
+        for (int z = pz + 7; z <= pz + 12; z += 5) {
+            if (d.plan.at(px, Y + 3, z) != null) {
+                d.set(px, Y + 3, z, Material.GLOWSTONE);
+            }
+        }
+        d.chest(px, Y, pz - 3, 2);
+        d.keepClear(px, pz + 17, 3);
+        // the summit: a chest (tier 2) and a flag
+        int summit = top(d, px, pz);
+        d.chest(px, summit + 1, pz, 2);
+        int pole = top(d, px + 1, pz);
+        d.fill(px + 1, pole + 1, pz, px + 1, pole + 3, pz, Material.FENCE, 0);
+        d.set(px + 1, pole + 3, pz + 1, Material.WOOL, 14);
+        d.set(px + 1, pole + 2, pz + 1, Material.WOOL, 14);
+        // the cabin by the lake (tier 1) and a camp with a tent (tier 1)
+        house(d, cx + 10, cz - 18, cx + 16, cz - 13, 4, SPRUCE_HOUSE, 1);
+        d.chest(cx + 12, Y, cz - 16, 1);
+        int tx = cx + 20;
+        int tz = cz + 2;
+        for (int z = tz; z <= tz + 2; z++) {
+            d.set(tx - 1, Y, z, Material.WOOL, 0);
+            d.set(tx + 1, Y, z, Material.WOOL, 0);
+            d.set(tx, Y + 1, z, Material.WOOL, 0);
+        }
+        d.chest(tx, Y, tz + 1, 1);
+        d.keepClear(tx, tz + 1, 3);
+        landingOnTop(d, cx + 4, cz + 18);
+        landingOnTop(d, cx + 22, cz - 4);
+        landingOnTop(d, cx - 18, cz + 12);
+        scatter(d, cx, cz, 27, 50, Material.SNOW_BLOCK, 2, (x, g, z) -> spruce(d, x, g, z, 5 + d.random.nextInt(3)));
     }
 
-    /**
-     * The Lighthouse: a round tower twenty-two high in bands of white and red, a ladder inside up to
-     * its gallery (a chest of tier 2 there), its lamp under a red cap; a chest of tier 1 by its door.
-     */
-    private static void lighthouse(Design d, int cx, int cz) {
-        island(d, cx, cz, 13, FLOOR, 18, Ground.GRASS, 0.12);
-        int tx = cx;
-        int tz = cz - 4;
-        int height = 22;
-        int gallery = Y + height;
+    // --- Emberforge ---------------------------------------------------------------------------------
+
+    /** The height of the volcano this far from its middle (its crater dug into it). */
+    private static double volcano(double distance) {
+        return VOLCANO * Math.pow(1 - distance / VOLCANO_RADIUS, 1.1);
+    }
+
+    /** Emberforge: a volcano with a crater of lava, the forge, spikes of obsidian. */
+    private static void emberforge(Design d) {
+        final int cx = DIAGONAL;
+        final int cz = -DIAGONAL;
+        land(d, cx, cz, 28, FLOOR, 11, Ground.EMBER, 0.15, (dx, dz, t) -> {
+            double r = Math.hypot(dx - VOLCANO_X, dz - VOLCANO_Z);
+            if (r >= VOLCANO_RADIUS) {
+                return 0;
+            }
+            return r < CRATER ? volcano(CRATER) - CRATER_DEPTH : volcano(r);
+        });
+        int vx = cx + VOLCANO_X;
+        int vz = cz + VOLCANO_Z;
+        // the crater: a pool of lava on obsidian, a ring of obsidian around it (the map keeps its obsidian)
+        int crater = FLOOR + (int) Math.round(volcano(CRATER) - CRATER_DEPTH);
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                double r = Math.hypot(dx, dz);
+                if (r >= CRATER) {
+                    continue;
+                }
+                if (r <= 2.2) {
+                    d.set(vx + dx, crater, vz + dz, Material.STATIONARY_LAVA);
+                    d.set(vx + dx, crater - 1, vz + dz, Material.OBSIDIAN);
+                } else {
+                    d.set(vx + dx, crater, vz + dz, Material.OBSIDIAN);
+                }
+            }
+        }
+        chestOnTop(d, vx, vz - 5, 2);
+        d.keepClear(vx, vz, 8);
+        // the forge (tier 2): an anvil, furnaces, a chimney
+        house(d, cx - 20, cz - 3, cx - 12, cz + 3, 4, FORGE, 0);
+        d.set(cx - 18, Y, cz - 2, Material.ANVIL);
+        d.set(cx - 19, Y, cz - 2, Material.FURNACE, 5);
+        d.set(cx - 19, Y, cz - 1, Material.FURNACE, 5);
+        d.fill(cx - 19, Y + 5, cz + 2, cx - 19, Y + 8, cz + 2, Material.NETHER_BRICK, 0);
+        d.chest(cx - 18, Y, cz + 2, 2);
+        for (int[] spike : new int[][] {{-16, -12, 7}, {18, 8, 6}, {-8, 18, 5}}) {
+            spike(d, cx + spike[0], cz + spike[1], spike[2]);
+            d.keepClear(cx + spike[0], cz + spike[1], 2);
+        }
+        chestOnTop(d, cx - 14, cz - 10, 1);
+        chestOnTop(d, cx + 12, cz + 18, 1);
+        d.middle(cx + 2, cz + 16);
+        landingOnTop(d, cx - 6, cz + 10);
+        landingOnTop(d, cx + 18, cz + 12);
+        landingOnTop(d, cx - 12, cz - 16);
+    }
+
+    /** A spike of obsidian on the ground at (x, z), this high, thicker at its foot. */
+    private static void spike(Design d, int x, int z, int height) {
+        int ground = top(d, x, z);
+        for (int i = 1; i <= height; i++) {
+            d.set(x, ground + i, z, Material.OBSIDIAN);
+        }
+        for (int[] side : AXES) {
+            int g = top(d, x + side[0], z + side[1]);
+            for (int i = 1; i <= height / 2; i++) {
+                d.set(x + side[0], g + i, z + side[1], Material.OBSIDIAN);
+            }
+        }
+    }
+
+    // --- Willowmere ---------------------------------------------------------------------------------
+
+    /** Willowmere: two ponds, willows, two huts on stilts, a mill on its hill, the village green. */
+    private static void willowmere(Design d) {
+        final int cx = RING;
+        final int cz = 0;
+        land(d, cx, cz, 30, FLOOR, 11, Ground.GRASS, 0.12, (dx, dz, t) -> hill(dx, dz, MILL_X, MILL_Z, 9, 3));
+        pond(d, cx - 6, cz - 8, 5, true);
+        pond(d, cx + 8, cz + 8, 4, true);
+        // a jetty into the big pond (tier 1 at its end)
+        for (int z = cz - 3; z >= cz - 6; z--) {
+            d.set(cx - 6, FLOOR, z, Material.WOOD, 0);
+            d.clear(cx - 6, Y, z, cx - 6, Y, z);
+        }
+        d.chest(cx - 6, Y, cz - 6, 1);
+        hut(d, cx - 17, cz + 4);
+        hut(d, cx + 2, cz - 21);
+        windmill(d, cx + MILL_X, cz + MILL_Z);
+        d.middle(cx - 8, cz + 12);
+        for (int[] hay : new int[][] {{-13, 17}, {-12, 17}, {-13, 18}}) {
+            d.set(cx + hay[0], Y, cz + hay[1], Material.HAY_BLOCK);
+        }
+        d.set(cx - 13, Y + 1, cz + 17, Material.HAY_BLOCK);
+        landingOnTop(d, cx + 2, cz + 2);
+        landingOnTop(d, cx - 20, cz - 8);
+        landingOnTop(d, cx + 20, cz + 12);
+        for (int[] spot : new int[][] {{-13, -6}, {-2, -15}, {2, 12}, {15, 4}}) {
+            willow(d, cx + spot[0], cz + spot[1]);
+        }
+        scatter(d, cx, cz, 26, 14, Material.GRASS, 3, (x, g, z) -> tree(d, x, g, z, 4 + d.random.nextInt(2), false));
+    }
+
+    /** A willow on the ground at (x, z): a flat crown, leaves hanging from its edge. */
+    private static void willow(Design d, int x, int z) {
+        int g = top(d, x, z);
+        for (int i = 1; i <= 5; i++) {
+            d.set(x, g + i, z, Material.LOG, 0);
+        }
         for (int dx = -3; dx <= 3; dx++) {
             for (int dz = -3; dz <= 3; dz++) {
                 int r2 = dx * dx + dz * dz;
                 if (r2 > 10) {
                     continue;
                 }
-                d.set(tx + dx, FLOOR, tz + dz, Material.SMOOTH_BRICK, 0);
-                for (int y = Y; y < gallery; y++) {
-                    if (r2 <= 2) {
-                        d.clear(tx + dx, y, tz + dz, tx + dx, y, tz + dz);
+                d.add(x + dx, g + 5, z + dz, Material.LEAVES, 4);
+                d.add(x + dx, g + 6, z + dz, Material.LEAVES, 4);
+                if (r2 <= 4) {
+                    d.add(x + dx, g + 7, z + dz, Material.LEAVES, 4);
+                }
+                if (r2 >= 7 && d.random.nextBoolean()) {
+                    int low = g + 4 - d.random.nextInt(3);
+                    for (int y = g + 4; y >= low; y--) {
+                        d.add(x + dx, y, z + dz, Material.LEAVES, 4);
+                    }
+                }
+            }
+        }
+        d.keepClear(x, z, 4);
+    }
+
+    /** A hut on stilts over (x, z): its floor 3 over the ground, a ladder up to its door, a chest (tier 1) inside. */
+    private static void hut(Design d, int x, int z) {
+        int floor = Y + 3;
+        for (int[] stilt : new int[][] {{-2, -2}, {2, -2}, {-2, 2}, {2, 2}, {0, 2}}) {
+            d.fill(x + stilt[0], Y, z + stilt[1], x + stilt[0], floor - 1, z + stilt[1], Material.LOG, 0);
+        }
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                d.set(x + dx, floor, z + dz, Material.WOOD, 0);
+                boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                if (Math.abs(dx) == 2 || Math.abs(dz) == 2) {
+                    for (int y = floor + 1; y <= floor + 3; y++) {
+                        d.set(x + dx, y, z + dz, corner ? Material.LOG : Material.WOOD, 0);
+                    }
+                }
+            }
+        }
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                d.set(x + dx, floor + 4, z + dz, Material.WOOD_STEP, 0);
+            }
+        }
+        d.set(x, floor, z, Material.GLOWSTONE);
+        d.clear(x, floor + 1, z + 2, x, floor + 2, z + 2);
+        d.set(x - 2, floor + 2, z, Material.THIN_GLASS);
+        d.set(x + 2, floor + 2, z, Material.THIN_GLASS);
+        d.set(x, floor + 2, z - 2, Material.THIN_GLASS);
+        for (int y = Y; y <= floor; y++) {
+            d.set(x, y, z + 3, Material.LADDER, 3);
+        }
+        d.chest(x, floor + 1, z - 1, 1);
+        d.keepClear(x, z, 5);
+    }
+
+    /** The mill on the top of its hill at (x, z): a tower of stone and wood, its sails on the north side, a chest (tier 2) inside. */
+    private static void windmill(Design d, int x, int z) {
+        int base = top(d, x, z);
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                d.clear(x + dx, base + 1, z + dz, x + dx, base + 12, z + dz);
+                d.set(x + dx, base, z + dz, Material.COBBLESTONE);
+                for (int y = base - 1; y > FLOOR - 3 && d.plan.at(x + dx, y, z + dz) == null; y--) {
+                    d.set(x + dx, y, z + dz, Material.DIRT);
+                }
+                boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                boolean corner = Math.abs(dx) == 2 && Math.abs(dz) == 2;
+                for (int y = base + 1; y <= base + 8 && edge; y++) {
+                    if (y <= base + 4) {
+                        d.set(x + dx, y, z + dz, corner ? Material.MOSSY_COBBLESTONE : Material.COBBLESTONE);
                     } else {
-                        boolean red = ((y - Y) / 3) % 2 == 1;
-                        d.set(tx + dx, y, tz + dz, red ? Material.STAINED_CLAY : Material.QUARTZ_BLOCK, red ? 14 : 0);
+                        d.set(x + dx, y, z + dz, corner ? Material.LOG : Material.WOOD, 0);
+                    }
+                }
+                d.set(x + dx, base + 9, z + dz, Material.WOOD, 1);
+                if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) {
+                    d.set(x + dx, base + 10, z + dz, Material.WOOD, 1);
+                }
+            }
+        }
+        d.set(x, base + 11, z, Material.WOOD, 1);
+        d.set(x, base + 9, z, Material.GLOWSTONE);
+        d.clear(x - 2, base + 1, z, x - 2, base + 2, z);
+        d.set(x + 2, base + 6, z, Material.THIN_GLASS);
+        d.set(x, base + 6, z + 2, Material.THIN_GLASS);
+        // the sails
+        int sail = z - 3;
+        int hub = base + 6;
+        d.set(x, hub, sail, Material.LOG, 0);
+        for (int i = 1; i <= 4; i++) {
+            d.set(x, hub + i, sail, Material.FENCE);
+            d.set(x, hub - i, sail, Material.FENCE);
+            d.set(x - i, hub, sail, Material.FENCE);
+            d.set(x + i, hub, sail, Material.FENCE);
+        }
+        for (int i = 2; i <= 4; i++) {
+            d.set(x + 1, hub + i, sail, Material.WOOL, 0);
+            d.set(x - 1, hub - i, sail, Material.WOOL, 0);
+            d.set(x - i, hub + 1, sail, Material.WOOL, 0);
+            d.set(x + i, hub - 1, sail, Material.WOOL, 0);
+        }
+        d.chest(x + 1, base + 1, z + 1, 2);
+        d.keepClear(x, z, 6);
+    }
+
+    // --- The Amber Dunes ----------------------------------------------------------------------------
+
+    /** The Amber Dunes: dunes, the pyramid, the oasis, the ruins, cacti. */
+    private static void amberDunes(Design d) {
+        final int cx = DIAGONAL;
+        final int cz = DIAGONAL;
+        final int[][] flats = {{8, -12, 5}, {-8, -8, 9}, {12, 6, 8}, {-6, 14, 6}};
+        land(d, cx, cz, 30, FLOOR, 11, Ground.SAND, 0.14, (dx, dz, t) -> {
+            double wave = Math.sin(dx * 0.22 + 1.4 * Math.sin(dz * 0.12));
+            return 3.6 * Math.max(0, wave) * (1 - t * t) * flatness(dx, dz, flats);
+        });
+        pyramid(d, cx - 8, cz - 8);
+        // the oasis: a pond, grass and palms around it, a chest (tier 1)
+        int ox = cx + 12;
+        int oz = cz + 6;
+        pond(d, ox, oz, 3, false);
+        for (int dx = -6; dx <= 6; dx++) {
+            for (int dz = -6; dz <= 6; dz++) {
+                int r2 = dx * dx + dz * dz;
+                if (r2 > 16 && r2 <= 36) {
+                    d.pave(ox + dx, oz + dz, Material.GRASS, 0);
+                }
+            }
+        }
+        palm(d, ox + 5, FLOOR, oz + 2, 6);
+        palm(d, ox - 4, FLOOR, oz + 4, 5);
+        palm(d, ox + 1, FLOOR, oz - 5, 5);
+        d.chest(ox + 5, Y, oz - 3, 1);
+        d.keepClear(ox, oz, 7);
+        // the ruins: pillars standing and fallen around a chest (tier 1)
+        int rx = cx - 6;
+        int rz = cz + 14;
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                if (dx * dx + dz * dz <= 25 && top(d, rx + dx, rz + dz) == FLOOR) {
+                    d.set(rx + dx, FLOOR, rz + dz, Material.SANDSTONE, 2);
+                }
+            }
+        }
+        int[][] pillars = {{4, 0, 4}, {2, 3, 2}, {-2, 3, 5}, {-4, 0, 1}, {-2, -3, 3}, {2, -3, 4}};
+        for (int[] pillar : pillars) {
+            for (int i = 0; i < pillar[2]; i++) {
+                d.set(rx + pillar[0], Y + i, rz + pillar[1], Material.SANDSTONE, i == pillar[2] - 1 && i >= 2 ? 1 : 2);
+            }
+        }
+        d.fill(rx + 1, Y, rz - 5, rx + 3, Y, rz - 5, Material.SANDSTONE, 2);
+        d.chest(rx, Y, rz, 1);
+        d.keepClear(rx, rz, 6);
+        d.middle(cx + 8, cz - 12);
+        landingOnTop(d, cx + 18, cz - 4);
+        landingOnTop(d, cx - 18, cz + 6);
+        landingOnTop(d, cx + 2, cz + 20);
+        scatter(d, cx, cz, 26, 40, Material.SAND, 2, (x, g, z) -> cactus(d, x, g, z, 1 + d.random.nextInt(3)));
+    }
+
+    /** The pyramid around (x, z): seven steps of sandstone, a chamber inside (tier 2), its way in from the south. */
+    private static void pyramid(Design d, int x, int z) {
+        for (int dx = -7; dx <= 7; dx++) {
+            for (int dz = -7; dz <= 7; dz++) {
+                d.clear(x + dx, Y, z + dz, x + dx, Y + 4, z + dz);
+                d.set(x + dx, FLOOR, z + dz, Material.SANDSTONE, 2);
+            }
+        }
+        for (int k = 0; k <= 6; k++) {
+            int half = 7 - k;
+            for (int dx = -half; dx <= half; dx++) {
+                for (int dz = -half; dz <= half; dz++) {
+                    boolean edge = Math.max(Math.abs(dx), Math.abs(dz)) == half;
+                    d.set(x + dx, Y + k, z + dz, Material.SANDSTONE, k == 6 ? 1 : edge ? 2 : 0);
+                }
+            }
+        }
+        d.set(x, Y + 7, z, Material.GLOWSTONE);
+        d.clear(x - 2, Y, z - 2, x + 2, Y + 2, z + 2);
+        d.clear(x, Y, z + 3, x, Y + 1, z + 7);
+        for (int sx = -2; sx <= 2; sx += 4) {
+            for (int sz = -2; sz <= 2; sz += 4) {
+                d.set(x + sx, Y + 3, z + sz, Material.GLOWSTONE);
+            }
+        }
+        d.chest(x, Y, z - 1, 2);
+        d.keepClear(x, z, 9);
+    }
+
+    /** A cactus on the sand at (x, ground, z), this high, only with room around it (it hurts what it touches). */
+    private static void cactus(Design d, int x, int ground, int z, int height) {
+        for (int i = 1; i <= height + 1; i++) {
+            if (d.plan.at(x, ground + i, z) != null) {
+                return;
+            }
+            for (int[] side : AXES) {
+                if (d.plan.at(x + side[0], ground + i, z + side[1]) != null) {
+                    return;
+                }
+            }
+        }
+        for (int i = 1; i <= height; i++) {
+            d.set(x, ground + i, z, Material.CACTUS);
+        }
+    }
+
+    // --- Old Harbor ---------------------------------------------------------------------------------
+
+    /** Old Harbor: the quay, two warehouses, the lighthouse, the market and a ship at anchor. */
+    private static void oldHarbor(Design d) {
+        final int cx = 0;
+        final int cz = RING;
+        land(d, cx, cz - 4, 26, FLOOR, 11, Ground.GRASS, 0.12, FLAT);
+        // the shore made straight: nothing south of the quay
+        d.clear(cx - 40, VOID_Y + 1, cz + 15, cx + 40, BUILD_LIMIT, cz + 40);
+        for (int x = cx - 20; x <= cx + 20; x++) {
+            for (int z = cz + 10; z <= cz + 14; z++) {
+                d.fill(x, FLOOR - 2, z, x, FLOOR, z, Material.SMOOTH_BRICK, 0);
+                d.clear(x, Y, z, x, Y + 2, z);
+            }
+            if (Math.floorMod(x, 5) == 0) {
+                d.fill(x, FLOOR - 8, cz + 14, x, FLOOR - 3, cz + 14, Material.SMOOTH_BRICK, 0);
+            }
+        }
+        for (int x : new int[] {-18, -12, -6, 6, 12, 18}) {
+            d.set(cx + x, Y, cz + 14, Material.FENCE);
+        }
+        for (int x : new int[] {-10, 10}) {
+            d.fill(cx + x, Y, cz + 10, cx + x, Y + 1, cz + 10, Material.FENCE, 0);
+            d.set(cx + x, Y + 2, cz + 10, Material.GLOWSTONE);
+        }
+        d.set(cx + 15, Y, cz + 12, Material.HAY_BLOCK);
+        d.set(cx + 16, Y, cz + 12, Material.HAY_BLOCK);
+        d.set(cx + 15, Y + 1, cz + 12, Material.HAY_BLOCK);
+        d.set(cx - 15, Y, cz + 12, Material.LOG, 4);
+        d.set(cx - 15, Y, cz + 11, Material.LOG, 4);
+        // the warehouses (tier 1 each)
+        house(d, cx - 17, cz - 1, cx - 9, cz + 6, 5, SPRUCE_HOUSE, 1);
+        house(d, cx + 9, cz - 1, cx + 17, cz + 6, 5, SPRUCE_HOUSE, 1);
+        d.chest(cx - 13, Y, cz + 1, 1);
+        d.chest(cx + 13, Y, cz + 1, 1);
+        d.set(cx - 16, Y, cz, Material.LOG, 4);
+        d.set(cx + 16, Y, cz, Material.HAY_BLOCK);
+        lighthouse(d, cx - 16, cz - 12);
+        // the market square, a stall at each corner, the middle of the region in it
+        int mx = cx + 4;
+        int mz = cz - 10;
+        for (int dx = -5; dx <= 5; dx++) {
+            for (int dz = -5; dz <= 5; dz++) {
+                d.pave(mx + dx, mz + dz, Math.floorMod(dx + dz, 2) == 0 ? Material.COBBLESTONE : Material.SMOOTH_BRICK, 0);
+            }
+        }
+        int[] colours = {14, 11, 4, 5};
+        int stall = 0;
+        for (int sx = -1; sx <= 1; sx += 2) {
+            for (int sz = -1; sz <= 1; sz += 2) {
+                int x = mx + 4 * sx;
+                int z = mz + 4 * sz;
+                for (int px = -1; px <= 1; px += 2) {
+                    for (int pz = -1; pz <= 1; pz += 2) {
+                        d.fill(x + px, Y, z + pz, x + px, Y + 1, z + pz, Material.FENCE, 0);
+                    }
+                }
+                d.fill(x - 1, Y + 2, z - 1, x + 1, Y + 2, z + 1, Material.WOOL, colours[stall++]);
+            }
+        }
+        d.middle(mx, mz);
+        d.keepClear(mx, mz, 7);
+        ship(d, cx - 12, cz + 20);
+        // the gangway from the quay to the ship
+        d.fill(cx, FLOOR, cz + 15, cx + 1, FLOOR, cz + 16, Material.WOOD, 1);
+        landingOnTop(d, cx - 6, cz + 12);
+        landingOnTop(d, cx + 10, cz - 20);
+        landingOnTop(d, cx + 3, cz + 20);
+        scatter(d, cx, cz - 10, 18, 12, Material.GRASS, 3, (x, g, z) -> tree(d, x, g, z, 5, d.random.nextBoolean()));
+    }
+
+    /**
+     * The lighthouse at (x, z): a round tower in bands of white and red, a ladder inside on its north
+     * wall, its gallery {@code 22} over the ground with a chest (tier 2), its lamp over it.
+     */
+    private static void lighthouse(Design d, int x, int z) {
+        int gallery = FLOOR + 22;
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                if (dx * dx + dz * dz <= 12) {
+                    d.pave(x + dx, z + dz, Material.SMOOTH_BRICK, 0);
+                }
+            }
+        }
+        for (int y = Y; y < gallery; y++) {
+            int band = ((y - Y) / 3) % 2 == 0 ? 0 : 14;
+            for (int dx = -2; dx <= 2; dx++) {
+                for (int dz = -2; dz <= 2; dz++) {
+                    int r2 = dx * dx + dz * dz;
+                    if (r2 > 2 && r2 <= 8) {
+                        d.set(x + dx, y, z + dz, Material.STAINED_CLAY, band);
+                    }
+                }
+            }
+        }
+        d.clear(x, Y, z + 2, x, Y + 1, z + 2);
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                int r2 = dx * dx + dz * dz;
+                if (r2 > 13) {
+                    continue;
+                }
+                d.set(x + dx, gallery, z + dz, Material.SMOOTH_BRICK, 0);
+                if (r2 > 8) {
+                    d.set(x + dx, gallery + 1, z + dz, Material.FENCE);
+                }
+                if (r2 <= 8) {
+                    d.set(x + dx, gallery + 3, z + dz, Material.STAINED_CLAY, 14);
+                }
+            }
+        }
+        for (int sx = -2; sx <= 2; sx += 4) {
+            for (int sz = -2; sz <= 2; sz += 4) {
+                d.fill(x + sx, gallery + 1, z + sz, x + sx, gallery + 2, z + sz, Material.FENCE, 0);
+            }
+        }
+        d.set(x, gallery + 3, z, Material.GLOWSTONE);
+        d.set(x, gallery + 4, z, Material.GLOWSTONE);
+        for (int y = Y; y <= gallery; y++) {
+            d.set(x, y, z - 1, Material.LADDER, 3);
+        }
+        d.chest(x + 1, gallery + 1, z + 1, 2);
+        d.keepClear(x, z, 4);
+    }
+
+    /**
+     * A ship at anchor along x from its stern at x0, its keel at zc: a hull of dark oak, a deck of
+     * spruce, two masts with their sails, the captain's cabin at the stern (tier 2), a crow's nest.
+     */
+    private static void ship(Design d, int x0, int zc) {
+        for (int i = 0; i <= 26; i++) {
+            int x = x0 + i;
+            int half = i <= 20 ? 3 : i <= 23 ? 2 : i <= 25 ? 1 : 0;
+            for (int dz = -half; dz <= half; dz++) {
+                int z = zc + dz;
+                if (Math.abs(dz) == half || i == 0) {
+                    d.fill(x, FLOOR - 2, z, x, Y, z, Material.WOOD, 5);
+                } else {
+                    d.set(x, FLOOR, z, Material.WOOD, 1);
+                    d.set(x, FLOOR - 1, z, Material.WOOD, 5);
+                    if (Math.abs(dz) <= half - 2) {
+                        d.set(x, FLOOR - 2, z, Material.WOOD, 5);
+                    }
+                    if (dz == 0) {
+                        d.set(x, FLOOR - 3, z, Material.WOOD, 5);
+                    }
+                }
+            }
+        }
+        // the way on board, from the gangway
+        d.clear(x0 + 12, Y, zc - 3, x0 + 13, Y, zc - 3);
+        // the masts, their sails and yards; a crow's nest on the first
+        for (int mast : new int[] {x0 + 10, x0 + 19}) {
+            d.fill(mast, Y, zc, mast, FLOOR + 16, zc, Material.LOG, 1);
+            for (int dz = -3; dz <= 3; dz++) {
+                if (dz == 0) {
+                    continue;
+                }
+                d.fill(mast, Y + 5, zc + dz, mast, Y + 11, zc + dz, Material.WOOL, 0);
+                d.set(mast, Y + 4, zc + dz, Material.FENCE);
+                d.set(mast, Y + 12, zc + dz, Material.FENCE);
+            }
+        }
+        int nest = FLOOR + 14;
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                if (dx != 0 || dz != 0) {
+                    d.set(x0 + 10 + dx, nest, zc + dz, Material.WOOD, 1);
+                    d.set(x0 + 10 + dx, nest + 1, zc + dz, Material.FENCE);
+                }
+            }
+        }
+        // the captain's cabin, the poop deck on it
+        for (int x = x0 + 1; x <= x0 + 6; x++) {
+            for (int z = zc - 2; z <= zc + 2; z++) {
+                if (x == x0 + 1 || x == x0 + 6 || Math.abs(z - zc) == 2) {
+                    d.fill(x, Y, z, x, Y + 2, z, Material.WOOD, 5);
+                }
+            }
+        }
+        for (int x = x0; x <= x0 + 7; x++) {
+            for (int z = zc - 3; z <= zc + 3; z++) {
+                d.set(x, Y + 3, z, Material.WOOD, 1);
+                if (x == x0 || x == x0 + 7 && Math.abs(z - zc) >= 2 || Math.abs(z - zc) == 3) {
+                    d.set(x, Y + 4, z, Material.FENCE);
+                }
+            }
+        }
+        d.set(x0 + 3, Y + 3, zc, Material.GLOWSTONE);
+        d.clear(x0 + 6, Y, zc, x0 + 6, Y + 1, zc);
+        d.set(x0 + 3, Y + 1, zc - 2, Material.THIN_GLASS);
+        d.set(x0 + 3, Y + 1, zc + 2, Material.THIN_GLASS);
+        d.chest(x0 + 2, Y, zc, 2);
+        // a lantern on the bow
+        d.set(x0 + 24, Y, zc, Material.FENCE);
+        d.set(x0 + 24, Y + 1, zc, Material.GLOWSTONE);
+    }
+
+    // --- Thornwood ----------------------------------------------------------------------------------
+
+    /** Thornwood: rolling ground, a dense forest, the giant tree, its tree house and rope bridges, a clearing. */
+    private static void thornwood(Design d) {
+        final int cx = -DIAGONAL;
+        final int cz = DIAGONAL;
+        final int[][] flats = {{GIANT_X, GIANT_Z, 7}, {12, 14, 7}, {GIANT_X + 14, GIANT_Z, 3}, {GIANT_X, GIANT_Z - 14, 3}};
+        land(d, cx, cz, 30, FLOOR, 11, Ground.GRASS, 0.12, (dx, dz, t) ->
+                Math.max(0, 1.3 * (Math.sin(dx * 0.31) + Math.cos(dz * 0.27)) - 0.2) * flatness(dx, dz, flats));
+        int gx = cx + GIANT_X;
+        int gz = cz + GIANT_Z;
+        giantTree(d, gx, gz);
+        // two trees with a platform each (tier 1), rope bridges to the tree house
+        platformTree(d, gx + 14, gz, true);
+        platformTree(d, gx, gz - 14, false);
+        for (int x = gx + 5; x <= gx + 11; x++) {
+            d.set(x, TREE_HOUSE, gz, Material.WOOD_STEP, 1);
+            d.set(x, TREE_HOUSE, gz - 1, Material.FENCE);
+            d.set(x, TREE_HOUSE, gz + 1, Material.FENCE);
+        }
+        for (int z = gz - 5; z >= gz - 11; z--) {
+            d.set(gx, TREE_HOUSE, z, Material.WOOD_STEP, 1);
+            d.set(gx - 1, TREE_HOUSE, z, Material.FENCE);
+            d.set(gx + 1, TREE_HOUSE, z, Material.FENCE);
+        }
+        d.middle(cx + 12, cz + 14);
+        d.keepClear(cx + 12, cz + 14, 7);
+        landingOnTop(d, cx + 16, cz + 4);
+        landingOnTop(d, cx - 18, cz + 8);
+        landingOnTop(d, cx + 4, cz + 22);
+        scatter(d, cx, cz, 27, 90, Material.GRASS, 1, (x, g, z) -> {
+            int kind = d.random.nextInt(20);
+            if (kind < 9) {
+                tree(d, x, g, z, 4 + d.random.nextInt(3), false);
+            } else if (kind < 15) {
+                tree(d, x, g, z, 5 + d.random.nextInt(2), true);
+            } else if (kind < 18) {
+                spruce(d, x, g, z, 6 + d.random.nextInt(3));
+            } else {
+                d.set(x, g + 1, z, Material.LOG, 0);
+                for (int[] side : AXES) {
+                    d.add(x + side[0], g + 1, z + side[1], Material.LEAVES, 4);
+                }
+                d.add(x, g + 2, z, Material.LEAVES, 4);
+            }
+        });
+    }
+
+    /**
+     * The giant tree at (x, z): a trunk of dark oak three wide, a wide crown, and the tree house around
+     * the trunk at {@link #TREE_HOUSE}: a deck with a rail, a ladder up the trunk, a chest (tier 2).
+     */
+    private static void giantTree(Design d, int x, int z) {
+        for (int y = Y; y <= FLOOR + 20; y++) {
+            for (int dx = -1; dx <= 1; dx++) {
+                for (int dz = -1; dz <= 1; dz++) {
+                    d.set(x + dx, y, z + dz, Material.LOG_2, 1);
+                }
+            }
+        }
+        for (int[] root : new int[][] {{2, 0}, {-2, 0}, {0, -2}, {2, 2}, {-2, -2}, {2, -2}, {-2, 2}}) {
+            d.set(x + root[0], Y, z + root[1], Material.LOG_2, 13);
+        }
+        for (int dx = -8; dx <= 8; dx++) {
+            for (int dz = -8; dz <= 8; dz++) {
+                for (int dy = -3; dy <= 3; dy++) {
+                    double inside = (dx * dx + dz * dz) / 56.0 + dy * dy / 9.0;
+                    if (inside <= 1 && (inside < 0.8 || d.random.nextInt(4) > 0)) {
+                        d.add(x + dx, FLOOR + 21 + dy, z + dz, Material.LEAVES_2, 1 | 4);
                     }
                 }
             }
         }
         for (int dx = -4; dx <= 4; dx++) {
             for (int dz = -4; dz <= 4; dz++) {
-                int r2 = dx * dx + dz * dz;
-                if (r2 > 17) {
+                if (Math.abs(dx) <= 1 && Math.abs(dz) <= 1) {
                     continue;
                 }
-                d.set(tx + dx, gallery, tz + dz, Material.SMOOTH_BRICK, 0);
-                if (r2 >= 10) {
-                    d.set(tx + dx, gallery + 1, tz + dz, Material.FENCE);
+                d.set(x + dx, TREE_HOUSE, z + dz, Material.WOOD, 1);
+                boolean edge = Math.abs(dx) == 4 || Math.abs(dz) == 4;
+                boolean exit = dx == 4 && dz == 0 || dx == 0 && dz == -4;
+                if (edge && !exit) {
+                    d.set(x + dx, TREE_HOUSE + 1, z + dz, Material.FENCE);
                 }
             }
         }
-        // the lamp: two sea lanterns under a red cap on four posts
-        d.fill(tx, gallery + 1, tz, tx, gallery + 2, tz, Material.SEA_LANTERN, 0);
+        d.set(x + 3, TREE_HOUSE, z + 3, Material.GLOWSTONE);
+        d.set(x - 3, TREE_HOUSE, z + 3, Material.GLOWSTONE);
+        for (int y = Y; y <= TREE_HOUSE; y++) {
+            d.set(x, y, z + 2, Material.LADDER, 3);
+        }
+        d.chest(x - 3, TREE_HOUSE + 1, z - 3, 2);
+        d.keepClear(x, z, 7);
+    }
+
+    /**
+     * An oak with a platform at {@link #TREE_HOUSE} around its trunk at (x, z): a ladder up its trunk
+     * (south, or north), a rail with a way out to the west (or the south) for the rope bridge, a chest (tier 1).
+     */
+    private static void platformTree(Design d, int x, int z, boolean east) {
+        int t = TREE_HOUSE;
+        for (int y = Y; y <= t + 4; y++) {
+            d.set(x, y, z, Material.LOG, 0);
+        }
+        for (int dx = -2; dx <= 2; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                if (dx == 0 && dz == 0) {
+                    continue;
+                }
+                d.set(x + dx, t, z + dz, Material.WOOD, 1);
+                boolean edge = Math.abs(dx) == 2 || Math.abs(dz) == 2;
+                boolean exit = east ? dx == -2 && dz == 0 : dx == 0 && dz == 2;
+                if (edge && !exit) {
+                    d.set(x + dx, t + 1, z + dz, Material.FENCE);
+                }
+            }
+        }
+        for (int dx = -3; dx <= 3; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                for (int y = t + 3; y <= t + 6; y++) {
+                    int r = y >= t + 5 ? 2 : 3;
+                    if (dx * dx + dz * dz <= r * r) {
+                        d.add(x + dx, y, z + dz, Material.LEAVES, 4);
+                    }
+                }
+            }
+        }
+        int ladder = east ? z + 1 : z - 1;
+        for (int y = Y; y <= t; y++) {
+            d.set(x, y, ladder, Material.LADDER, east ? 3 : 2);
+        }
+        d.chest(x + 1, t + 1, east ? z - 1 : z + 1, 1);
+        d.keepClear(x, z, 4);
+    }
+
+    // --- Quarry Hollow ------------------------------------------------------------------------------
+
+    /** Quarry Hollow: the open pit in steps (tier 2 at its bottom), ladders up its steps, the crane, the mine in its hill. */
+    private static void quarryHollow(Design d) {
+        final int cx = -RING;
+        final int cz = 0;
+        land(d, cx, cz, 28, FLOOR, 16, Ground.STONE, 0.12, (dx, dz, t) -> {
+            double p = Math.hypot(dx - PIT_X, dz - PIT_Z);
+            if (p < PIT_RADIUS) {
+                return -PIT_STEP * (PIT_STEPS - (int) (p / (PIT_RADIUS / PIT_STEPS)));
+            }
+            double m = Math.hypot(dx - MINE_X, dz - MINE_Z);
+            return m < 9 ? 9 * Math.pow(1 - m / 9, 0.9) : 0;
+        });
+        int px = cx + PIT_X;
+        int pz = cz + PIT_Z;
+        int bottom = FLOOR - PIT_STEP * PIT_STEPS;
+        // a ladder up each step, on the east side
+        for (int step = 1; step <= PIT_STEPS; step++) {
+            int at = px + 3 * step;
+            int floor = bottom + PIT_STEP * (step - 1);
+            for (int y = floor + 1; y <= floor + PIT_STEP; y++) {
+                d.set(at, y, pz, Material.LADDER, 4);
+            }
+        }
+        for (int[] lamp : new int[][] {{2, 2}, {-2, -2}}) {
+            d.set(px + lamp[0], bottom, pz + lamp[1], Material.GLOWSTONE);
+        }
+        d.chest(px, bottom + 1, pz, 2);
+        d.keepClear(px, pz, 14);
+        // the crane: its post, its boom over the pit, a pallet hanging from it (tier 1)
+        d.fill(px + 15, Y, pz, px + 15, Y + 10, pz, Material.LOG, 0);
+        d.fill(px + 4, Y + 10, pz, px + 16, Y + 10, pz, Material.LOG, 4);
+        d.fill(px + 16, Y + 8, pz, px + 16, Y + 9, pz, Material.COBBLESTONE, 0);
+        d.fill(px + 4, Y + 5, pz, px + 4, Y + 9, pz, Material.FENCE, 0);
+        d.fill(px + 3, Y + 4, pz - 1, px + 5, Y + 4, pz + 1, Material.WOOD, 0);
+        d.chest(px + 3, Y + 5, pz + 1, 1);
+        // the mine: a tunnel into the hill, its frame and beams, rails, a chest (tier 1) at its end
+        int mx = cx + MINE_X;
+        int mz = cz + MINE_Z;
+        d.clear(mx - 4, Y, mz - 1, mx + 9, Y + 2, mz + 1);
+        d.clear(mx + 7, Y + 3, mz - 1, mx + 9, Y + 5, mz + 1);
+        d.fill(mx + 6, Y, mz - 2, mx + 6, Y + 2, mz - 2, Material.LOG, 0);
+        d.fill(mx + 6, Y, mz + 2, mx + 6, Y + 2, mz + 2, Material.LOG, 0);
+        d.fill(mx + 6, Y + 3, mz - 2, mx + 6, Y + 3, mz + 2, Material.WOOD, 0);
+        for (int beam : new int[] {mx + 2, mx - 2}) {
+            d.fill(beam, Y, mz - 1, beam, Y + 1, mz - 1, Material.FENCE, 0);
+            d.fill(beam, Y, mz + 1, beam, Y + 1, mz + 1, Material.FENCE, 0);
+            d.fill(beam, Y + 2, mz - 1, beam, Y + 2, mz + 1, Material.WOOD, 0);
+        }
+        for (int lamp : new int[] {mx, mx + 4}) {
+            if (d.plan.at(lamp, Y + 3, mz) != null) {
+                d.set(lamp, Y + 3, mz, Material.GLOWSTONE);
+            }
+        }
+        for (int x = mx - 3; x <= cx - 2; x++) {
+            if (x <= mx + 9 || top(d, x, mz) == FLOOR) {
+                d.set(x, Y, mz, Material.RAILS, 1);
+            }
+        }
+        d.chest(mx - 4, Y, mz - 1, 1);
+        d.keepClear(mx, mz, 9);
+        d.middle(cx + 14, cz + 16);
+        landingOnTop(d, cx - 4, cz + 18);
+        landingOnTop(d, cx + 18, cz - 10);
+        landingOnTop(d, cx - 14, cz - 14);
+        for (int[] spot : new int[][] {{-6, -18}, {10, 20}, {-22, -4}}) {
+            boulder(d, cx + spot[0], top(d, cx + spot[0], cz + spot[1]), cz + spot[1]);
+        }
+    }
+
+    // --- Skyreach Gardens ---------------------------------------------------------------------------
+
+    /** Skyreach Gardens: a garden with its fountain and flower beds, four islets floating up to the temple (tier 3). */
+    private static void skyreachGardens(Design d) {
+        final int cx = -DIAGONAL;
+        final int cz = -DIAGONAL;
+        land(d, cx, cz, 22, FLOOR, 10, Ground.GRASS, 0.1, FLAT);
+        // the paths of quartz and the fountain
+        for (int i = 5; i <= 22; i++) {
+            for (int w = -1; w <= 1; w++) {
+                for (int[] way : AXES) {
+                    d.pave(cx + way[0] * i - way[1] * w, cz + way[1] * i + way[0] * w, Material.QUARTZ_BLOCK, 0);
+                }
+            }
+        }
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                int r2 = dx * dx + dz * dz;
+                if (r2 <= 9) {
+                    d.set(cx + dx, FLOOR, cz + dz, Material.STATIONARY_WATER);
+                    d.set(cx + dx, FLOOR - 1, cz + dz, Material.STATIONARY_WATER);
+                    d.set(cx + dx, FLOOR - 2, cz + dz, Material.QUARTZ_BLOCK);
+                } else if (r2 <= 16) {
+                    d.set(cx + dx, FLOOR, cz + dz, Material.QUARTZ_BLOCK);
+                    d.set(cx + dx, Y, cz + dz, Material.QUARTZ_BLOCK, 1);
+                }
+            }
+        }
+        d.fill(cx, FLOOR - 1, cz, cx, Y + 2, cz, Material.QUARTZ_BLOCK, 2);
+        d.set(cx, Y + 3, cz, Material.SEA_LANTERN);
+        d.keepClear(cx, cz, 6);
+        // four flower beds in their hedges
         for (int sx = -1; sx <= 1; sx += 2) {
             for (int sz = -1; sz <= 1; sz += 2) {
-                d.fill(tx + sx, gallery + 1, tz + sz, tx + sx, gallery + 2, tz + sz, Material.FENCE, 0);
+                int bx = cx + 10 * sx;
+                int bz = cz + 10 * sz;
+                for (int dx = -3; dx <= 3; dx++) {
+                    for (int dz = -3; dz <= 3; dz++) {
+                        boolean hedge = Math.abs(dx) == 3 || Math.abs(dz) == 3;
+                        if (hedge && !(dx == -3 * sx && dz == 0)) {
+                            d.set(bx + dx, Y, bz + dz, Material.LEAVES, 4);
+                        } else if (!hedge) {
+                            int roll = d.random.nextInt(3);
+                            if (roll == 0) {
+                                d.set(bx + dx, Y, bz + dz, Material.YELLOW_FLOWER);
+                            } else {
+                                d.set(bx + dx, Y, bz + dz, Material.RED_ROSE, FLOWERS[d.random.nextInt(FLOWERS.length)]);
+                            }
+                        }
+                    }
+                }
+                d.keepClear(bx, bz, 4);
             }
         }
-        d.fill(tx - 1, gallery + 3, tz - 1, tx + 1, gallery + 3, tz + 1, Material.STAINED_CLAY, 14);
-        d.set(tx, gallery + 4, tz, Material.STAINED_CLAY, 14);
-        // its door to the south, its ladder on the north side
-        d.clear(tx, Y, tz + 2, tx, Y + 1, tz + 3);
-        for (int y = Y; y <= gallery; y++) {
-            d.set(tx, y, tz - 1, Material.LADDER, 3);
+        d.chest(cx - 12, Y, cz + 3, 1);
+        d.middle(cx + 6, cz + 6);
+        landingOnTop(d, cx + 14, cz - 6);
+        landingOnTop(d, cx - 6, cz + 16);
+        landingOnTop(d, cx + 4, cz - 16);
+        scatter(d, cx, cz, 20, 14, Material.GRASS, 3, (x, g, z) -> tree(d, x, g, z, 5, true));
+        // the islets floating up, each six higher, to the temple
+        int[][] steps = {{-32, -16, 6, 4}, {-42, -32, 12, 4}, {-28, -46, 18, 4}, {-44, -58, 24, 6}};
+        for (int[] step : steps) {
+            island(d, cx + step[0], cz + step[1], step[3], FLOOR + step[2], step[3] + 3, Ground.GRASS, 0.2);
         }
-        d.chest(tx + 2, gallery + 1, tz + 1, 2);
-        d.chest(tx + 3, Y, tz + 4, 1);
-        tree(d, cx - 7, FLOOR, cz - 2, 5, false);
-        tree(d, cx + 7, FLOOR, cz + 1, 6, true);
-        boulder(d, cx - 3, cz + 9);
-        boulder(d, cx + 8, cz + 6);
-        d.middle(cx, cz + 6);
-        d.landing(cx - 5, Y, cz + 4);
+        chestOnTop(d, cx - 31, cz - 15, 1);
+        landingOnTop(d, cx - 33, cz - 17);
+        chestOnTop(d, cx - 41, cz - 31, 1);
+        tree(d, cx - 43, top(d, cx - 43, cz - 33), cz - 33, 4, true);
+        chestOnTop(d, cx - 27, cz - 45, 2);
+        landingOnTop(d, cx - 29, cz - 47);
+        temple(d, cx - 44, cz - 58);
     }
+
+    /** The temple on the highest islet at (x, z): a floor of quartz, four pillars, a roof of slabs, a chest (tier 3) on an emerald block. */
+    private static void temple(Design d, int x, int z) {
+        int g = top(d, x, z);
+        for (int dx = -4; dx <= 4; dx++) {
+            for (int dz = -4; dz <= 4; dz++) {
+                int r2 = dx * dx + dz * dz;
+                if (r2 <= 20 && d.plan.at(x + dx, g, z + dz) != null) {
+                    d.set(x + dx, g, z + dz, Material.QUARTZ_BLOCK, r2 > 12 ? 1 : 0);
+                    d.clear(x + dx, g + 1, z + dz, x + dx, g + 1, z + dz);
+                }
+                if (r2 <= 18) {
+                    d.set(x + dx, g + 5, z + dz, Material.STEP, 7);
+                }
+            }
+        }
+        for (int sx = -3; sx <= 3; sx += 6) {
+            for (int sz = -3; sz <= 3; sz += 6) {
+                d.fill(x + sx, g + 1, z + sz, x + sx, g + 4, z + sz, Material.QUARTZ_BLOCK, 2);
+            }
+        }
+        d.set(x, g + 5, z, Material.SEA_LANTERN);
+        d.set(x, g, z, Material.EMERALD_BLOCK);
+        d.chest(x, g + 1, z, 3);
+        d.keepClear(x, z, 6);
+    }
+
+    // --- Islets -------------------------------------------------------------------------------------
 
     /**
-     * The Farm: a red barn (two chests of tier 1 among its hay), a windmill with its sails and a
-     * ladder up to its top (a chest of tier 2 there), fields of pumpkins, melons and hay.
+     * The islets: four around the Citadel (bridged, tier 1), four outposts on the way to the regions of
+     * the axes (two watch towers with a chest of tier 2), eight on the diagonals (tier 1 on four), eight
+     * between the regions (two under a shrine in the sky, tier 3).
      */
-    private static void farm(Design d, int cx, int cz) {
-        island(d, cx, cz, 13, FLOOR, 16, Ground.GRASS, 0.12);
-        // the barn: 9 by 7, red clay on cobblestone between logs, a roof of dark oak, open to the west
-        int x1 = cx - 5;
-        int x2 = cx + 3;
-        int z1 = cz - 6;
-        int z2 = cz;
-        for (int y = Y; y <= Y + 4; y++) {
-            for (int x = x1; x <= x2; x++) {
-                for (int z = z1; z <= z2; z++) {
-                    boolean edgeX = x == x1 || x == x2;
-                    boolean edgeZ = z == z1 || z == z2;
-                    if (!edgeX && !edgeZ) {
-                        d.clear(x, y, z, x, y, z);
-                    } else if (edgeX && edgeZ) {
-                        d.set(x, y, z, Material.LOG, 0);
-                    } else {
-                        d.set(x, y, z, y == Y ? Material.COBBLESTONE : Material.STAINED_CLAY, y == Y ? 0 : 14);
-                    }
+    private static void islets(Design d) {
+        Ground[] outposts = {Ground.GRASS, Ground.GRASS, Ground.STONE, Ground.SNOW};
+        for (int k = 0; k < 4; k++) {
+            int ax = AXES[k][0];
+            int az = AXES[k][1];
+            int sx = -az;
+            int sz = ax;
+            int x = ax * INNER;
+            int z = az * INNER;
+            islet(d, x, z, 6, Ground.GRASS);
+            d.landing(x, Y, z);
+            d.chest(x + 3 * sx, Y, z + 3 * sz, 1);
+            tree(d, x - 3 * sx, FLOOR, z - 3 * sz, 5, k % 2 == 1);
+            x = ax * OUTPOST;
+            z = az * OUTPOST;
+            islet(d, x, z, 5, outposts[k]);
+            if (k % 2 == 1) {
+                watchTower(d, x, z);
+            } else {
+                d.chest(x + 2 * sx, Y, z + 2 * sz, 1);
+            }
+            d.landing(x - 2 * sx, Y, z - 2 * sz);
+        }
+        Ground[] diagonals = {Ground.SAND, Ground.GRASS, Ground.GRASS, Ground.EMBER};
+        for (int k = 0; k < 4; k++) {
+            for (int far = 0; far <= 1; far++) {
+                int reach = far == 0 ? STEP : STEP_FAR;
+                int x = DIAGONALS[k][0] * reach;
+                int z = DIAGONALS[k][1] * reach;
+                islet(d, x, z, 5, diagonals[k]);
+                d.landing(x, Y, z);
+                if ((k + far) % 2 == 0) {
+                    d.chest(x + 2, Y, z - 1, 1);
                 }
+                decor(d, x - 2, z + 2, diagonals[k]);
             }
         }
-        d.fill(x1 + 1, FLOOR, z1 + 1, x2 - 1, FLOOR, z2 - 1, Material.WOOD, 0);
-        for (int i = 0; i <= 3; i++) {
-            d.fill(x1 - 1, Y + 5 + i, z1 - 1 + i, x2 + 1, Y + 5 + i, z2 + 1 - i, Material.WOOD, 5);
-        }
-        d.clear(x1, Y, cz - 4, x1, Y + 2, cz - 2);
-        d.set(cx - 4, Y, cz - 5, Material.HAY_BLOCK);
-        d.set(cx - 3, Y, cz - 5, Material.HAY_BLOCK);
-        d.set(cx - 4, Y + 1, cz - 5, Material.HAY_BLOCK);
-        d.set(cx - 4, Y, cz - 1, Material.HAY_BLOCK);
-        d.chest(cx + 2, Y, cz - 5, 1);
-        d.chest(cx + 2, Y, cz - 1, 1);
-        // the windmill: 5 by 5, twelve high, cobblestone then planks, its sails to the south
-        int mx = cx + 5;
-        int mz = cz + 4;
-        int top = Y + 12;
-        for (int y = Y; y < top; y++) {
-            for (int x = mx - 2; x <= mx + 2; x++) {
-                for (int z = mz - 2; z <= mz + 2; z++) {
-                    boolean edgeX = Math.abs(x - mx) == 2;
-                    boolean edgeZ = Math.abs(z - mz) == 2;
-                    if (!edgeX && !edgeZ) {
-                        d.clear(x, y, z, x, y, z);
-                    } else if (edgeX && edgeZ) {
-                        d.set(x, y, z, Material.LOG, 0);
-                    } else {
-                        d.set(x, y, z, y < Y + 4 ? Material.COBBLESTONE : Material.WOOD, 0);
-                    }
-                }
-            }
-        }
-        d.fill(mx - 2, top, mz - 2, mx + 2, top, mz + 2, Material.WOOD, 0);
-        for (int x = mx - 2; x <= mx + 2; x++) {
-            for (int z = mz - 2; z <= mz + 2; z++) {
-                if ((Math.abs(x - mx) == 2 || Math.abs(z - mz) == 2) && !(x == mx + 1 && z == mz)) {
-                    d.set(x, top + 1, z, Material.FENCE);
-                }
-            }
-        }
-        d.clear(mx - 2, Y, mz, mx - 2, Y + 1, mz);
-        for (int y = Y; y <= top; y++) {
-            d.set(mx + 1, y, mz, Material.LADDER, 4);
-        }
-        d.chest(mx - 1, top + 1, mz - 1, 2);
-        int hub = Y + 9;
-        int face = mz + 3;
-        d.set(mx, hub, face, Material.LOG, 8);
-        for (int i = 1; i <= 5; i++) {
-            d.set(mx, hub + i, face, Material.FENCE);
-            d.set(mx, hub - i, face, Material.FENCE);
-            d.set(mx + i, hub, face, Material.FENCE);
-            d.set(mx - i, hub, face, Material.FENCE);
-            if (i >= 2) {
-                d.set(mx + 1, hub + i, face, Material.WOOL);
-                d.set(mx - 1, hub - i, face, Material.WOOL);
-                d.set(mx + i, hub - 1, face, Material.WOOL);
-                d.set(mx - i, hub + 1, face, Material.WOOL);
-            }
-        }
-        // the fields
-        for (int x = cx - 9; x <= cx - 1; x++) {
-            for (int z = cz + 2; z <= cz + 8; z++) {
-                if (d.plan.at(x, FLOOR, z) == null) {
-                    continue;
-                }
-                boolean edge = x == cx - 9 || x == cx - 1 || z == cz + 2 || z == cz + 8;
-                if (edge) {
-                    if (!(x == cx - 1 && z == cz + 5)) {
-                        d.set(x, Y, z, Material.FENCE);
-                    }
-                } else if ((z - cz) % 2 == 1) {
-                    int roll = d.random.nextInt(3);
-                    d.set(x, Y, z, roll == 0 ? Material.PUMPKIN : roll == 1 ? Material.MELON_BLOCK : Material.HAY_BLOCK,
-                            roll == 0 ? d.random.nextInt(4) : 0);
-                } else {
-                    d.set(x, FLOOR, z, Material.DIRT, 0);
-                }
-            }
-        }
-        tree(d, cx + 8, FLOOR, cz - 7, 5, false);
-        d.middle(cx - 8, cz - 2);
-        d.landing(cx - 7, Y, cz);
-    }
-
-    // --- Islets and shrines -------------------------------------------------------------------------
-
-    /** The eight islets between the Crown and the islands: four with a chest of tier 1. */
-    private static void innerIslets(Design d) {
-        int diagonal = (int) Math.round(INNER / Math.sqrt(2));
-        islet(d, INNER, 0, 5, Ground.GRASS);
-        tree(d, INNER - 1, FLOOR, -3, 5, false);
-        d.chest(INNER + 1, Y, 2, 1);
-        d.landing(INNER, Y, 0);
-        islet(d, diagonal, diagonal, 5, Ground.GRASS);
-        boulder(d, diagonal + 1, diagonal - 1);
-        d.landing(diagonal - 1, Y, diagonal + 1);
-        islet(d, 0, INNER, 5, Ground.GRASS);
-        tree(d, 3, FLOOR, INNER - 1, 6, true);
-        d.chest(-2, Y, INNER + 1, 1);
-        d.landing(0, Y, INNER);
-        islet(d, -diagonal, diagonal, 5, Ground.SAND);
-        palm(d, -diagonal - 1, FLOOR, diagonal + 1, 5);
-        d.landing(-diagonal + 1, Y, diagonal - 1);
-        islet(d, -INNER, 0, 5, Ground.GRASS);
-        d.fill(-INNER + 1, Y, 3, -INNER + 1, Y + 2, 3, Material.QUARTZ_BLOCK, 2);
-        d.chest(-INNER - 1, Y, -2, 1);
-        d.landing(-INNER, Y, 0);
-        islet(d, -diagonal, -diagonal, 5, Ground.GRASS);
-        tree(d, -diagonal - 1, FLOOR, -diagonal + 1, 5, false);
-        d.landing(-diagonal + 1, Y, -diagonal - 1);
-        islet(d, 0, -INNER, 5, Ground.GRASS);
-        lamp(d, -3, -INNER + 1);
-        d.chest(2, Y, -INNER - 1, 1);
-        d.landing(0, Y, -INNER);
-        islet(d, diagonal, -diagonal, 5, Ground.GRASS);
-        d.set(diagonal + 1, Y, -diagonal - 1, Material.HAY_BLOCK);
-        d.set(diagonal + 2, Y, -diagonal - 1, Material.HAY_BLOCK);
-        d.set(diagonal + 1, Y, -diagonal, Material.HAY_BLOCK);
-        d.set(diagonal + 1, Y + 1, -diagonal - 1, Material.HAY_BLOCK);
-        d.landing(diagonal - 1, Y, -diagonal + 1);
-    }
-
-    /**
-     * The eight islets between the islands of the ring: two with a chest of tier 1, two under a
-     * shrine in the sky (a chest of tier 3 on an emerald block, to tower up to).
-     */
-    private static void outerIslets(Design d) {
+        Ground[] outers = {Ground.GRASS, Ground.SAND, Ground.GRASS, Ground.STONE, Ground.STONE, Ground.SNOW, Ground.SNOW,
+                Ground.EMBER};
+        int[] tiers = {1, 3, 2, 1, 1, 3, 2, 1};
         for (int k = 0; k < 8; k++) {
             double angle = Math.toRadians(22.5 + 45 * k);
             int x = (int) Math.round(OUTER * Math.cos(angle));
             int z = (int) Math.round(OUTER * Math.sin(angle));
-            islet(d, x, z, 4, k == 7 ? Ground.SNOW : Ground.GRASS);
-            switch (k) {
-                case 0:
-                case 4:
-                    shrine(d, x, z);
-                    break;
-                case 1:
-                    tree(d, x + 1, FLOOR, z + 1, 5, true);
-                    break;
-                case 2:
-                case 6:
-                    d.chest(x + 1, Y, z + 1, 1);
-                    break;
-                case 3:
-                    tree(d, x - 1, FLOOR, z - 1, 5, false);
-                    break;
-                case 5:
-                    boulder(d, x + 1, z - 2);
-                    break;
-                default:
-                    spruce(d, x + 1, FLOOR, z - 1, 5);
-            }
+            islet(d, x, z, 6, outers[k]);
             d.landing(x, Y, z);
+            if (tiers[k] == 3) {
+                shrine(d, x, z);
+            } else {
+                d.chest(x + 2, Y, z + 2, tiers[k]);
+            }
+            decor(d, x - 3, z - 2, outers[k]);
         }
+    }
+
+    /** Something on an islet at (x, z), by its ground: a palm, a spruce, a boulder, a spike or a tree. */
+    private static void decor(Design d, int x, int z, Ground ground) {
+        int g = top(d, x, z);
+        switch (ground) {
+            case SAND:
+                palm(d, x, g, z, 5);
+                break;
+            case SNOW:
+                spruce(d, x, g, z, 5);
+                break;
+            case STONE:
+                boulder(d, x, g, z);
+                break;
+            case EMBER:
+                spike(d, x, z, 3);
+                break;
+            default:
+                tree(d, x, g, z, 5, d.random.nextBoolean());
+        }
+    }
+
+    /** A watch tower on an islet at (x, z): four posts, a deck with a rail, a ladder on its south side, a chest (tier 2) on the deck. */
+    private static void watchTower(Design d, int x, int z) {
+        int deck = Y + 5;
+        for (int[] post : new int[][] {{-1, -1}, {1, -1}, {-1, 1}, {1, 1}, {0, 1}}) {
+            d.fill(x + post[0], Y, z + post[1], x + post[0], deck - 1, z + post[1], Material.LOG, 1);
+        }
+        for (int dx = -1; dx <= 1; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                d.set(x + dx, deck, z + dz, Material.WOOD, 1);
+                if ((dx != 0 || dz != 0) && !(dx == 0 && dz == 1)) {
+                    d.set(x + dx, deck + 1, z + dz, Material.FENCE);
+                }
+            }
+        }
+        for (int y = Y; y <= deck; y++) {
+            d.set(x, y, z + 2, Material.LADDER, 3);
+        }
+        d.chest(x, deck + 1, z, 2);
     }
 
     /** A shrine in the sky over (x, z): a disc of quartz, an emerald block under its chest (tier 3), four pillars lit on top. */
@@ -1184,15 +1892,33 @@ final class BattleRoyaleMap {
         }
     }
 
-    /** A boulder of mossy stone on the ground at (x, z). */
-    private static void boulder(Design d, int x, int z) {
+    /** A boulder of mossy stone on the ground at (x, ground, z). */
+    private static void boulder(Design d, int x, int ground, int z) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
-                for (int dy = 0; dy <= 1; dy++) {
-                    if (Math.abs(dx) + Math.abs(dz) + dy <= 2) {
-                        d.add(x + dx, Y + dy, z + dz, d.random.nextBoolean() ? Material.MOSSY_COBBLESTONE : Material.COBBLESTONE, 0);
+                for (int dy = 1; dy <= 2; dy++) {
+                    if (Math.abs(dx) + Math.abs(dz) + dy <= 3) {
+                        d.add(x + dx, ground + dy, z + dz, d.random.nextBoolean() ? Material.MOSSY_COBBLESTONE : Material.COBBLESTONE,
+                                0);
                     }
                 }
+            }
+        }
+    }
+
+    /** Sand and gravel left over nothing (a cave, a tunnel dug under them) become stone that holds. */
+    private static void settle(Design d) {
+        List<Long> keys = new ArrayList<>(d.plan.blocks.keySet());
+        for (long key : keys) {
+            CtfMaps.Piece piece = d.plan.blocks.get(key);
+            if (piece.material != Material.SAND && piece.material != Material.GRAVEL) {
+                continue;
+            }
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (d.plan.at(x, y - 1, z) == null) {
+                d.set(x, y, z, piece.material == Material.SAND ? Material.SANDSTONE : Material.COBBLESTONE);
             }
         }
     }
@@ -1205,7 +1931,7 @@ final class BattleRoyaleMap {
             int x = Instance.xOf(key);
             int y = Instance.yOf(key);
             int z = Instance.zOf(key);
-            if (d.plan.at(x, y + 1, z) != null || d.reserved.contains(Instance.key(x, y + 1, z))) {
+            if (d.plan.at(x, y + 1, z) != null || d.reserved.contains(Instance.key(x, y + 1, z)) || y + 1 > BUILD_LIMIT) {
                 continue;
             }
             int roll = d.random.nextInt(100);

@@ -31,8 +31,9 @@ class BattleRoyaleMapTest {
         assertTrue(map.playable());
         assertEquals(16, map.completeTeams().size(), "Abel, 12/12: « De 4 a 16 joueurs », a colour each in the solo");
         assertTrue(MapStore.ownModesOnly(BattleRoyaleMap.WORLD), "never a game of Bed Wars on it");
-        assertTrue(BattleRoyaleMap.isBattleRoyaleMap("ragoisles"));
+        assertTrue(BattleRoyaleMap.isBattleRoyaleMap("ragoatlas"));
         assertFalse(BattleRoyaleMap.isBattleRoyaleMap("Aquarium"));
+        assertFalse(BattleRoyaleMap.isBattleRoyaleMap("RagoIsles"), "the map of the v2, no more played");
         assertEquals(BattleRoyaleMap.BUILD_LIMIT, map.buildLimit(), "the anti-tower");
         assertEquals(BattleRoyaleMap.VOID_Y, map.voidY());
         // its points come back the same from its bedwars.yml
@@ -76,12 +77,12 @@ class BattleRoyaleMapTest {
         }
         assertTrue(DESIGN.chests.size() >= 16, "a chest of tier 1 for each player at least: " + DESIGN.chests.size());
         assertTrue(DESIGN.diamonds.size() >= 8, "tier 2: " + DESIGN.diamonds.size());
-        assertEquals(3, DESIGN.emeralds.size(), "tier 3: the keep and the two shrines");
+        assertEquals(4, DESIGN.emeralds.size(), "tier 3: the spire, the temple and the two shrines");
     }
 
     @Test
     void aGliderPutDownStandsFree() {
-        assertTrue(DESIGN.landings.size() >= 17, "the Crown, the eight islands and the islets: " + DESIGN.landings.size());
+        assertTrue(DESIGN.landings.size() >= 40, "the regions and the islets: " + DESIGN.landings.size());
         for (MapPoint landing : DESIGN.landings) {
             int x = landing.blockX();
             int y = landing.blockY();
@@ -94,7 +95,12 @@ class BattleRoyaleMapTest {
 
     @Test
     void theSupplyDropsFallOnTheMiddlesOpenToTheSky() {
-        assertEquals(9, DESIGN.middles.size(), "the Crown and its eight islands");
+        assertEquals(BattleRoyaleMap.Region.values().length, DESIGN.middles.size(), "one a region");
+        Set<BattleRoyaleMap.Region> regions = new HashSet<>();
+        for (MapPoint middle : DESIGN.middles) {
+            regions.add(BattleRoyaleMap.region(middle.x(), middle.z()));
+        }
+        assertEquals(BattleRoyaleMap.Region.values().length, regions.size(), "each in its own region");
         for (MapPoint middle : DESIGN.middles) {
             int x = middle.blockX();
             int z = middle.blockZ();
@@ -107,19 +113,61 @@ class BattleRoyaleMapTest {
     }
 
     @Test
-    void theBridgesLeadFromTheCrownToTheFourIsletsAroundIt() {
+    void theRegionsHaveANameEachThatFitsTheSidebar() {
+        assertEquals(9, BattleRoyaleMap.Region.values().length, "the Citadel and eight around it");
+        Set<String> titles = new HashSet<>();
+        for (BattleRoyaleMap.Region region : BattleRoyaleMap.Region.values()) {
+            assertTrue(titles.add(region.title), region + ": a name of its own");
+            assertTrue(region.title.length() <= 16, region + ": short enough for the sidebar");
+            assertEquals(region, BattleRoyaleMap.region(region.x, region.z), region + ": its middle is in it");
+        }
+        assertEquals(BattleRoyaleMap.Region.CITADEL, BattleRoyaleMap.region(3, -4));
+        assertEquals(BattleRoyaleMap.Region.FROSTPEAK, BattleRoyaleMap.region(0, -BattleRoyaleMap.RING - 30), "north");
+        assertEquals(BattleRoyaleMap.Region.OLD_HARBOR, BattleRoyaleMap.region(5, BattleRoyaleMap.RING), "south");
+        assertEquals(BattleRoyaleMap.Region.WILLOWMERE, BattleRoyaleMap.region(BattleRoyaleMap.RING, 4), "east");
+        assertEquals(BattleRoyaleMap.Region.QUARRY_HOLLOW, BattleRoyaleMap.region(-BattleRoyaleMap.RING, 0), "west");
+    }
+
+    @Test
+    void theLavaOfTheCraterStaysInItsObsidianWhenTheMapBreaks() {
+        int lava = 0;
+        for (Map.Entry<Long, CtfMaps.Piece> entry : PLAN.blocks.entrySet()) {
+            if (entry.getValue().material != Material.STATIONARY_LAVA) {
+                continue;
+            }
+            lava++;
+            long key = entry.getKey();
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            for (int[] side : new int[][] {{1, 0, 0}, {-1, 0, 0}, {0, 0, 1}, {0, 0, -1}, {0, -1, 0}}) {
+                CtfMaps.Piece next = PLAN.at(x + side[0], y + side[1], z + side[2]);
+                assertNotNull(next, "lava held at " + x + " " + y + " " + z);
+                assertTrue(next.material == Material.STATIONARY_LAVA || BattleRoyaleGame.staysInMap(next.material),
+                        "held by what stays: " + next.material + " by " + x + " " + y + " " + z);
+            }
+        }
+        assertTrue(lava > 0, "the crater of Emberforge");
+    }
+
+    @Test
+    void theBridgesLeadFromTheCitadelToTheFourIsletsAroundIt() {
         for (int i = 0; i <= BattleRoyaleMap.INNER; i++) {
             assertTrue(PLAN.solid(i, BattleRoyaleMap.FLOOR, 0), "east at " + i);
             assertTrue(PLAN.solid(-i, BattleRoyaleMap.FLOOR, 0), "west at " + i);
             assertTrue(PLAN.solid(0, BattleRoyaleMap.FLOOR, i), "south at " + i);
             assertTrue(PLAN.solid(0, BattleRoyaleMap.FLOOR, -i), "north at " + i);
         }
-        // the gates of the castle stand open on them
+        // the gates of the walls stand open on them, three wide
         for (int y = BattleRoyaleMap.Y; y < BattleRoyaleMap.Y + 3; y++) {
-            assertNull(PLAN.at(13, y, 0), "the east gate");
-            assertNull(PLAN.at(-13, y, 0), "the west gate");
-            assertNull(PLAN.at(0, y, 13), "the south gate");
-            assertNull(PLAN.at(0, y, -13), "the north gate");
+            for (int wall = 12; wall <= 13; wall++) {
+                for (int a = -1; a <= 1; a++) {
+                    assertNull(PLAN.at(wall, y, a), "the east gate");
+                    assertNull(PLAN.at(-wall, y, a), "the west gate");
+                    assertNull(PLAN.at(a, y, wall), "the south gate");
+                    assertNull(PLAN.at(a, y, -wall), "the north gate");
+                }
+            }
         }
     }
 
@@ -128,7 +176,7 @@ class BattleRoyaleMapTest {
         for (long key : PLAN.blocks.keySet()) {
             int y = Instance.yOf(key);
             assertTrue(y > BattleRoyaleMap.VOID_Y && y <= BattleRoyaleMap.BUILD_LIMIT, "y " + y);
-            assertTrue(Math.abs(Instance.xOf(key)) <= 100 && Math.abs(Instance.zOf(key)) <= 100, "within 100 blocks");
+            assertTrue(Math.abs(Instance.xOf(key)) <= 200 && Math.abs(Instance.zOf(key)) <= 200, "within 200 blocks");
         }
     }
 
@@ -140,7 +188,7 @@ class BattleRoyaleMapTest {
             int y = Instance.yOf(key);
             int z = Instance.zOf(key);
             CtfMaps.Piece piece = entry.getValue();
-            if (piece.material == Material.LEAVES) {
+            if (piece.material == Material.LEAVES || piece.material == Material.LEAVES_2) {
                 assertTrue((piece.data & 4) != 0, "leaves that never decay at " + x + " " + y + " " + z);
             } else if (piece.material == Material.LADDER) {
                 int[][] support = {{0, 1}, {0, -1}, {1, 0}, {-1, 0}};

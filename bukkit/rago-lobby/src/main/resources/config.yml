@@ -412,8 +412,9 @@ groupes:
     icone: FEATHER
     description:
       - "4 to 16 players glide down"
-      - "on the Rago Isles: loot, put"
-      - "your bed, the zone closes."
+      - "on the Rago Atlas, 9 regions:"
+      - "loot, pearls, Wind Boosts,"
+      - "break the map; the zone moves."
       - "Solo or duo."
   # Bed Hunt (Abel, 12/12; survival, 13/12): a sapling, for the wild valley the beds hide in
   bed-hunt:
@@ -2397,10 +2398,11 @@ modes:
       - "each for themselves: every"
       - "island of Rago Blaze."
   # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »,
-  # then « De 4 a 16 joueurs »): an open game on RagoIsles, a map of its own the plugin makes (battle-royale: in
-  # the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the sky, glide down, loot, put their
-  # bed, and the zone closes; one team here, the game puts each in a colour of its own. Last in the Duels, as
-  # each new mode
+  # then « De 4 a 16 joueurs »; 13/12, the v3): an open game on RagoAtlas, a map of its own in nine regions the
+  # plugin makes (battle-royale: in the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the
+  # sky, glide down, loot, break the map, cross it with ender pearls and Wind Boosts, put their bed, and the
+  # zone closes toward a region; one team here, the game puts each in a colour of its own. Last in the Duels,
+  # as each new mode
   battle-royale-solo:
     nom: "&aBattle Royale Solo"
     categorie: duels

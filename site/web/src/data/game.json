@@ -392,7 +392,7 @@
     {
       "id": "battle-royale",
       "name": "Battle Royale",
-      "description": "4 to 16 players glide down on the Rago Isles: loot, put your bed, the zone closes. Solo or duo.",
+      "description": "4 to 16 players glide down on the Rago Atlas, 9 regions: loot, pearls, Wind Boosts, break the map; the zone moves. Solo or duo.",
       "modes": [
         "battle-royale-solo",
         "battle-royale-duo"
