@@ -2,9 +2,11 @@ package gg.rago.bedwars;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.EnumSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.Set;
 import org.bukkit.Material;
 
 /**
@@ -36,6 +38,10 @@ import org.bukkit.Material;
  * depths: the treehouse, the summit of the Crag, the mine, the watchtower, the bell tower, the
  * attic. Made with a fixed seed: the same map each time. The design is a starting value, to confirm
  * with Abel.
+ *
+ * <p>In a game, the players break the ground, the rock and the trees of the valley, not its buildings
+ * nor its camps; the game puts ore outcrops, buried chests and more workbenches on its open ground,
+ * for that game only ({@link Survey}): the blocks of the map stay the same.
  */
 final class BedHuntMap {
 
@@ -49,6 +55,9 @@ final class BedHuntMap {
     static final int FLAT = FLOOR + 2;
     /** The beds go within this distance of the middle: in the valley, never on its mountains. */
     static final int VALLEY = 48;
+    /** The middle of the valley, round the Great Oak, from this far to this far from its middle: exposed. */
+    static final int MIDDLE_FROM = 10;
+    static final int MIDDLE_TO = 18;
     /** The foot of the mountains is about this far from the middle (a little more or less with the angle)... */
     static final int RIM = 51;
     /** ...their cliff this high there at least (the valley is never higher than FLOOR + 4 near them)... */
@@ -72,6 +81,8 @@ final class BedHuntMap {
     static final int CRAG_Z = -29;
     static final int CRAG_RADIUS = 17;
     static final int CRAG_HEIGHT = 13;
+    /** The heights of the Crag: its ground this high at least, seen from all over the valley. */
+    static final int HEIGHTS_Y = FLOOR + 10;
     static final int VILLAGE_X = 2;
     static final int VILLAGE_Z = 33;
     static final int VILLAGE_RADIUS = 14;
@@ -135,7 +146,7 @@ final class BedHuntMap {
         return new MapPoint(side * (CAMP_X + 2), FLAT + 1, 0, side < 0 ? 90f : -90f, 0f);
     }
 
-    /** True within the valley, where a bed may go: not on the mountains around it. */
+    /** True within the valley, where a bed may go and a block be broken: not on the mountains around it. */
     static boolean inValley(double x, double z) {
         return x * x + z * z <= VALLEY * VALLEY;
     }
@@ -148,6 +159,7 @@ final class BedHuntMap {
     /** The points of the map: the camps of the two teams (their spawn and the bed of a team that did not hide it), the chests. */
     static void layout(BedwarsMap map) {
         Wilds wilds = design();
+        survey = new Survey(wilds);
         for (TeamColor color : TEAMS) {
             int side = side(color);
             BedwarsMap.Team team = map.team(color);
@@ -174,6 +186,180 @@ final class BedHuntMap {
         return wilds;
     }
 
+    /** What a game needs of the map: worked out at the layout of the map, else at the start of the server (away from its thread). */
+    private static volatile Survey survey;
+
+    /** What a game needs of the map: worked out at the layout of the map, else now. */
+    static Survey survey() {
+        Survey known = survey;
+        if (known == null) {
+            known = new Survey(design());
+            survey = known;
+        }
+        return known;
+    }
+
+    /** True round the Great Oak, in the middle of the valley, where every trail meets: exposed. */
+    static boolean inMiddle(int x, int z) {
+        int square = x * x + z * z;
+        return square >= MIDDLE_FROM * MIDDLE_FROM && square <= MIDDLE_TO * MIDDLE_TO;
+    }
+
+    /** True high on the Crag, seen from all over the valley: exposed. */
+    static boolean onHeights(int x, int y, int z) {
+        return Math.hypot(x - CRAG_X, z - CRAG_Z) < CRAG_RADIUS && y >= HEIGHTS_Y;
+    }
+
+    /** True for an exposed place, where the best of the ore and the loot lies: the middle, the heights of the Crag. */
+    static boolean exposed(int x, int y, int z) {
+        return inMiddle(x, z) || onHeights(x, y, z);
+    }
+
+    /**
+     * What a game of Bed Hunt needs of the map, worked out once from its plan: the columns nobody
+     * breaks (the buildings and the camps, and round them), how deep each column goes (nobody digs
+     * through to the void, nor under the ground of the next column), the open ground where the game
+     * puts its ore outcrops, its buried chests and its workbenches for one game.
+     */
+    static final class Survey {
+        /** The farthest from the middle a spot of the open ground is: well inside the valley. */
+        static final int REACH = VALLEY - 4;
+        /** The tops of the ground a spot of the open ground may have. */
+        private static final Set<Material> GROUND = EnumSet.of(Material.GRASS, Material.DIRT, Material.STONE,
+                Material.COBBLESTONE, Material.MOSSY_COBBLESTONE);
+        /** What may grow on a spot of the open ground: it goes where the game puts something. */
+        static final Set<Material> PLANTS = EnumSet.of(Material.LONG_GRASS, Material.YELLOW_FLOWER, Material.RED_ROSE,
+                Material.DOUBLE_PLANT, Material.DEAD_BUSH, Material.BROWN_MUSHROOM, Material.RED_MUSHROOM);
+        /**
+         * The landmarks a workbench of the game goes by (x, z): the Great Oak, the mouth of the cave,
+         * the farm, the lake, the watchtower (the camps, the village and the cabin have theirs).
+         */
+        static final int[][] LANDMARKS = {{0, 0}, {CAVE_SOUTH[CAVE_SOUTH.length - 1][0], CAVE_SOUTH[CAVE_SOUTH.length - 1][2]},
+            {FARM_X, FARM_Z}, {LAKE_X, LAKE_Z}, {TOWER_X, TOWER_Z}};
+
+        private final boolean[][] kept = new boolean[SIZE][SIZE];
+        /** The lowest block of each column (NONE: no block). */
+        private final int[][] bottom = new int[SIZE][SIZE];
+        /** The top of the ground of each column of the open ground, NONE for the others. */
+        private final int[][] open = new int[SIZE][SIZE];
+        /**
+         * The open ground, {x, top, z}: in the valley, off the buildings, the camps, the trails and
+         * the water, grass, earth or rock with nothing on it but plants, three blocks of room over
+         * it, a step of one block at most to its neighbours.
+         */
+        final List<int[]> ground = new ArrayList<>();
+        /** The middles of the outcrops that fit, {x, top, z}: open, three of its sides at least open, a block higher or lower at most. */
+        final List<int[]> outcrops = new ArrayList<>();
+        /** The blocks of the workbenches of the game, {x, y, z}: on the open ground nearest to each landmark. */
+        final List<int[]> benches = new ArrayList<>();
+
+        Survey(Wilds wilds) {
+            for (int[] row : bottom) {
+                Arrays.fill(row, NONE);
+            }
+            for (int[] row : open) {
+                Arrays.fill(row, NONE);
+            }
+            for (long key : wilds.d.plan.blocks.keySet()) {
+                int x = Instance.xOf(key);
+                int z = Instance.zOf(key);
+                if (Wilds.in(x, z)) {
+                    int y = Instance.yOf(key);
+                    int was = bottom[x + EDGE][z + EDGE];
+                    bottom[x + EDGE][z + EDGE] = was == NONE ? y : Math.min(was, y);
+                }
+            }
+            for (int x = -EDGE; x <= EDGE; x++) {
+                for (int z = -EDGE; z <= EDGE; z++) {
+                    kept[x + EDGE][z + EDGE] = wilds.kept(x, z);
+                    if (isOpen(wilds, x, z)) {
+                        open[x + EDGE][z + EDGE] = wilds.top(x, z);
+                        ground.add(new int[] {x, wilds.top(x, z), z});
+                    }
+                }
+            }
+            for (int[] spot : ground) {
+                if (sides(spot[0], spot[1], spot[2]).size() >= 3) {
+                    outcrops.add(spot);
+                }
+            }
+            for (int[] landmark : LANDMARKS) {
+                int[] best = null;
+                double nearest = Double.MAX_VALUE;
+                for (int[] spot : ground) {
+                    double distance = Math.hypot(spot[0] - landmark[0], spot[2] - landmark[1]);
+                    if (distance < nearest) {
+                        nearest = distance;
+                        best = spot;
+                    }
+                }
+                if (best != null) {
+                    benches.add(new int[] {best[0], best[1] + 1, best[2]});
+                }
+            }
+        }
+
+        private static boolean isOpen(Wilds wilds, int x, int z) {
+            if (x * x + z * z > REACH * REACH || !wilds.valley(x, z) || wilds.taken(x, z) || wilds.water(x, z)
+                    || wilds.nearWater(x, z, 2) || wilds.steepness(x, z) > 1) {
+                return false;
+            }
+            int top = wilds.top(x, z);
+            CtfMaps.Piece surface = wilds.d.plan.at(x, top, z);
+            if (surface == null || !GROUND.contains(surface.material)) {
+                return false;
+            }
+            for (int y = top + 1; y <= top + 3; y++) {
+                CtfMaps.Piece over = wilds.d.plan.at(x, y, z);
+                if (over != null && !PLANTS.contains(over.material)) {
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        /** The open sides of an outcrop's middle (x, top, z), each {x, its top, z}: a block higher or lower at most. */
+        List<int[]> sides(int x, int top, int z) {
+            List<int[]> sides = new ArrayList<>();
+            for (int[] side : SIDES) {
+                int other = open(x + side[0], z + side[1]);
+                if (other != NONE && Math.abs(other - top) <= 1) {
+                    sides.add(new int[] {x + side[0], other, z + side[1]});
+                }
+            }
+            return sides;
+        }
+
+        /** The top of the open ground at (x, z), NONE where it is not open. */
+        int open(int x, int z) {
+            return Wilds.in(x, z) ? open[x + EDGE][z + EDGE] : NONE;
+        }
+
+        /** True for a column of a building or a camp, or round one, or out of the map: nobody breaks anything there. */
+        boolean kept(int x, int z) {
+            return !Wilds.in(x, z) || kept[x + EDGE][z + EDGE];
+        }
+
+        /**
+         * True if the block at (x, y, z) may go and leave the valley whole: a block of its column
+         * stays under it, and the next columns go as deep, so that no hole opens onto the void, nor
+         * under the ground of a next column (the air under the map).
+         */
+        boolean holds(int x, int y, int z) {
+            if (!Wilds.in(x, z) || bottom[x + EDGE][z + EDGE] == NONE || y <= bottom[x + EDGE][z + EDGE]) {
+                return false;
+            }
+            for (int[] side : SIDES) {
+                int sx = x + side[0];
+                int sz = z + side[1];
+                if (!Wilds.in(sx, sz) || bottom[sx + EDGE][sz + EDGE] == NONE || y < bottom[sx + EDGE][sz + EDGE]) {
+                    return false;
+                }
+            }
+            return true;
+        }
+    }
+
     /** The making of the map: the heights of its ground first, then its blocks. */
     static final class Wilds {
         final BattleRoyaleMap.Design d = new BattleRoyaleMap.Design();
@@ -186,6 +372,11 @@ final class BedHuntMap {
         private final boolean[][] lake = new boolean[SIZE][SIZE];
         /** The columns of a building, a camp, a trail or a cave's mouth, and round them: no tree there. */
         private final boolean[][] taken = new boolean[SIZE][SIZE];
+        /**
+         * The columns of a building or a camp, and round them: nobody breaks a block there in a game
+         * (not the trails, not the cave). Kept apart from the blocks: the map stays as it is.
+         */
+        private final boolean[][] kept = new boolean[SIZE][SIZE];
         /** The trails (1, of beaten earth) and the paths of the village (2, of gravel). */
         private final byte[][] path = new byte[SIZE][SIZE];
         private final List<int[]> trunks = new ArrayList<>();
@@ -239,14 +430,25 @@ final class BedHuntMap {
             return in(x, z) ? path[x + EDGE][z + EDGE] : 0;
         }
 
+        /** The columns of a building, a camp, and round them: no tree there, nothing broken there in a game. */
         private void take(int x1, int z1, int x2, int z2) {
+            take(x1, z1, x2, z2, true);
+        }
+
+        private void take(int x1, int z1, int x2, int z2, boolean keep) {
             for (int x = Math.min(x1, x2); x <= Math.max(x1, x2); x++) {
                 for (int z = Math.min(z1, z2); z <= Math.max(z1, z2); z++) {
                     if (in(x, z)) {
                         taken[x + EDGE][z + EDGE] = true;
+                        kept[x + EDGE][z + EDGE] |= keep;
                     }
                 }
             }
+        }
+
+        /** True for a column of a building or a camp, or round one: nothing of it is broken in a game. */
+        boolean kept(int x, int z) {
+            return !in(x, z) || kept[x + EDGE][z + EDGE];
         }
 
         /** The height where a player walks at (x, z): on the ground, or swimming at the top of the water. */
@@ -676,7 +878,8 @@ final class BedHuntMap {
                 for (int[] at : samples(tunnel)) {
                     boolean mouth = top(at[0], at[2]) <= at[1] + 1;
                     dig(at[0], at[1], at[2]);
-                    take(at[0] - 2, at[2] - 2, at[0] + 2, at[2] + 2);
+                    // no tree at the cave's mouth; its rock is broken as any
+                    take(at[0] - 2, at[2] - 2, at[0] + 2, at[2] + 2, false);
                     if (mouth) {
                         break;
                     }
@@ -821,7 +1024,8 @@ final class BedHuntMap {
             d.set(bx + 1, east + 4, bz, Material.TORCH, 5);
             d.set(bx + 1, top(bx + 1, bz + 1) + 1, bz + 1, Material.MOSSY_COBBLESTONE);
             d.set(bx + 2, top(bx + 2, bz) + 1, bz, Material.STEP, 3);
-            take(bx - 2, bz - 2, bx + 3, bz + 2);
+            // no tree by the cairn; the rock of the summit, over the mine, is dug as any
+            take(bx - 2, bz - 2, bx + 3, bz + 2, false);
         }
 
         // --- The camps ---------------------------------------------------------------------------------

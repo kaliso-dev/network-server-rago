@@ -413,15 +413,15 @@ groupes:
       - "on the Rago Isles: loot, put"
       - "your bed, the zone closes."
       - "Solo or duo."
-  # Bed Hunt (Abel, 12/12): a sapling, for the wild valley the beds hide in
+  # Bed Hunt (Abel, 12/12; survival, 13/12): a sapling, for the wild valley the beds hide in
   bed-hunt:
     nom: "&aBed Hunt"
     icone: SAPLING
     description:
       - "Hide your bed anywhere in a"
       - "wild valley, then hunt the"
-      - "enemy bed. No blocks, no"
-      - "bridges: loot and listen."
+      - "enemy bed. Mine, craft and"
+      - "loot: no blocks to place."
   # Rail Rush (Abel, 12/12): rails, for the track each team lays for its cart
   rail-rush:
     nom: "&aRail Rush"

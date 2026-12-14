@@ -1,17 +1,21 @@
 package gg.rago.bedwars;
 
+import gg.rago.bedwars.ShopItem.Category;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.Effect;
@@ -31,8 +35,11 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.inventory.meta.FireworkMeta;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.material.Attachable;
+import org.bukkit.material.MaterialData;
 import org.bukkit.potion.PotionEffect;
 import org.bukkit.potion.PotionEffectType;
+import org.bukkit.util.Vector;
 
 /**
  * Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la map et
@@ -41,6 +48,16 @@ import org.bukkit.potion.PotionEffectType;
  * for it. Two teams (1v1, 2v2). No block to place, no bridge, no shop: the wooden sword and the
  * leather armour of the team, a Tracker (a compass), and loot chests in the buildings (tier 1) and at
  * the tops and in the depths (tier 2); an armour found is worn at once and kept.
+ *
+ * <p>Survival (Abel, 13/12: « style survie on peut casser la map et se stuff ? »), on the Rago Wilds:
+ * the players break the ground, the rock and the trees of the valley (not its buildings, its camps
+ * nor its mountains, nothing that opens onto the void, nothing by the water), and mine the ores:
+ * iron, gold and diamonds give the ingot or the diamond at once, no furnace ({@link #drop}). The game
+ * puts, for that game only and drawn at random, ore outcrops on the open ground (iron all over, gold
+ * nearer the middle, diamonds only in the exposed places: round the Great Oak, high on the Crag),
+ * buried chests (the best ones in the exposed places) and workbenches by the landmarks, besides those
+ * of the camps, the village and the cabin. A workbench crafts pickaxes, swords, armours and golden
+ * apples ({@link Recipe}); a pickaxe crafted is kept through the deaths, the rest goes to the killer.
  *
  * <p>First, bed-hunt.cache-secondes to hide the team's bed anywhere in the valley: a right click on
  * the top of a block puts it down there, its head the way the player looks. Meanwhile the players
@@ -61,19 +78,20 @@ final class BedHuntGame extends BedwarsGame {
 
     /**
      * What the loot chests hold, by tier (those of the buildings, those of the tops and the depths):
-     * ids of the items of the shop, each with its amount if more than one; a chest gets
-     * {@link #DRAWS} of them, drawn at random. The armours (chainmail, iron_boots) are worn once
-     * taken. No block, no ender pearl, nothing that blows up: nobody leaves the valley, nobody breaks
-     * it. Choices of Claude, to set in game with Abel.
+     * ids of the items of the shop or of the resources of the workbenches ({@link #resourceOfLoot}),
+     * each with its amount if more than one; a chest gets {@link #DRAWS} of them, drawn at random. The
+     * armours (chainmail, iron_boots) are worn once taken. No block, no ender pearl, nothing that
+     * blows up: nobody leaves the valley. Choices of Claude, to set in game with Abel.
      */
     static final String[][] LOOT = {
-        {"stone_sword", "chainmail", "golden_apple 2", "bow", "arrow 8", "speed"},
-        {"iron_sword", "iron_boots", "golden_apple 3", "bow", "arrow 16", "speed", "invisibility"},
+        {"stone_sword", "chainmail", "golden_apple", "bow", "arrow 8", "speed", "iron_ingot 3", "gold_ingot 2"},
+        {"iron_sword", "iron_boots", "golden_apple 2", "bow", "arrow 16", "speed", "invisibility", "diamond 2", "iron_ingot 4"},
     };
     /** How many items a loot chest of each tier holds. */
     static final int[] DRAWS = {3, 4};
-    /** The names of the loot chests, by tier. */
+    /** The names of the loot chests, by tier; those of the buried chests. */
     private static final String[] CHEST_NAMES = {"Wild Chest", "Treasure Chest"};
+    private static final String[] BURIED_NAMES = {"Buried Chest", "Buried Treasure"};
     /** Once the beds are shown, a firework rises over each one every this many seconds. */
     static final int FIREWORK_SECONDS = 10;
     /** The drum of a bed's beat is heard this far: 16 blocks a volume of 1. */
@@ -83,12 +101,86 @@ final class BedHuntGame extends BedwarsGame {
     /** A team that did not hide its bed gets it put down this far at most from one of its players (blocks). */
     static final int AUTO_RADIUS = 3;
 
+    /** The ore outcrops the game puts on the open ground: of iron all over, of gold nearer the middle, of diamond in the exposed places. */
+    static final int IRON_OUTCROPS = 12;
+    static final int GOLD_OUTCROPS = 4;
+    static final int DIAMOND_OUTCROPS = 2;
+    /** The gold outcrops this far from the middle at most (blocks). */
+    static final int GOLD_WITHIN = 34;
+    /** The buried chests: of tier 2 in the exposed places, of tier 1 anywhere on the open ground. */
+    static final int EXPOSED_CHESTS = 2;
+    static final int BURIED_CHESTS = 3;
+    /** The least distance between two things the game puts on the open ground, and from the chests of the map (blocks). */
+    static final int APART = 6;
+    /**
+     * The blocks of the Rago Wilds a player breaks (where the map lets them, {@link #whyKept}): the
+     * ground, the rock, the ores, the trees, the plants. Not the buildings, the chests, the workbenches.
+     */
+    static final Set<Material> NATURAL = EnumSet.of(Material.GRASS, Material.DIRT, Material.STONE, Material.COBBLESTONE,
+            Material.MOSSY_COBBLESTONE, Material.SAND, Material.GRAVEL, Material.CLAY, Material.SANDSTONE, Material.LOG,
+            Material.LOG_2, Material.LEAVES, Material.LEAVES_2, Material.COAL_ORE, Material.IRON_ORE, Material.GOLD_ORE,
+            Material.DIAMOND_ORE, Material.LONG_GRASS, Material.YELLOW_FLOWER, Material.RED_ROSE, Material.DOUBLE_PLANT,
+            Material.DEAD_BUSH, Material.BROWN_MUSHROOM, Material.RED_MUSHROOM);
+    /** The resources of the workbenches, in the order of the costs of {@link Recipe}. */
+    static final String[] RESOURCES = {"Wood", "Cobblestone", "Iron", "Gold", "Diamond"};
+    /** The pickaxes, by tier (1 to 3). */
+    static final String[] PICKAXE_NAMES = {"", "Wooden Pickaxe", "Stone Pickaxe", "Iron Pickaxe"};
+    private static final Material[] PICKAXES = {Material.AIR, Material.WOOD_PICKAXE, Material.STONE_PICKAXE,
+        Material.IRON_PICKAXE};
+    /** The swords by tier (0 wooden to 3 diamond), and their ids in the shop. */
+    private static final Material[] SWORDS = {Material.WOOD_SWORD, Material.STONE_SWORD, Material.IRON_SWORD,
+        Material.DIAMOND_SWORD};
+    private static final String[] SWORD_IDS = {"wooden_sword", "stone_sword", "iron_sword", "diamond_sword"};
+    private static final BlockFace[] SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST};
+    private static final BlockFace[] WET_SIDES = {BlockFace.NORTH, BlockFace.SOUTH, BlockFace.EAST, BlockFace.WEST,
+        BlockFace.UP};
+    static final String BENCH_TITLE = "Workbench";
+
+    /**
+     * What a workbench crafts: its name, its icon, what it gives (a pickaxe, a sword, an armour of a
+     * tier; a golden apple), and what it costs, in wood (the logs of the trees), cobblestone, iron,
+     * gold and diamonds. Choices of Claude, to set in game with Abel.
+     */
+    enum Recipe {
+        WOODEN_PICKAXE("Wooden Pickaxe", Material.WOOD_PICKAXE, Kind.PICKAXE, 1, 2, 0, 0, 0, 0),
+        STONE_PICKAXE("Stone Pickaxe", Material.STONE_PICKAXE, Kind.PICKAXE, 2, 1, 3, 0, 0, 0),
+        IRON_PICKAXE("Iron Pickaxe", Material.IRON_PICKAXE, Kind.PICKAXE, 3, 1, 0, 3, 0, 0),
+        STONE_SWORD("Stone Sword", Material.STONE_SWORD, Kind.SWORD, 1, 1, 2, 0, 0, 0),
+        IRON_SWORD("Iron Sword", Material.IRON_SWORD, Kind.SWORD, 2, 1, 0, 2, 0, 0),
+        DIAMOND_SWORD("Diamond Sword", Material.DIAMOND_SWORD, Kind.SWORD, 3, 1, 0, 0, 0, 2),
+        CHAINMAIL_ARMOR("Chainmail Armor", Material.CHAINMAIL_CHESTPLATE, Kind.ARMOUR, 1, 0, 0, 3, 0, 0),
+        IRON_ARMOR("Iron Armor", Material.IRON_CHESTPLATE, Kind.ARMOUR, 2, 0, 0, 6, 0, 0),
+        DIAMOND_ARMOR("Diamond Armor", Material.DIAMOND_CHESTPLATE, Kind.ARMOUR, 3, 0, 0, 0, 0, 4),
+        GOLDEN_APPLE("Golden Apple", Material.GOLDEN_APPLE, Kind.APPLE, 0, 0, 0, 0, 3, 0);
+
+        enum Kind { PICKAXE, SWORD, ARMOUR, APPLE }
+
+        final String title;
+        final Material icon;
+        final Kind kind;
+        final int tier;
+        /** Wood, cobblestone, iron, gold, diamonds. */
+        final int[] cost;
+
+        Recipe(String title, Material icon, Kind kind, int tier, int... cost) {
+            this.title = title;
+            this.icon = icon;
+            this.kind = kind;
+            this.tier = tier;
+            this.cost = cost;
+        }
+    }
+
     static final String BED_NAME = ChatColor.GREEN + "Hide your Bed" + ChatColor.GRAY + " (right click on a block)";
     static final String TRACKER_NAME = ChatColor.AQUA + "Tracker";
     private static final String CHECK = "✔";
     private static final String CROSS = "✘";
 
     private final BedwarsSettings.BedHuntRules hunt;
+    /** The Rago Wilds as the game needs it; null on another map: nothing of it is broken, nothing crafted. */
+    private final BedHuntMap.Survey survey;
+    /** The pickaxe each player crafted (1 wooden, 2 stone, 3 iron): kept through the deaths. */
+    private final Map<UUID, Integer> pickaxes = new HashMap<>();
     /** The loot chests, by the key of their block, and their tier. */
     private final Map<Long, Inventory> loot = new HashMap<>();
     private final Map<Long, Integer> tiers = new HashMap<>();
@@ -110,6 +202,7 @@ final class BedHuntGame extends BedwarsGame {
         // team.bed stays true while the beds are hidden: nobody is out then, away or dead (a team's
         // bed is hidden once its hiddenBed is set)
         this.hunt = settings.bedHunt();
+        this.survey = BedHuntMap.WORLD.equalsIgnoreCase(instance.map().world()) ? BedHuntMap.survey() : null;
     }
 
     // --- What Bed Hunt changes ------------------------------------------------------------------
@@ -148,6 +241,9 @@ final class BedHuntGame extends BedwarsGame {
         for (MapPoint point : map.diamonds()) {
             lootChest(point, 2);
         }
+        if (survey != null) {
+            dress(map);
+        }
     }
 
     /** The points of the chests of tier 1: those of the Rago Wilds; on another map, the forges of its teams. */
@@ -178,10 +274,14 @@ final class BedHuntGame extends BedwarsGame {
         return phase == Phase.PLAYING && hunting;
     }
 
-    /** The wooden sword, the armour, the Tracker, and the bed while the team hides it. */
+    /** The wooden sword, the armour, the pickaxe crafted, the Tracker, and the bed while the team hides it. */
     @Override
     void giveKit(Player player, Gamer gamer) {
         bedwarsKit(player, gamer);
+        Integer pickaxe = pickaxes.get(gamer.id);
+        if (pickaxe != null) {
+            give(player, gamer, pickaxeItem(pickaxe), Category.TOOLS);
+        }
         give(player, gamer, trackerItem(), null);
         if (!hunting && gamer.team.hiddenBed == null) {
             give(player, gamer, bedItem(), null);
@@ -193,7 +293,8 @@ final class BedHuntGame extends BedwarsGame {
     void welcome(Player player, Gamer gamer) {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + ": you are in the "
                 + gamer.team.color.coloured() + ChatColor.GREEN + " team. Hide your bed anywhere in the valley, then find and"
-                + " break the enemy bed. No blocks, no bridges: loot the chests.");
+                + " break the enemy bed. No blocks to place, no bridges: " + (survey != null ? "mine the ground, the rock, the trees and the"
+                + " ores, craft at the workbenches, loot the chests (some are buried)." : "loot the chests."));
         player.sendMessage(ChatColor.GRAY + "You have " + hunt.hideSeconds + " s to hide it (right click on the top of a"
                 + " block): nobody sees the enemies nor hurts anybody then. Your Tracker points to your bed; a kill points it to"
                 + " the victim's bed for " + hunt.killRevealSeconds + " s. Every bed beats each " + hunt.heartbeatSeconds
@@ -916,9 +1017,9 @@ final class BedHuntGame extends BedwarsGame {
         }
     }
 
-    /** What a death takes away rather than gives: the wooden sword of the kit, the bed, the Tracker. */
+    /** What a death takes away rather than gives: the wooden sword of the kit, the pickaxe (given again), the bed, the Tracker. */
     static boolean keptOnDeath(ItemStack item) {
-        return item.getType() == Material.WOOD_SWORD || keeps(item);
+        return item.getType() == Material.WOOD_SWORD || pickaxeTier(item) > 0 || keeps(item);
     }
 
     /** Into the player's inventory, or at their feet without room. */
@@ -943,8 +1044,13 @@ final class BedHuntGame extends BedwarsGame {
         if (block.getType() != Material.AIR) {
             return;
         }
+        lootChest(block, tier, CHEST_NAMES[tier - 1]);
+    }
+
+    /** A loot chest of this tier, of this name, there. */
+    private void lootChest(Block block, int tier, String name) {
         instance.build(block, Material.CHEST, (byte) 0);
-        Inventory chest = Bukkit.createInventory(null, 27, CHEST_NAMES[tier - 1]);
+        Inventory chest = Bukkit.createInventory(null, 27, name);
         fill(chest, tier);
         long key = Instance.key(block.getX(), block.getY(), block.getZ());
         loot.put(key, chest);
@@ -973,13 +1079,17 @@ final class BedHuntGame extends BedwarsGame {
         }
     }
 
-    /** The item of an entry of the loot ("arrow 8"): an armour to wear, or the item of the shop. */
+    /** The item of an entry of the loot ("arrow 8"): an armour to wear, a resource, or the item of the shop. */
     private ItemStack lootItem(String entry) {
         String id = FireballRoyaleGame.lootId(entry);
         int amount = FireballRoyaleGame.lootAmount(entry);
         int armour = FireballRoyaleGame.armourOfLoot(id);
         if (armour > 0) {
             return FireballRoyaleGame.armourItem(armour);
+        }
+        Material resource = resourceOfLoot(id);
+        if (resource != null) {
+            return new ItemStack(resource, amount);
         }
         ShopItem item = catalog.byId(id);
         if (item == null || gamers.isEmpty()) {
@@ -990,11 +1100,553 @@ final class BedHuntGame extends BedwarsGame {
         return stack;
     }
 
+    /** The resource an entry of the loot gives ("iron_ingot", "gold_ingot", "diamond"), null for any other. */
+    static Material resourceOfLoot(String id) {
+        switch (id) {
+            case "iron_ingot":
+                return Material.IRON_INGOT;
+            case "gold_ingot":
+                return Material.GOLD_INGOT;
+            case "diamond":
+                return Material.DIAMOND;
+            default:
+                return null;
+        }
+    }
+
     /** A loot chest holds its loot, for whoever gets there first. */
     @Override
     Inventory chest(Block block, Gamer gamer) {
         Inventory chest = loot.get(Instance.key(block.getX(), block.getY(), block.getZ()));
         return chest != null ? chest : super.chest(block, gamer);
+    }
+
+    /** A chest hit with iron, gold or diamonds in hand: they stay in hand (the loot chests are nobody's to fill). */
+    @Override
+    void deposit(Player player, Block block) {
+    }
+
+    // --- Survival: what the game puts on the Rago Wilds ------------------------------------------
+
+    /**
+     * For this game only, drawn at random on the open ground ({@link BedHuntMap.Survey}): the
+     * workbenches by the landmarks, the diamond outcrops (one high on the Crag, one round the Great
+     * Oak), the gold ones, the buried chests of the exposed places, the iron outcrops, the other
+     * buried chests; each {@value #APART} blocks at least from the others and from the chests of the
+     * map.
+     */
+    private void dress(BedwarsMap map) {
+        World world = instance.world();
+        Random random = ThreadLocalRandom.current();
+        List<int[]> used = new ArrayList<>();
+        for (MapPoint point : chestPoints(map)) {
+            used.add(new int[] {point.blockX(), point.blockY(), point.blockZ()});
+        }
+        for (MapPoint point : map.diamonds()) {
+            used.add(new int[] {point.blockX(), point.blockY(), point.blockZ()});
+        }
+        for (int[] bench : survey.benches) {
+            if (put(world.getBlockAt(bench[0], bench[1], bench[2]), Material.WORKBENCH, 0)) {
+                used.add(bench);
+            }
+        }
+        List<int[]> diamonds = draw(only(survey.outcrops, spot -> BedHuntMap.onHeights(spot[0], spot[1], spot[2])), 1, APART,
+                used, random);
+        diamonds.addAll(draw(only(survey.outcrops, spot -> BedHuntMap.inMiddle(spot[0], spot[2])),
+                DIAMOND_OUTCROPS - diamonds.size(), APART, used, random));
+        for (int[] at : diamonds) {
+            outcrop(at, Material.DIAMOND_ORE, Material.GOLD_ORE, random);
+        }
+        for (int[] at : draw(only(survey.outcrops, spot -> spot[0] * spot[0] + spot[2] * spot[2] <= GOLD_WITHIN * GOLD_WITHIN),
+                GOLD_OUTCROPS, APART, used, random)) {
+            outcrop(at, Material.GOLD_ORE, Material.IRON_ORE, random);
+        }
+        for (int[] at : draw(only(survey.ground, spot -> BedHuntMap.exposed(spot[0], spot[1], spot[2])), EXPOSED_CHESTS, APART,
+                used, random)) {
+            buriedChest(at, 2);
+        }
+        for (int[] at : draw(survey.outcrops, IRON_OUTCROPS, APART, used, random)) {
+            outcrop(at, Material.IRON_ORE, Material.IRON_ORE, random);
+        }
+        for (int[] at : draw(survey.ground, BURIED_CHESTS, APART, used, random)) {
+            buriedChest(at, 1);
+        }
+    }
+
+    /** The spots of these that pass this test. */
+    static List<int[]> only(List<int[]> spots, Predicate<int[]> test) {
+        List<int[]> kept = new ArrayList<>();
+        for (int[] spot : spots) {
+            if (test.test(spot)) {
+                kept.add(spot);
+            }
+        }
+        return kept;
+    }
+
+    /**
+     * Up to this many spots ({x, y, z}) drawn at random among these, each this far at least (across)
+     * from those used already, which they join.
+     */
+    static List<int[]> draw(List<int[]> spots, int count, int apart, List<int[]> used, Random random) {
+        List<int[]> order = new ArrayList<>(spots);
+        Collections.shuffle(order, random);
+        List<int[]> drawn = new ArrayList<>();
+        for (int[] spot : order) {
+            if (drawn.size() >= count) {
+                break;
+            }
+            if (farFrom(spot, used, apart)) {
+                drawn.add(spot);
+                used.add(spot);
+            }
+        }
+        return drawn;
+    }
+
+    static boolean farFrom(int[] spot, List<int[]> others, int apart) {
+        for (int[] other : others) {
+            int dx = spot[0] - other[0];
+            int dz = spot[2] - other[2];
+            if (dx * dx + dz * dz < apart * apart) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /**
+     * An outcrop of stone on the open ground at {x, top, z}: its middle two blocks high, that ore on
+     * top, seen from afar; its open sides a block high, one of them of the other ore.
+     */
+    private void outcrop(int[] at, Material top, Material side, Random random) {
+        World world = instance.world();
+        if (!put(world.getBlockAt(at[0], at[1] + 1, at[2]), Material.STONE, 0)) {
+            return;
+        }
+        put(world.getBlockAt(at[0], at[1] + 2, at[2]), top, 0);
+        List<int[]> sides = survey.sides(at[0], at[1], at[2]);
+        int ore = sides.isEmpty() ? -1 : random.nextInt(sides.size());
+        for (int i = 0; i < sides.size(); i++) {
+            int[] spot = sides.get(i);
+            // a little andesite in the stone, as in the rock of the map
+            put(world.getBlockAt(spot[0], spot[1] + 1, spot[2]), i == ore ? side : Material.STONE,
+                    i == ore || random.nextInt(3) > 0 ? 0 : 5);
+        }
+    }
+
+    /** A chest of this tier in the ground at {x, top, z}: its lid level with the grass. */
+    private void buriedChest(int[] at, int tier) {
+        Block block = instance.world().getBlockAt(at[0], at[1], at[2]);
+        if (!NATURAL.contains(block.getType())) {
+            return;
+        }
+        Block above = block.getRelative(BlockFace.UP);
+        if (BedHuntMap.Survey.PLANTS.contains(above.getType())) {
+            instance.build(above, Material.AIR, (byte) 0);
+        }
+        lootChest(block, tier, BURIED_NAMES[tier - 1]);
+    }
+
+    /** A block of the game where the map has air or a plant (the plant over it goes too): false where something else is. */
+    private boolean put(Block block, Material type, int data) {
+        if (block.getType() != Material.AIR && !BedHuntMap.Survey.PLANTS.contains(block.getType())) {
+            return false;
+        }
+        instance.build(block, type, (byte) data);
+        Block above = block.getRelative(BlockFace.UP);
+        if (BedHuntMap.Survey.PLANTS.contains(above.getType())) {
+            instance.build(above, Material.AIR, (byte) 0);
+        }
+        return true;
+    }
+
+    // --- Survival: breaking the map ----------------------------------------------------------------
+
+    /** On the Rago Wilds, the ground, the rock and the trees break (where {@link #whyKept} lets them). */
+    @Override
+    boolean breaksMap(Block block) {
+        return survey != null && NATURAL.contains(block.getType());
+    }
+
+    /**
+     * On the Rago Wilds: the blocks of the map nobody breaks, and why (nothing said for a plant hit
+     * in a fight). The beds and what the players placed follow the usual rules.
+     */
+    @Override
+    String cannotBreak(Block block) {
+        if (survey == null || block.getType() == Material.BED_BLOCK || instance.isPlaced(block)) {
+            return null;
+        }
+        String why = whyKept(block);
+        return why != null && loose(block.getType()) ? "" : why;
+    }
+
+    /** Why a player may not break this block of the Rago Wilds; null: they may. */
+    private String whyKept(Block block) {
+        int x = block.getX();
+        int z = block.getZ();
+        if (!NATURAL.contains(block.getType())) {
+            return "Only the ground, the rock and the trees break.";
+        }
+        if (!BedHuntMap.inValley(x + 0.5, z + 0.5)) {
+            return "Not the mountains: they close the valley.";
+        }
+        if (survey.kept(x, z)) {
+            return "Not here: the buildings and the camps stay as they are.";
+        }
+        if (!survey.holds(x, block.getY(), z)) {
+            return "Not so deep: the void is under the ground.";
+        }
+        for (BlockFace face : WET_SIDES) {
+            if (block.getRelative(face).isLiquid()) {
+                return "Not next to the water.";
+            }
+        }
+        return null;
+    }
+
+    /**
+     * A block of the map broken: the game breaks it itself, without the server's drop and without
+     * waking what stands round it (no sand falls, no water flows); it drops what {@link #drop} says,
+     * what stood on it goes too. An ore the pickaxe in hand cannot mine stays, with a message.
+     */
+    @Override
+    @SuppressWarnings("deprecation") // Block#getTypeId: the data of the effect of a broken block
+    boolean takesMapBlock(Player player, Block block) {
+        if (survey == null) {
+            return false;
+        }
+        Material type = block.getType();
+        int tier = pickaxeTier(player.getItemInHand());
+        String weak = tooWeak(type, tier);
+        if (weak != null) {
+            player.sendMessage(ChatColor.RED + weak);
+            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+            return true;
+        }
+        ItemStack drop = drop(type, tier);
+        takeAttached(block);
+        int id = block.getTypeId();
+        block.setType(Material.AIR, false);
+        Location at = block.getLocation().add(0.5, 0.5, 0.5);
+        block.getWorld().playEffect(at, Effect.STEP_SOUND, id);
+        if (drop != null) {
+            Item item = block.getWorld().dropItem(at, drop);
+            item.setVelocity(new Vector(0, 0.1, 0));
+        }
+        return true;
+    }
+
+    /** What stands on this block or hangs on its sides goes with it (a flower, a torch, a rail): back after the game. */
+    private void takeAttached(Block block) {
+        Block above = block.getRelative(BlockFace.UP);
+        while (loose(above.getType())) {
+            instance.markBroken(above);
+            above.setType(Material.AIR, false);
+            above = above.getRelative(BlockFace.UP);
+        }
+        for (BlockFace face : SIDES) {
+            Block side = block.getRelative(face);
+            if (side.getType() == Material.AIR) {
+                continue;
+            }
+            MaterialData data = side.getState().getData();
+            if (data instanceof Attachable && side.getRelative(((Attachable) data).getAttachedFace()).equals(block)) {
+                instance.markBroken(side);
+                side.setType(Material.AIR, false);
+            }
+        }
+    }
+
+    /** True for what cannot stand without the block under it (a plant, a torch, a rail): not air, a liquid nor a bed. */
+    static boolean loose(Material type) {
+        return type != Material.AIR && !type.isSolid() && type != Material.BED_BLOCK && type != Material.WATER
+                && type != Material.STATIONARY_WATER && type != Material.LAVA && type != Material.STATIONARY_LAVA;
+    }
+
+    /** The tier of a pickaxe (1 wooden or golden, 2 stone, 3 iron or diamond), 0 for anything else. */
+    static int pickaxeTier(ItemStack item) {
+        if (item == null) {
+            return 0;
+        }
+        switch (item.getType()) {
+            case WOOD_PICKAXE:
+            case GOLD_PICKAXE:
+                return 1;
+            case STONE_PICKAXE:
+                return 2;
+            case IRON_PICKAXE:
+            case DIAMOND_PICKAXE:
+                return 3;
+            default:
+                return 0;
+        }
+    }
+
+    /** The pickaxe an ore needs (as in survival: stone for iron, iron for gold and diamonds); 0 for any other block. */
+    static int needs(Material type) {
+        switch (type) {
+            case IRON_ORE:
+                return 2;
+            case GOLD_ORE:
+            case DIAMOND_ORE:
+                return 3;
+            default:
+                return 0;
+        }
+    }
+
+    /** Why a pickaxe of this tier does not mine this block (null: it does). */
+    static String tooWeak(Material type, int tier) {
+        int need = needs(type);
+        return tier >= need ? null : "You need a " + PICKAXE_NAMES[need] + " to mine this ore!";
+    }
+
+    /**
+     * What a block of the map drops, broken with a pickaxe of this tier (0: none): a log for a log;
+     * cobblestone for the rock, with a pickaxe; the ingot or the diamond for an ore (no furnace);
+     * nothing for the rest (the ground, the leaves, the plants).
+     */
+    static ItemStack drop(Material type, int tier) {
+        switch (type) {
+            case LOG:
+            case LOG_2:
+                return new ItemStack(Material.LOG);
+            case STONE:
+            case COBBLESTONE:
+            case MOSSY_COBBLESTONE:
+            case COAL_ORE:
+                return tier >= 1 ? new ItemStack(Material.COBBLESTONE) : null;
+            case IRON_ORE:
+                return tier >= needs(type) ? new ItemStack(Material.IRON_INGOT) : null;
+            case GOLD_ORE:
+                return tier >= needs(type) ? new ItemStack(Material.GOLD_INGOT) : null;
+            case DIAMOND_ORE:
+                return tier >= needs(type) ? new ItemStack(Material.DIAMOND) : null;
+            default:
+                return null;
+        }
+    }
+
+    // --- Survival: the workbenches -------------------------------------------------------------------
+
+    /** A right click on a workbench of the Rago Wilds opens what it crafts. */
+    @Override
+    boolean clickedBlock(Player player, Block block) {
+        if (survey == null || block.getType() != Material.WORKBENCH) {
+            return false;
+        }
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (gamer != null && phase == Phase.PLAYING && !gamer.eliminated && !gamer.respawning && host.gameOf(gamer.id) == this) {
+            openBench(player, gamer);
+        }
+        return true;
+    }
+
+    /** What the workbench crafts, each with its cost and what the player has. */
+    private void openBench(Player player, Gamer gamer) {
+        PlayerInventory inventory = player.getInventory();
+        int[] have = count(inventory.getContents());
+        List<ItemStack> options = new ArrayList<>();
+        for (Recipe recipe : Recipe.values()) {
+            List<String> lore = new ArrayList<>();
+            for (int i = 0; i < recipe.cost.length; i++) {
+                if (recipe.cost[i] > 0) {
+                    lore.add((have[i] >= recipe.cost[i] ? ChatColor.GREEN : ChatColor.RED) + "" + recipe.cost[i] + " "
+                            + RESOURCES[i] + ChatColor.GRAY + " (you have " + have[i] + ")");
+                }
+            }
+            String already = already(recipe, pickaxeOf(gamer), bestSword(inventory.getContents()), gamer.armor);
+            boolean pays = pays(have, recipe.cost);
+            lore.add("");
+            lore.add(already != null ? ChatColor.GRAY + already : pays ? ChatColor.YELLOW + "Click to craft!"
+                    : ChatColor.RED + "Not enough resources.");
+            options.add(ChoiceMenu.option(recipe.icon, (short) 0, (already == null && pays ? ChatColor.GREEN : ChatColor.RED)
+                    + recipe.title, lore));
+        }
+        ChoiceMenu.open(player, BENCH_TITLE, options, (who, index) -> craft(who, Recipe.values()[index]));
+    }
+
+    /** A click in the menu of a workbench: it crafts, if the player has what it costs and nothing as good. */
+    private void craft(final Player player, Recipe recipe) {
+        final Gamer gamer = gamers.get(player.getUniqueId());
+        if (gamer == null || phase != Phase.PLAYING || gamer.eliminated || gamer.respawning || host.gameOf(gamer.id) != this) {
+            player.closeInventory();
+            return;
+        }
+        PlayerInventory inventory = player.getInventory();
+        String already = already(recipe, pickaxeOf(gamer), bestSword(inventory.getContents()), gamer.armor);
+        int[] have = count(inventory.getContents());
+        if (already != null || !pays(have, recipe.cost)) {
+            player.sendMessage(ChatColor.RED + (already != null ? already : "Not enough resources: you need "
+                    + missing(have, recipe.cost) + "."));
+            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+            return;
+        }
+        pay(inventory, recipe.cost);
+        switch (recipe.kind) {
+            case PICKAXE:
+                pickaxes.put(gamer.id, recipe.tier);
+                give(player, gamer, pickaxeItem(recipe.tier), Category.TOOLS, takeAway(inventory, PICKAXES));
+                break;
+            case SWORD:
+                give(player, gamer, shopStack(SWORD_IDS[recipe.tier], SWORDS[recipe.tier], gamer), Category.MELEE,
+                        takeAway(inventory, new Material[] {Material.WOOD_SWORD}));
+                break;
+            case ARMOUR:
+                gamer.armor = recipe.tier;
+                wearArmor(player, gamer);
+                break;
+            default:
+                give(player, gamer, shopStack("golden_apple", Material.GOLDEN_APPLE, gamer), null);
+                break;
+        }
+        player.updateInventory();
+        player.sendMessage(ChatColor.GREEN + "Crafted " + recipe.title + "!");
+        player.playSound(player.getLocation(), Sound.ANVIL_USE, 0.6f, 1.2f);
+        later(1L, () -> {
+            if (player.isOnline() && ChoiceMenu.isOpen(player) && BENCH_TITLE.equals(player.getOpenInventory().getTitle())) {
+                openBench(player, gamer);
+            }
+        });
+    }
+
+    /** The item of the shop of this id, as this player's team has it; else a plain one of this kind. */
+    private ItemStack shopStack(String id, Material fallback, Gamer gamer) {
+        ShopItem item = catalog.byId(id);
+        return item != null ? stack(item, gamer) : new ItemStack(fallback);
+    }
+
+    /** The pickaxe of this tier: it never breaks. */
+    static ItemStack pickaxeItem(int tier) {
+        ItemStack pickaxe = new ItemStack(PICKAXES[tier]);
+        ItemMeta meta = pickaxe.getItemMeta();
+        meta.spigot().setUnbreakable(true);
+        pickaxe.setItemMeta(meta);
+        return pickaxe;
+    }
+
+    private int pickaxeOf(Gamer gamer) {
+        Integer pickaxe = pickaxes.get(gamer.id);
+        return pickaxe == null ? 0 : pickaxe;
+    }
+
+    /** The items of these kinds go from the inventory: the slot of the first, or -1. */
+    private static int takeAway(PlayerInventory inventory, Material[] kinds) {
+        int first = -1;
+        ItemStack[] contents = inventory.getContents();
+        for (int slot = 0; slot < contents.length; slot++) {
+            if (contents[slot] != null && Arrays.asList(kinds).contains(contents[slot].getType())) {
+                inventory.setItem(slot, null);
+                if (first < 0) {
+                    first = slot;
+                }
+            }
+        }
+        return first;
+    }
+
+    /** Why a player with this pickaxe, this sword and this armour (their tiers) may not craft this (null: they may). */
+    static String already(Recipe recipe, int pickaxe, int sword, int armour) {
+        switch (recipe.kind) {
+            case PICKAXE:
+                return pickaxe >= recipe.tier ? "You already have as good a pickaxe." : null;
+            case SWORD:
+                return sword >= recipe.tier ? "You already have as good a sword." : null;
+            case ARMOUR:
+                return armour >= recipe.tier ? "You already wear as good an armour." : null;
+            default:
+                return null;
+        }
+    }
+
+    /** The tier of the best sword among these items: 0 wooden (or none), 1 stone, 2 iron, 3 diamond. */
+    static int bestSword(ItemStack[] contents) {
+        int best = 0;
+        for (ItemStack item : contents) {
+            if (item == null) {
+                continue;
+            }
+            for (int tier = 1; tier < SWORDS.length; tier++) {
+                if (item.getType() == SWORDS[tier]) {
+                    best = Math.max(best, tier);
+                }
+            }
+        }
+        return best;
+    }
+
+    /** Which resource of the workbenches an item is (its index in {@link #RESOURCES}), -1 for none. */
+    static int resource(Material type) {
+        switch (type) {
+            case LOG:
+            case LOG_2:
+                return 0;
+            case COBBLESTONE:
+                return 1;
+            case IRON_INGOT:
+                return 2;
+            case GOLD_INGOT:
+                return 3;
+            case DIAMOND:
+                return 4;
+            default:
+                return -1;
+        }
+    }
+
+    /** How much of each resource these items hold. */
+    static int[] count(ItemStack[] contents) {
+        int[] have = new int[RESOURCES.length];
+        for (ItemStack item : contents) {
+            int which = item == null ? -1 : resource(item.getType());
+            if (which >= 0) {
+                have[which] += item.getAmount();
+            }
+        }
+        return have;
+    }
+
+    static boolean pays(int[] have, int[] cost) {
+        for (int i = 0; i < cost.length; i++) {
+            if (have[i] < cost[i]) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    /** What is missing to pay this cost: "2 Iron, 1 Wood". */
+    static String missing(int[] have, int[] cost) {
+        StringBuilder missing = new StringBuilder();
+        for (int i = 0; i < cost.length; i++) {
+            if (have[i] < cost[i]) {
+                missing.append(missing.length() > 0 ? ", " : "").append(cost[i] - have[i]).append(' ').append(RESOURCES[i]);
+            }
+        }
+        return missing.toString();
+    }
+
+    /** The cost goes from the inventory, the first stacks first. */
+    private static void pay(PlayerInventory inventory, int[] cost) {
+        int[] left = cost.clone();
+        ItemStack[] contents = inventory.getContents();
+        for (int slot = 0; slot < contents.length; slot++) {
+            ItemStack item = contents[slot];
+            int which = item == null ? -1 : resource(item.getType());
+            if (which < 0 || left[which] <= 0) {
+                continue;
+            }
+            int taken = Math.min(left[which], item.getAmount());
+            left[which] -= taken;
+            if (taken == item.getAmount()) {
+                inventory.setItem(slot, null);
+            } else {
+                item.setAmount(item.getAmount() - taken);
+                inventory.setItem(slot, item);
+            }
+        }
     }
 
     // --- The sidebar ------------------------------------------------------------------------------
@@ -1043,6 +1695,7 @@ final class BedHuntGame extends BedwarsGame {
         loot.clear();
         tiers.clear();
         comeBack.clear();
+        pickaxes.clear();
         shown.clear();
         shownUntil.clear();
     }

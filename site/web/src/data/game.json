@@ -401,7 +401,7 @@
     {
       "id": "bed-hunt",
       "name": "Bed Hunt",
-      "description": "Hide your bed anywhere in a wild valley, then hunt the enemy bed. No blocks, no bridges: loot and listen.",
+      "description": "Hide your bed anywhere in a wild valley, then hunt the enemy bed. Mine, craft and loot: no blocks to place.",
       "modes": [
         "bed-hunt-1v1",
         "bed-hunt-2v2"

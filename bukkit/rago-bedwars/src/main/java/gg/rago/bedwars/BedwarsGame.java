@@ -1432,6 +1432,23 @@ class BedwarsGame {
     }
 
     /**
+     * A player breaks this block of the map where {@link #breaksMap} lets them (marked as broken
+     * already, the rollback puts it back): true if the mode takes it itself (what it drops, what goes
+     * with it), and the server's break goes no further; false: the server breaks it as usual.
+     */
+    boolean takesMapBlock(Player player, Block block) {
+        return false;
+    }
+
+    /**
+     * A right click on this block (a workbench of Bed Hunt): true if the mode used it, and the click
+     * goes no further.
+     */
+    boolean clickedBlock(Player player, Block block) {
+        return false;
+    }
+
+    /**
      * Why no block can be placed there (null when one can, "" to say nothing): above the build
      * limit or under the map's lowest (hauteur-min), off the islands of a map that lists them
      * (iles:), or too close to a spawn or a generator.

@@ -14,6 +14,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeMap;
 import org.bukkit.Material;
 import org.junit.jupiter.api.Test;
 
@@ -283,6 +284,125 @@ class BedHuntMapTest {
             assertTrue(Math.abs(Instance.xOf(key)) <= 80 && Math.abs(Instance.zOf(key)) <= 80, "within 80 blocks");
         }
         assertTrue(BedHuntMap.SPECTATORS_Y < BedHuntMap.BUILD_LIMIT);
+    }
+
+    /**
+     * The blocks of the map are those of the world the test server has (made with them): the game
+     * puts its outcrops, its chests and its workbenches for one game, the world stays where it is.
+     */
+    @Test
+    @SuppressWarnings("deprecation") // Material#getId: a print of the plan that does not hang on the order of the enum
+    void thePlanIsTheOneOfTheWorldMadeAlready() {
+        long print = 17;
+        for (Map.Entry<Long, CtfMaps.Piece> entry : new TreeMap<>(PLAN.blocks).entrySet()) {
+            print = print * 1_000_003L + (entry.getKey() ^ ((long) entry.getValue().material.getId() << 4 | entry.getValue().data));
+        }
+        assertEquals(71458, PLAN.blocks.size());
+        assertEquals(308448439307531076L, print);
+    }
+
+    @Test
+    void theBuildingsAndTheCampsAreKeptWhole() {
+        BedHuntMap.Survey survey = BedHuntMap.survey();
+        for (int side = -1; side <= 1; side += 2) {
+            MapPoint spawn = BedHuntMap.spawn(side);
+            assertTrue(survey.kept(spawn.blockX(), spawn.blockZ()), "the camp");
+            MapPoint tent = BedHuntMap.campBed(side);
+            assertTrue(survey.kept(tent.blockX(), tent.blockZ()), "the tent");
+        }
+        int[][] buildings = {{0, 0}, {BedHuntMap.VILLAGE_X, BedHuntMap.VILLAGE_Z}, {BedHuntMap.CABIN_X, BedHuntMap.CABIN_Z},
+            {BedHuntMap.TOWER_X, BedHuntMap.TOWER_Z}, {BedHuntMap.FARM_X, BedHuntMap.FARM_Z}};
+        for (int[] building : buildings) {
+            assertTrue(survey.kept(building[0], building[1]), building[0] + " " + building[1]);
+        }
+        assertFalse(survey.kept(BedHuntMap.MINE_X1 + 2, BedHuntMap.MINE_Z1 + 2), "the mine is dug as any rock");
+        assertTrue(survey.kept(1000, 0), "out of the map");
+        for (MapPoint chest : WILDS.d.chests) {
+            boolean grotto = Math.hypot(chest.blockX() - BedHuntMap.GROTTO_X, chest.blockZ() - BedHuntMap.GROTTO_Z) < 4;
+            assertTrue(grotto || survey.kept(chest.blockX(), chest.blockZ()), "a chest of a building or a camp");
+        }
+    }
+
+    /**
+     * Dig out every block the game lets go, all at once: no hole opens onto the void, nor onto the air
+     * under the ground of another column; what is under or beside a hole is a block or another hole,
+     * the cave, or the open air over the ground.
+     */
+    @Test
+    void nobodyDigsThroughToTheVoid() {
+        BedHuntMap.Survey survey = BedHuntMap.survey();
+        Map<Long, Integer> bottom = new HashMap<>();
+        Map<Long, Integer> top = new HashMap<>();
+        for (long key : PLAN.blocks.keySet()) {
+            long column = Instance.key(Instance.xOf(key), 0, Instance.zOf(key));
+            bottom.merge(column, Instance.yOf(key), Math::min);
+            top.merge(column, Instance.yOf(key), Math::max);
+        }
+        int dug = 0;
+        for (Map.Entry<Long, CtfMaps.Piece> entry : PLAN.blocks.entrySet()) {
+            long key = entry.getKey();
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (!BedHuntGame.NATURAL.contains(entry.getValue().material) || !BedHuntMap.inValley(x + 0.5, z + 0.5)
+                    || survey.kept(x, z) || !survey.holds(x, y, z)) {
+                continue;
+            }
+            dug++;
+            String at = " at " + x + " " + y + " " + z;
+            for (int[] next : new int[][] {{x, y - 1, z}, {x + 1, y, z}, {x - 1, y, z}, {x, y, z + 1}, {x, y, z - 1}}) {
+                Integer low = bottom.get(Instance.key(next[0], 0, next[2]));
+                assertNotNull(low, "a column of the map beside" + at);
+                assertTrue(next[1] >= low, "the ground stays under and beside the hole" + at);
+            }
+            assertTrue(y > bottom.get(Instance.key(x, 0, z)), "never the lowest block of a column" + at);
+        }
+        assertTrue(dug > 20_000, "most of the valley is dug: " + dug);
+        int[] spot = survey.ground.get(0);
+        assertTrue(survey.holds(spot[0], spot[1], spot[2]), "the top of the open ground goes");
+    }
+
+    @Test
+    void theOpenGroundHoldsTheOutcropsTheBuriedChestsAndTheWorkbenches() {
+        BedHuntMap.Survey survey = BedHuntMap.survey();
+        assertTrue(survey.ground.size() > 1000, "open ground: " + survey.ground.size());
+        for (int[] spot : survey.ground) {
+            String at = " at " + spot[0] + " " + spot[1] + " " + spot[2];
+            assertTrue(BedHuntMap.inValley(spot[0], spot[2]), "in the valley" + at);
+            assertFalse(survey.kept(spot[0], spot[2]), "off the buildings and the camps" + at);
+            assertTrue(PLAN.solid(spot[0], spot[1], spot[2]), "on the ground" + at);
+            CtfMaps.Piece over = PLAN.at(spot[0], spot[1] + 1, spot[2]);
+            assertTrue(over == null || BedHuntMap.Survey.PLANTS.contains(over.material), "nothing on it but plants" + at);
+            assertFalse(WILDS.water(spot[0], spot[2]), "dry" + at);
+        }
+        int heights = 0;
+        int middle = 0;
+        for (int[] spot : survey.outcrops) {
+            assertTrue(survey.sides(spot[0], spot[1], spot[2]).size() >= 3);
+            heights += BedHuntMap.onHeights(spot[0], spot[1], spot[2]) ? 1 : 0;
+            middle += BedHuntMap.inMiddle(spot[0], spot[2]) ? 1 : 0;
+        }
+        System.out.println("Bed Hunt open ground " + survey.ground.size() + ", outcrops " + survey.outcrops.size()
+                + " (heights " + heights + ", middle " + middle + ")");
+        assertTrue(survey.outcrops.size() >= 6 * (BedHuntGame.IRON_OUTCROPS + BedHuntGame.GOLD_OUTCROPS), "room for the outcrops");
+        assertTrue(heights >= 3, "the diamonds high on the Crag: " + heights);
+        assertTrue(middle >= 6, "the diamonds round the Great Oak: " + middle);
+        int exposed = BedHuntGame.only(survey.ground, spot -> BedHuntMap.exposed(spot[0], spot[1], spot[2])).size();
+        assertTrue(exposed >= 30, "the buried treasures of the exposed places: " + exposed);
+        assertEquals(BedHuntMap.Survey.LANDMARKS.length, survey.benches.size(), "a workbench by each landmark");
+        for (int i = 0; i < survey.benches.size(); i++) {
+            int[] bench = survey.benches.get(i);
+            int[] landmark = BedHuntMap.Survey.LANDMARKS[i];
+            assertTrue(Math.hypot(bench[0] - landmark[0], bench[2] - landmark[1]) <= 16, "by its landmark " + i);
+            assertTrue(PLAN.solid(bench[0], bench[1] - 1, bench[2]), "on the ground " + i);
+            assertTrue(WALK.reached.containsKey(Instance.key(bench[0], bench[1] + 1, bench[2]))
+                    || WALK.reached.containsKey(Instance.key(bench[0] + 1, bench[1], bench[2]))
+                    || WALK.reached.containsKey(Instance.key(bench[0] - 1, bench[1], bench[2]))
+                    || WALK.reached.containsKey(Instance.key(bench[0], bench[1], bench[2] + 1))
+                    || WALK.reached.containsKey(Instance.key(bench[0], bench[1], bench[2] - 1)), "reached on foot " + i);
+        }
+        // the plants of the open ground make no difference to the plan
+        assertEquals(survey.ground.size(), new BedHuntMap.Survey(WILDS).ground.size());
     }
 
     @Test
