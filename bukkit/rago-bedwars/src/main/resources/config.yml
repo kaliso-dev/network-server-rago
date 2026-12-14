@@ -255,10 +255,15 @@ modes:
 #              (battle-royale: below)
 #   bed-hunt  Bed Hunt (Abel, 12/12: a survival map, the team's bed hidden anywhere in it): on
 #              RagoWilds, a valley of a survival world the plugin makes, two teams; no block to
-#              place, no bridge, no shop: the wooden sword, the leather armour, a Tracker, and
-#              loot chests in the buildings, at the tops and in the depths; each team hides its
-#              bed in the valley first, then the hunt: the beds beat, a kill shows the victim's
-#              bed, later every bed is shown, then they go (bed-hunt: below)
+#              place, no bridge, no shop: the wooden sword, the leather armour, a Tracker; then
+#              survival (Abel, 13/12: « style survie on peut casser la map et se stuff »): the
+#              ground, the rock and the trees of the valley break (not its buildings, its camps
+#              nor the mountains round it), the ores give the ingot or the diamond at once (no
+#              furnace; iron all over, gold nearer the middle, diamond only where it is exposed),
+#              the workbenches craft pickaxes, swords, armour and golden apples; loot chests in
+#              the buildings, at the tops and in the depths, and chests buried at new places each
+#              game; each team hides its bed in the valley first, then the hunt: the beds beat, a
+#              kill shows the victim's bed, later every bed is shown, then they go (bed-hunt: below)
 #   bridge-race  Bridge Race (Abel, 12/12: a race of bridges to a far island, with limited lives):
 #              on RagoSkyway, islands in the sky the plugin makes, an open game of 2 to 8 players
 #              each for themselves, side by side on the start line; they bridge east from island
@@ -659,7 +664,8 @@ battle-royale:
 # shown from lits-reveles-secondes (0 to 3600); the beds go at mort-subite-secondes (0 to 3600); at
 # duree-secondes (120 to 3600) the team with the most players left wins, then the one with the most kills,
 # else it is a draw. cache-secondes < lits-reveles-secondes < mort-subite-secondes < duree-secondes. All
-# these values are choices of Claude, to set in game with Abel.
+# these values are choices of Claude, to set in game with Abel. The survival (Abel, 13/12: its ores, its
+# buried chests, what its workbenches craft and for what) is set in the code (BedHuntGame), not here.
 bed-hunt:
   cache-secondes: 60
   battement-secondes: 20

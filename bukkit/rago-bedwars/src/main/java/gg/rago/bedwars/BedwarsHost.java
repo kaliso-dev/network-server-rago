@@ -1529,6 +1529,10 @@ final class BedwarsHost implements MatchHost, Listener {
         if (!game.instance().isPlaced(block)) {
             if (game.breaksMap(block)) {
                 game.instance().markBroken(block);
+                if (game.takesMapBlock(player, block)) {
+                    // the mode broke it itself (Bed Hunt: what it drops, what stood on it)
+                    event.setCancelled(true);
+                }
                 return;
             }
             event.setCancelled(true);
@@ -1663,8 +1667,9 @@ final class BedwarsHost implements MatchHost, Listener {
             event.setCancelled(true);
             ((BattleRoyaleGame) game).putBed(event.getPlayer(), event.getClickedBlock(), event.getBlockFace());
         } else if (game instanceof BedHuntGame && BedHuntGame.isBedToHide(event.getItem())
-                && !BattleRoyaleGame.opensChest(event.getPlayer(), event.getClickedBlock())) {
-            // the bed of a team of Bed Hunt, hidden where the player clicks (a chest opens instead)
+                && !BattleRoyaleGame.opensChest(event.getPlayer(), event.getClickedBlock())
+                && event.getClickedBlock().getType() != Material.WORKBENCH) {
+            // the bed of a team of Bed Hunt, hidden where the player clicks (a chest or a workbench opens instead)
             event.setCancelled(true);
             ((BedHuntGame) game).putBed(event.getPlayer(), event.getClickedBlock(), event.getBlockFace());
         }
@@ -1687,6 +1692,11 @@ final class BedwarsHost implements MatchHost, Listener {
         if ((event.getAction() == Action.RIGHT_CLICK_AIR || event.getAction() == Action.RIGHT_CLICK_BLOCK)
                 && game.use(player, event.getItem())) {
             // Block Method: the blaze rod (the round again), the map (the menu of the maps); a mode's menu item
+            event.setCancelled(true);
+            return;
+        }
+        if (event.getAction() == Action.RIGHT_CLICK_BLOCK && game.clickedBlock(player, event.getClickedBlock())) {
+            // Bed Hunt: a workbench opens what it crafts
             event.setCancelled(true);
             return;
         }
@@ -1909,8 +1919,9 @@ final class BedwarsHost implements MatchHost, Listener {
             event.setCancelled(true);
             return;
         }
-        if (games.get(player.getUniqueId()) instanceof BedHuntGame && BedHuntGame.keeps(event.getItemDrop().getItemStack())) {
-            // the bed to hide and the Tracker of Bed Hunt stay with their player
+        if (games.get(player.getUniqueId()) instanceof BedHuntGame && (BedHuntGame.keeps(event.getItemDrop().getItemStack())
+                || BedHuntGame.pickaxeTier(event.getItemDrop().getItemStack()) > 0)) {
+            // the bed to hide, the Tracker and the pickaxe crafted of Bed Hunt stay with their player
             event.setCancelled(true);
             return;
         }

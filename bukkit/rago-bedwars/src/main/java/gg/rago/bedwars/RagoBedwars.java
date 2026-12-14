@@ -134,6 +134,11 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(BattleRoyaleMap.WORLD, BattleRoyaleMap::plan, BattleRoyaleMap::layout);
         // the map of Bed Hunt, the same way
         ctfMap(BedHuntMap.WORLD, BedHuntMap::plan, BedHuntMap::layout);
+        if (settings.playsMap(BedHuntMap.WORLD)) {
+            // what a game of Bed Hunt needs of its map (where it digs, its open ground), worked out away
+            // from the server's thread before the first game: nothing of Bukkit, only the plan
+            getServer().getScheduler().runTaskAsynchronously(this, BedHuntMap::survey);
+        }
         // the map of Bridge Race, the same way
         ctfMap(BridgeRaceMap.WORLD, BridgeRaceMap::plan, BridgeRaceMap::layout);
         ctfMap(RailRushMap.WORLD, RailRushMap::plan, RailRushMap::layout);
