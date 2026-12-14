@@ -377,15 +377,15 @@ groupes:
       - "you choose: no armour, wool"
       - "only, one life... Win with it"
       - "kept for its title."
-  # Rush to Mid (the analysis of 5/12): a block of diamond, the first goal
+  # Rush to Mid (the analysis of 5/12; Abel, 13/12: every round at the mid): a block of diamond, its icon kept
   rush-to-mid:
     nom: "&aRush to Mid"
     icone: DIAMOND_BLOCK
     description:
-      - "Race to the goal on a map of"
-      - "Ranked Bedwars and hold it 3"
-      - "seconds: your diamond, the"
-      - "mid, then the other base."
+      - "Every round at the mid of"
+      - "Aquarium: hold it 5 seconds,"
+      - "then 10, then 15. Buy items"
+      - "before each round."
   # Tower Fast (Abel, 12/12): a block of bricks, the blocks of the kit
   tower-fast:
     nom: "&aTower Fast"
@@ -2281,10 +2281,10 @@ modes:
       - "a bridger, a rusher, a"
       - "defender and a support in"
       - "each team."
-  # Rush to Mid (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): on a map of Ranked
-  # Bedwars with the kit of the bed fight and no bed (rush-to-mid: in the config.yml of rago-bedwars),
-  # each point a race to a goal held with no enemy in it: the diamond of the team's side, the mid,
-  # the other base, and again. Last in the Duels, as each new mode
+  # Rush to Mid (Abel, 13/12: « 1 seule map : Aquarium », « chaque round ca doit se joeur au mid »): on
+  # Aquarium with the kit of the bed fight and no bed (rush-to-mid: in the config.yml of rago-bedwars),
+  # every round at the mid, held with no enemy in it 5 seconds, then 10, then 15 (+5 a round), a shop
+  # before each round; first to 3 rounds. Its place in the Duels kept
   rush-to-mid-1v1:
     nom: "&aRush to Mid 1v1"
     categorie: duels
@@ -2296,7 +2296,7 @@ modes:
     kit-de: bed-fight-1v1
     description:
       - "Rush to Mid, one against one:"
-      - "bridge fast, hold the goal."
+      - "hold the mid, first to 3."
   rush-to-mid-2v2:
     nom: "&aRush to Mid 2v2"
     categorie: duels
@@ -2308,7 +2308,7 @@ modes:
     kit-de: bed-fight-1v1
     description:
       - "Rush to Mid, two against two:"
-      - "one holds, one stops them."
+      - "one holds the mid, one fights."
   # Tower Fast (Abel, 12/12: « Intégrer un mod Tower Fast comme Seaven Games mais jouable en 1v1 et double »): the
   # TowerFast of Seaven Games (4v4 only there) on its own map, made by the plugin (tower-fast: in the
   # config.yml of rago-bedwars): drop into the pool of the other team to score, first to 5 in 1v1 and

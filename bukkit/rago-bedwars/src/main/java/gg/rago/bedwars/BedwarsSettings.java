@@ -436,9 +436,10 @@ final class BedwarsSettings {
          */
         CHALLENGES("challenges"),
         /**
-         * Rush to Mid (the analysis of 5/12): on a map of Ranked Bed Wars with the kit of Bed Fight and
-         * no bed, a goal held rush-to-mid.secondes-tenir seconds with no enemy in it scores
-         * ({@link RushToMidGame}): the diamond of the team's side, the mid, the other base, and again.
+         * Rush to Mid (Abel, 13/12): on Aquarium with the kit of Bed Fight and no bed, every round is
+         * played at the mid, held with no enemy in it rush-to-mid.secondes-tenir seconds in the first
+         * round and rush-to-mid.secondes-en-plus more at each round; a shop before each round
+         * ({@link RushToMidGame}).
          */
         RUSH_TO_MID("rush-to-mid"),
         /**
@@ -962,27 +963,60 @@ final class BedwarsSettings {
         return bounded(config, "challenges.secondes-choix", 15, MIN_ROLES_SECONDS, MAX_ROLES_SECONDS);
     }
 
-    /** rush-to-mid: the settings of Rush to Mid. */
+    /** rush-to-mid: the settings of Rush to Mid. Coins are {iron, gold, emeralds}. */
     static final class RushToMidRules {
-        static final RushToMidRules DEFAULT = new RushToMidRules(5, 3, 3, 15, 64);
+        /**
+         * What the shop sells before each round (ids of the shop): what makes a fight for a zone,
+         * blocks, a sword, armour, the fireball and the TNT (their knockback is the server's), the
+         * pearl to come back, the golden apple to hold on.
+         */
+        static final List<String> DEFAULT_SHOP = Collections.unmodifiableList(Arrays.asList("wool", "end_stone",
+                "stone_sword", "iron_sword", "chainmail", "iron_boots", "golden_apple", "fireball", "tnt", "ender_pearl"));
+        static final RushToMidRules DEFAULT = new RushToMidRules(3, 5, 5, 5, 15, 64, 8, new int[] {24, 3, 0},
+                new int[] {24, 3, 1}, new int[] {8, 1, 0}, new int[] {16, 2, 1}, new int[] {8, 0, 0}, DEFAULT_SHOP);
 
-        /** The points a team needs to win. */
+        /** The rounds a team needs to win. */
         final int pointsToWin;
-        /** How long a goal is held, with no enemy in it, to score. */
+        /** How long the mid is held, with no enemy in it, to win the first round. */
         final int holdSeconds;
-        /** How far around its point a goal goes, in blocks. */
+        /** How much longer it is held at each round after. */
+        final int moreSeconds;
+        /** How far around its centre the mid goes, in blocks. */
         final int radius;
         /** The minutes of play at most: then the team ahead wins, or it is a draw. */
         final int maxMinutes;
         /** The wool given at each life on top of the kit of Bed Fight. */
         final int extraWool;
+        /** How long the shop is open before each round. */
+        final int buySeconds;
+        /** The bank of each player at the start. */
+        final int[] start;
+        /** What each player gets after each round. */
+        final int[] perRound;
+        /** What each player of the team that won the round gets on top. */
+        final int[] win;
+        /** What each player of a team that lost the round gets on top (to come back). */
+        final int[] loss;
+        /** What a kill gives its author. */
+        final int[] kill;
+        /** The ids of the shop sold. */
+        final List<String> shop;
 
-        RushToMidRules(int pointsToWin, int holdSeconds, int radius, int maxMinutes, int extraWool) {
+        RushToMidRules(int pointsToWin, int holdSeconds, int moreSeconds, int radius, int maxMinutes, int extraWool,
+                int buySeconds, int[] start, int[] perRound, int[] win, int[] loss, int[] kill, List<String> shop) {
             this.pointsToWin = pointsToWin;
             this.holdSeconds = holdSeconds;
+            this.moreSeconds = moreSeconds;
             this.radius = radius;
             this.maxMinutes = maxMinutes;
             this.extraWool = extraWool;
+            this.buySeconds = buySeconds;
+            this.start = start;
+            this.perRound = perRound;
+            this.win = win;
+            this.loss = loss;
+            this.kill = kill;
+            this.shop = shop;
         }
     }
 
@@ -990,11 +1024,20 @@ final class BedwarsSettings {
     static RushToMidRules rushToMid(ConfigurationSection config) {
         RushToMidRules base = RushToMidRules.DEFAULT;
         String at = "rush-to-mid";
+        List<String> shop = config.isSet(at + ".boutique") ? config.getStringList(at + ".boutique") : base.shop;
+        if (shop.isEmpty()) {
+            throw new IllegalArgumentException(at + ".boutique: a list of ids of the shop (wool, fireball...)");
+        }
         return new RushToMidRules(bounded(config, at + ".points-victoire", base.pointsToWin, 1, 15),
-                bounded(config, at + ".secondes-tenir", base.holdSeconds, 1, 10),
-                bounded(config, at + ".rayon", base.radius, 2, 6),
+                bounded(config, at + ".secondes-tenir", base.holdSeconds, 1, 30),
+                bounded(config, at + ".secondes-en-plus", base.moreSeconds, 0, 30),
+                bounded(config, at + ".rayon", base.radius, 2, 8),
                 bounded(config, at + ".minutes-max", base.maxMinutes, 5, 30),
-                bounded(config, at + ".laine-en-plus", base.extraWool, 0, 192));
+                bounded(config, at + ".laine-en-plus", base.extraWool, 0, 192),
+                bounded(config, at + ".secondes-achat", base.buySeconds, 3, 30), coins(config, at + ".depart", base.start),
+                coins(config, at + ".par-manche", base.perRound), coins(config, at + ".victoire", base.win),
+                coins(config, at + ".defaite", base.loss), coins(config, at + ".kill", base.kill),
+                Collections.unmodifiableList(new ArrayList<>(shop)));
     }
 
     /** tower-fast: the settings of Tower Fast. */
