@@ -10,7 +10,7 @@ import org.bukkit.Material;
  * améliore les iles et checkpoitn en rajoutant et agrandissant les tructure pour rajouter du
  * gameplay et desp ossiblité au joueur de se boost avec les block ou d'esquiver les autres joueur,
  * prendre des raccourci »), the Rago Skyway: an original course made by the plugin the first time a
- * mode plays it (as the Rago Isles). Six islands float over the void one after the other towards the
+ * mode plays it (as the Rago Atlas). Six islands float over the void one after the other towards the
  * east ({@link #ISLES}), the gap between two of them wider each time ({@link #GAPS}: 10 to 26 blocks of
  * void), each island higher or lower than the one before and shifted to a side. The Gate, where the
  * players start side by side on the start slots, centred whatever their number ({@link #startSlot}),

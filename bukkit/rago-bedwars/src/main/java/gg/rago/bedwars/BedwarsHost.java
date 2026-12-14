@@ -36,6 +36,7 @@ import org.bukkit.entity.Arrow;
 import org.bukkit.entity.Egg;
 import org.bukkit.entity.EnderPearl;
 import org.bukkit.entity.Entity;
+import org.bukkit.entity.FallingBlock;
 import org.bukkit.entity.Fireball;
 import org.bukkit.entity.IronGolem;
 import org.bukkit.entity.LivingEntity;
@@ -60,6 +61,7 @@ import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.block.BlockSpreadEvent;
 import org.bukkit.event.block.LeavesDecayEvent;
 import org.bukkit.event.entity.CreatureSpawnEvent;
+import org.bukkit.event.entity.EntityChangeBlockEvent;
 import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.EntityDeathEvent;
@@ -1606,6 +1608,26 @@ final class BedwarsHost implements MatchHost, Listener {
             game.instance().markPlaced(event.getToBlock());
         } else if (isGameWorld(event.getBlock().getWorld())) {
             event.setCancelled(true);
+        }
+    }
+
+    /**
+     * Sand and gravel falling once the block under them is broken (a map that breaks, as the Battle
+     * Royale's): the block they leave and the one they land on are taken back after the game.
+     */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFall(EntityChangeBlockEvent event) {
+        if (!(event.getEntity() instanceof FallingBlock)) {
+            return;
+        }
+        BedwarsGame game = gameIn(event.getBlock().getWorld());
+        if (game == null) {
+            return;
+        }
+        if (event.getTo() == Material.AIR) {
+            game.instance().markBroken(event.getBlock());
+        } else {
+            game.instance().markPlaced(event.getBlock());
         }
     }
 
