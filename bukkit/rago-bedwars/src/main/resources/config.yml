@@ -766,15 +766,17 @@ eco-rounds:
   boutique: [wool, end_stone, plank, stone_sword, iron_sword, chainmail, iron_boots, diamond_boots, pickaxe,
     ender_pearl, fireball, tnt]
 
-# Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items), in seconds: a calm at
-# the start (calme-secondes, 0 to 300), then the void rises one block every montee-secondes (2 to
-# 60); the layer it eats next, and the strip the edge leaves next, turn to red glass alerte-secondes
-# before (0: no warning). Nobody is hurt: the blows only push. Each player always holds laine wool
-# (16 to 64, topped up after each block) but builds at most hauteur-max blocks above the void (4 to
-# 64). After the calm, every bord-secondes (0: never) the edge of the arena comes in by 2 blocks,
-# down to bord-min blocks from the middle (3 to 22). Every coffre-secondes (5 to 300) a supply chest
-# for each team, at the same place from each start, with two items (fireball, TNT, ender pearl, Jump
-# or Speed potion). A player knocked into the void is a point for who hit them last. At
+# Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items, a pearl and Wind
+# Boosts), in seconds: a calm at the start (calme-secondes, 0 to 300), then the void rises one block
+# every montee-secondes (2 to 60); the layer it eats next, and the strip the edge leaves next, turn to
+# red glass alerte-secondes before (0: no warning). Nobody is hurt: the blows only push. Each player
+# always holds laine wool (16 to 64, topped up after each block) but builds at most hauteur-max blocks
+# above the void (4 to 64), and starts with perles ender pearls and vents Wind Boosts (0 to 16 each;
+# a right click on a Wind Boost throws its holder where they look, as the leap feather of the lobby).
+# After the calm, every bord-secondes (0: never) the edge of the arena comes in by 2 blocks, down to
+# bord-min blocks from the middle (3 to 22). Every coffre-secondes (5 to 300) a supply chest for each
+# team, at the same place from each start, with two items (fireball, TNT, ender pearl, Jump or Speed
+# potion, Wind Boost). A player knocked into the void is a point for who hit them last. At
 # duree-secondes (60 to 3600), the team with the most players still in wins, then the most points.
 # To set in game with Abel.
 rising-void:
@@ -787,6 +789,8 @@ rising-void:
   bord-secondes: 40
   bord-min: 8
   duree-secondes: 360
+  perles: 1
+  vents: 2
 
 # Emerald Rush+ (Abel, 2/12), times in seconds: vies-depart lives for each team (1 to 50), shared by
 # its players; an emerald every milieu-secondes at the generator of the Quarry (the middle), every

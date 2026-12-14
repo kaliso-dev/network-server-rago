@@ -331,7 +331,8 @@ groupes:
     description:
       - "No damage, endless wool: knock"
       - "them into the rising void."
-      - "The last one above it wins."
+      - "A pearl and Wind Boosts to"
+      - "come back. Last one wins."
   # Emerald Rush+ (Abel, 2/12): an emerald
   emerald-rush:
     nom: "&aEmerald Rush+"

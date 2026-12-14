@@ -90,7 +90,7 @@ class RisingVoidGameTest {
         assertEquals(0, RisingVoidGame.secondsToRise(RULES, RULES.calm));
         assertEquals(RULES.rise - 1, RisingVoidGame.secondsToRise(RULES, RULES.calm + 1));
         assertEquals(1, RisingVoidGame.secondsToRise(RULES, RULES.calm + RULES.rise - 1));
-        BedwarsSettings.RisingVoidRules noWarning = new BedwarsSettings.RisingVoidRules(0, 5, 0, 30, 64, 12, 40, 8, 360);
+        BedwarsSettings.RisingVoidRules noWarning = new BedwarsSettings.RisingVoidRules(0, 5, 0, 30, 64, 12, 40, 8, 360, 1, 2);
         for (int second = 0; second < 30; second++) {
             assertFalse(RisingVoidGame.warnsAt(noWarning, second), "no red glass when alerte-secondes is 0");
         }
@@ -220,7 +220,7 @@ class RisingVoidGameTest {
             int now = RisingVoidGame.edgeAt(RULES, second);
             assertTrue(now == before || now == before - 2, "one step at a time, at " + second);
         }
-        BedwarsSettings.RisingVoidRules never = new BedwarsSettings.RisingVoidRules(30, 8, 3, 30, 64, 12, 0, 8, 360);
+        BedwarsSettings.RisingVoidRules never = new BedwarsSettings.RisingVoidRules(30, 8, 3, 30, 64, 12, 0, 8, 360, 1, 2);
         assertEquals(RisingVoidMap.ARENA, RisingVoidGame.edgeAt(never, 100_000), "bord-secondes 0: it never closes");
         // the least edge still holds the Spire's platform and the Crown
         assertTrue(RisingVoidGame.inEdge(RULES.edgeMin, RisingVoidMap.SPIRE_HALF, -RisingVoidMap.SPIRE_HALF));
@@ -263,8 +263,13 @@ class RisingVoidGameTest {
         }
         assertEquals(RisingVoidGame.LOOT.length, seen.size(), "every item can come");
         for (String id : RisingVoidGame.LOOT) {
-            assertNotNull(catalog.byId(id), id + " in the shop's catalog");
+            if (!RisingVoidGame.WIND_BOOST.equals(id)) {
+                assertNotNull(catalog.byId(id), id + " in the shop's catalog");
+            }
         }
+        assertTrue(java.util.Arrays.asList(RisingVoidGame.LOOT).contains(RisingVoidGame.WIND_BOOST),
+                "the chests bring Wind Boosts too (Abel, 13/12)");
+        assertNull(catalog.byId(RisingVoidGame.WIND_BOOST), "a Wind Boost is never sold in the shop of Bed Wars");
     }
 
     @Test
@@ -300,6 +305,8 @@ class RisingVoidGameTest {
         assertEquals(40, read.edgeEvery);
         assertEquals(8, read.edgeMin);
         assertEquals(360, read.duration);
+        assertEquals(1, read.pearls, "« rajoute une perle » (Abel, 13/12)");
+        assertEquals(2, read.windBoosts, "« et des boosts de vent »");
         YamlConfiguration config = new YamlConfiguration();
         config.set("rising-void.calme-secondes", 0);
         config.set("rising-void.montee-secondes", 2);
@@ -308,7 +315,11 @@ class RisingVoidGameTest {
         config.set("rising-void.hauteur-max", 4);
         config.set("rising-void.bord-secondes", 0);
         config.set("rising-void.bord-min", RisingVoidMap.ARENA);
+        config.set("rising-void.perles", 0);
+        config.set("rising-void.vents", 16);
         BedwarsSettings.RisingVoidRules changed = BedwarsSettings.read(config).risingVoid();
+        assertEquals(0, changed.pearls, "0: no pearl");
+        assertEquals(16, changed.windBoosts);
         assertEquals(0, changed.calm, "no calm: the void rises at once");
         assertEquals(2, changed.rise, "2 seconds a layer at the fastest");
         assertEquals(1, changed.warning);
@@ -318,7 +329,8 @@ class RisingVoidGameTest {
         assertEquals(RisingVoidMap.ARENA, changed.edgeMin);
         for (Object[] bad : new Object[][] {{"montee-secondes", 1}, {"calme-secondes", -1}, {"alerte-secondes", 8},
                 {"laine", 15}, {"laine", 65}, {"hauteur-max", 3}, {"bord-secondes", -1}, {"bord-min", 2},
-                {"bord-min", RisingVoidMap.ARENA + 1}, {"duree-secondes", 59}, {"coffre-secondes", 4}}) {
+                {"bord-min", RisingVoidMap.ARENA + 1}, {"duree-secondes", 59}, {"coffre-secondes", 4}, {"perles", -1},
+                {"perles", 17}, {"vents", -1}, {"vents", 17}}) {
             YamlConfiguration wrong = new YamlConfiguration();
             wrong.set("rising-void." + bad[0], bad[1]);
             assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.read(wrong), bad[0] + ": " + bad[1]);

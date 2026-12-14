@@ -35,14 +35,22 @@ import org.bukkit.inventory.ItemStack;
  * world border, {@link #BORDER_GAP} blocks beyond) comes in by 2 blocks, down to bord-min, the
  * blocks outside it going too. Every
  * coffre-secondes a supply chest comes for each team still in, at the same place from each start,
- * with two items: a fireball, TNT, an ender pearl, a Jump or a Speed potion. A player knocked into
+ * with two items: a fireball, TNT, an ender pearl, a Jump or a Speed potion, a Wind Boost. Each
+ * player starts with rising-void.perles ender pearls and rising-void.vents Wind Boosts (Abel, 13/12:
+ * « rajoute une perle et des boosts de vent »; {@link WindBoost}): to get back from a blow that
+ * sends them over the void, or to jump on an enemy. A player knocked into
  * the void is a point for the team of who hit them last. The last team above the void wins; at
  * duree-secondes, the team with the most players still in, then the most points. Main thread only.
  */
 final class RisingVoidGame extends BedwarsGame {
 
-    /** The items of the supply chests, two different ones in each: only knockback the server already gives. */
-    static final String[] LOOT = {"fireball", "tnt", "ender_pearl", "jump", "speed"};
+    /** The id of the Wind Boost in {@link #LOOT}: not an item of the shop. */
+    static final String WIND_BOOST = "wind_boost";
+    /**
+     * The items of the supply chests, two different ones in each: only knockback the server already
+     * gives ("wind_boost": a {@link WindBoost}, which throws its holder only).
+     */
+    static final String[] LOOT = {"fireball", "tnt", "ender_pearl", "jump", "speed", WIND_BOOST};
     private static final String CROSS = "✘";
     /** The world border shows the edge and never hurts: nothing hurts in this game anyway. */
     private static final double NO_BORDER_DAMAGE = 1_000_000;
@@ -163,12 +171,18 @@ final class RisingVoidGame extends BedwarsGame {
         return point;
     }
 
-    /** A wooden sword, shears, leather armour, and the wool, which never runs out. */
+    /** A wooden sword, shears, leather armour, the wool, which never runs out, the pearls and the Wind Boosts. */
     @Override
     void giveKit(Player player, Gamer gamer) {
         gamer.shears = true;
         bedwarsKit(player, gamer);
         give(player, gamer, wool(gamer, voidRules.wool), ShopItem.Category.BLOCKS);
+        if (voidRules.pearls > 0) {
+            give(player, gamer, new ItemStack(Material.ENDER_PEARL, voidRules.pearls), ShopItem.Category.UTILITY);
+        }
+        if (voidRules.windBoosts > 0) {
+            give(player, gamer, WindBoost.item(voidRules.windBoosts), null);
+        }
         player.updateInventory();
     }
 
@@ -458,11 +472,17 @@ final class RisingVoidGame extends BedwarsGame {
             int[] at = RisingVoidMap.turned(x, z, RisingVoidMap.quarters(team.color));
             supplyChest(world, at[0], y, at[1], items, anyone);
         }
-        ShopItem first = catalog.byId(items[0]);
-        ShopItem second = catalog.byId(items[1]);
-        broadcast(ChatColor.AQUA + "Supply chests: " + ChatColor.WHITE + (first == null ? items[0] : first.name()) + " + "
-                + (second == null ? items[1] : second.name()) + ChatColor.AQUA + ", one for each team, "
-                + (y - voidTop) + " blocks above the void!", Sound.CHEST_OPEN);
+        broadcast(ChatColor.AQUA + "Supply chests: " + ChatColor.WHITE + lootName(items[0]) + " + " + lootName(items[1])
+                + ChatColor.AQUA + ", one for each team, " + (y - voidTop) + " blocks above the void!", Sound.CHEST_OPEN);
+    }
+
+    /** The name of an item of {@link #LOOT}, as the players read it. */
+    private String lootName(String id) {
+        if (WIND_BOOST.equals(id)) {
+            return "Wind Boost";
+        }
+        ShopItem item = catalog.byId(id);
+        return item == null ? id : item.name();
     }
 
     /** Two different items of {@link #LOOT}: the first at this index, the second at this one among the others. */
@@ -493,7 +513,9 @@ final class RisingVoidGame extends BedwarsGame {
         int slot = 3;
         for (String id : items) {
             ShopItem item = catalog.byId(id);
-            if (item != null) {
+            if (WIND_BOOST.equals(id)) {
+                supply.setItem(slot, WindBoost.item(1));
+            } else if (item != null) {
                 supply.setItem(slot, stack(item, anyone));
             }
             slot += 2;
@@ -597,8 +619,14 @@ final class RisingVoidGame extends BedwarsGame {
                 + voidRules.rise + " seconds (the next layer turns red first). Your wool never runs out, but you build "
                 + "at most " + voidRules.height + " blocks above the void."
                 + (voidRules.edgeEvery > 0 ? " Every " + voidRules.edgeEvery + " seconds the edge closes in." : ""));
-        player.sendMessage(ChatColor.GRAY + "Supply chests bring fireballs, TNT, pearls and potions; each enemy you knock "
-                + "into the void is a point. Last team above the void wins, or at " + clock(voidRules.duration)
+        if (voidRules.pearls > 0 || voidRules.windBoosts > 0) {
+            player.sendMessage(ChatColor.AQUA + "Knocked over the void? Your " + (voidRules.pearls > 0 ? "ender pearl" : "")
+                    + (voidRules.pearls > 0 && voidRules.windBoosts > 0 ? " and " : "")
+                    + (voidRules.windBoosts > 0 ? "Wind Boosts (right click: thrown where you look)" : "")
+                    + " can bring you back.");
+        }
+        player.sendMessage(ChatColor.GRAY + "Supply chests bring fireballs, TNT, pearls, potions and Wind Boosts; each enemy "
+                + "you knock into the void is a point. Last team above the void wins, or at " + clock(voidRules.duration)
                 + " the most players still in, then the most points. /spawn takes you back to the lobby.");
     }
 }

@@ -1605,7 +1605,7 @@ final class BedwarsSettings {
 
     /** rising-void: the settings of Rising Void, times in seconds. */
     static final class RisingVoidRules {
-        static final RisingVoidRules DEFAULT = new RisingVoidRules(30, 8, 3, 30, 64, 12, 40, 8, 360);
+        static final RisingVoidRules DEFAULT = new RisingVoidRules(30, 8, 3, 30, 64, 12, 40, 8, 360, 1, 2);
 
         /** The calm at the start, before the void rises. */
         final int calm;
@@ -1625,9 +1625,13 @@ final class BedwarsSettings {
         final int edgeMin;
         /** The end of the game: the team with the most players still in wins, then the most knock-offs. */
         final int duration;
+        /** The ender pearls each player starts with (Abel, 13/12: « rajoute une perle »)... */
+        final int pearls;
+        /** ...and the Wind Boosts ({@link WindBoost}: « et des boosts de vent »). */
+        final int windBoosts;
 
         RisingVoidRules(int calm, int rise, int warning, int chest, int wool, int height, int edgeEvery, int edgeMin,
-                int duration) {
+                int duration, int pearls, int windBoosts) {
             this.calm = calm;
             this.rise = rise;
             this.warning = warning;
@@ -1637,6 +1641,8 @@ final class BedwarsSettings {
             this.edgeEvery = edgeEvery;
             this.edgeMin = edgeMin;
             this.duration = duration;
+            this.pearls = pearls;
+            this.windBoosts = windBoosts;
         }
     }
 
@@ -1652,7 +1658,9 @@ final class BedwarsSettings {
                 bounded(config, at + ".hauteur-max", base.height, 4, 64),
                 bounded(config, at + ".bord-secondes", base.edgeEvery, 0, 300),
                 bounded(config, at + ".bord-min", base.edgeMin, 3, RisingVoidMap.ARENA),
-                bounded(config, at + ".duree-secondes", base.duration, 60, 3600));
+                bounded(config, at + ".duree-secondes", base.duration, 60, 3600),
+                bounded(config, at + ".perles", base.pearls, 0, 16),
+                bounded(config, at + ".vents", base.windBoosts, 0, 16));
     }
 
     /** emerald-rush: the settings of Emerald Rush+, times in seconds. */
