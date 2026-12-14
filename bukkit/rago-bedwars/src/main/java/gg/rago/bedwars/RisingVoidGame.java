@@ -2,9 +2,11 @@ package gg.rago.bedwars;
 
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
 import org.bukkit.Bukkit;
@@ -14,34 +16,55 @@ import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
+import org.bukkit.WorldBorder;
 import org.bukkit.block.Block;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Rising Void (Abel, 2/12: « bien, à peaufiner »), 1v1, 2v2 or 1v1v1v1, on the island of
- * {@link RisingVoidMap}: one life each. After a calm (rising-void.calme-secondes), the void rises
- * by one block every rising-void.montee-secondes seconds: the layer it eats next turns to red glass
- * a few seconds before, then goes, the players' blocks with it; who is under it falls. The players
- * climb on their own wool, given a little at a time (rising-void.laine-donnee every
- * laine-secondes, up to laine-max): no endless stack, each block counts. Every coffre-secondes a
- * supply chest comes on a platform above the highest player (an ender pearl, a fireball or a Jump
- * potion, and wool). Every point-secondes, the highest player wins a point for their team. The last
- * team standing wins; at duree-secondes, the most points. Main thread only.
+ * Rising Void (Abel, 2/12; 13/12: « enlève les dégâts, infini de vie, rajoute infini de blocks ...
+ * des structures pour aider au block placement et créer de la stratégie ... rajouter des items »),
+ * 1v1, 2v2 or 1v1v1v1, on the island of {@link RisingVoidMap}. Nobody is hurt ({@link #hurts()}):
+ * the hits, the TNT and the fireballs only push, with the server's own knockback, and only the void
+ * takes a player out, once. After a calm (rising-void.calme-secondes), the void rises by one block
+ * every montee-secondes: the layer it eats next turns to red glass alerte-secondes before, then
+ * goes, the players' blocks with it; who is under it is out. The wool never runs out (laine, topped
+ * up after each block), but nobody places a block more than hauteur-max blocks above the void: no
+ * endless tower, the fight stays near the void. Every bord-secondes the edge of the arena (the
+ * world border, {@link #BORDER_GAP} blocks beyond) comes in by 2 blocks, down to bord-min, the
+ * blocks outside it going too. Every
+ * coffre-secondes a supply chest comes for each team still in, at the same place from each start,
+ * with two items: a fireball, TNT, an ender pearl, a Jump or a Speed potion. A player knocked into
+ * the void is a point for the team of who hit them last. The last team above the void wins; at
+ * duree-secondes, the team with the most players still in, then the most points. Main thread only.
  */
 final class RisingVoidGame extends BedwarsGame {
 
-    private static final String[] LOOT = {"ender_pearl", "fireball", "jump"};
+    /** The items of the supply chests, two different ones in each: only knockback the server already gives. */
+    static final String[] LOOT = {"fireball", "tnt", "ender_pearl", "jump", "speed"};
     private static final String CROSS = "✘";
+    /** The world border shows the edge and never hurts: nothing hurts in this game anyway. */
+    private static final double NO_BORDER_DAMAGE = 1_000_000;
+    /**
+     * The world border stands this many blocks of void beyond the edge: in 1.8 it is a wall, and a
+     * player on the last block of the edge must still be pushed off into the void, not against it.
+     */
+    static final int BORDER_GAP = 2;
 
     private final BedwarsSettings.RisingVoidRules voidRules;
     /** The highest layer the void has eaten: under it, everything is gone. */
     int voidTop = RisingVoidMap.BOTTOM - 1;
-    /** The points of each team: one each time a player of it was the highest. */
+    /** The edge of the arena: blocks stand from -edge to edge in x and z. */
+    int edge = RisingVoidMap.ARENA;
+    /** The edge to come, once warned (the border closes on it): nobody builds beyond it. */
+    int closing = RisingVoidMap.ARENA;
+    /** The points of each team: one for each enemy it knocked into the void. */
     final Map<Team, Integer> points = new LinkedHashMap<>();
     /** The supply chests, by the key of their block. */
     private final Map<Long, Inventory> supplies = new HashMap<>();
+    /** The players whose wool is topped up at the next tick. */
+    private final Set<UUID> toTopUp = new HashSet<>();
 
     RisingVoidGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
@@ -68,18 +91,39 @@ final class RisingVoidGame extends BedwarsGame {
         return false;
     }
 
-    /** A fall on the island does not hurt: only the void kills. */
+    /** A fall on the island does not hurt: only the void takes a player out. */
     @Override
     boolean fallDamage() {
         return false;
     }
 
-    /** No bed: one life. */
+    /** Nothing hurts (Abel, 13/12): the blows only push, and nobody ever loses health. */
+    @Override
+    boolean hurts() {
+        return false;
+    }
+
+    /** No bed: one life. The world border shows the edge of the arena, a little beyond it. */
     @Override
     void setUp() {
         for (Team team : teams) {
             team.bed = false;
         }
+        WorldBorder border = instance.world().getWorldBorder();
+        border.reset();
+        border.setCenter(0.5, 0.5);
+        border.setDamageAmount(0);
+        border.setDamageBuffer(NO_BORDER_DAMAGE);
+        border.setSize(side(RisingVoidMap.ARENA));
+    }
+
+    /** The world border back as it was: the copy of the map serves another game. */
+    @Override
+    void cleanUp() {
+        super.cleanUp();
+        supplies.clear();
+        toTopUp.clear();
+        instance.world().getWorldBorder().reset();
     }
 
     @Override
@@ -87,22 +131,31 @@ final class RisingVoidGame extends BedwarsGame {
         return true;
     }
 
-    /** Nobody builds out of the arena: the void would not eat it. */
+    /**
+     * Nobody builds out of the edge (the void would not eat it, or it is closing), nor more than
+     * rising-void.hauteur-max blocks above the void.
+     */
     @Override
     String cannotBuildAt(Block block) {
         if (!RisingVoidMap.inArena(block.getX(), block.getZ())) {
             return "You can't build out of the arena!";
         }
+        if (!inEdge(closing, block.getX(), block.getZ())) {
+            return "The edge is closing in: build inside it!";
+        }
+        if (tooHigh(voidRules, voidTop, block.getY())) {
+            return "Too high: at most " + voidRules.height + " blocks above the void!";
+        }
         return super.cannotBuildAt(block);
     }
 
-    /** Under the void, a player is dead. */
+    /** Under the void, a player is out. */
     @Override
     double fallLine() {
         return Math.max(voidTop + 1, instance.map().voidY());
     }
 
-    /** The dead watch from above the void, wherever it is. */
+    /** The players who are out watch from above the void, wherever it is. */
     @Override
     Location watchPoint() {
         Location point = super.watchPoint();
@@ -110,14 +163,12 @@ final class RisingVoidGame extends BedwarsGame {
         return point;
     }
 
-    /** A wooden sword, shears, leather armour, and the wool of the start. */
+    /** A wooden sword, shears, leather armour, and the wool, which never runs out. */
     @Override
     void giveKit(Player player, Gamer gamer) {
         gamer.shears = true;
         bedwarsKit(player, gamer);
-        if (voidRules.woolStart > 0) {
-            give(player, gamer, wool(gamer, voidRules.woolStart), ShopItem.Category.BLOCKS);
-        }
+        give(player, gamer, wool(gamer, voidRules.wool), ShopItem.Category.BLOCKS);
         player.updateInventory();
     }
 
@@ -125,7 +176,30 @@ final class RisingVoidGame extends BedwarsGame {
         return new ItemStack(Material.WOOL, amount, gamer.team.color.woolData());
     }
 
-    // --- The void, the wool, the chests, the points ------------------------------------------------
+    /** A block of wool placed: the player's wool is full again at the next tick. */
+    @Override
+    void placed(Player player, Block block) {
+        if (block.getType() != Material.WOOL) {
+            return;
+        }
+        UUID id = player.getUniqueId();
+        if (toTopUp.add(id)) {
+            later(1L, () -> {
+                toTopUp.remove(id);
+                topUp(id);
+            });
+        }
+    }
+
+    /** A player knocked into the void: a point for the team of who hit them last. */
+    @Override
+    void died(Gamer victim, Gamer author, boolean finalKill) {
+        if (author != null && author.team != victim.team) {
+            points.merge(author.team, 1, Integer::sum);
+        }
+    }
+
+    // --- The void, the edge, the wool, the chests --------------------------------------------------
 
     @Override
     void events() {
@@ -140,23 +214,23 @@ final class RisingVoidGame extends BedwarsGame {
             }
             rise();
         }
-        if (t > 0 && t % voidRules.woolEvery == 0) {
-            giveWool();
+        int next = edgeAt(voidRules, t + voidRules.warning);
+        if (next < closing) {
+            closeIn(next);
+        }
+        int now = edgeAt(voidRules, t);
+        if (now < edge) {
+            cut(now);
         }
         if (t > 0 && t % voidRules.chest == 0) {
-            supplyChest();
-        }
-        if (t > 0 && t % voidRules.point == 0) {
-            scorePoint();
+            supplyChests();
         }
         if (t == voidRules.duration - 60) {
-            broadcast(ChatColor.YELLOW + "One minute left: then the most points win.", Sound.NOTE_PLING);
+            broadcast(ChatColor.YELLOW + "One minute left: then the team with the most players above the void wins.",
+                    Sound.NOTE_PLING);
         }
         if (t >= voidRules.duration) {
-            Team leader = RoundsBedFightGame.leader(points);
-            broadcast(ChatColor.YELLOW + "Time is up: " + (leader == null ? "as many points, nobody wins."
-                    : leader.color.coloured() + ChatColor.YELLOW + " has the most points!"), null);
-            end(leader);
+            timeUp();
         }
     }
 
@@ -168,6 +242,7 @@ final class RisingVoidGame extends BedwarsGame {
             if (player != null && present(gamer)) {
                 player.setLevel(next);
             }
+            topUp(gamer.id);
         }
     }
 
@@ -190,22 +265,73 @@ final class RisingVoidGame extends BedwarsGame {
         return since == 0 ? 0 : rules.rise - since;
     }
 
+    /**
+     * The edge of the arena at this second: the whole arena until a first bord-secondes after the
+     * calm, then 2 blocks in at each step, never under bord-min (or the whole arena if bord-secondes is 0).
+     */
+    static int edgeAt(BedwarsSettings.RisingVoidRules rules, int second) {
+        if (rules.edgeEvery <= 0 || second < rules.calm) {
+            return RisingVoidMap.ARENA;
+        }
+        int steps = (second - rules.calm) / rules.edgeEvery;
+        int lowest = Math.min(rules.edgeMin, RisingVoidMap.ARENA);
+        return Math.max(lowest, RisingVoidMap.ARENA - 2 * steps);
+    }
+
+    /** True if the block (x, z) is inside this edge. */
+    static boolean inEdge(int edge, int x, int z) {
+        return Math.abs(x) <= edge && Math.abs(z) <= edge;
+    }
+
+    /** True if a block at this height is more than hauteur-max blocks above the void. */
+    static boolean tooHigh(BedwarsSettings.RisingVoidRules rules, int voidTop, int y) {
+        return y > voidTop + rules.height;
+    }
+
+    /** The wool a player who holds this much gets now: up to rising-void.laine, always. */
+    static int woolToGive(BedwarsSettings.RisingVoidRules rules, int held) {
+        return Math.max(0, rules.wool - held);
+    }
+
+    /** The side of the world border for this edge: the blocks from -edge to edge, and the gap of void beyond. */
+    static double side(int edge) {
+        return 2 * (edge + BORDER_GAP) + 1;
+    }
+
     /** The layer the void eats next, in red glass: who stands on it must climb. */
-    @SuppressWarnings("deprecation") // Block#setTypeIdAndData: the 1.8 way to set a block with its data
     private void warn(int y) {
         World world = instance.world();
-        for (int x = -RisingVoidMap.ARENA; x <= RisingVoidMap.ARENA; x++) {
-            for (int z = -RisingVoidMap.ARENA; z <= RisingVoidMap.ARENA; z++) {
-                Block block = world.getBlockAt(x, y, z);
-                if (block.getType() == Material.AIR || block.getType() == Material.CHEST) {
-                    continue;
-                }
-                if (instance.isPlaced(block)) {
-                    block.setTypeIdAndData(Material.STAINED_GLASS.getId(), (byte) 14, false);
-                } else {
-                    instance.build(block, Material.STAINED_GLASS, (byte) 14);
-                }
+        for (int x = -edge; x <= edge; x++) {
+            for (int z = -edge; z <= edge; z++) {
+                redden(world.getBlockAt(x, y, z));
             }
+        }
+    }
+
+    /** A block about to go turns to red glass (not a supply chest). */
+    @SuppressWarnings("deprecation") // Block#setTypeIdAndData: the 1.8 way to set a block with its data
+    private void redden(Block block) {
+        if (block.getType() == Material.AIR || block.getType() == Material.CHEST) {
+            return;
+        }
+        if (instance.isPlaced(block)) {
+            block.setTypeIdAndData(Material.STAINED_GLASS.getId(), (byte) 14, false);
+        } else {
+            instance.build(block, Material.STAINED_GLASS, (byte) 14);
+        }
+    }
+
+    /** A block goes (the void or the edge takes it), a supply chest with it. */
+    private void clear(Block block) {
+        if (block.getType() == Material.AIR) {
+            return;
+        }
+        supplies.remove(Instance.key(block.getX(), block.getY(), block.getZ()));
+        if (instance.isPlaced(block)) {
+            instance.restore(block);
+        }
+        if (block.getType() != Material.AIR) {
+            instance.build(block, Material.AIR, (byte) 0);
         }
     }
 
@@ -213,19 +339,9 @@ final class RisingVoidGame extends BedwarsGame {
     private void rise() {
         voidTop++;
         World world = instance.world();
-        for (int x = -RisingVoidMap.ARENA; x <= RisingVoidMap.ARENA; x++) {
-            for (int z = -RisingVoidMap.ARENA; z <= RisingVoidMap.ARENA; z++) {
-                Block block = world.getBlockAt(x, voidTop, z);
-                if (block.getType() == Material.AIR) {
-                    continue;
-                }
-                supplies.remove(Instance.key(x, voidTop, z));
-                if (instance.isPlaced(block)) {
-                    instance.restore(block);
-                }
-                if (block.getType() != Material.AIR) {
-                    instance.build(block, Material.AIR, (byte) 0);
-                }
+        for (int x = -edge; x <= edge; x++) {
+            for (int z = -edge; z <= edge; z++) {
+                clear(world.getBlockAt(x, voidTop, z));
             }
         }
         for (Gamer gamer : gamers.values()) {
@@ -236,24 +352,56 @@ final class RisingVoidGame extends BedwarsGame {
         }
     }
 
-    /** Some wool to each player still in the game, up to the most they may hold. */
-    private void giveWool() {
-        for (Gamer gamer : gamers.values()) {
-            Player player = Bukkit.getPlayer(gamer.id);
-            if (player == null || !present(gamer) || gamer.eliminated || player.getGameMode() == GameMode.SPECTATOR) {
-                continue;
+    /** The edge will come in to this: the border closes on it, the strip it leaves turns red. */
+    private void closeIn(int next) {
+        int from = closing;
+        closing = next;
+        instance.world().getWorldBorder().setSize(side(next), Math.max(1, voidRules.warning));
+        World world = instance.world();
+        for (int x = -from; x <= from; x++) {
+            for (int z = -from; z <= from; z++) {
+                if (inEdge(next, x, z)) {
+                    continue;
+                }
+                for (int y = voidTop + 1; y < RisingVoidMap.BUILD_LIMIT; y++) {
+                    redden(world.getBlockAt(x, y, z));
+                }
             }
-            int given = woolToGive(voidRules, countWool(player));
-            if (given > 0) {
-                give(player, gamer, wool(gamer, given), ShopItem.Category.BLOCKS);
-                player.updateInventory();
+        }
+        broadcast(ChatColor.RED + "The edge closes in: " + ChatColor.WHITE + next + ChatColor.RED
+                + " blocks from the middle now. Get inside!", Sound.NOTE_BASS);
+    }
+
+    /** The edge comes in to this: every block outside it goes. */
+    private void cut(int now) {
+        int from = edge;
+        edge = now;
+        World world = instance.world();
+        for (int x = -from; x <= from; x++) {
+            for (int z = -from; z <= from; z++) {
+                if (inEdge(now, x, z)) {
+                    continue;
+                }
+                for (int y = voidTop + 1; y < RisingVoidMap.BUILD_LIMIT; y++) {
+                    clear(world.getBlockAt(x, y, z));
+                }
             }
         }
     }
 
-    /** The wool a player who holds this much gets now: the usual amount, up to the most. */
-    static int woolToGive(BedwarsSettings.RisingVoidRules rules, int held) {
-        return Math.max(0, Math.min(rules.woolGiven, rules.woolMax - held));
+    /** The wool of this player up to rising-void.laine again, if they are still in. */
+    private void topUp(UUID id) {
+        Gamer gamer = gamers.get(id);
+        Player player = Bukkit.getPlayer(id);
+        if (gamer == null || player == null || phase != Phase.PLAYING || !present(gamer) || gamer.eliminated
+                || player.getGameMode() == GameMode.SPECTATOR) {
+            return;
+        }
+        int given = woolToGive(voidRules, countWool(player));
+        if (given > 0) {
+            give(player, gamer, wool(gamer, given), ShopItem.Category.BLOCKS);
+            player.updateInventory();
+        }
     }
 
     private static int countWool(Player player) {
@@ -266,66 +414,68 @@ final class RisingVoidGame extends BedwarsGame {
         return count;
     }
 
-    /** The player still in the game who stands highest, alone at that height; null if none or two. */
-    private Gamer highest() {
-        Gamer best = null;
-        int bestY = Integer.MIN_VALUE;
-        boolean tied = false;
-        for (Gamer gamer : gamers.values()) {
-            Player player = Bukkit.getPlayer(gamer.id);
-            if (player == null || !present(gamer) || gamer.eliminated || player.getGameMode() == GameMode.SPECTATOR) {
-                continue;
-            }
-            int y = player.getLocation().getBlockY();
-            if (y > bestY) {
-                best = gamer;
-                bestY = y;
-                tied = false;
-            } else if (y == bestY) {
-                tied = true;
+    /**
+     * A supply chest for each team still in, on a small glass floor, at the same place seen from
+     * each start (the same spot turned around the middle), within reach above the void and inside the
+     * edge; in each, the same two items.
+     */
+    private void supplyChests() {
+        List<Team> in = new ArrayList<>();
+        for (Team team : teams) {
+            if (alive(team) > 0) {
+                in.add(team);
             }
         }
-        return tied ? null : best;
-    }
-
-    /** A point to the team of the highest player. */
-    private void scorePoint() {
-        Gamer top = highest();
-        if (top == null) {
+        if (in.isEmpty()) {
             return;
         }
-        points.merge(top.team, 1, Integer::sum);
-        broadcast(top.coloured() + ChatColor.YELLOW + " is the highest: +1 point for " + top.team.color.coloured()
-                + ChatColor.YELLOW + ".", Sound.ORB_PICKUP);
-    }
-
-    /**
-     * A supply chest on a small platform a few blocks above the highest player (in the arena, under
-     * the build limit), with an ender pearl, a fireball or a Jump potion, and wool.
-     */
-    @SuppressWarnings("deprecation") // Block#setTypeIdAndData: the 1.8 way to set a block with its data
-    private void supplyChest() {
-        Gamer top = highest();
-        int base = voidTop + 6;
-        if (top != null) {
-            Player player = Bukkit.getPlayer(top.id);
-            if (player != null) {
-                base = Math.max(base, player.getLocation().getBlockY() + 3);
-            }
-        } else {
-            for (Gamer gamer : gamers.values()) {
-                Player player = Bukkit.getPlayer(gamer.id);
-                if (player != null && present(gamer) && !gamer.eliminated) {
-                    base = Math.max(base, player.getLocation().getBlockY() + 3);
+        ThreadLocalRandom random = ThreadLocalRandom.current();
+        int reach = Math.max(1, Math.min(RisingVoidMap.RADIUS, closing - 2));
+        int low = voidTop + 3;
+        int high = Math.min(voidTop + voidRules.height, RisingVoidMap.BUILD_LIMIT - 1);
+        World world = instance.world();
+        int x = 0;
+        int y = low;
+        int z = 0;
+        for (int attempt = 0; attempt < 12; attempt++) {
+            x = random.nextInt(-reach, reach + 1);
+            z = random.nextInt(-reach, reach + 1);
+            y = low + random.nextInt(Math.max(1, high - low + 1));
+            boolean free = true;
+            for (Team team : in) {
+                int[] at = RisingVoidMap.turned(x, z, RisingVoidMap.quarters(team.color));
+                if (world.getBlockAt(at[0], y, at[1]).getType() != Material.AIR) {
+                    free = false;
                 }
             }
+            if (free) {
+                break;
+            }
         }
-        ThreadLocalRandom random = ThreadLocalRandom.current();
-        int y = Math.min(base + random.nextInt(3), RisingVoidMap.BUILD_LIMIT - 1);
-        int reach = RisingVoidMap.RADIUS;
-        int x = random.nextInt(-reach, reach + 1);
-        int z = random.nextInt(-reach, reach + 1);
-        World world = instance.world();
+        String[] items = twoItems(random.nextInt(LOOT.length), random.nextInt(LOOT.length - 1));
+        Gamer anyone = gamers.values().iterator().next();
+        for (Team team : in) {
+            int[] at = RisingVoidMap.turned(x, z, RisingVoidMap.quarters(team.color));
+            supplyChest(world, at[0], y, at[1], items, anyone);
+        }
+        ShopItem first = catalog.byId(items[0]);
+        ShopItem second = catalog.byId(items[1]);
+        broadcast(ChatColor.AQUA + "Supply chests: " + ChatColor.WHITE + (first == null ? items[0] : first.name()) + " + "
+                + (second == null ? items[1] : second.name()) + ChatColor.AQUA + ", one for each team, "
+                + (y - voidTop) + " blocks above the void!", Sound.CHEST_OPEN);
+    }
+
+    /** Two different items of {@link #LOOT}: the first at this index, the second at this one among the others. */
+    static String[] twoItems(int first, int second) {
+        int a = Math.floorMod(first, LOOT.length);
+        int b = Math.floorMod(second, LOOT.length - 1);
+        if (b >= a) {
+            b++;
+        }
+        return new String[] {LOOT[a], LOOT[b]};
+    }
+
+    private void supplyChest(World world, int x, int y, int z, String[] items, Gamer anyone) {
         for (int dx = -1; dx <= 1; dx++) {
             for (int dz = -1; dz <= 1; dz++) {
                 Block floor = world.getBlockAt(x + dx, y - 1, z + dz);
@@ -340,15 +490,15 @@ final class RisingVoidGame extends BedwarsGame {
         }
         instance.build(chest, Material.CHEST, (byte) 0);
         Inventory supply = Bukkit.createInventory(null, 9, "Supply Chest");
-        Gamer anyone = gamers.values().iterator().next();
-        ShopItem item = catalog.byId(LOOT[random.nextInt(LOOT.length)]);
-        if (item != null) {
-            supply.setItem(3, stack(item, anyone));
+        int slot = 3;
+        for (String id : items) {
+            ShopItem item = catalog.byId(id);
+            if (item != null) {
+                supply.setItem(slot, stack(item, anyone));
+            }
+            slot += 2;
         }
-        supply.setItem(5, new ItemStack(Material.WOOL, 16));
         supplies.put(Instance.key(x, y, z), supply);
-        broadcast(ChatColor.AQUA + "A supply chest came at height " + (y - RisingVoidMap.FLOOR) + ", above "
-                + ChatColor.WHITE + x + " " + z + ChatColor.AQUA + "!", Sound.CHEST_OPEN);
     }
 
     /** A supply chest holds its loot, for whoever gets there first. */
@@ -356,6 +506,59 @@ final class RisingVoidGame extends BedwarsGame {
     Inventory chest(Block block, Gamer gamer) {
         Inventory supply = supplies.get(Instance.key(block.getX(), block.getY(), block.getZ()));
         return supply != null ? supply : super.chest(block, gamer);
+    }
+
+    /** The players of this team still in the game. */
+    private int alive(Team team) {
+        int alive = 0;
+        for (UUID member : team.members) {
+            Gamer gamer = gamers.get(member);
+            if (gamer != null && !gamer.eliminated) {
+                alive++;
+            }
+        }
+        return alive;
+    }
+
+    /** The time is up: the team with the most players above the void wins, then the most points. */
+    private void timeUp() {
+        Map<Team, Integer> alive = new LinkedHashMap<>();
+        for (Team team : teams) {
+            alive.put(team, alive(team));
+        }
+        Team winner = winnerAtTheEnd(alive, points);
+        broadcast(ChatColor.YELLOW + "Time is up: " + (winner == null ? "level, nobody wins."
+                : winner.color.coloured() + ChatColor.YELLOW + " has the most players above the void, then the most points!"),
+                null);
+        end(winner);
+    }
+
+    /**
+     * The winner when the time is up: of the teams with someone still in, the one with the most
+     * players still in, then the most points; null if none, or if two are level on both.
+     */
+    static <T> T winnerAtTheEnd(Map<T, Integer> alive, Map<T, Integer> points) {
+        T best = null;
+        int bestAlive = 0;
+        int bestPoints = 0;
+        boolean level = false;
+        for (Map.Entry<T, Integer> entry : alive.entrySet()) {
+            int players = entry.getValue();
+            if (players <= 0) {
+                continue;
+            }
+            Integer scored = points.get(entry.getKey());
+            int got = scored == null ? 0 : scored;
+            if (best == null || players > bestAlive || (players == bestAlive && got > bestPoints)) {
+                best = entry.getKey();
+                bestAlive = players;
+                bestPoints = got;
+                level = false;
+            } else if (players == bestAlive && got == bestPoints) {
+                level = true;
+            }
+        }
+        return level ? null : best;
     }
 
     // --- The sidebar ------------------------------------------------------------------------------
@@ -368,12 +571,7 @@ final class RisingVoidGame extends BedwarsGame {
                 : ChatColor.WHITE + "Ends in " + ChatColor.GREEN + clock(Math.max(0, voidRules.duration - seconds)));
         lines.add("");
         for (Team team : teams) {
-            int alive = 0;
-            for (UUID member : team.members) {
-                if (!gamers.get(member).eliminated) {
-                    alive++;
-                }
-            }
+            int alive = alive(team);
             lines.add(team.color.letter() + " " + ChatColor.WHITE + team.color.displayName() + ": "
                     + (alive > 0 ? ChatColor.GREEN + "" + alive : ChatColor.RED + CROSS) + ChatColor.YELLOW + " "
                     + points.get(team) + " pts" + (team == viewer.team ? ChatColor.GRAY + " YOU" : ""));
@@ -382,22 +580,25 @@ final class RisingVoidGame extends BedwarsGame {
         Player player = Bukkit.getPlayer(viewer.id);
         if (player != null && !viewer.eliminated) {
             lines.add(ChatColor.WHITE + "Above the void: " + ChatColor.GREEN
-                    + Math.max(0, player.getLocation().getBlockY() - voidTop - 1));
+                    + Math.max(0, player.getLocation().getBlockY() - voidTop - 1) + ChatColor.GRAY + " (build up to "
+                    + voidRules.height + ")");
         } else {
             lines.add(ChatColor.WHITE + "Void at: " + ChatColor.RED + (voidTop - RisingVoidMap.FLOOR));
         }
+        lines.add(ChatColor.WHITE + "Edge: " + ChatColor.GREEN + closing + ChatColor.GRAY + " from the middle");
         return lines;
     }
 
     @Override
     void welcome(Player player, Gamer gamer) {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + ": you are in the "
-                + gamer.team.color.coloured() + ChatColor.GREEN + " team. One life.");
+                + gamer.team.color.coloured() + ChatColor.GREEN + " team. Nothing hurts: only the void takes you out, once.");
         player.sendMessage(ChatColor.YELLOW + "In " + voidRules.calm + " seconds the void rises, one block every "
-                + voidRules.rise + " seconds (the next layer turns red first). Climb with your wool: "
-                + voidRules.woolGiven + " more every " + voidRules.woolEvery + " seconds, " + voidRules.woolMax + " at most.");
-        player.sendMessage(ChatColor.GRAY + "Supply chests come higher and higher; the highest player wins a point every "
-                + voidRules.point + " seconds. Last team standing wins, or the most points at " + clock(voidRules.duration)
-                + ". /spawn takes you back to the lobby.");
+                + voidRules.rise + " seconds (the next layer turns red first). Your wool never runs out, but you build "
+                + "at most " + voidRules.height + " blocks above the void."
+                + (voidRules.edgeEvery > 0 ? " Every " + voidRules.edgeEvery + " seconds the edge closes in." : ""));
+        player.sendMessage(ChatColor.GRAY + "Supply chests bring fireballs, TNT, pearls and potions; each enemy you knock "
+                + "into the void is a point. Last team above the void wins, or at " + clock(voidRules.duration)
+                + " the most players still in, then the most points. /spawn takes you back to the lobby.");
     }
 }

@@ -1159,9 +1159,34 @@ final class BedwarsHost implements MatchHost, Listener {
                 attacker = null;
             }
         }
+        if (!game.hurts()) {
+            // A game where nothing hurts (Rising Void): a blow keeps its knockback, without damage;
+            // the rest (fire, a cactus, the border) does nothing.
+            if (damager == null) {
+                event.setCancelled(true);
+            } else {
+                noDamage(event);
+            }
+            return;
+        }
         if (event.getFinalDamage() >= victim.getHealth()) {
             event.setCancelled(true);
             game.kill(victim, attacker, false);
+        }
+    }
+
+    /**
+     * No damage at all from this blow, its knockback only: the damage and each of its reductions to
+     * 0 (as the Practice games do). setDamage(0) alone can leave a reduction (the one of Protection is
+     * drawn at random each time it is worked out), and a hit then heals a little.
+     */
+    @SuppressWarnings("deprecation") // DamageModifier: the 1.8 way to read and set each reduction
+    static void noDamage(EntityDamageEvent event) {
+        event.setDamage(0.0);
+        for (EntityDamageEvent.DamageModifier modifier : EntityDamageEvent.DamageModifier.values()) {
+            if (modifier != EntityDamageEvent.DamageModifier.BASE && event.isApplicable(modifier)) {
+                event.setDamage(modifier, 0.0);
+            }
         }
     }
 

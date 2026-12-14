@@ -1485,6 +1485,15 @@ class BedwarsGame {
         return true;
     }
 
+    /**
+     * True if a blow hurts, as in Bed Wars. When false (Rising Void), nobody ever loses health: the
+     * hits, the TNT and the fireballs keep their knockback and still count as hits for the kill, and
+     * only the void eliminates.
+     */
+    boolean hurts() {
+        return true;
+    }
+
     /** True if the block is within this horizontal radius of the point, from just under it to this height above. */
     static boolean near(MapPoint point, Block block, double radius, int height) {
         return near(point, block.getX(), block.getY(), block.getZ(), radius, height);
@@ -2700,7 +2709,8 @@ class BedwarsGame {
 
     /**
      * A fireball thrown by this player (or null) has exploded: each player of the game around it is
-     * pushed away and up, as on Hypixel, and takes its fixed damage (none to a teammate). Hurting an
+     * pushed away and up, as on Hypixel, and takes its fixed damage (none to a teammate, none in a
+     * game where nothing hurts: {@link #hurts()}). Hurting an
      * enemy counts as a hit, for the kill if they fall; with the fireball in One Hit One Kill (a
      * private game's setting), it kills them.
      */
@@ -2739,7 +2749,7 @@ class BedwarsGame {
                     continue;
                 }
             }
-            if (damage <= 0) {
+            if (damage <= 0 || !hurts()) {
                 continue;
             }
             if (player.getHealth() - damage <= 0) {

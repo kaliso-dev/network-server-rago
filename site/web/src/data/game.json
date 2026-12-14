@@ -334,7 +334,7 @@
     {
       "id": "rising-void",
       "name": "Rising Void",
-      "description": "One life while the void rises: climb with your wool, the last one above it wins.",
+      "description": "No damage, endless wool: knock them into the rising void. The last one above it wins.",
       "modes": [
         "rising-void-1v1",
         "rising-void-2v2",
@@ -967,7 +967,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "One life on an island: the void rises a block at a time. Climb with your wool, take the supply chests. Last one wins.",
+      "description": "Nobody gets hurt: hits only push. The void rises, your wool never runs out. Knock your foe in: last one wins.",
       "plugins": [
         "bedwars"
       ]
@@ -984,7 +984,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Rising Void, two against two: the last team above the void wins.",
+      "description": "Rising Void, two against two: endless wool, hits that only push; the last team above the void wins.",
       "plugins": [
         "bedwars"
       ]
@@ -1001,7 +1001,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Rising Void, four players, each for themselves: the last one above the void wins.",
+      "description": "Rising Void, four players, each for themselves: endless wool, hits that only push. Last one above the void wins.",
       "plugins": [
         "bedwars"
       ]
