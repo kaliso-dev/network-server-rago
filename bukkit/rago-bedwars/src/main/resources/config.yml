@@ -102,6 +102,11 @@ modes:
   breach-2v2: [RagoKasbah]
   breach-3v3: [RagoKasbah]
   breach-4v4: [RagoKasbah]
+  # Sky Claim (Abel's list of new modes, item 2; 15/12: « créé de nouvelle map optimizé pour le game sens, le
+  # block placement »): RagoClaim, two sky citadels over a big void with anchors, high and low lanes, made by
+  # the plugin the first time it is played
+  sky-claim-2v2: [RagoClaim]
+  sky-claim-4v4: [RagoClaim]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
@@ -307,6 +312,13 @@ modes:
 #              banned or picked is out for both sides, so each side's items are its own and the
 #              other sees them before the fight; the picks come on top of the kit of Bed Fight at
 #              each life; the numbers of each item (/pickban) for the balance (pick-ban: below)
+#   sky-claim  Sky Claim (Abel's list of new modes, item 2: each wool of one's colour over the
+#              void scores; the bridge is the score): on RagoClaim, a map the plugin makes; every
+#              few seconds (a pulse) each square of the void between the bases a team's wool
+#              covers pays it a point, more in the Crown, the Eyrie and the Hollow, double in the
+#              final minute; fireballs, TNT and shears erase the other team's wool; no bed, a
+#              death is never the last; the most points at the end wins, or a lead big enough
+#              at once (sky-claim: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -460,6 +472,8 @@ jeux:
   breach-2v2: breach
   breach-3v3: breach
   breach-4v4: breach
+  sky-claim-2v2: sky-claim
+  sky-claim-4v4: sky-claim
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -818,6 +832,39 @@ pick-ban:
     smoke_bomb: 1
     recall: 1
     sonar: 1
+
+# Sky Claim (Abel's list of new modes, item 2: « chaque laine de sa couleur posée au-dessus du vide
+# rapporte ... le pont, c'est le score »). Every pulsation-secondes seconds (1 to 30), each square of the
+# Field (the void between the bases, seen from above) a team's wool covers over the void pays it a point:
+# poids-couronne points in the Crown (the middle, 1 to 10), poids-eyrie-hollow in the Eyrie and the Hollow
+# (1 to 10), all of it times multiplicateur-final (1 to 5) in the last minute-finale-secondes seconds (0:
+# none). At duree-secondes (60 to 1800) the most points wins, then the most squares, else a draw; a lead of
+# ecart-victoire-par-joueur points for each player of a team wins at once (0: never). Each player carries
+# at most laine-max wool (1 to 256), boules-de-feu-max fireballs (0 to 16) and tnt-max TNT (0 to 8), and
+# gets laine-recharge wool every laine-recharge-secondes (0: never), a fireball every
+# boules-de-feu-recharge-secondes and a TNT every tnt-recharge-secondes; a kill gives laine-par-kill wool
+# and boules-de-feu-par-kill fireballs. A team with fewer players there, or retard-pourcent of the
+# leader's points behind (0: never), gets a fireball more half-way between two. A player comes back with
+# the wool, fireballs and TNT they had at their death. All these values are choices of Claude, to set in
+# game with Abel.
+sky-claim:
+  duree-secondes: 240
+  pulsation-secondes: 5
+  minute-finale-secondes: 60
+  multiplicateur-final: 2
+  poids-couronne: 3
+  poids-eyrie-hollow: 2
+  ecart-victoire-par-joueur: 600
+  laine-max: 64
+  laine-recharge-secondes: 10
+  laine-recharge: 16
+  boules-de-feu-max: 3
+  boules-de-feu-recharge-secondes: 20
+  tnt-max: 1
+  tnt-recharge-secondes: 45
+  laine-par-kill: 16
+  boules-de-feu-par-kill: 1
+  retard-pourcent: 15
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

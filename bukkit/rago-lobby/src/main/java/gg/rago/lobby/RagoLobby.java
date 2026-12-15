@@ -2231,6 +2231,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public void actionBar(Player player, String text) {
+        // the status bar writes only in the lobby and for spectators: the game has this line to itself
+        ActionBar.send(player, text);
+    }
+
+    @Override
     public List<String> hypixelHotbar(Player player) {
         HypixelProfile profile = hypixel.get(player.getUniqueId());
         return profile == null ? null : profile.hotbar();

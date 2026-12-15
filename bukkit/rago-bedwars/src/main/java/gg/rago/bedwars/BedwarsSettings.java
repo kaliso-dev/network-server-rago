@@ -722,7 +722,14 @@ final class BedwarsSettings {
          * ban then pick, in turn, among the new items, the pearl, the fireball and TNT; the picks come
          * on top of the kit at each life ({@link PickBanGame}, pick-ban:).
          */
-        PICK_BAN("pick-ban");
+        PICK_BAN("pick-ban"),
+        /**
+         * Sky Claim (Abel's list of new modes, item 2): on its own map, RagoClaim ({@link SkyClaimMap}),
+         * each team covers the void of the Field with its wool; every few seconds each square covered
+         * pays its team, the Crown and the side zones more, double in the final minute; fireballs, TNT
+         * and shears erase the other team's wool. The most points wins ({@link SkyClaimGame}, sky-claim:).
+         */
+        SKY_CLAIM("sky-claim");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -819,6 +826,8 @@ final class BedwarsSettings {
     private RailRushRules railRush = RailRushRules.DEFAULT;
     /** breach: see {@link BreachRules}. */
     private BreachRules breach = BreachRules.DEFAULT;
+    /** sky-claim: see {@link SkyClaimRules}. */
+    private SkyClaimRules skyClaim = SkyClaimRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** pick-ban: see {@link PickBanRules}. */
@@ -988,6 +997,7 @@ final class BedwarsSettings {
         settings.bridgeRace = bridgeRace(config);
         settings.railRush = railRush(config);
         settings.breach = breach(config);
+        settings.skyClaim = skyClaim(config);
         settings.scenarios = scenarios(config);
         settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
@@ -1772,6 +1782,100 @@ final class BedwarsSettings {
             }
         }
         return new PickBanRules(pool, bans, picks, turn, away, missed, amounts);
+    }
+
+    /**
+     * sky-claim: the settings of Sky Claim, in seconds, points, wool, fireballs and TNT. Choices of
+     * Claude, to set in game with Abel.
+     */
+    static final class SkyClaimRules {
+        static final SkyClaimRules DEFAULT = new SkyClaimRules(240, 5, 60, 2, 3, 2, 600, 64, 10, 16, 3, 20, 1, 45, 16, 1,
+                15);
+
+        /** The end (duree-secondes): the most points wins. */
+        final int duration;
+        /** Every this many seconds the squares covered pay (pulsation-secondes). */
+        final int pulseSeconds;
+        /** The last this many seconds of the game (minute-finale-secondes; 0: none)... */
+        final int finalSeconds;
+        /** ...pay this many times more (multiplicateur-final). */
+        final int finalMultiplier;
+        /** A square of the Crown pays this many points (poids-couronne)... */
+        final int crownWeight;
+        /** ...one of the Eyrie or the Hollow this many (poids-eyrie-hollow); any other square 1. */
+        final int sideWeight;
+        /** A lead of this many points per player of a team ends the game at once (ecart-victoire-par-joueur; 0: never). */
+        final int mercyPerPlayer;
+        /** The refills give wool up to this much in the inventory (laine-max)... */
+        final int woolMax;
+        /** ...every this many seconds (laine-recharge-secondes; 0: never)... */
+        final int woolSeconds;
+        /** ...this much at a time (laine-recharge). */
+        final int woolRefill;
+        /** Fireballs: up to this many (boules-de-feu-max)... */
+        final int fireballsMax;
+        /** ...one every this many seconds (boules-de-feu-recharge-secondes; 0: never). */
+        final int fireballSeconds;
+        /** TNT: up to this many (tnt-max)... */
+        final int tntMax;
+        /** ...one every this many seconds (tnt-recharge-secondes; 0: never). */
+        final int tntSeconds;
+        /** A kill gives this much wool (laine-par-kill)... */
+        final int woolPerKill;
+        /** ...and this many fireballs (boules-de-feu-par-kill), never past the most. */
+        final int fireballsPerKill;
+        /**
+         * A team this far behind the leader, in percent of the leader's points, or with fewer players
+         * there, gets a fireball more half-way between two refills (retard-pourcent; 0: never).
+         */
+        final int underdogPercent;
+
+        SkyClaimRules(int duration, int pulseSeconds, int finalSeconds, int finalMultiplier, int crownWeight, int sideWeight,
+                int mercyPerPlayer, int woolMax, int woolSeconds, int woolRefill, int fireballsMax, int fireballSeconds,
+                int tntMax, int tntSeconds, int woolPerKill, int fireballsPerKill, int underdogPercent) {
+            this.duration = duration;
+            this.pulseSeconds = pulseSeconds;
+            this.finalSeconds = finalSeconds;
+            this.finalMultiplier = finalMultiplier;
+            this.crownWeight = crownWeight;
+            this.sideWeight = sideWeight;
+            this.mercyPerPlayer = mercyPerPlayer;
+            this.woolMax = woolMax;
+            this.woolSeconds = woolSeconds;
+            this.woolRefill = woolRefill;
+            this.fireballsMax = fireballsMax;
+            this.fireballSeconds = fireballSeconds;
+            this.tntMax = tntMax;
+            this.tntSeconds = tntSeconds;
+            this.woolPerKill = woolPerKill;
+            this.fireballsPerKill = fireballsPerKill;
+            this.underdogPercent = underdogPercent;
+        }
+    }
+
+    /** sky-claim: see {@link SkyClaimRules} ({@link SkyClaimRules#DEFAULT} for each one missing). */
+    static SkyClaimRules skyClaim(ConfigurationSection config) {
+        SkyClaimRules base = SkyClaimRules.DEFAULT;
+        String at = "sky-claim";
+        int duration = bounded(config, at + ".duree-secondes", base.duration, 60, 1800);
+        return new SkyClaimRules(
+                duration,
+                bounded(config, at + ".pulsation-secondes", base.pulseSeconds, 1, 30),
+                bounded(config, at + ".minute-finale-secondes", base.finalSeconds, 0, duration),
+                bounded(config, at + ".multiplicateur-final", base.finalMultiplier, 1, 5),
+                bounded(config, at + ".poids-couronne", base.crownWeight, 1, 10),
+                bounded(config, at + ".poids-eyrie-hollow", base.sideWeight, 1, 10),
+                bounded(config, at + ".ecart-victoire-par-joueur", base.mercyPerPlayer, 0, 100000),
+                bounded(config, at + ".laine-max", base.woolMax, 1, 256),
+                bounded(config, at + ".laine-recharge-secondes", base.woolSeconds, 0, 120),
+                bounded(config, at + ".laine-recharge", base.woolRefill, 0, 64),
+                bounded(config, at + ".boules-de-feu-max", base.fireballsMax, 0, 16),
+                bounded(config, at + ".boules-de-feu-recharge-secondes", base.fireballSeconds, 0, 300),
+                bounded(config, at + ".tnt-max", base.tntMax, 0, 8),
+                bounded(config, at + ".tnt-recharge-secondes", base.tntSeconds, 0, 600),
+                bounded(config, at + ".laine-par-kill", base.woolPerKill, 0, 64),
+                bounded(config, at + ".boules-de-feu-par-kill", base.fireballsPerKill, 0, 4),
+                bounded(config, at + ".retard-pourcent", base.underdogPercent, 0, 100));
     }
 
     /**
@@ -2699,6 +2803,11 @@ final class BedwarsSettings {
     /** The settings of Breach. */
     BreachRules breach() {
         return breach;
+    }
+
+    /** The settings of Sky Claim. */
+    SkyClaimRules skyClaim() {
+        return skyClaim;
     }
 
     /** The settings of RBW Scenarios. */

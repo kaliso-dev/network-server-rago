@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 52,
+      "modes": 54,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 20,
+      "modes": 21,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -256,7 +256,8 @@
         "bed-hunt-2v2",
         "rail-rush-2v2",
         "breach-2v2",
-        "pick-ban-bed-fight-2v2"
+        "pick-ban-bed-fight-2v2",
+        "sky-claim-2v2"
       ]
     },
     {
@@ -435,6 +436,15 @@
       "modes": [
         "pick-ban-bed-fight-1v1",
         "pick-ban-bed-fight-2v2"
+      ]
+    },
+    {
+      "id": "sky-claim",
+      "name": "Sky Claim",
+      "description": "Cover the void with your wool: every square scores, the middle most. Blow up their bridges with fireballs. 2v2 or 4v4.",
+      "modes": [
+        "sky-claim-2v2",
+        "sky-claim-4v4"
       ]
     },
     {
@@ -1448,6 +1458,40 @@
       "event": false,
       "sizeOf": null,
       "description": "The draft two by two: take turns, suggest to your mate, then Bed Fight together.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-claim-2v2",
+      "name": "Sky Claim 2v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:3",
+      "category": "duels",
+      "group": "sky-claim",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Claim, two against two: your bridges are your score.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-claim-4v4",
+      "name": "Sky Claim 4v4",
+      "colour": "#55FF55",
+      "icon": "WOOL:3",
+      "category": "duels",
+      "group": "sky-claim",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Claim, four against four: claim the sky, erase theirs.",
       "plugins": [
         "bedwars"
       ]

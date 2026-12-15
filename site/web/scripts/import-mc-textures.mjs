@@ -102,6 +102,8 @@ const ITEMS = {
   WOOL: { block: { top: 'blocks/wool_colored_white.png', side: 'blocks/wool_colored_white.png' } },
   // the wools of a colour (icone: WOOL:14 in the lobby's config.yml, the owner's ask of 27/11)
   'WOOL:14': { block: { top: 'blocks/wool_colored_red.png', side: 'blocks/wool_colored_red.png' } },
+  // light blue wool (icone of Sky Claim: the sky the teams cover with theirs)
+  'WOOL:3': { block: { top: 'blocks/wool_colored_light_blue.png', side: 'blocks/wool_colored_light_blue.png' } },
   'WOOL:4': { block: { top: 'blocks/wool_colored_yellow.png', side: 'blocks/wool_colored_yellow.png' } },
 };
 
