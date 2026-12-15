@@ -847,8 +847,8 @@ final class BridgeRaceGame extends BedwarsGame {
                 + "the last one you reached. " + hearts(race.lives) + " " + race.lives + " lives: each fall costs one. At "
                 + clock(race.duration) + ", the one who went the farthest wins.");
         player.sendMessage(ChatColor.LIGHT_PURPLE + "At " + clock(race.stormStart) + " the Storm rises behind you: "
-                + race.stormSeconds + " seconds in it cost a life. " + ChatColor.GRAY + "Climb the high roads to bridge flat, "
-                + "jump the broken spans for a shortcut" + (race.items ? ", and stand on the emerald of a perch for a Fireball "
+                + race.stormSeconds + " seconds in it cost a life. " + ChatColor.GRAY + "Climb the high roads to bridge flat"
+                + (race.items ? ", and stand on the emerald of a perch for a Fireball "
                         + "or a Bridge Egg." : "."));
     }
 
