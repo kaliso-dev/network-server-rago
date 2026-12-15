@@ -1,7 +1,7 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-12-14
+maj: 2026-12-15
 ---
 # Pull requests
 
@@ -62,6 +62,11 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #132 | Bridge Race v2: a fair start, the Storm, bigger islands with high roads, spans and perches | `claude/bridge-race-v2` | pile du 1/12 au 13/12, base `claude/rising-void-sumo` ; ouverte le 13/12 |
 | #133 | Tower Fast: a new map with three ways and a wall of cobwebs before each pool | `claude/tower-fast-map-v2` | pile du 1/12 au 13/12, base `claude/bridge-race-v2` ; ouverte le 13/12 |
 | #134 | Rush to Mid v2: Aquarium only, every round at the mid, longer holds, a shop | `claude/rush-to-mid-v2` | pile du 1/12 au 13/12, base `claude/tower-fast-map-v2` ; ouverte le 13/12 |
+| #135 | Bed Hunt: survival loot, break the map, mine, craft, buried chests | `claude/bed-hunt-survival` | pile du 1/12 au 15/12, base `claude/rush-to-mid-v2` ; ouverte le 14/12 |
+| #136 | Fireball Royale: its own map Rago Blaze and the Bed Fight kit | `claude/fireball-royale-map` | pile du 1/12 au 15/12, base `claude/bed-hunt-survival` ; ouverte le 14/12 |
+| #137 | Rising Void: a pearl and Wind Boosts; the Wind Boost, the lobby's leap as an item | `claude/wind-boost-rising-void` | pile du 1/12 au 15/12, base `claude/fireball-royale-map` ; ouverte le 14/12 |
+| #138 | Battle Royale v3: the Rago Atlas in nine regions, pearls and Wind Boosts, a map that breaks | `claude/battle-royale-v3` | pile du 1/12 au 15/12, base `claude/wind-boost-rising-void` ; ouverte le 14/12 |
+| #139 | Bridge Race: no more broken spans, the only way over the void is your wool | `claude/bridge-race-no-jumps` | pile du 1/12 au 15/12, base `claude/battle-royale-v3` ; ouverte le 15/12 |
 | #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
 | #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
 | #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |

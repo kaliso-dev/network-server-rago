@@ -1,7 +1,7 @@
 ---
 type: référence
 tags: [modes, catalogue]
-maj: 2026-12-14
+maj: 2026-12-15
 source: bukkit/rago-lobby/src/main/resources/config.yml (modes:, categories:) sur la branche de la PR #47
 ---
 # Catalogue des modes
@@ -108,9 +108,9 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `eco-rounds-1v1` | Eco Rounds 1v1 | 1v1 ; groupe `eco-rounds` (PR #88) ; **caché depuis le 8/12** (`cache: true`, Abel : « Eco Round : Enlever » ; PR #115) | RagoBedwars | Bed fight in rounds: before each one, buy with your bank. Survive and keep what you did not use. First to 4 rounds. |
 | `eco-rounds-2v2` | Eco Rounds 2v2 | 2v2 ; groupe `eco-rounds` (PR #88) ; **caché depuis le 8/12** (`cache: true`, Abel : « Eco Round : Enlever » ; PR #115) | RagoBedwars | Eco Rounds, two against two: buy for the rush or save for the next round. |
 | `eco-fixed-budget-1v1` | Eco Rounds Fixed Budget 1v1 | 1v1 ; groupe `eco-rounds` (PR #88) ; **caché depuis le 8/12** (`cache: true`, Abel : « Eco Round : Enlever » ; PR #115) | RagoBedwars | Eco Rounds with the same budget for both at each round: only what you buy counts. |
-| `rising-void-1v1` | Rising Void 1v1 | 1v1 ; groupe `rising-void` (PR #89 ; v2 PR #131, 13/12) | RagoBedwars | Nobody gets hurt: hits only push. The void rises, your wool never runs out. Knock your foe in: last one wins. |
-| `rising-void-2v2` | Rising Void 2v2 | 2v2 ; groupe `rising-void` (PR #89 ; v2 PR #131, 13/12) | RagoBedwars | Rising Void, two against two: endless wool, hits that only push; the last team above the void wins. |
-| `rising-void-1v1v1v1` | Rising Void 1v1v1v1 | 1v1v1v1 ; groupe `rising-void` (PR #89 ; v2 PR #131, 13/12) | RagoBedwars | Rising Void, four players, each for themselves: endless wool, hits that only push. Last one above the void wins. |
+| `rising-void-1v1` | Rising Void 1v1 | 1v1 ; groupe `rising-void` (PR #89 ; v2 PR #131, 13/12 ; perle et Wind Boosts PR #137, 14/12) | RagoBedwars | Nobody gets hurt: hits only push. The void rises, your wool never runs out. Knock your foe in: last one wins. |
+| `rising-void-2v2` | Rising Void 2v2 | 2v2 ; groupe `rising-void` (PR #89 ; v2 PR #131, 13/12 ; perle et Wind Boosts PR #137, 14/12) | RagoBedwars | Rising Void, two against two: endless wool, hits that only push; the last team above the void wins. |
+| `rising-void-1v1v1v1` | Rising Void 1v1v1v1 | 1v1v1v1 ; groupe `rising-void` (PR #89 ; v2 PR #131, 13/12 ; perle et Wind Boosts PR #137, 14/12) | RagoBedwars | Rising Void, four players, each for themselves: endless wool, hits that only push. Last one above the void wins. |
 | `emerald-rush-1v1` | Emerald Rush+ 1v1 | 1v1 ; groupe `emerald-rush` (PR #90) ; map `RagoQuarry` (PR #128, 13/12 ; v2 PR #129) | RagoBedwars | Bring emeralds back to your base for lives; lives pay the shop. Defend your emerald block as a bed. |
 | `emerald-rush-2v2` | Emerald Rush+ 2v2 | 2v2 ; groupe `emerald-rush` (PR #90) ; map `RagoQuarry` (PR #128, 13/12 ; v2 PR #129) | RagoBedwars | Emerald Rush+, two against two: the lives are the team's. |
 | `emerald-rush-3v3` | Emerald Rush+ 3v3 | 3v3 ; groupe `emerald-rush` (PR #90) ; map `RagoQuarry` (PR #128, 13/12 ; v2 PR #129) | RagoBedwars | Emerald Rush+, three against three: rotate, defend, rush. |
@@ -124,15 +124,15 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `rush-to-mid-2v2` | Rush to Mid 2v2 | 2v2 ; groupe `rush-to-mid` (PR #109) ; map Aquarium (PR #134, 13/12) | RagoBedwars | Rush to Mid, two against two: one holds the mid, one fights. |
 | `tower-fast-1v1` | Tower Fast 1v1 | 1v1 ; groupe `tower-fast` (PR #120, 12/12 ; nouvelle map PR #133, 13/12) | RagoBedwars | Tower Fast, one against one: first to 5 points. |
 | `tower-fast-2v2` | Tower Fast 2v2 | 2v2 ; groupe `tower-fast` (PR #120, 12/12 ; nouvelle map PR #133, 13/12) | RagoBedwars | Tower Fast, two against two: one attacks, one defends. |
-| `fireball-royale-1v1` | Fireball Royale 1v1 | 1v1 ; groupe `fireball-royale` (PR #121, 12/12) | RagoBedwars | Fireball Royale, one against one: loot, fireballs, beds, then the zone closes. |
-| `fireball-royale-2v2` | Fireball Royale 2v2 | 2v2 ; groupe `fireball-royale` (PR #121, 12/12) | RagoBedwars | Fireball Royale, two against two: the last team in wins. |
-| `fireball-royale-1v1v1v1` | Fireball Royale 1v1v1v1 | 1v1v1v1 ; groupe `fireball-royale` (PR #121, 12/12) | RagoBedwars | Fireball Royale, four players, each for themselves. |
-| `fireball-royale-8` | Fireball Royale 8 Players | 8 équipes de 1, format « 8 players » ; groupe `fireball-royale` (PR #121, 12/12) | RagoBedwars | Fireball Royale, eight players each for themselves, on a map of First Rush. |
-| `battle-royale-solo` | Battle Royale Solo | 1 joueur par équipe, 4 à 16 joueurs (16 équipes au plus), format « Solo » ; groupe `battle-royale` ; map `RagoIsles` (PR #122, 12/12) | RagoBedwars | Battle Royale, each for themselves: 4 to 16 players, the last one standing wins. |
-| `battle-royale-duo` | Battle Royale Duo | 2 joueurs par équipe, 4 à 16 joueurs (8 équipes au plus), format « Duo » ; groupe `battle-royale` ; map `RagoIsles` (PR #122, 12/12) | RagoBedwars | Battle Royale, two by two: up to eight teams, the last team standing wins. |
-| `bed-hunt-1v1` | Bed Hunt 1v1 | 1v1 ; groupe `bed-hunt` ; map `RagoWilds` (PR #124, 12/12) | RagoBedwars | Bed Hunt, one against one: hide your bed, find theirs. |
-| `bed-hunt-2v2` | Bed Hunt 2v2 | 2v2 ; groupe `bed-hunt` ; map `RagoWilds` (PR #124, 12/12) | RagoBedwars | Bed Hunt, two against two: one guards, one hunts. |
-| `bridge-race` | Bridge Race | 1 joueur par équipe, 2 à 8 joueurs, format « Solo » ; map `RagoSkyway` (PR #125, 12/12 ; v2 PR #132, 13/12) | RagoBedwars | 2 to 8 players bridge from island to island and knock each other off, the Storm behind them. Limited lives: first on the Summit wins. |
+| `fireball-royale-1v1` | Fireball Royale 1v1 | 1v1 ; groupe `fireball-royale` ; map `RagoBlaze`, kit de `bed-fight-1v1` (PR #121, 12/12 ; sa map PR #136, 14/12) | RagoBedwars | Fireball Royale, one against one: loot, fireballs, beds, then the zone closes. |
+| `fireball-royale-2v2` | Fireball Royale 2v2 | 2v2 ; groupe `fireball-royale` ; map `RagoBlaze`, kit de `bed-fight-1v1` (PR #121, 12/12 ; sa map PR #136, 14/12) | RagoBedwars | Fireball Royale, two against two: the last team in wins. |
+| `fireball-royale-1v1v1v1` | Fireball Royale 1v1v1v1 | 1v1v1v1 ; groupe `fireball-royale` ; map `RagoBlaze`, kit de `bed-fight-1v1` (PR #121, 12/12 ; sa map PR #136, 14/12) | RagoBedwars | Fireball Royale, four players, each for themselves. |
+| `fireball-royale-8` | Fireball Royale 8 Players | 8 équipes de 1, format « 8 players » ; groupe `fireball-royale` ; map `RagoBlaze`, kit de `bed-fight-1v1` (PR #121, 12/12 ; sa map PR #136, 14/12) | RagoBedwars | Fireball Royale, eight players each for themselves: every island of Rago Blaze. |
+| `battle-royale-solo` | Battle Royale Solo | 1 joueur par équipe, 4 à 16 joueurs (16 équipes au plus), format « Solo » ; groupe `battle-royale` ; map `RagoAtlas` (PR #122, 12/12 ; v3 PR #138, 14/12) | RagoBedwars | Battle Royale, each for themselves: 4 to 16 players, the last one standing wins. |
+| `battle-royale-duo` | Battle Royale Duo | 2 joueurs par équipe, 4 à 16 joueurs (8 équipes au plus), format « Duo » ; groupe `battle-royale` ; map `RagoAtlas` (PR #122, 12/12 ; v3 PR #138, 14/12) | RagoBedwars | Battle Royale, two by two: up to eight teams, the last team standing wins. |
+| `bed-hunt-1v1` | Bed Hunt 1v1 | 1v1 ; groupe `bed-hunt` ; map `RagoWilds` (PR #124, 12/12 ; survie PR #135, 14/12) | RagoBedwars | Bed Hunt, one against one: hide your bed, find theirs. |
+| `bed-hunt-2v2` | Bed Hunt 2v2 | 2v2 ; groupe `bed-hunt` ; map `RagoWilds` (PR #124, 12/12 ; survie PR #135, 14/12) | RagoBedwars | Bed Hunt, two against two: one guards, one hunts. |
+| `bridge-race` | Bridge Race | 1 joueur par équipe, 2 à 8 joueurs, format « Solo » ; map `RagoSkyway` (PR #125, 12/12 ; v2 PR #132, 13/12 ; sans ponts brisés PR #139, 15/12) | RagoBedwars | 2 to 8 players bridge from island to island and knock each other off, the Storm behind them. Limited lives: first on the Summit wins. |
 | `rail-rush-2v2` | Rail Rush 2v2 | 2v2 ; groupe `rail-rush` ; map `RagoRailway` (PR #126, 13/12 ; checkpoints PR #130) | RagoBedwars | Rail Rush, two against two: escort your cart, halt to halt. |
 | `rail-rush-4v4` | Rail Rush 4v4 | 4v4 ; groupe `rail-rush`, kit de `rail-rush-2v2` ; map `RagoRailway` (PR #126, 13/12 ; checkpoints PR #130) | RagoBedwars | Rail Rush, four against four: lay, break, hold the halts. |
 | `pillar-race-1v1` | Pillar Race 1v1 | 1v1 (PR #110) ; **caché depuis le 8/12** (`cache: true`, Abel : « Pillar Race : Enlever » ; PR #115) | RagoPractice | Pillar up side by side to the height limit, then bridge to the island: first on it scores. Hits only push. First to 5. |
