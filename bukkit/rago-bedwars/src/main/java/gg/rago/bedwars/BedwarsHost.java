@@ -83,6 +83,7 @@ import org.bukkit.event.player.PlayerBucketFillEvent;
 import org.bukkit.event.player.PlayerChangedWorldEvent;
 import org.bukkit.event.player.PlayerDropItemEvent;
 import org.bukkit.event.player.PlayerEggThrowEvent;
+import org.bukkit.event.player.PlayerFishEvent;
 import org.bukkit.event.player.PlayerInteractEntityEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerItemConsumeEvent;
@@ -1033,6 +1034,8 @@ final class BedwarsHost implements MatchHost, Listener {
             event.setTo(kept);
             return;
         }
+        // a Launch Pad stepped on: the player launched up
+        game.items.stepped(event.getPlayer(), to);
         // the void; in a game played on the top bridge, a fall off its platform (not for a spectator)
         if (to.getY() < game.instance().map().voidY() || (to.getY() < game.fallLine()
                 && event.getPlayer().getGameMode() != org.bukkit.GameMode.SPECTATOR)) {
@@ -1100,14 +1103,21 @@ final class BedwarsHost implements MatchHost, Listener {
             return;
         }
         if (event.getCause() == EntityDamageEvent.DamageCause.FALL
-                && (!game.fallDamage() || game.windBoost.cushions(victim.getUniqueId(), System.currentTimeMillis()))) {
-            // no fall damage in this mode, or the fall after a Wind Boost
+                && (!game.fallDamage() || game.windBoost.cushions(victim.getUniqueId(), System.currentTimeMillis())
+                        || game.items.cushions(victim.getUniqueId(), System.currentTimeMillis()))) {
+            // no fall damage in this mode, or the fall after a Wind Boost or a Launch Pad
             event.setCancelled(true);
             return;
         }
         if (event instanceof EntityDamageByEntityEvent
                 && ((EntityDamageByEntityEvent) event).getDamager() instanceof EnderPearl) {
             // an ender pearl lands without hurting its thrower
+            event.setCancelled(true);
+            return;
+        }
+        if (event instanceof EntityDamageByEntityEvent
+                && game.items.thrown(((EntityDamageByEntityEvent) event).getDamager())) {
+            // a Wind Charge or a Smoke Bomb hits nobody itself: its gust or its cloud, where it lands (onLand)
             event.setCancelled(true);
             return;
         }
@@ -1179,6 +1189,36 @@ final class BedwarsHost implements MatchHost, Listener {
         }
     }
 
+    /** A player of a game took damage (a blow, a fall, anything not cancelled): their Recall beacon goes out. */
+    @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = true)
+    public void onHurt(EntityDamageEvent event) {
+        if (!(event.getEntity() instanceof Player)) {
+            return;
+        }
+        Player victim = (Player) event.getEntity();
+        BedwarsGame game = games.get(victim.getUniqueId());
+        if (game != null) {
+            game.items.hurt(victim);
+        }
+    }
+
+    /**
+     * A Grapple Rod reeled in with its hook stuck in a block: the player is pulled to it. On a
+     * player, or in the water, it is a fishing rod as any other.
+     */
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onFish(PlayerFishEvent event) {
+        Player player = event.getPlayer();
+        if (event.getState() != PlayerFishEvent.State.IN_GROUND
+                || GameItem.of(player.getItemInHand()) != GameItem.GRAPPLE_ROD) {
+            return;
+        }
+        BedwarsGame game = playing(player);
+        if (game != null) {
+            game.items.grapple(player, event.getHook().getLocation());
+        }
+    }
+
     /**
      * No damage at all from this blow, its knockback only: the damage and each of its reductions to
      * 0 (as the Practice games do). setDamage(0) alone can leave a reduction (the one of Protection is
@@ -1206,6 +1246,10 @@ final class BedwarsHost implements MatchHost, Listener {
         }
         BedwarsGame game = gameIn(projectile.getWorld());
         if (game == null) {
+            return;
+        }
+        if (game.items.landed(projectile)) {
+            // a Wind Charge (its gust) or a Smoke Bomb (its cloud): not a Bedbug
             return;
         }
         if (projectile instanceof Fireball) {
@@ -1474,9 +1518,21 @@ final class BedwarsHost implements MatchHost, Listener {
             game.utilities.tower(player, block);
             return;
         }
+        boolean pad = GameItem.of(event.getItemInHand()) == GameItem.LAUNCH_PAD;
+        if (pad) {
+            String noRoom = game.items.cannotPlacePad(block);
+            if (noRoom != null) {
+                event.setCancelled(true);
+                player.sendMessage(ChatColor.RED + noRoom);
+                return;
+            }
+        }
         game.instance().markPlaced(block, event.getBlockReplacedState().getTypeId(),
                 event.getBlockReplacedState().getRawData());
         game.placed(player, block);
+        if (pad) {
+            game.items.padPlaced(player, block);
+        }
     }
 
     /** Nothing wears out in a game: swords, tools, bows and armour stay whole (see Unbreakable). */
@@ -1523,8 +1579,14 @@ final class BedwarsHost implements MatchHost, Listener {
         BedwarsGame.Team bed = game.bedTeam(block);
         if (bed != null) {
             event.setCancelled(true);
+            long locked = game.items.bedLockLeft(bed);
             if (bed == game.gamer(player.getUniqueId()).team) {
                 player.sendMessage(ChatColor.RED + "You can't destroy your own bed!");
+            } else if (locked > 0) {
+                // a Bed Lock holds it a few seconds more
+                player.sendMessage(ChatColor.RED + "This " + game.objectiveName() + " is locked! "
+                        + (locked + 999) / 1000 + " s left.");
+                player.playSound(player.getLocation(), org.bukkit.Sound.ANVIL_LAND, 0.6f, 1.4f);
             } else {
                 game.breakBed(player, bed);
             }
@@ -1544,6 +1606,7 @@ final class BedwarsHost implements MatchHost, Listener {
             return;
         }
         game.instance().unmark(block);
+        game.items.blockGone(block);
         game.broke(player, block);
     }
 
@@ -1783,6 +1846,15 @@ final class BedwarsHost implements MatchHost, Listener {
                 event.setUseItemInHand(placesOn(event.getClickedBlock().getType(), player.isSneaking())
                         ? Event.Result.ALLOW : Event.Result.DENY);
             }
+        }
+        GameItem special = right ? GameItem.of(item) : null;
+        if (special != null && special != GameItem.LAUNCH_PAD && special != GameItem.GRAPPLE_ROD) {
+            // one of the new items (the Launch Pad is placed, the Grapple Rod cast as a rod)
+            event.setCancelled(true);
+            if (playing(player) == game) {
+                game.items.use(player, special);
+            }
+            return;
         }
         if (right && WindBoost.is(item)) {
             // a Wind Boost (a chest clicked with it in hand opened above): the player is thrown where they look

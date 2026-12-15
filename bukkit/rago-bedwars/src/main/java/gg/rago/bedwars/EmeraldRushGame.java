@@ -49,7 +49,8 @@ final class EmeraldRushGame extends BedwarsGame {
     EmeraldRushGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
         super(plugin, host, instance, modeId, modeName, sides,
-                plugin.catalog().only(plugin.settings().emeraldRush().shop.keySet()));
+                plugin.catalog().only(plugin.settings().emeraldRush().shop.keySet())
+                        .withItems(GameItem.sold(offered(plugin, modeId))));
         this.rush = plugin.settings().emeraldRush();
         for (Team team : teams) {
             lives.put(team, rush.startLives);
@@ -112,8 +113,10 @@ final class EmeraldRushGame extends BedwarsGame {
         if (rush.startWool > 0) {
             give(player, gamer, new ItemStack(Material.WOOL, rush.startWool, gamer.team.color.woolData()),
                     ShopItem.Category.BLOCKS);
-            player.updateInventory();
         }
+        // the Bed Lock of each life, while the emerald block stands (the Decoy, the Recall: in the shop)
+        giveItems(player, gamer, false);
+        player.updateInventory();
     }
 
     /**
@@ -166,6 +169,19 @@ final class EmeraldRushGame extends BedwarsGame {
     }
 
     // --- The emerald block ------------------------------------------------------------------------
+
+    /** What the Bed Lock locks here: the team's emerald block. */
+    @Override
+    String objectiveName() {
+        return "emerald block";
+    }
+
+    /** The emerald block of a team while it stands, for the Bed Lock. */
+    @Override
+    Block objective(Team team) {
+        Block block = emeraldBlocks.get(team);
+        return block != null && block.getType() == Material.EMERALD_BLOCK ? block : null;
+    }
 
     /** The emerald block of a team counts as its bed: the host gives its breaking to {@link #breakBed}. */
     @Override

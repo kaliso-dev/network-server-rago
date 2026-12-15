@@ -208,6 +208,24 @@ final class ShopCatalog {
     }
 
     /**
+     * This shop with these new items too (a mode's, objets-speciaux.<item>.jeux), after its own, those
+     * it already sells kept once. The whole shop of the quick buys stays the same.
+     */
+    ShopCatalog withItems(Collection<GameItem> added) {
+        List<ShopItem> kept = new ArrayList<>(items);
+        for (GameItem item : added) {
+            boolean sold = false;
+            for (ShopItem there : kept) {
+                sold |= there.id().equals(item.id);
+            }
+            if (!sold) {
+                kept.add(item.shopItem());
+            }
+        }
+        return new ShopCatalog(kept, pickaxes, axes, whole == this ? null : whole);
+    }
+
+    /**
      * This shop with clay in the place of the wool (2012 Bedwars, the owner's ask of 27/11): the item
      * "wool" (its place in the Quick Buy and the hotbars kept) sells 16 clay of the team for 4 iron,
      * and the Hardened Clay of 12 iron goes, being the same.

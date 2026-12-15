@@ -52,6 +52,12 @@ import org.bukkit.scheduler.BukkitTask;
  */
 final class InvisGame extends BedwarsGame {
 
+    /** The players are invisible here: no Smoke Bomb, no Sonar. */
+    @Override
+    boolean hidesPlayers() {
+        return true;
+    }
+
     static final int MIN_PLAYERS = Lineup.MIN_PLAYERS;
     /** At most one attacker and four defenders: 1v4. */
     static final int MAX_PLAYERS = 5;

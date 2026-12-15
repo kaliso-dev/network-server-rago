@@ -1060,7 +1060,7 @@ final class BedHuntGame extends BedwarsGame {
     /** A draw of the loot of its tier goes into the chest, in free slots drawn at random (what is in it stays). */
     private void fill(Inventory chest, int tier) {
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        List<String> table = new ArrayList<>(Arrays.asList(LOOT[tier - 1]));
+        List<String> table = GameItem.loot(LOOT[tier - 1], tier, offeredItems());
         Collections.shuffle(table, random);
         List<Integer> slots = new ArrayList<>();
         for (int slot = 0; slot < chest.getSize(); slot++) {
@@ -1083,6 +1083,11 @@ final class BedHuntGame extends BedwarsGame {
     private ItemStack lootItem(String entry) {
         String id = FireballRoyaleGame.lootId(entry);
         int amount = FireballRoyaleGame.lootAmount(entry);
+        GameItem special = GameItem.byId(id);
+        if (special != null) {
+            // one of the new items of this mode (objets-speciaux.<item>.jeux)
+            return special.create(amount);
+        }
         int armour = FireballRoyaleGame.armourOfLoot(id);
         if (armour > 0) {
             return FireballRoyaleGame.armourItem(armour);

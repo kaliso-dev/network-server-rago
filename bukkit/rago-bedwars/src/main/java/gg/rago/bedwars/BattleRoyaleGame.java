@@ -966,8 +966,8 @@ final class BattleRoyaleGame extends BedwarsGame {
         if (!stood || team.bed || gamer == null) {
             return;
         }
-        int count = Math.min(DRAWS[BED_LOOT_TIER - 1], LOOT[BED_LOOT_TIER - 1].length);
-        List<String> table = new ArrayList<>(Arrays.asList(LOOT[BED_LOOT_TIER - 1]));
+        List<String> table = GameItem.loot(LOOT[BED_LOOT_TIER - 1], BED_LOOT_TIER, offeredItems());
+        int count = Math.min(DRAWS[BED_LOOT_TIER - 1], table.size());
         Collections.shuffle(table, ThreadLocalRandom.current());
         for (int i = 0; i < count; i++) {
             ItemStack item = lootItem(table.get(i));
@@ -1154,7 +1154,7 @@ final class BattleRoyaleGame extends BedwarsGame {
     private void fill(Inventory chest, int tier) {
         chest.clear();
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        List<String> table = new ArrayList<>(Arrays.asList(LOOT[tier - 1]));
+        List<String> table = GameItem.loot(LOOT[tier - 1], tier, offeredItems());
         Collections.shuffle(table, random);
         List<Integer> slots = new ArrayList<>();
         for (int slot = 0; slot < chest.getSize(); slot++) {
@@ -1174,6 +1174,11 @@ final class BattleRoyaleGame extends BedwarsGame {
     private ItemStack lootItem(String entry) {
         String id = FireballRoyaleGame.lootId(entry);
         int amount = FireballRoyaleGame.lootAmount(entry);
+        GameItem special = GameItem.byId(id);
+        if (special != null) {
+            // one of the new items of this mode (objets-speciaux.<item>.jeux)
+            return special.create(amount);
+        }
         if (WIND_BOOST.equals(id)) {
             return WindBoost.item(amount);
         }

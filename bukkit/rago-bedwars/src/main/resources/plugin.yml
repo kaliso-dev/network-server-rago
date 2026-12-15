@@ -18,6 +18,11 @@ commands:
     description: In Attack and Defense and the Bed Break Simulator, chooses your kit for the round.
     aliases: [kits]
     usage: /kit
+  items:
+    description: Gives you one of the new items (Wind Charge, Launch Pad, Grapple Rod...) in a Bed Wars game, to try it.
+    aliases: [gameitems]
+    usage: /items [item|all] [amount]
+    permission: rago.bedwars.admin
 permissions:
   rago.bedwars.admin:
     description: Sets up the Bed Wars maps with /bw.

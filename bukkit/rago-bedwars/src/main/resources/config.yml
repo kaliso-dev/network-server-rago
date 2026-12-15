@@ -1104,3 +1104,58 @@ boule-de-feu:
   degats-sur-soi: 2.0
   degats-sur-les-autres: 2.0
   degats-sur-les-coequipiers: 0.0
+
+# The new items (Abel, 14/12), each with its id (also for /items, the loot and the shops):
+#   wind_charge   thrown; where it lands, a gust pushes everyone around as a fireball would (boule-de-feu
+#                 above: its reach and push), the thrower too, without damage nor a block broken
+#   launch_pad    a slime block placed; the first player on it is launched up (haut: the lobby's slime
+#                 pad, 1.3), then it is gone; never under a ceiling
+#   grapple_rod   a rod whose hook stuck in a block pulls its holder there (vitesse-max: the Wind
+#                 Boost's 1.6); on a player, a rod as any other; 3 pulls
+#   decoy         a clone of its user runs where they look for secondes, gone at the first hit
+#   recall        a click sets a beacon, a second within secondes brings back to it; damage puts it out
+#   smoke_bomb    thrown; a cloud of rayon blocks for secondes, Blindness 1 s inside, renewed each second
+#   bed_lock      the user's bed (Emerald Rush+: the emerald block), within distance blocks, can't be
+#                 broken for secondes; once a life
+#   sonar         for secondes, the user's team sees particles above the enemies within rayon blocks;
+#                 they hear a ping and are told
+# jeux: the kinds of game that hand it out (the words of jeux in modes; never bridge-race, never invis
+# for smoke_bomb and sonar; [] for none): in their loot chests (Battle Royale, Fireball Royale, Bed Hunt,
+# Rising Void's supply chests), their shop (Emerald Rush+ in lives, Rush to Mid), or one at each life
+# (Rail Rush, Tower Fast; the Bed Lock everywhere). attente-ms: the wait between two uses by a player
+# (0 to 60000). The values below are the defaults: to set in game with Abel.
+objets-speciaux:
+  wind_charge:
+    jeux: [rising-void, battle-royale, fireball-royale]
+    attente-ms: 500
+  launch_pad:
+    jeux: [rising-void, battle-royale]
+    attente-ms: 0
+    haut: 1.3
+  grapple_rod:
+    jeux: [battle-royale, bed-hunt, rail-rush]
+    attente-ms: 0
+    vitesse-max: 1.6
+  decoy:
+    jeux: [bed-hunt, emerald-rush, battle-royale]
+    attente-ms: 3000
+    secondes: 3
+  recall:
+    jeux: [emerald-rush, rail-rush, fireball-royale]
+    attente-ms: 3000
+    secondes: 8
+  smoke_bomb:
+    jeux: [rush-to-mid, tower-fast]
+    attente-ms: 500
+    secondes: 6
+    rayon: 3.0
+  bed_lock:
+    jeux: [emerald-rush, fireball-royale]
+    attente-ms: 500
+    secondes: 4
+    distance: 5.0
+  sonar:
+    jeux: [bed-hunt, battle-royale]
+    attente-ms: 3000
+    secondes: 3
+    rayon: 24.0
