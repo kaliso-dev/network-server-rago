@@ -21,10 +21,9 @@ import org.bukkit.Material;
  * under a beacon too, the finish. Each checkpoint has structures, each with a purpose: a high road
  * ({@link #HIGH_ROADS}) up to the height of the next island when it is higher, to bridge to it flat
  * instead of climbing with wool; a perch ({@link #PERCHES}) whose block of emerald gives an item, up its
- * steps off the way; cover (oaks, a colonnade, spikes, ramparts) to dodge between the lanes; and over
- * each gap but the first a broken span ({@link #SPANS}), stones one block wide to jump from one to the
- * next, a shortcut: fewer blocks to place, but a jump each time and nothing on its sides. The design is
- * a starting value, to confirm with Abel.
+ * steps off the way; and cover (oaks, a colonnade, spikes, ramparts) to dodge between the lanes. Nothing
+ * of the map crosses a gap: the only way over the void is the wool one places (Abel, 14/12: the mode is
+ * to bridge, no jumps). The design is a starting value, to confirm with Abel.
  */
 final class BridgeRaceMap {
 
@@ -217,50 +216,6 @@ final class BridgeRaceMap {
         new Perch("the Forge Tower", 4, 141, 12, 7, Material.NETHER_BRICK, Material.NETHER_BRICK_STAIRS, BRIDGE_EGG),
     };
 
-    /**
-     * A broken span over a gap: stones one block wide in a line, to jump from one to the next. A
-     * shortcut: fewer blocks of wool to place than the straight bridge, but a jump over each hole
-     * (two or three blocks) and nothing on its sides.
-     */
-    static final class Span {
-        final String name;
-        /** The gap it crosses: from ISLES[gap] to ISLES[gap + 1]. */
-        final int gap;
-        final int z;
-        /** Its stones, west to east: their first and last block (counted from the first block of void of the gap) and the height of their top. */
-        final int[][] stones;
-        final Material top;
-        final int topData;
-        final Material under;
-
-        Span(String name, int gap, int z, int[][] stones, Material top, int topData, Material under) {
-            this.name = name;
-            this.gap = gap;
-            this.z = z;
-            this.stones = stones;
-            this.top = top;
-            this.topData = topData;
-            this.under = under;
-        }
-
-        /** The x of the first block of void of its gap. */
-        int start() {
-            return ISLES[gap].east() + 1;
-        }
-    }
-
-    /** The spans, over each gap but the first (the start is a straight race for everyone). */
-    static final Span[] SPANS = {
-        new Span("the Fallen Aqueduct", 1, -6, new int[][] {{2, 3, 65}, {6, 7, 66}, {10, 11, 67}},
-                Material.SMOOTH_BRICK, 1, Material.SMOOTH_BRICK),
-        new Span("the Ice Floes", 2, 0, new int[][] {{2, 3, 67}, {6, 7, 66}, {10, 11, 65}, {14, 15, 64}},
-                Material.PACKED_ICE, 0, Material.PACKED_ICE),
-        new Span("the Cinder Steps", 3, -4, new int[][] {{2, 3, 64}, {6, 7, 65}, {10, 11, 66}, {14, 15, 67}, {18, 19, 68}},
-                Material.NETHER_BRICK, 0, Material.NETHERRACK),
-        new Span("the Quartz Stones", 4, 7, new int[][] {{3, 3, 68}, {7, 7, 68}, {11, 11, 67}, {15, 15, 67}, {19, 19, 66},
-            {23, 23, 66}}, Material.QUARTZ_BLOCK, 1, Material.QUARTZ_BLOCK),
-    };
-
     /** Players build up to this height: over the highest perch, enough to bridge up to it. */
     static final int BUILD_LIMIT = 84;
     /** Under this height, the void kills: well under the bodies of the islands. */
@@ -389,9 +344,6 @@ final class BridgeRaceMap {
         }
         for (Perch perch : PERCHES) {
             perch(plan, perch, random);
-        }
-        for (Span span : SPANS) {
-            span(plan, span);
         }
         for (int i = START + 1; i < FINISH; i++) {
             beacon(plan, ISLES[i].x - BEACON_BACK, ISLES[i].floor, ISLES[i].z, Material.IRON_BLOCK);
@@ -689,16 +641,6 @@ final class BridgeRaceMap {
         plan.set(perch.x, top, perch.z, Material.EMERALD_BLOCK);
         for (int k = 1; k < perch.height; k++) {
             step(plan, perch.x - 1 - perch.height + k, isle.floor, perch.z, k, perch.wall, perch.stairs);
-        }
-    }
-
-    /** A span: each stone its top and a block under it, one block wide. */
-    private static void span(CtfMaps.Plan plan, Span span) {
-        for (int[] stone : span.stones) {
-            plan.fill(span.start() + stone[0], stone[2], span.z, span.start() + stone[1], stone[2], span.z, span.top,
-                    span.topData);
-            plan.fill(span.start() + stone[0], stone[2] - 1, span.z, span.start() + stone[1], stone[2] - 1, span.z,
-                    span.under, 0);
         }
     }
 

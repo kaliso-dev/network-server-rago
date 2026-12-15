@@ -51,7 +51,7 @@ class BridgeRaceMapTest {
     }
 
     @Test
-    void theIslandsGoEastWithMoreAndMoreVoidBetweenThemAndOnlyTheSpansInIt() {
+    void theIslandsGoEastWithMoreAndMoreVoidBetweenThemAndNothingInIt() {
         assertEquals(ISLES.length - 1, BridgeRaceMap.GAPS.length);
         for (int i = 0; i + 1 < ISLES.length; i++) {
             BridgeRaceMap.Isle from = ISLES[i];
@@ -59,15 +59,6 @@ class BridgeRaceMapTest {
             assertEquals(BridgeRaceMap.GAPS[i], to.west() - from.east() - 1, from.name + " to " + to.name);
             if (i > 0) {
                 assertTrue(BridgeRaceMap.GAPS[i] > BridgeRaceMap.GAPS[i - 1], "a longer bridge each time");
-            }
-        }
-        Set<Long> stones = new HashSet<>();
-        for (BridgeRaceMap.Span span : BridgeRaceMap.SPANS) {
-            for (int[] stone : span.stones) {
-                for (int x = span.start() + stone[0]; x <= span.start() + stone[1]; x++) {
-                    stones.add(Instance.key(x, stone[2], span.z));
-                    stones.add(Instance.key(x, stone[2] - 1, span.z));
-                }
             }
         }
         for (Map.Entry<Long, CtfMaps.Piece> entry : PLAN.blocks.entrySet()) {
@@ -79,9 +70,7 @@ class BridgeRaceMapTest {
             for (BridgeRaceMap.Isle isle : ISLES) {
                 onAnIsland |= x >= isle.west() && x <= isle.east();
             }
-            assertTrue(onAnIsland || stones.contains(entry.getKey()), "nothing in the void but the stones of the spans: " + at);
-            assertFalse(x > ISLES[BridgeRaceMap.START].east() && x < ISLES[BridgeRaceMap.START + 1].west(),
-                    "nothing at all over the first gap: the start is a straight race for everyone: " + at);
+            assertTrue(onAnIsland, "nothing in the void, no stone to jump on (Abel, 14/12: the mode is to bridge): " + at);
             assertTrue(y > BridgeRaceMap.VOID_Y && y < BridgeRaceMap.BUILD_LIMIT, "between the void and the build limit: " + at);
         }
     }
@@ -190,45 +179,6 @@ class BridgeRaceMapTest {
         }
     }
 
-    /** Abel, 13/12: « prendre des raccourci » (and « esquiver les autres joueur »: off the straight way). */
-    @Test
-    void theSpansAreShortcutsShorterAndRiskierThanTheStraightBridge() {
-        assertEquals(BridgeRaceMap.GAPS.length - 1, BridgeRaceMap.SPANS.length, "a span over each gap but the first");
-        for (BridgeRaceMap.Span span : BridgeRaceMap.SPANS) {
-            BridgeRaceMap.Isle from = ISLES[span.gap];
-            BridgeRaceMap.Isle to = ISLES[span.gap + 1];
-            assertTrue(span.gap > BridgeRaceMap.START, span.name + ": not over the first gap");
-            assertTrue(from.holds(from.east(), span.z) && to.holds(to.west(), span.z), span.name + ": from edge to edge");
-            int height = from.floor;
-            int end = -1;
-            int wool = 0;
-            for (int[] stone : span.stones) {
-                int hole = stone[0] - end - 1;
-                assertTrue(hole >= 2 && hole <= 3, span.name + ": a hole of 2 or 3 blocks before each stone, a jump (" + hole + ")");
-                assertTrue(stone[2] - height <= 1, span.name + ": never more than a block up at a jump");
-                assertTrue(stone[1] >= stone[0] && stone[1] - stone[0] <= 1, span.name + ": stones of 1 or 2 blocks");
-                wool += hole;
-                height = stone[2];
-                end = stone[1];
-                for (int x = span.start() + stone[0]; x <= span.start() + stone[1]; x++) {
-                    assertTrue(PLAN.solid(x, stone[2], span.z), span.name + ": a stone at " + x);
-                    assertNull(PLAN.at(x, stone[2] + 1, span.z), span.name + ": room to land");
-                    assertNull(PLAN.at(x, stone[2] + 2, span.z), span.name + ": room to land");
-                    for (int y = stone[2] - 1; y <= stone[2]; y++) {
-                        assertNull(PLAN.at(x, y, span.z - 1), span.name + ": one block wide, nothing on its sides");
-                        assertNull(PLAN.at(x, y, span.z + 1), span.name + ": one block wide, nothing on its sides");
-                    }
-                }
-            }
-            int last = BridgeRaceMap.GAPS[span.gap] - end - 1;
-            assertTrue(last >= 2 && last <= 3, span.name + ": a jump onto " + to.name);
-            assertTrue(to.floor - height <= 1, span.name + ": onto " + to.name + " a block up at most");
-            wool += last;
-            int straight = BridgeRaceMap.GAPS[span.gap] + Math.max(0, to.floor - from.floor);
-            assertTrue(wool < straight, span.name + ": shorter, " + wool + " blocks to fill its holes against " + straight);
-        }
-    }
-
     /** Abel, 13/12: « pourquoi pas rajouter des item a voir ». */
     @Test
     void thePerchesGiveAnItemUpTheirStepsOffTheStraightWay() {
@@ -333,11 +283,6 @@ class BridgeRaceMapTest {
         assertEquals(-1, BridgeRaceMap.isleAt(grove.x + 0.5, grove.floor + 1, grove.z + grove.halfZ + 1.5), "beside it");
         assertFalse(BridgeRaceMap.footprint(grove.halfX, grove.halfZ, grove.halfX, grove.halfZ), "its corners are round");
         assertTrue(BridgeRaceMap.footprint(grove.halfX, 0, grove.halfX, grove.halfZ));
-        for (BridgeRaceMap.Span span : BridgeRaceMap.SPANS) {
-            int[] stone = span.stones[0];
-            assertEquals(-1, BridgeRaceMap.isleAt(span.start() + stone[0] + 0.5, stone[2] + 1, span.z + 0.5),
-                    span.name + ": over the void, on no island");
-        }
     }
 
     @Test
