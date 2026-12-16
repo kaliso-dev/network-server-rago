@@ -162,7 +162,8 @@ final class BedwarsHost implements MatchHost, Listener {
     static final Set<BedwarsSettings.Kind> FORCIBLE = Collections.unmodifiableSet(EnumSet.of(BedwarsSettings.Kind.CLASSIC,
             BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
             BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE,
-            BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE, BedwarsSettings.Kind.RAIL_RUSH));
+            BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE, BedwarsSettings.Kind.RAIL_RUSH,
+            BedwarsSettings.Kind.BREACH));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -460,6 +461,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new BridgeRaceGame(plugin, this, instance, mode.id(), name, sides);
             case RAIL_RUSH:
                 return new RailRushGame(plugin, this, instance, mode.id(), name, sides);
+            case BREACH:
+                return new BreachGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }
@@ -2021,6 +2024,12 @@ final class BedwarsHost implements MatchHost, Listener {
                 && BattleRoyaleGame.isTeamBed(event.getItemDrop().getItemStack())) {
             // the bed of a team of the Battle Royale: nobody picks it up, so it stays with its player
             event.setCancelled(true);
+            return;
+        }
+        if (games.get(player.getUniqueId()) instanceof BreachGame && BreachGame.isCharge(event.getItemDrop().getItemStack())) {
+            // the charge of Breach is dropped where its carrier stands, for another attacker to take
+            event.setCancelled(true);
+            ((BreachGame) games.get(player.getUniqueId())).dropCharge(player);
             return;
         }
         if (games.get(player.getUniqueId()) instanceof BedHuntGame && (BedHuntGame.keeps(event.getItemDrop().getItemStack())

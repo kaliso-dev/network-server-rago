@@ -44,6 +44,8 @@ class SpecialItemsSettingsTest {
         assertEquals(Arrays.asList(GameItem.DECOY, GameItem.RECALL, GameItem.BED_LOCK), items.offered(Kind.EMERALD_RUSH));
         assertEquals(Collections.singletonList(GameItem.SMOKE_BOMB), items.offered(Kind.RUSH_TO_MID));
         assertEquals(Collections.singletonList(GameItem.SMOKE_BOMB), items.offered(Kind.TOWER_FAST));
+        // Breach (16/12): in its shop, the items of a game of sites: hide a push, fake one, find who holds a site
+        assertEquals(Arrays.asList(GameItem.DECOY, GameItem.SMOKE_BOMB, GameItem.SONAR), items.offered(Kind.BREACH));
         for (Kind kind : NEVER) {
             assertEquals(Collections.emptyList(), items.offered(kind), kind + ": none");
         }

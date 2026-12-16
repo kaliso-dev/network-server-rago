@@ -71,6 +71,8 @@ const ITEMS = {
   LEASH: { item: 'items/lead.png' },
   MAGMA_CREAM: { item: 'items/magma_cream.png' },
   NAME_TAG: { item: 'items/name_tag.png' },
+  // a nether star (icone of Breach, 16/12: the charge the attackers carry)
+  NETHER_STAR: { item: 'items/nether_star.png' },
   NOTE_BLOCK: { block: { top: 'blocks/noteblock.png', side: 'blocks/noteblock.png' } },
   OBSIDIAN: { block: { top: 'blocks/obsidian.png', side: 'blocks/obsidian.png' } },
   PISTON_BASE: { block: { top: 'blocks/piston_top_normal.png', side: 'blocks/piston_side.png' } },

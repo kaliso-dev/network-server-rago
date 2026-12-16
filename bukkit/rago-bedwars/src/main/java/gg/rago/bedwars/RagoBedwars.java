@@ -146,6 +146,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(EmeraldRushMap.WORLD, EmeraldRushMap::plan, EmeraldRushMap::layout);
         // the map of Fireball Royale, the same way
         ctfMap(RagoBlazeMap.WORLD, RagoBlazeMap::plan, RagoBlazeMap::layout);
+        // the map of Breach, the same way
+        ctfMap(BreachMap.WORLD, BreachMap::plan, BreachMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
