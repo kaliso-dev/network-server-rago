@@ -111,6 +111,11 @@ modes:
   # the middle, lanterns, watchposts and groves between them, made by the plugin the first time it is played
   living-bed-3v3: [RagoHaven]
   living-bed-4v4: [RagoHaven]
+  # Chained (Abel's list of 14/12: Bed Fight 2v2 and 3v3, teammates tied by a chain): RagoMoorings, two
+  # harbour docks over the void, buoys and a mooring in the middle, made by the plugin the first time it
+  # is played
+  chained-2v2: [RagoMoorings]
+  chained-3v3: [RagoMoorings]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
@@ -330,6 +335,10 @@ modes:
 #              ago (then they wait a little, then respawn at their base); the Captain slain, the
 #              team is on its last lives; a Captain who leaves passes the crown on (living-bed:
 #              below)
+#   chained  Chained (Abel's list of 14/12): Bed Fight 2v2 or 3v3 on RagoMoorings, a map the plugin
+#              makes, each team tied by a chain of six blocks (in a line in a 3v3); the one who
+#              falls pulls the others, unless one sneaks on a block (an anchor), who holds them for
+#              a few seconds of grip; the rest is Bed Fight (chained: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -487,6 +496,8 @@ jeux:
   sky-claim-4v4: sky-claim
   living-bed-3v3: living-bed
   living-bed-4v4: living-bed
+  chained-2v2: chained
+  chained-3v3: chained
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -899,6 +910,23 @@ living-bed:
     emeraude-3: 20
     fin-des-lits: 25
     fin-de-partie: 35
+
+# Chained (Abel's list of 14/12: « Bed Fight 2v2 et 3v3. Les coéquipiers sont reliés : 6 blocs max entre
+# joueurs liés. Celui qui tombe tire l'autre, sauf si l'autre est accroupi sur un bloc (ancre), qui les
+# retient tous les deux »): the chain is corde-blocs blocks long (3 to 10). An anchor (sneaking on a
+# block) holds a partner in the air for prise-secondes (1 to 10; at most 3.5 when the server does not
+# allow flight, before its kick of a player who floats); the grip comes back whole in
+# recharge-prise-secondes when it holds nobody (1 to 120); when it gives out, the anchor's chain is loose
+# for lacher-secondes (1 to 10). traction: the pull of a taut chain each tick (0.0 to 1.0), the vanilla
+# leash's 0.4 (EntityCreature, 1.8.8): the chain has no push of its own, it stops the players going apart
+# with their own speeds. The 6 blocks are Abel's; the grip, its refill and the slip are choices of
+# Claude, to set in game with Abel (À VÉRIFIER).
+chained:
+  corde-blocs: 6
+  prise-secondes: 3
+  recharge-prise-secondes: 10
+  lacher-secondes: 2
+  traction: 0.4
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

@@ -95,7 +95,8 @@ final class MapStore {
                 || BreachMap.WORLD.equalsIgnoreCase(world)
                 || RagoArsenalMap.WORLD.equalsIgnoreCase(world) || RagoReefMap.WORLD.equalsIgnoreCase(world)
                 || SkyClaimMap.WORLD.equalsIgnoreCase(world)
-                || LivingBedMap.WORLD.equalsIgnoreCase(world);
+                || LivingBedMap.WORLD.equalsIgnoreCase(world)
+                || ChainedMap.WORLD.equalsIgnoreCase(world);
     }
 
     /**

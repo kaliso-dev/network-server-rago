@@ -154,7 +154,7 @@ class BedwarsSettingsTest {
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
-                "living-bed-3v3", "living-bed-4v4",
+                "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -515,6 +515,18 @@ class BedwarsSettingsTest {
         assertEquals(4, living.maxWaitSeconds);
         assertEquals(4, living.maxDistance);
         assertArrayEquals(new int[] {300, 600, 900, 1200, 1500, 2100}, living.events(), "every Captain falls at 25:00");
+        // Chained (Abel's list of modes, 10): Bed Fight tied in a chain, on its own map made by the plugin
+        for (String chained : Arrays.asList("chained-2v2", "chained-3v3")) {
+            assertEquals(BedwarsSettings.Kind.CHAINED, settings.kind(chained), chained);
+            assertEquals(Arrays.asList(ChainedMap.WORLD), settings.mapsOf(chained), "Rago Moorings");
+            assertFalse(settings.allForges(chained) || settings.allShops(chained), "no economy: Bed Fight");
+        }
+        BedwarsSettings.ChainedRules chain = settings.chained();
+        assertEquals(6, chain.rope, "Abel: at most 6 blocks between two tied players");
+        assertEquals(3, chain.gripSeconds, "a choice of Claude, to set with Abel");
+        assertEquals(10, chain.refillSeconds);
+        assertEquals(2, chain.slipSeconds);
+        assertEquals(Tether.LEASH_PULL, chain.pull, 0, "the pull of the vanilla leash, no value of our own");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -839,6 +851,30 @@ class BedwarsSettingsTest {
         YamlConfiguration backwards = new YamlConfiguration();
         backwards.loadFromString("living-bed:\n  evenements:\n    fin-des-lits: 40\n");
         assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.livingBed(backwards), "the beds go after the end");
+    }
+
+    @Test
+    void theRulesOfChainedStayInTheirBounds() throws Exception {
+        BedwarsSettings.ChainedRules defaults = BedwarsSettings.chained(new YamlConfiguration());
+        assertEquals(BedwarsSettings.ChainedRules.DEFAULT.rope, defaults.rope, "the defaults when chained: is missing");
+        assertEquals(6, defaults.rope);
+        assertEquals(Tether.LEASH_PULL, defaults.pull, 0);
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("chained:\n  corde-blocs: 4\n  prise-secondes: 5\n  traction: 0\n");
+        BedwarsSettings.ChainedRules shorter = BedwarsSettings.chained(set);
+        assertEquals(4, shorter.rope);
+        assertEquals(5, shorter.gripSeconds);
+        assertEquals(0, shorter.pull, 0, "no pull: the chain only stops them");
+        assertEquals(BedwarsSettings.ChainedRules.DEFAULT.refillSeconds, shorter.refillSeconds, "the rest by default");
+        for (String wrong : new String[] {"corde-blocs: 2", "corde-blocs: 11", "prise-secondes: 0", "prise-secondes: 11",
+                "recharge-prise-secondes: 0", "recharge-prise-secondes: 121", "lacher-secondes: 0", "lacher-secondes: 11",
+                "traction: -0.1", "traction: 1.5"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("chained:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.chained(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("chained."), error.getMessage());
+        }
     }
 
     @Test
