@@ -60,6 +60,8 @@ const ITEMS = {
   GLOWSTONE_DUST: { item: 'items/glowstone_dust.png' },
   GOLD_AXE: { item: 'items/gold_axe.png' },
   GOLD_BLOCK: { block: { top: 'blocks/gold_block.png', side: 'blocks/gold_block.png' } },
+  // a gold helmet (icone of Living Bed: the Captain's crown)
+  GOLD_HELMET: { item: 'items/gold_helmet.png' },
   GOLD_INGOT: { item: 'items/gold_ingot.png' },
   GOLD_PICKAXE: { item: 'items/gold_pickaxe.png' },
   GOLD_SWORD: { item: 'items/gold_sword.png' },

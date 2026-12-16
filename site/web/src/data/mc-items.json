@@ -97,6 +97,10 @@
       "top": "/mc/blocks/gold_block.png",
       "side": "/mc/blocks/gold_block.png"
     },
+    "GOLD_HELMET": {
+      "kind": "item",
+      "src": "/mc/items/gold_helmet.png"
+    },
     "GOLD_INGOT": {
       "kind": "item",
       "src": "/mc/items/gold_ingot.png"

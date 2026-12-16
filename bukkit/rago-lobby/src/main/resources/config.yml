@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim]
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -464,6 +464,15 @@ groupes:
       - "every square scores, the middle"
       - "most. Blow up their bridges"
       - "with fireballs. 2v2 or 4v4."
+  # Living Bed (the third of Abel's list of new modes): a gold helmet, for the Captain's crown
+  living-bed:
+    nom: "&aLiving Bed"
+    icone: GOLD_HELMET
+    description:
+      - "Bed Wars with no bed: your"
+      - "team respawns next to its"
+      - "Captain. Slay theirs, protect"
+      - "yours. 3v3 or 4v4."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2643,6 +2652,35 @@ modes:
     description:
       - "Sky Claim, four against four:"
       - "claim the sky, erase theirs."
+  # Living Bed (the third of Abel's list of new modes: no bed, the team respawns next to its Captain while the
+  # Captain lives): on RagoHaven, a map of its own the plugin makes (living-bed: in the config.yml of
+  # rago-bedwars), a game of Bed Wars (generators, shop, upgrades) where each team votes for its Captain during
+  # the countdown; the Captain slain, the team is on its last lives. The game gives the kit of Bed Wars. Last in
+  # the Duels, as each new mode
+  living-bed-3v3:
+    nom: "&aLiving Bed 3v3"
+    categorie: duels
+    groupe: living-bed
+    icone: GOLD_HELMET
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Living Bed, three against"
+      - "three: vote for your Captain,"
+      - "respawn at their side."
+  living-bed-4v4:
+    nom: "&aLiving Bed 4v4"
+    categorie: duels
+    groupe: living-bed
+    icone: GOLD_HELMET
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "Living Bed, four against four:"
+      - "escort your Captain, hunt"
+      - "theirs with the Tracker."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

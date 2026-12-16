@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(155, settings.modes().size(), "Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(157, settings.modes().size(), "Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -377,10 +377,10 @@ class LobbySettingsTest {
                 + " (Abel, 4/12: « en premier tu mes les plus populaire les plus joueur et les mods type top bridhe top bedfght »)");
         assertEquals("top-bed-fight", duels.get(1).group.id(), "Top BedFight next, in 1v1 or 1v2");
         assertEquals("bed-fight", duels.get(2).group.id());
-        assertEquals(Arrays.asList("rising-void", "emerald-rush"), idsOf(duels.subList(duels.size() - 13, duels.size() - 11)),
+        assertEquals(Arrays.asList("rising-void", "emerald-rush"), idsOf(duels.subList(duels.size() - 14, duels.size() - 12)),
                 "the modes of 2/12 last (Abel, 4/12), then those of 5/12, then Tower Fast, Fireball Royale, the Battle"
                 + " Royale, Bed Hunt, Bridge Race and Rail Rush (12/12), then Breach (16/12), then Pick & Ban Bed Fight,"
-                + " then Sky Claim");
+                + " then Sky Claim, then Living Bed");
         // Swap Bed fight 1v3 in the category 1v3 (Abel, 8/12: « Décaler dans la catégorie 1v3 »), one item: in 1v3
         // only (Abel, 2/12: "met le en mod 1v3 uniquement")
         assertEquals("un-contre-trois", settings.display("swap-bed-fight-1v3").category());
@@ -555,9 +555,8 @@ class LobbySettingsTest {
             assertEquals("bed-fight-1v1", settings.kitMode(pick), pick + ": as each player arranged it");
             assertEquals("duels", settings.display(pick).category(), pick);
         }
-        // Sky Claim (Abel's list of new modes, item 2: « le pont, c'est le score »), last: in 2v2 and 4v4
-        assertEquals("sky-claim", duels.get(23).group.id(), "Sky Claim after Pick & Ban Bed Fight, last, as each new mode");
-        assertEquals(duels.size() - 1, 23);
+        // Sky Claim (Abel's list of new modes, item 2: « le pont, c'est le score »), after Pick & Ban Bed Fight: in 2v2 and 4v4
+        assertEquals("sky-claim", duels.get(23).group.id(), "Sky Claim after Pick & Ban Bed Fight");
         assertEquals(Arrays.asList("sky-claim-2v2", "sky-claim-4v4"), displayIds(settings.modesOfGroup("sky-claim")));
         assertEquals(Material.WOOL, settings.group("sky-claim").icon(), "wool: what the teams cover the void with");
         Kit claim = settings.display("sky-claim-2v2").kit();
@@ -577,6 +576,20 @@ class LobbySettingsTest {
             assertEquals(Material.WOOL, settings.display(sky).icon(), sky);
             assertEquals(3, settings.display(sky).iconData(), sky + ": light blue wool, the sky");
         }
+        // Living Bed (the third of Abel's list of new modes), last: in 3v3 and 4v4, the game gives the kit of Bed Wars
+        assertEquals("living-bed", duels.get(24).group.id(), "Living Bed after Sky Claim, last");
+        assertEquals(duels.size() - 1, 24);
+        assertEquals(Arrays.asList("living-bed-3v3", "living-bed-4v4"), displayIds(settings.modesOfGroup("living-bed")));
+        assertEquals(Material.GOLD_HELMET, settings.group("living-bed").icon(), "a gold helmet: the Captain's crown");
+        for (String size : Arrays.asList("3v3", "4v4")) {
+            String living = "living-bed-" + size;
+            GameMode mode = settings.display(living).mode();
+            assertFalse(mode.ranked(), living + ": no ELO for now");
+            assertEquals(2, mode.teams(), living);
+            assertEquals(size.equals("3v3") ? 3 : 4, mode.playersPerTeam(), living);
+            assertNull(settings.display(living).kit(), living + ": the game gives its kit");
+            assertEquals("duels", settings.display(living).category(), living);
+        }
         // Bed Wars Challenges (the analysis of 5/12) left the Bedwars Modes (Abel, 8/12)
         List<LobbySettings.Entry> bedwarsModes = settings.entriesIn("ranked");
         assertFalse(idsOf(bedwarsModes).contains("bedwars-challenges"));
@@ -584,10 +597,10 @@ class LobbySettingsTest {
         assertEquals(Arrays.asList("top-bridge", "top-bed-fight", "bed-fight", "block-placement", "sumo", "boxing", "red-rover",
                 "lobby-fight-1v1", "block-edit-duel", "fireball", "bow-duel", "rising-void", "emerald-rush", "rbw-roles",
                 "rush-to-mid", "tower-fast", "fireball-royale", "battle-royale", "bed-hunt", "bridge-race", "rail-rush",
-                "breach", "pick-ban", "sky-claim"), idsOf(duels), "no Bridge fight any more (the owner, 29/11); Abel, 8/12: Swap Bed fight 1v3"
+                "breach", "pick-ban", "sky-claim", "living-bed"), idsOf(duels), "no Bridge fight any more (the owner, 29/11); Abel, 8/12: Swap Bed fight 1v3"
                 + " in the category 1v3, five modes out of the menus; Tower Fast, then Fireball Royale, then the Battle Royale,"
                 + " then Bed Hunt, then Bridge Race, then Rail Rush (Abel, 12/12), then Breach (16/12), then Pick & Ban Bed"
-                + " Fight, then Sky Claim last");
+                + " Fight, then Sky Claim, then Living Bed last");
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch: a sandstone (the owner, 27/11)");
