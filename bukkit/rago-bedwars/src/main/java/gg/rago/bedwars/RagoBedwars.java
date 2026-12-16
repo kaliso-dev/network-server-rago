@@ -160,6 +160,8 @@ public final class RagoBedwars extends JavaPlugin {
         // the maps of Pick & Ban Bed Fight, the same way
         ctfMap(RagoArsenalMap.WORLD, RagoArsenalMap::plan, RagoArsenalMap::layout);
         ctfMap(RagoReefMap.WORLD, RagoReefMap::plan, RagoReefMap::layout);
+        // the map of Chained, Rago Moorings, the same way
+        ctfMap(ChainedMap.WORLD, ChainedMap::plan, ChainedMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);

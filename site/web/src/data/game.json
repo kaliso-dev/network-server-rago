@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 56,
+      "modes": 58,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 21,
+      "modes": 22,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -257,7 +257,8 @@
         "rail-rush-2v2",
         "breach-2v2",
         "pick-ban-bed-fight-2v2",
-        "sky-claim-2v2"
+        "sky-claim-2v2",
+        "chained-2v2"
       ]
     },
     {
@@ -454,6 +455,15 @@
       "modes": [
         "living-bed-3v3",
         "living-bed-4v4"
+      ]
+    },
+    {
+      "id": "chained",
+      "name": "Chained",
+      "description": "Bed fight tied in a chain: fall and you drag your team down, sneak on a block to anchor them. 2v2 or 3v3.",
+      "modes": [
+        "chained-2v2",
+        "chained-3v3"
       ]
     },
     {
@@ -1535,6 +1545,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Living Bed, four against four: escort your Captain, hunt theirs with the Tracker.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "chained-2v2",
+      "name": "Chained 2v2",
+      "colour": "#55FF55",
+      "icon": "LEASH",
+      "category": "duels",
+      "group": "chained",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, two against two, tied by a chain: hold your partner when they fall, or fall too.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "chained-3v3",
+      "name": "Chained 3v3",
+      "colour": "#55FF55",
+      "icon": "LEASH",
+      "category": "duels",
+      "group": "chained",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Chained, three against three: a chain of three, the middle one holds both ends.",
       "plugins": [
         "bedwars"
       ]

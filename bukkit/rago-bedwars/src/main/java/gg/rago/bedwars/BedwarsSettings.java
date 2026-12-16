@@ -736,7 +736,13 @@ final class BedwarsSettings {
          * them while they live (not while an enemy just hit them): the Captain dead, the team's bed is
          * broken ({@link LivingBedGame}, living-bed:).
          */
-        LIVING_BED("living-bed");
+        LIVING_BED("living-bed"),
+        /**
+         * Chained (Abel's list of 14/12: Bed Fight 2v2 and 3v3, teammates tied by a chain of six blocks;
+         * the one who falls pulls the other, unless the other sneaks on a block and holds them both): on
+         * its own map, Rago Moorings ({@link ChainedMap}), {@link ChainedGame}, chained:.
+         */
+        CHAINED("chained");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -837,6 +843,8 @@ final class BedwarsSettings {
     private SkyClaimRules skyClaim = SkyClaimRules.DEFAULT;
     /** living-bed: see {@link LivingBedRules}. */
     private LivingBedRules livingBed = LivingBedRules.DEFAULT;
+    /** chained: see {@link ChainedRules}. */
+    private ChainedRules chained = ChainedRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** pick-ban: see {@link PickBanRules}. */
@@ -1008,6 +1016,7 @@ final class BedwarsSettings {
         settings.breach = breach(config);
         settings.skyClaim = skyClaim(config);
         settings.livingBed = livingBed(config);
+        settings.chained = chained(config);
         settings.scenarios = scenarios(config);
         settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
@@ -1947,6 +1956,45 @@ final class BedwarsSettings {
     }
 
     /**
+     * chained: the chain of Chained, in blocks and seconds. Choices of Claude, to set in game with Abel;
+     * the pull is the vanilla leash's ({@link Tether#LEASH_PULL}).
+     */
+    static final class ChainedRules {
+        static final ChainedRules DEFAULT = new ChainedRules(6, 3, 10, 2, Tether.LEASH_PULL);
+
+        /** The length of the chain between two tied players, in blocks (corde-blocs; Abel: 6). */
+        final int rope;
+        /** How long an anchor holds a partner over the void before their grip gives out (prise-secondes)... */
+        final int gripSeconds;
+        /** ...how long a grip takes to come back whole when it holds nobody (recharge-prise-secondes)... */
+        final int refillSeconds;
+        /** ...and how long the chain of one whose grip gave out stays loose (lacher-secondes). */
+        final int slipSeconds;
+        /** The pull of a taut chain, each tick, as the vanilla leash's (traction; 0.4: the leash's). */
+        final double pull;
+
+        ChainedRules(int rope, int gripSeconds, int refillSeconds, int slipSeconds, double pull) {
+            this.rope = rope;
+            this.gripSeconds = gripSeconds;
+            this.refillSeconds = refillSeconds;
+            this.slipSeconds = slipSeconds;
+            this.pull = pull;
+        }
+    }
+
+    /** chained: see {@link ChainedRules} ({@link ChainedRules#DEFAULT} for each one missing). */
+    static ChainedRules chained(ConfigurationSection config) {
+        ChainedRules base = ChainedRules.DEFAULT;
+        String at = "chained";
+        return new ChainedRules(
+                bounded(config, at + ".corde-blocs", base.rope, 3, 10),
+                bounded(config, at + ".prise-secondes", base.gripSeconds, 1, 10),
+                bounded(config, at + ".recharge-prise-secondes", base.refillSeconds, 1, 120),
+                bounded(config, at + ".lacher-secondes", base.slipSeconds, 1, 10),
+                number(config, at + ".traction", base.pull, 0.0, 1.0));
+    }
+
+    /**
      * A list of whole numbers of the config (the default when it is missing), each from min to max,
      * sorted from the smallest (a number given twice is refused).
      */
@@ -2881,6 +2929,11 @@ final class BedwarsSettings {
     /** The settings of Living Bed. */
     LivingBedRules livingBed() {
         return livingBed;
+    }
+
+    /** The settings of Chained. */
+    ChainedRules chained() {
+        return chained;
     }
 
     /** The settings of RBW Scenarios. */
