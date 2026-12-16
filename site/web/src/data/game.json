@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 50,
+      "modes": 52,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 19,
+      "modes": 20,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -255,7 +255,8 @@
         "battle-royale-duo",
         "bed-hunt-2v2",
         "rail-rush-2v2",
-        "breach-2v2"
+        "breach-2v2",
+        "pick-ban-bed-fight-2v2"
       ]
     },
     {
@@ -425,6 +426,15 @@
         "breach-2v2",
         "breach-3v3",
         "breach-4v4"
+      ]
+    },
+    {
+      "id": "pick-ban",
+      "name": "Pick & Ban Bed Fight",
+      "description": "Ban, then pick your items in turn: pearl, fireball, TNT and the new ones. Each item is one side's: counter theirs. Then Bed Fight. 1v1 or 2v2.",
+      "modes": [
+        "pick-ban-bed-fight-1v1",
+        "pick-ban-bed-fight-2v2"
       ]
     },
     {
@@ -1404,6 +1414,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Breach, four against four: fake a site, hit the other.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "pick-ban-bed-fight-1v1",
+      "name": "Pick & Ban Bed Fight 1v1",
+      "colour": "#55FF55",
+      "icon": "BOOK_AND_QUILL",
+      "category": "duels",
+      "group": "pick-ban",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Ban 2, pick 3 in turn, then Bed Fight with your picks: counter what they took.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "pick-ban-bed-fight-2v2",
+      "name": "Pick & Ban Bed Fight 2v2",
+      "colour": "#55FF55",
+      "icon": "BOOK_AND_QUILL",
+      "category": "duels",
+      "group": "pick-ban",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The draft two by two: take turns, suggest to your mate, then Bed Fight together.",
       "plugins": [
         "bedwars"
       ]

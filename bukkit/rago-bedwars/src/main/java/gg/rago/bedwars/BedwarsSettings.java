@@ -715,7 +715,14 @@ final class BedwarsSettings {
          * defuse it or kill them all; a shop before each round paid with a bank, the sides swap at
          * half time ({@link BreachGame}, breach:).
          */
-        BREACH("breach");
+        BREACH("breach"),
+        /**
+         * Pick &amp; Ban Bed Fight (the vault's list of modes, item 7): Bed Fight on its own maps, Rago
+         * Arsenal and Rago Reef ({@link RagoArsenalMap}, {@link RagoReefMap}), after a draft: the sides
+         * ban then pick, in turn, among the new items, the pearl, the fireball and TNT; the picks come
+         * on top of the kit at each life ({@link PickBanGame}, pick-ban:).
+         */
+        PICK_BAN("pick-ban");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -814,6 +821,8 @@ final class BedwarsSettings {
     private BreachRules breach = BreachRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
+    /** pick-ban: see {@link PickBanRules}. */
+    private PickBanRules pickBan = PickBanRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
     private HandicapRules handicap = HandicapRules.DEFAULT;
     /** eco-rounds: see {@link EcoRules}. */
@@ -980,6 +989,7 @@ final class BedwarsSettings {
         settings.railRush = railRush(config);
         settings.breach = breach(config);
         settings.scenarios = scenarios(config);
+        settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
         settings.risingVoid = risingVoid(config);
@@ -1670,6 +1680,98 @@ final class BedwarsSettings {
                 coins(config, at + ".pose", base.plant), coins(config, at + ".desamorcage", base.defuse),
                 coins(config, at + ".plafond", base.cap), coins(config, at + ".prolongation", base.overtimeBank),
                 Collections.unmodifiableList(new ArrayList<>(shop)));
+    }
+
+    /**
+     * pick-ban: the settings of Pick &amp; Ban Bed Fight. Choices of Claude, to set in game with Abel:
+     * the eleven items in the pool, 2 bans and 3 picks a side, 7 seconds a turn.
+     */
+    static final class PickBanRules {
+        static final PickBanRules DEFAULT = new PickBanRules(Arrays.asList(PickBanItem.values()), 2, 3, 7, 3, 2,
+                new EnumMap<PickBanItem, Integer>(PickBanItem.class));
+
+        /** The items of the draft (objets), in their order. */
+        final List<PickBanItem> pool;
+        /** The bans (bans) and the picks (choix) of each side. */
+        final int bans;
+        final int picks;
+        /** The seconds of a turn (secondes-tour); the item is drawn when they run out. */
+        final int turnSeconds;
+        /** The seconds of a turn of a side away (secondes-absent): once it let tours-manques turns run out. */
+        final int awaySeconds;
+        final int missedTurns;
+        /** How many of each item a life gives (quantites); the item's default when it is not there. */
+        private final Map<PickBanItem, Integer> amounts;
+
+        PickBanRules(List<PickBanItem> pool, int bans, int picks, int turnSeconds, int awaySeconds, int missedTurns,
+                Map<PickBanItem, Integer> amounts) {
+            this.pool = Collections.unmodifiableList(new ArrayList<>(pool));
+            this.bans = bans;
+            this.picks = picks;
+            this.turnSeconds = turnSeconds;
+            this.awaySeconds = awaySeconds;
+            this.missedTurns = missedTurns;
+            this.amounts = amounts.isEmpty() ? Collections.<PickBanItem, Integer>emptyMap()
+                    : Collections.unmodifiableMap(new EnumMap<>(amounts));
+        }
+
+        /** How many of this item a life gives. */
+        int amount(PickBanItem item) {
+            Integer amount = amounts.get(item);
+            return amount != null ? amount : item.defaultAmount;
+        }
+
+        /**
+         * The most of an item a life may give: one Bed Lock (it locks once a life, a second would never
+         * be used), one Grapple Rod or two (each with its pulls), 16 of the others.
+         */
+        static int most(PickBanItem item) {
+            return item == PickBanItem.BED_LOCK ? 1 : item == PickBanItem.GRAPPLE_ROD ? 2 : 16;
+        }
+    }
+
+    /** pick-ban: see {@link PickBanRules} ({@link PickBanRules#DEFAULT} for each one missing). */
+    static PickBanRules pickBan(ConfigurationSection config) {
+        PickBanRules base = PickBanRules.DEFAULT;
+        String at = "pick-ban";
+        List<PickBanItem> pool = new ArrayList<>();
+        if (config.isList(at + ".objets")) {
+            for (String id : config.getStringList(at + ".objets")) {
+                PickBanItem item = PickBanItem.byId(id);
+                if (item == null) {
+                    throw new IllegalArgumentException(at + ".objets: " + id + " is not an item of the draft (one of "
+                            + String.join(", ", PickBanItem.ids()) + ")");
+                }
+                if (pool.contains(item)) {
+                    throw new IllegalArgumentException(at + ".objets: " + id + " twice");
+                }
+                pool.add(item);
+            }
+        } else {
+            pool.addAll(base.pool);
+        }
+        int bans = bounded(config, at + ".bans", base.bans, 0, 3);
+        int picks = bounded(config, at + ".choix", base.picks, 1, 4);
+        if (pool.size() < 2 * (bans + picks)) {
+            throw new IllegalArgumentException(at + ".objets: " + 2 * (bans + picks) + " items at least, for the bans and"
+                    + " the choix of both sides");
+        }
+        int turn = bounded(config, at + ".secondes-tour", base.turnSeconds, 3, 30);
+        int away = bounded(config, at + ".secondes-absent", base.awaySeconds, 1, turn);
+        int missed = bounded(config, at + ".tours-manques", base.missedTurns, 1, 10);
+        Map<PickBanItem, Integer> amounts = new EnumMap<>(PickBanItem.class);
+        for (PickBanItem item : PickBanItem.values()) {
+            amounts.put(item, bounded(config, at + ".quantites." + item.id, base.amount(item), 1, PickBanRules.most(item)));
+        }
+        ConfigurationSection given = config.getConfigurationSection(at + ".quantites");
+        if (given != null) {
+            for (String id : given.getKeys(false)) {
+                if (PickBanItem.byId(id) == null || !PickBanItem.byId(id).id.equals(id)) {
+                    throw new IllegalArgumentException(at + ".quantites: " + id + " is not an item of the draft");
+                }
+            }
+        }
+        return new PickBanRules(pool, bans, picks, turn, away, missed, amounts);
     }
 
     /**
@@ -2567,6 +2669,11 @@ final class BedwarsSettings {
     /** The settings of Fireball Royale. */
     FireballRoyaleRules fireballRoyale() {
         return fireballRoyale;
+    }
+
+    /** The settings of Pick & Ban Bed Fight. */
+    PickBanRules pickBan() {
+        return pickBan;
     }
 
     /** The settings of the Battle Royale and of its maps. */

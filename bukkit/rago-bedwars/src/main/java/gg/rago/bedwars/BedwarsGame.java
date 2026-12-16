@@ -563,11 +563,18 @@ class BedwarsGame {
         leave(player, toLobby);
     }
 
-    /** The countdown, from {@link #countdownLeft}; at its end, the game is on. */
+    /**
+     * The countdown, from {@link #countdownLeft}; at its end, the game is on. While the game holds it
+     * ({@link #holdsCountdown}: the draft of Pick &amp; Ban), it waits, its seconds not counted.
+     */
     private void countDown(final int total) {
+        countdownStarts();
         countdown = Bukkit.getScheduler().runTaskTimer(plugin, new Runnable() {
             @Override
             public void run() {
+                if (holdsCountdown()) {
+                    return;
+                }
                 int left = countdownLeft;
                 if (left > 0) {
                     if (left <= 5 || left == total) {
@@ -977,6 +984,21 @@ class BedwarsGame {
 
     /** Before the players are placed: what the game builds or changes on the map. */
     void setUp() {
+    }
+
+    /**
+     * The countdown starts: every client is at its start (or the game waits for none). Nothing by
+     * default; Pick &amp; Ban starts its draft.
+     */
+    void countdownStarts() {
+    }
+
+    /**
+     * True while the countdown waits, checked each second before it counts one: false by default;
+     * Pick &amp; Ban holds it until its draft is done.
+     */
+    boolean holdsCountdown() {
+        return false;
     }
 
     /** The seconds of the countdown before the game. */

@@ -163,7 +163,7 @@ final class BedwarsHost implements MatchHost, Listener {
             BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
             BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE,
             BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE, BedwarsSettings.Kind.RAIL_RUSH,
-            BedwarsSettings.Kind.BREACH));
+            BedwarsSettings.Kind.BREACH, BedwarsSettings.Kind.PICK_BAN));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -463,6 +463,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new RailRushGame(plugin, this, instance, mode.id(), name, sides);
             case BREACH:
                 return new BreachGame(plugin, this, instance, mode.id(), name, sides);
+            case PICK_BAN:
+                return new PickBanGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }
@@ -1953,12 +1955,15 @@ final class BedwarsHost implements MatchHost, Listener {
         Player player = (Player) event.getWhoClicked();
         InventoryHolder menu = event.getView().getTopInventory().getHolder();
         if (menu instanceof ShopMenu.Holder || menu instanceof UpgradeMenu.Holder || menu instanceof FfaSpawnMenu.Holder
-                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder || menu instanceof ChoiceMenu.Holder) {
+                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder || menu instanceof ChoiceMenu.Holder
+                || menu instanceof PickBanMenu.Holder) {
             event.setCancelled(true);
             if (event.getRawSlot() < 0 || event.getRawSlot() >= event.getView().getTopInventory().getSize()) {
                 return;
             }
-            if (menu instanceof ChoiceMenu.Holder) {
+            if (menu instanceof PickBanMenu.Holder) {
+                PickBanMenu.click(player, (PickBanMenu.Holder) menu, event.getRawSlot());
+            } else if (menu instanceof ChoiceMenu.Holder) {
                 ChoiceMenu.click(player, (ChoiceMenu.Holder) menu, event.getRawSlot());
             } else if (menu instanceof BlockMethodMenu.Holder) {
                 BlockMethodMenu.click(player, (BlockMethodMenu.Holder) menu, event.getRawSlot());
@@ -1983,7 +1988,8 @@ final class BedwarsHost implements MatchHost, Listener {
     public void onDrag(InventoryDragEvent event) {
         InventoryHolder menu = event.getView().getTopInventory().getHolder();
         if (menu instanceof ShopMenu.Holder || menu instanceof UpgradeMenu.Holder || menu instanceof FfaSpawnMenu.Holder
-                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder || menu instanceof ChoiceMenu.Holder) {
+                || menu instanceof KitMenu.Holder || menu instanceof BlockMethodMenu.Holder || menu instanceof ChoiceMenu.Holder
+                || menu instanceof PickBanMenu.Holder) {
             event.setCancelled(true);
         }
     }

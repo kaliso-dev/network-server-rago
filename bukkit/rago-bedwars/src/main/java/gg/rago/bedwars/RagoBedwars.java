@@ -46,6 +46,7 @@ public final class RagoBedwars extends JavaPlugin {
     private ShopCatalog arenaCatalog;
     private FastShopRecords fastShopRecords;
     private ScenarioRecords scenarioRecords;
+    private PickBanStats pickBanStats;
     private ExecutorService io;
     private MapStore maps;
     private Instances instances;
@@ -114,6 +115,8 @@ public final class RagoBedwars extends JavaPlugin {
         fastShopRecords.load();
         scenarioRecords = new ScenarioRecords(new File(getDataFolder(), "rbw-scenarios.yml"), io, getLogger());
         scenarioRecords.load();
+        pickBanStats = new PickBanStats(new File(getDataFolder(), "pick-ban.yml"), io, getLogger());
+        pickBanStats.load();
         instances = new Instances(this, container, io, settings.maxGames());
         instances.deleteLeftovers();
         maps.loadAll();
@@ -148,6 +151,9 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(RagoBlazeMap.WORLD, RagoBlazeMap::plan, RagoBlazeMap::layout);
         // the map of Breach, the same way
         ctfMap(BreachMap.WORLD, BreachMap::plan, BreachMap::layout);
+        // the maps of Pick & Ban Bed Fight, the same way
+        ctfMap(RagoArsenalMap.WORLD, RagoArsenalMap::plan, RagoArsenalMap::layout);
+        ctfMap(RagoReefMap.WORLD, RagoReefMap::plan, RagoReefMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
@@ -176,6 +182,30 @@ public final class RagoBedwars extends JavaPlugin {
             BedwarsGame game = host.gameOf(player.getUniqueId());
             if (!(game instanceof FfaGame) || !((FfaGame) game).openSpawnMenu(player)) {
                 player.sendMessage(org.bukkit.ChatColor.RED + "Only in the FFA, on a map with spawns to choose (Archway FFA).");
+            }
+            return true;
+        });
+
+        // Pick & Ban Bed Fight: the numbers of the items in the drafts (the staff, for the balance)
+        getCommand("pickban").setExecutor((sender, command, label, args) -> {
+            if (!sender.hasPermission(MapCommands.PERMISSION)) {
+                sender.sendMessage(org.bukkit.ChatColor.RED + "You can't do that.");
+                return true;
+            }
+            List<String> modes = new ArrayList<>();
+            for (String mode : settings.modes()) {
+                if (settings.kind(mode) == BedwarsSettings.Kind.PICK_BAN) {
+                    modes.add(mode);
+                }
+            }
+            String mode = args.length > 0 ? PickBanStats.modeNamed(modes, args[0]) : modes.isEmpty() ? null : modes.get(0);
+            if (mode == null) {
+                sender.sendMessage(org.bukkit.ChatColor.RED + "/" + label + " <mode>: one of " + (modes.isEmpty() ? "none"
+                        : String.join(", ", modes)) + ".");
+                return true;
+            }
+            for (String line : pickBanStats.report(mode)) {
+                sender.sendMessage(line);
             }
             return true;
         });
@@ -360,6 +390,11 @@ public final class RagoBedwars extends JavaPlugin {
     /** The best times of RBW Scenarios. */
     ScenarioRecords scenarioRecords() {
         return scenarioRecords;
+    }
+
+    /** The numbers of the items in the drafts of Pick & Ban Bed Fight. */
+    PickBanStats pickBanStats() {
+        return pickBanStats;
     }
 
     /** Rows of the top under Fast Shop in the menus of the lobby (plan 3.4: a top 3). */

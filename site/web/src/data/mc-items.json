@@ -21,6 +21,10 @@
       "kind": "item",
       "src": "/mc/items/book.png"
     },
+    "BOOK_AND_QUILL": {
+      "kind": "item",
+      "src": "/mc/items/book_and_quill.png"
+    },
     "BOW": {
       "kind": "item",
       "src": "/mc/items/bow.png"
