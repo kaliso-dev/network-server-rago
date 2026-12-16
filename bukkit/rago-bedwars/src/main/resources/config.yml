@@ -92,6 +92,12 @@ modes:
   # the first time it is played
   rail-rush-2v2: [RagoRailway]
   rail-rush-4v4: [RagoRailway]
+  # Breach (Abel, 16/12: « créé de nouvelle map optimizé puor le game sens, le block placement »): RagoKasbah,
+  # a walled desert town over the void with two bomb sites (the Keep's two beds), made by the plugin the
+  # first time it is played
+  breach-2v2: [RagoKasbah]
+  breach-3v3: [RagoKasbah]
+  breach-4v4: [RagoKasbah]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
@@ -283,6 +289,12 @@ modes:
 #              locked (nobody, no blast breaks it); at each checkpoint the team respawns there
 #              with its rails and wool back; catwalks, girders and stepping stones of the map
 #              cross every gap; the first cart in the other depot wins (rail-rush: below)
+#   breach     Breach (Abel, 16/12: « Pousse les mods loins »): on RagoKasbah, a map the plugin
+#              makes; two sides of 2 to 4 in rounds of one life each; the attackers carry a charge
+#              to one of the defenders' two beds (Site A, Site B), break its defense and plant it
+#              (sneak at the bed); the defenders defuse it (sneak at the bed) or kill them all
+#              first; a shop before each round paid with a bank; the sides swap at half time; the
+#              first to 5 rounds wins, overtime at 4-4 (breach: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -433,6 +445,9 @@ jeux:
   bridge-race: bridge-race
   rail-rush-2v2: rail-rush
   rail-rush-4v4: rail-rush
+  breach-2v2: breach
+  breach-3v3: breach
+  breach-4v4: breach
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -725,6 +740,39 @@ rail-rush:
   laine-recharge: 16
   chariot-ticks-par-bloc: 20
   duree-secondes: 600
+
+# Breach (Abel, 16/12: « Pousse les mods loins, reflechit »): rounds of one life each, the first side to
+# manches-victoire rounds wins (2 to 10; a half is one round fewer, then the sides swap). Both sides one
+# round from the win: overtime, a lead of two wins it; after prolongation-max rounds of it (0 to 20; 0: none)
+# the next round won does. Before each round the shop is open secondes-achat seconds (3 to 30) and sells
+# boutique (ids of the shop; the new items of objets-speciaux whose jeux list breach come on top). The
+# attackers have secondes-manche seconds (30 to 300) to plant the charge: secondes-pose seconds (1 to 15)
+# sneaking at a site's bed, looking at it; it goes off secondes-charge seconds later (10 to 120) unless a
+# defender defuses it, secondes-desamorcage seconds (1 to 20) sneaking at the bed (half of it is kept once
+# done). Coins are [iron, gold, emeralds], 0 to 999 each: the bank of each player at the start and again at
+# half time (depart), after a round won (victoire) or lost (defaite, with bonus-defaite more for each round
+# lost in a row after the first, defaites-max of them at most), for a kill (kill), to each attacker for a
+# plant (pose), to the defuser (desamorcage); a bank never holds more than plafond, and at least prolongation
+# in overtime. All these values are choices of Claude, to set in game with Abel.
+breach:
+  manches-victoire: 5
+  prolongation-max: 6
+  secondes-achat: 10
+  secondes-manche: 100
+  secondes-pose: 4
+  secondes-charge: 40
+  secondes-desamorcage: 5
+  depart: [32, 2, 0]
+  victoire: [40, 4, 0]
+  defaite: [24, 2, 0]
+  bonus-defaite: [8, 1, 0]
+  defaites-max: 3
+  kill: [8, 0, 0]
+  pose: [8, 1, 0]
+  desamorcage: [8, 1, 0]
+  plafond: [128, 16, 0]
+  prolongation: [48, 6, 0]
+  boutique: [wool, end_stone, ladder, plank, stone_sword, iron_sword, chainmail, iron_boots, golden_apple, fireball, tnt]
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your
@@ -1121,7 +1169,7 @@ boule-de-feu:
 #                 they hear a ping and are told
 # jeux: the kinds of game that hand it out (the words of jeux in modes; never bridge-race, never invis
 # for smoke_bomb and sonar; [] for none): in their loot chests (Battle Royale, Fireball Royale, Bed Hunt,
-# Rising Void's supply chests), their shop (Emerald Rush+ in lives, Rush to Mid), or one at each life
+# Rising Void's supply chests), their shop (Emerald Rush+ in lives, Rush to Mid, Breach), or one at each life
 # (Rail Rush, Tower Fast; the Bed Lock everywhere). attente-ms: the wait between two uses by a player
 # (0 to 60000). The values below are the defaults: to set in game with Abel.
 objets-speciaux:
@@ -1137,7 +1185,7 @@ objets-speciaux:
     attente-ms: 0
     vitesse-max: 1.6
   decoy:
-    jeux: [bed-hunt, emerald-rush, battle-royale]
+    jeux: [bed-hunt, emerald-rush, battle-royale, breach]
     attente-ms: 3000
     secondes: 3
   recall:
@@ -1145,7 +1193,7 @@ objets-speciaux:
     attente-ms: 3000
     secondes: 8
   smoke_bomb:
-    jeux: [rush-to-mid, tower-fast]
+    jeux: [rush-to-mid, tower-fast, breach]
     attente-ms: 500
     secondes: 6
     rayon: 3.0
@@ -1155,7 +1203,7 @@ objets-speciaux:
     secondes: 4
     distance: 5.0
   sonar:
-    jeux: [bed-hunt, battle-royale]
+    jeux: [bed-hunt, battle-royale, breach]
     attente-ms: 3000
     secondes: 3
     rayon: 24.0

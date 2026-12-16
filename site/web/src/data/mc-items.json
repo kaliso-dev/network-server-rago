@@ -147,6 +147,10 @@
       "kind": "item",
       "src": "/mc/items/name_tag.png"
     },
+    "NETHER_STAR": {
+      "kind": "item",
+      "src": "/mc/items/nether_star.png"
+    },
     "NOTE_BLOCK": {
       "kind": "block",
       "top": "/mc/blocks/noteblock.png",

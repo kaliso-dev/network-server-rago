@@ -398,11 +398,11 @@ final class BedwarsSettings {
             kinds.put(GameItem.WIND_CHARGE, EnumSet.of(Kind.RISING_VOID, Kind.BATTLE_ROYALE, Kind.FIREBALL_ROYALE));
             kinds.put(GameItem.LAUNCH_PAD, EnumSet.of(Kind.RISING_VOID, Kind.BATTLE_ROYALE));
             kinds.put(GameItem.GRAPPLE_ROD, EnumSet.of(Kind.BATTLE_ROYALE, Kind.BED_HUNT, Kind.RAIL_RUSH));
-            kinds.put(GameItem.DECOY, EnumSet.of(Kind.BED_HUNT, Kind.EMERALD_RUSH, Kind.BATTLE_ROYALE));
+            kinds.put(GameItem.DECOY, EnumSet.of(Kind.BED_HUNT, Kind.EMERALD_RUSH, Kind.BATTLE_ROYALE, Kind.BREACH));
             kinds.put(GameItem.RECALL, EnumSet.of(Kind.EMERALD_RUSH, Kind.RAIL_RUSH, Kind.FIREBALL_ROYALE));
-            kinds.put(GameItem.SMOKE_BOMB, EnumSet.of(Kind.RUSH_TO_MID, Kind.TOWER_FAST));
+            kinds.put(GameItem.SMOKE_BOMB, EnumSet.of(Kind.RUSH_TO_MID, Kind.TOWER_FAST, Kind.BREACH));
             kinds.put(GameItem.BED_LOCK, EnumSet.of(Kind.EMERALD_RUSH, Kind.FIREBALL_ROYALE));
-            kinds.put(GameItem.SONAR, EnumSet.of(Kind.BED_HUNT, Kind.BATTLE_ROYALE));
+            kinds.put(GameItem.SONAR, EnumSet.of(Kind.BED_HUNT, Kind.BATTLE_ROYALE, Kind.BREACH));
             return kinds;
         }
 
@@ -707,7 +707,15 @@ final class BedwarsSettings {
          * from its station to the depot of the other base, and breaks the other team's rails: the
          * first cart in the other depot wins ({@link RailRushGame}, rail-rush:).
          */
-        RAIL_RUSH("rail-rush");
+        RAIL_RUSH("rail-rush"),
+        /**
+         * Breach (Abel, 16/12: « Pousse les mods loins, reflechit »): on its own map, the Rago Kasbah
+         * ({@link BreachMap}), two sides of 2 to 4 in rounds of one life each: the attackers carry a
+         * charge to one of the defenders' two beds (Site A, Site B) and plant it, the defenders
+         * defuse it or kill them all; a shop before each round paid with a bank, the sides swap at
+         * half time ({@link BreachGame}, breach:).
+         */
+        BREACH("breach");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -802,6 +810,8 @@ final class BedwarsSettings {
     private BridgeRaceRules bridgeRace = BridgeRaceRules.DEFAULT;
     /** rail-rush: see {@link RailRushRules}. */
     private RailRushRules railRush = RailRushRules.DEFAULT;
+    /** breach: see {@link BreachRules}. */
+    private BreachRules breach = BreachRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** handicap-bed-fight: see {@link HandicapRules}. */
@@ -968,6 +978,7 @@ final class BedwarsSettings {
         settings.bedHunt = bedHunt(config);
         settings.bridgeRace = bridgeRace(config);
         settings.railRush = railRush(config);
+        settings.breach = breach(config);
         settings.scenarios = scenarios(config);
         settings.handicap = handicap(config);
         settings.eco = eco(config);
@@ -1554,6 +1565,111 @@ final class BedwarsSettings {
                 bounded(config, at + ".laine-recharge", base.woolRecharge, 0, 64),
                 bounded(config, at + ".chariot-ticks-par-bloc", base.ticksPerBlock, 2, 100),
                 bounded(config, at + ".duree-secondes", base.duration, 120, 3600));
+    }
+
+    /**
+     * breach: the settings of Breach, in rounds, seconds and coins {iron, gold, emeralds}. Choices of
+     * Claude, to set in game with Abel.
+     */
+    static final class BreachRules {
+        /**
+         * What the shop sells before each round (ids of the shop): blocks to cross the gaps and to
+         * shut a bed in again (wool, end stone, planks, ladders to climb), a sword, armour, the
+         * golden apple, the fireball and the TNT (their knockback is the server's, measured); no
+         * ender pearl, which would skip the ways of the map. The new items of objets-speciaux whose
+         * jeux list breach come on top (Smoke Bomb, Decoy, Sonar).
+         */
+        static final List<String> DEFAULT_SHOP = Collections.unmodifiableList(Arrays.asList("wool", "end_stone", "ladder",
+                "plank", "stone_sword", "iron_sword", "chainmail", "iron_boots", "golden_apple", "fireball", "tnt"));
+        static final BreachRules DEFAULT = new BreachRules(5, 6, 10, 100, 4, 40, 5, new int[] {32, 2, 0},
+                new int[] {40, 4, 0}, new int[] {24, 2, 0}, new int[] {8, 1, 0}, 3, new int[] {8, 0, 0},
+                new int[] {8, 1, 0}, new int[] {8, 1, 0}, new int[] {128, 16, 0}, new int[] {48, 6, 0}, DEFAULT_SHOP);
+
+        /** The rounds a side wins the game with (manches-victoire); a half is one round fewer. */
+        final int roundsToWin;
+        /**
+         * The rounds of overtime (prolongation-max) played to win by two once both sides are one
+         * round from the win; after them, the next round won decides.
+         */
+        final int overtimeMax;
+        /** How long the shop is open before each round (secondes-achat). */
+        final int buySeconds;
+        /** How long the attackers have to plant the charge (secondes-manche): then the defenders win the round. */
+        final int roundSeconds;
+        /** How long the carrier of the charge sneaks at a bed to plant it (secondes-pose). */
+        final int plantSeconds;
+        /** How long the charge burns once planted (secondes-charge): then it goes off. */
+        final int fuseSeconds;
+        /** How long a defender sneaks at the bed to defuse it (secondes-desamorcage); half of it is kept once done. */
+        final int defuseSeconds;
+        /** The bank of each player at the start, and again at half time (depart). */
+        final int[] start;
+        /** What each player of the side that won a round gets (victoire)... */
+        final int[] win;
+        /** ...and of the side that lost it (defaite)... */
+        final int[] loss;
+        /** ...with this more for each round lost in a row after the first (bonus-defaite)... */
+        final int[] lossBonus;
+        /** ...counted up to this many (defaites-max). */
+        final int lossStreakMax;
+        /** What a kill gives its author (kill). */
+        final int[] kill;
+        /** What each attacker gets when the charge is planted (pose). */
+        final int[] plant;
+        /** What the defender who defuses it gets (desamorcage). */
+        final int[] defuse;
+        /** A bank never holds more than this (plafond). */
+        final int[] cap;
+        /** At each round of overtime, each bank holds at least this (prolongation). */
+        final int[] overtimeBank;
+        /** The ids of the shop sold (boutique). */
+        final List<String> shop;
+
+        BreachRules(int roundsToWin, int overtimeMax, int buySeconds, int roundSeconds, int plantSeconds, int fuseSeconds,
+                int defuseSeconds, int[] start, int[] win, int[] loss, int[] lossBonus, int lossStreakMax, int[] kill,
+                int[] plant, int[] defuse, int[] cap, int[] overtimeBank, List<String> shop) {
+            this.roundsToWin = roundsToWin;
+            this.overtimeMax = overtimeMax;
+            this.buySeconds = buySeconds;
+            this.roundSeconds = roundSeconds;
+            this.plantSeconds = plantSeconds;
+            this.fuseSeconds = fuseSeconds;
+            this.defuseSeconds = defuseSeconds;
+            this.start = start;
+            this.win = win;
+            this.loss = loss;
+            this.lossBonus = lossBonus;
+            this.lossStreakMax = lossStreakMax;
+            this.kill = kill;
+            this.plant = plant;
+            this.defuse = defuse;
+            this.cap = cap;
+            this.overtimeBank = overtimeBank;
+            this.shop = shop;
+        }
+    }
+
+    /** breach: see {@link BreachRules} ({@link BreachRules#DEFAULT} for each one missing). */
+    static BreachRules breach(ConfigurationSection config) {
+        BreachRules base = BreachRules.DEFAULT;
+        String at = "breach";
+        List<String> shop = config.isSet(at + ".boutique") ? config.getStringList(at + ".boutique") : base.shop;
+        if (shop.isEmpty()) {
+            throw new IllegalArgumentException(at + ".boutique: a list of ids of the shop (wool, fireball...)");
+        }
+        return new BreachRules(bounded(config, at + ".manches-victoire", base.roundsToWin, 2, 10),
+                bounded(config, at + ".prolongation-max", base.overtimeMax, 0, 20),
+                bounded(config, at + ".secondes-achat", base.buySeconds, 3, 30),
+                bounded(config, at + ".secondes-manche", base.roundSeconds, 30, 300),
+                bounded(config, at + ".secondes-pose", base.plantSeconds, 1, 15),
+                bounded(config, at + ".secondes-charge", base.fuseSeconds, 10, 120),
+                bounded(config, at + ".secondes-desamorcage", base.defuseSeconds, 1, 20),
+                coins(config, at + ".depart", base.start), coins(config, at + ".victoire", base.win),
+                coins(config, at + ".defaite", base.loss), coins(config, at + ".bonus-defaite", base.lossBonus),
+                bounded(config, at + ".defaites-max", base.lossStreakMax, 0, 5), coins(config, at + ".kill", base.kill),
+                coins(config, at + ".pose", base.plant), coins(config, at + ".desamorcage", base.defuse),
+                coins(config, at + ".plafond", base.cap), coins(config, at + ".prolongation", base.overtimeBank),
+                Collections.unmodifiableList(new ArrayList<>(shop)));
     }
 
     /**
@@ -2471,6 +2587,11 @@ final class BedwarsSettings {
     /** The settings of Rail Rush. */
     RailRushRules railRush() {
         return railRush;
+    }
+
+    /** The settings of Breach. */
+    BreachRules breach() {
+        return breach;
     }
 
     /** The settings of RBW Scenarios. */

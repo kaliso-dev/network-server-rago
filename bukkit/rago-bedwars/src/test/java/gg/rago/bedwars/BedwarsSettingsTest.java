@@ -153,7 +153,7 @@ class BedwarsSettingsTest {
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
-                "rail-rush-4v4",
+                "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -446,6 +446,33 @@ class BedwarsSettingsTest {
         assertEquals(16, rails.woolRecharge);
         assertEquals(20, rails.ticksPerBlock, "a block a second");
         assertEquals(600, rails.duration, "the end at 10:00");
+        // Breach (Abel, 16/12: « créé de nouvelle map optimizé puor le game sens »): its own map made by the plugin
+        for (String breach : Arrays.asList("breach-2v2", "breach-3v3", "breach-4v4")) {
+            assertEquals(BedwarsSettings.Kind.BREACH, settings.kind(breach), breach);
+            assertEquals(Arrays.asList(BreachMap.WORLD), settings.mapsOf(breach), "the Rago Kasbah");
+            assertFalse(settings.allForges(breach) || settings.allShops(breach), "no forge: a bank, the shop between rounds");
+        }
+        BedwarsSettings.BreachRules breach = settings.breach();
+        BedwarsSettings.BreachRules defaults = BedwarsSettings.BreachRules.DEFAULT;
+        assertEquals(5, breach.roundsToWin, "first to 5: a half of 4 rounds");
+        assertEquals(defaults.overtimeMax, breach.overtimeMax, "the bundled config says the defaults");
+        assertEquals(defaults.buySeconds, breach.buySeconds);
+        assertEquals(defaults.roundSeconds, breach.roundSeconds);
+        assertEquals(defaults.plantSeconds, breach.plantSeconds);
+        assertEquals(defaults.fuseSeconds, breach.fuseSeconds);
+        assertEquals(defaults.defuseSeconds, breach.defuseSeconds);
+        assertEquals(defaults.lossStreakMax, breach.lossStreakMax);
+        for (int[][] pair : new int[][][] {{defaults.start, breach.start}, {defaults.win, breach.win},
+                {defaults.loss, breach.loss}, {defaults.lossBonus, breach.lossBonus}, {defaults.kill, breach.kill},
+                {defaults.plant, breach.plant}, {defaults.defuse, breach.defuse}, {defaults.cap, breach.cap},
+                {defaults.overtimeBank, breach.overtimeBank}}) {
+            assertEquals(Arrays.toString(pair[0]), Arrays.toString(pair[1]), "the bundled coins are the defaults");
+        }
+        assertEquals(defaults.shop, breach.shop);
+        assertFalse(breach.shop.contains("ender_pearl"), "no pearl to skip the ways of the map");
+        for (String id : breach.shop) {
+            assertTrue(ShopCatalog.standard().byId(id) != null, id + ": an id of the shop");
+        }
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -685,6 +712,34 @@ class BedwarsSettingsTest {
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.railRush(bad),
                     wrong);
             assertTrue(error.getMessage().startsWith("rail-rush."), error.getMessage());
+        }
+    }
+
+    @Test
+    void theRulesOfBreachStayInTheirBounds() throws Exception {
+        BedwarsSettings.BreachRules defaults = BedwarsSettings.breach(new YamlConfiguration());
+        assertEquals(BedwarsSettings.BreachRules.DEFAULT.roundsToWin, defaults.roundsToWin, "the defaults when breach: is missing");
+        assertEquals(BedwarsSettings.BreachRules.DEFAULT.shop, defaults.shop);
+        assertTrue(defaults.plantSeconds < defaults.fuseSeconds && defaults.defuseSeconds < defaults.fuseSeconds,
+                "a charge planted can be defused, and a plant takes less than the fuse");
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("breach:\n  manches-victoire: 7\n  prolongation-max: 0\n  depart: [64, 8, 1]\n"
+                + "  boutique: [wool, fireball]\n");
+        BedwarsSettings.BreachRules longer = BedwarsSettings.breach(set);
+        assertEquals(7, longer.roundsToWin);
+        assertEquals(0, longer.overtimeMax, "no overtime");
+        assertEquals("[64, 8, 1]", Arrays.toString(longer.start));
+        assertEquals(Arrays.asList("wool", "fireball"), longer.shop);
+        assertEquals(BedwarsSettings.BreachRules.DEFAULT.fuseSeconds, longer.fuseSeconds, "the others as by default");
+        for (String wrong : new String[] {"manches-victoire: 1", "manches-victoire: 11", "prolongation-max: 21",
+                "secondes-achat: 2", "secondes-manche: 29", "secondes-pose: 0", "secondes-charge: 9", "secondes-charge: 121",
+                "secondes-desamorcage: 21", "defaites-max: 6", "depart: [1, 2]", "kill: [1000, 0, 0]", "plafond: [-1, 0, 0]",
+                "boutique: []"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("breach:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.breach(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("breach."), error.getMessage());
         }
     }
 

@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 47,
+      "modes": 50,
       "also": []
     },
     {
@@ -235,7 +235,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 18,
+      "modes": 19,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -254,7 +254,8 @@
         "fireball-royale-2v2",
         "battle-royale-duo",
         "bed-hunt-2v2",
-        "rail-rush-2v2"
+        "rail-rush-2v2",
+        "breach-2v2"
       ]
     },
     {
@@ -414,6 +415,16 @@
       "modes": [
         "rail-rush-2v2",
         "rail-rush-4v4"
+      ]
+    },
+    {
+      "id": "breach",
+      "name": "Breach",
+      "description": "Rounds of one life: attackers plant a charge on Site A or B, defenders defuse it. Buy each round, swap at half time. First to 5. 2v2, 3v3 or 4v4.",
+      "modes": [
+        "breach-2v2",
+        "breach-3v3",
+        "breach-4v4"
       ]
     },
     {
@@ -1342,6 +1353,57 @@
       "event": false,
       "sizeOf": null,
       "description": "Rail Rush, four against four: lay, break, hold the halts.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "breach-2v2",
+      "name": "Breach 2v2",
+      "colour": "#55FF55",
+      "icon": "NETHER_STAR",
+      "category": "duels",
+      "group": "breach",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Breach, two against two: plant on A or B, or defuse.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "breach-3v3",
+      "name": "Breach 3v3",
+      "colour": "#55FF55",
+      "icon": "NETHER_STAR",
+      "category": "duels",
+      "group": "breach",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Breach, three against three: split the sites, trade kills.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "breach-4v4",
+      "name": "Breach 4v4",
+      "colour": "#55FF55",
+      "icon": "NETHER_STAR",
+      "category": "duels",
+      "group": "breach",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Breach, four against four: fake a site, hit the other.",
       "plugins": [
         "bedwars"
       ]
