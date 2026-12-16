@@ -3,9 +3,12 @@ package gg.rago.bedwars;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.EnumMap;
+import java.util.EnumSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import gg.rago.game.LoneRotation;
 import gg.rago.game.PairRotation;
 import org.bukkit.Material;
@@ -340,6 +343,147 @@ final class BedwarsSettings {
         }
     }
 
+    /**
+     * The new items (objets-speciaux:, {@link GameItem}): the kinds of game (jeux:) that hand each one
+     * out, in their loot, shop or kit (choix de Claude: Abel takes one out of a mode by taking its kind
+     * out of the list), the wait between two uses of each (attente-ms) and the numbers of their rules.
+     * Never in Bridge Race (Abel, 14/12: the mode is to bridge), never the Smoke Bomb nor the Sonar in a
+     * mode where the players are invisible.
+     */
+    static final class SpecialItems {
+        static final SpecialItems DEFAULT = new SpecialItems(defaultKinds(), defaultWaits(), Decoy.RUN_TICKS / 20,
+                (int) (Recall.WINDOW_MS / 1000), SmokeBomb.SECONDS, SmokeBomb.RADIUS, BedLock.SECONDS, BedLock.DISTANCE,
+                Sonar.SECONDS, Sonar.RADIUS, GrappleRod.MAX_SPEED, LaunchPad.UP);
+
+        private final Map<GameItem, Set<Kind>> kinds;
+        private final Map<GameItem, Long> waits;
+        /** decoy.secondes: how long a Decoy runs. */
+        final int decoySeconds;
+        /** recall.secondes: how long a beacon waits for the second click. */
+        final int recallSeconds;
+        /** smoke_bomb.secondes, .rayon: how long a cloud stays, how far it reaches. */
+        final int smokeSeconds;
+        final double smokeRadius;
+        /** bed_lock.secondes, .distance: how long a bed holds, how near it one must be. */
+        final int lockSeconds;
+        final double lockDistance;
+        /** sonar.secondes, .rayon: how long the enemies show, how far they are found. */
+        final int sonarSeconds;
+        final double sonarRadius;
+        /** grapple_rod.vitesse-max: the pull's top speed (the leap's forward, 1.6; À VÉRIFIER in game). */
+        final double grappleSpeed;
+        /** launch_pad.haut: the launch up (the lobby's slime pad, slime.haut 1.3). */
+        final double padUp;
+
+        SpecialItems(Map<GameItem, Set<Kind>> kinds, Map<GameItem, Long> waits, int decoySeconds, int recallSeconds,
+                int smokeSeconds, double smokeRadius, int lockSeconds, double lockDistance, int sonarSeconds,
+                double sonarRadius, double grappleSpeed, double padUp) {
+            this.kinds = kinds;
+            this.waits = waits;
+            this.decoySeconds = decoySeconds;
+            this.recallSeconds = recallSeconds;
+            this.smokeSeconds = smokeSeconds;
+            this.smokeRadius = smokeRadius;
+            this.lockSeconds = lockSeconds;
+            this.lockDistance = lockDistance;
+            this.sonarSeconds = sonarSeconds;
+            this.sonarRadius = sonarRadius;
+            this.grappleSpeed = grappleSpeed;
+            this.padUp = padUp;
+        }
+
+        /** The modes of each item (choix de Claude, 15/12). */
+        static Map<GameItem, Set<Kind>> defaultKinds() {
+            Map<GameItem, Set<Kind>> kinds = new EnumMap<>(GameItem.class);
+            kinds.put(GameItem.WIND_CHARGE, EnumSet.of(Kind.RISING_VOID, Kind.BATTLE_ROYALE, Kind.FIREBALL_ROYALE));
+            kinds.put(GameItem.LAUNCH_PAD, EnumSet.of(Kind.RISING_VOID, Kind.BATTLE_ROYALE));
+            kinds.put(GameItem.GRAPPLE_ROD, EnumSet.of(Kind.BATTLE_ROYALE, Kind.BED_HUNT, Kind.RAIL_RUSH));
+            kinds.put(GameItem.DECOY, EnumSet.of(Kind.BED_HUNT, Kind.EMERALD_RUSH, Kind.BATTLE_ROYALE));
+            kinds.put(GameItem.RECALL, EnumSet.of(Kind.EMERALD_RUSH, Kind.RAIL_RUSH, Kind.FIREBALL_ROYALE));
+            kinds.put(GameItem.SMOKE_BOMB, EnumSet.of(Kind.RUSH_TO_MID, Kind.TOWER_FAST));
+            kinds.put(GameItem.BED_LOCK, EnumSet.of(Kind.EMERALD_RUSH, Kind.FIREBALL_ROYALE));
+            kinds.put(GameItem.SONAR, EnumSet.of(Kind.BED_HUNT, Kind.BATTLE_ROYALE));
+            return kinds;
+        }
+
+        /** The waits between two uses: a double click never uses two. */
+        static Map<GameItem, Long> defaultWaits() {
+            Map<GameItem, Long> waits = new EnumMap<>(GameItem.class);
+            waits.put(GameItem.WIND_CHARGE, WindCharge.COOLDOWN_MS);
+            waits.put(GameItem.LAUNCH_PAD, 0L);
+            waits.put(GameItem.GRAPPLE_ROD, 0L);
+            waits.put(GameItem.DECOY, Decoy.RUN_TICKS * 50L);
+            waits.put(GameItem.RECALL, Recall.AFTER_HIT_MS);
+            waits.put(GameItem.SMOKE_BOMB, WindCharge.COOLDOWN_MS);
+            waits.put(GameItem.BED_LOCK, WindCharge.COOLDOWN_MS);
+            waits.put(GameItem.SONAR, Sonar.SECONDS * 1000L);
+            return waits;
+        }
+
+        /** True if a game of this kind hands out this item. */
+        boolean offers(GameItem item, Kind kind) {
+            Set<Kind> in = kinds.get(item);
+            return in != null && in.contains(kind);
+        }
+
+        /** The items a game of this kind hands out, in the order of {@link GameItem}. */
+        List<GameItem> offered(Kind kind) {
+            List<GameItem> offered = new ArrayList<>();
+            for (GameItem item : GameItem.values()) {
+                if (offers(item, kind)) {
+                    offered.add(item);
+                }
+            }
+            return Collections.unmodifiableList(offered);
+        }
+
+        /** The wait between two uses of this item by a player, in ms. */
+        long waitMs(GameItem item) {
+            Long wait = waits.get(item);
+            return wait == null ? 0L : wait;
+        }
+    }
+
+    static SpecialItems specialItems(ConfigurationSection config) {
+        Map<GameItem, Set<Kind>> kinds = new EnumMap<>(GameItem.class);
+        Map<GameItem, Long> waits = new EnumMap<>(GameItem.class);
+        for (GameItem item : GameItem.values()) {
+            String at = "objets-speciaux." + item.id;
+            Set<Kind> in = EnumSet.noneOf(Kind.class);
+            if (!config.contains(at + ".jeux")) {
+                in.addAll(SpecialItems.DEFAULT.kinds.get(item));
+            } else {
+                for (String word : config.getStringList(at + ".jeux")) {
+                    Kind kind = Kind.of(word);
+                    if (kind == null) {
+                        throw new IllegalArgumentException(at + ".jeux: \"" + word + "\" is no kind of game (" + Kind.words() + ")");
+                    }
+                    if (kind == Kind.BRIDGE_RACE) {
+                        throw new IllegalArgumentException(at + ".jeux: never in bridge-race (its game is to bridge)");
+                    }
+                    if (kind == Kind.INVIS && item.notWhenInvisible()) {
+                        throw new IllegalArgumentException(at + ".jeux: never in invis (the players are invisible there)");
+                    }
+                    in.add(kind);
+                }
+            }
+            kinds.put(item, in);
+            waits.put(item, (long) bounded(config, at + ".attente-ms", (int) SpecialItems.DEFAULT.waitMs(item), 0, 60_000));
+        }
+        String at = "objets-speciaux.";
+        return new SpecialItems(kinds, waits,
+                bounded(config, at + "decoy.secondes", SpecialItems.DEFAULT.decoySeconds, 1, 10),
+                bounded(config, at + "recall.secondes", SpecialItems.DEFAULT.recallSeconds, 2, 30),
+                bounded(config, at + "smoke_bomb.secondes", SpecialItems.DEFAULT.smokeSeconds, 1, 20),
+                number(config, at + "smoke_bomb.rayon", SpecialItems.DEFAULT.smokeRadius, 1, 8),
+                bounded(config, at + "bed_lock.secondes", SpecialItems.DEFAULT.lockSeconds, 1, 15),
+                number(config, at + "bed_lock.distance", SpecialItems.DEFAULT.lockDistance, 1, 16),
+                bounded(config, at + "sonar.secondes", SpecialItems.DEFAULT.sonarSeconds, 1, 10),
+                number(config, at + "sonar.rayon", SpecialItems.DEFAULT.sonarRadius, 4, 64),
+                number(config, at + "grapple_rod.vitesse-max", SpecialItems.DEFAULT.grappleSpeed, 0.5, 3.0),
+                number(config, at + "launch_pad.haut", SpecialItems.DEFAULT.padUp, 0.5, 3.0));
+    }
+
     /** The kind of game a mode plays (jeux: in config.yml). */
     enum Kind {
         /** A Bed Wars game: beds, forges, shops, until one team is left. */
@@ -670,6 +814,8 @@ final class BedwarsSettings {
     private EmeraldRushRules emeraldRush = EmeraldRushRules.DEFAULT;
     /** rush-defense: see {@link RushDefenseRules}. */
     private RushDefenseRules rushDefense = RushDefenseRules.DEFAULT;
+    /** objets-speciaux: see {@link SpecialItems}. */
+    private SpecialItems specialItems = SpecialItems.DEFAULT;
     /** rotation-2v2.manches-top-bridge: see {@link #topBridgePairRounds}. */
     private int topBridgePairRounds = 6;
     /** salle-attente-privee: see {@link #privateWaitingMap}. */
@@ -828,6 +974,7 @@ final class BedwarsSettings {
         settings.risingVoid = risingVoid(config);
         settings.emeraldRush = emeraldRush(config);
         settings.rushDefense = rushDefense(config);
+        settings.specialItems = specialItems(config);
         settings.chase = chase(config);
         settings.topBridgePairRounds = config.getInt("rotation-2v2.manches-top-bridge", 6);
         if (PairRotation.check(settings.topBridgePairRounds) != null) {
@@ -2173,6 +2320,11 @@ final class BedwarsSettings {
 
     Fireball fireball() {
         return fireball;
+    }
+
+    /** The new items: which modes hand them out, and their rules (objets-speciaux). */
+    SpecialItems specialItems() {
+        return specialItems;
     }
 
     /** True if the teams of this mode play on neighbouring islands (First Rush), not opposite ones. */

@@ -1,5 +1,6 @@
 package gg.rago.lobby.api;
 
+import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
@@ -440,5 +441,16 @@ public interface LobbyService {
     /** The challenges of Bed Wars Challenges this player has done; none by default. */
     default Set<Challenge> challengesDone(UUID player) {
         return Collections.emptySet();
+    }
+
+    /**
+     * A clone of this player, at this place, that these viewers see (those who see the player): their
+     * name, skin and armour, held in its hand (null: nothing), sprinting; no entity on the server (the
+     * Decoy of the Bed Wars modes). A viewer's hit on it calls onHit with them, on the main thread. Null
+     * when the lobby cannot make one (by default).
+     */
+    default PlayerClone spawnClone(Player owner, Location at, ItemStack held, Collection<? extends Player> viewers,
+            Consumer<Player> onHit) {
+        return null;
     }
 }

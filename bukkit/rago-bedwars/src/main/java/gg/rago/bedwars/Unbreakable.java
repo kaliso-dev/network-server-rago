@@ -46,6 +46,10 @@ final class Unbreakable {
         if (item == null || !wears(item.getType().getMaxDurability())) {
             return null;
         }
+        if (GameItem.of(item) == GameItem.GRAPPLE_ROD) {
+            // its wear shows the pulls left
+            return null;
+        }
         ItemMeta meta = item.getItemMeta();
         if (meta == null || meta.spigot().isUnbreakable()) {
             return null;

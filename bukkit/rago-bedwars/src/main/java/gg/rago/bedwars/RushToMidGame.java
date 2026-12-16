@@ -108,7 +108,8 @@ final class RushToMidGame extends BedFightGame {
 
     RushToMidGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
-        super(plugin, host, instance, modeId, modeName, sides, plugin.catalog().only(plugin.settings().rushToMid().shop));
+        super(plugin, host, instance, modeId, modeName, sides,
+                plugin.catalog().only(plugin.settings().rushToMid().shop).withItems(GameItem.sold(offered(plugin, modeId))));
         this.rules = settings.rushToMid();
         this.points = new int[teams.size()];
         this.held = new int[teams.size()];
@@ -415,6 +416,7 @@ final class RushToMidGame extends BedFightGame {
         pointOver = false;
         instance.rollback();
         utilities.clear();
+        items.clear();
         removeUnusedBeds();
         armour.clear();
         newRound();

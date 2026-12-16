@@ -109,6 +109,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private StyleMenu styleMenu;
     private LevelMenu levelMenu;
     private Nicks nicks;
+    /** The clones only the clients see: the Decoy of the Bed Wars modes ({@link #spawnClone}). */
+    private PlayerClones clones;
     private HeadLines headLines;
     private ProfileMenu profileMenu;
     private TitlesMenu titlesMenu;
@@ -427,6 +429,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         getServer().getPluginManager().registerEvents(gadgets, this);
         nicks = new Nicks();
         nicks.start();
+        clones = new PlayerClones(this);
+        clones.start();
         profiles.names().setNicks(nicks::nick);
         headLines = new HeadLines(world, this::headLine);
         headLines.start();
@@ -549,6 +553,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         if (fakes != null) {
             fakes.stop();
+        }
+        if (clones != null) {
+            clones.stop();
         }
         if (kitEditor != null) {
             kitEditor.closeAll();
@@ -2008,6 +2015,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (bots != null) {
             bots.goal(bot, goal);
         }
+    }
+
+    @Override
+    public gg.rago.lobby.api.PlayerClone spawnClone(Player owner, Location at, ItemStack held,
+            java.util.Collection<? extends Player> viewers, java.util.function.Consumer<Player> onHit) {
+        return clones == null ? null : clones.spawn(owner, at, held, viewers, onHit);
     }
 
     @Override

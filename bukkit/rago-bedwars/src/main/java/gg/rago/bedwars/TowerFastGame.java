@@ -148,6 +148,8 @@ final class TowerFastGame extends BedFightGame {
             }
         }
         inventory.setContents(arranged(kit, layouts.get(gamer.id)));
+        // the new items of the mode (objets-speciaux.<item>.jeux), one of each at each life
+        giveItems(player, gamer, true);
         player.updateInventory();
     }
 

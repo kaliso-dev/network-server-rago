@@ -191,6 +191,8 @@ final class FireballRoyaleGame extends BedwarsGame {
         if (royale.woolStart > 0) {
             give(player, gamer, wool(gamer, royale.woolStart), Category.BLOCKS);
         }
+        // the Bed Lock of each life, while the bed stands (the Wind Charges, the Recalls: in the chests)
+        giveItems(player, gamer, false);
         player.updateInventory();
     }
 
@@ -262,7 +264,7 @@ final class FireballRoyaleGame extends BedwarsGame {
     private void fill(Inventory chest, int tier) {
         chest.clear();
         ThreadLocalRandom random = ThreadLocalRandom.current();
-        List<String> table = new ArrayList<>(Arrays.asList(LOOT[tier - 1]));
+        List<String> table = GameItem.loot(LOOT[tier - 1], tier, offeredItems());
         Collections.shuffle(table, random);
         List<Integer> slots = new ArrayList<>();
         for (int slot = 0; slot < chest.getSize(); slot++) {
@@ -282,6 +284,11 @@ final class FireballRoyaleGame extends BedwarsGame {
     private ItemStack lootItem(String entry) {
         String id = lootId(entry);
         int amount = lootAmount(entry);
+        GameItem special = GameItem.byId(id);
+        if (special != null) {
+            // one of the new items of this mode (objets-speciaux.<item>.jeux)
+            return special.create(amount);
+        }
         int armour = armourOfLoot(id);
         if (armour > 0) {
             return armourItem(armour);

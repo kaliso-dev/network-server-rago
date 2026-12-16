@@ -160,6 +160,11 @@ public final class RagoBedwars extends JavaPlugin {
         PluginCommand bw = getCommand("bw");
         bw.setExecutor(commands);
         bw.setTabCompleter(commands);
+        // the new items given to oneself in a game, to try them (the staff)
+        ItemsCommand items = new ItemsCommand(this);
+        PluginCommand itemsCommand = getCommand("items");
+        itemsCommand.setExecutor(items);
+        itemsCommand.setTabCompleter(items);
         // the FFA: where one spawns (FFA Ranked Bedwars: Top bridge, Low, Mid, Diamond, Base or Random)
         getCommand("ffaspawn").setExecutor((sender, command, label, args) -> {
             if (!(sender instanceof org.bukkit.entity.Player)) {

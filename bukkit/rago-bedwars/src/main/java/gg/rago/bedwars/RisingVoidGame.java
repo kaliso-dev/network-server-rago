@@ -1,6 +1,7 @@
 package gg.rago.bedwars;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -466,7 +467,8 @@ final class RisingVoidGame extends BedwarsGame {
                 break;
             }
         }
-        String[] items = twoItems(random.nextInt(LOOT.length), random.nextInt(LOOT.length - 1));
+        String[] loot = loot(offeredItems());
+        String[] items = twoItems(loot, random.nextInt(loot.length), random.nextInt(loot.length - 1));
         Gamer anyone = gamers.values().iterator().next();
         for (Team team : in) {
             int[] at = RisingVoidMap.turned(x, z, RisingVoidMap.quarters(team.color));
@@ -481,18 +483,38 @@ final class RisingVoidGame extends BedwarsGame {
         if (WIND_BOOST.equals(id)) {
             return "Wind Boost";
         }
+        GameItem special = GameItem.byId(id);
+        if (special != null) {
+            return special.label;
+        }
         ShopItem item = catalog.byId(id);
         return item == null ? id : item.name();
     }
 
     /** Two different items of {@link #LOOT}: the first at this index, the second at this one among the others. */
     static String[] twoItems(int first, int second) {
-        int a = Math.floorMod(first, LOOT.length);
-        int b = Math.floorMod(second, LOOT.length - 1);
+        return twoItems(LOOT, first, second);
+    }
+
+    /** The same among the items of this loot. */
+    static String[] twoItems(String[] loot, int first, int second) {
+        int a = Math.floorMod(first, loot.length);
+        int b = Math.floorMod(second, loot.length - 1);
         if (b >= a) {
             b++;
         }
-        return new String[] {LOOT[a], LOOT[b]};
+        return new String[] {loot[a], loot[b]};
+    }
+
+    /** The items of the supply chests: {@link #LOOT} and the new items of the mode (objets-speciaux), but a kit's. */
+    static String[] loot(List<GameItem> offered) {
+        List<String> loot = new ArrayList<>(Arrays.asList(LOOT));
+        for (GameItem item : offered) {
+            if (!item.kitOnly() && !loot.contains(item.id)) {
+                loot.add(item.id);
+            }
+        }
+        return loot.toArray(new String[0]);
     }
 
     private void supplyChest(World world, int x, int y, int z, String[] items, Gamer anyone) {
@@ -513,8 +535,11 @@ final class RisingVoidGame extends BedwarsGame {
         int slot = 3;
         for (String id : items) {
             ShopItem item = catalog.byId(id);
+            GameItem special = GameItem.byId(id);
             if (WIND_BOOST.equals(id)) {
                 supply.setItem(slot, WindBoost.item(1));
+            } else if (special != null) {
+                supply.setItem(slot, special.create(special.lootAmount));
             } else if (item != null) {
                 supply.setItem(slot, stack(item, anyone));
             }

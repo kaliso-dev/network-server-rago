@@ -204,6 +204,8 @@ class BedwarsGame {
     final Utilities utilities = new Utilities(this);
     /** The Wind Boosts thrown in this game: the wait between two, the falls that do not hurt. */
     final WindBoost windBoost = new WindBoost();
+    /** The new items ({@link GameItem}) used in this game: what they leave behind goes with the game. */
+    final GameItems items = new GameItems(this);
     /** The chests of the map as the players fill them in this game: the map's own stay empty. */
     private final Map<Block, Inventory> chests = new HashMap<>();
     /** The invisible players, whose armour the others do not see. */
@@ -1077,6 +1079,54 @@ class BedwarsGame {
     void shopOpened(Player player) {
     }
 
+    // --- The new items ----------------------------------------------------------------------------
+
+    /** The new items this mode offers (objets-speciaux.<item>.jeux): none in most. */
+    List<GameItem> offeredItems() {
+        return offered(plugin, modeId);
+    }
+
+    /** The new items a mode offers, before its game is made (a shop built in its constructor). */
+    static List<GameItem> offered(RagoBedwars plugin, String modeId) {
+        BedwarsSettings settings = plugin.settings();
+        return settings.specialItems().offered(settings.kind(modeId));
+    }
+
+    /**
+     * One of each new item this mode offers to the player (all of them, or only those of no chest
+     * nor shop: the Bed Lock), in the utility slots; the Bed Lock only while their bed stands.
+     */
+    void giveItems(Player player, Gamer gamer, boolean all) {
+        for (GameItem item : offeredItems()) {
+            if (!all && !item.kitOnly()) {
+                continue;
+            }
+            if (item == GameItem.BED_LOCK && objective(gamer.team) == null) {
+                continue;
+            }
+            give(player, gamer, item.create(1), Category.UTILITY);
+        }
+    }
+
+    /** True if the players of this mode are invisible: no Smoke Bomb, no Sonar there. */
+    boolean hidesPlayers() {
+        return false;
+    }
+
+    /** What a team defends, as the messages call it: its bed; another block in some modes. */
+    String objectiveName() {
+        return "bed";
+    }
+
+    /** The block a team defends (a half of its bed), or null once it is gone: the Bed Lock's. */
+    Block objective(Team team) {
+        if (!team.bed || team.bedPoint() == null) {
+            return null;
+        }
+        Block block = team.bedPoint().blockIn(instance.world());
+        return Instance.bedOf(block).isEmpty() ? null : block;
+    }
+
     /** True if the players of different teams can hurt each other. */
     boolean pvp() {
         return true;
@@ -1711,6 +1761,7 @@ class BedwarsGame {
             // a death nobody gets the kill of (the void, a fall): a death all the same
             plugin.lobby().recordKill(modeId, null, gamer.id);
         }
+        items.died(gamer.id);
         beforeDeath(victim, gamer);
         // Tools lose a tier at each death; armour and shears stay.
         if (gamer.pickaxe > 0) {
@@ -1952,6 +2003,7 @@ class BedwarsGame {
         plugin.watchers().playerLeft(this, player);
         gamer.away = true;
         gamer.awaySince = System.currentTimeMillis();
+        items.left(gamer.id);
         gamer.respawning = false;
         cancel(gamer.respawn);
         gamer.respawn = null;
@@ -2082,6 +2134,7 @@ class BedwarsGame {
         }
         plugin.watchers().playerLeft(this, player);
         host.release(gamer.id);
+        items.left(gamer.id);
         if (phase != Phase.ENDED) {
             boolean wasPlaying = !gamer.eliminated;
             if (wasPlaying) {
@@ -2352,11 +2405,13 @@ class BedwarsGame {
             cancel(gamer.respawn);
             gamer.respawn = null;
         }
+        items.clear();
     }
 
     void cleanUp() {
         utilities.clear();
         windBoost.clear();
+        items.clear();
         chests.clear();
         for (Generator generator : generators) {
             generator.remove();
@@ -2569,6 +2624,11 @@ class BedwarsGame {
 
     /** The item the shop gives: in the team's colour, enchanted, unbreakable, with its potion effect. */
     ItemStack stack(ShopItem item, Gamer gamer) {
+        GameItem special = GameItem.byId(item.id());
+        if (special != null) {
+            // a new item bought: made as everywhere else (its name, its lore, the Grapple Rod's pulls)
+            return special.create(item.amount());
+        }
         short data = item.kind() == ShopItem.Kind.TEAM_BLOCK ? gamer.team.color.woolData() : item.data();
         ItemStack stack = new ItemStack(item.material(), item.amount(), data);
         ItemMeta meta = stack.getItemMeta();
