@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race, rail-rush, breach]
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -210,7 +210,8 @@ categories:
     # the 2v2 of the modes out of the menus (Abel, 8/12) left
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
-      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2]
+      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
+      pick-ban-bed-fight-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -444,6 +445,16 @@ groupes:
       - "defenders defuse it. Buy each"
       - "round, swap at half time."
       - "First to 5. 2v2, 3v3 or 4v4."
+  # Pick & Ban Bed Fight (the vault's list of modes, item 7): a book and quill, for the draft before the fight
+  pick-ban:
+    nom: "&aPick & Ban Bed Fight"
+    icone: BOOK_AND_QUILL
+    description:
+      - "Ban, then pick your items in"
+      - "turn: pearl, fireball, TNT and"
+      - "the new ones. Each item is one"
+      - "side's: counter theirs. Then"
+      - "Bed Fight. 1v1 or 2v2."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2562,6 +2573,37 @@ modes:
     description:
       - "Breach, four against four:"
       - "fake a site, hit the other."
+  # Pick & Ban Bed Fight (the vault's list of modes, item 7): Bed Fight on Rago Arsenal or Rago Reef, maps of its
+  # own the plugin makes, after a draft: the sides ban, then pick in a snake, among the new items, the pearl, the
+  # fireball and TNT; an item banned or picked is out for both sides; the picks come on top of the kit of Bed
+  # Fight as each player arranged it (kit-de:) at each life (pick-ban: in the config.yml of rago-bedwars). Last
+  # in the Duels, as each new mode
+  pick-ban-bed-fight-1v1:
+    nom: "&aPick & Ban Bed Fight 1v1"
+    categorie: duels
+    groupe: pick-ban
+    kit-de: bed-fight-1v1
+    icone: BOOK_AND_QUILL
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Ban 2, pick 3 in turn, then"
+      - "Bed Fight with your picks:"
+      - "counter what they took."
+  pick-ban-bed-fight-2v2:
+    nom: "&aPick & Ban Bed Fight 2v2"
+    categorie: duels
+    groupe: pick-ban
+    kit-de: bed-fight-1v1
+    icone: BOOK_AND_QUILL
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "The draft two by two: take"
+      - "turns, suggest to your mate,"
+      - "then Bed Fight together."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

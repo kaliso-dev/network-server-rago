@@ -2,6 +2,7 @@ package gg.rago.bedwars;
 
 import gg.rago.game.LoneRotation;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.List;
@@ -88,11 +89,22 @@ class BedFightGame extends BedwarsGame {
                 catalog);
     }
 
+    /**
+     * A Bed Fight whose sides play as they come, never a 1v2: one side of two (a party an admin
+     * started alone with /forcestart in Pick &amp; Ban) is one team, not split.
+     */
+    BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
+            List<List<Player>> sides, boolean asTheyCome) {
+        this(plugin, host, instance, modeId, modeName, sides, asTheyCome ? new LoneTurns.Draw<>(sides, Collections.<Player>emptyList())
+                : LoneTurns.draw(sides, (one, other) -> plugin.lobby().sameParty(one.getUniqueId(), other.getUniqueId()),
+                        ThreadLocalRandom.current()), plugin.catalog());
+    }
+
     private BedFightGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides, LoneTurns.Draw<Player> draw, ShopCatalog catalog) {
         super(plugin, host, instance, modeId, modeName, draw.sides, catalog);
-        // a 1v2 comes as one side, split: the player alone is the first team
-        strong = sides.size() == 1 && sides.get(0).size() >= 2 ? teams.get(0) : null;
+        // a 1v2 comes as one side, split: the player alone is the first team (who plays alone in turn: not empty)
+        strong = sides.size() == 1 && sides.get(0).size() >= 2 && !draw.turns.isEmpty() ? teams.get(0) : null;
         LoneRotation.Settings settings = plugin.settings().rotation().bedFight();
         if (strong != null && draw.turns.size() > 1 && settings.rounds > 1 && teams.size() == 2) {
             List<UUID> order = new ArrayList<>();

@@ -152,7 +152,7 @@ class BedwarsSettingsTest {
                 "rush-to-mid-2v2",
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
-                "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
+                "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",

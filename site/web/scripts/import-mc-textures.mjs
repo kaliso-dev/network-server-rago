@@ -41,6 +41,8 @@ const ITEMS = {
   BLAZE_POWDER: { item: 'items/blaze_powder.png' },
   BLAZE_ROD: { item: 'items/blaze_rod.png' },
   BOOK: { item: 'items/book_normal.png' },
+  // a book and quill (icone of Pick & Ban Bed Fight: the draft before the fight)
+  BOOK_AND_QUILL: { item: 'items/book_writable.png' },
   BOW: { item: 'items/bow_standby.png' },
   BRICK: { block: { top: 'blocks/brick.png', side: 'blocks/brick.png' } },
   COMPASS: { item: 'items/compass.png', frame: 2 },

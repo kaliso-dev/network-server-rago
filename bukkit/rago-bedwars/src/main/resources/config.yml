@@ -75,6 +75,10 @@ modes:
   fireball-royale-2v2: [RagoBlaze]
   fireball-royale-1v1v1v1: [RagoBlaze]
   fireball-royale-8: [RagoBlaze]
+  # Pick & Ban Bed Fight (the vault's list of modes, item 7; Abel, 15/12: « créé de nouvelle map optimizé »):
+  # RagoArsenal and RagoReef, its own maps, made by the plugin the first time they are played (as TowerFast)
+  pick-ban-bed-fight-1v1: [RagoArsenal, RagoReef]
+  pick-ban-bed-fight-2v2: [RagoArsenal, RagoReef]
   # Battle Royale (Abel, 12/12: « non pas sur une map bedwars, a toi de créé une map »; 13/12: « la map
   # beaucoup plus grande, avec des régions »): RagoAtlas, the map the plugin makes the first time it is
   # played (as TowerFast)
@@ -295,6 +299,14 @@ modes:
 #              (sneak at the bed); the defenders defuse it (sneak at the bed) or kill them all
 #              first; a shop before each round paid with a bank; the sides swap at half time; the
 #              first to 5 rounds wins, overtime at 4-4 (breach: below)
+#   pick-ban  Pick & Ban Bed Fight (the vault's list of modes, item 7): Bed Fight, one or two a
+#              side, on RagoArsenal or RagoReef (maps the plugin makes), after a draft of about a
+#              minute, the players frozen at their spawn: the sides ban, one each in turn, then
+#              pick in a snake (A, B, B, A, A, B) among the new items, the pearl, the fireball and
+#              TNT, in a menu, a few seconds a turn (an item drawn when they run out); an item
+#              banned or picked is out for both sides, so each side's items are its own and the
+#              other sees them before the fight; the picks come on top of the kit of Bed Fight at
+#              each life; the numbers of each item (/pickban) for the balance (pick-ban: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -478,6 +490,8 @@ jeux:
   ranked-bed-fight-1v1: bed-fight
   ranked-top-bridge-1v1: top-bridge
   ffa-archway-partie: ffa
+  pick-ban-bed-fight-1v1: pick-ban
+  pick-ban-bed-fight-2v2: pick-ban
 
 # Attack and Defense: the kits each player chooses from before each round, in a menu that opens by
 # itself (/kit opens it again); the countdown is 10 seconds, 3 once everyone has chosen. The
@@ -773,6 +787,37 @@ breach:
   plafond: [128, 16, 0]
   prolongation: [48, 6, 0]
   boutique: [wool, end_stone, ladder, plank, stone_sword, iron_sword, chainmail, iron_boots, golden_apple, fireball, tnt]
+
+# Pick & Ban Bed Fight (the vault's list of modes, item 7): before the fight, a draft. objets: the items
+# of the draft, by their id (ender_pearl, wind_charge, launch_pad, grapple_rod, fireball, tnt, bed_lock,
+# decoy, smoke_bomb, recall, sonar), each once, 2 x (bans + choix) at least; bans: the bans of each side
+# (0 to 3), one each in turn, the side drawn first bans first; choix: the picks of each side (1 to 4), in
+# a snake (A, B, B, A, A, B), A first, B the last pick; secondes-tour: the seconds of a turn (3 to 30),
+# then the teammate's suggestion, else an item drawn; secondes-absent: the seconds of the turns of a side
+# that let tours-manques turns run out in a row (1 to secondes-tour; tours-manques 1 to 10), until it
+# chooses again. quantites: how many of each item a life gives (1 to 16; the Bed Lock 1, the Grapple Rod 1
+# or 2, each with its pulls); an item not there gives its default (these). The first draft and every
+# value are choices of Claude, to set in game with Abel. The numbers of each item (/pickban, the staff)
+# are kept in plugins/RagoBedwars/pick-ban.yml.
+pick-ban:
+  objets: [ender_pearl, wind_charge, launch_pad, grapple_rod, fireball, tnt, bed_lock, decoy, smoke_bomb, recall, sonar]
+  bans: 2
+  choix: 3
+  secondes-tour: 7
+  secondes-absent: 3
+  tours-manques: 2
+  quantites:
+    ender_pearl: 1
+    wind_charge: 2
+    launch_pad: 1
+    grapple_rod: 1
+    fireball: 2
+    tnt: 1
+    bed_lock: 1
+    decoy: 1
+    smoke_bomb: 1
+    recall: 1
+    sonar: 1
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

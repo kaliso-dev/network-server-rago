@@ -23,6 +23,10 @@ commands:
     aliases: [gameitems]
     usage: /items [item|all] [amount]
     permission: rago.bedwars.admin
+  pickban:
+    description: Pick & Ban Bed Fight, the numbers of each item in the drafts (pick, ban and win rates), for the balance.
+    usage: /pickban [mode]
+    permission: rago.bedwars.admin
 permissions:
   rago.bedwars.admin:
     description: Sets up the Bed Wars maps with /bw.
