@@ -729,7 +729,14 @@ final class BedwarsSettings {
          * pays its team, the Crown and the side zones more, double in the final minute; fireballs, TNT
          * and shears erase the other team's wool. The most points wins ({@link SkyClaimGame}, sky-claim:).
          */
-        SKY_CLAIM("sky-claim");
+        SKY_CLAIM("sky-claim"),
+        /**
+         * Living Bed (Abel's list of 14/12, its third mode): Bed Wars without a bed, on its own map,
+         * the Rago Haven ({@link LivingBedMap}); each team votes for its Captain, and respawns next to
+         * them while they live (not while an enemy just hit them): the Captain dead, the team's bed is
+         * broken ({@link LivingBedGame}, living-bed:).
+         */
+        LIVING_BED("living-bed");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -828,6 +835,8 @@ final class BedwarsSettings {
     private BreachRules breach = BreachRules.DEFAULT;
     /** sky-claim: see {@link SkyClaimRules}. */
     private SkyClaimRules skyClaim = SkyClaimRules.DEFAULT;
+    /** living-bed: see {@link LivingBedRules}. */
+    private LivingBedRules livingBed = LivingBedRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** pick-ban: see {@link PickBanRules}. */
@@ -998,6 +1007,7 @@ final class BedwarsSettings {
         settings.railRush = railRush(config);
         settings.breach = breach(config);
         settings.skyClaim = skyClaim(config);
+        settings.livingBed = livingBed(config);
         settings.scenarios = scenarios(config);
         settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
@@ -1876,6 +1886,64 @@ final class BedwarsSettings {
                 bounded(config, at + ".laine-par-kill", base.woolPerKill, 0, 64),
                 bounded(config, at + ".boules-de-feu-par-kill", base.fireballsPerKill, 0, 4),
                 bounded(config, at + ".retard-pourcent", base.underdogPercent, 0, 100));
+    }
+
+    /**
+     * living-bed: the settings of Living Bed, in seconds and blocks. Choices of Claude, to set in game
+     * with Abel.
+     */
+    static final class LivingBedRules {
+        static final LivingBedRules DEFAULT = new LivingBedRules(15, 3, 4, 4, new int[] {300, 600, 900, 1200, 1500, 2100});
+
+        /** The countdown before the game: the time to vote for the Captain (vote-secondes). */
+        final int voteSeconds;
+        /**
+         * A Captain an enemy hit less than this many seconds ago is in a fight: nobody respawns at
+         * their side then (combat-secondes; 0: never in a fight).
+         */
+        final int combatSeconds;
+        /**
+         * How long a dead player waits at most, once their respawn time is over, for their Captain to
+         * be out of the fight, before they respawn at their base (attente-max-secondes; 0: at once).
+         */
+        final int maxWaitSeconds;
+        /** How far from the Captain one respawns at most, in blocks (distance-max). */
+        final int maxDistance;
+        /**
+         * The six timed events, in seconds of game (evenements:, in minutes, as those of a game): the
+         * tiers of the generators, the fall of every Captain (fin-des-lits), the end in a draw.
+         */
+        private final int[] events;
+
+        LivingBedRules(int voteSeconds, int combatSeconds, int maxWaitSeconds, int maxDistance, int[] events) {
+            this.voteSeconds = voteSeconds;
+            this.combatSeconds = combatSeconds;
+            this.maxWaitSeconds = maxWaitSeconds;
+            this.maxDistance = maxDistance;
+            this.events = events.clone();
+        }
+
+        /** The six timed events, in seconds of game. */
+        int[] events() {
+            return events.clone();
+        }
+    }
+
+    /** living-bed: see {@link LivingBedRules} ({@link LivingBedRules#DEFAULT} for each one missing). */
+    static LivingBedRules livingBed(ConfigurationSection config) {
+        LivingBedRules base = LivingBedRules.DEFAULT;
+        String at = "living-bed";
+        int[] times = base.events();
+        double[] minutes = new double[times.length];
+        for (int i = 0; i < times.length; i++) {
+            minutes[i] = times[i] / 60.0;
+        }
+        return new LivingBedRules(
+                bounded(config, at + ".vote-secondes", base.voteSeconds, 5, 60),
+                bounded(config, at + ".combat-secondes", base.combatSeconds, 0, 10),
+                bounded(config, at + ".attente-max-secondes", base.maxWaitSeconds, 0, 15),
+                bounded(config, at + ".distance-max", base.maxDistance, 3, 8),
+                events(config, at + ".evenements.", minutes));
     }
 
     /**
@@ -2808,6 +2876,11 @@ final class BedwarsSettings {
     /** The settings of Sky Claim. */
     SkyClaimRules skyClaim() {
         return skyClaim;
+    }
+
+    /** The settings of Living Bed. */
+    LivingBedRules livingBed() {
+        return livingBed;
     }
 
     /** The settings of RBW Scenarios. */

@@ -150,6 +150,7 @@ public final class RagoBedwars extends JavaPlugin {
         if (settings.playsMap(SkyClaimMap.WORLD)) {
             getServer().getScheduler().runTaskAsynchronously(this, SkyClaimMap::survey);
         }
+        ctfMap(LivingBedMap.WORLD, LivingBedMap::plan, LivingBedMap::layout);
         // the map of Emerald Rush+, the same way
         ctfMap(EmeraldRushMap.WORLD, EmeraldRushMap::plan, EmeraldRushMap::layout);
         // the map of Fireball Royale, the same way

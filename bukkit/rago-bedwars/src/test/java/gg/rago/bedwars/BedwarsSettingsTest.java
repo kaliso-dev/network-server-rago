@@ -154,6 +154,7 @@ class BedwarsSettingsTest {
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
+                "living-bed-3v3", "living-bed-4v4",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -503,6 +504,17 @@ class BedwarsSettingsTest {
                         "sky-claim: of the config.yml is the default: " + field.getName());
             }
         }
+        // Living Bed (the third of Abel's list of new modes): a game of Bed Wars with no bed on its own map
+        for (String living : Arrays.asList("living-bed-3v3", "living-bed-4v4")) {
+            assertEquals(BedwarsSettings.Kind.LIVING_BED, settings.kind(living), living);
+            assertEquals(Arrays.asList(LivingBedMap.WORLD), settings.mapsOf(living), "the Rago Haven");
+        }
+        BedwarsSettings.LivingBedRules living = settings.livingBed();
+        assertEquals(15, living.voteSeconds, "the countdown is the vote");
+        assertEquals(3, living.combatSeconds, "the first design: no respawn at a Captain hit in the last 3 s");
+        assertEquals(4, living.maxWaitSeconds);
+        assertEquals(4, living.maxDistance);
+        assertArrayEquals(new int[] {300, 600, 900, 1200, 1500, 2100}, living.events(), "every Captain falls at 25:00");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -799,6 +811,34 @@ class BedwarsSettingsTest {
                     wrong);
             assertTrue(error.getMessage().startsWith("sky-claim."), error.getMessage());
         }
+    }
+
+    @Test
+    void theRulesOfLivingBedStayInTheirBounds() throws Exception {
+        BedwarsSettings.LivingBedRules defaults = BedwarsSettings.livingBed(new YamlConfiguration());
+        assertEquals(BedwarsSettings.LivingBedRules.DEFAULT.voteSeconds, defaults.voteSeconds,
+                "the defaults when living-bed: is missing");
+        assertArrayEquals(BedwarsSettings.LivingBedRules.DEFAULT.events(), defaults.events());
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("living-bed:\n  combat-secondes: 0\n  attente-max-secondes: 0\n  distance-max: 8\n"
+                + "  evenements:\n    fin-des-lits: 30\n    fin-de-partie: 40\n");
+        BedwarsSettings.LivingBedRules open = BedwarsSettings.livingBed(set);
+        assertEquals(0, open.combatSeconds, "never in a fight");
+        assertEquals(0, open.maxWaitSeconds, "at the base at once");
+        assertEquals(8, open.maxDistance);
+        assertEquals(1800, open.events()[4]);
+        assertEquals(2400, open.events()[5]);
+        for (String wrong : new String[] {"vote-secondes: 4", "vote-secondes: 61", "combat-secondes: 11", "attente-max-secondes: -1",
+                "attente-max-secondes: 16", "distance-max: 2", "distance-max: 9"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("living-bed:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.livingBed(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("living-bed."), error.getMessage());
+        }
+        YamlConfiguration backwards = new YamlConfiguration();
+        backwards.loadFromString("living-bed:\n  evenements:\n    fin-des-lits: 40\n");
+        assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.livingBed(backwards), "the beds go after the end");
     }
 
     @Test

@@ -107,6 +107,10 @@ modes:
   # the plugin the first time it is played
   sky-claim-2v2: [RagoClaim]
   sky-claim-4v4: [RagoClaim]
+  # Living Bed (the third of Abel's list of new modes): RagoHaven, two havens with their keep, the Heart in
+  # the middle, lanterns, watchposts and groves between them, made by the plugin the first time it is played
+  living-bed-3v3: [RagoHaven]
+  living-bed-4v4: [RagoHaven]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
@@ -319,6 +323,13 @@ modes:
 #              final minute; fireballs, TNT and shears erase the other team's wool; no bed, a
 #              death is never the last; the most points at the end wins, or a lead big enough
 #              at once (sky-claim: below)
+#   living-bed  Living Bed (the third of Abel's list of new modes: no bed, the team respawns next to
+#              its Captain): on RagoHaven, a map the plugin makes, a game of Bed Wars (generators,
+#              shop, upgrades) with no bed; each team votes for its Captain during the countdown;
+#              a dead player respawns next to the Captain unless an enemy hit the Captain a moment
+#              ago (then they wait a little, then respawn at their base); the Captain slain, the
+#              team is on its last lives; a Captain who leaves passes the crown on (living-bed:
+#              below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -474,6 +485,8 @@ jeux:
   breach-4v4: breach
   sky-claim-2v2: sky-claim
   sky-claim-4v4: sky-claim
+  living-bed-3v3: living-bed
+  living-bed-4v4: living-bed
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -865,6 +878,27 @@ sky-claim:
   laine-par-kill: 16
   boules-de-feu-par-kill: 1
   retard-pourcent: 15
+
+# Living Bed (the third of Abel's list of new modes: no bed, the team respawns next to its Captain
+# while the Captain lives). vote-secondes (5 to 60): the countdown, the time each team votes for its Captain
+# (it drops to 3 s once everyone voted). A Captain an enemy hit less than combat-secondes ago (0 to 10; 0:
+# never) is in a fight: nobody respawns at their side then; a dead player waits for it at most
+# attente-max-secondes after their respawn time (0 to 15; 0: at once), then respawns at their base. One
+# respawns at most distance-max blocks from the Captain (3 to 8), on solid ground. evenements: as those of a
+# game, in minutes; at fin-des-lits every Captain falls (nobody respawns any more), at fin-de-partie the game
+# ends in a draw. 3 s in a fight: Abel's; the other values are choices of Claude, to set in game with Abel.
+living-bed:
+  vote-secondes: 15
+  combat-secondes: 3
+  attente-max-secondes: 4
+  distance-max: 4
+  evenements:
+    diamant-2: 5
+    emeraude-2: 10
+    diamant-3: 15
+    emeraude-3: 20
+    fin-des-lits: 25
+    fin-de-partie: 35
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

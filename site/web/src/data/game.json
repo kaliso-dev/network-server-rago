@@ -87,7 +87,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 54,
+      "modes": 56,
       "also": []
     },
     {
@@ -445,6 +445,15 @@
       "modes": [
         "sky-claim-2v2",
         "sky-claim-4v4"
+      ]
+    },
+    {
+      "id": "living-bed",
+      "name": "Living Bed",
+      "description": "Bed Wars with no bed: your team respawns next to its Captain. Slay theirs, protect yours. 3v3 or 4v4.",
+      "modes": [
+        "living-bed-3v3",
+        "living-bed-4v4"
       ]
     },
     {
@@ -1492,6 +1501,40 @@
       "event": false,
       "sizeOf": null,
       "description": "Sky Claim, four against four: claim the sky, erase theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "living-bed-3v3",
+      "name": "Living Bed 3v3",
+      "colour": "#55FF55",
+      "icon": "GOLD_HELMET",
+      "category": "duels",
+      "group": "living-bed",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Living Bed, three against three: vote for your Captain, respawn at their side.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "living-bed-4v4",
+      "name": "Living Bed 4v4",
+      "colour": "#55FF55",
+      "icon": "GOLD_HELMET",
+      "category": "duels",
+      "group": "living-bed",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Living Bed, four against four: escort your Captain, hunt theirs with the Tracker.",
       "plugins": [
         "bedwars"
       ]
