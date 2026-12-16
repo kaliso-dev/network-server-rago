@@ -163,7 +163,8 @@ final class BedwarsHost implements MatchHost, Listener {
             BedwarsSettings.Kind.BEDWARS_2012, BedwarsSettings.Kind.BEDWARS_2012_CLASSIC, BedwarsSettings.Kind.FAST_BEDWARS,
             BedwarsSettings.Kind.TOWER_FAST, BedwarsSettings.Kind.FIREBALL_ROYALE, BedwarsSettings.Kind.BATTLE_ROYALE,
             BedwarsSettings.Kind.BED_HUNT, BedwarsSettings.Kind.BRIDGE_RACE, BedwarsSettings.Kind.RAIL_RUSH,
-            BedwarsSettings.Kind.BREACH, BedwarsSettings.Kind.PICK_BAN));
+            BedwarsSettings.Kind.BREACH, BedwarsSettings.Kind.PICK_BAN,
+            BedwarsSettings.Kind.SKY_CLAIM));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -465,6 +466,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new BreachGame(plugin, this, instance, mode.id(), name, sides);
             case PICK_BAN:
                 return new PickBanGame(plugin, this, instance, mode.id(), name, sides);
+            case SKY_CLAIM:
+                return new SkyClaimGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }
@@ -1736,6 +1739,18 @@ final class BedwarsHost implements MatchHost, Listener {
                 game.instance().unmark(block);
             }
         }
+        if (game != null && !event.blockList().isEmpty()) {
+            game.blasted(blastAuthor(event.getEntity()), event.blockList());
+        }
+    }
+
+    /** Who threw this fireball or lit this TNT, or null. */
+    private UUID blastAuthor(Entity entity) {
+        if (entity instanceof Projectile) {
+            Object shooter = ((Projectile) entity).getShooter();
+            return shooter instanceof Player ? ((Player) shooter).getUniqueId() : null;
+        }
+        return tntOwners.get(entity);
     }
 
     // --- Items ----------------------------------------------------------------------------------

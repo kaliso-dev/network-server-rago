@@ -83,8 +83,8 @@ final class MapStore {
 
     /**
      * True for a map made for its own modes (Capture the Flag, Rising Void, Tower Fast, with no bed,
-     * the Battle Royale, Bed Hunt, Bridge Race, Rail Rush, Emerald Rush+, Fireball Royale, Breach and Pick &amp; Ban
-     * Bed Fight): only the modes that name it play on it, never a game of Bed Wars.
+     * the Battle Royale, Bed Hunt, Bridge Race, Rail Rush, Emerald Rush+, Fireball Royale, Breach, Pick &amp; Ban
+     * Bed Fight and Sky Claim): only the modes that name it play on it, never a game of Bed Wars.
      */
     static boolean ownModesOnly(String world) {
         return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world)
@@ -93,7 +93,8 @@ final class MapStore {
                 || RailRushMap.WORLD.equalsIgnoreCase(world) || EmeraldRushMap.WORLD.equalsIgnoreCase(world)
                 || RagoBlazeMap.WORLD.equalsIgnoreCase(world)
                 || BreachMap.WORLD.equalsIgnoreCase(world)
-                || RagoArsenalMap.WORLD.equalsIgnoreCase(world) || RagoReefMap.WORLD.equalsIgnoreCase(world);
+                || RagoArsenalMap.WORLD.equalsIgnoreCase(world) || RagoReefMap.WORLD.equalsIgnoreCase(world)
+                || SkyClaimMap.WORLD.equalsIgnoreCase(world);
     }
 
     /**

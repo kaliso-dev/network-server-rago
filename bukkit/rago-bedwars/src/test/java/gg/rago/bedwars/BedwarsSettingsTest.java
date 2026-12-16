@@ -153,7 +153,7 @@ class BedwarsSettingsTest {
                 "rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1", "tower-fast-1v1", "tower-fast-2v2",
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
-                "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4",
+                "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -473,6 +473,36 @@ class BedwarsSettingsTest {
         for (String id : breach.shop) {
             assertTrue(ShopCatalog.standard().byId(id) != null, id + ": an id of the shop");
         }
+        // Sky Claim (Abel's list of new modes, item 2): its own map made by the plugin
+        for (String sky : Arrays.asList("sky-claim-2v2", "sky-claim-4v4")) {
+            assertEquals(BedwarsSettings.Kind.SKY_CLAIM, settings.kind(sky), sky);
+            assertEquals(Arrays.asList(SkyClaimMap.WORLD), settings.mapsOf(sky), "RagoClaim");
+            assertFalse(settings.allForges(sky) || settings.allShops(sky), "no economy");
+        }
+        BedwarsSettings.SkyClaimRules claim = settings.skyClaim();
+        assertEquals(240, claim.duration, "about 4 minutes (the vault's list, item 2)");
+        assertEquals(5, claim.pulseSeconds, "a choice of Claude, to set with Abel");
+        assertEquals(60, claim.finalSeconds, "points doubled in the last minute (the vault's list, item 2)");
+        assertEquals(2, claim.finalMultiplier);
+        assertEquals(3, claim.crownWeight);
+        assertEquals(2, claim.sideWeight);
+        assertEquals(600, claim.mercyPerPlayer);
+        assertEquals(64, claim.woolMax);
+        assertEquals(10, claim.woolSeconds);
+        assertEquals(16, claim.woolRefill);
+        assertEquals(3, claim.fireballsMax);
+        assertEquals(20, claim.fireballSeconds);
+        assertEquals(1, claim.tntMax);
+        assertEquals(45, claim.tntSeconds);
+        assertEquals(16, claim.woolPerKill);
+        assertEquals(1, claim.fireballsPerKill);
+        assertEquals(15, claim.underdogPercent);
+        for (java.lang.reflect.Field field : BedwarsSettings.SkyClaimRules.class.getDeclaredFields()) {
+            if (field.getType() == int.class && !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                assertEquals(field.get(BedwarsSettings.SkyClaimRules.DEFAULT), field.get(claim),
+                        "sky-claim: of the config.yml is the default: " + field.getName());
+            }
+        }
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -740,6 +770,34 @@ class BedwarsSettingsTest {
             IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.breach(bad),
                     wrong);
             assertTrue(error.getMessage().startsWith("breach."), error.getMessage());
+        }
+    }
+
+    @Test
+    void theRulesOfSkyClaimStayInTheirBounds() throws Exception {
+        BedwarsSettings.SkyClaimRules defaults = BedwarsSettings.skyClaim(new YamlConfiguration());
+        assertEquals(BedwarsSettings.SkyClaimRules.DEFAULT.duration, defaults.duration, "the defaults when sky-claim: is missing");
+        assertEquals(BedwarsSettings.SkyClaimRules.DEFAULT.pulseSeconds, defaults.pulseSeconds);
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("sky-claim:\n  duree-secondes: 300\n  minute-finale-secondes: 0\n  ecart-victoire-par-joueur: 0\n"
+                + "  retard-pourcent: 0\n  tnt-max: 0\n");
+        BedwarsSettings.SkyClaimRules calm = BedwarsSettings.skyClaim(set);
+        assertEquals(300, calm.duration, "5 minutes");
+        assertEquals(0, calm.finalSeconds, "no final minute");
+        assertEquals(0, calm.mercyPerPlayer, "no mercy rule");
+        assertEquals(0, calm.underdogPercent, "no help for the team behind");
+        assertEquals(0, calm.tntMax, "no TNT");
+        for (String wrong : new String[] {"duree-secondes: 59", "duree-secondes: 1801", "pulsation-secondes: 0",
+                "pulsation-secondes: 31", "minute-finale-secondes: 241", "multiplicateur-final: 0", "multiplicateur-final: 6",
+                "poids-couronne: 0", "poids-eyrie-hollow: 11", "ecart-victoire-par-joueur: -1", "laine-max: 0", "laine-max: 257",
+                "laine-recharge-secondes: 121", "laine-recharge: 65", "boules-de-feu-max: 17",
+                "boules-de-feu-recharge-secondes: 301", "tnt-max: 9", "tnt-recharge-secondes: 601", "laine-par-kill: 65",
+                "boules-de-feu-par-kill: 5", "retard-pourcent: 101"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("sky-claim:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.skyClaim(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("sky-claim."), error.getMessage());
         }
     }
 

@@ -1097,6 +1097,13 @@ class BedwarsGame {
     void broke(Player player, Block block) {
     }
 
+    /**
+     * An explosion (a fireball, a TNT) breaks these blocks placed by players: no longer marked as
+     * placed, still in the world. author: who threw or lit it, or null.
+     */
+    void blasted(UUID author, List<Block> blocks) {
+    }
+
     /** A player opened the item shop. */
     void shopOpened(Player player) {
     }

@@ -356,6 +356,14 @@ public interface LobbyService {
     }
 
     /**
+     * The line just above the player's hotbar (the action bar) while they play: the client shows it
+     * for about three seconds, so a game sends it again each second to keep it. Colour codes with §,
+     * "" to clear it. The lobby writes nothing there during a game. A lobby without one ignores it.
+     */
+    default void actionBar(Player player, String text) {
+    }
+
+    /**
      * The replays of the lobby: a game plugin records its games with them (/replay shows them to
      * the players afterwards). Null when the lobby keeps no replays (replays.actif: false).
      */

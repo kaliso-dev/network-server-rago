@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race, rail-rush, breach, pick-ban]
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -211,7 +211,7 @@ categories:
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
       tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
-      pick-ban-bed-fight-2v2]
+      pick-ban-bed-fight-2v2, sky-claim-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -455,6 +455,15 @@ groupes:
       - "the new ones. Each item is one"
       - "side's: counter theirs. Then"
       - "Bed Fight. 1v1 or 2v2."
+  # Sky Claim (Abel's list of new modes, item 2): light blue wool, for the sky the teams cover with theirs
+  sky-claim:
+    nom: "&aSky Claim"
+    icone: "WOOL:3"
+    description:
+      - "Cover the void with your wool:"
+      - "every square scores, the middle"
+      - "most. Blow up their bridges"
+      - "with fireballs. 2v2 or 4v4."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2604,6 +2613,36 @@ modes:
       - "The draft two by two: take"
       - "turns, suggest to your mate,"
       - "then Bed Fight together."
+  # Sky Claim (Abel's list of new modes, item 2: « chaque laine de sa couleur posée au-dessus du vide
+  # rapporte ... le pont, c'est le score »): on RagoClaim, a map of its own the plugin makes (sky-claim: in the
+  # config.yml of rago-bedwars): every 5 seconds each square of the void a team's wool covers pays it, the
+  # Crown, the Eyrie and the Hollow more, all of it double in the final minute; fireballs, TNT and shears
+  # erase the other team's wool; no bed; the most points at 4 minutes wins. Last in the Duels, as each new mode
+  sky-claim-2v2:
+    nom: "&aSky Claim 2v2"
+    categorie: duels
+    groupe: sky-claim
+    icone: "WOOL:3"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # with full leather armour in the colour of the team; wool, fireballs and TNT come back on their own clocks
+    kit: [WOOD_SWORD, SHEARS, "WOOL 64", "FIREBALL 2", TNT]
+    description:
+      - "Sky Claim, two against two:"
+      - "your bridges are your score."
+  sky-claim-4v4:
+    nom: "&aSky Claim 4v4"
+    categorie: duels
+    groupe: sky-claim
+    icone: "WOOL:3"
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: sky-claim-2v2
+    description:
+      - "Sky Claim, four against four:"
+      - "claim the sky, erase theirs."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

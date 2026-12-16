@@ -253,6 +253,11 @@
       "top": "/mc/blocks/wool_colored_red.png",
       "side": "/mc/blocks/wool_colored_red.png"
     },
+    "WOOL:3": {
+      "kind": "block",
+      "top": "/mc/blocks/wool_colored_light_blue.png",
+      "side": "/mc/blocks/wool_colored_light_blue.png"
+    },
     "WOOL:4": {
       "kind": "block",
       "top": "/mc/blocks/wool_colored_yellow.png",
