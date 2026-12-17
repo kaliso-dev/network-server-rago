@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [records, entraînements]
-maj: 2026-11-25
+maj: 2026-12-06
 code: bukkit/rago-practice (Records, RecordBook, RecordCatalog, RecordsMenu, DailyChallenge, Challenges), bukkit/rago-bedwars (FastShopRecords)
 ---
 # Records des entraînements
@@ -15,6 +15,12 @@ Retour à [[Entraînements]]. Détail : `bukkit/rago-practice/README.md` (« Les
 - Scoreboard d'un entraînement : top 3 du serveur, meilleur score du joueur et son rang, dernier score.
 - Dans la boussole, un entraînement montre le top 3 Lifetime de sa première variante ([[Boussole et menus]]).
 - **Défi du jour** (`/challenge`, `defi-du-jour:`) : un entraînement pour tout le serveur chaque jour, à tour de rôle (Block-In côté bois, island clutch, aim trainer, fast defense, ladder, extend…) ; le top 3 gagne de l'XP.
+- **Nouveaux records du 28/11** (`RecordCatalog`) : **Hypixel Bow Practice** (`bow-practice`, PR #56), un record par niveau (pont droit, en diagonale, en hauteur), le score est la série de victoires d'affilée (« wins in a row ») ; **Block in** a un 4e record, « RBW defense » (PR #57), comme ses trois autres niveaux ([[Entraînements]]). Installés le 28/11, aucun score encore fait en jeu.
+- **Block extend** (28/11 au soir, PR #62) : un seul tableau, « Double block ladder », le score est la série de saves d'affilée ; depuis la PR #63, **5 tableaux**, un par niveau (`very-easy`, `easy`, `medium`, `hard`, `impossible`), et celui de « Double block ladder » (`double`) n'est plus montré ; depuis la PR #64 (niveaux de knockback au lieu de hauteurs de save), 5 nouveaux tableaux (`level-1` à `level-5`, « Level 1: Very Easy » … « Level 5: Impossible »), ceux de la #63 restent dans les fichiers mais ne sont plus montrés ; les records des anciens niveaux (Gold, Diamond, Emerald) restent dans les fichiers mais ne sont plus montrés. **Bow training** et **Block aim** sortent de `/records` et du mur (modes retirés, records gardés).
+- **Block Pattern Practice** (`block-pattern-practice`, PR #58, installé le 28/11) : un record par technique (le temps), 10 techniques ; avec lui, 18 entraînements ont des records (`RecordCatalog`).
+- **Course Maker** (`course-maker`, PR #111, 6/12) : pas de record dans `records.yml` (les parcours vont et viennent) : chaque parcours garde le meilleur temps de chaque joueur dans `courses.yml`, le top 3 sur la sidebar et dans le menu des parcours ; hors de `/records` et du mur ([[Entraînements]]).
+- **RBW Scenarios** (`rbw-scenarios`, PR #112, 6/12) : pas dans `records.yml` : le meilleur temps de chaque joueur dans chaque situation (Stop the Rush, Beat the Respawn, Save Your Bed) est dans `rbw-scenarios.yml` de RagoBedwars (écrit hors du fil principal ; un fichier illisible ou avec des lignes écartées est d'abord copié tel quel, `rbw-scenarios.yml.kept-…`) ; le livre du mode montre son meilleur temps et le record du serveur de chaque situation ; les menus du lobby montrent le top 3 de Stop the Rush (comme la première liste de Fast Shop) ; avec un outil Owner, pas de record ([[Entraînements]]).
+- **Bed Rush** (`bridge-chrono-bed-rush`, PR #114, 6/12) : un record par map, le temps (18 tableaux, `bridge-chrono-bed-rush.<map>`, de `aquarium` à `treenan`), sur sa page de `/records` en trois rangées de six ; pas dans le défi du jour (choix de Claude) ; un tableau d'une autre map cliqué pendant l'entraînement lance cette map.
 - Block clutch : tableau des plus grands clutchs sur chaque île et distances de clutch de la semaine (classement de la semaine récompensé, [[Statistiques et classements]]). Aim trainer : `/aimtop`.
-- Les entraînements retirés des menus (KB displace, Pearl practice, Fireball practice, Combo bot, Find Your Sensitivity) gardent leurs records dans les données, hors de `/records` et du mur.
+- Les entraînements retirés des menus (KB displace, Pearl practice, Fireball practice, Combo bot, Find Your Sensitivity et, depuis le 6/12, Fireball Lab, PR #113) gardent leurs records dans les données (`RecordCatalog` garde ses 21 entrées), hors de `/records` et du mur.
 - Une partie avec un outil Owner actif ne compte pour aucun record ([[Outils Owner]]).

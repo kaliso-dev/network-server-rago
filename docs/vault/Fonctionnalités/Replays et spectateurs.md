@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [replays, spectateurs, spectate]
-maj: 2026-11-25
+maj: 2026-12-05
 code: bukkit/rago-lobby (ReplayService, ReplayRecorder, ReplayViewer, ReplayData, ReplayHook, Spectating), bukkit/rago-practice (Spectators), bukkit/rago-bedwars (Watchers, ReplayWorlds)
 ---
 # Replays et spectateurs
@@ -18,5 +18,5 @@ Retour à [[Lobby]]. Détail : `bukkit/rago-lobby/README.md` (« Les replays »,
 ## Regarder en direct : /spectate
 - `/spectate <joueur>` (`/spec`) depuis le lobby, **ouvert à tous** (`rago.perk.spectate` ne change plus rien) ; la partie d'un joueur sous `/nick` reste cachée sauf pour le staff et ses amis.
 - Les joueurs lisent « <nom> is now spectating your game. » en rouge gras avec un ding (22/11), pas pour le staff en vanish.
-- Spectateur invisible (mode spectateur), ne touche à rien ; clic gauche = vue à la première personne ; garde sa place dans les files. `/spawn` ou la fin de partie le ramène.
+- Spectateur invisible (mode spectateur), ne touche à rien ; clic gauche = vue à la première personne ; garde sa place dans les files. `/spawn` ou la fin de partie le ramène ; la ligne au-dessus de la barre d'objets le rappelle : « Spectating | /l to leave » (5/12, PR #101, [[Lobby]]).
 - Tout se regarde : duels, sumo, entraînements, events, Bed Wars. Jusqu'à 10 spectateurs en même temps testés en CI ([[Tests et bots]]).
