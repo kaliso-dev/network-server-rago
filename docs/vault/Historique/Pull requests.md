@@ -1,11 +1,11 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-12-15
+maj: 2026-12-21
 ---
 # Pull requests
 
-Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
+Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026, puis les suivantes jusqu'à la #146 (21/12 : 71 PR ouvertes). État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
 
 ## Ouvertes
 | PR | Titre | Branche | Note |
@@ -67,6 +67,13 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026. État a
 | #137 | Rising Void: a pearl and Wind Boosts; the Wind Boost, the lobby's leap as an item | `claude/wind-boost-rising-void` | pile du 1/12 au 15/12, base `claude/fireball-royale-map` ; ouverte le 14/12 |
 | #138 | Battle Royale v3: the Rago Atlas in nine regions, pearls and Wind Boosts, a map that breaks | `claude/battle-royale-v3` | pile du 1/12 au 15/12, base `claude/wind-boost-rising-void` ; ouverte le 14/12 |
 | #139 | Bridge Race: no more broken spans, the only way over the void is your wool | `claude/bridge-race-no-jumps` | pile du 1/12 au 15/12, base `claude/battle-royale-v3` ; ouverte le 15/12 |
+| #140 | New items: Wind Charge, Launch Pad, Grapple Rod, Decoy, Recall, Smoke Bomb, Bed Lock, Sonar | `claude/new-items` | pile du 1/12 au 16/12, base `claude/bridge-race-no-jumps` ; ouverte le 16/12 ([[Modes et objets du 16-12]]) |
+| #141 | Add Breach: a round-based plant and defuse mode on its own map, RagoKasbah | `claude/breach` | pile du 1/12 au 16/12, base `claude/new-items` ; ouverte le 16/12 |
+| #142 | Pick & Ban Bed Fight 1v1 and 2v2 on two new maps, Rago Arsenal and Rago Reef | `claude/pick-ban-bed-fight` | pile du 1/12 au 16/12, base `claude/breach` ; ouverte le 16/12 |
+| #143 | Add Sky Claim: cover the void with your wool, on its own map RagoClaim | `claude/sky-claim` | pile du 1/12 au 16/12, base `claude/pick-ban-bed-fight` ; ouverte le 16/12 |
+| #144 | Living Bed: Bed Wars with no bed, the team respawns at its Captain's side, on the new Rago Haven map | `claude/living-bed` | pile du 1/12 au 16/12, base `claude/sky-claim` ; ouverte le 16/12 |
+| #145 | Chained: Bed Fight 2v2 and 3v3 with each team tied by a chain, on Rago Moorings | `claude/chained` | pile du 1/12 au 16/12, base `claude/living-bed` ; ouverte le 16/12 ; tête de la pile au 21/12 |
+| #146 | Bed Fight maps in the style of Hypixel and Minemen: Rago Sakura, Mesa, Tundra (not wired yet) | `claude/maps-hypixel-style` | base `claude/chained` ; ouverte le 21/12 par le fil cloud « Maps et modes » ; trois maps générées branchées sur aucun mode ([[Refonte des maps et modes]]) |
 | #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
 | #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
 | #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |

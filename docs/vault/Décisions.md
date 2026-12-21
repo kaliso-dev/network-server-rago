@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [décisions]
-maj: 2026-12-15
+maj: 2026-12-21
 ---
 # Décisions
 
@@ -111,6 +111,8 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 14/12 | Les anciennes maps des cinq modes refaits (`RagoQuarry`, `RagoRailway`, `RisingVoid`, `RagoSkyway` et `TowerFast`) sont **déplacées** dans la sauvegarde de l'installation, pas supprimées : le plugin ne fait une map que si son dossier manque (choix de Claude) | [[Serveur de test]] |
 | 14/12 | L'ancien monde `RagoIsles` (Battle Royale v2) n'est plus joué par aucun mode : **archivé** dans `sauvegarde-avant-modes-v3-2026-12-14` (dossier `mondes\`), pas supprimé (choix de Claude) | [[Serveur de test]] |
 | 14/12 | Bridge Race : « Bridge Race ca va pas, tu as litteralement fait des jump, tu as cassé l'interet du mod de jeu qui est de bridge donc enleve. » Les ponts brisés de la v2 sont retirés : rien ne traverse le vide entre les îles, on ne passe qu'en posant sa laine ; le reste de la v2 reste (départ côte à côte, la Tempête, îles de 19 de large, routes hautes, perchoirs) (PR #139, 15/12) | [[Duels]] |
+| 21/12 | Abel, dans Rago Hub : le fil du PC d'Abel (HUB-5043d9) finit tout, consolide les PR ouvertes, installe et donne une liste de tests ; deux fils cloud : « Protect Our Base » (nouveau mode, conçu librement) et « Maps et modes » (« Améliore toutes les maps, crée des maps de fou en t'inspirant de Minemen et Hypixel. Améliore les modes et les possibilités. »). **Les maps faites à la main par Abel ne sont pas modifiées sans sa demande.** Les deux fils cloud ne touchent aux fichiers communs (`config.yml`, menus, `MapStore`, scripts d'installation) qu'après le signal de fin de consolidation donné par le Chef. | Mémoire commune de Rago Hub (chef, 21/12) ; [[Refonte des maps et modes]] |
+| 21/12 | Refonte des maps, choix du fil « Maps et modes » (Abel l'a laissé libre ; à confirmer en jeu) : d'abord un **pool de maps pour Bed Fight** (les 13 modes de la famille jouent une seule map) ; nouvelles maps générées par le plugin, aux **mesures des maps de Bed Fight connues** (celles de Rago Arsenal), le même plan pour les deux côtés tourné d'un demi-tour ; décor hors des voies, blocs de la 1.8 seulement, rien qui tombe ; les refontes d'aspect gardent les points et les mesures des maps et leurs tests. **Aucune valeur de knockback n'est touchée.** | PR #146 ; [[Refonte des maps et modes]] |
 
 ## Abandonné
 - 14/12 : les ponts brisés de Bridge Race (PR #132 : l'Aqueduc tombé, les Plaques de glace, les Marches de cendres et les Pierres de quartz, des pierres d'un bloc de large à sauter au-dessus des vides, en raccourci) : Abel, « tu as litteralement fait des jump, tu as cassé l'interet du mod de jeu qui est de bridge donc enleve » ; remplacés par rien : on ne traverse le vide qu'en posant sa laine (PR #139).

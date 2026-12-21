@@ -1,12 +1,12 @@
 ---
 type: technique
 tags: [maps, mondes, bedwars.yml]
-maj: 2026-11-29
-code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit/rago-practice (MapFinder, MapCopy, MapParts), tools/bedwars-maps, tools/build-tools
+maj: 2026-12-21
+code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances, CtfMaps, MapKit, HalfTurn, les classes *Map), bukkit/rago-practice (MapFinder, MapCopy, MapParts), tools/bedwars-maps, tools/build-tools, tools/map-render
 ---
 # Maps et mondes
 
-**Les maps ne sont pas dans le dépôt** : elles sont dans le dossier des mondes du [[Serveur de test]] (`C:\Users\rgabe\Rago\mondes`, sur le PC d'Abel) : maps d'Hypixel, maps construites ou reçues. Les réglages de maps en jeu (`/bw…`) sont faits par Abel. Retour à [[Reprendre le développement]].
+**Les maps d'Abel ne sont pas dans le dépôt** : elles sont dans le dossier des mondes du [[Serveur de test]] (`C:\Users\rgabe\Rago\mondes`, sur le PC d'Abel) : maps d'Hypixel, maps construites ou reçues. Les réglages de maps en jeu (`/bw…`) sont faits par Abel. **Les maps générées** (partie plus bas) sont écrites par le code de RagoBedwars. Retour à [[Reprendre le développement]].
 
 ## Les mondes du serveur
 - `lobby` (le lobby, avec `spawn.yml` et `points.yml`), `world` (monde plat du test de knockback), `arenes` (les plateformes du practice, refait à chaque démarrage), `rago_replays` (replays de duels, effacé à chaque démarrage), `bw-demo` (map de démo créée par RagoBedwars), `bw_<map>_<n>` (copies des parties de Bed Wars, supprimées à l'arrêt), mondes de build de RagoBuildTools, et un dossier par map.
@@ -26,12 +26,45 @@ code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit
 | 2012 Bedwars (27/11) | **Bedwars2012** : la map « Rush » de Dono9999, adaptée (2 bases gardées, mid à émeraudes, 2 îles à diamants ; le lobby en redstone retiré), dans `C:\Users\rgabe\Rago\mondes\Bedwars2012` ; prête au démarrage du 28/11 (« Game world bw_Bedwars2012_1 ready ») ([[Bed Wars]]) |
 | Bed Fight, Top BedFight | map Bed Fight du propriétaire |
 | Block Method 1v1 (28/11) | **GodMethod1**, **GodMethod2**, **MapV2**, **MinemenBedFight** : les 4 maps d'Abel (« Map 1 God method », « Map 2 god Method », « Map 3 v 2 », « eu_minemen_club », dossier « Server Map/Nouvelle Map/Block Method 1v1 » de CapCut), deux îles face à face, chaque spawn sur le bloc de laine seul de sa base, ni forge ni shop (`block-method-1v1:` du `config.yml` de RagoBedwars) |
-| CTF | CtfBridge et CtfCastle (construites par le plugin, à valider) |
+| CTF | CtfBridge et CtfCastle (générées par le plugin, à valider) |
+| Les modes des 12/12 au 16/12 | une map générée par mode (partie suivante) |
 | Practice | BlockClutchNew, **Double Block Ladder** (Block extend depuis le 28/11 au soir : map d'Abel, « map made by: galexz » ; remplace BlockClutchExtend, plus utilisée), KbDisplace, Block Edit Practice, Bridge Fight Plateform (Bridge fight 1v1 et 2v2 ; le FFA est fermé depuis le 27/11), Arena (l'arène verte), arènes Boxing Minemen 2022 (Cobble, Shy Guy, Redstone, Cave, Fishtank, Goku, Lollipop, Pokemon), sumo (Ponsen, Fort Royale, White Crystal, Space Mine, Sumo), maps de block placement (`block-fight.cartes`), map du ladder de lavy, Ultimate Block-In Practice (Block in) |
 | Hypixel Bow Practice (28/11) | **BowPractice**, la map d'Abel (section `bow-practice`), copiée une fois dans `arenes` : « Copied for Hypixel Bow Practice from the map "BowPractice": 5923 blocks » au démarrage du 28/11 ; les marqueurs de la map (blocs d'or, de diamant, d'émeraude des 3 niveaux) remplacés par laine, herbe, terre et andésite sur le PC d'Abel ([[Entraînements]]) |
 | Block in, niveau RBW defense (28/11) | **Block In Practice RBW**, la map d'Abel (section `block-in.rbw`), copiée une fois à côté de l'île du Block in : « Copied for the RBW level of the block in from the map "Block In Practice RBW": 1374 blocks » au démarrage du 28/11 ([[Entraînements]]) |
 
 Une map absente est sautée (la console le dit). Une map sert à un mode si elle a au moins autant d'équipes complètes (spawn, lit, générateur, shop).
+
+## Les maps générées par le plugin
+**Comment elles naissent.** Une classe `…Map` écrit le plan de la map (`CtfMaps.Plan`) et ses points (`layout`).
+- Au démarrage, `RagoBedwars.ctfMap` construit le monde (vide, `VoidGenerator`) s'il n'existe pas encore, **seulement si un mode du `config.yml` joue cette map** (`settings.playsMap`). Puis il écrit son `bedwars.yml`.
+- `MapStore.ownModesOnly` les garde à leurs propres modes : un mode sans liste de maps ne les prend jamais.
+
+**Elles sont toutes dans la pile #145** (CONFIRMÉ, code lu le 21/12) :
+
+| Map | Modes |
+|---|---|
+| CtfBridge, CtfCastle | CTF |
+| RisingVoid | Rising Void |
+| TowerFast | Tower Fast |
+| RagoAtlas | Battle Royale |
+| RagoWilds | Bed Hunt |
+| RagoSkyway | Bridge Race |
+| RagoRailway | Rail Rush |
+| RagoQuarry | Emerald Rush+ |
+| RagoBlaze | Fireball Royale |
+| RagoKasbah | Breach |
+| RagoArsenal, RagoReef | Pick & Ban Bed Fight |
+| RagoClaim | Sky Claim |
+| RagoHaven | Living Bed |
+| RagoMoorings | Chained |
+
+Le nombre de blocs et le constat de chaque map sont dans [[Refonte des maps et modes]].
+
+**Trois nouvelles maps de Bed Fight**, Rago Sakura, Rago Mesa et Rago Tundra, sont faites dans la PR #146 (IMPLÉMENTÉ, 21/12). Aucun mode ne les joue encore : elles ne seront construites qu'une fois branchées, en phase 2 du plan.
+
+**`MapKit`** (PR #146) sert à faire des maps façon Hypixel : îles avec un dessous de terre et de roche, sols mélangés, décor hors des voies.
+
+**Les voir sans serveur** : `tools/map-render` fait une vue de dessus et une vue isométrique de chaque map générée, à partir du test `MapDumpTest` ([[Code des outils]]).
 
 ## Régler une map de Bed Wars
 `/bw` (`rago.bedwars.admin`) écrit le `bedwars.yml` du dossier de la map : `/monde import <map>`, `/bw edit <map>`, puis par équipe `spawn`, `bed`, `generator`, `shop`, `upgrades` ; `diamond`, `emerald`, `spectators`, `height`, `void`, `floor`, `lobbyfight`, `info`, `enable`. Clés en plus à la main : `retirer:` (blocs enlevés de chaque copie, ex. la plateforme de laine d'Antenna), `attaquants:`, `bed-break:`, `iles:`, `apparitions:`, `classement:`, `hauteur-max`, `hauteur-min`.

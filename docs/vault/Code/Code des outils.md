@@ -1,7 +1,7 @@
 ---
 type: code
 tags: [code, outils]
-maj: 2026-11-28
+maj: 2026-12-21
 code: tools/
 ---
 # Code des outils
@@ -66,6 +66,9 @@ Partagés par tous les tests sur vrai serveur (un `package.json` et un `package-
 
 ## bedwars-maps (`tools/bedwars-maps`, Python : numpy, scipy, pillow)
 `bwsetup.py` (946 lignes : trouve équipes, couleurs, générateurs, spawns, shops, diamants, émeraudes d'une map d'Hypixel et écrit `bedwars.yml`), `runall.py` (plusieurs maps, 4 à la fois), `anvil.py` et `world.py` (lecture du format de monde 1.8), `render.py` (vue de dessus).
+
+## map-render (`tools/map-render`, Python : numpy, pillow ; PR #146)
+`render_maps.py` (468 lignes) : les images des maps générées par le plugin, sans serveur. Il lit les fichiers que le test `MapDumpTest` de rago-bedwars écrit quand `RAGO_MAP_DUMP` nomme un dossier (`<monde>.blocks` : x, y, z, id et data de chaque bloc ; `<monde>.points` : spawns, lits, générateurs, spectateurs, build limit, void), et écrit pour chaque map une vue de dessus (`<monde>-top.png`, ombrée selon la hauteur, les points marqués) et une vue isométrique du sud-est (`<monde>-iso.png`), plus les planches `sheet-top.png` et `sheet-iso.png`. Les couleurs sont celles des blocs de la 1.8 (moyenne des textures, par id et data). Mode d'emploi : `tools/map-render/README.md` ; une nouvelle map générée s'ajoute à `MapDumpTest.maps()`. Voir [[Maps et mondes]], [[Refonte des maps et modes]].
 
 ## npc-skins (`tools/npc-skins`, Python)
 `npc_skins.py` et `skinlib.py` : dessinent les skins 64×64 des PNJ du lobby (coach, joueur de Bed Wars, duelliste, gladiateur, marchand, analyste, explorateur…), mis dans le jar de RagoLobby.

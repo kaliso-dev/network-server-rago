@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [pilotage, à-décider, à-vérifier]
-maj: 2026-12-15
+maj: 2026-12-21
 ---
 # Questions ouvertes
 
@@ -39,6 +39,13 @@ Pas sur la page (les fils lancés par Abel n'y ont pas accès) : à poser à Abe
 - Lobby v2 (29/11) : où afficher le **crédit du modèle des anges** (CC BY, « by CosmoWenman », [[Sources]]) avant la sortie publique : site, `/credits`, panneau au lobby ? Depuis le 30/11, 3 panneaux près de la porte du lobby donnent le crédit du modèle des anges ([[Lobby]]) ; le site ou `/credits` : **À VÉRIFIER** avec Abel.
 - Modes « 2v2 à 3 » ([[Red Rover et 3 Players]]) : Abel a choisi le 29/11 (« Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2 »). Six modes sont codés (PR #72, #73), avec des valeurs de départ **à régler en jeu avec Abel**. Chase est fusionné et installé (PR #74, réponses d'Abel du 29/11) : ses quantités sont **à régler en jeu avec Abel**. **Juggernaut** est fusionné et installé (PR #75), sur les maps du Block placement comme proposé : la map (Block placement ou Top Bridge), l'objectif et la durée restent **À VÉRIFIER** en jeu avec Abel ; et **À VÉRIFIER** : le milieu du pont de TopBedFight est-il un spawn sûr ?
 - Block Pattern Practice (PR #58, installé le 28/11) : les formes des 10 techniques et le trajet du bot sont lus dans la vidéo, **à régler avec Abel en jeu**.
+
+## Questions pour Abel (21/12, refonte des maps et modes)
+Posées par le fil cloud « Maps et modes » (HUB-906f9a) dans son compte rendu, **pas sur la page** : le 21/12, la page « Questions du vault Rago » n'était pas lisible depuis ce fil (« artifact not found »), comme depuis les autres fils d'Abel. Plan : [[Refonte des maps et modes]].
+- **Ranked Bed Fight 1v1** : un pool de 3 ou 4 maps par saison (avec une map bannie par joueur avant la partie), ou `BedFight` seule comme aujourd'hui ? **À VÉRIFIER**.
+- **Noms des trois nouvelles maps** (PR #146) : Rago Sakura, Rago Mesa, Rago Tundra : lui vont-ils ? **À VÉRIFIER**.
+- **2es maps** : parmi les modes qui n'ont qu'une map générée (Fireball Royale, Rising Void, Emerald Rush+, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt…), lesquels sont les plus joués ? Fireball Royale et Rising Void passent d'abord si rien n'est dit. **À VÉRIFIER**.
+- **Party coupée en deux équipes** sur un mode à map générée : peut-être déjà possible ; **À VÉRIFIER** dans le code avant d'en faire une proposition.
 
 ## Réglée sans passer par la page
 - **q128** (préparée le 26/11, jamais posée) : le [[Serveur de test]] tourne sous **JDK 17.0.21** (OBSERVÉ le 28/11 : le lanceur prend `JAVA_HOME` ; `java` seul = Java 8). Rien à ajouter sur la page.
