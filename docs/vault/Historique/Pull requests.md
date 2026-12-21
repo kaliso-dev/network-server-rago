@@ -5,7 +5,7 @@ maj: 2026-12-21
 ---
 # Pull requests
 
-Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026, puis les suivantes jusqu'à la #146 (21/12 : 71 PR ouvertes). État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
+Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026, puis les suivantes jusqu'à la #147 (21/12 : 72 PR ouvertes). État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
 
 ## Ouvertes
 | PR | Titre | Branche | Note |
@@ -17,6 +17,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 05/12/2026, puis le
 | #70 | Vault : PR #68 (alerte d'achat d'obsidienne des mods de test d'Abel), installée à 1h41 | `claude/vault-29-11-obby-alert` | vault (la PR #68), base `claude/vault-28-11` ; ouverte le 29/11 |
 | #81 | Vault: lobby decor v9 installed on the test server | `claude/vault-lobby-v3-29-11` | vault (décor du lobby, serveur de test des 1 et 2/12), base `main` ; ouverte le 29/11 |
 | #85 | Vault: research on popular modes and 12 new mode ideas (1/12) | `claude/vault-modes-1-12` | vault du 1/12 au 5/12, base `main` ; **contient depuis le 5/12 les PR de vault #53, #59, #70 et #81** ; ouverte le 1/12 |
+| #147 | Vault: plan to redo the maps and modes (21/12), PR #146 | `claude/rago-maps-modes-refonte-2dri9h` | vault du 21/12 (fil cloud « Maps et modes »), base `claude/vault-modes-1-12` (la #85) : à fusionner après la #85 ; ouverte le 21/12 |
 | #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 |
 | #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 |
 | #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 |
