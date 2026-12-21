@@ -166,7 +166,8 @@ final class BedwarsHost implements MatchHost, Listener {
             BedwarsSettings.Kind.BREACH, BedwarsSettings.Kind.PICK_BAN,
             BedwarsSettings.Kind.SKY_CLAIM,
             BedwarsSettings.Kind.LIVING_BED,
-            BedwarsSettings.Kind.CHAINED));
+            BedwarsSettings.Kind.CHAINED,
+            BedwarsSettings.Kind.SKY_HEIST));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -474,6 +475,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new LivingBedGame(plugin, this, instance, mode.id(), name, sides);
             case CHAINED:
                 return new ChainedGame(plugin, this, instance, mode.id(), name, sides);
+            case SKY_HEIST:
+                return new SkyHeistGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }

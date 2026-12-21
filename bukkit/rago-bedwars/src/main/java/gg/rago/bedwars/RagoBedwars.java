@@ -46,6 +46,7 @@ public final class RagoBedwars extends JavaPlugin {
     private ShopCatalog arenaCatalog;
     private FastShopRecords fastShopRecords;
     private ScenarioRecords scenarioRecords;
+    private SkyHeistRecords skyHeistRecords;
     private PickBanStats pickBanStats;
     private ExecutorService io;
     private MapStore maps;
@@ -115,6 +116,8 @@ public final class RagoBedwars extends JavaPlugin {
         fastShopRecords.load();
         scenarioRecords = new ScenarioRecords(new File(getDataFolder(), "rbw-scenarios.yml"), io, getLogger());
         scenarioRecords.load();
+        skyHeistRecords = new SkyHeistRecords(new File(getDataFolder(), "sky-heist.yml"), io, getLogger());
+        skyHeistRecords.load();
         pickBanStats = new PickBanStats(new File(getDataFolder(), "pick-ban.yml"), io, getLogger());
         pickBanStats.load();
         instances = new Instances(this, container, io, settings.maxGames());
@@ -162,6 +165,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(RagoReefMap.WORLD, RagoReefMap::plan, RagoReefMap::layout);
         // the map of Chained, Rago Moorings, the same way
         ctfMap(ChainedMap.WORLD, ChainedMap::plan, ChainedMap::layout);
+        // the map of Sky Heist, Rago Bullion, the same way
+        ctfMap(SkyHeistMap.WORLD, SkyHeistMap::plan, SkyHeistMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
@@ -400,6 +405,11 @@ public final class RagoBedwars extends JavaPlugin {
         return scenarioRecords;
     }
 
+    /** The hauls of Sky Heist, season by season. */
+    SkyHeistRecords skyHeistRecords() {
+        return skyHeistRecords;
+    }
+
     /** The numbers of the items in the drafts of Pick & Ban Bed Fight. */
     PickBanStats pickBanStats() {
         return pickBanStats;
@@ -411,11 +421,14 @@ public final class RagoBedwars extends JavaPlugin {
     /**
      * The record the menus of the lobby show under a Fast Shop mode, in the place of its Daily
      * Streak (plan 3.4), lifetime: its first list, the one each game starts on, as a training
-     * shows the variant it starts on; under RBW Scenarios, its first situation, the same way.
-     * Null for the other modes: they keep their Daily Streak.
+     * shows the variant it starts on; under RBW Scenarios, its first situation, the same way; under
+     * Sky Heist, the hauls of the season. Null for the other modes: they keep their Daily Streak.
      */
     ModeRecord modeRecord(String modeId, UUID viewer) {
         BedwarsSettings.Kind kind = settings.kind(modeId);
+        if (kind == BedwarsSettings.Kind.SKY_HEIST) {
+            return skyHeistRecords.modeRecord(lobby().season(), viewer, MODE_TOP);
+        }
         if (kind == BedwarsSettings.Kind.RBW_SCENARIOS) {
             ScenarioGame.Situation situation = ScenarioGame.Situation.values()[0];
             return scenarioRecords.modeRecord(situation.id, situation.label, viewer, MODE_TOP);

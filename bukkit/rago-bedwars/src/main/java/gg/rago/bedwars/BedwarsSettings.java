@@ -397,12 +397,13 @@ final class BedwarsSettings {
             Map<GameItem, Set<Kind>> kinds = new EnumMap<>(GameItem.class);
             kinds.put(GameItem.WIND_CHARGE, EnumSet.of(Kind.RISING_VOID, Kind.BATTLE_ROYALE, Kind.FIREBALL_ROYALE));
             kinds.put(GameItem.LAUNCH_PAD, EnumSet.of(Kind.RISING_VOID, Kind.BATTLE_ROYALE));
-            kinds.put(GameItem.GRAPPLE_ROD, EnumSet.of(Kind.BATTLE_ROYALE, Kind.BED_HUNT, Kind.RAIL_RUSH));
-            kinds.put(GameItem.DECOY, EnumSet.of(Kind.BED_HUNT, Kind.EMERALD_RUSH, Kind.BATTLE_ROYALE, Kind.BREACH));
-            kinds.put(GameItem.RECALL, EnumSet.of(Kind.EMERALD_RUSH, Kind.RAIL_RUSH, Kind.FIREBALL_ROYALE));
-            kinds.put(GameItem.SMOKE_BOMB, EnumSet.of(Kind.RUSH_TO_MID, Kind.TOWER_FAST, Kind.BREACH));
+            kinds.put(GameItem.GRAPPLE_ROD, EnumSet.of(Kind.BATTLE_ROYALE, Kind.BED_HUNT, Kind.RAIL_RUSH, Kind.SKY_HEIST));
+            kinds.put(GameItem.DECOY, EnumSet.of(Kind.BED_HUNT, Kind.EMERALD_RUSH, Kind.BATTLE_ROYALE, Kind.BREACH,
+                    Kind.SKY_HEIST));
+            kinds.put(GameItem.RECALL, EnumSet.of(Kind.EMERALD_RUSH, Kind.RAIL_RUSH, Kind.FIREBALL_ROYALE, Kind.SKY_HEIST));
+            kinds.put(GameItem.SMOKE_BOMB, EnumSet.of(Kind.RUSH_TO_MID, Kind.TOWER_FAST, Kind.BREACH, Kind.SKY_HEIST));
             kinds.put(GameItem.BED_LOCK, EnumSet.of(Kind.EMERALD_RUSH, Kind.FIREBALL_ROYALE));
-            kinds.put(GameItem.SONAR, EnumSet.of(Kind.BED_HUNT, Kind.BATTLE_ROYALE, Kind.BREACH));
+            kinds.put(GameItem.SONAR, EnumSet.of(Kind.BED_HUNT, Kind.BATTLE_ROYALE, Kind.BREACH, Kind.SKY_HEIST));
             return kinds;
         }
 
@@ -742,7 +743,14 @@ final class BedwarsSettings {
          * the one who falls pulls the other, unless the other sneaks on a block and holds them both): on
          * its own map, Rago Moorings ({@link ChainedMap}), {@link ChainedGame}, chained:.
          */
-        CHAINED("chained");
+        CHAINED("chained"),
+        /**
+         * Sky Heist (Abel's advanced list, its fourth mode: an extraction game for 8 to 16 players, solo
+         * or duo): loot the treasury city of Rago Bullion ({@link SkyHeistMap}), then get out through
+         * one of the beacons lit in turn, ten seconds inside it, contested; only the loot brought out
+         * counts, a death loses it all; a haul of the season ({@link SkyHeistGame}, sky-heist:).
+         */
+        SKY_HEIST("sky-heist");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -845,6 +853,8 @@ final class BedwarsSettings {
     private LivingBedRules livingBed = LivingBedRules.DEFAULT;
     /** chained: see {@link ChainedRules}. */
     private ChainedRules chained = ChainedRules.DEFAULT;
+    /** sky-heist: see {@link SkyHeistRules}. */
+    private SkyHeistRules skyHeist = SkyHeistRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** pick-ban: see {@link PickBanRules}. */
@@ -1017,6 +1027,7 @@ final class BedwarsSettings {
         settings.skyClaim = skyClaim(config);
         settings.livingBed = livingBed(config);
         settings.chained = chained(config);
+        settings.skyHeist = skyHeist(config);
         settings.scenarios = scenarios(config);
         settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
@@ -1995,6 +2006,87 @@ final class BedwarsSettings {
     }
 
     /**
+     * sky-heist: the settings of Sky Heist, in players and seconds of the raid. Choices of Claude, to
+     * set in game with Abel.
+     */
+    static final class SkyHeistRules {
+        /** The most players a game holds: an insertion pod each. */
+        static final int MOST_PLAYERS = SkyHeistMap.POD_COUNT;
+        /** The most beacons lit in a raid: never two side by side on the ring of eight pads. */
+        static final int MOST_BEACONS = 4;
+        static final SkyHeistRules DEFAULT = new SkyHeistRules(8, 16, 30, 10, 32, 0, new int[] {120, 210, 300}, 240, 480,
+                600, 10);
+
+        /** The raid starts once this many players are in (joueurs-min), of two teams at least... */
+        final int minPlayers;
+        /** ...and holds this many at most (joueurs-max). */
+        final int maxPlayers;
+        /** It starts this many seconds once enough players are in (attente-secondes)... */
+        final int waitSeconds;
+        /** ...or this many once it is full (attente-pleine-secondes). */
+        final int fullWaitSeconds;
+        /** The wool of the start (laine-depart). */
+        final int wool;
+        /** The ender pearls of the start (perles-depart). */
+        final int pearls;
+        /** When each extraction beacon lights (balises-secondes): one more each time, drawn at random. */
+        final int[] beacons;
+        /** When the doors of the Grand Vault open (coffre-fort-secondes). */
+        final int vaultSeconds;
+        /** The final call (dernier-appel-secondes): one beacon only stays lit; 0: none. */
+        final int finalCall;
+        /** The end of the raid (duree-secondes): whoever is still in is lost with all they carry. */
+        final int duration;
+        /** The seconds in a beacon's circle to get out (extraction-secondes). */
+        final int extractSeconds;
+
+        SkyHeistRules(int minPlayers, int maxPlayers, int waitSeconds, int fullWaitSeconds, int wool, int pearls,
+                int[] beacons, int vaultSeconds, int finalCall, int duration, int extractSeconds) {
+            this.minPlayers = minPlayers;
+            this.maxPlayers = maxPlayers;
+            this.waitSeconds = waitSeconds;
+            this.fullWaitSeconds = fullWaitSeconds;
+            this.wool = wool;
+            this.pearls = pearls;
+            this.beacons = beacons.clone();
+            this.vaultSeconds = vaultSeconds;
+            this.finalCall = finalCall;
+            this.duration = duration;
+            this.extractSeconds = extractSeconds;
+        }
+    }
+
+    /** sky-heist: see {@link SkyHeistRules} ({@link SkyHeistRules#DEFAULT} for each one missing). */
+    static SkyHeistRules skyHeist(ConfigurationSection config) {
+        SkyHeistRules base = SkyHeistRules.DEFAULT;
+        String at = "sky-heist";
+        int most = bounded(config, at + ".joueurs-max", base.maxPlayers, 2, SkyHeistRules.MOST_PLAYERS);
+        int duration = bounded(config, at + ".duree-secondes", base.duration, 180, 3600);
+        int[] beacons = ascending(config, at + ".balises-secondes", base.beacons, 0, duration - 1);
+        if (beacons.length < 1 || beacons.length > SkyHeistRules.MOST_BEACONS) {
+            throw new IllegalArgumentException(at + ".balises-secondes: 1 to " + SkyHeistRules.MOST_BEACONS
+                    + " times, the seconds each beacon lights");
+        }
+        int finalCall = bounded(config, at + ".dernier-appel-secondes", base.finalCall, 0, duration - 1);
+        if (finalCall > 0 && finalCall <= beacons[beacons.length - 1]) {
+            throw new IllegalArgumentException(at + ".dernier-appel-secondes: after the last of balises-secondes ("
+                    + beacons[beacons.length - 1] + "), or 0 for none");
+        }
+        return new SkyHeistRules(
+                bounded(config, at + ".joueurs-min", Math.min(base.minPlayers, most), 2, most),
+                most,
+                bounded(config, at + ".attente-secondes", base.waitSeconds, 5, 300),
+                bounded(config, at + ".attente-pleine-secondes", base.fullWaitSeconds, 3, 60),
+                bounded(config, at + ".laine-depart", base.wool, 0, 64),
+                bounded(config, at + ".perles-depart", base.pearls, 0, 16),
+                beacons,
+                bounded(config, at + ".coffre-fort-secondes", base.vaultSeconds, 0, duration - 1),
+                finalCall,
+                duration,
+                bounded(config, at + ".extraction-secondes", base.extractSeconds, 3, 60));
+    }
+
+    /**
      * A list of whole numbers of the config (the default when it is missing), each from min to max,
      * sorted from the smallest (a number given twice is refused).
      */
@@ -2934,6 +3026,11 @@ final class BedwarsSettings {
     /** The settings of Chained. */
     ChainedRules chained() {
         return chained;
+    }
+
+    /** The settings of Sky Heist. */
+    SkyHeistRules skyHeist() {
+        return skyHeist;
     }
 
     /** The settings of RBW Scenarios. */

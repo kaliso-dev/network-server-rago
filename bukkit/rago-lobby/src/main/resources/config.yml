@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained]
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained, sky-heist]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -211,7 +211,7 @@ categories:
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
       tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
-      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2]
+      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -482,6 +482,15 @@ groupes:
       - "and you drag your team down,"
       - "sneak on a block to anchor them."
       - "2v2 or 3v3."
+  # Sky Heist (the fourth of Abel's advanced list of modes): a beacon, for the extraction beacons
+  sky-heist:
+    nom: "&aSky Heist"
+    icone: BEACON
+    description:
+      - "8 to 16 raiders loot a city"
+      - "in the sky, then get out at a"
+      - "beacon: only the loot you"
+      - "extract counts. Solo or duo."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -2718,6 +2727,38 @@ modes:
       - "Chained, three against three:"
       - "a chain of three, the middle"
       - "one holds both ends."
+  # Sky Heist (the fourth of Abel's advanced list of modes: « on pille, puis on sort par l'une de 3 balises
+  # tirées au hasard (10 s dedans, disputées) ; seul le butin sorti compte, la mort fait tout perdre ;
+  # classement de saison »): an open game on RagoBullion, a treasury city in the sky the plugin makes
+  # (sky-heist: in the config.yml of rago-bedwars): 8 to 16 players, a pod each; loot, then extract at a
+  # lit beacon; the biggest haul wins, a board of the season's hauls under the mode. One team here, the
+  # game puts each in a colour of its own. Last in the Duels, as each new mode
+  sky-heist-solo:
+    nom: "&aSky Heist Solo"
+    categorie: duels
+    groupe: sky-heist
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Sky Heist, each for themselves:"
+      - "loot, extract at a beacon; a"
+      - "death loses it all. 8 to 16."
+  sky-heist-duo:
+    nom: "&aSky Heist Duo"
+    categorie: duels
+    groupe: sky-heist
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "Sky Heist, two by two: up to"
+      - "eight teams, the biggest haul"
+      - "brought out wins."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

@@ -154,7 +154,7 @@ class BedwarsSettingsTest {
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
-                "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3",
+                "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3", "sky-heist-solo", "sky-heist-duo",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -527,6 +527,23 @@ class BedwarsSettingsTest {
         assertEquals(10, chain.refillSeconds);
         assertEquals(2, chain.slipSeconds);
         assertEquals(Tether.LEASH_PULL, chain.pull, 0, "the pull of the vanilla leash, no value of our own");
+        // Sky Heist (Abel's list of modes, 4): an extraction raid of 8 to 16 players, solo or duo, on its own map
+        for (String heist : Arrays.asList("sky-heist-solo", "sky-heist-duo")) {
+            assertEquals(BedwarsSettings.Kind.SKY_HEIST, settings.kind(heist), heist);
+            assertEquals(Arrays.asList(SkyHeistMap.WORLD), settings.mapsOf(heist), "Rago Bullion");
+            assertFalse(settings.allForges(heist) || settings.allShops(heist), "no economy: the loot is in the chests");
+        }
+        BedwarsSettings.SkyHeistRules heist = settings.skyHeist();
+        assertEquals(8, heist.minPlayers, "Abel: 8 to 16 players");
+        assertEquals(16, heist.maxPlayers);
+        assertArrayEquals(new int[] {120, 210, 300}, heist.beacons, "Abel: 3 beacons drawn at random");
+        assertEquals(10, heist.extractSeconds, "Abel: 10 s in a beacon");
+        assertEquals(240, heist.vaultSeconds);
+        assertEquals(480, heist.finalCall);
+        assertEquals(600, heist.duration);
+        assertEquals(0, heist.pearls, "the pearls are found in the chests");
+        assertEquals(Arrays.asList(GameItem.GRAPPLE_ROD, GameItem.DECOY, GameItem.RECALL, GameItem.SMOKE_BOMB,
+                GameItem.SONAR), settings.specialItems().offered(BedwarsSettings.Kind.SKY_HEIST), "found in its chests");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -851,6 +868,34 @@ class BedwarsSettingsTest {
         YamlConfiguration backwards = new YamlConfiguration();
         backwards.loadFromString("living-bed:\n  evenements:\n    fin-des-lits: 40\n");
         assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.livingBed(backwards), "the beds go after the end");
+    }
+
+    @Test
+    void theRulesOfSkyHeistStayInTheirBounds() throws Exception {
+        BedwarsSettings.SkyHeistRules defaults = BedwarsSettings.skyHeist(new YamlConfiguration());
+        assertEquals(BedwarsSettings.SkyHeistRules.DEFAULT.duration, defaults.duration, "the defaults when sky-heist: is missing");
+        assertEquals(8, defaults.minPlayers);
+        assertEquals(32, defaults.wool);
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("sky-heist:\n  joueurs-max: 6\n  balises-secondes: [200, 100]\n  dernier-appel-secondes: 0\n");
+        BedwarsSettings.SkyHeistRules small = BedwarsSettings.skyHeist(set);
+        assertEquals(6, small.maxPlayers);
+        assertEquals(6, small.minPlayers, "never more needed than a game holds");
+        assertArrayEquals(new int[] {100, 200}, small.beacons, "sorted");
+        assertEquals(0, small.finalCall, "no final call");
+        assertEquals(BedwarsSettings.SkyHeistRules.DEFAULT.extractSeconds, small.extractSeconds, "the rest by default");
+        for (String wrong : new String[] {"joueurs-max: 1", "joueurs-max: 17", "joueurs-min: 1", "joueurs-min: 17",
+                "duree-secondes: 179", "duree-secondes: 3601", "balises-secondes: []", "balises-secondes: [1, 2, 3, 4, 5]",
+                "balises-secondes: [100, 100]", "balises-secondes: [600]", "dernier-appel-secondes: 300",
+                "dernier-appel-secondes: 600", "coffre-fort-secondes: 600", "extraction-secondes: 2",
+                "extraction-secondes: 61", "laine-depart: 65", "perles-depart: 17", "attente-secondes: 4",
+                "attente-pleine-secondes: 61"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("sky-heist:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.skyHeist(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("sky-heist."), error.getMessage());
+        }
     }
 
     @Test
