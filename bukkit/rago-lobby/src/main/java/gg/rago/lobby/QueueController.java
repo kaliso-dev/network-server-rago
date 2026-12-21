@@ -185,6 +185,14 @@ final class QueueController {
             player.sendMessage(ChatColor.GRAY + "Your ranked game starts in a moment.");
             return;
         }
+        if (CupSettings.cupMode(mode.id())) {
+            // a group of a round of the Rago Cup, which starts its games itself
+            player.sendMessage(ChatColor.GRAY + mode.name() + ChatColor.GRAY + " is played only in the Rago Cup: /cup");
+            return;
+        }
+        if (lobby.cup() != null && lobby.cup().holdsBack(player)) {
+            return;
+        }
         if (state.isInGame(player)) {
             if (!switchGame(player, mode, map) && !joinFromGame(player, mode, map)) {
                 player.sendMessage(ChatColor.RED + "You are already in a game.");
@@ -1308,6 +1316,11 @@ final class QueueController {
     boolean inPreGame(Player player) {
         Held one = heldOf(player.getUniqueId());
         return one != null && one.result == null;
+    }
+
+    /** True if this player's ranked match is held before its game (its vote, its draft, its map). */
+    boolean isHeld(UUID player) {
+        return heldOf(player) != null;
     }
 
     private Held heldOf(UUID player) {

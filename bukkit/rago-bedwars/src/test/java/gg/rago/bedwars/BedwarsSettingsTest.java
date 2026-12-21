@@ -162,7 +162,8 @@ class BedwarsSettingsTest {
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
                 "fast-bedwars-1v1", "fast-bedwars-2v2",
                 "ranked-bed-fight-1v1", "ranked-top-bridge-1v1", "bedwars-normal-4s", "bedwars-normal-2s",
-                "ffa-archway-partie"), settings.modes());
+                "ffa-archway-partie", "cup-bridge-race", "cup-rising-void", "cup-top-bridge-ffa", "cup-fireball-royale",
+                "cup-battle-royale", "cup-sky-claim", "cup-top-bed-fight"), settings.modes());
         // Bedwars Normal (the owner's answers of 22/11): a classic game on every map, of 4 teams
         // for the 4s and of 8 for the 2s
         for (String size : Arrays.asList("bedwars-normal-4s", "bedwars-normal-2s")) {
@@ -969,11 +970,61 @@ class BedwarsSettingsTest {
         assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.read(list));
     }
 
+    /**
+     * The Rago Cup (Abel's list of new modes, item 6): its cup-... modes are copies of ours, each the
+     * game and the maps of the mode it copies; its free for all a timed one.
+     */
+    @Test
+    void theRagoCupPlaysCopiesOfOurModes() throws Exception {
+        BedwarsSettings settings = BedwarsSettings.read(bundled());
+        String[][] copies = {
+            {"cup-bridge-race", "bridge-race"},
+            {"cup-rising-void", "rising-void-1v1v1v1"},
+            {"cup-top-bridge-ffa", "top-bridge-ffa"},
+            {"cup-fireball-royale", "fireball-royale-8"},
+            {"cup-battle-royale", "battle-royale-solo"},
+            {"cup-sky-claim", "sky-claim-4v4"},
+            {"cup-top-bed-fight", "top-bed-fight-1v1"},
+        };
+        for (String[] copy : copies) {
+            assertEquals(settings.kind(copy[1]), settings.kind(copy[0]), copy[0] + ": the game of " + copy[1]);
+            assertEquals(settings.mapsOf(copy[1]), settings.mapsOf(copy[0]), copy[0] + ": the maps of " + copy[1]);
+            assertEquals(settings.topBridge(copy[1]), settings.topBridge(copy[0]), copy[0] + ": the top bridge of " + copy[1]);
+        }
+        assertEquals(BedwarsSettings.Kind.FFA, settings.kind("cup-top-bridge-ffa"));
+        assertEquals(5, settings.cupFfaMinutes(), "5 minutes, then the kills leaderboard");
+        YamlConfiguration config = new YamlConfiguration();
+        config.set("ffa-coupe-minutes", 12);
+        assertEquals(12, BedwarsSettings.read(config).cupFfaMinutes());
+        for (int wrong : new int[] {0, 61}) {
+            config.set("ffa-coupe-minutes", wrong);
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.read(config));
+            assertTrue(error.getMessage().startsWith("ffa-coupe-minutes: "), error.getMessage());
+        }
+    }
+
+    /** The places of a game's end for the Rago Cup: the winner, those still in by the game's order, then the last out first. */
+    @Test
+    void theCupPlacesAreTheWinnerThenThoseInThenTheLastOutFirst() {
+        java.util.Comparator<String> byLength = (a, b) -> Integer.compare(b.length(), a.length());
+        List<List<String>> out = Arrays.asList(Arrays.asList("first-out"), Arrays.asList("x", "y"), Arrays.asList("w"));
+        assertEquals(Arrays.asList(Arrays.asList("w"), Arrays.asList("ccc"), Arrays.asList("aa", "bb"),
+                Arrays.asList("x", "y"), Arrays.asList("first-out")),
+                BedwarsGame.placings("w", Arrays.asList("aa", "ccc", "bb"), byLength, out),
+                "the winner once, though out at the end too; level ones together; the last out before the first");
+        assertEquals(Arrays.asList(Arrays.asList("aa", "bb"), Arrays.asList("x")),
+                BedwarsGame.placings(null, Arrays.asList("aa", "bb"), (a, b) -> 0, Collections.singletonList(Arrays.asList("x"))),
+                "no winner (time up, level): those still in share the first place");
+        assertEquals(Collections.emptyList(),
+                BedwarsGame.placings(null, Collections.<String>emptyList(), (a, b) -> 0, Collections.<List<String>>emptyList()));
+    }
+
     @Test
     void anEmptyConfigGivesTheDefaults() {
         BedwarsSettings settings = BedwarsSettings.read(new YamlConfiguration());
         assertTrue(settings.modes().isEmpty());
         assertEquals(30, settings.privateFfaMinutes(), "FFA Archway: 30 minutes");
+        assertEquals(5, settings.cupFfaMinutes(), "the free for all of the Rago Cup: 5 minutes");
         assertEquals(180_000L, settings.returnMillis(), "3 minutes to come back");
         assertEquals(13, settings.forge().iron("Gelato", 1, 8).ticks, "90 a minute");
         assertEquals(40, settings.forge().iron("Lighthouse", 1, 8).ticks, "30 a minute");

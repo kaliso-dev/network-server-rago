@@ -119,8 +119,12 @@ describe('the game data', () => {
       ...Object.values<{ cartes?: string[] }>(lobby['parties-privees-equipes'] ?? {}).flatMap((room) => room.cartes ?? []),
       ...Object.values<string[]>(lobby['parties-privees'] ?? {}).flat(),
     ]);
+    // the Rago Cup's copies of our modes (cup-...): hidden, played only in the cup (/cup), not modes of the site
+    const cup = Object.keys(configModes).filter((id) => id.startsWith('cup-'));
+    expect(cup.every((id) => configModes[id]?.cache === true), 'the modes of the Rago Cup are hidden').toBe(true);
     const retired = Object.keys(configModes).filter(
-      (id) => configModes[id]?.cache === true && !kitHolders.has(id) && !id.startsWith('event-') && !sizes.has(id),
+      (id) => configModes[id]?.cache === true && !kitHolders.has(id) && !id.startsWith('event-') && !sizes.has(id)
+        && !cup.includes(id),
     );
     // out of the menus on 8/12 (Abel): Bed fight Handicap, Eco Rounds, Battle Rush+ 2v2 and MLG Rush+ 2v2 (their 1v1
     // hold their kits), Pillar Race, Bed Wars Challenges, RBW Scenarios
@@ -128,7 +132,7 @@ describe('the game data', () => {
       'bridge-fight-2v2', 'eco-fixed-budget-1v1', 'eco-rounds-1v1', 'eco-rounds-2v2', 'fast-bedwars-1v1', 'fast-bedwars-2v2',
       'handicap-bed-fight-1v1', 'handicap-bed-fight-2v2', 'handicap-draft-bed-fight-1v1', 'mlg-rush-2v2', 'pillar-race-1v1',
       'rbw-scenarios', 'rush-defense-solo']);
-    const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id) && !retired.includes(id));
+    const shown = Object.keys(configModes).filter((id) => !kitHolders.has(id) && !retired.includes(id) && !cup.includes(id));
     expect(game.modes.map((mode) => mode.id).sort()).toEqual(shown.sort());
     for (const mode of game.modes) {
       expect(mode.plugins, mode.id).toHaveLength(1);

@@ -259,6 +259,12 @@ commands:
     usage: /forcestart [mode]
     permission: rago.admin
     permission-message: 'Unknown command. Type "/help" for help.'
+  # The Rago Cup (Abel's list of new modes, item 6: « une soirée pour créateurs »): an evening event of our
+  # own modes; the staff and the MEDIA rank (rago.perk.cup) host it, everyone joins, votes and watches.
+  cup:
+    description: "The Rago Cup: join, vote, watch, the standings; the staff and MEDIA host it."
+    usage: /cup [join|leave|vote <n>|watch [player]|top|stats [player]|history|host|start|skip|kick <player>|stop]
+    aliases: [ragocup]
 permissions:
   rago.lobby.admin:
     description: Place the lobby spawn and points, and edit the lobby in build mode.
@@ -284,6 +290,7 @@ permissions:
       rago.perk.nick: true
       rago.perk.speed: true
       rago.perk.spectate: true
+      rago.perk.cup: true
   # The perks of the ranks of the shop.
   rago.perk.chat:
     description: No chat cooldown, the same message twice allowed.
@@ -305,4 +312,7 @@ permissions:
     default: false
   rago.perk.spectate:
     description: /spectate any game, not only a friend's (the staff, the content creators).
+    default: false
+  rago.perk.cup:
+    description: Host the Rago Cup with /cup host (the staff, the MEDIA rank).
     default: false

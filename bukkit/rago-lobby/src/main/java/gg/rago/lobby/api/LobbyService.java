@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import org.bukkit.Location;
@@ -502,5 +503,41 @@ public interface LobbyService {
     default GhostFigure spawnFigure(String name, String skinValue, String skinSignature, Location at,
             Collection<? extends Player> viewers) {
         return null;
+    }
+
+    /**
+     * The places of a game of this mode at its end, first to last: each list holds the players of
+     * one place, the sides level with each other in the same list (a draw: everyone in the first).
+     * The players who left the game are in it too, where the game put them. Called before {@link
+     * #recordMatch} or {@link #recordDraw}, which count the game as before. For the Rago Cup, which
+     * gives its points from the places; a lobby without it ignores them.
+     */
+    default void recordPlacing(String modeId, List<List<UUID>> places) {
+    }
+
+    /** True while a Rago Cup is announced or played on this server (/cup): no other event then. */
+    default boolean cupRunning() {
+        return false;
+    }
+
+    /** True if this player is registered in the Rago Cup announced or played. */
+    default boolean inCup(UUID player) {
+        return false;
+    }
+
+    /**
+     * True for a mode the Rago Cup alone plays (hidden, out of the queues): a game of it is one
+     * group of a round of the cup, closed to everyone else, never joined to another.
+     */
+    default boolean cupMode(String modeId) {
+        return false;
+    }
+
+    /**
+     * The events hosted with /host (RagoPractice) tell here whether one is announced or played: the
+     * Rago Cup is not hosted then, as they are not while it is on ({@link #cupRunning}). Nothing by
+     * default.
+     */
+    default void setEventsBusy(BooleanSupplier busy) {
     }
 }

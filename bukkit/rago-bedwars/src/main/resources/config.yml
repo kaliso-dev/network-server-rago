@@ -169,6 +169,15 @@ modes:
   bedwars-normal-2s: toutes
   # FFA Archway, the private FFA of a party (the owner's choice of 23/11): the FFA's map
   ffa-archway-partie: [ArchwayFFA]
+  # The Rago Cup (/cup in the lobby, Abel's list of new modes, item 6): its copies of our modes, played
+  # only in the cup, each on the maps of the mode it copies (and in its kind of game, jeux: below)
+  cup-bridge-race: [RagoSkyway]
+  cup-rising-void: [RisingVoid]
+  cup-top-bridge-ffa: [Invasion]
+  cup-fireball-royale: [RagoBlaze]
+  cup-battle-royale: [RagoAtlas]
+  cup-sky-claim: [RagoClaim]
+  cup-top-bed-fight: [TopBedFight]
 
 # The modes that are not a classic Bed Wars game, each with its kind of game:
 #   ffa        free for all, open: players join and leave when they like, each for themselves, and
@@ -543,6 +552,15 @@ jeux:
   ffa-archway-partie: ffa
   pick-ban-bed-fight-1v1: pick-ban
   pick-ban-bed-fight-2v2: pick-ban
+  # The Rago Cup's copies of our modes: each the game of the mode it copies; one group of a round each,
+  # never joined to another game; its free for all a timed one (ffa-coupe-minutes)
+  cup-bridge-race: bridge-race
+  cup-rising-void: rising-void
+  cup-top-bridge-ffa: ffa
+  cup-fireball-royale: fireball-royale
+  cup-battle-royale: battle-royale
+  cup-sky-claim: sky-claim
+  cup-top-bed-fight: top-bed-fight
 
 # Attack and Defense: the kits each player chooses from before each round, in a menu that opens by
 # itself (/kit opens it again); the countdown is 10 seconds, 3 once everyone has chosen. The
@@ -1178,6 +1196,11 @@ reglages-prives: [bedwars-normal-4s, bedwars-normal-2s]
 # has the most kills wins (several level at the top: a draw). The open FFA never ends.
 ffa-privee-minutes: 30
 
+# The free for all of the Rago Cup (cup-top-bridge-ffa, kind ffa: one group of a round, nobody else in
+# it): it ends after this many minutes (from 1 to 60), with the kills leaderboard, as FFA Archway; the
+# most kills first, the places of the cup's points.
+ffa-coupe-minutes: 5
+
 # The private games of Bedwars Normal (the owner's ask of 25/11): once its leader has chosen the map
 # in the lobby, the party goes to the waiting lobby over that map (salle-attente: in its bedwars.yml,
 # set with /bw lobbyfight on its floor), in a copy of its own, chooses its teams there while the
@@ -1211,7 +1234,7 @@ retour-secondes: 180
 # goes with the game. In a free for all (top-bridge-ffa), it links the two islands farthest apart,
 # and everyone starts and comes back on the platform, with a sword only; a player 10 blocks under
 # it has fallen, dead as in the void (in the top-bridge games too).
-top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1, top-bridge-rotation-2v2]
+top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1, top-bridge-rotation-2v2, cup-top-bridge-ffa]
 
 # The modes whose teams play on neighbouring islands (First Rush: the first island and the one
 # next to it), instead of opposite islands as in the other modes.

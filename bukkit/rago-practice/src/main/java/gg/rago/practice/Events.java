@@ -43,7 +43,13 @@ final class Events implements CommandExecutor, Listener {
     /** The staff hosts without a cooldown, and calls any event off. */
     static final String STAFF = "rago.staff";
     /** The menu: where each event is. */
-    static final int[] MENU_SLOTS = {11, 13, 15};
+    static final int[] MENU_SLOTS = {10, 12, 14};
+    /**
+     * The Rago Cup in the menu, last (Abel's list of new modes, item 6): an evening of our modes the
+     * lobby runs (/cup host); for the staff and the MEDIA rank ({@value #CUP_PERMISSION}).
+     */
+    static final int CUP_SLOT = 16;
+    static final String CUP_PERMISSION = "rago.perk.cup";
 
     /** The settings (section evenements of config.yml). */
     static final class Settings {
@@ -248,6 +254,8 @@ final class Events implements CommandExecutor, Listener {
 
     /** The event announced, every second; the server's own events, a look every 20 seconds. */
     void start() {
+        // the Rago Cup of the lobby is not hosted while an event is announced or played
+        plugin.lobby().setEventsBusy(() -> hosting != null || current() != null);
         Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
         if (settings.auto.on) {
             Bukkit.getScheduler().runTaskTimer(plugin, this::autoTick, 400L, 400L);
@@ -632,7 +640,7 @@ final class Events implements CommandExecutor, Listener {
                 inLobby++;
             }
         }
-        boolean busy = hosting != null || current() != null;
+        boolean busy = hosting != null || current() != null || plugin.lobby().cupRunning();
         if (!settings.auto.due(now, Math.max(lastAuto, lastEnded), busy, inLobby)) {
             return;
         }
@@ -655,6 +663,9 @@ final class Events implements CommandExecutor, Listener {
         }
         if (plugin.lobby().isInGame(player)) {
             return "Leave your game first (/spawn).";
+        }
+        if (plugin.lobby().cupRunning()) {
+            return "The Rago Cup is on: no other event until its end (/cup).";
         }
         if (current() != null || (hosting != null && hosting.launched)) {
             return "An event is already running: wait for its end.";
@@ -773,9 +784,14 @@ final class Events implements CommandExecutor, Listener {
         Player player = (Player) sender;
         if (name.equals("host")) {
             if (args.length > 0) {
+                if (args[0].equalsIgnoreCase("cup")) {
+                    // the Rago Cup, which the lobby runs
+                    player.performCommand("cup host");
+                    return true;
+                }
                 EventGame.Kind kind = EventGame.Kind.of(String.join(" ", args));
                 if (kind == null) {
-                    player.sendMessage(ChatColor.RED + "Events: sumo, brackets, lms.");
+                    player.sendMessage(ChatColor.RED + "Events: sumo, brackets, lms; cup for the Rago Cup.");
                     return true;
                 }
                 host(player, kind);
@@ -847,6 +863,7 @@ final class Events implements CommandExecutor, Listener {
         for (int i = 0; i < kinds.length && i < MENU_SLOTS.length; i++) {
             inventory.setItem(MENU_SLOTS[i], item(kinds[i], why));
         }
+        inventory.setItem(CUP_SLOT, cupItem(player));
         ItemStack glass = PracticeGame.named(Material.STAINED_GLASS_PANE, 1, 1, " ");
         for (int slot = 0; slot < 27; slot++) {
             if (inventory.getItem(slot) == null && (slot < 9 || slot >= 18)) {
@@ -869,6 +886,24 @@ final class Events implements CommandExecutor, Listener {
         return PracticeGame.named(kind.icon, 1, 0, ChatColor.GOLD + "" + ChatColor.BOLD + kind.label, lore.toArray(new String[0]));
     }
 
+    /** The Rago Cup: what it is, and whether this player may host it. */
+    private ItemStack cupItem(Player player) {
+        List<String> lore = new ArrayList<>();
+        lore.add(ChatColor.GRAY + "An evening of our own modes:");
+        lore.add(ChatColor.GRAY + "rounds of Bridge Race, Rising Void,");
+        lore.add(ChatColor.GRAY + "Top Bridge FFA, Fireball Royale...");
+        lore.add(ChatColor.GRAY + "Points every round, then a final");
+        lore.add(ChatColor.GRAY + "in Top BedFight watched by all.");
+        lore.add("");
+        lore.add(ChatColor.GRAY + "For the staff and the " + ChatColor.RED + "MEDIA" + ChatColor.GRAY + " rank.");
+        lore.add("");
+        lore.add(!player.hasPermission(CUP_PERMISSION) ? ChatColor.GRAY + "Hosting it is for the staff and MEDIA."
+                : plugin.lobby().cupRunning() ? ChatColor.GRAY + "A Rago Cup is on: /cup"
+                : ChatColor.YELLOW + "Click to host!");
+        return PracticeGame.named(Material.NETHER_STAR, 1, 0, ChatColor.GOLD + "" + ChatColor.BOLD + "Rago Cup",
+                lore.toArray(new String[0]));
+    }
+
     @EventHandler(priority = EventPriority.LOW)
     public void onClick(InventoryClickEvent event) {
         if (!(event.getView().getTopInventory().getHolder() instanceof Menu)) {
@@ -880,6 +915,14 @@ final class Events implements CommandExecutor, Listener {
         }
         final Player player = (Player) event.getWhoClicked();
         int slot = event.getRawSlot();
+        if (slot == CUP_SLOT) {
+            // the lobby's /cup host says what is missing, if anything
+            Bukkit.getScheduler().runTask(plugin, () -> {
+                player.closeInventory();
+                player.performCommand("cup host");
+            });
+            return;
+        }
         EventGame.Kind[] kinds = EventGame.Kind.values();
         for (int i = 0; i < kinds.length && i < MENU_SLOTS.length; i++) {
             if (MENU_SLOTS[i] == slot) {

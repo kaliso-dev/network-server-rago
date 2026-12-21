@@ -884,6 +884,22 @@ final class FfaGame extends BedwarsGame {
         }
     }
 
+    /** The places for the Rago Cup: the most kills first, players level in kills together. */
+    @Override
+    List<List<UUID>> places(Team winner) {
+        List<Gamer> sorted = new ArrayList<>(gamers.values());
+        sorted.sort((a, b) -> Integer.compare(b.kills, a.kills));
+        List<List<UUID>> places = new ArrayList<>();
+        for (int i = 0; i < sorted.size(); i++) {
+            if (i > 0 && sorted.get(i).kills == sorted.get(i - 1).kills) {
+                places.get(places.size() - 1).add(sorted.get(i).id);
+            } else {
+                places.add(new ArrayList<>(Collections.singletonList(sorted.get(i).id)));
+            }
+        }
+        return places;
+    }
+
     /** The FFA of a party at the end of its minutes: the team of who has the most kills; null when several are level. */
     private Team mostKills() {
         Gamer best = null;

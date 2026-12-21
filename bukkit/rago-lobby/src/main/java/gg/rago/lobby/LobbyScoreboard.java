@@ -107,6 +107,8 @@ final class LobbyScoreboard {
     private Predicate<Player> levelAbove = player -> false;
     /** " §7[RAGO]": the tag of the player's clan in the tab list, "" for none. */
     private java.util.function.Function<UUID, String> clanTag = id -> "";
+    /** The lines of the Rago Cup for its players in the lobby (RagoCup#sidebar), null for the others. */
+    private java.util.function.Function<UUID, List<String>> cupLines = id -> null;
 
     LobbyScoreboard(LobbySettings settings, QueueController queues, StatsBook book, LobbyState state, NameLooks names) {
         this.settings = settings;
@@ -336,6 +338,11 @@ final class LobbyScoreboard {
         this.clanTag = clanTag;
     }
 
+    /** The Rago Cup: its players in the lobby see its round and its standings instead of the lobby's lines. */
+    void setCupLines(java.util.function.Function<UUID, List<String>> cupLines) {
+        this.cupLines = cupLines;
+    }
+
     /** The lobby world, and whether the line above a player's name there shows their level. */
     void setLevelAbove(World lobby, Predicate<Player> levelAbove) {
         this.lobby = lobby;
@@ -528,6 +535,10 @@ final class LobbyScoreboard {
         List<String> replay = replayLines.get(player.getUniqueId());
         if (replay != null) {
             return givenLines(replay, settings.address());
+        }
+        List<String> cup = cupLines.apply(player.getUniqueId());
+        if (cup != null) {
+            return givenLines(cup, settings.address());
         }
         // Few words, room between them: the player, their money and ranked, the server, the address.
         List<String> lines = new ArrayList<>();

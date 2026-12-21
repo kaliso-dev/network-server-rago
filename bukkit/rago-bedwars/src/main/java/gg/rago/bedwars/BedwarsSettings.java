@@ -819,6 +819,8 @@ final class BedwarsSettings {
     private List<String> privateRuleModes = Collections.emptyList();
     /** ffa-privee-minutes: see {@link #privateFfaMinutes}. */
     private int privateFfaMinutes = 30;
+    /** ffa-coupe-minutes: see {@link #cupFfaMinutes}. */
+    private int cupFfaMinutes = 5;
     /** retour-secondes: see {@link #returnMillis}. */
     private int returnSeconds = 180;
     /** rotation-1v2: see {@link Rotation}. */
@@ -1007,6 +1009,11 @@ final class BedwarsSettings {
             throw new IllegalArgumentException("ffa-privee-minutes: from 1 to 120");
         }
         settings.privateFfaMinutes = ffaMinutes;
+        int cupMinutes = config.getInt("ffa-coupe-minutes", 5);
+        if (cupMinutes < 1 || cupMinutes > 60) {
+            throw new IllegalArgumentException("ffa-coupe-minutes: from 1 to 60");
+        }
+        settings.cupFfaMinutes = cupMinutes;
         int returnSeconds = config.getInt("retour-secondes", 180);
         if (returnSeconds < 10 || returnSeconds > 600) {
             throw new IllegalArgumentException("retour-secondes: from 10 to 600");
@@ -2889,6 +2896,14 @@ final class BedwarsSettings {
      */
     int privateFfaMinutes() {
         return privateFfaMinutes;
+    }
+
+    /**
+     * The minutes of a free for all of the Rago Cup (a mode cup-... of kind ffa, as Top Bridge FFA):
+     * its group alone, then the kills leaderboard, as the FFA of a party.
+     */
+    int cupFfaMinutes() {
+        return cupFfaMinutes;
     }
 
     /**
