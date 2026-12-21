@@ -98,7 +98,8 @@ final class MapStore {
                 || SkyClaimMap.WORLD.equalsIgnoreCase(world)
                 || LivingBedMap.WORLD.equalsIgnoreCase(world)
                 || ChainedMap.WORLD.equalsIgnoreCase(world)
-                || SkyHeistMap.WORLD.equalsIgnoreCase(world);
+                || SkyHeistMap.WORLD.equalsIgnoreCase(world)
+                || BotLanesMap.WORLD.equalsIgnoreCase(world);
     }
 
     /**

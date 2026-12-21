@@ -167,6 +167,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(ChainedMap.WORLD, ChainedMap::plan, ChainedMap::layout);
         // the map of Sky Heist, Rago Bullion, the same way
         ctfMap(SkyHeistMap.WORLD, SkyHeistMap::plan, SkyHeistMap::layout);
+        // the map of Bot Lanes, Rago Lanes, the same way
+        ctfMap(BotLanesMap.WORLD, BotLanesMap::plan, BotLanesMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);

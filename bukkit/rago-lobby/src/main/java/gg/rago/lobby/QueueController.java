@@ -1140,7 +1140,8 @@ final class QueueController {
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID id = player.getUniqueId();
             String mode = state.gameOf(id);
-            if (mode != null && !state.isInPrivateGame(id)) {
+            // the RagoBots of a game's own (Bot Lanes' waves) are no players
+            if (mode != null && !state.isInPrivateGame(id) && !RagoBots.isGameBot(id)) {
                 counts.merge(mode, 1, Integer::sum);
             }
         }
@@ -1155,7 +1156,7 @@ final class QueueController {
         Map<String, Integer> counts = new HashMap<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
             String mode = state.gameOf(player.getUniqueId());
-            if (mode != null) {
+            if (mode != null && !RagoBots.isGameBot(player)) {
                 counts.merge(mode, 1, Integer::sum);
             }
         }
@@ -1167,7 +1168,7 @@ final class QueueController {
         int count = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID id = player.getUniqueId();
-            if (state.gameOf(id) != null && state.isInPrivateGame(id)) {
+            if (state.gameOf(id) != null && state.isInPrivateGame(id) && !RagoBots.isGameBot(id)) {
                 count++;
             }
         }

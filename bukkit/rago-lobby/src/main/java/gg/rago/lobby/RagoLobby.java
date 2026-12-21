@@ -2015,6 +2015,14 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if ((killer != null && state.countsNothing(killer)) || (victim != null && state.countsNothing(victim))) {
             return;
         }
+        if (RagoBots.isGameBot(victim)) {
+            // a RagoBot of a game's own (Bot Lanes' waves) slain: no kill in anybody's stats
+            return;
+        }
+        if (RagoBots.isGameBot(killer)) {
+            // slain by a RagoBot of a game's own: a death all the same, nobody's kill
+            killer = null;
+        }
         checkWeek();
         stats.kill(modeId, killer, victim, finalKill);
         if (killer != null && !killer.equals(victim)) {
@@ -2168,6 +2176,32 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public Player summonBot(String mode, Location at, boolean strong) {
+        return bots == null ? null : bots.summon(mode, at, strong);
+    }
+
+    @Override
+    public void botTarget(UUID bot, Player target) {
+        if (bots != null) {
+            bots.target(bot, target);
+        }
+    }
+
+    @Override
+    public void dismissBot(UUID bot) {
+        if (bots != null) {
+            bots.dismiss(bot);
+        }
+    }
+
+    @Override
+    public void botSkill(UUID bot, boolean strong) {
+        if (bots != null) {
+            bots.skill(bot, strong);
+        }
+    }
+
+    @Override
     public void teamsChanged(List<List<UUID>> teams) {
         for (Map.Entry<UUID, List<UUID>> opponents : opponentsOf(teams).entrySet()) {
             if (state.gameOf(opponents.getKey()) != null) {
@@ -2284,6 +2318,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void setGameSidebar(Player player, List<String> lines) {
+        if (RagoBots.isGameBot(player)) {
+            // a RagoBot of a game's own (Bot Lanes' waves) has no screen to show it on
+            return;
+        }
         scoreboard.setGameLines(player.getUniqueId(), lines);
         scoreboard.update(player);
     }

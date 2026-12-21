@@ -750,7 +750,14 @@ final class BedwarsSettings {
          * one of the beacons lit in turn, ten seconds inside it, contested; only the loot brought out
          * counts, a death loses it all; a haul of the season ({@link SkyHeistGame}, sky-heist:).
          */
-        SKY_HEIST("sky-heist");
+        SKY_HEIST("sky-heist"),
+        /**
+         * Bot Lanes (Abel's advanced list of new modes, item 8: Bed Wars as a MOBA): on its own map,
+         * Rago Lanes ({@link BotLanesMap}), three lanes over the void, each team's RagoBots bridge
+         * along them in waves to the towers and the bed of the other; the bed is shielded while all
+         * its team's towers stand ({@link BotLanesGame}, bot-lanes:).
+         */
+        BOT_LANES("bot-lanes");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -857,6 +864,8 @@ final class BedwarsSettings {
     private ChainedRules chained = ChainedRules.DEFAULT;
     /** sky-heist: see {@link SkyHeistRules}. */
     private SkyHeistRules skyHeist = SkyHeistRules.DEFAULT;
+    /** bot-lanes: see {@link BotLanesRules}. */
+    private BotLanesRules botLanes = BotLanesRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** pick-ban: see {@link PickBanRules}. */
@@ -1035,6 +1044,7 @@ final class BedwarsSettings {
         settings.livingBed = livingBed(config);
         settings.chained = chained(config);
         settings.skyHeist = skyHeist(config);
+        settings.botLanes = botLanes(config);
         settings.scenarios = scenarios(config);
         settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
@@ -2094,6 +2104,103 @@ final class BedwarsSettings {
     }
 
     /**
+     * bot-lanes: the waves, the towers and the shields of Bot Lanes, in seconds, blocks and points of
+     * health. Choices of Claude, to set in game with Abel (À VÉRIFIER).
+     */
+    static final class BotLanesRules {
+        static final BotLanesRules DEFAULT = new BotLanesRules(30, 15, 2, 100, 2, 3, 6, 2, 4, 2, 6, 12 * 60,
+                new int[] {300, 600, 900, 1200, 1500, 2100});
+
+        /** A wave of RagoBots for each lane of each team every this many seconds (vague-secondes)... */
+        final int waveSeconds;
+        /** ...the first one this many seconds after the start (premiere-vague-secondes). */
+        final int firstWaveSeconds;
+        /**
+         * The RagoBots of a team on a lane at most at once (bots-par-voie): a wave sends one more to
+         * a lane short of them; three lanes, so three times as many for each team at most.
+         */
+        final int botsPerLane;
+        /** The health of a tower (vie-tour). */
+        final int towerHealth;
+        /** What a tower loses each second for each enemy RagoBot at its foot (siege-bot)... */
+        final int botSiege;
+        /** ...and for each enemy player there, only with one of their RagoBots there too (siege-joueur). */
+        final int playerSiege;
+        /** How far from its core a tower is at its foot, across (rayon-tour). */
+        final int towerRadius;
+        /** A tower strikes the nearest enemy at its foot every this many seconds (tir-secondes)... */
+        final int boltSeconds;
+        /** ...for this much damage, in half hearts, its RagoBots first (tir-degats). */
+        final int boltDamage;
+        /** The gold for killing an enemy RagoBot (or-par-bot). */
+        final int goldPerBot;
+        /** The gold for each player of the team that takes a tower (or-par-tour). */
+        final int goldPerTower;
+        /** When the shields of the beds fall even with all their towers up, in seconds of game (fin-des-boucliers, in minutes). */
+        final int shieldsDown;
+        /** The six timed events, in seconds of game (evenements:, in minutes). */
+        private final int[] events;
+
+        BotLanesRules(int waveSeconds, int firstWaveSeconds, int botsPerLane, int towerHealth, int botSiege, int playerSiege,
+                int towerRadius, int boltSeconds, int boltDamage, int goldPerBot, int goldPerTower, int shieldsDown, int[] events) {
+            this.waveSeconds = waveSeconds;
+            this.firstWaveSeconds = firstWaveSeconds;
+            this.botsPerLane = botsPerLane;
+            this.towerHealth = towerHealth;
+            this.botSiege = botSiege;
+            this.playerSiege = playerSiege;
+            this.towerRadius = towerRadius;
+            this.boltSeconds = boltSeconds;
+            this.boltDamage = boltDamage;
+            this.goldPerBot = goldPerBot;
+            this.goldPerTower = goldPerTower;
+            this.shieldsDown = shieldsDown;
+            this.events = events.clone();
+        }
+
+        /** The six timed events, in seconds of game. */
+        int[] events() {
+            return events.clone();
+        }
+
+        /** The RagoBots of a team at most: those of its three lanes. */
+        int botsPerTeam() {
+            return BotLanesMap.LANES * botsPerLane;
+        }
+    }
+
+    /** bot-lanes: see {@link BotLanesRules} ({@link BotLanesRules#DEFAULT} for each one missing). */
+    static BotLanesRules botLanes(ConfigurationSection config) {
+        BotLanesRules base = BotLanesRules.DEFAULT;
+        String at = "bot-lanes";
+        int[] times = base.events();
+        double[] minutes = new double[times.length];
+        for (int i = 0; i < times.length; i++) {
+            minutes[i] = times[i] / 60.0;
+        }
+        int[] events = events(config, at + ".evenements.", minutes);
+        double shields = config.getDouble(at + ".fin-des-boucliers", base.shieldsDown / 60.0);
+        int shieldsDown = (int) Math.round(shields * 60);
+        if (shieldsDown < 60 || shieldsDown > events[4]) {
+            throw new IllegalArgumentException(at + ".fin-des-boucliers: in minutes of game, from 1 to fin-des-lits");
+        }
+        return new BotLanesRules(
+                bounded(config, at + ".vague-secondes", base.waveSeconds, 10, 120),
+                bounded(config, at + ".premiere-vague-secondes", base.firstWaveSeconds, 3, 120),
+                bounded(config, at + ".bots-par-voie", base.botsPerLane, 1, 3),
+                bounded(config, at + ".vie-tour", base.towerHealth, 10, 1000),
+                bounded(config, at + ".siege-bot", base.botSiege, 0, 50),
+                bounded(config, at + ".siege-joueur", base.playerSiege, 0, 50),
+                bounded(config, at + ".rayon-tour", base.towerRadius, 3, 8),
+                bounded(config, at + ".tir-secondes", base.boltSeconds, 1, 10),
+                bounded(config, at + ".tir-degats", base.boltDamage, 0, 20),
+                bounded(config, at + ".or-par-bot", base.goldPerBot, 0, 16),
+                bounded(config, at + ".or-par-tour", base.goldPerTower, 0, 64),
+                shieldsDown,
+                events);
+    }
+
+    /**
      * A list of whole numbers of the config (the default when it is missing), each from min to max,
      * sorted from the smallest (a number given twice is refused).
      */
@@ -3046,6 +3153,11 @@ final class BedwarsSettings {
     /** The settings of Sky Heist. */
     SkyHeistRules skyHeist() {
         return skyHeist;
+    }
+
+    /** The settings of Bot Lanes. */
+    BotLanesRules botLanes() {
+        return botLanes;
     }
 
     /** The settings of RBW Scenarios. */

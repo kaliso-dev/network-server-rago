@@ -155,6 +155,7 @@ class BedwarsSettingsTest {
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
                 "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3", "sky-heist-solo", "sky-heist-duo",
+                "bot-lanes-2v2", "bot-lanes-3v3",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -545,6 +546,21 @@ class BedwarsSettingsTest {
         assertEquals(0, heist.pearls, "the pearls are found in the chests");
         assertEquals(Arrays.asList(GameItem.GRAPPLE_ROD, GameItem.DECOY, GameItem.RECALL, GameItem.SMOKE_BOMB,
                 GameItem.SONAR), settings.specialItems().offered(BedwarsSettings.Kind.SKY_HEIST), "found in its chests");
+        // Bot Lanes (Abel's advanced list of new modes, 8): Bed Wars with RagoBots on three lanes, on its own map
+        for (String lanes : Arrays.asList("bot-lanes-2v2", "bot-lanes-3v3")) {
+            assertEquals(BedwarsSettings.Kind.BOT_LANES, settings.kind(lanes), lanes);
+            assertEquals(Arrays.asList(BotLanesMap.WORLD), settings.mapsOf(lanes), "Rago Lanes");
+        }
+        BedwarsSettings.BotLanesRules lanes = settings.botLanes();
+        assertEquals(30, lanes.waveSeconds, "Abel: a wave every 30 s");
+        for (java.lang.reflect.Field field : BedwarsSettings.BotLanesRules.class.getDeclaredFields()) {
+            if (field.getType() == int.class && !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                assertEquals(field.get(BedwarsSettings.BotLanesRules.DEFAULT), field.get(lanes),
+                        "bot-lanes: of the config.yml is the default: " + field.getName());
+            }
+        }
+        assertArrayEquals(BedwarsSettings.BotLanesRules.DEFAULT.events(), lanes.events());
+        assertEquals(6, lanes.botsPerTeam(), "two on each of the three lanes");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -897,6 +913,39 @@ class BedwarsSettingsTest {
                     wrong);
             assertTrue(error.getMessage().startsWith("sky-heist."), error.getMessage());
         }
+    }
+
+    @Test
+    void theRulesOfBotLanesStayInTheirBounds() throws Exception {
+        BedwarsSettings.BotLanesRules defaults = BedwarsSettings.botLanes(new YamlConfiguration());
+        assertEquals(BedwarsSettings.BotLanesRules.DEFAULT.waveSeconds, defaults.waveSeconds, "the defaults when bot-lanes: is missing");
+        assertEquals(12 * 60, defaults.shieldsDown, "the shields fall at 12:00");
+        assertArrayEquals(BedwarsSettings.BotLanesRules.DEFAULT.events(), defaults.events());
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("bot-lanes:\n  vague-secondes: 45\n  bots-par-voie: 1\n  siege-bot: 0\n  fin-des-boucliers: 2.5\n"
+                + "  evenements:\n    fin-des-lits: 30\n    fin-de-partie: 40\n");
+        BedwarsSettings.BotLanesRules open = BedwarsSettings.botLanes(set);
+        assertEquals(45, open.waveSeconds);
+        assertEquals(1, open.botsPerLane);
+        assertEquals(3, open.botsPerTeam(), "one on each lane");
+        assertEquals(0, open.botSiege, "RagoBots that never hurt a Tower");
+        assertEquals(150, open.shieldsDown, "minutes and a half");
+        assertEquals(1800, open.events()[4]);
+        assertEquals(2400, open.events()[5]);
+        assertEquals(BedwarsSettings.BotLanesRules.DEFAULT.towerHealth, open.towerHealth, "the rest by default");
+        for (String wrong : new String[] {"vague-secondes: 9", "vague-secondes: 121", "premiere-vague-secondes: 2",
+                "bots-par-voie: 0", "bots-par-voie: 4", "vie-tour: 9", "vie-tour: 1001", "siege-bot: -1", "siege-joueur: 51",
+                "rayon-tour: 2", "rayon-tour: 9", "tir-secondes: 0", "tir-degats: 21", "or-par-bot: 17", "or-par-tour: 65",
+                "fin-des-boucliers: 0.5", "fin-des-boucliers: 26"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("bot-lanes:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.botLanes(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("bot-lanes."), error.getMessage());
+        }
+        YamlConfiguration backwards = new YamlConfiguration();
+        backwards.loadFromString("bot-lanes:\n  evenements:\n    fin-des-lits: 40\n");
+        assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.botLanes(backwards), "the beds go after the end");
     }
 
     @Test

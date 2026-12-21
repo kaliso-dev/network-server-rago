@@ -561,7 +561,8 @@ final class LobbyScoreboard {
         }
         lines.add(blank(2));
         lines.add(ChatColor.WHITE + "Ping: " + pingText(pingOf(player)));
-        lines.add(ChatColor.WHITE + "Players: " + ChatColor.GREEN + String.format(java.util.Locale.US, "%,d", Bukkit.getOnlinePlayers().size()));
+        lines.add(ChatColor.WHITE + "Players: " + ChatColor.GREEN + String.format(java.util.Locale.US, "%,d",
+                Math.max(0, Bukkit.getOnlinePlayers().size() - RagoBots.gameBotsOnline())));
         List<GameMode> waiting = queues.queuesOf(player);
         if (!waiting.isEmpty()) {
             lines.add(blank(3));

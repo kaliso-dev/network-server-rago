@@ -288,6 +288,39 @@ public interface LobbyService {
     }
 
     /**
+     * A RagoBot of a game's own (Bot Lanes: the bots of each team that push its lanes), not a
+     * player of the game: it joins the server, then stands at this place, and plays as the game
+     * tells it ({@link #botGoal}, {@link #botTarget}) with the realistic skill of the RagoBot of a
+     * player alone (strong: the one of the parties), bridging and digging the wool and end stone in
+     * its way. The game gives it its kit, its team colour, and dismisses it ({@link #dismissBot})
+     * when it is done; one left without orders for half a minute, or found in the lobby, leaves by
+     * itself. The mode is the one of the game (the RagoBot is in that game for the lobby: its
+     * scoreboard and its queues). Null when none can come: RagoBot off, the server's cap of game
+     * RagoBots reached (ragobot.bots-de-partie), its body failed.
+     */
+    default Player summonBot(String mode, Location at, boolean strong) {
+        return null;
+    }
+
+    /**
+     * The player (or RagoBot) this game's own RagoBot fights now, chosen by the game; null: nobody,
+     * it goes on to its goal. A RagoBot that is not a game's own ignores it.
+     */
+    default void botTarget(UUID bot, Player target) {
+    }
+
+    /** The game is done with this RagoBot of its own ({@link #summonBot}): it leaves the server. */
+    default void dismissBot(UUID bot) {
+    }
+
+    /**
+     * This game's own RagoBot plays from now on with the skill of the RagoBot of the parties
+     * (strong) or of a player alone (Bot Lanes: the elite bots of a lane whose tower fell).
+     */
+    default void botSkill(UUID bot, boolean strong) {
+    }
+
+    /**
      * An item of another plugin in this player's lobby hotbar, in its last slot (that of the
      * profile) while it is set, as the red dye of an event the player waits for: a right click on
      * it runs {@code onUse}. It shows whenever they are in the lobby, and goes with a null item (or

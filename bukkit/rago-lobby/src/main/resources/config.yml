@@ -121,7 +121,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained, sky-heist]
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained, sky-heist, bot-lanes]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -211,7 +211,7 @@ categories:
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
       tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
-      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo]
+      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo, bot-lanes-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -491,6 +491,16 @@ groupes:
       - "in the sky, then get out at a"
       - "beacon: only the loot you"
       - "extract counts. Solo or duo."
+  # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA): a player head, for the RagoBots of each
+  # team that push the lanes; a RagoBot mode, so last
+  bot-lanes:
+    nom: "&aBot Lanes"
+    icone: "SKULL_ITEM:3"
+    description:
+      - "Bed Wars on three lanes: your"
+      - "RagoBots bridge to their bed"
+      - "every 30 s. Escort them, take"
+      - "the towers. 2v2 or 3v3."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -1663,6 +1673,10 @@ ragobot:
   actif: true
   skin: qRago
   max: 10
+  # The RagoBots a game has of its own (Bot Lanes: the waves of each team), never counted in max nor
+  # with the players: at most this many online at once on the server (0 to 48; 0: none, the games
+  # play without). 24: two games of Bot Lanes 3v3 at their full pool, to keep the server light
+  bots-de-partie: 24
   # Boxing and Lobby Fight 1v1: step 1 of the owner's order of 22/11 (17h54), no new skill; the
   # Block Placement 1v1, 2v2 and its Red Rover: step 2, with the blocks; the Block edit 1v1 and its
   # Red Rover: step 3 (it opens the wall, hits through the hole, closes it); the Rotation 2v2 of a
@@ -2829,6 +2843,34 @@ modes:
       - "Sky Heist, two by two: up to"
       - "eight teams, the biggest haul"
       - "brought out wins."
+  # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA, « seul Rago a des bots qui bridgent »): three
+  # lanes over the void on RagoLanes, a map of its own the plugin makes (bot-lanes: in the config.yml of
+  # rago-bedwars); every 30 s a wave of RagoBots of each team bridges along each lane to the enemy bed
+  # (ragobot.bots-de-partie: how many at once on the server). A game of Bed Wars (generators, shop,
+  # upgrades): the game gives the kit of Bed Wars. Last in the Duels, as each RagoBot mode
+  bot-lanes-2v2:
+    nom: "&aBot Lanes 2v2"
+    categorie: duels
+    groupe: bot-lanes
+    icone: "SKULL_ITEM:3"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Bot Lanes, two against two:"
+      - "push your RagoBots down the"
+      - "lanes, break their towers."
+  bot-lanes-3v3:
+    nom: "&aBot Lanes 3v3"
+    categorie: duels
+    groupe: bot-lanes
+    icone: "SKULL_ITEM:3"
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Bot Lanes, three against three:"
+      - "a lane each, or all on one."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its

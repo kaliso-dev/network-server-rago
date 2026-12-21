@@ -121,6 +121,11 @@ modes:
   # Customs Depots, eight extraction pads, sixteen pods), made by the plugin the first time it is played
   sky-heist-solo: [RagoBullion]
   sky-heist-duo: [RagoBullion]
+  # Bot Lanes (Abel's advanced list of new modes, item 8: « Bed Wars façon MOBA »): RagoLanes, two keeps
+  # behind their rampart, three lanes over the void with a Tower of each team on each, the Forum and two
+  # Shrines in the middle, made by the plugin the first time it is played
+  bot-lanes-2v2: [RagoLanes]
+  bot-lanes-3v3: [RagoLanes]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
@@ -359,6 +364,13 @@ modes:
 #              eight pads (ten seconds in its circle, no enemy in it, no hit); one life, a death loses
 #              all one carries to the killer; only what is got out counts, the biggest haul wins; a
 #              board of the season's hauls (sky-heist: below)
+#   bot-lanes  Bot Lanes (Abel's advanced list of new modes, item 8: Bed Wars as a MOBA): on
+#              RagoLanes, a map the plugin makes, a game of Bed Wars (generators, shop, upgrades)
+#              with three lanes; every few seconds a wave of each team's RagoBots (summoned by
+#              the lobby, ragobot.bots-de-partie) bridges down each lane to the enemy Tower,
+#              then the Gate, then the bed; a Tower falls only to RagoBots (faster with their
+#              players), strikes the enemies in its ring; a bed is shielded while its three
+#              Towers stand (bot-lanes: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -520,6 +532,8 @@ jeux:
   chained-3v3: chained
   sky-heist-solo: sky-heist
   sky-heist-duo: sky-heist
+  bot-lanes-2v2: bot-lanes
+  bot-lanes-3v3: bot-lanes
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -984,6 +998,40 @@ sky-heist:
   dernier-appel-secondes: 480
   duree-secondes: 600
   extraction-secondes: 10
+
+# Bot Lanes (Abel's advanced list of new modes, item 8: « 3 voies au-dessus du vide ; toutes les 30 s,
+# des RagoBots de chaque équipe bridgent vers le lit d'en face et creusent sa défense ; on escorte les siens
+# et on tue ceux d'en face »): a wave every vague-secondes (10 to 120), the first at premiere-vague-secondes
+# (3 to 120), fills each lane of each team up to bots-par-voie RagoBots (1 to 3; the server's cap
+# ragobot.bots-de-partie of the lobby holds for all the games: a team never has more than the other). A Tower
+# has vie-tour health (10 to 1000); it loses siege-bot a second for each enemy RagoBot in its ring
+# (rayon-tour blocks, 3 to 8), and siege-joueur for each enemy player there while their RagoBots are there too
+# (0 to 50 each); every tir-secondes (1 to 10) it strikes the nearest enemy in its ring, RagoBots first, for
+# tir-degats (0 to 20, half hearts, no knockback). Gold for each RagoBot slain (or-par-bot, 0 to 16) and for
+# each player of the team that takes a Tower (or-par-tour, 0 to 64). A bed is shielded while all the Towers of
+# its team stand, until fin-des-boucliers (minutes of game, 1 to fin-des-lits). evenements: as those of a game,
+# in minutes; at fin-de-partie the team with more Towers standing wins, else a draw. The 30 s are Abel's; the
+# other values are choices of Claude, to set in game with Abel (À VÉRIFIER).
+bot-lanes:
+  vague-secondes: 30
+  premiere-vague-secondes: 15
+  bots-par-voie: 2
+  vie-tour: 100
+  siege-bot: 2
+  siege-joueur: 3
+  rayon-tour: 6
+  tir-secondes: 2
+  tir-degats: 4
+  or-par-bot: 2
+  or-par-tour: 6
+  fin-des-boucliers: 12
+  evenements:
+    diamant-2: 5
+    emeraude-2: 10
+    diamant-3: 15
+    emeraude-3: 20
+    fin-des-lits: 25
+    fin-de-partie: 35
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your
