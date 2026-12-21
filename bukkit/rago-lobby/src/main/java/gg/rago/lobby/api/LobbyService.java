@@ -461,4 +461,46 @@ public interface LobbyService {
             Consumer<Player> onHit) {
         return null;
     }
+
+    /**
+     * True if this player plays a game that moves the ELO now: a ranked mode, from its queue (not a
+     * party's game nor a /duel), not watched. Asked when a game starts: once the player is gone, the
+     * lobby forgets it. False by default.
+     */
+    default boolean ratedGame(UUID player) {
+        return false;
+    }
+
+    /**
+     * A race against the recorded run of another player is over (an asynchronous mode, Ghost
+     * Ranked): a game for the player who raced only. outcome: 1 won, -1 lost, 0 a draw. rated: what
+     * {@link #ratedGame} said when the race started. ghostOwner: whose run it was (kept as the
+     * opponent of the ranked game: their ban for cheating gives back the ELO lost to their run), null
+     * for a run of the server. Nothing by default.
+     */
+    default void recordRace(String modeId, UUID player, int outcome, UUID ghostOwner, boolean rated) {
+    }
+
+    /** True if this player is banned from the server now; false by default. */
+    default boolean banned(UUID player) {
+        return false;
+    }
+
+    /**
+     * How a ghost of this player looks: {name, skin value, skin signature}, Mojang's signed skin ("" for
+     * none); the nick and no skin for a nicked player. Null by default.
+     */
+    default String[] ghostLook(Player player) {
+        return null;
+    }
+
+    /**
+     * A figure of a player with this name (16 characters at most, colour codes included) and this
+     * signed skin ("" for Steve), at this place, that these viewers see: no entity on the server (the
+     * ghost of Ghost Ranked). Null when the lobby cannot make one (by default).
+     */
+    default GhostFigure spawnFigure(String name, String skinValue, String skinSignature, Location at,
+            Collection<? extends Player> viewers) {
+        return null;
+    }
 }

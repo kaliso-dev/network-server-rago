@@ -317,7 +317,8 @@ final class QueueController {
      */
     private boolean joinFromGame(Player player, GameMode mode, String map) {
         UUID id = player.getUniqueId();
-        if (Matchmaker.alone(mode) || settings.privateRoutes().containsKey(mode.id()) || !canLetGo(player)) {
+        // a ranked mode played alone (Ghost Ranked) goes through its queue, so that it is rated
+        if (Matchmaker.alone(mode) && !mode.ranked() || settings.privateRoutes().containsKey(mode.id()) || !canLetGo(player)) {
             return false;
         }
         if (lobby.isFrozen(id)) {
@@ -344,7 +345,8 @@ final class QueueController {
         UUID id = player.getUniqueId();
         String from = state.gameOf(id);
         MatchHost host = hosts.get(mode.id());
-        if (from == null || !hosts.containsKey(from) || host == null || !Matchmaker.alone(mode)
+        // a ranked mode played alone (Ghost Ranked) is not switched to: started so, it would not be rated
+        if (from == null || !hosts.containsKey(from) || host == null || !Matchmaker.alone(mode) || mode.ranked()
                 || settings.privateRoutes().containsKey(mode.id()) || lobby.isFrozen(id) || !isPlayable(mode.id())) {
             return false;
         }

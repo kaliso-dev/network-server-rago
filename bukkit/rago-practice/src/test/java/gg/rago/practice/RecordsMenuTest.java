@@ -67,8 +67,10 @@ class RecordsMenuTest {
                 assertEquals(board.id, Records.fromKey(Records.toKey(board.id)), "the file gives it back");
             }
         }
-        assertEquals(22, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
-                + " the timed bridge on Bed Fight and on Archway (4/12), Fireball Lab (5/12), Bed Rush (6/12)");
+        assertEquals(23, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
+                + " the timed bridge on Bed Fight and on Archway (4/12), Fireball Lab (5/12), Bed Rush (6/12), Ghost Ranked");
+        assertEquals(Arrays.asList("ghost-ranked.sakura", "ghost-ranked.frost", "ghost-ranked.ember", "ghost-ranked.jade"),
+                idsOf(RecordCatalog.of("ghost-ranked")), "a record for each course of Ghost Ranked, its time");
         assertEquals(Arrays.asList("fireball-lab.fireball", "fireball-lab.tnt"), idsOf(RecordCatalog.of("fireball-lab")),
                 "a record for each level of Fireball Lab, its points");
         assertFalse(board("fireball-lab.tnt").timed(), "points: the most is the best");

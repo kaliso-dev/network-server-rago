@@ -67,6 +67,8 @@ public final class RagoPractice extends JavaPlugin {
     private PlayerCourses courses;
     /** How often courses.yml is written, if something changed: ten seconds. */
     static final long COURSES_SAVE_TICKS = 200L;
+    /** The ghosts of Ghost Ranked (ghosts.yml), or null while the plugin starts. */
+    private GhostStore ghosts;
     /** The challenge of the day (/challenge). */
     private Challenges challenges;
     private final List<String> hosted = new ArrayList<>();
@@ -154,6 +156,9 @@ public final class RagoPractice extends JavaPlugin {
         courses = new PlayerCourses(this, new File(getDataFolder(), "courses.yml"));
         courses.load();
         getServer().getScheduler().runTaskTimer(this, courses::saveIfChanged, COURSES_SAVE_TICKS, COURSES_SAVE_TICKS);
+        ghosts = new GhostStore(this, new File(getDataFolder(), "ghosts.yml"));
+        ghosts.load();
+        getServer().getScheduler().runTaskTimer(this, ghosts::saveIfChanged, COURSES_SAVE_TICKS, COURSES_SAVE_TICKS);
         challenges = new Challenges(this, challengeSettings(config), challengeFile);
 
         spectators = new Spectators(this);
@@ -440,6 +445,39 @@ public final class RagoPractice extends JavaPlugin {
         // adverse le plus rapidement en bridgant »), on the last row too: a copy of each Bed Wars map of
         // four teams, the map chosen in the lobby
         registerBedRush(config);
+        // Ghost Ranked (Abel's list of new modes, item 5: « les fantômes de Trackmania »), on the last
+        // row: a ranked race alone against the ghost of a player of about one's ELO; the courses of the
+        // plugin, swapped in a zone as the races need them; the ghosts in ghosts.yml
+        ghosts.settings(ghostSettings(config));
+        GhostRace.Zones ghostZones = new GhostRace.Zones();
+        register(GhostRace.MODE_ID, (h, m, a, t) -> new GhostRace(h, m, a, t, ghosts, ghostZones), slots, GhostCourse.SPACING,
+                false);
+    }
+
+    /** ghost-ranked: the search of a ghost, the rating of the ghosts, the server's ghost; the defaults when they are wrong. */
+    private GhostStore.Settings ghostSettings(FileConfiguration config) {
+        GhostStore.Settings defaults = GhostStore.DEFAULTS;
+        String section = GhostRace.MODE_ID;
+        List<Integer> widths = config.getIntegerList(section + ".ecarts-elo");
+        int[] windows = new int[widths.size()];
+        for (int i = 0; i < windows.length; i++) {
+            windows[i] = widths.get(i);
+        }
+        if (!config.isList(section + ".ecarts-elo")) {
+            windows = defaults.windows;
+        }
+        int recent = config.getInt(section + ".recents", defaults.recent);
+        int perCourse = config.getInt(section + ".fantomes-par-parcours", defaults.perCourse);
+        double k = config.getDouble(section + ".k-fantome", defaults.k);
+        int grace = config.getInt(section + ".apres-le-fantome-secondes", defaults.graceSeconds);
+        double slowest = config.getDouble(section + ".fantome-du-serveur.vitesse-min", defaults.slowest);
+        double fastest = config.getDouble(section + ".fantome-du-serveur.vitesse-max", defaults.fastest);
+        String problem = GhostStore.Settings.check(windows, recent, perCourse, k, grace, slowest, fastest);
+        if (problem != null) {
+            getLogger().warning(section + " in config.yml: " + problem + ". Ghost Ranked plays with its default settings.");
+            return defaults;
+        }
+        return new GhostStore.Settings(windows, recent, perCourse, k, grace, slowest, fastest);
     }
 
     /** battle-rush: the points and the seconds of the blocks; the defaults when they are wrong. */
@@ -1511,6 +1549,10 @@ public final class RagoPractice extends JavaPlugin {
         if (courses != null) {
             // the drafts and the times of the last seconds: at once
             courses.saveNow();
+        }
+        if (ghosts != null) {
+            // the ghosts and the ratings of the last races: at once
+            ghosts.saveNow();
         }
         events = null;
         if (lobby != null) {

@@ -363,6 +363,28 @@ final class StatsBook {
     }
 
     /**
+     * A race against the recorded run of another player is over (Ghost Ranked, an asynchronous
+     * mode): only the player who raced has a game, won or lost, with its XP. Rated (from the queue),
+     * it moves their ELO by their division as a 1v1 would ({@link EloLadder}) and their own win
+     * streak; the owner of the run, who did not play, keeps theirs; no team streak. Returns the
+     * stats that changed (none for a RagoBot).
+     */
+    List<PlayerStats> raced(GameMode mode, UUID player, boolean won, Names names, long millis, boolean rated) {
+        List<PlayerStats> changed = new ArrayList<>();
+        if (!counted.test(player)) {
+            return changed;
+        }
+        String day = StatsPeriod.dayKey(millis);
+        String week = StatsPeriod.weekKey(millis);
+        Integer newElo = mode.ranked() && rated ? ladder.after(elo(player, mode.id()), won, false) : null;
+        PlayerStats stats = play(player, names, mode.id(), won, day, week, newElo, rated);
+        stats.earnXp(boosted(player, won ? levels.winXp() : levels.lossXp()), day, week);
+        changed.add(stats);
+        forgetRankings();
+        return changed;
+    }
+
+    /**
      * A game of this mode without a winner (the time ran out, nobody left standing): a game played
      * for each of its players, with the XP of a game played, neither a win nor a loss. Neither the
      * ELO nor any win streak moves. Returns the stats that changed.

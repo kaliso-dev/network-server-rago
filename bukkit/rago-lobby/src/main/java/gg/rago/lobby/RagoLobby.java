@@ -111,6 +111,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private Nicks nicks;
     /** The clones only the clients see: the Decoy of the Bed Wars modes ({@link #spawnClone}). */
     private PlayerClones clones;
+    private GhostFigures figures;
     private HeadLines headLines;
     private ProfileMenu profileMenu;
     private TitlesMenu titlesMenu;
@@ -431,6 +432,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         nicks.start();
         clones = new PlayerClones(this);
         clones.start();
+        figures = new GhostFigures(this);
+        figures.start();
         profiles.names().setNicks(nicks::nick);
         headLines = new HeadLines(world, this::headLine);
         headLines.start();
@@ -556,6 +559,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         if (clones != null) {
             clones.stop();
+        }
+        if (figures != null) {
+            figures.stop();
         }
         if (kitEditor != null) {
             kitEditor.closeAll();
@@ -2021,6 +2027,52 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     public gg.rago.lobby.api.PlayerClone spawnClone(Player owner, Location at, ItemStack held,
             java.util.Collection<? extends Player> viewers, java.util.function.Consumer<Player> onHit) {
         return clones == null ? null : clones.spawn(owner, at, held, viewers, onHit);
+    }
+
+    @Override
+    public gg.rago.lobby.api.GhostFigure spawnFigure(String name, String skinValue, String skinSignature, Location at,
+            java.util.Collection<? extends Player> viewers) {
+        return figures == null ? null : figures.spawn(name, skinValue, skinSignature, at, viewers);
+    }
+
+    @Override
+    public String[] ghostLook(Player player) {
+        String nick = nicks == null ? null : nicks.nick(player.getUniqueId());
+        // a nicked player's ghost keeps the nick, and no skin of theirs (as in the replays)
+        Skin skin = nick == null ? Skin.of(player) : null;
+        return new String[] {nick == null ? player.getName() : nick, skin == null ? "" : skin.value(),
+            skin == null ? "" : skin.signature()};
+    }
+
+    @Override
+    public boolean banned(UUID player) {
+        return punishments != null && punishments.ban(player) != null;
+    }
+
+    @Override
+    public boolean ratedGame(UUID player) {
+        String modeId = state.gameOf(player);
+        return modeId != null && playsRated(player, modeId);
+    }
+
+    @Override
+    public void recordRace(String modeId, UUID player, int outcome, UUID ghostOwner, boolean rated) {
+        GameMode mode = settings.catalog().get(modeId);
+        if (mode == null || stats == null) {
+            getLogger().warning("Race of an unknown mode ignored: " + modeId);
+            return;
+        }
+        List<UUID> racer = Collections.singletonList(player);
+        if (isPrivate(racer) || isOwnerToolGame(racer)) {
+            return;
+        }
+        // the lobby may have forgotten a player who left the race: the game says whether it was rated
+        checkWeek();
+        stats.raced(mode, player, outcome, ghostOwner, rated && !isUnrated(racer));
+        if (outcome > 0) {
+            cosmetics.win(player);
+        }
+        gameKills.remove(player);
     }
 
     @Override

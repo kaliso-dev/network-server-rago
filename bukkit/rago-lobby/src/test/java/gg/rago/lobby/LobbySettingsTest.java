@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(161, settings.modes().size(), "Sky Heist Solo and Duo (Abel's list of new modes, item 4), Chained 2v2 and 3v3, Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(162, settings.modes().size(), "Ghost Ranked (Abel's list of new modes, item 5), Sky Heist Solo and Duo (Abel's list of new modes, item 4), Chained 2v2 and 3v3, Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -1130,8 +1130,8 @@ class LobbySettingsTest {
     void rankedHoldsEveryRankedModeWithItsOwnElo() throws Exception {
         LobbySettings settings = LobbySettings.load(bundledConfig());
         List<LobbySettings.Entry> entries = settings.entriesIn("classe");
-        assertEquals(6, entries.size(), "Ranked Bedwars as one item, then the great duels in 1v1 (the owner's choice, 22/11), five"
-                + " since the Ranked Bridge Fight left (29/11)");
+        assertEquals(7, entries.size(), "Ranked Bedwars as one item, then the great duels in 1v1 (the owner's choice, 22/11), five"
+                + " since the Ranked Bridge Fight left (29/11), then Ghost Ranked (Abel's list of new modes, item 5), last");
         assertEquals("ranked", entries.get(0).group.id());
         String[][] twins = {{"ranked-bed-fight-1v1", "bed-fight-1v1"}, {"ranked-top-bridge-1v1", "top-bridge-1v1"},
             {"ranked-block-fight-1v1", "block-fight-1v1"},
@@ -1159,6 +1159,26 @@ class LobbySettingsTest {
             }
         }
         assertEquals("ranked", settings.display("skyrise-1v1").category(), "the RBW situations stay in RBW Modes");
+    }
+
+    @Test
+    void ghostRankedIsARankedModePlayedAloneLastInRanked() throws Exception {
+        // Abel's list of new modes, item 5: a ranked 1v1 played alone against the ghost of another player's run
+        LobbySettings settings = LobbySettings.load(bundledConfig());
+        List<LobbySettings.Entry> entries = settings.entriesIn("classe");
+        assertEquals("ghost-ranked", entries.get(entries.size() - 1).mode.mode().id(), "last in Ranked");
+        GameMode ghost = settings.catalog().get("ghost-ranked");
+        assertTrue(ghost.ranked(), "its own ELO, a new stat key: no ELO of another mode moves");
+        assertTrue(ghost.asynchronous());
+        assertEquals(1, ghost.teams());
+        assertEquals(1, ghost.playersPerTeam());
+        assertEquals("classe", settings.display("ghost-ranked").category());
+        assertEquals(Material.GHAST_TEAR, settings.display("ghost-ranked").icon());
+        for (GameMode mode : settings.catalog().all()) {
+            if (!mode.id().equals("ghost-ranked")) {
+                assertFalse(mode.asynchronous(), mode.id() + ": played against others");
+            }
+        }
     }
 
     @Test
@@ -1456,6 +1476,8 @@ class LobbySettingsTest {
         assertInvalid("modes:\n  Sumo:\n    nom: Sumo\n", "modes.Sumo");
         assertInvalid("modes:\n  sumo:\n    icone: PAS_UN_OBJET\n", "modes.sumo.icone");
         assertInvalid("modes:\n  sumo:\n    equipes: 1\n    classe: true\n", "modes.sumo");
+        // asynchrone (Ghost Ranked): played alone only
+        assertInvalid("modes:\n  sumo:\n    equipes: 2\n    classe: true\n    asynchrone: true\n", "modes.sumo");
         assertInvalid("monde: 'mon lobby'\nmodes:\n  sumo: {}\n", "monde");
         assertInvalid("file:\n  ecart-elo-secondes: 0\nmodes:\n  sumo: {}\n", "file");
         assertInvalid("titre: '&b&lUN TITRE BEAUCOUP TROP LONG POUR 1.8'\nmodes:\n  sumo: {}\n", "titre");

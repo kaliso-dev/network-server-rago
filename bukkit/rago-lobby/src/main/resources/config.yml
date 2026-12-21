@@ -1739,6 +1739,8 @@ outils-owner:
 #   cache              true: not in the selector, played only through a private game or an
 #                      event, or holding the kit that other modes play (kit-de:)
 #   classe             true for a ranked mode (ELO)
+#   asynchrone         true for a mode played alone against the recorded run of another player
+#                      (Ghost Ranked): one team of one player, ranked all the same; false by default
 #   description        the lines under the name
 #   kit                the items the mode gives, which players arrange as they like with the kit
 #                      editor (the book of the lobby hotbar). A list: the first item goes in the
@@ -1865,6 +1867,23 @@ modes:
     description:
       - "Boxing, ranked: first to 100"
       - "hits, your ELO follows."
+  # Ghost Ranked (Abel's list of modes, item 5): a ranked 1v1 played alone, a bridge and clutch race
+  # against the ghost of the run of another player of your ELO, recorded earlier (ghost-ranked: in the
+  # config.yml of rago-practice: the courses, the ghosts kept). Its own ELO; last in Ranked.
+  ghost-ranked:
+    nom: "&6Ghost Ranked"
+    categorie: classe
+    icone: GHAST_TEAR
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: true
+    asynchrone: true
+    description:
+      - "Race the ghost of a player"
+      - "of your ELO over a bridge and"
+      - "clutch course: beat their"
+      - "time, your ELO follows. Plays"
+      - "even when nobody is online."
   skyrise-1v1:
     nom: "&6RBW Sky Rise 1v1"
     categorie: ranked

@@ -962,8 +962,9 @@ final class LobbySettings {
         String name = colour(section.getString("nom", id));
         GameMode mode;
         try {
+            // asynchrone: alone against the recorded run of another player (Ghost Ranked), ranked in one team of one
             mode = new GameMode(id, name, section.getInt("equipes", 2), section.getInt("joueurs-par-equipe", 1),
-                    section.getBoolean("classe", false));
+                    section.getBoolean("classe", false), section.getBoolean("asynchrone", false));
         } catch (IllegalArgumentException e) {
             throw new IllegalArgumentException(where + ": " + e.getMessage(), e);
         }
