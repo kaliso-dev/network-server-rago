@@ -4057,7 +4057,7 @@ modes:
       - "yourself in and dig to the bed:"
       - "the time of each layer."
   # Block Pattern Practice (the owner's ask of 27/11), played by RagoPractice: the techniques of his
-  # video Block Method, one level each (the first ten), RagoBot running at the player.
+  # video Block Method, one level each (#1 to #34), RagoBot running at the player.
   block-pattern-practice:
     nom: "&bBlock Pattern Practice"
     categorie: entrainement
@@ -4069,7 +4069,7 @@ modes:
     description:
       - "RagoBot runs at you: place the"
       - "blocks of the technique, then"
-      - "hit it first. Ten techniques"
+      - "hit it first. 34 techniques"
       - "of Block Method, the dyes."
   bridge-chrono:
     nom: "&bTimed bridge"

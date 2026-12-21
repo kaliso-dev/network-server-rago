@@ -29,10 +29,12 @@ import org.bukkit.util.Vector;
 
 /**
  * Block Pattern Practice (the owner's ask of 27/11): the techniques of his video Block Method, one
- * level each ({@link BlockPatterns}), the first ten for now. RagoBot runs at the player along the
+ * level each ({@link BlockPatterns}), #1 to #34. RagoBot runs at the player along the
  * way of the technique, with a player's physics; the player places the technique's blocks (light
  * blue wool, shown by blue dust until placed), then hits RagoBot first: a success, its time on the
- * technique's board. RagoBot hits the player first, the time runs out or the player falls: the same
+ * technique's board. Some take the floor away for the round (a bridge of the player's wool over the
+ * void), and one is built by breaking two blocks of that bridge (red dust shows them). RagoBot hits
+ * the player first, the time runs out or the player falls: the same
  * technique again at once. After a success the next technique comes by itself (a setting turns it
  * off). Its hits hurt no one; it hits only what it sees, through no block. Main thread only.
  */
@@ -61,7 +63,7 @@ final class BlockPatternPractice extends Training {
     private final Setting guide = toggle("Show the pattern", true);
     private Zombie bot;
     private PatternBot brain;
-    /** The decor of this try (a tunnel): placed for the round, never broken. */
+    /** The decor of this try (a tunnel, a bed defense): placed for the round, never broken. */
     private final Set<Block> decor = new HashSet<>();
     /** True once every block of the technique was there in this try. */
     private boolean built;
@@ -146,6 +148,20 @@ final class BlockPatternPractice extends Training {
                     }
                 }
             }
+        }
+        // the void under its bridge: the floor and the two layers under it, back at the next restore
+        for (int[] box : technique.voids) {
+            for (int x = Math.min(box[0], box[2]); x <= Math.max(box[0], box[2]); x++) {
+                for (int z = Math.min(box[1], box[3]); z <= Math.max(box[1], box[3]); z++) {
+                    for (int y = 0; y >= -2; y--) {
+                        arena.mark(PatternBot.arenaX(x), y, z, Material.AIR, 0);
+                    }
+                }
+            }
+        }
+        // the bridge: the player's wool, theirs to break
+        for (int[] b : technique.bridge) {
+            arena.put(PatternBot.arenaX(b[0]), 1 + b[1], b[2], Material.WOOL, Shapes.LIGHT_BLUE);
         }
     }
 
@@ -299,29 +315,52 @@ final class BlockPatternPractice extends Training {
         }
     }
 
-    /** True if every block of the technique is there. */
+    /** True if every block of the technique is there, and every block of its bridge to cut is gone. */
     private boolean complete(BlockPatterns.Technique technique) {
-        for (int[] b : technique.blocks) {
-            if (!arena.block(PatternBot.arenaX(b[0]), 1 + b[1], b[2]).getType().isSolid()) {
-                return false;
-            }
-        }
-        return true;
+        return done(technique) == technique.blocks.length + technique.cuts.length;
     }
 
-    /** Blue dust in each place of the technique still empty. */
-    private void dust(BlockPatterns.Technique technique) {
-        World world = arena.world();
+    /** How many of the blocks of the technique are there, and of the blocks to cut gone. */
+    private int done(BlockPatterns.Technique technique) {
+        int done = 0;
         for (int[] b : technique.blocks) {
-            int x = PatternBot.arenaX(b[0]);
-            if (arena.block(x, 1 + b[1], b[2]).getType().isSolid()) {
-                continue;
+            if (arena.block(PatternBot.arenaX(b[0]), 1 + b[1], b[2]).getType().isSolid()) {
+                done++;
             }
-            for (double[] corner : CORNERS) {
-                Location at = arena.at(x + corner[0], 1 + b[1] + corner[1], b[2] + corner[2]);
-                // a count of 0: one dust exactly there, the offsets give its colour (light blue)
-                world.spigot().playEffect(at, Effect.COLOURED_DUST, 0, 0, 0.001f, 0.8f, 1f, 1f, 0, 48);
+        }
+        for (int[] b : technique.cuts) {
+            if (!arena.block(PatternBot.arenaX(b[0]), 1 + b[1], b[2]).getType().isSolid()) {
+                done++;
             }
+        }
+        return done;
+    }
+
+    /** Blue dust in each place of the technique still empty, red dust on each block still to cut. */
+    private void dust(BlockPatterns.Technique technique) {
+        for (int[] b : technique.blocks) {
+            dust(b, false, 0.001f, 0.8f, 1f);
+        }
+        for (int[] b : technique.cuts) {
+            dust(b, true, 1f, 0.001f, 0.001f);
+        }
+    }
+
+    /**
+     * Dust of this colour (red, green, blue) on the corners of this place while it is empty, or over
+     * its top while it is solid (inside a block it would not be seen).
+     */
+    private void dust(int[] b, boolean whileSolid, float red, float green, float blue) {
+        int x = PatternBot.arenaX(b[0]);
+        if (arena.block(x, 1 + b[1], b[2]).getType().isSolid() != whileSolid) {
+            return;
+        }
+        World world = arena.world();
+        for (double[] corner : CORNERS) {
+            double y = whileSolid ? 1.15 : corner[1];
+            Location at = arena.at(x + corner[0], 1 + b[1] + y, b[2] + corner[2]);
+            // a count of 0: one dust exactly there, the offsets give its colour
+            world.spigot().playEffect(at, Effect.COLOURED_DUST, 0, 0, red, green, blue, 1f, 0, 48);
         }
     }
 
@@ -403,15 +442,10 @@ final class BlockPatternPractice extends Training {
     @Override
     void trainingLines(List<String> lines) {
         BlockPatterns.Technique technique = technique();
-        int placed = 0;
-        for (int[] b : technique.blocks) {
-            if (arena.block(PatternBot.arenaX(b[0]), 1 + b[1], b[2]).getType().isSolid()) {
-                placed++;
-            }
-        }
+        int placed = done(technique);
         lines.add(ChatColor.WHITE + "Technique: " + ChatColor.AQUA + technique.name);
         lines.add(ChatColor.WHITE + "Blocks: " + (built ? ChatColor.GREEN : ChatColor.YELLOW) + placed + ChatColor.GRAY + "/"
-                + technique.blocks.length);
+                + (technique.blocks.length + technique.cuts.length));
         lines.add(ChatColor.WHITE + "Done: " + ChatColor.GREEN + successes + ChatColor.GRAY + " · Missed: " + ChatColor.RED
                 + fails);
     }

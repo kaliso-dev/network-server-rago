@@ -6,7 +6,9 @@
 //      training says the pattern is built; RagoBot comes, and the bot hits it first: done, and #2
 //      comes by itself;
 //   2. #2 Pillar: it places nothing; RagoBot runs at it and hits it first: #2 again;
-//   3. #10 Tunnel (the red dye, from #1 back to the last): the tunnel is there around the bot.
+//   3. the red dye from #1 back to the last, #34 Slot; the green one to the first after it, then up
+//      to #10 Tunnel: the tunnel is there around the bot; on to #15 Bridge block: the floor is gone
+//      on both sides of a bridge of light blue wool.
 //
 // Environment: KB_HOST (127.0.0.1), KB_PORT (25565).
 
@@ -161,26 +163,41 @@ async function main () {
   log(`RagoBot came from ${before} and hit first: #2 again`)
   await chatLine(/#2 Pillar: a pillar of two blocks/, 3000, from)
 
-  // 3. back to #1, then back again to the last, #10 Tunnel: its tunnel is there
-  for (const expected of [/#1 Block in front: place a block/, /#10 Tunnel: in a tunnel/]) {
+  // 3. back to #1, then back again to the last, #34 Slot; the first after it, then up to #10 Tunnel
+  async function dye (color, expected) {
     from = chats.length
-    const red = hotbarSlot(bot, 'dye', 1)
-    if (red < 0) throw new Error('no red dye in the hotbar')
-    bot.setQuickBarSlot(red)
+    const slot = hotbarSlot(bot, 'dye', color)
+    if (slot < 0) throw new Error(`no dye ${color} in the hotbar`)
+    bot.setQuickBarSlot(slot)
     await sleep(100)
     bot.activateItem()
     await sleep(50)
     bot.deactivateItem()
     await chatLine(expected, 4000, from)
   }
+  await dye(1, /#1 Block in front: place a block/)
+  await dye(1, /#34 Slot: a block on the floor/)
+  await dye(10, /#1 Block in front: place a block/)
+  for (let n = 2; n <= 10; n++) await dye(10, new RegExp(`#${n} [A-Z]`))
   await sleep(300)
   const here = bot.entity.position.floored()
   const walls = [here.offset(1, 0, 4), here.offset(-1, 1, 4), here.offset(0, 2, 4)].map((v) => blockText(bot.blockAt(v)))
   if (walls.some((b) => !b.startsWith('stained_hardened_clay'))) throw new Error(`no tunnel around the bot at ${here}: ${walls}`)
   log(`the tunnel of #10 is there: ${walls}`)
 
+  // on to #15 Bridge block: the void on both sides of a bridge of light blue wool, the island under the bot
+  for (let n = 11; n <= 15; n++) await dye(10, new RegExp(`#${n} [A-Z]`))
+  await sleep(300)
+  const bridge = blockText(bot.blockAt(here.offset(0, -1, 4)))
+  const sides = [here.offset(1, -1, 4), here.offset(-1, -1, 4)].map((v) => blockText(bot.blockAt(v)))
+  const island = blockText(bot.blockAt(here.offset(0, -1, 0)))
+  if (!bridge.startsWith('wool') || sides.some((b) => !b.startsWith('air')) || !island.startsWith('stained_hardened_clay')) {
+    throw new Error(`no bridge over the void in #15 at ${here}: bridge ${bridge}, sides ${sides}, island ${island}`)
+  }
+  log(`the bridge of #15 is there: ${bridge} between ${sides}`)
+
   finishing = true
-  log('PASSED: the pattern built then the first hit, the next technique by itself, the run and hit of RagoBot, the tunnel')
+  log('PASSED: the pattern built then the first hit, the next technique by itself, the run and hit of RagoBot, the tunnel, the bridge')
   bot.quit()
   await sleep(500)
   process.exit(0)
