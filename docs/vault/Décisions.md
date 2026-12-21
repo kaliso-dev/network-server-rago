@@ -81,7 +81,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 28/11 | Liste d'Abel du soir : Block extend refait sur sa map **Double Block Ladder** (RagoBot frappe en Knockback II, double extend, « SAVED! » puis retour ; le sol = retour tout de suite, coup une seconde après) ; **2012 Bedwars en 1v1 et 2v2** ; **tous les modes Fun Practice en party** ; Hypixel Bow Practice : partout sauf sur les ponts, plus de recul, plus de temps dans le vide ; **Bow training retiré** ; **Block aim remplacé par Block Method 1v1**, déplacé de Duels dans Practice ; Fast defense RBW tournée de 90° ; Block in RBW : une seule couche de verre | [[Entraînements]], [[Fun Practice]], [[Bed Wars]] |
 | 29/11 | Modes « 2v2 à 3 » (Abel : « Integre les tous sauf Red Rover Boxing. Sumo 1v2 et Boxing 1v2 ») : Bed Fight 1v2 en rotation, Top BedFight 1v2 « en tenaille », Red Rover Top BedFight (PR #72), Block Placement 1v2, Block placement et Top Bridge Rotation 2v2 avec RagoBot (PR #73). Chacun est seul à son tour ; les valeurs sont des valeurs de départ, à régler en jeu ; Juggernaut attend sa réponse | [[Red Rover et 3 Players]] |
 
-## Décembre (1/12 au 5/12)
+## Décembre (1/12 au 10/12)
 | Date | Décision | Note |
 |---|---|---|
 | 04/12 | Recolor : « toujours le rouge pour la touche rago mais on garde une base clean comme hypixel » : RAGO rouge, PRACTICE jaune, texte gris, valeurs aqua, party et amis en jaune, MOTD centré (PR #99) | [[Lobby]] |
@@ -111,6 +111,7 @@ Les décisions sur Rago Practice, datées, avec les mots de leur auteur quand il
 | 14/12 | Les anciennes maps des cinq modes refaits (`RagoQuarry`, `RagoRailway`, `RisingVoid`, `RagoSkyway` et `TowerFast`) sont **déplacées** dans la sauvegarde de l'installation, pas supprimées : le plugin ne fait une map que si son dossier manque (choix de Claude) | [[Serveur de test]] |
 | 14/12 | L'ancien monde `RagoIsles` (Battle Royale v2) n'est plus joué par aucun mode : **archivé** dans `sauvegarde-avant-modes-v3-2026-12-14` (dossier `mondes\`), pas supprimé (choix de Claude) | [[Serveur de test]] |
 | 14/12 | Bridge Race : « Bridge Race ca va pas, tu as litteralement fait des jump, tu as cassé l'interet du mod de jeu qui est de bridge donc enleve. » Les ponts brisés de la v2 sont retirés : rien ne traverse le vide entre les îles, on ne passe qu'en posant sa laine ; le reste de la v2 reste (départ côte à côte, la Tempête, îles de 19 de large, routes hautes, perchoirs) (PR #139, 15/12) | [[Duels]] |
+| 10/12 | Abel, réponse à la proposition du 10/12 sur les sauvegardes du lanceur du serveur de test : « A » : les mondes que les plugins refont à chaque démarrage (`arenes`, `rago_replays`, copies `bw_<map>_<n>`) ne sont plus copiés ; pas d'option B (sauter la sauvegarde quand rien n'a changé : le serveur réécrit au moins le `level.dat` des mondes chargés à chaque arrêt) ; toujours 10 sauvegardes gardées (PR #118) | [[Serveur de test]] |
 
 ## Abandonné
 - 14/12 : les ponts brisés de Bridge Race (PR #132 : l'Aqueduc tombé, les Plaques de glace, les Marches de cendres et les Pierres de quartz, des pierres d'un bloc de large à sauter au-dessus des vides, en raccourci) : Abel, « tu as litteralement fait des jump, tu as cassé l'interet du mod de jeu qui est de bridge donc enleve » ; remplacés par rien : on ne traverse le vide qu'en posant sa laine (PR #139).
