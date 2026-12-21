@@ -84,6 +84,8 @@ describe('the game data', () => {
     const practice = read(SOURCES.practicePlugin);
     const sumo = read(SOURCES.sumoHost);
     const bedRush = read(SOURCES.bedRush);
+    const ghostRace = read(SOURCES.ghostRace);
+    const ascent = read(SOURCES.ascent);
     const events = read(SOURCES.eventGame);
     const hosts = (plugin: string, id: string): boolean =>
       plugin === 'bedwars'
@@ -97,6 +99,10 @@ describe('the game data', () => {
           sumo.includes(`MODE_ID = "${id}"`) ||
           // Bed Rush (Abel, 6/12), registered under its MODE_ID
           bedRush.includes(`MODE_ID = "${id}"`) ||
+          // Ghost Ranked (Abel's list of new modes, item 5), registered under its MODE_ID
+          ghostRace.includes(`MODE_ID = "${id}"`) ||
+          // Ascent and its duo (the advanced list of modes, item 9), registered under AscentRun.SOLO and DUO
+          new RegExp(`\\b(?:SOLO|DUO) = "${id}";`).test(ascent) ||
           (id.startsWith('event-') && events.includes(`("${id.slice('event-'.length)}",`));
     // a private game plays the modes of its list, with the party; Bedwars Normal those of its maps
     const privateGames: Record<string, string[]> = { ...(lobby['parties-privees'] ?? {}) };
@@ -165,12 +171,12 @@ describe('the game data', () => {
     // the most played first, the modes of 2/12 last (Abel, 4/12), then RBW Roles and Rush to Mid (5/12); the 2v2 of the
     // modes out of the menus left (Abel, 8/12); Tower Fast 2v2 (Abel, 12/12: « jouable en 1v1 et double »), then Fireball Royale 2v2,
     // then the Battle Royale Duo (12/12), then Bed Hunt 2v2 (Abel, 12/12), then Rail Rush 2v2 (Abel, 12/12), then Breach 2v2 (16/12),
-    // then Pick & Ban Bed Fight 2v2, then Sky Claim 2v2, then Chained 2v2
+    // then Pick & Ban Bed Fight 2v2, then Sky Claim 2v2, then Chained 2v2, then Sky Heist Duo, then Bot Lanes 2v2
     expect(categoryOf('double').also).toEqual(['ranked-2v2', 'top-bridge-2v2', 'bed-fight-2v2', 'block-fight-2v2', 'skyrise-2v2',
       'skyrise-resources-2v2', 'first-rush-duo', 'first-rush-full-duo', 'attack-defense-2v2', 'rising-void-2v2',
       'emerald-rush-2v2', 'rbw-roles-2v2', 'rush-to-mid-2v2', 'tower-fast-2v2',
       'fireball-royale-2v2', 'battle-royale-duo', 'bed-hunt-2v2', 'rail-rush-2v2', 'breach-2v2',
-      'pick-ban-bed-fight-2v2', 'sky-claim-2v2', 'chained-2v2']);
+      'pick-ban-bed-fight-2v2', 'sky-claim-2v2', 'chained-2v2', 'sky-heist-duo', 'bot-lanes-2v2']);
     // 1v3 (Abel, 8/12: « Décaler dans la catégorie 1v3 »): Swap Bed fight 1v3, its own, and the 1v3 of the RBW modes
     expect(modeOf('swap-bed-fight-1v3').category).toBe('un-contre-trois');
     expect(categoryOf('un-contre-trois').also).toEqual(['clutch-scenario-1v3', 'invis-practice-1v3', 'bed-break-simulator-1v3']);
