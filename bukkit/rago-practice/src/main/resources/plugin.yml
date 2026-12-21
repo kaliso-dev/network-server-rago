@@ -43,6 +43,10 @@ commands:
     description: "Course Maker: the courses of the players; name your course, play one, vote, remove one of yours."
     usage: /course [name <name>|play <number>|vote <number> like|dislike|remove <number>]
     aliases: [courses, coursemaker]
+  ascent:
+    description: "Ascent: today's tower and its board, a practice seed for your next climbs."
+    usage: /ascent [top [solo|duo]|seed <code|random|daily>|play]
+    aliases: [ascend, spire]
 permissions:
   rago.perk.host:
     description: Host events with /host (the PREMIUM rank of the lobby gives it).

@@ -452,6 +452,13 @@ public final class RagoPractice extends JavaPlugin {
         GhostRace.Zones ghostZones = new GhostRace.Zones();
         register(GhostRace.MODE_ID, (h, m, a, t) -> new GhostRace(h, m, a, t, ghosts, ghostZones), slots, GhostCourse.SPACING,
                 false);
+        // Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo » ; Abel: « Finis tout ce
+        // que tu as commencé »), on the last row too: the RagoSpire, built by the plugin in each zone; its
+        // duo by the same host, in its zones
+        Ascent.Settings ascent = ascent(config);
+        PracticeHost ascentHost = register(AscentRun.SOLO, (h, m, a, t) -> new Ascent(h, m, a, t, ascent), slots, spacing, false);
+        alsoSize(ascentHost, AscentRun.DUO);
+        getCommand("ascent").setExecutor(new AscentCommand(this));
     }
 
     /** ghost-ranked: the search of a ghost, the rating of the ghosts, the server's ghost; the defaults when they are wrong. */
@@ -520,6 +527,19 @@ public final class RagoPractice extends JavaPlugin {
             return defaults;
         }
         return new PillarRace.Settings(points, height);
+    }
+
+    /** ascent: the lives of a climb and the seconds to choose a boon; the defaults when they are wrong. */
+    private Ascent.Settings ascent(FileConfiguration config) {
+        Ascent.Settings defaults = Ascent.DEFAULTS;
+        int lives = config.getInt("ascent.vies", defaults.lives);
+        int choose = config.getInt("ascent.secondes-choix", defaults.chooseSeconds);
+        String problem = Ascent.Settings.check(lives, choose);
+        if (problem != null) {
+            getLogger().warning("ascent in config.yml: " + problem + ". Ascent plays with its default settings.");
+            return defaults;
+        }
+        return new Ascent.Settings(lives, choose);
     }
 
     /** block-fight-1v2: the target of the one alone and the rounds in turn (checked by {@link #checkModes}). */

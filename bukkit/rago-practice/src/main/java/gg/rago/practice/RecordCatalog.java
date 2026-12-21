@@ -144,6 +144,13 @@ final class RecordCatalog {
         // Ghost Ranked (Abel's list of new modes, item 5): the time of a legit run, a board for each course
         List<Board> ghostCourses = GhostRace.boards();
         all.add(new Entry(GhostRace.MODE_ID, GhostRace.TITLE, Material.GHAST_TEAR, ghostCourses, ghostCourses.get(0)));
+        // Ascent (the advanced list of modes, item 9): the best score and the fastest summit, alone and
+        // two by two, on one page (the duo is a size of the mode); the boards of each day apart (/ascent top)
+        List<Board> climbs = new ArrayList<>();
+        for (Training.Variant variant : new Training.Variant[] {Ascent.SCORE, Ascent.SUMMIT, Ascent.DUO_SCORE, Ascent.DUO_SUMMIT}) {
+            climbs.add(new Board(AscentRun.SOLO, Ascent.TITLE, variant, "", variant.label, false));
+        }
+        all.add(new Entry(AscentRun.SOLO, Ascent.TITLE, Material.BEACON, climbs));
         ALL = Collections.unmodifiableList(all);
         Set<String> ids = new HashSet<>();
         for (Board board : boards(ALL)) {

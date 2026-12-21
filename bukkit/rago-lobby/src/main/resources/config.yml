@@ -90,9 +90,10 @@ categories:
       - "skill at a time."
     # the modes with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin car
     # c'est les moins bien car rago bot est pas encore assez intéliggent »); Course Maker in the
-    # corner of the compass (boussole: above); RBW Scenarios out of the menus (Abel, 8/12)
+    # corner of the compass (boussole: above); RBW Scenarios out of the menus (Abel, 8/12); Ascent
+    # (the advanced list of modes, item 9) last, as each new mode
     ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-edit, ladder-practice, shop-practice,
-      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice]
+      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice, ascent]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -625,6 +626,18 @@ groupes:
       - "middle of Bed Fight or Archway,"
       - "or to the bed across the middle"
       - "on a Bed Wars map."
+  # Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo »): a beacon, as the one on
+  # the crown of the RagoSpire
+  ascent:
+    nom: "&bAscent"
+    icone: BEACON
+    description:
+      - "Climb the RagoSpire: ten"
+      - "floors of Practice, three"
+      - "lives, a blessing or a curse"
+      - "between two floors. Today's"
+      - "tower is the same for all."
+      - "Solo or duo."
 
 # The NPCs of the lobby. Each one stands on a point placed with /lobby point <name> (the key) and
 # opens its modes: a click joins the queue if it has only one, else opens a menu of its modes.
@@ -4126,6 +4139,40 @@ modes:
       - "to the one across the middle"
       - "and break its bed, as fast as"
       - "you can."
+  # Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo : 10 étages tirés de nos
+  # Practice » ; Abel: « Finis tout ce que tu as commencé »): the RagoSpire, built by RagoPractice in
+  # each zone (ascent: in its config.yml); ten floors drawn from the trainings, lives, a boon between
+  # two floors, the tower of the day on its own board (/ascent). Alone, or two by two (a teammate is
+  # found in the queue); last in the Practice, as each new mode
+  ascent:
+    nom: "&bAscent Solo"
+    categorie: entrainement
+    groupe: ascent
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Ten floors of Practice to the"
+      - "top of the RagoSpire: bridge,"
+      - "clutch, extend, beds, RagoBot."
+      - "Three lives; a blessing or a"
+      - "curse between two floors."
+  ascent-duo:
+    nom: "&bAscent Duo"
+    categorie: entrainement
+    groupe: ascent
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "The climb two by two, side by"
+      - "side on each floor: the lives"
+      - "are shared, one of you picks"
+      - "the boon, in turn."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
   # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot

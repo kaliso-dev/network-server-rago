@@ -628,3 +628,17 @@ ghost-ranked:
   fantome-du-serveur:
     vitesse-min: 3.2
     vitesse-max: 6.6
+
+# Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo : 10 étages tirés de nos
+# Practice » ; Abel: « Finis tout ce que tu as commencé »), alone (ascent in the lobby) or two by two
+# (ascent-duo), on the last row of the practice. The plugin builds the RagoSpire in each zone: ten
+# floors, each a short drill of the Practice on its own stage (sky bridge, clutch drop, extend run,
+# bed breach, Block Method, RagoBot sumo, fireball leap, bed defense), harder floor after floor. A
+# fall, a hit of RagoBot first, a bed lost or the clock costs a life of the climb (vies, 1 to 5) and
+# the floor starts again; no life left, the climb ends. Between two floors, one of three offers (a
+# blessing, or a curse for a bigger score), chosen within secondes-choix (5 to 60; then the first
+# offer). The tower of the day is the same for everyone, on its own board (/ascent top).
+# Starting values (choix de Claude), to set with Abel.
+ascent:
+  vies: 3
+  secondes-choix: 20
