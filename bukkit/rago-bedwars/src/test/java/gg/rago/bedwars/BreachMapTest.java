@@ -263,6 +263,28 @@ class BreachMapTest {
         assertTrue(walked.containsKey(Instance.key(-2, BreachMap.Y + 2, -14)), "up on the Mid Fountain");
     }
 
+    /** The rock under the wide floors stays under a floor (it catches no fall) and goes deep under their middles. */
+    @Test
+    void theRockUnderTheFloorsStaysUnderThem() {
+        CtfMaps.Plan plan = BreachMap.plan();
+        int under = 0;
+        int lowest = BreachMap.FLOOR;
+        for (Long key : plan.blocks.keySet()) {
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (y >= BreachMap.FLOOR) {
+                continue;
+            }
+            assertNotNull(plan.at(x, BreachMap.FLOOR, z), "under a floor: " + x + " " + y + " " + z);
+            lowest = Math.min(lowest, y);
+            under++;
+        }
+        assertTrue(under > 4000, under + " blocks of rock");
+        assertTrue(lowest > BreachMap.FLOOR - BreachMap.UNDER, "no deeper than UNDER: " + lowest);
+        assertTrue(lowest <= BreachMap.FLOOR - 7, "deep under the middle of the wide floors: " + lowest);
+    }
+
     @Test
     void nothingFallsNorFloatsAndAllIsBetweenTheVoidAndTheBuildLimit() {
         CtfMaps.Plan plan = BreachMap.plan();
