@@ -24,7 +24,7 @@ Les rendus (vue de dessus et vue isométrique) ont été envoyés à Abel le 21/
 
 | Map (monde) | Modes | Blocs | Constat sur les rendus du 21/12 |
 |---|---|---|---|
-| CtfBridge | ctf-bridge-1v1, 2v2 (Fun) | 2 025 | très pauvre : deux bases de quartz et une ligne d'argile |
+| CtfBridge | ctf-bridge-1v1, 2v2 (Fun) | 2 025 | très pauvre : deux bases de quartz et une ligne d'argile (refaite par la PR #162 : 4 777 blocs) |
 | CtfCastle | ctf-castle-2v2, 4v4 (Fun) | 15 201 | châteaux gris unis |
 | RisingVoid | rising-void-1v1, 2v2, 1v1v1v1 | 1 921 | blanche et géométrique, sans thème |
 | TowerFast | tower-fast-1v1, 2v2 | 3 495 | grès plat |
@@ -228,6 +228,7 @@ Au-dessus du vide, un trident d'or sur un îlot au nord et au sud, et des ruines
   - `RedoMapsWiringTest` (3 tests).
   Le conflit avec la branche de la #47 est réglé le 22/12 (fusion de cette branche, les deux côtés gardés : `RagoBastion` et les onze maps) ; base de la PR : la branche de la #47, puis `main` après la fusion de la #47 (22/12, 13h37 UTC) ; 737 tests de rago-bedwars et 526 de rago-lobby verts.
 - **Phase 2, la refonte des maps existantes** : **PR #159** (`claude/maps-refresh-pick-ban`, base la #157, 22/12) : Rago Arsenal et Rago Reef (Pick & Ban) posées sur un vrai dessous rocheux en cône (Reef : un récif avec des lanternes de mer), le sol d'Arsenal usé (briques fissurées et moussues), le sable de Reef ridé ; dessus, points et mesures inchangés (`PickBanMapsTest` vert). 2 912 → 6 283 blocs et 2 294 → 5 838. `MapKit` gagne `footprint` et `Island.smooth`. À l'installation, déplacer les anciens mondes `RagoArsenal` et `RagoReef` pour que le plugin les refasse.
+- **PR #162** (`claude/maps-refresh-ctf-bridge`, base la #159, 22/12) : CtfBridge refaite sans changer le jeu. Sous chaque base, un cône de marbre (diorite, quartz, un peu de pierre et d'andésite, des lanternes de mer en pointe) à la place des 5 couches en escalier ; dans le sol, un anneau de verre de la couleur de l'équipe ; le mur du fond avec des bandeaux de quartz ciselé et des piliers ; des nuages de laine blanche loin sous la ligne du vide (sommet y 43, vide y 49 : un joueur qui tombe meurt avant). Pont, sol, drapeaux, apparitions et zone de construction inchangés ; seule la forme du dessous entre y 60 et 63 change un peu. 2 025 → 4 777 blocs. `MapKit.mirror` (les deux bases d'une map de CTF sont en miroir). Nouveau test : rien ne rattrape une chute. À l'installation, déplacer l'ancien monde `CtfBridge`.
 - **`randomTickSpeed` : rien à faire** (vérifié le 22/12). La proposition du 22/12 de mettre cette règle à 0 était une erreur : `BedwarsHost` annule déjà dans les mondes de jeu l'herbe qui devient de la terre, les lianes et champignons qui s'étendent, les feuilles qui tombent, la glace et la neige ([[Maps et mondes]]).
 - **Abel, en jeu**, une fois les maps branchées : les hauteurs, le décor près des voies, la lumière des lanternes, l'aspect des monuments du milieu ; dans Rago Olympus, les sauts de boule de feu ; dans Rago Grove, les branches maîtresses et les cabanes quand le vide monte ; dans Rago Skyport, les passerelles ; dans Rago Foundry, la Grue ; dans Rago Atlantis, l'Anneau et les trous des aqueducs ; dans Rago Moonbase, la vue de la Terre depuis le pont.
 - **Questions à Abel** ([[Questions ouvertes]]) :
