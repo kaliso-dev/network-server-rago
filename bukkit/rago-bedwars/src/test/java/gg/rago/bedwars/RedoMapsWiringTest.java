@@ -67,6 +67,8 @@ class RedoMapsWiringTest {
                 "tower-fast-2v2"));
         maps.add(new Redo(RagoMoonbaseMap.WORLD, RagoMoonbaseMap::layout, CtfMaps.BRIDGE, 2, "ctf-bridge-1v1",
                 "ctf-bridge-2v2"));
+        maps.add(new Redo(RagoFrontierMap.WORLD, RagoFrontierMap::layout, RailRushMap.WORLD, 2, "rail-rush-2v2",
+                "rail-rush-4v4"));
         return maps;
     }
 

@@ -2643,8 +2643,8 @@ modes:
       - "behind them. Limited lives:"
       - "first on the Summit wins."
   # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: checkpoints): on
-  # RagoRailway, a map of its own the plugin makes (rail-rush: in the config.yml of rago-bedwars): each team lays
-  # rails on its line for its cart of TNT, from its station over four gaps and three halts (its checkpoints: the
+  # RagoRailway or RagoFrontier, maps of its own the plugin makes (rail-rush: in the config.yml of rago-bedwars):
+  # each team lays rails on its line for its cart of TNT, from its station over four gaps and three halts (its checkpoints: the
   # track behind locked, the team respawns there) to the gold depot of the other base, and breaks the other
   # team's rails ahead of their cart; the first cart in the other depot wins. Last in the Duels, as each new mode
   rail-rush-2v2:

@@ -43,6 +43,7 @@ class MapDumpTest {
         maps.put(BedHuntMap.WORLD, new Entry(BedHuntMap::plan, BedHuntMap::layout));
         maps.put(BridgeRaceMap.WORLD, new Entry(BridgeRaceMap::plan, BridgeRaceMap::layout));
         maps.put(RailRushMap.WORLD, new Entry(RailRushMap::plan, RailRushMap::layout));
+        maps.put(RagoFrontierMap.WORLD, new Entry(RagoFrontierMap::plan, RagoFrontierMap::layout));
         maps.put(SkyClaimMap.WORLD, new Entry(SkyClaimMap::plan, SkyClaimMap::layout));
         maps.put(LivingBedMap.WORLD, new Entry(LivingBedMap::plan, LivingBedMap::layout));
         maps.put(EmeraldRushMap.WORLD, new Entry(EmeraldRushMap::plan, EmeraldRushMap::layout));

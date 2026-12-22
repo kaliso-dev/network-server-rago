@@ -449,7 +449,8 @@ class BedwarsSettingsTest {
         // Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): its own map made by the plugin
         for (String rush : Arrays.asList("rail-rush-2v2", "rail-rush-4v4")) {
             assertEquals(BedwarsSettings.Kind.RAIL_RUSH, settings.kind(rush), rush);
-            assertEquals(Arrays.asList(RailRushMap.WORLD), settings.mapsOf(rush), "the Rago Railway");
+            assertEquals(Arrays.asList(RailRushMap.WORLD, RagoFrontierMap.WORLD), settings.mapsOf(rush),
+                    "the Rago Railway, then the Rago Frontier");
             assertFalse(settings.allForges(rush) || settings.allShops(rush), "no economy");
         }
         BedwarsSettings.RailRushRules rails = settings.railRush();

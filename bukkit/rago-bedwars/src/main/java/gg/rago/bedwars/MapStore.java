@@ -93,6 +93,7 @@ final class MapStore {
                 || TowerFastMap.WORLD.equalsIgnoreCase(world) || BattleRoyaleMap.isBattleRoyaleMap(world)
                 || BedHuntMap.WORLD.equalsIgnoreCase(world) || BridgeRaceMap.isBridgeRaceMap(world)
                 || RailRushMap.WORLD.equalsIgnoreCase(world) || EmeraldRushMap.WORLD.equalsIgnoreCase(world)
+                || RagoFrontierMap.WORLD.equalsIgnoreCase(world)
                 || RagoBlazeMap.WORLD.equalsIgnoreCase(world)
                 || BreachMap.WORLD.equalsIgnoreCase(world)
                 || RagoArsenalMap.WORLD.equalsIgnoreCase(world) || RagoReefMap.WORLD.equalsIgnoreCase(world)

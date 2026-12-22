@@ -548,8 +548,9 @@ jobs:
           expect '[RagoBedwars] Map RagoFoundry created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoAtlantis created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoMoonbase created by the plugin' logs/latest.log
+          expect '[RagoBedwars] Map RagoFrontier created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoBastion created by the plugin' logs/latest.log
-          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
+          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoFrontier, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
           echo 'monde creer ci vide' >&3
           wait_for 'World ci created' 30 || fail "/monde creer did not create the world"
           echo 'schematic list' >&3
@@ -572,7 +573,7 @@ jobs:
           [ -f "$data/mondes/bw-demo/bedwars.yml" ] || fail "the Bed Wars demo map was not saved in $data/mondes"
           [ -f "$data/mondes/CtfBridge/bedwars.yml" ] || fail "the map of CTF The Bridge was not saved in $data/mondes"
           [ -f "$data/mondes/CtfCastle/bedwars.yml" ] || fail "the map of CTF Castle was not saved in $data/mondes"
-          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
+          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoFrontier, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
           [ -f "$data/mondes/lobby/level.dat" ] || fail "the lobby world was not saved in $data/mondes"
           archive=$(ls "$data"/sauvegardes/mondes-*.tar.gz | sort | tail -n 1)
           echo "Backup: $archive"
@@ -662,8 +663,9 @@ jobs:
               '[RagoBedwars] Map RagoFoundry created by the plugin',
               '[RagoBedwars] Map RagoAtlantis created by the plugin',
               '[RagoBedwars] Map RagoMoonbase created by the plugin',
+              '[RagoBedwars] Map RagoFrontier created by the plugin',
               '[RagoBedwars] Map RagoBastion created by the plugin',
-              '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;') {
+              '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoFrontier, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;') {
             Assert-Log $expected
           }
           $config = Get-Content plugins/WorldEdit/config.yml -Raw
