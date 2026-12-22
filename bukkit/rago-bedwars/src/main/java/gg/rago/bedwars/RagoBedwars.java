@@ -170,6 +170,20 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(SkyHeistMap.WORLD, SkyHeistMap::plan, SkyHeistMap::layout);
         // the map of Bot Lanes, Rago Lanes, the same way
         ctfMap(BotLanesMap.WORLD, BotLanesMap::plan, BotLanesMap::layout);
+        // the maps of the redo of 21/12 in the style of Hypixel and Minemen, the same way: five maps of Bed
+        // Fight, and a second map for Fireball Royale, Rising Void, Emerald Rush+, Living Bed, Tower Fast
+        // and Capture the Flag on the bridge
+        ctfMap(RagoSakuraMap.WORLD, RagoSakuraMap::plan, RagoSakuraMap::layout);
+        ctfMap(RagoMesaMap.WORLD, RagoMesaMap::plan, RagoMesaMap::layout);
+        ctfMap(RagoTundraMap.WORLD, RagoTundraMap::plan, RagoTundraMap::layout);
+        ctfMap(RagoJungleMap.WORLD, RagoJungleMap::plan, RagoJungleMap::layout);
+        ctfMap(RagoInfernoMap.WORLD, RagoInfernoMap::plan, RagoInfernoMap::layout);
+        ctfMap(RagoOlympusMap.WORLD, RagoOlympusMap::plan, RagoOlympusMap::layout);
+        ctfMap(RagoGroveMap.WORLD, RagoGroveMap::plan, RagoGroveMap::layout);
+        ctfMap(RagoSkyportMap.WORLD, RagoSkyportMap::plan, RagoSkyportMap::layout);
+        ctfMap(RagoFoundryMap.WORLD, RagoFoundryMap::plan, RagoFoundryMap::layout);
+        ctfMap(RagoAtlantisMap.WORLD, RagoAtlantisMap::plan, RagoAtlantisMap::layout);
+        ctfMap(RagoMoonbaseMap.WORLD, RagoMoonbaseMap::plan, RagoMoonbaseMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);
