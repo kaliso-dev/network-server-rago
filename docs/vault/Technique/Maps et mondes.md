@@ -64,7 +64,7 @@ Le nombre de blocs et le constat de chaque map sont dans [[Refonte des maps et m
 
 **Rago Bastion** (`RagoBastion`, `BastionMap`, environ 35 500 blocs) est la map de [[Protect Our Base]] : deux Bastions à remparts et tours, un Sanctuaire avec la balise du Cœur, une Mine de diamants par équipe, une Ruine, le Forum des émeraudes au milieu (IMPLÉMENTÉ, PR #150, 22/12) ; construite au démarrage par `RagoBedwars.ctfMap`, gardée à ses modes par `MapStore.ownModesOnly`.
 
-**Onze nouvelles maps générées** (IMPLÉMENTÉ, 21 et 22/12 ; dans la branche de la #47 depuis le 22/12), **branchées dans leurs modes par la PR #157** (pas encore fusionnée ni installée) :
+**Onze nouvelles maps générées** (IMPLÉMENTÉ, 21 et 22/12 ; dans la branche de la #47 depuis le 22/12), **branchées dans leurs modes par la PR #157** (fusionnée dans `main` le 22/12, `74174ab` ; pas encore installée sur le serveur de test) :
 - 5 de Bed Fight, Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle et Rago Inferno (PR #146) ;
 - Rago Olympus, 2e map de Fireball Royale (PR #151) ;
 - Rago Grove, 2e map de Rising Void (PR #152) ;
