@@ -109,6 +109,34 @@ class TowerFastMapTest {
         }
     }
 
+    /**
+     * The rock in layers under the middle disc and the bases stays under their floors: whoever falls
+     * off a bridge or a walkway finds nothing new to land on. Deep under the middle of each piece.
+     */
+    @Test
+    void theRockUnderThePiecesStaysUnderTheirFloors() {
+        CtfMaps.Plan plan = TowerFastMap.plan();
+        int deepest = TowerFastMap.FLOOR;
+        for (long key : plan.blocks.keySet()) {
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (y >= TowerFastMap.FLOOR - 4) {
+                continue;
+            }
+            boolean middle = TowerFastMap.inDisc(x, z, TowerFastMap.MID_RADIUS);
+            boolean base = Math.abs(x) >= TowerFastMap.GATE_X && Math.abs(x) <= TowerFastMap.BACK_X
+                    && Math.abs(z) <= TowerFastMap.BASE_HALF;
+            assertTrue(middle || base, "rock only under the middle and the bases: " + x + " " + y + " " + z);
+            boolean covered = plan.at(x, TowerFastMap.FLOOR, z) != null
+                    || plan.at(x, TowerFastMap.FLOOR - TowerFastMap.POOL_DEPTH - 1, z) != null;
+            assertTrue(covered, "under a floor or the bottom of a pool: " + x + " " + z);
+            deepest = Math.min(deepest, y);
+        }
+        assertTrue(deepest <= TowerFastMap.FLOOR - 9, "a deep cone: " + deepest);
+        assertTrue(deepest > TowerFastMap.FLOOR - TowerFastMap.UNDER, "no deeper than UNDER: " + deepest);
+    }
+
     @Test
     void theMapIsOnePiece() {
         CtfMaps.Plan plan = TowerFastMap.plan();
