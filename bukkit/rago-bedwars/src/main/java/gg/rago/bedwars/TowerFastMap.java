@@ -90,6 +90,8 @@ final class TowerFastMap {
     static final int BUILD_LIMIT = FLOOR + BUILD_ABOVE;
     /** Under this height, the void kills. */
     static final int VOID_Y = FLOOR - 20;
+    /** How deep the rock under the middle and the bases goes, the floor counted. */
+    static final int UNDER = 12;
 
     /** The data of smooth and chiselled sandstone, of orange stained clay and of a sandstone slab. */
     private static final int SMOOTH = 2;
@@ -110,6 +112,7 @@ final class TowerFastMap {
     /** The plan of the map. */
     static CtfMaps.Plan plan() {
         CtfMaps.Plan plan = new CtfMaps.Plan();
+        undersides(plan);
         middle(plan);
         for (TeamColor color : TEAMS) {
             int side = side(color);
@@ -168,19 +171,11 @@ final class TowerFastMap {
      * stairs up to the two terraces where the walkways start.
      */
     private static void middle(CtfMaps.Plan plan) {
-        int[] layers = {MID_RADIUS, MID_RADIUS - 1, MID_RADIUS - 2, MID_RADIUS - 4, MID_RADIUS - 6};
-        for (int layer = 0; layer < layers.length; layer++) {
-            int radius = layers[layer];
-            for (int x = -radius; x <= radius; x++) {
-                for (int z = -radius; z <= radius; z++) {
-                    if (!inDisc(x, z, radius)) {
-                        continue;
-                    }
-                    if (layer == 0) {
-                        plan.set(x, FLOOR, z, Material.SANDSTONE, inDisc(x, z, radius - 1) ? SMOOTH : CHISELLED);
-                    } else {
-                        plan.set(x, FLOOR - layer, z, layer < 3 ? Material.SANDSTONE : Material.HARD_CLAY, 0);
-                    }
+        // the floor of the disc (the rock under it: undersides)
+        for (int x = -MID_RADIUS; x <= MID_RADIUS; x++) {
+            for (int z = -MID_RADIUS; z <= MID_RADIUS; z++) {
+                if (inDisc(x, z, MID_RADIUS)) {
+                    plan.set(x, FLOOR, z, Material.SANDSTONE, inDisc(x, z, MID_RADIUS - 1) ? SMOOTH : CHISELLED);
                 }
             }
         }
@@ -221,6 +216,30 @@ final class TowerFastMap {
      * line of the team's clay; two short columns under it, a fence post on a ledge each side halfway;
      * just before the base, a ramp each side up to the walkways.
      */
+    /**
+     * The rock under the middle disc and under each base: a cone of sandstone in the layers of a
+     * desert canyon (sandstone, hardened clay, orange, yellow and white clay), the same height for
+     * the same layer everywhere, deep under the middle of each piece and thin at its rim. It stays
+     * under the floor of its piece (the floors over it: middle, base and pool), so that whoever
+     * falls off a bridge or a walkway finds nothing new to land on.
+     */
+    private static void undersides(CtfMaps.Plan plan) {
+        // the same each side of z 0 and turned half a turn, as the rest of the map
+        MapKit.Canvas both = MapKit.mirrors(plan);
+        MapKit.Palette sand = MapKit.Palette.of(Material.SANDSTONE, 0);
+        MapKit.Palette clay = MapKit.Palette.of(Material.HARD_CLAY, 0, 4).and(Material.STAINED_CLAY, ORANGE, 1);
+        MapKit.Palette orange = MapKit.Palette.of(Material.STAINED_CLAY, ORANGE, 4).and(Material.HARD_CLAY, 0, 1);
+        MapKit.Palette yellow = MapKit.Palette.of(Material.STAINED_CLAY, 4, 3).and(Material.SANDSTONE, 0, 1);
+        MapKit.Palette white = MapKit.Palette.of(Material.STAINED_CLAY, 0, 4).and(Material.HARD_CLAY, 0, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.HARD_CLAY, 0, 3).and(Material.STAINED_CLAY, 12, 1);
+        MapKit.Palette[] canyon = {sand, sand, clay, orange, orange, yellow, sand, white, clay, clay};
+        new MapKit.Island(81).smooth().top(sand).soil(sand, 1).strata(canyon).tip(tip).depth(UNDER, 1.6)
+                .build(both, MapKit.footprint(new int[] {-MID_RADIUS, -MID_RADIUS, MID_RADIUS, MID_RADIUS}, MID_RADIUS,
+                        (x, z) -> inDisc(x, z, MID_RADIUS)), FLOOR);
+        new MapKit.Island(82).smooth().top(sand).soil(sand, 1).strata(canyon).tip(tip).depth(UNDER, 1.3)
+                .build(both, MapKit.rect(GATE_X, -BASE_HALF, BACK_X, BASE_HALF, 1.5), FLOOR);
+    }
+
     private static void bridge(Half half, int colour) {
         for (int u = MID_RADIUS + 1; u < GATE_X; u++) {
             half.set(u, FLOOR, 0, Material.STAINED_CLAY, colour);
@@ -279,11 +298,6 @@ final class TowerFastMap {
                 half.set(u, FLOOR, v, Material.SANDSTONE, edge ? CHISELLED : SMOOTH);
             }
         }
-        half.fill(GATE_X + 1, FLOOR - 1, 1 - BASE_HALF, BACK_X - 1, FLOOR - 1, BASE_HALF - 1, Material.SANDSTONE, 0);
-        half.fill(GATE_X + 2, FLOOR - 2, 2 - BASE_HALF, BACK_X - 2, FLOOR - 2, BASE_HALF - 2, Material.SANDSTONE, 0);
-        half.fill(GATE_X + 4, FLOOR - 3, 3 - BASE_HALF, BACK_X - 4, FLOOR - 3, BASE_HALF - 3, Material.HARD_CLAY, 0);
-        half.fill(GATE_X + 6, FLOOR - 4, 4 - BASE_HALF, BACK_X - 6, FLOOR - 4, BASE_HALF - 4, Material.HARD_CLAY, 0);
-        half.fill(POOL_X - 2, FLOOR - 5, -2, POOL_X + 2, FLOOR - 5, 2, Material.HARD_CLAY, 0);
         int top = FLOOR + HIGH;
         for (int w : new int[] {-1, 1}) {
             // the gate wall, two high, its gate in front of the bridge, chiselled posts each side of it
