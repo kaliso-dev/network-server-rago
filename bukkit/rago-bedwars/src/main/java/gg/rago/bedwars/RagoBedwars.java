@@ -161,6 +161,7 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(RagoBlazeMap.WORLD, RagoBlazeMap::plan, RagoBlazeMap::layout);
         // the map of Breach, the same way
         ctfMap(BreachMap.WORLD, BreachMap::plan, BreachMap::layout);
+        ctfMap(RagoPalazzoMap.WORLD, RagoPalazzoMap::plan, RagoPalazzoMap::layout);
         // the maps of Pick & Ban Bed Fight, the same way
         ctfMap(RagoArsenalMap.WORLD, RagoArsenalMap::plan, RagoArsenalMap::layout);
         ctfMap(RagoReefMap.WORLD, RagoReefMap::plan, RagoReefMap::layout);

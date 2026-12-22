@@ -48,6 +48,7 @@ class MapDumpTest {
         maps.put(EmeraldRushMap.WORLD, new Entry(EmeraldRushMap::plan, EmeraldRushMap::layout));
         maps.put(RagoBlazeMap.WORLD, new Entry(RagoBlazeMap::plan, RagoBlazeMap::layout));
         maps.put(BreachMap.WORLD, new Entry(BreachMap::plan, BreachMap::layout));
+        maps.put(RagoPalazzoMap.WORLD, new Entry(RagoPalazzoMap::plan, RagoPalazzoMap::layout));
         maps.put(RagoArsenalMap.WORLD, new Entry(RagoArsenalMap::plan, RagoArsenalMap::layout));
         maps.put(RagoReefMap.WORLD, new Entry(RagoReefMap::plan, RagoReefMap::layout));
         maps.put(ChainedMap.WORLD, new Entry(ChainedMap::plan, ChainedMap::layout));

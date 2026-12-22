@@ -463,7 +463,8 @@ class BedwarsSettingsTest {
         // Breach (Abel, 16/12: « créé de nouvelle map optimizé puor le game sens »): its own map made by the plugin
         for (String breach : Arrays.asList("breach-2v2", "breach-3v3", "breach-4v4")) {
             assertEquals(BedwarsSettings.Kind.BREACH, settings.kind(breach), breach);
-            assertEquals(Arrays.asList(BreachMap.WORLD), settings.mapsOf(breach), "the Rago Kasbah");
+            assertEquals(Arrays.asList(BreachMap.WORLD, RagoPalazzoMap.WORLD), settings.mapsOf(breach),
+                    "the Rago Kasbah, then the Rago Palazzo");
             assertFalse(settings.allForges(breach) || settings.allShops(breach), "no forge: a bank, the shop between rounds");
         }
         BedwarsSettings.BreachRules breach = settings.breach();

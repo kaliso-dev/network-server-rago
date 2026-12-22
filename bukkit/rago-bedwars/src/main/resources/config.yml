@@ -104,10 +104,11 @@ modes:
   rail-rush-4v4: [RagoRailway]
   # Breach (Abel, 16/12: « créé de nouvelle map optimizé puor le game sens, le block placement »): RagoKasbah,
   # a walled desert town over the void with two bomb sites (the Keep's two beds), made by the plugin the
-  # first time it is played
-  breach-2v2: [RagoKasbah]
-  breach-3v3: [RagoKasbah]
-  breach-4v4: [RagoKasbah]
+  # first time it is played; RagoPalazzo, its second map (22/12), a Venetian palace on the same plan block for
+  # block (the same ways, sites and names)
+  breach-2v2: [RagoKasbah, RagoPalazzo]
+  breach-3v3: [RagoKasbah, RagoPalazzo]
+  breach-4v4: [RagoKasbah, RagoPalazzo]
   # Sky Claim (Abel's list of new modes, item 2; 15/12: « créé de nouvelle map optimizé pour le game sens, le
   # block placement »): RagoClaim, two sky citadels over a big void with anchors, high and low lanes, made by
   # the plugin the first time it is played

@@ -94,7 +94,7 @@ final class MapStore {
                 || BedHuntMap.WORLD.equalsIgnoreCase(world) || BridgeRaceMap.isBridgeRaceMap(world)
                 || RailRushMap.WORLD.equalsIgnoreCase(world) || EmeraldRushMap.WORLD.equalsIgnoreCase(world)
                 || RagoBlazeMap.WORLD.equalsIgnoreCase(world)
-                || BreachMap.WORLD.equalsIgnoreCase(world)
+                || BreachMap.WORLD.equalsIgnoreCase(world) || RagoPalazzoMap.WORLD.equalsIgnoreCase(world)
                 || RagoArsenalMap.WORLD.equalsIgnoreCase(world) || RagoReefMap.WORLD.equalsIgnoreCase(world)
                 || SkyClaimMap.WORLD.equalsIgnoreCase(world)
                 || LivingBedMap.WORLD.equalsIgnoreCase(world)

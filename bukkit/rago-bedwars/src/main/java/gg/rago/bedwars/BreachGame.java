@@ -892,25 +892,37 @@ final class BreachGame extends BedFightGame {
                 broadcast(ChatColor.YELLOW + "" + left + " seconds left to plant the charge.", Sound.NOTE_STICKS);
             }
         }
-        boolean ours = BreachMap.WORLD.equalsIgnoreCase(instance.map().world());
+        boolean ours = callout(instance.map().world(), 0, 0, 0) != null;
         for (Gamer gamer : present()) {
             Player player = alive(gamer.id);
             if (player == null || !ours || gamer.id.equals(defuser) || gamer.id.equals(carrier) && planting > 0) {
                 continue;
             }
             Location feet = player.getLocation();
-            String place = BreachMap.callout(feet.getX(), feet.getY(), feet.getZ());
+            String place = callout(instance.map().world(), feet.getX(), feet.getY(), feet.getZ());
             bar(gamer.id, (gamer.team == attackers ? ChatColor.RED : ChatColor.AQUA) + place
                     + (gamer.id.equals(carrier) ? ChatColor.YELLOW + "  (charge)" : ""));
         }
     }
 
-    /** The name of the part of the map this place is in, on the map of Breach; else its coordinates. */
+    /** The name of the part of the map this place is in, on a map of Breach; else its coordinates. */
     private String where(Location at) {
-        if (BreachMap.WORLD.equalsIgnoreCase(instance.map().world())) {
-            return BreachMap.callout(at.getX(), at.getY(), at.getZ());
+        String place = callout(instance.map().world(), at.getX(), at.getY(), at.getZ());
+        return place != null ? place : at.getBlockX() + " " + at.getBlockY() + " " + at.getBlockZ();
+    }
+
+    /**
+     * The name of the part of the map this place is in, on one of the maps of Breach (Rago Kasbah,
+     * Rago Palazzo: the same plan, the same names but the tower of Site A); null on any other map.
+     */
+    static String callout(String world, double x, double y, double z) {
+        if (BreachMap.WORLD.equalsIgnoreCase(world)) {
+            return BreachMap.callout(x, y, z);
         }
-        return at.getBlockX() + " " + at.getBlockY() + " " + at.getBlockZ();
+        if (RagoPalazzoMap.WORLD.equalsIgnoreCase(world)) {
+            return RagoPalazzoMap.callout(x, y, z);
+        }
+        return null;
     }
 
     private void bar(UUID id, String line) {
