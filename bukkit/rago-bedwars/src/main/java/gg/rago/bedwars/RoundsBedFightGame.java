@@ -286,7 +286,7 @@ abstract class RoundsBedFightGame extends BedFightGame {
             if (left[0] > 0) {
                 broadcast(ChatColor.YELLOW + "Round " + round + " starts in " + ChatColor.RED + left[0]
                         + ChatColor.YELLOW + "...", Sound.NOTE_STICKS);
-                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], "");
+                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], mapLine());
                 left[0]--;
                 return;
             }

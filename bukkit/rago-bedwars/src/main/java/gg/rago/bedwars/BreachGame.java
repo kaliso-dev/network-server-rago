@@ -1278,7 +1278,7 @@ final class BreachGame extends BedFightGame {
                 return;
             }
             if (left[0] > 0) {
-                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], "");
+                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], mapLine());
                 broadcast(ChatColor.YELLOW + "Round " + round + " starts in " + ChatColor.RED + left[0] + ChatColor.YELLOW + "...",
                         Sound.NOTE_STICKS);
                 left[0]--;

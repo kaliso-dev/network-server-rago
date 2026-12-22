@@ -452,7 +452,7 @@ final class RushToMidGame extends BedFightGame {
                 return;
             }
             if (left[0] > 0) {
-                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], "");
+                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], mapLine());
                 for (Gamer gamer : gamers.values()) {
                     Player player = Bukkit.getPlayer(gamer.id);
                     if (player != null && host.gameOf(gamer.id) == this) {

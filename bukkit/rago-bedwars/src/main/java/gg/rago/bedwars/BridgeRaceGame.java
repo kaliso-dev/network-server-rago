@@ -843,7 +843,7 @@ final class BridgeRaceGame extends BedwarsGame {
                     : ChatColor.WHITE + "Waiting for players...");
             lines.add("");
             lines.add(ChatColor.WHITE + "Lives: " + ChatColor.RED + hearts(race.lives));
-            lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+            lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
             return lines;
         }
         lines.add(phase == Phase.STARTING ? ChatColor.WHITE + "Starting..."

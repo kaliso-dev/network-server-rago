@@ -333,7 +333,7 @@ final class BlockMethodGame extends BedFightGame {
     @Override
     List<String> lines(Gamer viewer) {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
         lines.add(ChatColor.WHITE + "Round: " + ChatColor.GREEN + round);
         lines.add("");
         lines.add(ChatColor.WHITE + "Kills: " + ChatColor.GREEN + viewer.kills);

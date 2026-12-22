@@ -587,7 +587,7 @@ class BedwarsGame {
                         broadcast(ChatColor.YELLOW + "The game starts in " + ChatColor.RED + left + ChatColor.YELLOW + "...",
                                 Sound.NOTE_STICKS);
                     }
-                    title(ChatColor.RED + "" + ChatColor.BOLD + left, "");
+                    title(ChatColor.RED + "" + ChatColor.BOLD + left, mapLine());
                     countdownLeft--;
                     return;
                 }
@@ -1031,8 +1031,37 @@ class BedwarsGame {
     /** The first message of the game. */
     void welcome(Player player, Gamer gamer) {
         player.sendMessage(ChatColor.GREEN + "" + ChatColor.BOLD + modeName + ChatColor.GREEN + " on "
-                + ChatColor.WHITE + instance.map().world() + ChatColor.GREEN + ": you are in the " + gamer.team.color.coloured()
+                + ChatColor.WHITE + mapName(instance.map().world()) + ChatColor.GREEN + ": you are in the " + gamer.team.color.coloured()
                 + ChatColor.GREEN + " team. Protect your bed and destroy the others'!");
+    }
+
+    /**
+     * The subtitle of the countdown before a game (and before each round): the map it is played on,
+     * now that most modes have several maps to choose from or to draw.
+     */
+    String mapLine() {
+        return ChatColor.GRAY + "Map: " + ChatColor.WHITE + mapName(instance.map().world());
+    }
+
+    /**
+     * A map's name as the players read it: its world's name with a space between its words
+     * (RagoSakura: Rago Sakura; ArchwayFFA: Archway FFA); a name in small letters or with dashes as it
+     * is (bw-demo).
+     */
+    static String mapName(String world) {
+        StringBuilder name = new StringBuilder();
+        for (int i = 0; i < world.length(); i++) {
+            char c = world.charAt(i);
+            if (i > 0 && Character.isUpperCase(c)) {
+                char before = world.charAt(i - 1);
+                boolean wordStarts = i + 1 < world.length() && Character.isLowerCase(world.charAt(i + 1));
+                if (Character.isLowerCase(before) || Character.isDigit(before) || (Character.isUpperCase(before) && wordStarts)) {
+                    name.append(' ');
+                }
+            }
+            name.append(c);
+        }
+        return name.toString();
     }
 
     /** True if this death is the last of the player (their bed is gone). */

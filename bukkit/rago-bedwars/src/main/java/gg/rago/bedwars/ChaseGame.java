@@ -317,7 +317,7 @@ final class ChaseGame extends BedwarsGame {
             if (left[0] > 0) {
                 broadcast(ChatColor.YELLOW + "Round " + turns.rotation.round() + " starts in " + ChatColor.RED + left[0]
                         + ChatColor.YELLOW + "...", Sound.NOTE_STICKS);
-                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], "");
+                title(ChatColor.RED + "" + ChatColor.BOLD + left[0], mapLine());
                 left[0]--;
                 return;
             }
@@ -360,7 +360,7 @@ final class ChaseGame extends BedwarsGame {
         lines.add("");
         lines.addAll(turns.lines(viewer));
         lines.add(" ");
-        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
         return lines;
     }
 }

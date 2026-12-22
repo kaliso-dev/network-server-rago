@@ -842,7 +842,7 @@ final class ScenarioGame extends BedwarsGame {
     @Override
     List<String> lines(Gamer viewer) {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
         lines.add("");
         lines.add(ChatColor.YELLOW + "" + ChatColor.BOLD + situation.label);
         lines.add(ChatColor.WHITE + "Time: " + (phase == Phase.PLAYING

@@ -152,7 +152,7 @@ final class TopBridgeRotationGame extends TopBridgeGame {
     List<String> lines(Gamer viewer) {
         List<String> lines = new ArrayList<>(turns.lines(viewer));
         lines.add("");
-        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
         return lines;
     }
 }

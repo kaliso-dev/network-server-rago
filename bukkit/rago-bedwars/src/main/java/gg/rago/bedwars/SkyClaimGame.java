@@ -343,7 +343,7 @@ final class SkyClaimGame extends BedFightGame {
         if (left <= 0) {
             timeUp();
         } else if (left <= 5) {
-            title(ChatColor.RED + "" + ChatColor.BOLD + left, "");
+            title(ChatColor.RED + "" + ChatColor.BOLD + left, mapLine());
             sound(Sound.NOTE_STICKS);
         }
     }
