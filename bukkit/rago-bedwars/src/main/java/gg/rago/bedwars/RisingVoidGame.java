@@ -2,6 +2,7 @@ package gg.rago.bedwars;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -565,6 +566,15 @@ final class RisingVoidGame extends BedwarsGame {
             }
         }
         return alive;
+    }
+
+    /** The teams still in at the end: the most players above the void, then the most points (the Rago Cup's places). */
+    @Override
+    Comparator<Team> standingOrder() {
+        return (a, b) -> {
+            int players = Integer.compare(alive(b), alive(a));
+            return players != 0 ? players : Integer.compare(points.getOrDefault(b, 0), points.getOrDefault(a, 0));
+        };
     }
 
     /** The time is up: the team with the most players above the void wins, then the most points. */

@@ -166,11 +166,15 @@ final class BedwarsHost implements MatchHost, Listener {
             BedwarsSettings.Kind.BREACH, BedwarsSettings.Kind.PICK_BAN,
             BedwarsSettings.Kind.SKY_CLAIM,
             BedwarsSettings.Kind.LIVING_BED,
-            BedwarsSettings.Kind.CHAINED));
+            BedwarsSettings.Kind.CHAINED,
+            BedwarsSettings.Kind.SKY_HEIST,
+            BedwarsSettings.Kind.BOT_LANES));
 
     @Override
     public boolean forcible(MatchProposal match) {
-        return FORCIBLE.contains(plugin.settings().kind(match.mode().id()));
+        BedwarsSettings.Kind kind = plugin.settings().kind(match.mode().id());
+        // the Rago Cup's free for all: a timed game of its group alone, started with the players there
+        return FORCIBLE.contains(kind) || kind == BedwarsSettings.Kind.FFA && plugin.lobby().cupMode(match.mode().id());
     }
 
     @Override
@@ -187,7 +191,7 @@ final class BedwarsHost implements MatchHost, Listener {
             return true;
         }
         if (plugin.settings().kind(match.mode().id()) != BedwarsSettings.Kind.CLASSIC
-                && joinable(match.mode().id(), maps) != null) {
+                && !plugin.lobby().cupMode(match.mode().id()) && joinable(match.mode().id(), maps) != null) {
             return true;
         }
         if (waitingOn(sidesOf(match), maps) != null) {
@@ -280,8 +284,11 @@ final class BedwarsHost implements MatchHost, Listener {
         BedwarsSettings.Kind kind = plugin.settings().kind(mode.id());
         // FFA Archway (the Private games, the owner's choice of 23/11): the party's own FFA, in a copy
         // of the map of its own, nobody else in it, until the end of its minutes
-        boolean partyFfa = kind == BedwarsSettings.Kind.FFA && plugin.lobby().inPrivateGame(firstPlayer(sides));
-        BedwarsGame joinable = kind == BedwarsSettings.Kind.CLASSIC || partyFfa ? null : joinable(mode.id(), maps);
+        // A game of the Rago Cup (cup-...): one group of a round, closed, never joined to another group;
+        // its free for all a timed one, as the party's (ffa-coupe-minutes)
+        boolean cupGame = plugin.lobby().cupMode(mode.id());
+        boolean partyFfa = kind == BedwarsSettings.Kind.FFA && (cupGame || plugin.lobby().inPrivateGame(firstPlayer(sides)));
+        BedwarsGame joinable = kind == BedwarsSettings.Kind.CLASSIC || partyFfa || cupGame ? null : joinable(mode.id(), maps);
         if (joinable != null) {
             // an open game with room, an invis practice still waiting for its players: in it at once,
             // each side together (a team of the Battle Royale)
@@ -333,7 +340,8 @@ final class BedwarsHost implements MatchHost, Listener {
             sides.add(new ArrayList<>(Collections.singletonList(joining.remove(0))));
         }
         BedwarsGame game = partyFfa ? new FfaGame(plugin, this, instance, mode.id(), ChatColor.stripColor(mode.name()), sides,
-                plugin.settings().privateFfaMinutes()) : create(kind, instance, mode, sides);
+                cupGame ? plugin.settings().cupFfaMinutes() : plugin.settings().privateFfaMinutes())
+                : create(kind, instance, mode, sides);
         game.modeLine = mode.name();
         if (plugin.settings().privateRules(mode.id())) {
             // Bedwars Normal: the settings its party leader chose in the lobby, if a private game
@@ -474,6 +482,10 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new LivingBedGame(plugin, this, instance, mode.id(), name, sides);
             case CHAINED:
                 return new ChainedGame(plugin, this, instance, mode.id(), name, sides);
+            case SKY_HEIST:
+                return new SkyHeistGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
+            case BOT_LANES:
+                return new BotLanesGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }

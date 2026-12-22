@@ -153,6 +153,33 @@ class StatsBookTest {
     }
 
     @Test
+    void aRaceAgainstAGhostMovesOnlyTheRacersOwnElo() {
+        // Ghost Ranked (Abel's list of new modes, item 5): alone against the recorded run of another player
+        GameMode ghost = new GameMode("ghost-ranked", "Ghost Ranked", 1, 1, true, true);
+        StatsBook book = new StatsBook(0, NetworkLevel.DEFAULT);
+        win(book, RANKED, ALICE, BOB, SUNDAY);
+        assertEquals(1, book.raced(ghost, ALICE, true, NAMES, SUNDAY, true).size());
+        assertEquals(35, book.elo(ALICE, "ghost-ranked"), "a win in Coal, in its own ELO");
+        assertEquals(35, book.elo(ALICE, "ranked-1v1"), "no other ELO moves");
+        assertNull(book.get(BOB).mode("ghost-ranked"), "the owner of the ghost did not play");
+        book.raced(ghost, ALICE, true, NAMES, SUNDAY, true);
+        book.raced(ghost, ALICE, false, NAMES, SUNDAY, true);
+        ModeStats alice = book.get(ALICE).mode("ghost-ranked");
+        assertEquals(65, alice.elo, "two wins in Coal, then a loss (-5)");
+        assertEquals(2, alice.wins);
+        assertEquals(1, alice.losses);
+        assertEquals(0, alice.streak);
+        assertEquals(2, alice.bestStreak);
+        // not rated (a party's race): a game, a win, no ELO, no streak
+        book.raced(ghost, ALICE, true, NAMES, SUNDAY, false);
+        assertEquals(65, book.elo(ALICE, "ghost-ranked"));
+        assertEquals(3, book.get(ALICE).mode("ghost-ranked").wins);
+        assertEquals(0, book.get(ALICE).mode("ghost-ranked").streak);
+        StatsBook.Ranking elo = book.ranking(BoardStat.ELO, StatsPeriod.DAY, "ghost-ranked", SUNDAY);
+        assertEquals(Collections.singletonList("Alice"), names(elo.rows()), "its own leaderboard");
+    }
+
+    @Test
     void rankedBedwarsSharesOneElo() {
         // Abel, 3/12: one Ranked Bedwars ELO, RBW, for the 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW left)
         EloLadder ladder = EloLadder.DEFAULT.withSharing(Collections.singletonList(

@@ -483,7 +483,15 @@ final class RecordsMenu implements CommandExecutor, Listener {
         wanted.put(player.getUniqueId(), new Wanted(board, System.currentTimeMillis()));
         // Bed Rush: a board is a map, which the lobby gives
         String map = BedRush.mapOf(board);
-        player.performCommand("queue " + board.modeId + (map == null ? "" : " " + map));
+        player.performCommand("queue " + queueOf(board) + (map == null ? "" : " " + map));
+    }
+
+    /** The mode a board's click queues: its own; the duo of Ascent for the duo's boards. */
+    static String queueOf(RecordCatalog.Board board) {
+        if (board.modeId.equals(AscentRun.SOLO) && board.variant.id.startsWith("duo-")) {
+            return AscentRun.DUO;
+        }
+        return board.modeId;
     }
 
     /**

@@ -25,8 +25,8 @@ commands:
     usage: /records [player]
     aliases: [record, pb]
   host:
-    description: "Host an event for the whole server (PREMIUM): Sumo, Brackets or Last Man Standing."
-    usage: /host [sumo|brackets|lms]
+    description: "Host an event for the whole server (PREMIUM): Sumo, Brackets or Last Man Standing; the Rago Cup (MEDIA)."
+    usage: /host [sumo|brackets|lms|cup]
     aliases: [hostevent]
   event:
     description: The event running now; join, leave, or call it off (its host, the staff).
@@ -43,6 +43,10 @@ commands:
     description: "Course Maker: the courses of the players; name your course, play one, vote, remove one of yours."
     usage: /course [name <name>|play <number>|vote <number> like|dislike|remove <number>]
     aliases: [courses, coursemaker]
+  ascent:
+    description: "Ascent: today's tower and its board, a practice seed for your next climbs."
+    usage: /ascent [top [solo|duo]|seed <code|random|daily>|play]
+    aliases: [ascend, spire]
 permissions:
   rago.perk.host:
     description: Host events with /host (the PREMIUM rank of the lobby gives it).

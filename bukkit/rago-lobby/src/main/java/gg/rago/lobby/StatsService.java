@@ -250,6 +250,61 @@ final class StatsService {
     }
 
     /**
+     * A race against the recorded run of another player is over (Ghost Ranked): as {@link #record},
+     * for the player who raced only (the owner of the run did not play). outcome: 1 won, -1 lost, 0 a
+     * draw (a game played, nothing else moves). Rated: the ELO moves, kept in the ranked games with
+     * the owner of the run as the opponent, so that a ban of the owner for cheating gives back the
+     * ELO lost against their run ({@link EloRefunds}). ghostOwner: null for a run of the server.
+     */
+    void raced(GameMode mode, UUID racer, int outcome, UUID ghostOwner, boolean rated) {
+        if (outcome == 0) {
+            draw(mode, Collections.singletonList(racer));
+            return;
+        }
+        boolean won = outcome > 0;
+        Map<UUID, Integer> before = xpOf(Collections.singletonList(racer), Collections.<UUID>emptyList());
+        PlayerStats known = book.get(racer);
+        ModeStats m = known == null ? null : known.mode(mode.id());
+        int[] streakBefore = m == null ? new int[2] : new int[] {m.streak, m.bestStreak};
+        Integer eloBefore = mode.ranked() && rated ? book.elo(racer, mode.id()) : null;
+        long now = System.currentTimeMillis();
+        for (PlayerStats stats : book.raced(mode, racer, won, StatsService::nameOf, now, rated)) {
+            Integer old = before.get(stats.id());
+            Player player = Bukkit.getPlayer(stats.id());
+            if (player != null && old != null && stats.xp() > old) {
+                player.sendMessage(Brand.XP + "+" + (stats.xp() - old) + " Network XP"
+                        + ChatColor.GRAY + " (" + (won ? "win" : "game played") + ")" + boostNote(stats.id()));
+            }
+            played(stats, won ? server.points().win : server.points().loss, won ? "win" : "game played");
+            if (eloBefore != null) {
+                List<UUID> opponents = ghostOwner == null || ghostOwner.equals(racer) ? Collections.<UUID>emptyList()
+                        : Collections.singletonList(ghostOwner);
+                stats.addRankedGame(new PlayerStats.RankedGame(now, mode.id(), server.season().number(),
+                        book.elo(stats.id(), mode.id()) - eloBefore, opponents, false), server.refunds().oldest(now));
+                if (player != null) {
+                    tellElo(player, eloBefore, book.elo(stats.id(), mode.id()), false);
+                }
+            }
+            if (rated) {
+                tellStreak(stats, player, mode, won, streakBefore, Collections.<UUID>emptyList());
+            }
+            if (won && player != null) {
+                newTitles(player, stats, mode.id());
+            }
+            List<Quests.Quest> done = new ArrayList<>(quest(stats, Quests.Goal.GAMES, mode.id()));
+            if (won) {
+                done.addAll(quest(stats, Quests.Goal.WINS, mode.id()));
+                if (mode.ranked() && rated) {
+                    done.addAll(quest(stats, Quests.Goal.RANKED_WINS, mode.id()));
+                }
+            }
+            questsDone(stats, done);
+            gained(stats, old);
+            save(stats);
+        }
+    }
+
+    /**
      * Once ever for this name (kept in plugins/RagoLobby/{@value #RESETS_FILE}): the kills and the
      * deaths of these modes go back to 0 for every player (ever, of the day, of the week), after a
      * copy of the stats folder in plugins/RagoLobby/{@value #BACKUP_PREFIX}name/ (never written

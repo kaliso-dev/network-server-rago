@@ -52,7 +52,8 @@ final class ServerInfo implements Listener {
     private int shownPlayers() {
         int count = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (lobby.canBeSeen(player)) {
+            // the RagoBots of a game's own (Bot Lanes' waves) are no players of the server
+            if (lobby.canBeSeen(player) && !RagoBots.isGameBot(player)) {
                 count++;
             }
         }

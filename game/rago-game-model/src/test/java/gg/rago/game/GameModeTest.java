@@ -30,6 +30,18 @@ class GameModeTest {
     }
 
     @Test
+    void anAsynchronousModeIsRankedAlone() {
+        // Ghost Ranked: alone against the recorded run of another player, with an ELO of its own
+        GameMode ghost = new GameMode("ghost-ranked", "Ghost Ranked", 1, 1, true, true);
+        assertEquals(true, ghost.ranked());
+        assertEquals(true, ghost.asynchronous());
+        assertEquals("solo", ghost.format());
+        assertEquals(false, new GameMode("x", "X", 2, 1, true).asynchronous());
+        assertThrows(IllegalArgumentException.class, () -> new GameMode("x", "X", 2, 1, true, true));
+        assertThrows(IllegalArgumentException.class, () -> new GameMode("x", "X", 1, 2, true, true));
+    }
+
+    @Test
     void catalogKeepsTheOrderAndRefusesDuplicates() {
         GameMode a = new GameMode("a", "A", 2, 1, false);
         GameMode b = new GameMode("b", "B", 2, 1, false);

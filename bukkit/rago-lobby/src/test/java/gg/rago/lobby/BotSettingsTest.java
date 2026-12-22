@@ -178,9 +178,45 @@ class BotSettingsTest {
     }
 
     @Test
+    void theGamesHaveTheirOwnRagoBotsUpToACap() throws Exception {
+        assertEquals(BotSettings.DEFAULT_GAME_BOTS, BotSettings.read(null, modes(), IN_TURNS).gameMax,
+                "Bot Lanes plays without a section");
+        assertEquals(BotSettings.DEFAULT_GAME_BOTS, read("ragobot:\n  max: 3\n").gameMax);
+        assertEquals(0, read("ragobot:\n  bots-de-partie: 0\n").gameMax, "0: the games play without");
+        assertEquals(BotSettings.MAX_GAME_BOTS, read("ragobot:\n  bots-de-partie: 48\n").gameMax);
+        assertEquals(3, read("ragobot:\n  bots-de-partie: 12\n  max: 3\n").max, "never counted with the parties'");
+        assertInvalid("ragobot:\n  bots-de-partie: -1\n", "ragobot.bots-de-partie: from 0 to 48");
+        assertInvalid("ragobot:\n  bots-de-partie: 49\n", "ragobot.bots-de-partie: from 0 to 48");
+        assertTrue(BotSettings.DEFAULT_GAME_BOTS >= 12, "a game of Bot Lanes 3v3 at its full pool (6 a team)");
+    }
+
+    @Test
+    void theRagoBotsOfTheGamesHaveTheirOwnIdsAndNames() {
+        java.util.Set<java.util.UUID> ids = new java.util.HashSet<>();
+        for (int slot = 1; slot <= BotSettings.MAX_BOTS; slot++) {
+            ids.add(RagoBots.idOf(slot));
+        }
+        for (int slot = 1; slot <= BotSettings.MAX_GAME_BOTS; slot++) {
+            assertTrue(ids.add(RagoBots.gameIdOf(slot)), "never the id of a party's RagoBot: " + slot);
+            String name = RagoBots.gameNameOf(slot);
+            assertTrue(name.length() <= 16 && name.matches("[A-Za-z0-9_]+"), name + ": a player's name");
+        }
+        assertEquals("RagoBot7", RagoBots.gameNameOf(7), "its own name: the name tags of the teams go by name");
+    }
+
+    @Test
+    void theCostOfTheRagoBotsIsMeasured() {
+        String line = RagoBots.costLine(12, 40_000_000L, 2_500_000L, 20, 4, 8_000_000L);
+        assertEquals("RagoBots of the games: 12 at most at once; their ticks 2.00 ms on average (4.0% of a tick),"
+                + " 2.50 ms at most, over 20 ticks; 4 joined (2.0 ms each)", line);
+        assertTrue(RagoBots.costLine(0, 0, 0, 0, 0, 0).contains("0.00 ms on average"), "nothing measured: no division by 0");
+    }
+
+    @Test
     void theBundledConfigHoldsTheBundledSkill() throws Exception {
         BotSettings bots = LobbySettings.load(LobbySettingsTest.bundledConfig()).bots();
         assertTrue(bots.enabled);
+        assertEquals(24, bots.gameMax, "two games of Bot Lanes 3v3 at their full pool");
         assertEquals("qRago", bots.skin, "the owner's skin (22/11)");
         assertEquals(BotSettings.DEFAULT_SOLO_MODES, bots.soloModes);
         BotBrain.Skill solo = BotBrain.Skill.SOLO;

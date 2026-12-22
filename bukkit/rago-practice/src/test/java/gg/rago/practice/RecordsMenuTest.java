@@ -67,8 +67,25 @@ class RecordsMenuTest {
                 assertEquals(board.id, Records.fromKey(Records.toKey(board.id)), "the file gives it back");
             }
         }
-        assertEquals(22, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
-                + " the timed bridge on Bed Fight and on Archway (4/12), Fireball Lab (5/12), Bed Rush (6/12)");
+        assertEquals(24, RecordCatalog.ALL.size(), "with the timed bridge, block aim, Hypixel Bow Practice and Block Pattern Practice (27/11),"
+                + " the timed bridge on Bed Fight and on Archway (4/12), Fireball Lab (5/12), Bed Rush (6/12), Ghost Ranked,"
+                + " Ascent (the advanced list)");
+        assertEquals(Arrays.asList("ghost-ranked.sakura", "ghost-ranked.frost", "ghost-ranked.ember", "ghost-ranked.jade"),
+                idsOf(RecordCatalog.of("ghost-ranked")), "a record for each course of Ghost Ranked, its time");
+        // Ascent: its best score and fastest summit, alone and two by two, on one page; the last entry
+        RecordCatalog.Entry ascent = RecordCatalog.of(AscentRun.SOLO);
+        assertEquals(Arrays.asList("ascent.score", "ascent.summit", "ascent.duo-score", "ascent.duo-summit"), idsOf(ascent));
+        assertEquals(ascent, RecordCatalog.ALL.get(RecordCatalog.ALL.size() - 1), "the last training");
+        assertEquals(AscentRun.board(false), ascent.boards.get(0).id, "the boards the game writes");
+        assertEquals(AscentRun.summitBoard(false), ascent.boards.get(1).id);
+        assertEquals(AscentRun.board(true), ascent.boards.get(2).id);
+        assertEquals(AscentRun.summitBoard(true), ascent.boards.get(3).id);
+        assertFalse(board("ascent.score").timed(), "points: the most is the best");
+        assertTrue(board("ascent.duo-summit").timed(), "a time: the lowest is the best");
+        assertNull(board("ascent.score").challenge, "its own tower of the day, no challenge of the day");
+        assertEquals(AscentRun.SOLO, RecordsMenu.queueOf(board("ascent.summit")), "a click on a board alone queues the climb alone");
+        assertEquals(AscentRun.DUO, RecordsMenu.queueOf(board("ascent.duo-score")), "a click on a duo board queues the duo");
+        assertEquals("clutch", RecordsMenu.queueOf(board("clutch.island")), "the others queue their own mode");
         assertEquals(Arrays.asList("fireball-lab.fireball", "fireball-lab.tnt"), idsOf(RecordCatalog.of("fireball-lab")),
                 "a record for each level of Fireball Lab, its points");
         assertFalse(board("fireball-lab.tnt").timed(), "points: the most is the best");
