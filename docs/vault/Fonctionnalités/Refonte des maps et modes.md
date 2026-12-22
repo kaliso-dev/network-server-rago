@@ -2,7 +2,7 @@
 type: plan
 tags: [maps, modes, hypixel, minemen, bed-fight, plan]
 maj: 2026-12-22
-code: bukkit/rago-bedwars (MapKit, QuarterTurn, RagoSakuraMap, RagoMesaMap, RagoTundraMap, RagoJungleMap, RagoInfernoMap, RagoOlympusMap, RagoGroveMap, BedFightMapsTest, RagoOlympusMapTest, RagoGroveMapTest, MapDumpTest), tools/map-render
+code: bukkit/rago-bedwars (MapKit, QuarterTurn, RagoSakuraMap, RagoMesaMap, RagoTundraMap, RagoJungleMap, RagoInfernoMap, RagoOlympusMap, RagoGroveMap, BedFightMapsTest, RagoOlympusMapTest, RagoGroveMapTest, MapDumpTest, RedoMapsWiringTest), tools/map-render
 ---
 # Refonte des maps et des modes
 
@@ -16,7 +16,7 @@ Demande d'Abel, 21/12 (fil Rago Hub HUB-906f9a « Maps et modes ») : « Amélio
 
 **Deux phases**
 - **Phase 1** (faite le 21/12) : inventaire, rendus, recherche, ce plan, et trois nouvelles maps de Bed Fight dans de nouveaux fichiers. Elles sont dans la **PR #146**, branchées sur aucun mode.
-- **Phase 2** : améliorer les maps et les modes existants, et brancher les nouvelles maps (`config.yml` de RagoBedwars et de RagoLobby, menus, `MapStore`, scripts `install_config_*.py`). Une petite PR par sujet. Elle commence quand le Chef annonce la fin de la consolidation des PR ouvertes par le fil du PC d'Abel (HUB-5043d9).
+- **Phase 2** (signal du Chef reçu le 22/12) : brancher les nouvelles maps (fait : **PR #157**), puis améliorer les maps et les modes existants, une petite PR par sujet. Les scripts `install_configs_*.py` sont sur le PC d'Abel, pas dans le dépôt : chaque PR donne les lignes de `config.yml` à installer.
 
 ## 1. Inventaire (pile #145, 21/12)
 ### Les maps générées
@@ -130,7 +130,7 @@ Chaque refonte garde les points et les mesures de la map, et passe ses tests act
 | RagoMoorings | Finitions. |
 
 ## 5. Nouvelles maps « de fou »
-### Faites pour Bed Fight (PR #146, pas encore branchées)
+### Faites pour Bed Fight (PR #146, branchées par la #157)
 Les cinq maps sont faites pour la famille Bed Fight : Bed Fight, Ranked Bed Fight, Swap 1v3, Handicap, Eco et RBW Roles. Elles ont les mesures de Rago Arsenal : les lits à 46 blocs l'un de l'autre, une voie de 10 blocs de vide jusqu'au milieu, aucun écart de moins de 5 blocs, une build limit 17 blocs au-dessus du sol, le void 24 blocs dessous.
 
 | Map | Thème | Milieu | Autour |
@@ -149,7 +149,7 @@ Les cinq maps respectent les mêmes règles :
 
 `BedFightMapsTest` vérifie toutes ces règles ([[Code de rago-bedwars]]).
 
-### Faite pour Fireball Royale (PR #151, pas encore branchée)
+### Faite pour Fireball Royale (PR #151, branchée par la #157)
 **Rago Olympus** : un temple dans le ciel. 8 terrasses, deux de chaque côté d'un carré ; chaque côté est le suivant tourné d'un quart de tour (`QuarterTurn`), les deux terrasses d'un côté sont en miroir.
 - Chaque terrasse : le spawn sous un portique de quartz, le coffre à côté, le lit dans la défense de Rago Blaze (22 end stone, 66 planches de bouleau), des oliviers.
 - Aux 4 coins : un sanctuaire, le coffre de diamant à l'air libre sur une estrade à deux marches.
@@ -158,7 +158,7 @@ Les cinq maps respectent les mêmes règles :
 - Les points de Rago Blaze (mêmes 8 équipes et couleurs, coffres, diamants, émeraudes) : `FireballRoyaleGame` la joue telle quelle. Les écarts de Rago Blaze : 5 blocs de vide au moins entre deux morceaux, 9 au plus sur chaque chemin (un saut de boule de feu).
 - 109 × 109 blocs, 16 278 blocs. `RagoOlympusMapTest` (9 tests).
 
-### Faite pour Rising Void (PR #152, pas encore branchée)
+### Faite pour Rising Void (PR #152, branchée par la #157)
 **Rago Grove** : un arbre géant sur une île au-dessus du vide. Elle garde le cadre de la 1re map, que `RisingVoidGame` lit directement (sol à 64, couche du bas à 61, arène de 22 blocs, les 4 spawns sur les axes) : le jeu la joue tel quel. Les structures sont étagées et entrent en jeu l'une après l'autre quand le vide monte :
 - l'île (herbe, fougères, racines sur les diagonales pour se battre d'une marche plus haut) ;
 - à y 69, 4 branches maîtresses en zigzag de 2 blocs vers 4 cabanes dans les coins (plancher de sapin, rambarde, toit de feuilles) ;
@@ -167,7 +167,7 @@ Les cinq maps respectent les mêmes règles :
 - 12 champignons géants dans le vide, à trois hauteurs (pour poser un bloc quand on est poussé).
 - 35 × 35 blocs, 2 814 blocs. `RagoGroveMapTest` (5 tests).
 
-### Faite pour Emerald Rush+ (PR #153, pas encore branchée)
+### Faite pour Emerald Rush+ (PR #153, branchée par la #157)
 **Rago Skyport** : deux dirigeables face à face, un port volant au milieu. `EmeraldRushGame` ne lit que les points de la map : la map a ceux de Rago Quarry (2 équipes, le bloc d'émeraude à 30 blocs du milieu, 1 générateur rapide au milieu, 1 plus lent par équipe, build limit 10 blocs au-dessus du sol) ; le jeu la joue telle quelle.
 - chaque dirigeable : une coque creuse de chêne noir avec une bande de l'argile de l'équipe, la proue vers le milieu ; le bloc d'émeraude sur une trappe de prismarine sombre, la place d'une défense de 3 couches autour ; le spawn sur la laine de l'équipe ; le shop à sa gauche sous un auvent de sa laine ; une cabine à la poupe ; une hélice ; un ballon de la couleur de l'équipe rayé de blanc, avec ses ailerons, tenu par 4 cordes, haut au-dessus de la build limit ;
 - le port : une place ronde de pierre taillée sur sa roche (avec du minerai d'émeraude), le générateur rapide sur un socle de quartz à deux marches, un mât et sa lampe à chaque coin, des caisses ;
@@ -175,14 +175,14 @@ Les cinq maps respectent les mêmes règles :
 - la barge de chaque équipe, à sa droite : le générateur lent sous un petit ballon ; une bouée à côté de chaque voie, plus basse que les ponts.
 - 49 × 99 blocs, 7 339 blocs. `RagoSkyportMapTest` (12 tests).
 
-### Faite pour Living Bed (PR #154, pas encore branchée)
+### Faite pour Living Bed (PR #154, branchée par la #157)
 **Rago Foundry** : deux usines de briques face à face, une grande machine au milieu. Living Bed est du Bed Wars sans lit : il joue toute map à 2 équipes avec forge, shop, upgrades, diamants et émeraudes. Les mesures sont celles de Rago Haven (les maps connues de 3v3 et 4v4 : île de 25 × 24, 29 blocs de vide jusqu'au milieu, milieu de 14 blocs de rayon 2 blocs plus haut, build limit 20 blocs au-dessus du sol).
 - chaque usine : une cour bordée de l'argile de l'équipe ; le spawn sur sa laine, la forge derrière sur du fer, le shop à gauche et les upgrades à droite sous des auvents de sa laine ; une tour de briques à chaque coin avant (échelle, cheminée) ; au fond la Chaufferie, avec le trône (le point du lit, où un Capitaine peut s'asseoir), une porte devant et derrière, une trappe vers le toit ;
 - la Machine (le milieu) : la chaudière, un bras et une bielle vers chaque générateur d'émeraudes, des caisses ;
 - pour chaque équipe : la Grue à gauche (tour en treillis, le point haut, sa flèche au-dessus du vide), sa Mine à droite (le générateur de diamants, une colline avec l'entrée d'une mine et ses rails), un Crassier ; un Gazomètre à chaque bout de la ligne du milieu.
 - 71 × 135 blocs, 14 217 blocs. `RagoFoundryMapTest` (11 tests).
 
-### Faite pour Tower Fast (PR #155, pas encore branchée)
+### Faite pour Tower Fast (PR #155, branchée par la #157)
 **Rago Atlantis** : une cité engloutie de prismarine et de marbre blanc, montée dans le ciel. `TowerFastGame` lit trois choses de sa map, gardées comme sur la map TowerFast : chaque piscine (un trou de 3 × 3, profond de 3, sous le point du lit, rien dedans ni au-dessus), les toiles d'araignée seulement là où `TowerFastMap.wallWeb` le dit (elles repoussent), les pommes d'or du milieu à mi-chemin des piscines, sur l'or. Le jeu la joue telle quelle. Quatre chemins d'une base à l'autre :
 - la chaussée, sous une arche de marbre et sous l'Anneau ;
 - l'Anneau, une colonnade 3 blocs plus haut autour de l'Agora (le milieu), avec des escaliers de marbre au nord et au sud ;
@@ -191,7 +191,7 @@ Les cinq maps respectent les mêmes règles :
 Au-dessus du vide, un trident d'or sur un îlot au nord et au sud, et des ruines près des bases. Chaque base est bordée de l'argile de l'équipe, avec des vitres de son verre et un obélisque à chaque coin arrière.
 - 81 × 47 blocs, 5 647 blocs. `RagoAtlantisMapTest` (9 tests, avec la marche de `TowerFastMapTest`).
 
-### Faite pour CTF Bridge (PR #156, pas encore branchée)
+### Faite pour CTF Bridge (PR #156, branchée par la #157)
 **Rago Moonbase** : deux bases sur la Lune reliées par le pont d'argile, la Terre loin sous le vide. `CaptureTheFlagGame` lit les points de sa map et, sur le pont, casse l'argile de la map : la map garde donc les mesures de CtfBridge (le pont d'argile d'un bloc de large et 41 de long, les bases, les drapeaux et les spawns aux mêmes places, les 9 blocs de hauteur où l'on construit) et n'a pas d'autre argile. Le jeu la joue telle quelle.
 - chaque base : roche grise bordée de la laine de l'équipe ; la piste d'atterrissage du pont au drapeau, éclairée ; d'un côté l'habitat et la fusée (16 blocs, rayée, ailerons et nez de la laine de l'équipe), de l'autre un cratère et l'antenne parabolique ;
 - loin de la voie, des astéroïdes à trois hauteurs et un satellite au nord et au sud ;
@@ -220,10 +220,17 @@ Au-dessus du vide, un trident d'or sur un îlot au nord et au sud, et des ruines
 **Aucune valeur de knockback n'est touchée.** Le profil verrouillé hypixel-approx-v1 reste celui des joueurs ([[Knockback et combat]]).
 
 ## 7. Ce qui attend
-- **Phase 2** : la consolidation est faite (22/12, PR #82 à #149 dans la branche de la #47). La PR #146 est passée sur cette branche (fusionnée dedans sans conflit, sans force-push), avec les #151 à #156 au-dessus ; toutes **fusionnées dans la branche de la #47 le 22/12 après-midi** (`2ada946`, CI 14/14 verte). Le branchement des maps (configs, menus, `MapStore`, CI, site) est dans la **PR #157** (`claude/maps-wire-new`, ouverte le 22/12), **en conflit avec la branche de la #47** le 22/12 (`ci.yml`, `MapStore`, `RagoBedwars`, `run-lobby-test.sh`) : à mettre à jour par le fil avant sa fusion.
-- **À faire en phase 2 (vu le 22/12)** : mettre la règle `randomTickSpeed` à 0 dans les mondes de jeu (`Instances`, là où `doFireTick` et les autres règles sont réglées). Sans elle, l'herbe couverte par la laine d'un joueur devient de la terre. Le vide et le retour en arrière gardent ensuite cette terre, donc les maps à herbe virent peu à peu à la terre dans une copie réutilisée ; les lianes et les champignons poussent ou tombent aussi. DÉDUIT du code et des règles de la 1.8, pas vu en jeu.
+- **Phase 2** : la consolidation est faite (22/12, PR #82 à #149 dans la branche de la #47). La PR #146 est passée sur cette branche (fusionnée dedans sans conflit, sans force-push), avec les #151 à #156 au-dessus ; toutes **fusionnées dans la branche de la #47 le 22/12 après-midi** (`2ada946`, CI 14/14 verte). Le branchement des maps est dans la **PR #157** (`claude/maps-wire-new`, ouverte le 22/12) :
+  - `RagoBedwars` construit les onze mondes ; `MapStore.ownModesOnly` les garde à leurs modes ;
+  - `config.yml` de RagoBedwars : les 5 maps de Bed Fight dans les 13 modes de Bed Fight, après `BedFight` ; la 2e map de Fireball Royale, Rising Void (et leurs modes de la coupe), Emerald Rush+, Living Bed, Tower Fast et CTF Bridge, après la 1re ;
+  - le texte du menu Fireball Royale nomme Rago Olympus (`config.yml` du lobby, données du site) ;
+  - la CI attend les onze lignes `Map … created by the plugin` ; les bots CTF demandent `CtfBridge` par son nom ;
+  - `RedoMapsWiringTest` (3 tests).
+  Le conflit avec la branche de la #47 est réglé le 22/12 (fusion de cette branche, les deux côtés gardés : `RagoBastion` et les onze maps) ; base de la PR : la branche de la #47 ; 737 tests de rago-bedwars et 526 de rago-lobby verts.
+- **Phase 2, la refonte des maps existantes** : **PR #159** (`claude/maps-refresh-pick-ban`, base la #157, 22/12) : Rago Arsenal et Rago Reef (Pick & Ban) posées sur un vrai dessous rocheux en cône (Reef : un récif avec des lanternes de mer), le sol d'Arsenal usé (briques fissurées et moussues), le sable de Reef ridé ; dessus, points et mesures inchangés (`PickBanMapsTest` vert). 2 912 → 6 283 blocs et 2 294 → 5 838. `MapKit` gagne `footprint` et `Island.smooth`. À l'installation, déplacer les anciens mondes `RagoArsenal` et `RagoReef` pour que le plugin les refasse.
+- **`randomTickSpeed` : rien à faire** (vérifié le 22/12). La proposition du 22/12 de mettre cette règle à 0 était une erreur : `BedwarsHost` annule déjà dans les mondes de jeu l'herbe qui devient de la terre, les lianes et champignons qui s'étendent, les feuilles qui tombent, la glace et la neige ([[Maps et mondes]]).
 - **Abel, en jeu**, une fois les maps branchées : les hauteurs, le décor près des voies, la lumière des lanternes, l'aspect des monuments du milieu ; dans Rago Olympus, les sauts de boule de feu ; dans Rago Grove, les branches maîtresses et les cabanes quand le vide monte ; dans Rago Skyport, les passerelles ; dans Rago Foundry, la Grue ; dans Rago Atlantis, l'Anneau et les trous des aqueducs ; dans Rago Moonbase, la vue de la Terre depuis le pont.
 - **Questions à Abel** ([[Questions ouvertes]]) :
-  - Ranked Bed Fight 1v1 : un pool de maps, ou `BedFight` seule ?
+  - Ranked Bed Fight 1v1 : la #157 lui donne les 5 nouvelles maps, selon la règle du 22/11 (les duels classés jouent les maps de leur mode Solo, vérifiée par `BedwarsSettingsTest`). Garder ce pool, ou `BedFight` seule (une ligne à changer) ? **À VÉRIFIER**.
   - Les noms des 11 nouvelles maps (Sakura, Mesa, Tundra, Jungle, Inferno, Olympus, Grove, Skyport, Foundry, Atlantis, Moonbase) lui vont-ils ?
   - Quels modes à map unique sont les plus joués, pour choisir les 2es maps ?
