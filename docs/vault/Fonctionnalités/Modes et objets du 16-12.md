@@ -338,7 +338,7 @@ Branche `claude/new-items`, PR #140.
 ## Living Bed (PR #144)
 
 - **Living Bed** (`living-bed-3v3`, `living-bed-4v4`, 16/12). C'est le n° 3 de la « Liste avancée de modes et d'objets innovants » (14/12) : « pas de lit ; l'équipe réapparaît à côté de son Capitaine tant qu'il vit (pas s'il a été touché dans les 3 dernières secondes) ; Capitaine mort = lit cassé ». Abel, le 15/12 : « Fais tout les mods [...] Pousse les mods loins, reflechit, pousse la reflexion il faut qu'il soit le plus complet possible. »
-  - Le code : RagoBedwars, `LivingBedGame`. Le mode se joue sur **notre propre map, `RagoHaven`** (`LivingBedMap`).
+  - Le code : RagoBedwars, `LivingBedGame`. Le mode se joue sur **notre propre map, `RagoHaven`** (`LivingBedMap`), et depuis la PR #157 aussi sur **`RagoFoundry`** ([[Refonte des maps et modes]]).
   - **Le principe.** Une partie de Bed Wars (générateurs, boutique, améliorations, pièges), mais **sans lit** :
     - chaque équipe élit un **Capitaine** ;
     - tant qu'il vit, un coéquipier mort réapparaît **à côté de lui** ;

@@ -8,8 +8,8 @@ maj: 2026-12-22
 Retour à [[Reprendre le développement]]. Liste complète : [[Pull requests]].
 
 ## État au 10/12/2026 (CONFIRMÉ, git et GitHub, revérifié le 10/12)
-- PR numérotées jusqu'à la **#156** ; **ouvertes au 22/12 (12h UTC)** : la **#47** (toute la pile, attend l'accord d'Abel pour `main`) et les PR des fils cloud :
-  - fil « Maps et modes » : la pile des maps **#146** (`claude/maps-hypixel-style`, 5 maps de Bed Fight, base la branche de la #47 depuis le 22/12) → **#151** (`claude/maps-fireball-olympus`, Rago Olympus) → **#152** (`claude/maps-rising-grove`, Rago Grove) → **#153** (`claude/maps-emerald-skyport`, Rago Skyport) → **#154** (`claude/maps-living-foundry`, Rago Foundry) → **#155** (`claude/maps-tower-atlantis`, Rago Atlantis) → **#156** (`claude/maps-ctf-moonbase`, Rago Moonbase), chacune basée sur la précédente ; son vault, la **#147** (`claude/rago-maps-modes-refonte-2dri9h`, base `main` depuis le 22/12, `main` fusionné dedans) ;
+- PR numérotées jusqu'à la **#157** ; **ouvertes au 22/12 (12h UTC)** : la **#47** (toute la pile, attend l'accord d'Abel pour `main`) et les PR des fils cloud :
+  - fil « Maps et modes » : la pile des maps **#146** (`claude/maps-hypixel-style`, 5 maps de Bed Fight, base la branche de la #47 depuis le 22/12) → **#151** (`claude/maps-fireball-olympus`, Rago Olympus) → **#152** (`claude/maps-rising-grove`, Rago Grove) → **#153** (`claude/maps-emerald-skyport`, Rago Skyport) → **#154** (`claude/maps-living-foundry`, Rago Foundry) → **#155** (`claude/maps-tower-atlantis`, Rago Atlantis) → **#156** (`claude/maps-ctf-moonbase`, Rago Moonbase) → **#157** (`claude/maps-wire-new`, les onze maps branchées dans leurs modes), chacune basée sur la précédente ; son vault, la **#147** (`claude/rago-maps-modes-refonte-2dri9h`, base `main` depuis le 22/12, `main` fusionné dedans) ;
   - fil « Protect Our Base » : la **#150** (`claude/protect-our-base-mode-ulf5u0`, base la branche de la #47) et son vault, la **#148** (`claude/vault-protect-our-base`, base la branche de la #147).
   - Les maps passent sur la branche de la #47 par une fusion de cette branche dans la #146 (sans conflit, pas de force-push) ; la #151 et la #152 ont reçu la même fusion ; les #153 à #156 sont parties de la #152 après. **Fermées le 22/12** : les 62 PR de la pile (#68, #83, #84, #86 → #116, #119 → #145, #149 ; la #82 marquée fusionnée par GitHub), avec un commentaire ; les PR du vault #53, #59, #70, #81, #117 et #118, dans la #85, **fusionnée dans `main` le 22/12**.
 - **`main`** : code du jeu du 14/11 (PR #46) ; le vault et `CLAUDE.md` à jour depuis la fusion de la **PR #85** le 22/12 ; le code du jeu attend la fusion de la #47.
@@ -85,6 +85,7 @@ Retour à [[Reprendre le développement]]. Liste complète : [[Pull requests]].
 | #154 | A second Living Bed map: Rago Foundry (not wired yet) (fil cloud, ouverte, base la #153) | `claude/maps-living-foundry` | 22/12 |
 | #155 | A second Tower Fast map: Rago Atlantis (not wired yet) (fil cloud, ouverte, base la #154) | `claude/maps-tower-atlantis` | 22/12 |
 | #156 | A second CTF Bridge map: Rago Moonbase (not wired yet) (fil cloud, ouverte, base la #155) | `claude/maps-ctf-moonbase` | 22/12 |
+| #157 | Wire the eleven redo maps into their modes (fil cloud, ouverte, base la #156) | `claude/maps-wire-new` | 22/12 |
 | #122 | Battle Royale: a new mode in Solo and Duo, 4 to 16 players on its own map, the Rago Isles | `claude/battle-royale` | 12/12 |
 | #121 | Fireball Royale: Bed Wars with fireballs, loot and a closing zone | `claude/fireball-royale` | 12/12 |
 | #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | 12/12 |

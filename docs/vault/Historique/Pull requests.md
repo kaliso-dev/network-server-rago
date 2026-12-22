@@ -27,6 +27,7 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres,
 | #154 | A second Living Bed map: Rago Foundry (not wired yet) | `claude/maps-living-foundry` | ouverte le 22/12, base la #153 ; Rago Foundry |
 | #155 | A second Tower Fast map: Rago Atlantis (not wired yet) | `claude/maps-tower-atlantis` | ouverte le 22/12, base la #154 ; Rago Atlantis |
 | #156 | A second CTF Bridge map: Rago Moonbase (not wired yet) | `claude/maps-ctf-moonbase` | ouverte le 22/12, base la #155 ; Rago Moonbase |
+| #157 | Wire the eleven redo maps into their modes | `claude/maps-wire-new` | ouverte le 22/12, base la #156 ; les onze maps dans leurs modes (config, `MapStore`, CI), `RedoMapsWiringTest` |
 | #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 ; marquée fusionnée par GitHub le 22/12 (avance de la branche de la #47) |
 | #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 ; **fermée le 22/12** (code dans la branche de la #47) |
 | #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 ; **fermée le 22/12** (code dans la branche de la #47) |
