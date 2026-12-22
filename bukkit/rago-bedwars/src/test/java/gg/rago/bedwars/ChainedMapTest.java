@@ -36,27 +36,41 @@ class ChainedMapTest {
     private static final int[][] AROUND = {{1, 0, 0}, {-1, 0, 0}, {0, 1, 0}, {0, -1, 0}, {0, 0, 1}, {0, 0, -1}};
     private static final int[][] SIDES = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
 
-    private static BedwarsMap map() {
-        BedwarsMap map = new BedwarsMap(ChainedMap.WORLD);
+    /** The map under test: Rago Moorings here, its other maps in the tests that extend this one. */
+    CtfMaps.Plan plan() {
+        return ChainedMap.plan();
+    }
+
+    String world() {
+        return ChainedMap.WORLD;
+    }
+
+    /** The blocks the map may be made of. */
+    Set<Material> blocks() {
+        return BLOCKS;
+    }
+
+    BedwarsMap map() {
+        BedwarsMap map = new BedwarsMap(world());
         ChainedMap.layout(map);
         return map;
     }
 
     @Test
     void itsNameIsItsOwnAndOnlyChainedPlaysIt() {
-        assertTrue(MapStore.ownModesOnly(ChainedMap.WORLD), "never a game of Bed Wars on it");
-        assertTrue(MapStore.ownModesOnly("ragomoorings"), "whatever the case of its name");
+        assertTrue(MapStore.ownModesOnly(world()), "never a game of Bed Wars on it");
+        assertTrue(MapStore.ownModesOnly(world().toLowerCase(java.util.Locale.ROOT)), "whatever the case of its name");
         assertFalse(MapStore.ownModesOnly("Chained"), "the ranked map Chained stays a map of Bed Wars");
         for (String other : Arrays.asList(RagoBlazeMap.WORLD, RailRushMap.WORLD, BridgeRaceMap.WORLD, EmeraldRushMap.WORLD,
                 BedHuntMap.WORLD, BattleRoyaleMap.WORLD, TowerFastMap.WORLD, RisingVoidMap.WORLD, DemoMap.WORLD, "Chained",
-                "Lighthouse")) {
-            assertFalse(ChainedMap.WORLD.equalsIgnoreCase(other), "a name of its own, not " + other);
+                "Lighthouse", ChainedMap.WORLD.equals(world()) ? RagoGalleonsMap.WORLD : ChainedMap.WORLD)) {
+            assertFalse(world().equalsIgnoreCase(other), "a name of its own, not " + other);
         }
     }
 
     @Test
     void theMapIsTheSameForEachTeamTurnedHalfATurn() {
-        CtfMaps.Plan plan = ChainedMap.plan();
+        CtfMaps.Plan plan = plan();
         for (Map.Entry<Long, CtfMaps.Piece> entry : plan.blocks.entrySet()) {
             long key = entry.getKey();
             int x = Instance.xOf(key);
@@ -83,7 +97,7 @@ class ChainedMapTest {
     @Test
     void twoDocksEachWithItsSpawnItsBedAndItsDefense() {
         BedwarsMap map = map();
-        CtfMaps.Plan plan = ChainedMap.plan();
+        CtfMaps.Plan plan = plan();
         assertEquals(TWO, map.completeTeams(), "red and blue");
         assertEquals(TWO, map.playingTeams(2));
         assertTrue(map.diamonds().isEmpty() && map.emeralds().isEmpty(), "Bed Fight: no forge");
@@ -139,7 +153,7 @@ class ChainedMapTest {
     @Test
     void nearTheBedsTheGameFreesTheDefenseAndNothingElse() {
         BedwarsMap map = map();
-        CtfMaps.Plan plan = ChainedMap.plan();
+        CtfMaps.Plan plan = plan();
         for (TeamColor color : TWO) {
             MapPoint foot = map.team(color).bed;
             List<int[]> halves = bed(plan, foot);
@@ -196,7 +210,7 @@ class ChainedMapTest {
 
     @Test
     void theVoidBetweenTheFrontsIsToBridgeWithPlacesToLandUnderIt() {
-        CtfMaps.Plan plan = ChainedMap.plan();
+        CtfMaps.Plan plan = plan();
         assertEquals(29, ChainedMap.GAP, "the gap of the known Bed Fight maps, about thirty blocks");
         for (Map.Entry<Long, CtfMaps.Piece> entry : plan.blocks.entrySet()) {
             int x = Instance.xOf(entry.getKey());
@@ -244,7 +258,7 @@ class ChainedMapTest {
 
     @Test
     void nothingFallsNorFloatsAndAllIsOverTheVoid() {
-        CtfMaps.Plan plan = ChainedMap.plan();
+        CtfMaps.Plan plan = plan();
         Set<Long> held = new HashSet<>();
         ArrayDeque<Long> queue = new ArrayDeque<>();
         for (Long key : plan.blocks.keySet()) {
@@ -252,7 +266,7 @@ class ChainedMapTest {
             int y = Instance.yOf(key);
             int z = Instance.zOf(key);
             String where = x + " " + y + " " + z;
-            assertTrue(BLOCKS.contains(plan.blocks.get(key).material), "nothing falls nor pops off: " + plan.blocks.get(key).material);
+            assertTrue(blocks().contains(plan.blocks.get(key).material), "nothing falls nor pops off: " + plan.blocks.get(key).material);
             assertTrue(y > ChainedMap.VOID_Y + 10, "far over the void: " + where);
             assertTrue(y < 256, "under the top of the world");
             assertTrue(y <= ChainedMap.BUILD_LIMIT || Math.abs(x) >= ChainedMap.HIGH_BEHIND,
@@ -282,7 +296,7 @@ class ChainedMapTest {
     @Test
     void fromTheSpawnAPlayerWalksRoundTheDefenseToTheFrontAndTheBack() {
         BedwarsMap map = map();
-        CtfMaps.Plan plan = ChainedMap.plan();
+        CtfMaps.Plan plan = plan();
         for (TeamColor color : TWO) {
             BedwarsMap.Team team = map.team(color);
             int side = team.spawn.x() < 0 ? -1 : 1;

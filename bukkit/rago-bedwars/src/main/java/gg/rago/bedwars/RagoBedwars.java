@@ -186,6 +186,7 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(RagoFoundryMap.WORLD, RagoFoundryMap::plan, RagoFoundryMap::layout);
         ctfMap(RagoAtlantisMap.WORLD, RagoAtlantisMap::plan, RagoAtlantisMap::layout);
         ctfMap(RagoMoonbaseMap.WORLD, RagoMoonbaseMap::plan, RagoMoonbaseMap::layout);
+        ctfMap(RagoGalleonsMap.WORLD, RagoGalleonsMap::plan, RagoGalleonsMap::layout);
 
         watchers = new Watchers(this);
         getServer().getPluginManager().registerEvents(watchers, this);

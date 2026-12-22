@@ -532,7 +532,8 @@ class BedwarsSettingsTest {
         // Chained (Abel's list of modes, 10): Bed Fight tied in a chain, on its own map made by the plugin
         for (String chained : Arrays.asList("chained-2v2", "chained-3v3")) {
             assertEquals(BedwarsSettings.Kind.CHAINED, settings.kind(chained), chained);
-            assertEquals(Arrays.asList(ChainedMap.WORLD), settings.mapsOf(chained), "Rago Moorings");
+            assertEquals(Arrays.asList(ChainedMap.WORLD, RagoGalleonsMap.WORLD), settings.mapsOf(chained),
+                    "Rago Moorings, then Rago Galleons");
             assertFalse(settings.allForges(chained) || settings.allShops(chained), "no economy: Bed Fight");
         }
         BedwarsSettings.ChainedRules chain = settings.chained();

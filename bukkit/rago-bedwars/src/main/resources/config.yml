@@ -120,9 +120,10 @@ modes:
   living-bed-4v4: [RagoHaven, RagoFoundry]
   # Chained (Abel's list of 14/12: Bed Fight 2v2 and 3v3, teammates tied by a chain): RagoMoorings, two
   # harbour docks over the void, buoys and a mooring in the middle, made by the plugin the first time it
-  # is played
-  chained-2v2: [RagoMoorings]
-  chained-3v3: [RagoMoorings]
+  # is played; RagoGalleons, two galleons moored bow to bow, its second map (22/12), with all the measures
+  # of RagoMoorings
+  chained-2v2: [RagoMoorings, RagoGalleons]
+  chained-3v3: [RagoMoorings, RagoGalleons]
   # Sky Heist (the fourth of Abel's advanced list of modes: an extraction game, 8 to 16 players, solo or
   # duo): RagoBullion, a treasury city in the sky (the Mint and its Grand Vault, four Bank Quarters, four
   # Customs Depots, eight extraction pads, sixteen pods), made by the plugin the first time it is played
