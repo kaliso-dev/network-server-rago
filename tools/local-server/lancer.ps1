@@ -129,13 +129,28 @@ if ($KeepText -notmatch '^\d+$') {
     Stop-With "RAGO_SAUVEGARDES must be a number (for example 10), not `"$KeepText`"."
 }
 $Keep = [int]$KeepText
-$ToSave = @()
-foreach ($Root in $Worlds, $Schematics) {
-    $ToSave += [IO.Directory]::GetFiles($Root, '*', [IO.SearchOption]::AllDirectories)
+# The worlds the plugins make again at each start are left out: the start that follows the backup
+# deletes them anyway. The file each plugin puts in the folder of such a world says so, the one it
+# reads before deleting it: arenes (RagoPractice), rago_replays (RagoLobby) and the copies
+# bw_<map>_<n> where the Bed Wars games are played (RagoBedwars).
+$RemadeMarkers = 'rago-arenas.txt', 'rago-replays.txt', 'rago-bedwars-copy.txt'
+$ToSave = @([IO.Directory]::GetFiles($Worlds))
+$NotSaved = @()
+foreach ($World in [IO.Directory]::GetDirectories($Worlds)) {
+    $Markers = @($RemadeMarkers | Where-Object { [IO.File]::Exists([IO.Path]::Combine($World, $_)) })
+    if ($Markers.Count -gt 0) {
+        $NotSaved += [IO.Path]::GetFileName($World)
+    } else {
+        $ToSave += [IO.Directory]::GetFiles($World, '*', [IO.SearchOption]::AllDirectories)
+    }
 }
+$ToSave += [IO.Directory]::GetFiles($Schematics, '*', [IO.SearchOption]::AllDirectories)
 if ($Keep -gt 0 -and $ToSave.Count -gt 0) {
     $Archive = Join-Path $Backups ('mondes-' + [DateTime]::Now.ToString('yyyy-MM-dd_HH-mm-ss') + '.zip')
     Say "Backup of the worlds and the schematics: $Archive"
+    if ($NotSaved.Count -gt 0) {
+        Say ('Not in the backup, made again by the plugins at each start: ' + (($NotSaved | Sort-Object) -join ', '))
+    }
     # A .zip archive made with .NET, and not Compress-Archive: the same reason as for Get-FileHash.
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
