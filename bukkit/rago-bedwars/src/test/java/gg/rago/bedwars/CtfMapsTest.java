@@ -275,6 +275,36 @@ class CtfMapsTest {
         assertTrue(map.voidY() < lowest, "who falls under the lowest blocks dies");
     }
 
+    /**
+     * The rock under the castles and the middle stays under the floor of its island, so that it
+     * catches no one who falls past the edge, and stops over the void line.
+     */
+    @Test
+    void underTheCastlesNothingCatchesAFall() {
+        BedwarsMap map = castle();
+        CtfMaps.Plan plan = CtfMaps.castlePlan();
+        int rock = 0;
+        int lowest = CtfMaps.FLOOR;
+        for (long key : plan.blocks.keySet()) {
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (y >= CtfMaps.FLOOR) {
+                continue;
+            }
+            boolean castle = Math.abs(x) >= CtfMaps.CASTLE_FRONT && Math.abs(x) <= CtfMaps.CASTLE_BACK
+                    && Math.abs(z) <= CtfMaps.CASTLE_HALF_Z;
+            assertTrue(castle || CtfMaps.inMiddle(x, z), "the rock under an island at " + x + " " + y + " " + z);
+            assertNotNull(plan.at(x, CtfMaps.FLOOR, z), "under the floor of its island at " + x + " " + z);
+            lowest = Math.min(lowest, y);
+            rock++;
+        }
+        assertTrue(rock > 5000, rock + " blocks of rock under the islands");
+        assertTrue(lowest >= CtfMaps.FLOOR - CtfMaps.CASTLE_UNDER + 1, "no deeper than CASTLE_UNDER: " + lowest);
+        assertTrue(lowest <= CtfMaps.FLOOR - 10, "a deep cone under the middle of each castle: " + lowest);
+        assertTrue(lowest > map.voidY(), "the rock over the void line");
+    }
+
     /** Each light is next to the air: none hidden in a wall or a tower. */
     @Test
     void everyLightOfTheCastlesIsSeen() {
