@@ -103,6 +103,64 @@ class CtfMapsTest {
         assertMirrored(CtfMaps.bridgePlan(), 500);
     }
 
+    /**
+     * The rock under the bases is only seen: it stays under the floor of its base, so that a player
+     * knocked off a base or the bridge finds nothing to land on, and over the void line; the clouds
+     * are far under the void line, where a falling player is already dead.
+     */
+    @Test
+    void underTheBridgeMapNothingCatchesAFall() {
+        BedwarsMap map = bridge();
+        CtfMaps.Plan plan = CtfMaps.bridgePlan();
+        int rock = 0;
+        int clouds = 0;
+        for (long key : plan.blocks.keySet()) {
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (y >= CtfMaps.FLOOR) {
+                continue;
+            }
+            if (y < map.voidY()) {
+                assertTrue(y <= map.voidY() - 5, "a cloud far under the void line at " + x + " " + y + " " + z);
+                clouds++;
+                continue;
+            }
+            assertTrue(Math.abs(x) >= CtfMaps.BASE_FRONT && Math.abs(x) <= CtfMaps.BASE_BACK
+                    && Math.abs(z) <= CtfMaps.BASE_HALF_Z, "the rock under a base at " + x + " " + y + " " + z);
+            assertNotNull(plan.at(x, CtfMaps.FLOOR, z), "under the floor of its base at " + x + " " + z);
+            rock++;
+        }
+        assertTrue(rock > 1000, rock + " blocks of rock under the bases");
+        assertTrue(clouds > 500, clouds + " blocks of cloud");
+        assertTrue(lowestRock(plan) >= CtfMaps.FLOOR - CtfMaps.BRIDGE_UNDER + 1, "no deeper than BRIDGE_UNDER");
+        assertTrue(lowestRock(plan) <= CtfMaps.FLOOR - 8, "a deep cone under the middle of the base");
+        assertTrue(lowestRock(plan) > map.voidY(), "the rock over the void line");
+    }
+
+    private static int lowestRock(CtfMaps.Plan plan) {
+        int lowest = CtfMaps.FLOOR;
+        for (long key : plan.blocks.keySet()) {
+            int y = Instance.yOf(key);
+            if (y > CtfMaps.CLOUDS + 1) {
+                lowest = Math.min(lowest, y);
+            }
+        }
+        return lowest;
+    }
+
+    /** The floor of each base keeps its glass ring of its colour, and the flag its gold. */
+    @Test
+    void eachBaseHasARingOfItsColourInItsFloor() {
+        CtfMaps.Plan plan = CtfMaps.bridgePlan();
+        int z = CtfMaps.BASE_HALF_Z - 2;
+        int x = CtfMaps.BASE_FRONT + 6;
+        assertEquals(Material.STAINED_GLASS, plan.at(x, CtfMaps.FLOOR, z).material);
+        assertEquals(TeamColor.BLUE.woolData(), plan.at(x, CtfMaps.FLOOR, z).data);
+        assertEquals(TeamColor.RED.woolData(), plan.at(-x, CtfMaps.FLOOR, -z).data);
+        assertEquals(Material.WOOL, plan.at(CtfMaps.BASE_FRONT + 2, CtfMaps.FLOOR, 0).material, "the path crosses the ring");
+    }
+
     // --- CtfCastle ------------------------------------------------------------------------------
 
     private static BedwarsMap castle() {
