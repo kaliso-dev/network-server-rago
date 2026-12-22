@@ -212,7 +212,7 @@ categories:
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
       tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
-      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo, bot-lanes-2v2]
+      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo, protect-our-base-2v2, bot-lanes-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -492,6 +492,15 @@ groupes:
       - "in the sky, then get out at a"
       - "beacon: only the loot you"
       - "extract counts. Solo or duo."
+  # Protect Our Base (Abel, 21/12): a block of iron, for the fortifications of the Bastion
+  protect-our-base:
+    nom: "&aProtect Our Base"
+    icone: IRON_BLOCK
+    description:
+      - "Bed Wars with a Core instead"
+      - "of a bed: fortify your Bastion,"
+      - "then break their Core point by"
+      - "point. 1v1 to 4v4."
   # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA): a player head, for the RagoBots of each
   # team that push the lanes; a RagoBot mode, so last
   bot-lanes:
@@ -2856,6 +2865,60 @@ modes:
       - "Sky Heist, two by two: up to"
       - "eight teams, the biggest haul"
       - "brought out wins."
+  # Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base, peut-être avec de
+  # meilleurs matériaux, en gardant le système fer / or / diamant / émeraude »): on RagoBastion, a map of its own
+  # the plugin makes (protect-our-base: in the config.yml of rago-bedwars), a game of Bed Wars (generators, shop,
+  # upgrades) where each team defends a Core with points; a fortification first, then the Assault; the
+  # Architect sells the fortifications. The game gives the kit of Bed Wars. In the Bedwars Modes: a game of Bed Wars,
+  # and the Duels are full (28 items at most in a category)
+  protect-our-base-1v1:
+    nom: "&aProtect Our Base 1v1"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Protect Our Base, one against"
+      - "one: fortify, then break"
+      - "their Core point by point."
+  protect-our-base-2v2:
+    nom: "&aProtect Our Base 2v2"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Protect Our Base, two against"
+      - "two: one builds the walls, one"
+      - "raids their Core."
+  protect-our-base-3v3:
+    nom: "&aProtect Our Base 3v3"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Protect Our Base, three against"
+      - "three: hold your Bastion,"
+      - "storm theirs."
+  protect-our-base-4v4:
+    nom: "&aProtect Our Base 4v4"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "Protect Our Base, four against"
+      - "four: plate your Core, guard"
+      - "the gates, break theirs."
   # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA, « seul Rago a des bots qui bridgent »): three
   # lanes over the void on RagoLanes, a map of its own the plugin makes (bot-lanes: in the config.yml of
   # rago-bedwars); every 30 s a wave of RagoBots of each team bridges along each lane to the enemy bed

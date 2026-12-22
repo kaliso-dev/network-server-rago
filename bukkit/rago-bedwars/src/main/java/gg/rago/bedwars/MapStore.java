@@ -84,8 +84,8 @@ final class MapStore {
     /**
      * True for a map made for its own modes (Capture the Flag, Rising Void, Tower Fast, with no bed,
      * the Battle Royale, Bed Hunt, Bridge Race, Rail Rush, Emerald Rush+, Fireball Royale, Breach, Pick &amp; Ban
-     * Bed Fight, Sky Claim, Living Bed, Chained and Sky Heist): only the modes that name it play on it, never a
-     * game of Bed Wars.
+     * Bed Fight, Sky Claim, Living Bed, Chained, Sky Heist, Bot Lanes and Protect Our Base): only the modes that
+     * name it play on it, never a game of Bed Wars.
      */
     static boolean ownModesOnly(String world) {
         return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world)
@@ -99,7 +99,8 @@ final class MapStore {
                 || LivingBedMap.WORLD.equalsIgnoreCase(world)
                 || ChainedMap.WORLD.equalsIgnoreCase(world)
                 || SkyHeistMap.WORLD.equalsIgnoreCase(world)
-                || BotLanesMap.WORLD.equalsIgnoreCase(world);
+                || BotLanesMap.WORLD.equalsIgnoreCase(world)
+                || BastionMap.WORLD.equalsIgnoreCase(world);
     }
 
     /**

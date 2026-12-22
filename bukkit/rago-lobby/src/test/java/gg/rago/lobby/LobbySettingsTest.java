@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(173, settings.modes().size(), "Ascent and Ascent Duo (the advanced list of modes, item 9), Bot Lanes 2v2 and 3v3 (Abel's list of modes, 8), the seven modes of the Rago Cup (Abel's list of new modes, item 6), Ghost Ranked (Abel's list of new modes, item 5), Sky Heist Solo and Duo (Abel's list of new modes, item 4), Chained 2v2 and 3v3, Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(177, settings.modes().size(), "Protect Our Base 1v1 to 4v4 (Abel, 21/12), Ascent and Ascent Duo (the advanced list of modes, item 9), Bot Lanes 2v2 and 3v3 (Abel's list of modes, 8), the seven modes of the Rago Cup (Abel's list of new modes, item 6), Ghost Ranked (Abel's list of new modes, item 5), Sky Heist Solo and Duo (Abel's list of new modes, item 4), Chained 2v2 and 3v3, Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -620,6 +620,24 @@ class LobbySettingsTest {
         }
         assertEquals("Solo", settings.display("sky-heist-solo").format());
         assertEquals("Duo", settings.display("sky-heist-duo").format());
+        // Protect Our Base (Abel, 21/12: Bed Wars where each team defends a Core): in the Bedwars Modes, the Duels
+        // being full (28 items), 1v1 to 4v4, the game gives the kit of Bed Wars
+        assertTrue(idsOf(settings.entriesIn("ranked")).contains("protect-our-base"), "a game of Bed Wars: the Bedwars Modes");
+        assertFalse(idsOf(duels).contains("protect-our-base"), "not in the Duels, full");
+        assertEquals(Arrays.asList("protect-our-base-1v1", "protect-our-base-2v2", "protect-our-base-3v3",
+                "protect-our-base-4v4"), displayIds(settings.modesOfGroup("protect-our-base")));
+        assertEquals(Material.IRON_BLOCK, settings.group("protect-our-base").icon(), "a block of iron: the fortifications");
+        for (int size = 1; size <= 4; size++) {
+            String base = "protect-our-base-" + size + "v" + size;
+            GameMode mode = settings.display(base).mode();
+            assertFalse(mode.ranked(), base + ": no ELO for now");
+            assertEquals(2, mode.teams(), base);
+            assertEquals(size, mode.playersPerTeam(), base);
+            assertNull(settings.display(base).kit(), base + ": the game gives its kit");
+            assertNull(settings.display(base).kitFrom(), base + ": the game gives its kit");
+            assertEquals("ranked", settings.display(base).category(), base);
+            assertEquals(Material.IRON_BLOCK, settings.display(base).icon(), base);
+        }
         // Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA), a RagoBot mode, last: in 2v2 and 3v3, the game
         // gives the kit of Bed Wars
         assertEquals("bot-lanes", duels.get(27).group.id(), "Bot Lanes after Sky Heist, last as each RagoBot mode");
@@ -1226,13 +1244,13 @@ class LobbySettingsTest {
                 "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo", "attack-defense-2v2", "rising-void-2v2",
                 "emerald-rush-2v2", "rbw-roles-2v2", "rush-to-mid-2v2", "tower-fast-2v2", "fireball-royale-2v2",
                 "battle-royale-duo", "bed-hunt-2v2", "rail-rush-2v2", "breach-2v2", "pick-ban-bed-fight-2v2",
-                "sky-claim-2v2", "chained-2v2", "sky-heist-duo", "bot-lanes-2v2"), doubles.also(),
+                "sky-claim-2v2", "chained-2v2", "sky-heist-duo", "protect-our-base-2v2", "bot-lanes-2v2"), doubles.also(),
                 "no mode of FUN PRACTICE, a category apart (Abel, 29/11); Rising Void 2v2 and Emerald Rush+ 2v2 (Abel, 2/12),"
                 + " last (Abel, 4/12), then RBW Roles 2v2 and Rush to Mid 2v2 (5/12); the 2v2 of the modes out of the menus"
                 + " left (Abel, 8/12); Tower Fast 2v2 (Abel, 12/12: « en 1v1 et double »), then Fireball Royale 2v2 (12/12),"
                 + " then the Battle Royale Duo (12/12), then Bed Hunt 2v2 (Abel, 12/12), then Rail Rush 2v2 (Abel, 12/12),"
                 + " then Breach 2v2 (16/12), then Pick & Ban Bed Fight 2v2, then Sky Claim 2v2, then Chained 2v2, then Sky Heist Duo,"
-                + " then Bot Lanes 2v2 last");
+                + " then Protect Our Base 2v2 (21/12), then Bot Lanes 2v2 last");
         for (ModeDisplay display : settings.modes()) {
             String id = display.mode().id();
             boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;
