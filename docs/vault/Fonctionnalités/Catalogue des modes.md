@@ -93,6 +93,10 @@ Le détail de chaque jeu : [[Entraînements]], [[Duels]], [[Arènes ouvertes]], 
 | `ffa-archway-partie` | FFA Archway | 2 to 16 ; caché | RagoBedwars |  |
 | `bedwars-challenges-1v1` | Bed Wars Challenges 1v1 | 1v1 ; groupe `bedwars-challenges` (PR #108) ; **caché depuis le 8/12** (`cache: true`, Abel : « Ranked Bedwars Challenge : Enlever » ; PR #115) | RagoBedwars | Ranked Bedwars, one against one, with a challenge: win with it kept for its title. |
 | `bedwars-challenges-2v2` | Bed Wars Challenges 2v2 | 2v2 ; groupe `bedwars-challenges` (PR #108) ; **caché depuis le 8/12** (`cache: true`, Abel : « Ranked Bedwars Challenge : Enlever » ; PR #115) | RagoBedwars | Ranked Bedwars, two against two, each with a challenge of their own, or none. |
+| `protect-our-base-1v1` | Protect Our Base 1v1 | 1v1 ; groupe `protect-our-base` (icône bloc de fer) ; PR #150 (22/12) | RagoBedwars | Protect Our Base, one against one: fortify, then break their Core point by point. |
+| `protect-our-base-2v2` | Protect Our Base 2v2 | 2v2 ; groupe `protect-our-base`, aussi dans Double ; PR #150 | RagoBedwars | Protect Our Base, two against two: one builds the walls, one raids their Core. |
+| `protect-our-base-3v3` | Protect Our Base 3v3 | 3v3 ; groupe `protect-our-base` ; PR #150 | RagoBedwars | Protect Our Base, three against three: hold your Bastion, storm theirs. |
+| `protect-our-base-4v4` | Protect Our Base 4v4 | 4v4 ; groupe `protect-our-base` ; PR #150 | RagoBedwars | Protect Our Base, four against four: plate your Core, guard the gates, break theirs. |
 
 ## Duels (`duels`)
 

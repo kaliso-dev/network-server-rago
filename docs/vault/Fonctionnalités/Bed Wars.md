@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [bedwars, ragobedwars, rbw]
-maj: 2026-12-05
+maj: 2026-12-22
 code: bukkit/rago-bedwars (BedwarsGame, BedwarsHost, Instances…)
 ---
 # Bed Wars
@@ -23,6 +23,8 @@ Les modes Bed Wars sont joués par **RagoBedwars** (`bukkit/rago-bedwars`, 86 cl
 - En partie classée, la barre d'XP montre l'ELO du joueur dans le mode.
 
 ## Les modes
+**Protect Our Base** (PR #150, 22/12) : du Bed Wars où chaque équipe défend un Cœur à points au lieu d'un lit, dans Bedwars Modes, voir [[Protect Our Base]].
+
 | Mode | Ids | En bref |
 |---|---|---|
 | **Ranked Bedwars** | `ranked-1v1` à `ranked-4v4` (forge moyenne pour les quatre depuis le 3/12) | les 20 maps de la file RBW (Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan), chacune avec sa hauteur max ; un seul ELO pour les quatre, RBW ([[Files, Ranked et ELO]]) ; sur les maps à 4 îles, les îles des côtés gardent forge, shop et upgrades (`forges-partout:`, `shops-partout:`) |
