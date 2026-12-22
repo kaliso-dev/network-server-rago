@@ -87,6 +87,8 @@ final class RagoBlazeMap {
     static final int BUILD_LIMIT = FLOOR + BUILD_ABOVE;
     /** Under this height, the void kills. */
     static final int VOID_Y = FLOOR - 20;
+    /** How deep the rock under an island or the Crucible goes, the floor counted: over VOID_Y + 10. */
+    static final int UNDER = 10;
 
     /** The data of chiselled quartz, of a pillar of quartz and of stained clay. */
     private static final int CHISELLED = 1;
@@ -119,6 +121,7 @@ final class RagoBlazeMap {
     /** The plan of the map. */
     static CtfMaps.Plan plan() {
         CtfMaps.Plan plan = new CtfMaps.Plan();
+        undersides(plan);
         crucible(plan);
         for (int turns = 0; turns < 4; turns++) {
             Side side = new Side(plan, turns);
@@ -223,7 +226,7 @@ final class RagoBlazeMap {
     }
 
     /**
-     * An island: a floor of nether brick edged with chiselled quartz on a cone of netherrack and coal;
+     * An island: a floor of nether brick edged with chiselled quartz (the rock under it: undersides);
      * at the back the spawn on the team's wool under a porch, the loot chest beside it and a low wall
      * behind; in the middle the bed in its defense, on the team's clay; a low parapet at the front, a
      * gap in its middle; a post at each corner.
@@ -235,16 +238,6 @@ final class RagoBlazeMap {
                 boolean edge = Math.abs(u) == h || z == -BACK || z == -FRONT;
                 isle.set(u, FLOOR, z, edge ? Material.QUARTZ_BLOCK : Material.NETHER_BRICK, edge ? CHISELLED : 0);
             }
-        }
-        // the cone under it
-        isle.fill(1 - h, FLOOR - 1, 1 - BACK, h - 1, FLOOR - 1, -1 - FRONT, Material.NETHER_BRICK, 0);
-        isle.fill(2 - h, FLOOR - 2, 2 - BACK, h - 2, FLOOR - 2, -2 - FRONT, Material.NETHERRACK, 0);
-        isle.fill(3 - h, FLOOR - 3, 3 - BACK, h - 3, FLOOR - 3, -3 - FRONT, Material.NETHERRACK, 0);
-        isle.fill(-2, FLOOR - 4, -48, 2, FLOOR - 4, -43, Material.COAL_BLOCK, 0);
-        isle.fill(-1, FLOOR - 5, -46, 1, FLOOR - 5, -45, Material.COAL_BLOCK, 0);
-        for (int u : new int[] {2 - h, h - 2}) {
-            isle.set(u, FLOOR - 2, 2 - BACK, Material.GLOWSTONE, 0);
-            isle.set(u, FLOOR - 2, -2 - FRONT, Material.GLOWSTONE, 0);
         }
         // the floor of the island: the team's clay under the defense, orange clay on the way to the front, lights
         isle.fill(-2, FLOOR, -47, 2, FLOOR, -42, Material.STAINED_CLAY, colour);
@@ -323,9 +316,6 @@ final class RagoBlazeMap {
             }
         }
         side.set(TOWER, FLOOR, -TOWER, Material.STAINED_CLAY, BLACK);
-        side.fill(TOWER - h + 1, FLOOR - 1, -TOWER - h + 1, TOWER + h - 1, FLOOR - 1, -TOWER + h - 1, Material.NETHER_BRICK, 0);
-        side.fill(TOWER - 1, FLOOR - 2, -TOWER - 1, TOWER + 1, FLOOR - 2, -TOWER + 1, Material.NETHERRACK, 0);
-        side.set(TOWER, FLOOR - 3, -TOWER, Material.COAL_BLOCK, 0);
         for (int x : new int[] {TOWER - h, TOWER + h}) {
             for (int z : new int[] {-TOWER - h, -TOWER + h}) {
                 side.fill(x, Y, z, x, TOWER_ROOF - 1, z, Material.QUARTZ_BLOCK, PILLAR);
@@ -366,7 +356,7 @@ final class RagoBlazeMap {
         side.fill(COVER_HALF, Y, -COVER, COVER_HALF, Y + 1, -COVER, Material.QUARTZ_BLOCK, PILLAR);
     }
 
-    /** The Crucible: a disc of nether brick edged with chiselled quartz, a ring of red clay, on a cone of netherrack and coal. */
+    /** The Crucible: a disc of nether brick edged with chiselled quartz, a ring of red clay (the rock under it: undersides). */
     private static void crucible(CtfMaps.Plan plan) {
         int r = MID_RADIUS;
         for (int x = -r; x <= r; x++) {
@@ -381,15 +371,91 @@ final class RagoBlazeMap {
                 } else {
                     plan.set(x, FLOOR, z, Material.NETHER_BRICK, 0);
                 }
-                int[][] layers = {{r - 1, 1}, {r - 3, 2}, {r - 5, 3}, {r - 7, 4}, {r - 9, 5}};
-                for (int[] layer : layers) {
-                    if (inDisc(x, z, layer[0])) {
-                        plan.set(x, FLOOR - layer[1], z, layer[1] == 1 ? Material.NETHER_BRICK
-                                : layer[1] < 4 ? Material.NETHERRACK : Material.COAL_BLOCK, 0);
+            }
+        }
+    }
+
+    /**
+     * The rock under the islands, the watchtowers and the Crucible, the same for the eight teams:
+     * netherrack veined with nether quartz ore, soul sand and nether brick, under a course of nether
+     * brick; coal and now and then glowstone at the tips, lights over the void as in the Nether. Deep under
+     * the middle of each piece, thin at its rim, it stays under its floor (it catches no fall) and
+     * {@value #UNDER} blocks deep at most, the floor counted.
+     */
+    private static void undersides(CtfMaps.Plan plan) {
+        MapKit.Palette brick = MapKit.Palette.of(Material.NETHER_BRICK, 0);
+        MapKit.Palette rock = MapKit.Palette.of(Material.NETHERRACK, 0, 9).and(Material.QUARTZ_ORE, 0, 2)
+                .and(Material.SOUL_SAND, 0, 2).and(Material.NETHER_BRICK, 0, 1).and(Material.COAL_BLOCK, 0, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.NETHERRACK, 0, 3).and(Material.COAL_BLOCK, 0, 2)
+                .and(Material.GLOWSTONE, 0, 1);
+        int h = ISLAND_HALF;
+        new MapKit.Island(101).smooth().top(brick).soil(brick, 1).rock(rock).tip(tip).depth(UNDER, 1.6)
+                .build(isles(plan), MapKit.rect(-h, -BACK, h, -FRONT, 1.5), FLOOR);
+        int t = TOWER_HALF;
+        new MapKit.Island(102).smooth().top(brick).soil(brick, 1).rock(rock).tip(tip).depth(UNDER - 2, 1.8)
+                .build(sides(plan), MapKit.rect(TOWER - t, -TOWER - t, TOWER + t, -TOWER + t, 1), FLOOR);
+        int r = MID_RADIUS;
+        new MapKit.Island(103).smooth().top(brick).soil(brick, 1).rock(rock).tip(tip).depth(UNDER, 1.0)
+                .build(quarters(plan), MapKit.footprint(new int[] {-r, -r, r, r}, r, (x, z) -> inDisc(x, z, r)), FLOOR);
+    }
+
+    /** A canvas in the frame of the north side: each block written on the four sides. */
+    private static MapKit.Canvas sides(final CtfMaps.Plan plan) {
+        return new MapKit.Canvas() {
+            @Override
+            public void set(int x, int y, int z, Material material, int data) {
+                for (int turns = 0; turns < 4; turns++) {
+                    new Side(plan, turns).set(x, y, z, material, data);
+                }
+            }
+
+            @Override
+            public CtfMaps.Piece at(int x, int y, int z) {
+                return plan.at(x, y, z);
+            }
+        };
+    }
+
+    /** A canvas in the frame of an island ({@link Isle}): each block written on the two islands of the four sides. */
+    private static MapKit.Canvas isles(final CtfMaps.Plan plan) {
+        return new MapKit.Canvas() {
+            @Override
+            public void set(int u, int y, int z, Material material, int data) {
+                for (int turns = 0; turns < 4; turns++) {
+                    for (int out : new int[] {-1, 1}) {
+                        new Isle(new Side(plan, turns), out).set(u, y, z, material, data);
                     }
                 }
             }
-        }
+
+            @Override
+            public CtfMaps.Piece at(int u, int y, int z) {
+                return plan.at(ISLAND_X + u, y, z);
+            }
+        };
+    }
+
+    /**
+     * A canvas of the whole map that keeps the blocks of one quarter (x > 0 and z >= 0, and the middle
+     * block) and writes each on the four quarters: a piece across the middle comes out the same for
+     * each side turned, whatever its noise.
+     */
+    private static MapKit.Canvas quarters(final CtfMaps.Plan plan) {
+        return new MapKit.Canvas() {
+            @Override
+            public void set(int x, int y, int z, Material material, int data) {
+                if ((x > 0 && z >= 0) || (x == 0 && z == 0)) {
+                    for (int turns = 0; turns < 4; turns++) {
+                        new Side(plan, turns).set(x, y, z, material, data);
+                    }
+                }
+            }
+
+            @Override
+            public CtfMaps.Piece at(int x, int y, int z) {
+                return plan.at(x, y, z);
+            }
+        };
     }
 
     /** The Spire: a column of quartz, lights in it, its cap of five by five edged with chiselled quartz. */

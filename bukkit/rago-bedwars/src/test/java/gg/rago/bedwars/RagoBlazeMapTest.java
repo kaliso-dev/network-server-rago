@@ -28,7 +28,7 @@ class RagoBlazeMapTest {
     /** The blocks of the map: none falls (sand, gravel) or pops off (a torch). */
     private static final Set<Material> BLOCKS = EnumSet.of(Material.NETHER_BRICK, Material.QUARTZ_BLOCK, Material.NETHERRACK,
             Material.COAL_BLOCK, Material.GLOWSTONE, Material.STAINED_CLAY, Material.WOOL, Material.WOOD, Material.ENDER_STONE,
-            Material.BED_BLOCK, Material.LADDER);
+            Material.BED_BLOCK, Material.LADDER, Material.QUARTZ_ORE, Material.SOUL_SAND);
     /** What {@link Defense#free} frees near a bed when joined to it: the blocks a defense of a map is made of. */
     private static final Set<Material> FREED = EnumSet.of(Material.WOOL, Material.ENDER_STONE, Material.WOOD,
             Material.STAINED_GLASS, Material.GLASS, Material.STAINED_CLAY, Material.HARD_CLAY, Material.OBSIDIAN, Material.LADDER);
@@ -384,6 +384,28 @@ class RagoBlazeMapTest {
         assertTrue(plan.solid(0, RagoBlazeMap.SPIRE_TOP, 0) && plan.solid(2, RagoBlazeMap.SPIRE_TOP, 2));
         assertNull(plan.at(2, RagoBlazeMap.SPIRE_TOP - 1, 2), "the cap over the column");
         assertTrue(RagoBlazeMap.SPIRE_ABOVE > 2, "out of reach of a jump");
+    }
+
+    /** The rock under each piece stays under its floor (it catches no fall) and goes deep under the islands and the Crucible. */
+    @Test
+    void theRockUnderThePiecesStaysUnderTheirFloors() {
+        CtfMaps.Plan plan = RagoBlazeMap.plan();
+        int under = 0;
+        int lowest = RagoBlazeMap.FLOOR;
+        for (Long key : plan.blocks.keySet()) {
+            int x = Instance.xOf(key);
+            int y = Instance.yOf(key);
+            int z = Instance.zOf(key);
+            if (y >= RagoBlazeMap.FLOOR) {
+                continue;
+            }
+            assertNotNull(plan.at(x, RagoBlazeMap.FLOOR, z), "under the floor of its piece: " + x + " " + y + " " + z);
+            lowest = Math.min(lowest, y);
+            under++;
+        }
+        assertTrue(under > 4000, under + " blocks of rock");
+        assertTrue(lowest > RagoBlazeMap.FLOOR - RagoBlazeMap.UNDER, "no deeper than UNDER: " + lowest);
+        assertTrue(lowest <= RagoBlazeMap.FLOOR - 7, "deep under the middle of the islands: " + lowest);
     }
 
     @Test
