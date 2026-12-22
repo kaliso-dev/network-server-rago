@@ -55,6 +55,43 @@ final class MapKit {
         };
     }
 
+    /** Each block written at (x, z) and at (-x, z): the two sides mirrored across x 0 (the maps of Capture the Flag). */
+    static Canvas mirror(final CtfMaps.Plan plan) {
+        return new Canvas() {
+            @Override
+            public void set(int x, int y, int z, Material material, int data) {
+                plan.set(x, y, z, material, data);
+                plan.set(-x, y, z, material, data);
+            }
+
+            @Override
+            public CtfMaps.Piece at(int x, int y, int z) {
+                return plan.at(x, y, z);
+            }
+        };
+    }
+
+    /**
+     * Each block written at (x, z), (-x, z), (x, -z) and (-x, -z): mirrored across both axes, so the same
+     * turned half a turn too (Tower Fast, whose lanes are the same each side of z 0).
+     */
+    static Canvas mirrors(final CtfMaps.Plan plan) {
+        return new Canvas() {
+            @Override
+            public void set(int x, int y, int z, Material material, int data) {
+                plan.set(x, y, z, material, data);
+                plan.set(-x, y, z, material, data);
+                plan.set(x, y, -z, material, data);
+                plan.set(-x, y, -z, material, data);
+            }
+
+            @Override
+            public CtfMaps.Piece at(int x, int y, int z) {
+                return plan.at(x, y, z);
+            }
+        };
+    }
+
     /** Each block written on one side, and on the other side turned half a turn round the middle block. */
     static Canvas of(final HalfTurn map) {
         return new Canvas() {

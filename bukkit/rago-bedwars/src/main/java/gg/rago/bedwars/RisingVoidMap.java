@@ -24,7 +24,12 @@ import org.bukkit.Material;
  *       at {@link #CROWN} over the middle, with its four points of gold: the last of the map to go,
  *       and the highest.</li>
  * </ul>
- * The players build in the square of {@value #ARENA} blocks around the middle, never higher than
+ * One theme per height, so that a player reads at a glance how high they are as the void comes: a
+ * garden at the bottom (grass, mossy stone, posts of oak), stone in the middle (the outposts, the
+ * brackets and the platform of the Spire: stone bricks and polished andesite), the Nether at the top
+ * (the Ring and the Crown: nether bricks, netherrack and glowstone). Only the blocks changed with the
+ * themes (22/12), not their places.
+ * <p>The players build in the square of {@value #ARENA} blocks around the middle, never higher than
  * rising-void.hauteur-max blocks above the void ({@link RisingVoidGame}). The same for the four
  * starts: each structure is set four times, a quarter turn apart. A starting value, to set in game
  * with Abel.
@@ -84,49 +89,51 @@ final class RisingVoidMap {
         outposts(plan);
         for (int[] post : POSTS) {
             for (int y = POST_BOTTOM; y < POST_TOP; y++) {
-                four(plan, post[0], y, post[1], Material.QUARTZ_BLOCK, 2);
+                four(plan, post[0], y, post[1], Material.LOG, 0);
             }
             four(plan, post[0], POST_TOP, post[1], Material.SEA_LANTERN, 0);
         }
         for (int x = -ARENA; x <= ARENA; x++) {
             for (int z = -ARENA; z <= ARENA; z++) {
                 if (inRing(x, z)) {
-                    boolean lantern = x * x + z * z == 100 && (x == 0 || z == 0);
-                    plan.set(x, RING, z, lantern ? Material.SEA_LANTERN : Material.QUARTZ_BLOCK, 0);
+                    boolean light = x * x + z * z == 100 && (x == 0 || z == 0);
+                    plan.set(x, RING, z, light ? Material.GLOWSTONE : Material.NETHER_BRICK, 0);
                 }
             }
         }
         for (int x = -2; x <= 2; x++) {
             for (int z = -2; z <= 2; z++) {
                 if (Math.abs(x) < 2 || Math.abs(z) < 2) {
-                    plan.set(x, CROWN, z, Material.QUARTZ_BLOCK, Math.abs(x) == 2 || Math.abs(z) == 2 ? 1 : 0);
+                    plan.set(x, CROWN, z, Math.abs(x) == 2 || Math.abs(z) == 2 ? Material.NETHERRACK : Material.NETHER_BRICK, 0);
                 }
             }
         }
-        plan.set(0, CROWN, 0, Material.SEA_LANTERN);
+        plan.set(0, CROWN, 0, Material.GLOWSTONE);
         four(plan, 2, CROWN + 1, 0, Material.GOLD_BLOCK, 0);
         return plan;
     }
 
-    /** The island, its spawns and its plinths. */
+    /** The island, its spawns and its plinths: the garden, grass over dirt and stone. */
     private static void island(CtfMaps.Plan plan) {
-        Material[] materials = {Material.QUARTZ_BLOCK, Material.STONE, Material.COBBLESTONE, Material.STONE};
+        Material[] materials = {Material.GRASS, Material.DIRT, Material.COBBLESTONE, Material.STONE};
         int[] data = {0, 0, 0, 5};
         for (int layer = 0; layer < LAYERS.length; layer++) {
             int radius = LAYERS[layer];
             for (int x = -radius; x <= radius; x++) {
                 for (int z = -radius; z <= radius; z++) {
                     if (inDisc(x, z, radius)) {
-                        plan.set(x, FLOOR - layer, z, materials[layer], data[layer]);
+                        // a few patches of coarse dirt in the grass, the same for the four starts
+                        boolean coarse = layer == 0 && MapKit.unit(orbit(x, z)[0], FLOOR, orbit(x, z)[1], 91) < 0.12;
+                        plan.set(x, FLOOR - layer, z, coarse ? Material.DIRT : materials[layer], coarse ? 1 : data[layer]);
                     }
                 }
             }
         }
-        // a ring of chiselled quartz at the edge of the top
+        // a ring of mossy stone bricks at the edge of the top
         for (int x = -RADIUS; x <= RADIUS; x++) {
             for (int z = -RADIUS; z <= RADIUS; z++) {
                 if (inDisc(x, z, RADIUS) && !inDisc(x, z, RADIUS - 1)) {
-                    plan.set(x, FLOOR, z, Material.QUARTZ_BLOCK, 1);
+                    plan.set(x, FLOOR, z, Material.SMOOTH_BRICK, 1);
                 }
             }
         }
@@ -138,29 +145,31 @@ final class RisingVoidMap {
         // a plinth between each two spawns, 2 by 2, a block higher at its outer corner: a step to fight from
         for (int x = 4; x <= 5; x++) {
             for (int z = 4; z <= 5; z++) {
-                four(plan, x, Y, z, Material.SMOOTH_BRICK, 0);
+                four(plan, x, Y, z, Material.SMOOTH_BRICK, 1);
             }
         }
-        four(plan, 5, Y + 1, 5, Material.PRISMARINE, 2);
+        four(plan, 5, Y + 1, 5, Material.MOSSY_COBBLESTONE, 0);
     }
 
-    /** The Spire: its column, its ledges and brackets, its platform jutting out. */
+    /**
+     * The Spire: its column (mossy stone bricks in the garden, stone bricks over it, chiselled at the
+     * height of each perch), its ledges and brackets, its platform jutting out.
+     */
     private static void spire(CtfMaps.Plan plan) {
         for (int y = Y; y < SPIRE_TOP; y++) {
-            // quartz pillars, a band of chiselled quartz at the height of each perch
-            plan.fill(-1, y, -1, 1, y, 1, Material.QUARTZ_BLOCK, y == LEDGE || y == BRACKET ? 1 : 2);
+            plan.fill(-1, y, -1, 1, y, 1, Material.SMOOTH_BRICK, y == LEDGE || y == BRACKET ? 3 : y < OUTPOST ? 1 : 0);
         }
         for (int z = -1; z <= 1; z++) {
-            four(plan, 2, LEDGE, z, Material.PRISMARINE, 2);
+            four(plan, 2, LEDGE, z, Material.MOSSY_COBBLESTONE, 0);
         }
-        four(plan, 2, BRACKET, 1, Material.PRISMARINE, 2);
-        four(plan, 2, BRACKET, 2, Material.PRISMARINE, 2);
-        four(plan, 1, BRACKET, 2, Material.PRISMARINE, 2);
+        four(plan, 2, BRACKET, 1, Material.STONE, 6);
+        four(plan, 2, BRACKET, 2, Material.STONE, 6);
+        four(plan, 1, BRACKET, 2, Material.STONE, 6);
         for (int x = -SPIRE_HALF; x <= SPIRE_HALF; x++) {
             for (int z = -SPIRE_HALF; z <= SPIRE_HALF; z++) {
                 boolean edge = Math.abs(x) == SPIRE_HALF || Math.abs(z) == SPIRE_HALF;
                 if (Math.abs(x) < SPIRE_HALF || Math.abs(z) < SPIRE_HALF) {
-                    plan.set(x, SPIRE_TOP, z, Material.QUARTZ_BLOCK, edge ? 1 : 0);
+                    plan.set(x, SPIRE_TOP, z, edge ? Material.SMOOTH_BRICK : Material.STONE, edge ? 3 : 6);
                 }
             }
         }
@@ -195,6 +204,15 @@ final class RisingVoidMap {
         plan.set(-z, y, x, material, data);
         plan.set(-x, y, -z, material, data);
         plan.set(z, y, -x, material, data);
+    }
+
+    /** (x, z) turned onto the quarter of x > 0 and z >= 0 (the middle as it is): the same for its four turns. */
+    static int[] orbit(int x, int z) {
+        int[] at = {x, z};
+        for (int i = 0; i < 4 && !(at[0] > 0 && at[1] >= 0) && !(at[0] == 0 && at[1] == 0); i++) {
+            at = new int[] {-at[1], at[0]};
+        }
+        return at;
     }
 
     /** True if (x, z) is in the disc of this radius around the middle. */
