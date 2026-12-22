@@ -133,6 +133,13 @@ modes:
   # Shrines in the middle, made by the plugin the first time it is played
   bot-lanes-2v2: [RagoLanes]
   bot-lanes-3v3: [RagoLanes]
+  # Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base »): RagoBastion, two
+  # walled Bastions with towers and gates, the Core in a Sanctum at the back, a Mine of diamonds each, a ruin,
+  # the Forum of the emeralds in the middle, made by the plugin the first time it is played
+  protect-our-base-1v1: [RagoBastion]
+  protect-our-base-2v2: [RagoBastion]
+  protect-our-base-3v3: [RagoBastion]
+  protect-our-base-4v4: [RagoBastion]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played;
   # RagoSkyport, two airships and a sky port, its second map (the redo of 21/12), the same way
@@ -380,6 +387,13 @@ modes:
 #              then the Gate, then the bed; a Tower falls only to RagoBots (faster with their
 #              players), strikes the enemies in its ring; a bed is shielded while its three
 #              Towers stand (bot-lanes: below)
+#   protect-our-base  Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger
+#              sa base »): on RagoBastion, a map the plugin makes, a game of Bed Wars (generators,
+#              shop, upgrades) where each team defends a Core (a beacon) with points instead of a
+#              bed: each break of an enemy takes one, at 0 the team no longer respawns; first a
+#              fortification behind Veils of glass (no fight, nothing thrown, faster forges), then
+#              the Assault; the Architect sells harder blocks, team gates and the upgrades of the
+#              Core; the Core Decay against a stalemate (protect-our-base: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -543,6 +557,10 @@ jeux:
   sky-heist-duo: sky-heist
   bot-lanes-2v2: bot-lanes
   bot-lanes-3v3: bot-lanes
+  protect-our-base-1v1: protect-our-base
+  protect-our-base-2v2: protect-our-base
+  protect-our-base-3v3: protect-our-base
+  protect-our-base-4v4: protect-our-base
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -1041,6 +1059,36 @@ bot-lanes:
     emeraude-3: 20
     fin-des-lits: 25
     fin-de-partie: 35
+
+# Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base, peut-être avec de
+# meilleurs matériaux, en gardant le système fer / or / diamant / émeraude. À toi de l'imaginer complètement. »).
+# fortification-secondes (0 to 300; 0: none): the fortification at the start, behind the Veils, no fight;
+# forge-fortification (1 to 4): how many times faster the forges go meanwhile. The Core of a team has
+# coeur-pv-base (1 to 20) + coeur-pv-par-joueur (0 to 5) points a player of the team; each Core Plating
+# adds blindage-pv (1 to 5). Core Mending gives a point back every reparation-secondes (10 to 300), never
+# within reparation-calme-secondes (5 to 120) of a blow. A team hears its Core is under attack at most
+# every alerte-secondes (1 to 30). From usure-minutes (before fin-des-lits) every Core loses a point every
+# usure-secondes (10 to 600). evenements: as those of a game, in minutes; at fin-des-lits every Core
+# collapses (nobody respawns any more), at fin-de-partie the game ends in a draw. Choices of Claude, to set
+# in game with Abel.
+protect-our-base:
+  fortification-secondes: 90
+  forge-fortification: 2
+  coeur-pv-base: 2
+  coeur-pv-par-joueur: 1
+  blindage-pv: 2
+  reparation-secondes: 45
+  reparation-calme-secondes: 20
+  alerte-secondes: 4
+  usure-minutes: 30
+  usure-secondes: 60
+  evenements:
+    diamant-2: 7
+    emeraude-2: 12
+    diamant-3: 17
+    emeraude-3: 22
+    fin-des-lits: 40
+    fin-de-partie: 50
 
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your

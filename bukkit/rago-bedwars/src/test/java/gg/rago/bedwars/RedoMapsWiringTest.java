@@ -104,7 +104,7 @@ class RedoMapsWiringTest {
         for (String other : Arrays.asList(CtfMaps.BRIDGE, CtfMaps.CASTLE, RisingVoidMap.WORLD, TowerFastMap.WORLD,
                 BattleRoyaleMap.WORLD, BedHuntMap.WORLD, BridgeRaceMap.WORLD, RailRushMap.WORLD, EmeraldRushMap.WORLD,
                 RagoBlazeMap.WORLD, BreachMap.WORLD, RagoArsenalMap.WORLD, RagoReefMap.WORLD, SkyClaimMap.WORLD,
-                LivingBedMap.WORLD, ChainedMap.WORLD, SkyHeistMap.WORLD, BotLanesMap.WORLD, DemoMap.WORLD, "BedFight")) {
+                LivingBedMap.WORLD, ChainedMap.WORLD, SkyHeistMap.WORLD, BotLanesMap.WORLD, BastionMap.WORLD, DemoMap.WORLD, "BedFight")) {
             names.add(other.toLowerCase(Locale.ROOT));
         }
         for (Redo map : redo()) {

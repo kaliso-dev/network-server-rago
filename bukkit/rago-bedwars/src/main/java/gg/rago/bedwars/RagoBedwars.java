@@ -170,6 +170,8 @@ public final class RagoBedwars extends JavaPlugin {
         ctfMap(SkyHeistMap.WORLD, SkyHeistMap::plan, SkyHeistMap::layout);
         // the map of Bot Lanes, Rago Lanes, the same way
         ctfMap(BotLanesMap.WORLD, BotLanesMap::plan, BotLanesMap::layout);
+        // the map of Protect Our Base, the Rago Bastion, the same way
+        ctfMap(BastionMap.WORLD, BastionMap::plan, BastionMap::layout);
         // the maps of the redo of 21/12 in the style of Hypixel and Minemen, the same way: five maps of Bed
         // Fight, and a second map for Fireball Royale, Rising Void, Emerald Rush+, Living Bed, Tower Fast
         // and Capture the Flag on the bridge
