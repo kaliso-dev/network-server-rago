@@ -93,6 +93,21 @@ class MatchmakerTest {
     }
 
     @Test
+    void aRankedModePlayedAloneStartsAtOnceWhateverTheRatings() {
+        // Ghost Ranked: alone against a recorded run, nobody to wait for, ranked all the same
+        GameMode ghost = new GameMode("ghost-ranked", "Ghost Ranked", 1, 1, true, true);
+        Matchmaker matchmaker = new Matchmaker(Arrays.asList(SUMO, ghost), RatingWindow.DEFAULT);
+        assertTrue(Matchmaker.alone(ghost));
+        matchmaker.join(A, "ghost-ranked", 900, 0);
+        matchmaker.join(B, "ghost-ranked", 0, 0);
+        List<MatchProposal> matches = matchmaker.poll(1);
+        assertEquals(2, matches.size(), "each alone, at once, 900 ELO apart");
+        assertEquals(1, matches.get(0).players().size());
+        assertEquals(1, matches.get(1).players().size());
+        assertEquals(0, matchmaker.waitingTotal());
+    }
+
+    @Test
     void leaving() {
         Matchmaker matchmaker = matchmaker();
         matchmaker.join(A, "sumo", 1000, 0);

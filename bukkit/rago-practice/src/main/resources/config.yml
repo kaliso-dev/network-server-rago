@@ -606,3 +606,39 @@ fireball-lab:
 pillar-race:
   points-pour-gagner: 5
   hauteur: 20
+
+# Ghost Ranked (Abel's list of new modes, item 5: « les fantômes de Trackmania »), ghost-ranked in the
+# lobby (Ranked), on the last row of the practice: a ranked race played alone against the ghost of
+# another player, the recorded run of a player of about one's ELO on the same course of the plugin
+# (four of them), played back in the lane beside. A legit run of a rated race becomes the player's
+# ghost on its course when it is their best there (in ghosts.yml). A ghost is looked for within the
+# narrowest of these widths of ELO around the racer's that has one (ecarts-elo, growing, 1 to 2000
+# each); one met in the racer's last recents races (0 to 50) only when no other is near; at most
+# fantomes-par-parcours ghosts kept on each course (1 to 1000, the oldest goes). The rating of a
+# ghost moves as an Elo of factor k-fantome (0 to 100) against the racers it meets. Once the ghost
+# finished first, the racer may still finish for a time for apres-le-fantome-secondes (0 to 120). No
+# ghost near enough: the server's own (RagoBot), from vitesse-min blocks a second at 0 ELO to
+# vitesse-max at 1000 and more (1 to 9). Starting values (choix de Claude), to set with Abel.
+ghost-ranked:
+  ecarts-elo: [50, 100, 200]
+  recents: 5
+  fantomes-par-parcours: 100
+  k-fantome: 20
+  apres-le-fantome-secondes: 15
+  fantome-du-serveur:
+    vitesse-min: 3.2
+    vitesse-max: 6.6
+
+# Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo : 10 étages tirés de nos
+# Practice » ; Abel: « Finis tout ce que tu as commencé »), alone (ascent in the lobby) or two by two
+# (ascent-duo), on the last row of the practice. The plugin builds the RagoSpire in each zone: ten
+# floors, each a short drill of the Practice on its own stage (sky bridge, clutch drop, extend run,
+# bed breach, Block Method, RagoBot sumo, fireball leap, bed defense), harder floor after floor. A
+# fall, a hit of RagoBot first, a bed lost or the clock costs a life of the climb (vies, 1 to 5) and
+# the floor starts again; no life left, the climb ends. Between two floors, one of three offers (a
+# blessing, or a curse for a bigger score), chosen within secondes-choix (5 to 60; then the first
+# offer). The tower of the day is the same for everyone, on its own board (/ascent top).
+# Starting values (choix de Claude), to set with Abel.
+ascent:
+  vies: 3
+  secondes-choix: 20

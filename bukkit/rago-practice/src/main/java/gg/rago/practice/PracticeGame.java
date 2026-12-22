@@ -879,7 +879,16 @@ abstract class PracticeGame implements Spectators.Watched {
             replay = null;
         }
         ended();
-        afterTheEnd(winner >= 0 && sides.size() > 1);
+        afterTheEnd(staysAtEnd(winner));
+    }
+
+    /**
+     * True if the players stay the seconds of the end (see afterTheEnd) once the game is over with
+     * this winner (-1: none): when a side won a duel. A race against a ghost (Ghost Ranked) stays
+     * too, won or lost.
+     */
+    boolean staysAtEnd(int winner) {
+        return winner >= 0 && sides.size() > 1;
     }
 
     /**

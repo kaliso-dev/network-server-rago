@@ -154,7 +154,8 @@ class BedwarsSettingsTest {
                 "fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1", "fireball-royale-8",
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
-                "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3",
+                "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3", "sky-heist-solo", "sky-heist-duo",
+                "bot-lanes-2v2", "bot-lanes-3v3",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -162,7 +163,8 @@ class BedwarsSettingsTest {
                 "ctf-bridge-2v2", "ctf-castle-2v2", "ctf-castle-4v4", "bedwars-2012-1v1", "bedwars-2012-2v2", "bedwars-2012", "bedwars-2012-classique",
                 "fast-bedwars-1v1", "fast-bedwars-2v2",
                 "ranked-bed-fight-1v1", "ranked-top-bridge-1v1", "bedwars-normal-4s", "bedwars-normal-2s",
-                "ffa-archway-partie"), settings.modes());
+                "ffa-archway-partie", "cup-bridge-race", "cup-rising-void", "cup-top-bridge-ffa", "cup-fireball-royale",
+                "cup-battle-royale", "cup-sky-claim", "cup-top-bed-fight"), settings.modes());
         // Bedwars Normal (the owner's answers of 22/11): a classic game on every map, of 4 teams
         // for the 4s and of 8 for the 2s
         for (String size : Arrays.asList("bedwars-normal-4s", "bedwars-normal-2s")) {
@@ -527,6 +529,38 @@ class BedwarsSettingsTest {
         assertEquals(10, chain.refillSeconds);
         assertEquals(2, chain.slipSeconds);
         assertEquals(Tether.LEASH_PULL, chain.pull, 0, "the pull of the vanilla leash, no value of our own");
+        // Sky Heist (Abel's list of modes, 4): an extraction raid of 8 to 16 players, solo or duo, on its own map
+        for (String heist : Arrays.asList("sky-heist-solo", "sky-heist-duo")) {
+            assertEquals(BedwarsSettings.Kind.SKY_HEIST, settings.kind(heist), heist);
+            assertEquals(Arrays.asList(SkyHeistMap.WORLD), settings.mapsOf(heist), "Rago Bullion");
+            assertFalse(settings.allForges(heist) || settings.allShops(heist), "no economy: the loot is in the chests");
+        }
+        BedwarsSettings.SkyHeistRules heist = settings.skyHeist();
+        assertEquals(8, heist.minPlayers, "Abel: 8 to 16 players");
+        assertEquals(16, heist.maxPlayers);
+        assertArrayEquals(new int[] {120, 210, 300}, heist.beacons, "Abel: 3 beacons drawn at random");
+        assertEquals(10, heist.extractSeconds, "Abel: 10 s in a beacon");
+        assertEquals(240, heist.vaultSeconds);
+        assertEquals(480, heist.finalCall);
+        assertEquals(600, heist.duration);
+        assertEquals(0, heist.pearls, "the pearls are found in the chests");
+        assertEquals(Arrays.asList(GameItem.GRAPPLE_ROD, GameItem.DECOY, GameItem.RECALL, GameItem.SMOKE_BOMB,
+                GameItem.SONAR), settings.specialItems().offered(BedwarsSettings.Kind.SKY_HEIST), "found in its chests");
+        // Bot Lanes (Abel's advanced list of new modes, 8): Bed Wars with RagoBots on three lanes, on its own map
+        for (String lanes : Arrays.asList("bot-lanes-2v2", "bot-lanes-3v3")) {
+            assertEquals(BedwarsSettings.Kind.BOT_LANES, settings.kind(lanes), lanes);
+            assertEquals(Arrays.asList(BotLanesMap.WORLD), settings.mapsOf(lanes), "Rago Lanes");
+        }
+        BedwarsSettings.BotLanesRules lanes = settings.botLanes();
+        assertEquals(30, lanes.waveSeconds, "Abel: a wave every 30 s");
+        for (java.lang.reflect.Field field : BedwarsSettings.BotLanesRules.class.getDeclaredFields()) {
+            if (field.getType() == int.class && !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                assertEquals(field.get(BedwarsSettings.BotLanesRules.DEFAULT), field.get(lanes),
+                        "bot-lanes: of the config.yml is the default: " + field.getName());
+            }
+        }
+        assertArrayEquals(BedwarsSettings.BotLanesRules.DEFAULT.events(), lanes.events());
+        assertEquals(6, lanes.botsPerTeam(), "two on each of the three lanes");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");
@@ -854,6 +888,67 @@ class BedwarsSettingsTest {
     }
 
     @Test
+    void theRulesOfSkyHeistStayInTheirBounds() throws Exception {
+        BedwarsSettings.SkyHeistRules defaults = BedwarsSettings.skyHeist(new YamlConfiguration());
+        assertEquals(BedwarsSettings.SkyHeistRules.DEFAULT.duration, defaults.duration, "the defaults when sky-heist: is missing");
+        assertEquals(8, defaults.minPlayers);
+        assertEquals(32, defaults.wool);
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("sky-heist:\n  joueurs-max: 6\n  balises-secondes: [200, 100]\n  dernier-appel-secondes: 0\n");
+        BedwarsSettings.SkyHeistRules small = BedwarsSettings.skyHeist(set);
+        assertEquals(6, small.maxPlayers);
+        assertEquals(6, small.minPlayers, "never more needed than a game holds");
+        assertArrayEquals(new int[] {100, 200}, small.beacons, "sorted");
+        assertEquals(0, small.finalCall, "no final call");
+        assertEquals(BedwarsSettings.SkyHeistRules.DEFAULT.extractSeconds, small.extractSeconds, "the rest by default");
+        for (String wrong : new String[] {"joueurs-max: 1", "joueurs-max: 17", "joueurs-min: 1", "joueurs-min: 17",
+                "duree-secondes: 179", "duree-secondes: 3601", "balises-secondes: []", "balises-secondes: [1, 2, 3, 4, 5]",
+                "balises-secondes: [100, 100]", "balises-secondes: [600]", "dernier-appel-secondes: 300",
+                "dernier-appel-secondes: 600", "coffre-fort-secondes: 600", "extraction-secondes: 2",
+                "extraction-secondes: 61", "laine-depart: 65", "perles-depart: 17", "attente-secondes: 4",
+                "attente-pleine-secondes: 61"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("sky-heist:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.skyHeist(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("sky-heist."), error.getMessage());
+        }
+    }
+
+    @Test
+    void theRulesOfBotLanesStayInTheirBounds() throws Exception {
+        BedwarsSettings.BotLanesRules defaults = BedwarsSettings.botLanes(new YamlConfiguration());
+        assertEquals(BedwarsSettings.BotLanesRules.DEFAULT.waveSeconds, defaults.waveSeconds, "the defaults when bot-lanes: is missing");
+        assertEquals(12 * 60, defaults.shieldsDown, "the shields fall at 12:00");
+        assertArrayEquals(BedwarsSettings.BotLanesRules.DEFAULT.events(), defaults.events());
+        YamlConfiguration set = new YamlConfiguration();
+        set.loadFromString("bot-lanes:\n  vague-secondes: 45\n  bots-par-voie: 1\n  siege-bot: 0\n  fin-des-boucliers: 2.5\n"
+                + "  evenements:\n    fin-des-lits: 30\n    fin-de-partie: 40\n");
+        BedwarsSettings.BotLanesRules open = BedwarsSettings.botLanes(set);
+        assertEquals(45, open.waveSeconds);
+        assertEquals(1, open.botsPerLane);
+        assertEquals(3, open.botsPerTeam(), "one on each lane");
+        assertEquals(0, open.botSiege, "RagoBots that never hurt a Tower");
+        assertEquals(150, open.shieldsDown, "minutes and a half");
+        assertEquals(1800, open.events()[4]);
+        assertEquals(2400, open.events()[5]);
+        assertEquals(BedwarsSettings.BotLanesRules.DEFAULT.towerHealth, open.towerHealth, "the rest by default");
+        for (String wrong : new String[] {"vague-secondes: 9", "vague-secondes: 121", "premiere-vague-secondes: 2",
+                "bots-par-voie: 0", "bots-par-voie: 4", "vie-tour: 9", "vie-tour: 1001", "siege-bot: -1", "siege-joueur: 51",
+                "rayon-tour: 2", "rayon-tour: 9", "tir-secondes: 0", "tir-degats: 21", "or-par-bot: 17", "or-par-tour: 65",
+                "fin-des-boucliers: 0.5", "fin-des-boucliers: 26"}) {
+            YamlConfiguration bad = new YamlConfiguration();
+            bad.loadFromString("bot-lanes:\n  " + wrong + "\n");
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.botLanes(bad),
+                    wrong);
+            assertTrue(error.getMessage().startsWith("bot-lanes."), error.getMessage());
+        }
+        YamlConfiguration backwards = new YamlConfiguration();
+        backwards.loadFromString("bot-lanes:\n  evenements:\n    fin-des-lits: 40\n");
+        assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.botLanes(backwards), "the beds go after the end");
+    }
+
+    @Test
     void theRulesOfChainedStayInTheirBounds() throws Exception {
         BedwarsSettings.ChainedRules defaults = BedwarsSettings.chained(new YamlConfiguration());
         assertEquals(BedwarsSettings.ChainedRules.DEFAULT.rope, defaults.rope, "the defaults when chained: is missing");
@@ -924,11 +1019,61 @@ class BedwarsSettingsTest {
         assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.read(list));
     }
 
+    /**
+     * The Rago Cup (Abel's list of new modes, item 6): its cup-... modes are copies of ours, each the
+     * game and the maps of the mode it copies; its free for all a timed one.
+     */
+    @Test
+    void theRagoCupPlaysCopiesOfOurModes() throws Exception {
+        BedwarsSettings settings = BedwarsSettings.read(bundled());
+        String[][] copies = {
+            {"cup-bridge-race", "bridge-race"},
+            {"cup-rising-void", "rising-void-1v1v1v1"},
+            {"cup-top-bridge-ffa", "top-bridge-ffa"},
+            {"cup-fireball-royale", "fireball-royale-8"},
+            {"cup-battle-royale", "battle-royale-solo"},
+            {"cup-sky-claim", "sky-claim-4v4"},
+            {"cup-top-bed-fight", "top-bed-fight-1v1"},
+        };
+        for (String[] copy : copies) {
+            assertEquals(settings.kind(copy[1]), settings.kind(copy[0]), copy[0] + ": the game of " + copy[1]);
+            assertEquals(settings.mapsOf(copy[1]), settings.mapsOf(copy[0]), copy[0] + ": the maps of " + copy[1]);
+            assertEquals(settings.topBridge(copy[1]), settings.topBridge(copy[0]), copy[0] + ": the top bridge of " + copy[1]);
+        }
+        assertEquals(BedwarsSettings.Kind.FFA, settings.kind("cup-top-bridge-ffa"));
+        assertEquals(5, settings.cupFfaMinutes(), "5 minutes, then the kills leaderboard");
+        YamlConfiguration config = new YamlConfiguration();
+        config.set("ffa-coupe-minutes", 12);
+        assertEquals(12, BedwarsSettings.read(config).cupFfaMinutes());
+        for (int wrong : new int[] {0, 61}) {
+            config.set("ffa-coupe-minutes", wrong);
+            IllegalArgumentException error = assertThrows(IllegalArgumentException.class, () -> BedwarsSettings.read(config));
+            assertTrue(error.getMessage().startsWith("ffa-coupe-minutes: "), error.getMessage());
+        }
+    }
+
+    /** The places of a game's end for the Rago Cup: the winner, those still in by the game's order, then the last out first. */
+    @Test
+    void theCupPlacesAreTheWinnerThenThoseInThenTheLastOutFirst() {
+        java.util.Comparator<String> byLength = (a, b) -> Integer.compare(b.length(), a.length());
+        List<List<String>> out = Arrays.asList(Arrays.asList("first-out"), Arrays.asList("x", "y"), Arrays.asList("w"));
+        assertEquals(Arrays.asList(Arrays.asList("w"), Arrays.asList("ccc"), Arrays.asList("aa", "bb"),
+                Arrays.asList("x", "y"), Arrays.asList("first-out")),
+                BedwarsGame.placings("w", Arrays.asList("aa", "ccc", "bb"), byLength, out),
+                "the winner once, though out at the end too; level ones together; the last out before the first");
+        assertEquals(Arrays.asList(Arrays.asList("aa", "bb"), Arrays.asList("x")),
+                BedwarsGame.placings(null, Arrays.asList("aa", "bb"), (a, b) -> 0, Collections.singletonList(Arrays.asList("x"))),
+                "no winner (time up, level): those still in share the first place");
+        assertEquals(Collections.emptyList(),
+                BedwarsGame.placings(null, Collections.<String>emptyList(), (a, b) -> 0, Collections.<List<String>>emptyList()));
+    }
+
     @Test
     void anEmptyConfigGivesTheDefaults() {
         BedwarsSettings settings = BedwarsSettings.read(new YamlConfiguration());
         assertTrue(settings.modes().isEmpty());
         assertEquals(30, settings.privateFfaMinutes(), "FFA Archway: 30 minutes");
+        assertEquals(5, settings.cupFfaMinutes(), "the free for all of the Rago Cup: 5 minutes");
         assertEquals(180_000L, settings.returnMillis(), "3 minutes to come back");
         assertEquals(13, settings.forge().iron("Gelato", 1, 8).ticks, "90 a minute");
         assertEquals(40, settings.forge().iron("Lighthouse", 1, 8).ticks, "30 a minute");

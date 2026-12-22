@@ -1,6 +1,7 @@
 package gg.rago.lobby;
 
 import org.bukkit.ChatColor;
+import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
@@ -80,12 +81,18 @@ final class LobbyListener implements Listener {
      */
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onSpawnLocation(PlayerSpawnLocationEvent event) {
-        event.setSpawnLocation(state.spawn());
+        // a RagoBot of a game's own comes straight into its game (Bot Lanes), never into the lobby
+        Location arrival = RagoBots.arrivalOf(event.getPlayer().getUniqueId());
+        event.setSpawnLocation(arrival != null ? arrival : state.spawn());
     }
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onJoin(PlayerJoinEvent event) {
         event.setJoinMessage(null);
+        if (RagoBots.isGameBot(event.getPlayer())) {
+            // a RagoBot of a game's own: in its game at once, its game sets it up; no lobby, no arrival line
+            return;
+        }
         if (RagoBots.isBot(event.getPlayer())) {
             // RagoBot: in the lobby state, without a player's welcome, stats nor Hypixel profile
             lobby.sendToLobby(event.getPlayer(), true);

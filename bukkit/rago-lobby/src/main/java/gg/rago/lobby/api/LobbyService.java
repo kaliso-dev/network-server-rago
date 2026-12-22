@@ -8,6 +8,7 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import java.util.function.Consumer;
 import java.util.function.Function;
 import org.bukkit.Location;
@@ -287,6 +288,39 @@ public interface LobbyService {
     }
 
     /**
+     * A RagoBot of a game's own (Bot Lanes: the bots of each team that push its lanes), not a
+     * player of the game: it joins the server, then stands at this place, and plays as the game
+     * tells it ({@link #botGoal}, {@link #botTarget}) with the realistic skill of the RagoBot of a
+     * player alone (strong: the one of the parties), bridging and digging the wool and end stone in
+     * its way. The game gives it its kit, its team colour, and dismisses it ({@link #dismissBot})
+     * when it is done; one left without orders for half a minute, or found in the lobby, leaves by
+     * itself. The mode is the one of the game (the RagoBot is in that game for the lobby: its
+     * scoreboard and its queues). Null when none can come: RagoBot off, the server's cap of game
+     * RagoBots reached (ragobot.bots-de-partie), its body failed.
+     */
+    default Player summonBot(String mode, Location at, boolean strong) {
+        return null;
+    }
+
+    /**
+     * The player (or RagoBot) this game's own RagoBot fights now, chosen by the game; null: nobody,
+     * it goes on to its goal. A RagoBot that is not a game's own ignores it.
+     */
+    default void botTarget(UUID bot, Player target) {
+    }
+
+    /** The game is done with this RagoBot of its own ({@link #summonBot}): it leaves the server. */
+    default void dismissBot(UUID bot) {
+    }
+
+    /**
+     * This game's own RagoBot plays from now on with the skill of the RagoBot of the parties
+     * (strong) or of a player alone (Bot Lanes: the elite bots of a lane whose tower fell).
+     */
+    default void botSkill(UUID bot, boolean strong) {
+    }
+
+    /**
      * An item of another plugin in this player's lobby hotbar, in its last slot (that of the
      * profile) while it is set, as the red dye of an event the player waits for: a right click on
      * it runs {@code onUse}. It shows whenever they are in the lobby, and goes with a null item (or
@@ -460,5 +494,83 @@ public interface LobbyService {
     default PlayerClone spawnClone(Player owner, Location at, ItemStack held, Collection<? extends Player> viewers,
             Consumer<Player> onHit) {
         return null;
+    }
+
+    /**
+     * True if this player plays a game that moves the ELO now: a ranked mode, from its queue (not a
+     * party's game nor a /duel), not watched. Asked when a game starts: once the player is gone, the
+     * lobby forgets it. False by default.
+     */
+    default boolean ratedGame(UUID player) {
+        return false;
+    }
+
+    /**
+     * A race against the recorded run of another player is over (an asynchronous mode, Ghost
+     * Ranked): a game for the player who raced only. outcome: 1 won, -1 lost, 0 a draw. rated: what
+     * {@link #ratedGame} said when the race started. ghostOwner: whose run it was (kept as the
+     * opponent of the ranked game: their ban for cheating gives back the ELO lost to their run), null
+     * for a run of the server. Nothing by default.
+     */
+    default void recordRace(String modeId, UUID player, int outcome, UUID ghostOwner, boolean rated) {
+    }
+
+    /** True if this player is banned from the server now; false by default. */
+    default boolean banned(UUID player) {
+        return false;
+    }
+
+    /**
+     * How a ghost of this player looks: {name, skin value, skin signature}, Mojang's signed skin ("" for
+     * none); the nick and no skin for a nicked player. Null by default.
+     */
+    default String[] ghostLook(Player player) {
+        return null;
+    }
+
+    /**
+     * A figure of a player with this name (16 characters at most, colour codes included) and this
+     * signed skin ("" for Steve), at this place, that these viewers see: no entity on the server (the
+     * ghost of Ghost Ranked). Null when the lobby cannot make one (by default).
+     */
+    default GhostFigure spawnFigure(String name, String skinValue, String skinSignature, Location at,
+            Collection<? extends Player> viewers) {
+        return null;
+    }
+
+    /**
+     * The places of a game of this mode at its end, first to last: each list holds the players of
+     * one place, the sides level with each other in the same list (a draw: everyone in the first).
+     * The players who left the game are in it too, where the game put them. Called before {@link
+     * #recordMatch} or {@link #recordDraw}, which count the game as before. For the Rago Cup, which
+     * gives its points from the places; a lobby without it ignores them.
+     */
+    default void recordPlacing(String modeId, List<List<UUID>> places) {
+    }
+
+    /** True while a Rago Cup is announced or played on this server (/cup): no other event then. */
+    default boolean cupRunning() {
+        return false;
+    }
+
+    /** True if this player is registered in the Rago Cup announced or played. */
+    default boolean inCup(UUID player) {
+        return false;
+    }
+
+    /**
+     * True for a mode the Rago Cup alone plays (hidden, out of the queues): a game of it is one
+     * group of a round of the cup, closed to everyone else, never joined to another.
+     */
+    default boolean cupMode(String modeId) {
+        return false;
+    }
+
+    /**
+     * The events hosted with /host (RagoPractice) tell here whether one is announced or played: the
+     * Rago Cup is not hosted then, as they are not while it is on ({@link #cupRunning}). Nothing by
+     * default.
+     */
+    default void setEventsBusy(BooleanSupplier busy) {
     }
 }

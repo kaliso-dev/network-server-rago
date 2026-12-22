@@ -24,6 +24,8 @@ export const SOURCES = {
   practiceConfig: 'bukkit/rago-practice/src/main/resources/config.yml',
   sumoHost: 'bukkit/rago-practice/src/main/java/gg/rago/practice/SumoHost.java',
   bedRush: 'bukkit/rago-practice/src/main/java/gg/rago/practice/BedRush.java',
+  ghostRace: 'bukkit/rago-practice/src/main/java/gg/rago/practice/GhostRace.java',
+  ascent: 'bukkit/rago-practice/src/main/java/gg/rago/practice/AscentRun.java',
   eventGame: 'bukkit/rago-practice/src/main/java/gg/rago/practice/EventGame.java',
   gadgets: 'bukkit/rago-lobby/src/main/java/gg/rago/lobby/LobbyGadgets.java',
   blockFight: 'bukkit/rago-practice/src/main/java/gg/rago/practice/BlockFight.java',
@@ -168,6 +170,14 @@ function plugins(lobby) {
   // Bed Rush (Abel, 6/12), registered by registerBedRush(config) under its MODE_ID
   for (const rush of read(SOURCES.bedRush).matchAll(/MODE_ID\s*=\s*"([a-z0-9-]+)"/g)) {
     practice.add(rush[1]);
+  }
+  // Ghost Ranked (Abel's list of new modes, item 5), registered under GhostRace.MODE_ID
+  for (const ghost of read(SOURCES.ghostRace).matchAll(/MODE_ID\s*=\s*"([a-z0-9-]+)"/g)) {
+    practice.add(ghost[1]);
+  }
+  // Ascent and Ascent Duo (the advanced list of modes, item 9), registered under AscentRun.SOLO and DUO
+  for (const ascent of read(SOURCES.ascent).matchAll(/\b(?:SOLO|DUO)\s*=\s*"([a-z0-9-]+)"/g)) {
+    practice.add(ascent[1]);
   }
   for (const kind of read(SOURCES.eventGame).matchAll(/^\s*[A-Z_]+\("([a-z0-9-]+)",/gm)) {
     practice.add('event-' + kind[1]);

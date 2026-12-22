@@ -27,6 +27,7 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import java.util.logging.Level;
 import org.bukkit.ChatColor;
@@ -103,6 +104,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private OwnerTools ownerTools;
     private ServerSettings server;
     private Profiles profiles;
+    /** The Rago Cup (/cup, coupe-rago: of config.yml): an evening event of our modes. */
+    private RagoCup cup;
+    /** True while an event of /host (RagoPractice) is announced or played; never without it. */
+    private volatile BooleanSupplier eventsBusy = () -> false;
     private ShopMenu shop;
     /** The store: everything sold, the starter pack first (/pack, the chest of the shop). */
     private StoreMenu store;
@@ -111,6 +116,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private Nicks nicks;
     /** The clones only the clients see: the Decoy of the Bed Wars modes ({@link #spawnClone}). */
     private PlayerClones clones;
+    private GhostFigures figures;
     private HeadLines headLines;
     private ProfileMenu profileMenu;
     private TitlesMenu titlesMenu;
@@ -408,6 +414,25 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         getServer().getPluginManager().registerEvents(ownerTools, this);
         getCommand("owner").setExecutor(ownerTools);
         getCommand("owner").setTabCompleter(ownerTools);
+        // coupe-rago: the Rago Cup (/cup); bad values stop the cup alone, not the lobby
+        CupSettings cupSettings;
+        try {
+            cupSettings = CupSettings.read(getConfig().getConfigurationSection("coupe-rago"));
+        } catch (IllegalArgumentException e) {
+            getLogger().severe("config.yml: " + e.getMessage() + ": the Rago Cup is off");
+            cupSettings = null;
+        }
+        CupHistory cupHistory = new CupHistory(new File(getDataFolder(), CupHistory.FILE_NAME), this::write);
+        try {
+            cupHistory.load();
+        } catch (Exception e) {
+            getLogger().severe(CupHistory.FILE_NAME + " could not be read (" + e.getMessage() + "): it is kept as it is,"
+                    + " the cups played now are not written in it");
+        }
+        cup = new RagoCup(this, cupSettings, cupHistory);
+        getCommand("cup").setExecutor(cup);
+        getCommand("cup").setTabCompleter(cup);
+        scoreboard.setCupLines(cup::sidebar);
 
         getServer().getPluginManager().registerEvents(new LobbyListener(this, state, visibility), this);
         // every world of the server: the lobby's, the maps, the arenas (those loaded later too: the listener)
@@ -431,6 +456,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         nicks.start();
         clones = new PlayerClones(this);
         clones.start();
+        figures = new GhostFigures(this);
+        figures.start();
         profiles.names().setNicks(nicks::nick);
         headLines = new HeadLines(world, this::headLine);
         headLines.start();
@@ -477,6 +504,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             headLines.tick();
             bots.second();
             ownerTools.second();
+            cup.tick();
             menu.refreshOpen();
             npcs.update();
             if (seconds % 20 == 0) {
@@ -537,6 +565,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     @Override
     public void onDisable() {
         getServer().getServicesManager().unregisterAll(this);
+        if (cup != null) {
+            // no podium nor record: the games on play on as ordinary games
+            cup.shutdown();
+        }
         if (daily != null) {
             // a Daily Chest that spins gives its reward, saved with the others below
             daily.stop();
@@ -556,6 +588,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         if (clones != null) {
             clones.stop();
+        }
+        if (figures != null) {
+            figures.stop();
         }
         if (kitEditor != null) {
             kitEditor.closeAll();
@@ -1042,6 +1077,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             () -> paperUntil.remove(id),
             () -> extraItems.remove(id),
             () -> extraUses.remove(id),
+            () -> cup.forget(id),
             () -> kitEditor.forget(id),
             () -> kits.forget(id),
             () -> hypixel.forget(id),
@@ -1748,6 +1784,13 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
      */
     @Override
     public void forfeited(String modeId, UUID player) {
+        if (cup != null) {
+            cup.forfeited(modeId, player);
+            if (cup.pulling()) {
+                // taken out of their game by the Rago Cup, not left: no ranked ban
+                return;
+            }
+        }
         boolean away = rankedBans.forfeitedAway(player, modeId, System.currentTimeMillis());
         if (rankedBans.minutes() <= 0
                 || !away && (!modeId.equals(state.gameOf(player)) || !playsRated(player, modeId))) {
@@ -1765,6 +1808,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void recordMatch(String modeId, List<UUID> winners, List<UUID> losers) {
+        if (cup != null) {
+            cup.result(modeId, winners, losers);
+        }
         GameMode mode = settings.catalog().get(modeId);
         if (mode == null) {
             getLogger().warning("Result of an unknown mode ignored: " + modeId);
@@ -1811,6 +1857,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void recordDraw(String modeId, List<UUID> players) {
+        if (cup != null) {
+            cup.draw(modeId, players);
+        }
         GameMode mode = settings.catalog().get(modeId);
         if (mode == null) {
             getLogger().warning("Draw of an unknown mode ignored: " + modeId);
@@ -1956,12 +2005,23 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void recordKill(String modeId, UUID killer, UUID victim, boolean finalKill) {
+        if (cup != null) {
+            cup.kill(modeId, killer, victim);
+        }
         if (settings.catalog().get(modeId) == null) {
             getLogger().warning("Kill in an unknown mode ignored: " + modeId);
             return;
         }
         if ((killer != null && state.countsNothing(killer)) || (victim != null && state.countsNothing(victim))) {
             return;
+        }
+        if (RagoBots.isGameBot(victim)) {
+            // a RagoBot of a game's own (Bot Lanes' waves) slain: no kill in anybody's stats
+            return;
+        }
+        if (RagoBots.isGameBot(killer)) {
+            // slain by a RagoBot of a game's own: a death all the same, nobody's kill
+            killer = null;
         }
         checkWeek();
         stats.kill(modeId, killer, victim, finalKill);
@@ -1982,6 +2042,52 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             return;
         }
         stats.giveXp(player, xp, reason);
+    }
+
+    @Override
+    public void recordPlacing(String modeId, List<List<UUID>> places) {
+        if (cup != null && places != null) {
+            cup.placing(modeId, places);
+        }
+    }
+
+    @Override
+    public boolean cupRunning() {
+        return cup != null && cup.running();
+    }
+
+    @Override
+    public boolean inCup(UUID player) {
+        return cup != null && player != null && cup.contains(player);
+    }
+
+    @Override
+    public boolean cupMode(String modeId) {
+        return cup != null && modeId != null && cup.playsMode(modeId);
+    }
+
+    @Override
+    public void setEventsBusy(BooleanSupplier busy) {
+        eventsBusy = busy == null ? () -> false : busy;
+    }
+
+    /** True while an event of /host (RagoPractice) is announced or played. */
+    boolean eventsBusy() {
+        try {
+            return eventsBusy.getAsBoolean();
+        } catch (RuntimeException e) {
+            getLogger().log(Level.WARNING, "The events of /host could not say whether one is on", e);
+            return false;
+        }
+    }
+
+    /** The item of another plugin in the last slot of this player's hotbar (setHotbarExtra), or null. */
+    ItemStack hotbarExtra(UUID player) {
+        return extraItems.get(player);
+    }
+
+    RagoCup cup() {
+        return cup;
     }
 
     @Override
@@ -2021,6 +2127,78 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     public gg.rago.lobby.api.PlayerClone spawnClone(Player owner, Location at, ItemStack held,
             java.util.Collection<? extends Player> viewers, java.util.function.Consumer<Player> onHit) {
         return clones == null ? null : clones.spawn(owner, at, held, viewers, onHit);
+    }
+
+    @Override
+    public gg.rago.lobby.api.GhostFigure spawnFigure(String name, String skinValue, String skinSignature, Location at,
+            java.util.Collection<? extends Player> viewers) {
+        return figures == null ? null : figures.spawn(name, skinValue, skinSignature, at, viewers);
+    }
+
+    @Override
+    public String[] ghostLook(Player player) {
+        String nick = nicks == null ? null : nicks.nick(player.getUniqueId());
+        // a nicked player's ghost keeps the nick, and no skin of theirs (as in the replays)
+        Skin skin = nick == null ? Skin.of(player) : null;
+        return new String[] {nick == null ? player.getName() : nick, skin == null ? "" : skin.value(),
+            skin == null ? "" : skin.signature()};
+    }
+
+    @Override
+    public boolean banned(UUID player) {
+        return punishments != null && punishments.ban(player) != null;
+    }
+
+    @Override
+    public boolean ratedGame(UUID player) {
+        String modeId = state.gameOf(player);
+        return modeId != null && playsRated(player, modeId);
+    }
+
+    @Override
+    public void recordRace(String modeId, UUID player, int outcome, UUID ghostOwner, boolean rated) {
+        GameMode mode = settings.catalog().get(modeId);
+        if (mode == null || stats == null) {
+            getLogger().warning("Race of an unknown mode ignored: " + modeId);
+            return;
+        }
+        List<UUID> racer = Collections.singletonList(player);
+        if (isPrivate(racer) || isOwnerToolGame(racer)) {
+            return;
+        }
+        // the lobby may have forgotten a player who left the race: the game says whether it was rated
+        checkWeek();
+        stats.raced(mode, player, outcome, ghostOwner, rated && !isUnrated(racer));
+        if (outcome > 0) {
+            cosmetics.win(player);
+        }
+        gameKills.remove(player);
+    }
+
+    @Override
+    public Player summonBot(String mode, Location at, boolean strong) {
+        return bots == null ? null : bots.summon(mode, at, strong);
+    }
+
+    @Override
+    public void botTarget(UUID bot, Player target) {
+        if (bots != null) {
+            bots.target(bot, target);
+        }
+    }
+
+    @Override
+    public void dismissBot(UUID bot) {
+        if (bots != null) {
+            bots.dismiss(bot);
+        }
+    }
+
+    @Override
+    public void botSkill(UUID bot, boolean strong) {
+        if (bots != null) {
+            bots.skill(bot, strong);
+        }
     }
 
     @Override
@@ -2140,6 +2318,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void setGameSidebar(Player player, List<String> lines) {
+        if (RagoBots.isGameBot(player)) {
+            // a RagoBot of a game's own (Bot Lanes' waves) has no screen to show it on
+            return;
+        }
         scoreboard.setGameLines(player.getUniqueId(), lines);
         scoreboard.update(player);
     }

@@ -64,7 +64,7 @@ class LobbySettingsTest {
         assertEquals("lobby", settings.world());
         assertEquals(0, settings.voidHeight());
         assertEquals(0, settings.defaultRating(), "a ranked ELO starts at 0, in Coal");
-        assertEquals(159, settings.modes().size(), "Chained 2v2 and 3v3, Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
+        assertEquals(173, settings.modes().size(), "Ascent and Ascent Duo (the advanced list of modes, item 9), Bot Lanes 2v2 and 3v3 (Abel's list of modes, 8), the seven modes of the Rago Cup (Abel's list of new modes, item 6), Ghost Ranked (Abel's list of new modes, item 5), Sky Heist Solo and Duo (Abel's list of new modes, item 4), Chained 2v2 and 3v3, Living Bed 3v3 and 4v4 (Abel's list of new modes), Sky Claim 2v2 and 4v4 (Abel's list of new modes, item 2), Pick & Ban Bed Fight 1v1 and 2v2, Breach 2v2, 3v3 and 4v4 (16/12), Rail Rush 2v2 and 4v4 (Abel, 12/12), Bridge Race (Abel, 12/12), Bed Hunt 1v1 and 2v2 (Abel, 12/12), Battle Royale Solo and Duo (Abel, 12/12), Fireball Royale 1v1, 2v2, 1v1v1v1 and 8 Players (Abel, 12/12), Tower Fast 1v1 and 2v2 (Abel, 12/12),Bed Rush (6/12), RBW Scenarios (6/12), Course Maker (5/12), Pillar Race 1v1 (5/12), Rush to Mid 1v1 and 2v2 (5/12), Bed Wars Challenges 1v1 and 2v2 (5/12), RBW Roles 2v2 and 4v4 (5/12), MLG Rush+ 1v1 and 2v2 (5/12), Battle Rush+ 1v1 and 2v2 (5/12), the timed bridge on Bed Fight and on Archway (Abel, 4/12), Swap Bed fight 2v2 and 3v3 left (Abel, 2/12: in 1v3 only), Rush Defense against RagoBot, Emerald Rush+ 1v1, 2v2 and 3v3, Rising Void 1v1, 2v2 and 1v1v1v1, Eco Rounds 1v1, 2v2 and Fixed Budget 1v1, Bed fight Handicap 1v1, 2v2 and Draft 1v1 (Abel, 2/12), Swap Bed fight in 1v3 (Abel, 2/12), Juggernaut and Chase (Abel, 29/11), Top BedFight 1v2, Red Rover Top BedFight, Block placement 1v2, the Rotation 2v2 of Block placement and Top Bridge (Abel, 29/11), five ranked duels (plan 3.7; the Ranked Bridge Fight left on 29/11), Low Mid FFA Artemis (29/11), the invis practice and the Bed Break Simulator in 1v1 to 1v4 (and"
                 + " their kits), with Bedwars Normal (its 4s and 2s) and FFA Archway (its game), the clutch scenario, the bed fight (1v1, 2v2, 1v2), Top"
                 + " BedFight, the bridge fight 2v2, the full map first rush, Sky Rise Resources, the timed bridge, Lobby"
                 + " Fight (1v1, FFA), the Bed Break Simulator, the four modes of FUN PRACTICE (CTF The Bridge 1v1 and"
@@ -377,10 +377,10 @@ class LobbySettingsTest {
                 + " (Abel, 4/12: « en premier tu mes les plus populaire les plus joueur et les mods type top bridhe top bedfght »)");
         assertEquals("top-bed-fight", duels.get(1).group.id(), "Top BedFight next, in 1v1 or 1v2");
         assertEquals("bed-fight", duels.get(2).group.id());
-        assertEquals(Arrays.asList("rising-void", "emerald-rush"), idsOf(duels.subList(duels.size() - 15, duels.size() - 13)),
+        assertEquals(Arrays.asList("rising-void", "emerald-rush"), idsOf(duels.subList(duels.size() - 17, duels.size() - 15)),
                 "the modes of 2/12 last (Abel, 4/12), then those of 5/12, then Tower Fast, Fireball Royale, the Battle"
                 + " Royale, Bed Hunt, Bridge Race and Rail Rush (12/12), then Breach (16/12), then Pick & Ban Bed Fight,"
-                + " then Sky Claim, then Living Bed, then Chained");
+                + " then Sky Claim, then Living Bed, then Chained, then Sky Heist, then Bot Lanes");
         // Swap Bed fight 1v3 in the category 1v3 (Abel, 8/12: « Décaler dans la catégorie 1v3 »), one item: in 1v3
         // only (Abel, 2/12: "met le en mod 1v3 uniquement")
         assertEquals("un-contre-trois", settings.display("swap-bed-fight-1v3").category());
@@ -590,8 +590,7 @@ class LobbySettingsTest {
             assertEquals("duels", settings.display(living).category(), living);
         }
         // Chained (Abel's list of modes, 10: Bed fight with each team tied together), last: in 2v2 and 3v3
-        assertEquals("chained", duels.get(25).group.id(), "Chained after Living Bed, last as each new mode");
-        assertEquals(duels.size() - 1, 25);
+        assertEquals("chained", duels.get(25).group.id(), "Chained after Living Bed");
         assertEquals(Arrays.asList("chained-2v2", "chained-3v3"), displayIds(settings.modesOfGroup("chained")));
         assertEquals(Material.LEASH, settings.group("chained").icon(), "a lead: the chain that ties each team");
         for (String size : Arrays.asList("2v2", "3v3")) {
@@ -604,6 +603,41 @@ class LobbySettingsTest {
             assertEquals(size.equals("2v2") ? 2 : 3, mode.playersPerTeam(), chained);
             assertEquals(Material.LEASH, settings.display(chained).icon(), chained);
         }
+        // Sky Heist (Abel's list of modes, 4: an extraction raid, 8 to 16 players, solo or duo), last
+        assertEquals("sky-heist", duels.get(26).group.id(), "Sky Heist after Chained");
+        assertEquals(Arrays.asList("sky-heist-solo", "sky-heist-duo"), displayIds(settings.modesOfGroup("sky-heist")),
+                "alone or two by two");
+        assertEquals(Material.BEACON, settings.group("sky-heist").icon(), "a beacon: the way out of the raid");
+        String[] heistIds = {"sky-heist-solo", "sky-heist-duo"};
+        for (int i = 0; i < heistIds.length; i++) {
+            GameMode mode = settings.display(heistIds[i]).mode();
+            assertFalse(mode.ranked(), heistIds[i] + ": no ELO, a board of the season's hauls");
+            assertEquals(1, mode.teams(), heistIds[i] + ": one team here, the game puts each in a colour of its own");
+            assertEquals(i + 1, mode.playersPerTeam(), heistIds[i]);
+            assertNull(settings.display(heistIds[i]).kit(), heistIds[i] + ": the game gives its kit");
+            assertEquals("duels", settings.display(heistIds[i]).category(), heistIds[i]);
+            assertEquals(Material.BEACON, settings.display(heistIds[i]).icon(), heistIds[i]);
+        }
+        assertEquals("Solo", settings.display("sky-heist-solo").format());
+        assertEquals("Duo", settings.display("sky-heist-duo").format());
+        // Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA), a RagoBot mode, last: in 2v2 and 3v3, the game
+        // gives the kit of Bed Wars
+        assertEquals("bot-lanes", duels.get(27).group.id(), "Bot Lanes after Sky Heist, last as each RagoBot mode");
+        assertEquals(duels.size() - 1, 27);
+        assertEquals(Arrays.asList("bot-lanes-2v2", "bot-lanes-3v3"), displayIds(settings.modesOfGroup("bot-lanes")));
+        assertEquals(Material.SKULL_ITEM, settings.group("bot-lanes").icon(), "a head: the RagoBots of each team");
+        assertEquals(3, settings.group("bot-lanes").iconData(), "a player's head: a RagoBot is a player");
+        for (String size : Arrays.asList("2v2", "3v3")) {
+            String lanes = "bot-lanes-" + size;
+            GameMode mode = settings.display(lanes).mode();
+            assertFalse(mode.ranked(), lanes + ": no ELO for now");
+            assertEquals(2, mode.teams(), lanes);
+            assertEquals(size.equals("2v2") ? 2 : 3, mode.playersPerTeam(), lanes);
+            assertNull(settings.display(lanes).kit(), lanes + ": the game gives its kit");
+            assertNull(settings.display(lanes).kitFrom(), lanes + ": the game gives its kit");
+            assertEquals("duels", settings.display(lanes).category(), lanes);
+            assertEquals(Material.SKULL_ITEM, settings.display(lanes).icon(), lanes);
+        }
         // Bed Wars Challenges (the analysis of 5/12) left the Bedwars Modes (Abel, 8/12)
         List<LobbySettings.Entry> bedwarsModes = settings.entriesIn("ranked");
         assertFalse(idsOf(bedwarsModes).contains("bedwars-challenges"));
@@ -611,10 +645,11 @@ class LobbySettingsTest {
         assertEquals(Arrays.asList("top-bridge", "top-bed-fight", "bed-fight", "block-placement", "sumo", "boxing", "red-rover",
                 "lobby-fight-1v1", "block-edit-duel", "fireball", "bow-duel", "rising-void", "emerald-rush", "rbw-roles",
                 "rush-to-mid", "tower-fast", "fireball-royale", "battle-royale", "bed-hunt", "bridge-race", "rail-rush",
-                "breach", "pick-ban", "sky-claim", "living-bed", "chained"), idsOf(duels), "no Bridge fight any more (the owner, 29/11); Abel, 8/12: Swap Bed fight 1v3"
+                "breach", "pick-ban", "sky-claim", "living-bed", "chained", "sky-heist",
+                "bot-lanes"), idsOf(duels), "no Bridge fight any more (the owner, 29/11); Abel, 8/12: Swap Bed fight 1v3"
                 + " in the category 1v3, five modes out of the menus; Tower Fast, then Fireball Royale, then the Battle Royale,"
                 + " then Bed Hunt, then Bridge Race, then Rail Rush (Abel, 12/12), then Breach (16/12), then Pick & Ban Bed"
-                + " Fight, then Sky Claim, then Living Bed, then Chained last");
+                + " Fight, then Sky Claim, then Living Bed, then Chained, then Sky Heist, then Bot Lanes last");
         List<LobbySettings.Entry> practice = settings.entriesIn("entrainement");
         assertEquals("clutch", practice.get(0).group.id(), "Block clutch first in the Practice (the owner, 27/11)");
         assertEquals(Material.SANDSTONE, settings.group("clutch").icon(), "Block clutch: a sandstone (the owner, 27/11)");
@@ -630,9 +665,13 @@ class LobbySettingsTest {
         // bien car rago bot est pas encore assez intéliggent »), Course Maker apart, in the corner of the compass
         assertEquals(Arrays.asList("clutch", "timed-bridge", "block-in", "fast-defense", "extend-practice", "block-edit",
                 "ladder-practice", "shop-practice", "aim-trainer", "bow-practice", "block-extend", "block-method-1v1",
-                "block-pattern-practice"), idsOf(practice), "Block Method 1v1 in the place of Block aim (the owner, 28/11); the"
+                "block-pattern-practice", "ascent"), idsOf(practice), "Block Method 1v1 in the place of Block aim (the owner, 28/11); the"
                         + " modes of 27/11 and after last (Abel, 4/12), those with RagoBot after them; RBW Scenarios out of the"
-                        + " menus for now (Abel, 8/12: « RBW Scenario : Enlever pour le moment »)");
+                        + " menus for now (Abel, 8/12: « RBW Scenario : Enlever pour le moment »); Ascent last, as each new mode");
+        assertEquals(Arrays.asList("ascent", "ascent-duo"), displayIds(settings.modesOfGroup("ascent")), "Ascent alone, then two by two");
+        assertEquals(Material.BEACON, settings.group("ascent").icon(), "Ascent: the beacon of the crown of the RagoSpire");
+        assertEquals(2, settings.display("ascent-duo").mode().playersPerTeam(), "the duo: one team of two");
+        assertEquals(1, settings.display("ascent-duo").mode().teams());
         assertEquals(Material.BOOK, settings.display("course-maker").icon(), "Course Maker: a book, as its editor");
         assertEquals(Collections.singletonList("course-maker"), settings.compassCorner(), "Course Maker in the bottom right"
                 + " corner of the compass (Abel, 6/12: « c'est pas un mod practice mais un mod a par »)");
@@ -682,7 +721,16 @@ class LobbySettingsTest {
             assertTrue(settings.display(size).hidden(), "played only from Bedwars Normal, not in the selector: " + size);
         }
         assertTrue(settings.display("ffa-archway-partie").hidden(), "played only from FFA Archway, not in the selector");
-        assertEquals(settings.modes().size() - 13 - RETIRED_8_12.size(), shown,
+        // the Rago Cup's copies of our modes (cup-...), played only in the cup
+        int cup = 0;
+        for (ModeDisplay display : settings.modes()) {
+            if (CupSettings.cupMode(display.mode().id())) {
+                assertTrue(display.hidden(), "played only in the Rago Cup, not in the selector: " + display.mode().id());
+                cup++;
+            }
+        }
+        assertEquals(7, cup, "the seven modes of the Rago Cup");
+        assertEquals(settings.modes().size() - 13 - cup - RETIRED_8_12.size(), shown,
                 "every mode but the hidden ones (the 3 events, the 2 kits of sizes, the 4s and 2s of Bedwars Normal, the game"
                         + " of FFA Archway, 2017 Bedwars 1v1 and 2v2 kept for the bots of the CI, the Bridge fight 1v1 and 2v2"
                         + " out of the Duels, Rush Defense for now: Abel, 4/12; the 14 modes out of the menus: Abel, 8/12) is"
@@ -1113,8 +1161,8 @@ class LobbySettingsTest {
     void rankedHoldsEveryRankedModeWithItsOwnElo() throws Exception {
         LobbySettings settings = LobbySettings.load(bundledConfig());
         List<LobbySettings.Entry> entries = settings.entriesIn("classe");
-        assertEquals(6, entries.size(), "Ranked Bedwars as one item, then the great duels in 1v1 (the owner's choice, 22/11), five"
-                + " since the Ranked Bridge Fight left (29/11)");
+        assertEquals(7, entries.size(), "Ranked Bedwars as one item, then the great duels in 1v1 (the owner's choice, 22/11), five"
+                + " since the Ranked Bridge Fight left (29/11), then Ghost Ranked (Abel's list of new modes, item 5), last");
         assertEquals("ranked", entries.get(0).group.id());
         String[][] twins = {{"ranked-bed-fight-1v1", "bed-fight-1v1"}, {"ranked-top-bridge-1v1", "top-bridge-1v1"},
             {"ranked-block-fight-1v1", "block-fight-1v1"},
@@ -1145,6 +1193,26 @@ class LobbySettingsTest {
     }
 
     @Test
+    void ghostRankedIsARankedModePlayedAloneLastInRanked() throws Exception {
+        // Abel's list of new modes, item 5: a ranked 1v1 played alone against the ghost of another player's run
+        LobbySettings settings = LobbySettings.load(bundledConfig());
+        List<LobbySettings.Entry> entries = settings.entriesIn("classe");
+        assertEquals("ghost-ranked", entries.get(entries.size() - 1).mode.mode().id(), "last in Ranked");
+        GameMode ghost = settings.catalog().get("ghost-ranked");
+        assertTrue(ghost.ranked(), "its own ELO, a new stat key: no ELO of another mode moves");
+        assertTrue(ghost.asynchronous());
+        assertEquals(1, ghost.teams());
+        assertEquals(1, ghost.playersPerTeam());
+        assertEquals("classe", settings.display("ghost-ranked").category());
+        assertEquals(Material.GHAST_TEAR, settings.display("ghost-ranked").icon());
+        for (GameMode mode : settings.catalog().all()) {
+            if (!mode.id().equals("ghost-ranked")) {
+                assertFalse(mode.asynchronous(), mode.id() + ": played against others");
+            }
+        }
+    }
+
+    @Test
     void doubleShowsEveryGameIn2v2() throws Exception {
         // Abel, 29/11: « cree la categorie Double et tu mes tout les mod de jeux mais en double »
         LobbySettings settings = LobbySettings.load(bundledConfig());
@@ -1158,12 +1226,13 @@ class LobbySettingsTest {
                 "skyrise-resources-2v2", "first-rush-duo", "first-rush-full-duo", "attack-defense-2v2", "rising-void-2v2",
                 "emerald-rush-2v2", "rbw-roles-2v2", "rush-to-mid-2v2", "tower-fast-2v2", "fireball-royale-2v2",
                 "battle-royale-duo", "bed-hunt-2v2", "rail-rush-2v2", "breach-2v2", "pick-ban-bed-fight-2v2",
-                "sky-claim-2v2", "chained-2v2"), doubles.also(),
+                "sky-claim-2v2", "chained-2v2", "sky-heist-duo", "bot-lanes-2v2"), doubles.also(),
                 "no mode of FUN PRACTICE, a category apart (Abel, 29/11); Rising Void 2v2 and Emerald Rush+ 2v2 (Abel, 2/12),"
                 + " last (Abel, 4/12), then RBW Roles 2v2 and Rush to Mid 2v2 (5/12); the 2v2 of the modes out of the menus"
                 + " left (Abel, 8/12); Tower Fast 2v2 (Abel, 12/12: « en 1v1 et double »), then Fireball Royale 2v2 (12/12),"
                 + " then the Battle Royale Duo (12/12), then Bed Hunt 2v2 (Abel, 12/12), then Rail Rush 2v2 (Abel, 12/12),"
-                + " then Breach 2v2 (16/12), then Pick & Ban Bed Fight 2v2, then Sky Claim 2v2, then Chained 2v2 last");
+                + " then Breach 2v2 (16/12), then Pick & Ban Bed Fight 2v2, then Sky Claim 2v2, then Chained 2v2, then Sky Heist Duo,"
+                + " then Bot Lanes 2v2 last");
         for (ModeDisplay display : settings.modes()) {
             String id = display.mode().id();
             boolean twoByTwo = display.mode().teams() == 2 && display.mode().playersPerTeam() == 2;
@@ -1171,8 +1240,9 @@ class LobbySettingsTest {
                 assertTrue(doubles.also().contains(id), id + ": a 2v2 of the selector, in Double");
             }
             if (doubles.also().contains(id)) {
-                // the Battle Royale Duo: teams of two too, as many as come (one team in its match)
-                boolean openDuo = display.mode().teams() == 1 && display.mode().playersPerTeam() == 2 && id.startsWith("battle-royale");
+                // the Battle Royale Duo and the Sky Heist Duo: teams of two too, as many as come (one team in its match)
+                boolean openDuo = display.mode().teams() == 1 && display.mode().playersPerTeam() == 2
+                        && (id.startsWith("battle-royale") || id.startsWith("sky-heist"));
                 assertTrue((twoByTwo || openDuo) && !display.hidden(), id + ": teams of two, shown");
                 assertFalse("fun".equals(display.category()), id + ": not of FUN PRACTICE");
             }
@@ -1438,6 +1508,8 @@ class LobbySettingsTest {
         assertInvalid("modes:\n  Sumo:\n    nom: Sumo\n", "modes.Sumo");
         assertInvalid("modes:\n  sumo:\n    icone: PAS_UN_OBJET\n", "modes.sumo.icone");
         assertInvalid("modes:\n  sumo:\n    equipes: 1\n    classe: true\n", "modes.sumo");
+        // asynchrone (Ghost Ranked): played alone only
+        assertInvalid("modes:\n  sumo:\n    equipes: 2\n    classe: true\n    asynchrone: true\n", "modes.sumo");
         assertInvalid("monde: 'mon lobby'\nmodes:\n  sumo: {}\n", "monde");
         assertInvalid("file:\n  ecart-elo-secondes: 0\nmodes:\n  sumo: {}\n", "file");
         assertInvalid("titre: '&b&lUN TITRE BEAUCOUP TROP LONG POUR 1.8'\nmodes:\n  sumo: {}\n", "titre");
