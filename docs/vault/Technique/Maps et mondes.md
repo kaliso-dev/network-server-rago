@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [maps, mondes, bedwars.yml]
-maj: 2026-12-10
+maj: 2026-12-22
 code: bukkit/rago-bedwars (MapCommands, BedwarsMap, MapStore, Instances), bukkit/rago-practice (MapFinder, MapCopy, MapParts), tools/bedwars-maps, tools/build-tools
 ---
 # Maps et mondes
@@ -61,9 +61,16 @@ Une map absente est sautée (la console le dit). Une map sert à un mode si elle
 
 Le nombre de blocs et le constat de chaque map sont dans [[Refonte des maps et modes]].
 
-**Trois nouvelles maps de Bed Fight**, Rago Sakura, Rago Mesa et Rago Tundra, sont faites dans la PR #146 (IMPLÉMENTÉ, 21/12). Aucun mode ne les joue encore : elles ne seront construites qu'une fois branchées, en phase 2 du plan.
+**Sept nouvelles maps générées**, branchées sur aucun mode (IMPLÉMENTÉ, 21 et 22/12) :
+- 5 de Bed Fight, Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle et Rago Inferno (PR #146) ;
+- Rago Olympus, 2e map de Fireball Royale (PR #151) ;
+- Rago Grove, 2e map de Rising Void (PR #152).
 
-**`MapKit`** (PR #146) sert à faire des maps façon Hypixel : îles avec un dessous de terre et de roche, sols mélangés, décor hors des voies.
+Elles ne seront construites qu'une fois branchées, en phase 2 du plan. Rago Olympus a les points de Rago Blaze et Rago Grove le cadre de `RisingVoidMap` : les jeux actuels les jouent tels quels.
+
+**Les règles des mondes de jeu** (`Instances`) coupent le cycle du jour, les monstres, le feu et le grief, mais pas les ticks aléatoires (`randomTickSpeed`). Sous la laine d'un joueur, l'herbe devient de la terre, et le retour en arrière la garde. Pour cette raison, aucune map générée n'a de lianes. Mettre cette règle à 0 est proposé pour la phase 2 (DÉDUIT du code, pas vu en jeu ; [[Refonte des maps et modes]]).
+
+**`MapKit`** (PR #146) sert à faire des maps façon Hypixel : îles avec un dessous de terre et de roche, sols mélangés, décor hors des voies. **`QuarterTurn`** (PR #151) pose chaque bloc sur les 4 côtés d'une map tournés d'un quart de tour (lits, échelles, escaliers, bûches et piliers tournés avec), comme `HalfTurn` pour 2 côtés.
 
 **Les voir sans serveur** : `tools/map-render` fait une vue de dessus et une vue isométrique de chaque map générée, à partir du test `MapDumpTest` ([[Code des outils]]).
 

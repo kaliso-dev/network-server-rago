@@ -1,7 +1,7 @@
 ---
 type: pilotage
 tags: [pilotage, à-décider, à-vérifier]
-maj: 2026-12-21
+maj: 2026-12-22
 ---
 # Questions ouvertes
 
@@ -53,8 +53,8 @@ Pas sur la page (les fils lancés par Abel n'y ont pas accès) : à poser à Abe
 ## Questions pour Abel (21/12, refonte des maps et modes)
 Posées par le fil cloud « Maps et modes » (HUB-906f9a) dans son compte rendu, **pas sur la page** : le 21/12, la page « Questions du vault Rago » n'était pas lisible depuis ce fil (« artifact not found »), comme depuis les autres fils d'Abel. Plan : [[Refonte des maps et modes]].
 - **Ranked Bed Fight 1v1** : un pool de 3 ou 4 maps par saison (avec une map bannie par joueur avant la partie), ou `BedFight` seule comme aujourd'hui ? **À VÉRIFIER**.
-- **Noms des trois nouvelles maps** (PR #146) : Rago Sakura, Rago Mesa, Rago Tundra : lui vont-ils ? **À VÉRIFIER**.
-- **2es maps** : parmi les modes qui n'ont qu'une map générée (Fireball Royale, Rising Void, Emerald Rush+, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt…), lesquels sont les plus joués ? Fireball Royale et Rising Void passent d'abord si rien n'est dit. **À VÉRIFIER**.
+- **Noms des nouvelles maps** : Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle, Rago Inferno (Bed Fight, PR #146), Rago Olympus (Fireball Royale, PR #151), Rago Grove (Rising Void, PR #152) : lui vont-ils ? **À VÉRIFIER**.
+- **2es maps** : parmi les modes qui n'ont qu'une map générée (Fireball Royale, Rising Void, Emerald Rush+, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt…), lesquels sont les plus joués ? Sans réponse, Fireball Royale et Rising Void sont passés d'abord (Rago Olympus et Rago Grove, 22/12). **À VÉRIFIER** pour les suivantes.
 - **Party coupée en deux équipes** sur un mode à map générée : peut-être déjà possible ; **À VÉRIFIER** dans le code avant d'en faire une proposition.
 
 ## Réglée sans passer par la page

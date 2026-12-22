@@ -2,7 +2,7 @@
 type: plan
 tags: [maps, modes, hypixel, minemen, bed-fight, plan]
 maj: 2026-12-21
-code: bukkit/rago-bedwars (MapKit, RagoSakuraMap, RagoMesaMap, RagoTundraMap, BedFightMapsTest, MapDumpTest), tools/map-render
+code: bukkit/rago-bedwars (MapKit, QuarterTurn, RagoSakuraMap, RagoMesaMap, RagoTundraMap, RagoJungleMap, RagoInfernoMap, RagoOlympusMap, RagoGroveMap, BedFightMapsTest, RagoOlympusMapTest, RagoGroveMapTest, MapDumpTest), tools/map-render
 ---
 # Refonte des maps et des modes
 
@@ -43,6 +43,10 @@ Les rendus (vue de dessus et vue isométrique) ont été envoyés à Abel le 21/
 | **RagoSakura** (nouvelle) | aucun encore (PR #146) | 7 369 | jardin japonais, pagode |
 | **RagoMesa** (nouvelle) | aucun encore (PR #146) | 7 223 | canyon, arche de roche |
 | **RagoTundra** (nouvelle) | aucun encore (PR #146) | 6 853 | neige, flèche de glace |
+| **RagoJungle** (nouvelle, 22/12) | aucun encore (PR #146) | 8 293 | jungle, temple à degrés |
+| **RagoInferno** (nouvelle, 22/12) | aucun encore (PR #146) | 7 055 | Nether, tour de forteresse |
+| **RagoOlympus** (nouvelle, 22/12) | aucun encore (PR #151), pour Fireball Royale | 16 278 | temple dans le ciel, 8 terrasses |
+| **RagoGrove** (nouvelle, 22/12) | aucun encore (PR #152), pour Rising Void | 2 814 | arbre géant |
 
 RagoPractice génère aussi des parcours et des plateformes, non rendus le 21/12 :
 - les parcours de Battle Rush+ (`BattleRushCourse`), de MLG Rush+ (`MlgRushCourse`), de Pillar Race (`PillarRaceCourse`) et de Parkour Duel (`ParkourCourse`) ;
@@ -93,10 +97,10 @@ Sources :
 Le wiki d'Hypixel n'était pas joignable depuis le fil le 21/12 : ce qui en vient a été lu dans des extraits de recherche, à recouper.
 
 ## 3. Priorités
-1. **Un pool de maps pour Bed Fight** (c'est ce qui change le plus pour les joueurs). Rago Sakura, Rago Mesa et Rago Tundra sont faites (PR #146). En phase 2, elles vont dans les 13 modes de la famille, à côté de `BedFight`.
+1. **Un pool de maps pour Bed Fight** (c'est ce qui change le plus pour les joueurs). Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle et Rago Inferno sont faites (PR #146). En phase 2, elles vont dans les 13 modes de la famille, à côté de `BedFight`.
    - Pour Ranked Bed Fight 1v1, la proposition est un pool fixe par saison. **À VÉRIFIER** avec Abel ([[Questions ouvertes]]).
 2. **Refaire l'aspect des 5 maps les plus pauvres**, avec les mêmes mesures et les mêmes tests, donc sans changer le jeu : CtfBridge, RisingVoid, TowerFast, RagoArsenal, RagoReef. Puis CtfCastle.
-3. **Une 2e map pour les modes qui n'en ont qu'une.** D'abord Fireball Royale (Minemen en a 11) et Rising Void. Ensuite, selon ce qu'Abel voit jouer : Emerald Rush, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt.
+3. **Une 2e map pour les modes qui n'en ont qu'une.** D'abord Fireball Royale (Minemen en a 11) et Rising Void : faites le 22/12, Rago Olympus (PR #151) et Rago Grove (PR #152). Ensuite, selon ce qu'Abel voit jouer : Emerald Rush, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt.
 4. **Une passe de finition** (dessous, sols mélangés, décor hors des voies) sur RagoAtlas, RagoBlaze, RagoKasbah, RagoRailway, RagoClaim, RagoQuarry, RagoSkyway, RagoWilds, RagoHaven et RagoMoorings.
 5. **Les modes** (partie 6).
 
@@ -122,28 +126,46 @@ Chaque refonte garde les points et les mesures de la map, et passe ses tests act
 | RagoMoorings | Finitions. |
 
 ## 5. Nouvelles maps « de fou »
-### Faites (PR #146, pas encore branchées)
-Les trois maps sont faites pour la famille Bed Fight : Bed Fight, Ranked Bed Fight, Swap 1v3, Handicap, Eco et RBW Roles. Elles ont les mesures de Rago Arsenal : les lits à 46 blocs l'un de l'autre, une voie de 10 blocs de vide jusqu'au milieu, aucun écart de moins de 5 blocs, une build limit 17 blocs au-dessus du sol, le void 24 blocs dessous.
+### Faites pour Bed Fight (PR #146, pas encore branchées)
+Les cinq maps sont faites pour la famille Bed Fight : Bed Fight, Ranked Bed Fight, Swap 1v3, Handicap, Eco et RBW Roles. Elles ont les mesures de Rago Arsenal : les lits à 46 blocs l'un de l'autre, une voie de 10 blocs de vide jusqu'au milieu, aucun écart de moins de 5 blocs, une build limit 17 blocs au-dessus du sol, le void 24 blocs dessous.
 
 | Map | Thème | Milieu | Autour |
 |---|---|---|---|
 | **Rago Sakura** | Jardin japonais : herbe, cerisiers, lanternes de pierre, un torii à l'avant de chaque base | Une pagode à deux toits, ouverte dessous | 4 îles de flanc avec leur cerisier |
 | **Rago Mesa** | Canyon : terre et argile, strates sous les îles, acacias, hoodoos | Une arche de roche au-dessus de la voie | Une île de roche à chaque bout de la ligne du milieu |
 | **Rago Tundra** | Neige : sapins enneigés, pics et stalactites de glace (la glace jamais là où on marche) | Une flèche de glace de 11 blocs, des lanternes de mer dans le sol | 4 îles de glace flottante |
+| **Rago Jungle** (22/12) | Jungle : herbe et podzol, arbres et buissons de jungle, colonnes moussues, un portique à l'avant de chaque base | Un temple à degrés de pierre taillée moussue, un petit sanctuaire en haut | 2 ruines longues de chaque côté du milieu |
+| **Rago Inferno** (22/12) | Nether : netherrack, briques du nether, quartz, colonnes de basalte (charbon et andésite), glowstone ; ni feu ni lave | Une tour de forteresse de 11 blocs, des piliers aux coins | 2 îles de basalte de flanc |
 
-Les trois maps respectent les mêmes règles :
+Les cinq maps respectent les mêmes règles :
 - les mêmes blocs pour les deux côtés, tournés d'un demi-tour ;
 - près des lits, la défense est le seul bloc que le jeu libère ;
 - aucun bloc qui tombe, aucun décor sur une voie ;
-- environ 7 000 blocs chacune.
+- de 6 800 à 8 300 blocs chacune.
 
 `BedFightMapsTest` vérifie toutes ces règles ([[Code de rago-bedwars]]).
 
+### Faite pour Fireball Royale (PR #151, pas encore branchée)
+**Rago Olympus** : un temple dans le ciel. 8 terrasses, deux de chaque côté d'un carré ; chaque côté est le suivant tourné d'un quart de tour (`QuarterTurn`), les deux terrasses d'un côté sont en miroir.
+- Chaque terrasse : le spawn sous un portique de quartz, le coffre à côté, le lit dans la défense de Rago Blaze (22 end stone, 66 planches de bouleau), des oliviers.
+- Aux 4 coins : un sanctuaire, le coffre de diamant à l'air libre sur une estrade à deux marches.
+- Entre les deux terrasses d'un côté : un autel avec une statue. Vers le milieu : un jardin, puis une pierre de passage.
+- Au milieu, l'Acropole : un temple à colonnade, les 4 coffres du milieu sous des tonnelles d'olivier, des colonnes brisées.
+- Les points de Rago Blaze (mêmes 8 équipes et couleurs, coffres, diamants, émeraudes) : `FireballRoyaleGame` la joue telle quelle. Les écarts de Rago Blaze : 5 blocs de vide au moins entre deux morceaux, 9 au plus sur chaque chemin (un saut de boule de feu).
+- 109 × 109 blocs, 16 278 blocs. `RagoOlympusMapTest` (9 tests).
+
+### Faite pour Rising Void (PR #152, pas encore branchée)
+**Rago Grove** : un arbre géant sur une île au-dessus du vide. Elle garde le cadre de la 1re map, que `RisingVoidGame` lit directement (sol à 64, couche du bas à 61, arène de 22 blocs, les 4 spawns sur les axes) : le jeu la joue tel quel. Les structures sont étagées et entrent en jeu l'une après l'autre quand le vide monte :
+- l'île (herbe, fougères, racines sur les diagonales pour se battre d'une marche plus haut) ;
+- à y 69, 4 branches maîtresses en zigzag de 2 blocs vers 4 cabanes dans les coins (plancher de sapin, rambarde, toit de feuilles) ;
+- le tronc 3 × 3 avec des échelles (pas de lianes : elles poussent, et la copie de la map resert de partie en partie) ;
+- à y 74, 4 branches sur les axes ; à y 80, la canopée, 4 dômes de feuilles avec des trous de 3 blocs au-dessus des axes ; à y 86, la couronne et ses 4 pommes d'or ;
+- 12 champignons géants dans le vide, à trois hauteurs (pour poser un bloc quand on est poussé).
+- 35 × 35 blocs, 2 814 blocs. `RagoGroveMapTest` (5 tests).
+
 ### Proposées ensuite
-- **Fireball Royale et Fireball Fight** : deux maps ouvertes, sans intérieur, avec des plateformes de 5 à 16 blocs. Par exemple un volcan (netherrack, briques du nether, argile noire et grise, glowstone) et un temple dans le ciel.
-- **Rising Void** : une 2e map à étages.
-- **Bed Fight** : deux de plus (temple de jungle, forteresse du nether), pour un pool de 5 maps générées plus `BedFight`.
-- **Bed Wars à 4 équipes** (bedwars-normal-4s, caché) : une map générée à 4 bases, la même tournée d'un quart de tour (un outil `QuarterTurn`, à écrire). Distances d'Hypixel : 48 à 64 blocs entre voisins, le milieu à 96 au plus.
+- **Fireball Royale** : une 3e map, un volcan (netherrack, briques du nether, argile noire et grise, glowstone), ouverte, avec des plateformes de 5 à 16 blocs.
+- **Bed Wars à 4 équipes** (bedwars-normal-4s, caché) : une map générée à 4 bases, la même tournée d'un quart de tour (`QuarterTurn` existe depuis la PR #151). Distances d'Hypixel : 48 à 64 blocs entre voisins, le milieu à 96 au plus.
 - **Sumo, Boxing, Block Fight** : des arènes générées à thème à la place des plateformes de secours (Minemen a ajouté 5 maps de NoDebuff et de Boxing en une saison).
 
 ## 6. Les modes : améliorations et possibilités
@@ -152,7 +174,7 @@ Les trois maps respectent les mêmes règles :
 | Bed Fight (13 modes) | Le pool de maps (partie 5). Le nom de la map dans le sidebar (`Map: …`), comme dans Top Bridge Rotation : utile dès qu'il y a plusieurs maps. |
 | Ranked Bed Fight 1v1 | Un pool de 3 ou 4 maps par saison, une map bannie par joueur avant la partie (le Pick & Ban existe déjà : `PickBanDraft`), des statistiques par map. **À VÉRIFIER** avec Abel. |
 | Top Bed Fight, Top Bridge | Ce sont les maps d'Abel. Plus tard, des maps générées « top » (milieu plus haut). |
-| Fireball Royale, duel Fireball | 2 ou 3 maps qui tournent. |
+| Fireball Royale, duel Fireball | 2 ou 3 maps qui tournent (Rago Olympus faite, PR #151). |
 | Modes à map générée unique | Au moins 2 maps qui tournent pour chacun (partie 3). |
 | Fun (CTF Bridge, CTF Castle) | Les maps refaites (partie 4). |
 | Events (event-sumo, brackets, lms, cachés) | Des arènes générées à thème pour pouvoir les montrer dans les menus. |
@@ -162,9 +184,10 @@ Les trois maps respectent les mêmes règles :
 **Aucune valeur de knockback n'est touchée.** Le profil verrouillé hypixel-approx-v1 reste celui des joueurs ([[Knockback et combat]]).
 
 ## 7. Ce qui attend
-- **Phase 2** : elle attend le signal du Chef (fin de la consolidation par HUB-5043d9). Après la consolidation, la PR #146 est à rebaser sur la branche consolidée.
-- **Abel, en jeu**, une fois les maps branchées : les hauteurs, le décor près des voies, la lumière des lanternes, l'aspect de la pagode, de l'arche et de la flèche.
+- **Phase 2** : la consolidation est faite (22/12, PR #82 à #149 dans la branche de la #47). La PR #146 est passée sur cette branche (fusionnée dedans sans conflit, sans force-push), avec la #151 et la #152 au-dessus. Le branchement des maps (configs, menus, `MapStore`, scripts d'installation) attend encore le signal du Chef, que le fil n'a pas reçu (outils Rago Hub indisponibles dans sa session).
+- **À faire en phase 2 (vu le 22/12)** : mettre la règle `randomTickSpeed` à 0 dans les mondes de jeu (`Instances`, là où `doFireTick` et les autres règles sont réglées). Sans elle, l'herbe couverte par la laine d'un joueur devient de la terre. Le vide et le retour en arrière gardent ensuite cette terre, donc les maps à herbe virent peu à peu à la terre dans une copie réutilisée ; les lianes et les champignons poussent ou tombent aussi. DÉDUIT du code et des règles de la 1.8, pas vu en jeu.
+- **Abel, en jeu**, une fois les maps branchées : les hauteurs, le décor près des voies, la lumière des lanternes, l'aspect des monuments du milieu ; dans Rago Olympus, les sauts de boule de feu ; dans Rago Grove, les branches maîtresses et les cabanes quand le vide monte.
 - **Questions à Abel** ([[Questions ouvertes]]) :
   - Ranked Bed Fight 1v1 : un pool de maps, ou `BedFight` seule ?
-  - Les noms Rago Sakura, Rago Mesa et Rago Tundra lui vont-ils ?
+  - Les noms des 7 nouvelles maps (Sakura, Mesa, Tundra, Jungle, Inferno, Olympus, Grove) lui vont-ils ?
   - Quels modes à map unique sont les plus joués, pour choisir les 2es maps ?
