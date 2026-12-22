@@ -76,6 +76,8 @@ final class RagoReefMap {
     private static final int CHISELLED = 1;
     private static final int SMOOTH = 2;
     private static final int SANDSTONE_SLAB = 1;
+    /** The rock under each piece goes down at most this many blocks under the floor, the floor counted. */
+    static final int UNDER = 10;
     /** Birch planks: the defense. */
     private static final int BIRCH = 2;
     /** Stairs upside down, going up towards the south and the east (the corbels under the cap). */
@@ -89,6 +91,7 @@ final class RagoReefMap {
     static CtfMaps.Plan plan() {
         CtfMaps.Plan plan = new CtfMaps.Plan();
         HalfTurn map = new HalfTurn(plan);
+        undersides(map);
         atoll(map);
         disc(map);
         lighthouse(map);
@@ -110,8 +113,34 @@ final class RagoReefMap {
     }
 
     /**
-     * An atoll (the north one, the south one the same turned): smooth sandstone edged with prismarine
-     * bricks on a cone of prismarine, a light under its tip; lanes of dark prismarine each side of the
+     * The reef under each piece, deep under its middle and thin at its rim, as under the islands of
+     * Hypixel and Minemen (Abel, 21/12: « Améliore toutes les maps »): prismarine, dark prismarine and
+     * sandstone, sea lanterns glowing in it and at its tips. Built first, under the floor the pieces lay
+     * over it: nothing of it is where a player walks.
+     */
+    private static void undersides(HalfTurn map) {
+        MapKit.Canvas c = MapKit.of(map);
+        MapKit.Palette top = MapKit.Palette.of(Material.SANDSTONE, SMOOTH);
+        MapKit.Palette soil = MapKit.Palette.of(Material.PRISMARINE, 0, 3).and(Material.PRISMARINE, BRICKS, 1);
+        MapKit.Palette reef = MapKit.Palette.of(Material.PRISMARINE, 0, 5).and(Material.PRISMARINE, DARK, 3)
+                .and(Material.SANDSTONE, 0, 2).and(Material.SEA_LANTERN, 0, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.PRISMARINE, DARK, 2).and(Material.SEA_LANTERN, 0, 1);
+        MapKit.Shape atoll = MapKit.footprint(new int[] {-HALF, -BACK, HALF, -FRONT}, 12, RagoReefMap::onAtoll);
+        new MapKit.Island(51).smooth().top(top).soil(soil, 1).rock(reef).tip(tip).depth(UNDER, 1.5).build(c, atoll, FLOOR);
+        MapKit.Shape disc = MapKit.footprint(new int[] {-DISC, -DISC, DISC, DISC}, DISC + 1,
+                (x, z) -> RagoBlazeMap.inDisc(x, z, DISC));
+        new MapKit.Island(52).smooth().top(top).soil(soil, 1).rock(reef).tip(tip).depth(UNDER, 1.8).build(c, disc, FLOOR);
+        for (int x : new int[] {-1, 1}) {
+            new MapKit.Island(53 + x).smooth().top(top).rock(reef).tip(tip).depth(UNDER, 2.0)
+                    .build(c, MapKit.rect(x * SHOAL_X - 1, -SHOAL_Z - 1, x * SHOAL_X + 1, 1 - SHOAL_Z, 0), FLOOR);
+            new MapKit.Island(56 + x).smooth().top(top).rock(reef).tip(tip).depth(UNDER, 2.0)
+                    .build(c, MapKit.rect(x * CORAL_X - 1, -CORAL_Z - 1, x * CORAL_X + 1, 1 - CORAL_Z, 0), FLOOR);
+        }
+    }
+
+    /**
+     * An atoll (the north one, the south one the same turned): smooth sandstone, rippled with plain
+     * sandstone here and there, edged with prismarine bricks, over its reef ({@link #undersides}); lanes of dark prismarine each side of the
      * defense and a path to the front; the team's wool under the spawn and its clay under the defense;
      * posts with lights at the front and the back, a rim of slabs; the cover walls beside the defense.
      */
@@ -125,16 +154,12 @@ final class RagoReefMap {
                 if (edge) {
                     map.set(x, FLOOR, z, Material.PRISMARINE, BRICKS);
                 } else {
-                    map.set(x, FLOOR, z, Material.SANDSTONE, SMOOTH);
+                    // ripples of plain sandstone in the smooth
+                    boolean ripple = MapKit.noise(x, z, 3.0, 58) > 0.68;
+                    map.set(x, FLOOR, z, Material.SANDSTONE, ripple ? 0 : SMOOTH);
                 }
             }
         }
-        // the cone under it, a light under its tip
-        map.fill(2 - HALF, FLOOR - 1, 2 - BACK, HALF - 2, FLOOR - 1, -2 - FRONT, Material.PRISMARINE, 0);
-        map.fill(4 - HALF, FLOOR - 2, 4 - BACK, HALF - 4, FLOOR - 2, -4 - FRONT, Material.PRISMARINE, 0);
-        map.fill(-4, FLOOR - 3, -27, 4, FLOOR - 3, -21, Material.PRISMARINE, DARK);
-        map.fill(-2, FLOOR - 4, -25, 2, FLOOR - 4, -23, Material.PRISMARINE, DARK);
-        map.set(0, FLOOR - 5, -24, Material.SEA_LANTERN, 0);
         // the lanes, the path to the front, lights in the floor
         for (int x : new int[] {-4, 4}) {
             map.fill(x, FLOOR, 2 - BACK, x, FLOOR, -2 - FRONT, Material.PRISMARINE, DARK);
@@ -170,8 +195,8 @@ final class RagoReefMap {
     }
 
     /**
-     * The disc of the middle: prismarine bricks edged with dark prismarine on a small cone, a light
-     * under it; four coral heads (blocks of prismarine) round the lighthouse, low cover; the
+     * The disc of the middle: prismarine bricks edged with dark prismarine, over its reef
+     * ({@link #undersides}); four coral heads (blocks of prismarine) round the lighthouse, low cover; the
      * spots of the pads (sea lanterns in the floor) each side of the lighthouse.
      */
     private static void disc(HalfTurn map) {
@@ -181,15 +206,8 @@ final class RagoReefMap {
                     continue;
                 }
                 map.set(x, FLOOR, z, Material.PRISMARINE, RagoBlazeMap.inDisc(x, z, DISC - 1) ? BRICKS : DARK);
-                if (RagoBlazeMap.inDisc(x, z, DISC - 1)) {
-                    map.set(x, FLOOR - 1, z, Material.PRISMARINE, 0);
-                }
-                if (RagoBlazeMap.inDisc(x, z, 1)) {
-                    map.set(x, FLOOR - 2, z, Material.PRISMARINE, 0);
-                }
             }
         }
-        map.set(0, FLOOR - 3, 0, Material.SEA_LANTERN, 0);
         map.set(PAD[0], FLOOR, PAD[1], Material.SEA_LANTERN, 0);
         map.set(3, Y, -2, Material.PRISMARINE, 0);
         map.set(-3, Y, -2, Material.PRISMARINE, 0);
@@ -226,15 +244,12 @@ final class RagoReefMap {
         }
     }
 
-    /** A shoal, three by three, its middle at (x, {@code -SHOAL_Z}): prismarine bricks, a coral head in its middle, a light under it. */
+    /** A shoal, three by three, its middle at (x, {@code -SHOAL_Z}): prismarine bricks, a coral head in its middle, over its reef. */
     private static void shoal(HalfTurn map, int x) {
         int z = -SHOAL_Z;
         map.fill(x - 1, FLOOR, z - 1, x + 1, FLOOR, z + 1, Material.PRISMARINE, BRICKS);
         map.set(x, FLOOR, z, Material.PRISMARINE, DARK);
         map.set(x, Y, z, Material.PRISMARINE, 0);
-        map.fill(x, FLOOR - 1, z - 1, x, FLOOR - 1, z + 1, Material.PRISMARINE, 0);
-        map.fill(x - 1, FLOOR - 1, z, x + 1, FLOOR - 1, z, Material.PRISMARINE, 0);
-        map.set(x, FLOOR - 2, z, Material.SEA_LANTERN, 0);
     }
 
     /**
@@ -246,9 +261,6 @@ final class RagoReefMap {
         int z = -CORAL_Z;
         map.fill(x - 1, FLOOR, z - 1, x + 1, FLOOR, z + 1, Material.PRISMARINE, BRICKS);
         map.set(x, FLOOR, z, Material.SANDSTONE, SMOOTH);
-        map.fill(x, FLOOR - 1, z - 1, x, FLOOR - 1, z + 1, Material.PRISMARINE, 0);
-        map.fill(x - 1, FLOOR - 1, z, x + 1, FLOOR - 1, z, Material.PRISMARINE, 0);
-        map.set(x, FLOOR - 2, z, Material.PRISMARINE, DARK);
         for (int y = Y; y < CORAL; y++) {
             map.set(x, y, z, Material.PRISMARINE, (y - FLOOR) % 3 == 0 ? DARK : 0);
         }
