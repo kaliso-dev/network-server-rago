@@ -58,6 +58,7 @@ class MapDumpTest {
         maps.put(RagoInfernoMap.WORLD, new Entry(RagoInfernoMap::plan, RagoInfernoMap::layout));
         maps.put(RagoOlympusMap.WORLD, new Entry(RagoOlympusMap::plan, RagoOlympusMap::layout));
         maps.put(RagoGroveMap.WORLD, new Entry(RagoGroveMap::plan, RagoGroveMap::layout));
+        maps.put(RagoSkyportMap.WORLD, new Entry(RagoSkyportMap::plan, RagoSkyportMap::layout));
         return maps;
     }
 
