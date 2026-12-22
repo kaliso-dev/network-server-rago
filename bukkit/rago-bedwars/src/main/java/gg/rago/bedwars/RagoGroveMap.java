@@ -28,7 +28,7 @@ import org.bukkit.Material;
  *       place a block against one.</li>
  * </ul>
  * Nothing over the spawns: room to jump and to build up. The design is a choice of Claude, to set in
- * game with Abel. Not played by any mode yet.
+ * game with Abel. Played by the three modes of Rising Void and its cup, beside the first island (config.yml).
  */
 final class RagoGroveMap {
 

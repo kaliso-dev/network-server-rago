@@ -31,7 +31,7 @@ import org.bukkit.Material;
  * Mine, the flank route.</li>
  * </ul>
  * No block that falls, flows, grows or pops. The design is a choice of Claude, to set in game with
- * Abel. Not played by any mode yet.
+ * Abel. Played by the two modes of Living Bed, beside Rago Haven (config.yml).
  */
 final class RagoFoundryMap {
 

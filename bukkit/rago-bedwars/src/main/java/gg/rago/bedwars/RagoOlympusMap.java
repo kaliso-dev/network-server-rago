@@ -32,7 +32,7 @@ import org.bukkit.Material;
  * arbor of olive leaves; broken columns on the axes (cover); olive trees.
  *
  * <p>Near the beds, from their height up, no block a game frees but the defense itself. The design is
- * a choice of Claude, to set in game with Abel. Not played by any mode yet.
+ * a choice of Claude, to set in game with Abel. Played by the four modes of Fireball Royale and its cup, beside Rago Blaze (config.yml).
  */
 final class RagoOlympusMap {
 

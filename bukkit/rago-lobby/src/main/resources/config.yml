@@ -404,10 +404,10 @@ groupes:
     icone: BLAZE_POWDER
     description:
       - "Bed Wars with fireballs and the"
-      - "kit of Bed Fight on Rago Blaze:"
-      - "loot chests, then the zone"
-      - "closes. 1v1, 2v2, four or eight"
-      - "players."
+      - "kit of Bed Fight on Rago Blaze"
+      - "or Rago Olympus: loot chests,"
+      - "then the zone closes. 1v1, 2v2,"
+      - "four or eight players."
   # Battle Royale (Abel, 12/12): a feather, for the glide down from the sky
   battle-royale:
     nom: "&aBattle Royale"
@@ -2563,7 +2563,7 @@ modes:
     description:
       - "Fireball Royale, eight players"
       - "each for themselves: every"
-      - "island of Rago Blaze."
+      - "island of the map."
   # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »,
   # then « De 4 a 16 joueurs »; 13/12, the v3): an open game on RagoAtlas, a map of its own in nine regions the
   # plugin makes (battle-royale: in the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the

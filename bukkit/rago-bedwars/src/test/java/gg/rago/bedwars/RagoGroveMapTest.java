@@ -20,7 +20,6 @@ import org.junit.jupiter.api.Test;
  * Rago Grove, the second map made for Rising Void, as the game and its players would use it: the frame
  * of the first map that {@link RisingVoidGame} reads, the same from each start, each structure in play
  * a while before the void takes it, nothing that floats but the mushrooms, nothing over the spawns.
- * Not played by any mode yet.
  */
 class RagoGroveMapTest {
 

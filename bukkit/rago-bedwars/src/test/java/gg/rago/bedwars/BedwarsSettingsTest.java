@@ -19,6 +19,12 @@ import org.bukkit.configuration.file.YamlConfiguration;
 import org.junit.jupiter.api.Test;
 
 class BedwarsSettingsTest {
+    /**
+     * The maps of every mode of Bed Fight: the owner's BedFight, and the five the plugin makes since the
+     * redo of 21/12 in the style of Hypixel and Minemen.
+     */
+    private static final List<String> BED_FIGHT_MAPS = Arrays.asList("BedFight", RagoSakuraMap.WORLD, RagoMesaMap.WORLD,
+            RagoTundraMap.WORLD, RagoJungleMap.WORLD, RagoInfernoMap.WORLD);
 
     @Test
     void teammatesAtTheForgeGetWhatOnePicksUpThere() throws Exception {
@@ -185,7 +191,8 @@ class BedwarsSettingsTest {
         assertFalse(settings.topBridge("ranked-bed-fight-1v1"));
         for (String size : Arrays.asList("ctf-bridge-1v1", "ctf-bridge-2v2")) {
             assertEquals(BedwarsSettings.Kind.CTF_BRIDGE, settings.kind(size), size);
-            assertEquals(Collections.singletonList(CtfMaps.BRIDGE), settings.mapsOf(size), size + ": the map the plugin makes");
+            assertEquals(Arrays.asList(CtfMaps.BRIDGE, RagoMoonbaseMap.WORLD), settings.mapsOf(size),
+                    size + ": the two maps the plugin makes (Rago Moonbase: the redo of 21/12)");
             assertFalse(settings.topBridge(size), size);
         }
         for (String size : Arrays.asList("ctf-castle-2v2", "ctf-castle-4v4")) {
@@ -292,18 +299,18 @@ class BedwarsSettingsTest {
         assertEquals(2, settings.attackDefenseProtection(), "Protection II on both sides' armour");
         assertEquals(BedwarsSettings.Kind.BED_FIGHT, settings.kind("bed-fight-1v1"));
         assertEquals(BedwarsSettings.Kind.BED_FIGHT, settings.kind("bed-fight-2v2"));
-        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("bed-fight-2v2"), "the owner's Bed Fight map");
+        assertEquals(BED_FIGHT_MAPS, settings.mapsOf("bed-fight-2v2"), "the owner's Bed Fight map and the five of the redo");
         assertEquals(BedwarsSettings.Kind.BED_FIGHT, settings.kind("bed-fight-1v2"));
-        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("bed-fight-1v2"), "the 1v2 on the same map");
+        assertEquals(BED_FIGHT_MAPS, settings.mapsOf("bed-fight-1v2"), "the 1v2 on the same maps");
         assertEquals(BedwarsSettings.Kind.SWAP_BED_FIGHT, settings.kind("swap-bed-fight-1v3"));
-        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("swap-bed-fight-1v3"), "the map of the bed fight");
+        assertEquals(BED_FIGHT_MAPS, settings.mapsOf("swap-bed-fight-1v3"), "the maps of the bed fight");
         for (String gone : Arrays.asList("swap-bed-fight-2v2", "swap-bed-fight-3v3")) {
             assertTrue(settings.mapsOf(gone).isEmpty(), gone + ": Swap Bed Fight in 1v3 only (Abel, 2/12)");
         }
         assertEquals(20, settings.swapSeconds(), "Swap Bed Fight: a swap every 20 seconds (Abel, 2/12)");
         for (String roles : Arrays.asList("rbw-roles-2v2", "rbw-roles-4v4")) {
             assertEquals(BedwarsSettings.Kind.RBW_ROLES, settings.kind(roles), roles);
-            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(roles), roles + ": the map of the bed fight");
+            assertEquals(BED_FIGHT_MAPS, settings.mapsOf(roles), roles + ": the maps of the bed fight");
         }
         assertEquals(15, settings.rolesChoiceSeconds(), "RBW Roles: 15 seconds to choose the roles");
         // Bed Wars Challenges (the analysis of 5/12): a game of Ranked Bedwars without ELO, each with a challenge
@@ -334,10 +341,10 @@ class BedwarsSettingsTest {
         assertEquals(BedwarsSettings.RushToMidRules.DEFAULT_SHOP, toMid.shop);
         for (String handicap : Arrays.asList("handicap-bed-fight-1v1", "handicap-bed-fight-2v2")) {
             assertEquals(BedwarsSettings.Kind.HANDICAP_BED_FIGHT, settings.kind(handicap), handicap);
-            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(handicap), handicap + ": the map of the bed fight");
+            assertEquals(BED_FIGHT_MAPS, settings.mapsOf(handicap), handicap + ": the maps of the bed fight");
         }
         assertEquals(BedwarsSettings.Kind.HANDICAP_DRAFT, settings.kind("handicap-draft-bed-fight-1v1"));
-        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("handicap-draft-bed-fight-1v1"));
+        assertEquals(BED_FIGHT_MAPS, settings.mapsOf("handicap-draft-bed-fight-1v1"));
         BedwarsSettings.HandicapRules handicap = settings.handicap();
         assertEquals(180, handicap.rounds.bedsGone, "Bed Fight Handicap: sudden death at 3:00 in a round");
         assertEquals(300, handicap.rounds.end);
@@ -346,10 +353,10 @@ class BedwarsSettingsTest {
         assertEquals(10, handicap.choiceSeconds);
         for (String eco : Arrays.asList("eco-rounds-1v1", "eco-rounds-2v2")) {
             assertEquals(BedwarsSettings.Kind.ECO_ROUNDS, settings.kind(eco), eco);
-            assertEquals(Collections.singletonList("BedFight"), settings.mapsOf(eco), eco + ": the map of the bed fight");
+            assertEquals(BED_FIGHT_MAPS, settings.mapsOf(eco), eco + ": the maps of the bed fight");
         }
         assertEquals(BedwarsSettings.Kind.ECO_FIXED, settings.kind("eco-fixed-budget-1v1"));
-        assertEquals(Collections.singletonList("BedFight"), settings.mapsOf("eco-fixed-budget-1v1"));
+        assertEquals(BED_FIGHT_MAPS, settings.mapsOf("eco-fixed-budget-1v1"));
         BedwarsSettings.EcoRules eco = settings.eco();
         assertEquals(90, eco.rounds.bedsGone, "Eco Rounds: sudden death at 1:30 in a round (the vault, 2/12)");
         assertEquals(4, eco.toWin, "first to 4 rounds");
@@ -358,12 +365,14 @@ class BedwarsSettingsTest {
         assertEquals(BedwarsSettings.EcoRules.DEFAULT_SHOP, eco.shop);
         for (String rising : Arrays.asList("rising-void-1v1", "rising-void-2v2", "rising-void-1v1v1v1")) {
             assertEquals(BedwarsSettings.Kind.RISING_VOID, settings.kind(rising), rising);
-            assertEquals(Collections.singletonList(RisingVoidMap.WORLD), settings.mapsOf(rising), rising + ": its own island");
+            assertEquals(Arrays.asList(RisingVoidMap.WORLD, RagoGroveMap.WORLD), settings.mapsOf(rising),
+                    rising + ": its own island, and Rago Grove (the redo of 21/12)");
         }
         // Tower Fast (Abel, 12/12): its own map, made by the plugin
         for (String tower : Arrays.asList("tower-fast-1v1", "tower-fast-2v2")) {
             assertEquals(BedwarsSettings.Kind.TOWER_FAST, settings.kind(tower), tower);
-            assertEquals(Collections.singletonList(TowerFastMap.WORLD), settings.mapsOf(tower), tower + ": its own map");
+            assertEquals(Arrays.asList(TowerFastMap.WORLD, RagoAtlantisMap.WORLD), settings.mapsOf(tower),
+                    tower + ": its own map, and Rago Atlantis (the redo of 21/12)");
             assertFalse(settings.allForges(tower) || settings.allShops(tower), tower + ": no economy");
         }
         assertTrue(settings.playsMap(TowerFastMap.WORLD), "the map is made the first time it is played");
@@ -377,7 +386,8 @@ class BedwarsSettingsTest {
         for (String royale : Arrays.asList("fireball-royale-1v1", "fireball-royale-2v2", "fireball-royale-1v1v1v1",
                 "fireball-royale-8")) {
             assertEquals(BedwarsSettings.Kind.FIREBALL_ROYALE, settings.kind(royale), royale);
-            assertEquals(Arrays.asList(RagoBlazeMap.WORLD), settings.mapsOf(royale), royale + ": Rago Blaze");
+            assertEquals(Arrays.asList(RagoBlazeMap.WORLD, RagoOlympusMap.WORLD), settings.mapsOf(royale),
+                    royale + ": Rago Blaze, and Rago Olympus (the redo of 21/12)");
             assertFalse(settings.allForges(royale) || settings.allShops(royale), royale + ": no economy");
             assertFalse(settings.neighbours(royale), royale + ": the islands across from each other");
         }
@@ -510,7 +520,8 @@ class BedwarsSettingsTest {
         // Living Bed (the third of Abel's list of new modes): a game of Bed Wars with no bed on its own map
         for (String living : Arrays.asList("living-bed-3v3", "living-bed-4v4")) {
             assertEquals(BedwarsSettings.Kind.LIVING_BED, settings.kind(living), living);
-            assertEquals(Arrays.asList(LivingBedMap.WORLD), settings.mapsOf(living), "the Rago Haven");
+            assertEquals(Arrays.asList(LivingBedMap.WORLD, RagoFoundryMap.WORLD), settings.mapsOf(living),
+                    "the Rago Haven, and Rago Foundry (the redo of 21/12)");
         }
         BedwarsSettings.LivingBedRules living = settings.livingBed();
         assertEquals(15, living.voteSeconds, "the countdown is the vote");
@@ -587,7 +598,8 @@ class BedwarsSettingsTest {
         for (String rush : Arrays.asList("emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3")) {
             assertEquals(BedwarsSettings.Kind.EMERALD_RUSH, settings.kind(rush), rush);
             // its own map made by the plugin (Abel, 13/12: « Integre la nouvelle map Emerald Rush aussi »)
-            assertEquals(Arrays.asList(EmeraldRushMap.WORLD), settings.mapsOf(rush), rush + ": the Rago Quarry");
+            assertEquals(Arrays.asList(EmeraldRushMap.WORLD, RagoSkyportMap.WORLD), settings.mapsOf(rush),
+                    rush + ": the Rago Quarry, and Rago Skyport (the redo of 21/12)");
         }
         BedwarsSettings.EmeraldRushRules rush = settings.emeraldRush();
         assertEquals(5, rush.startLives, "Emerald Rush+: 5 lives a team to start (to set with Abel)");
