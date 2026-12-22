@@ -53,6 +53,8 @@ final class BreachMap {
     static final int BUILD_LIMIT = FLOOR + BUILD_ABOVE;
     /** Under this height, the void kills. */
     static final int VOID_Y = FLOOR - 20;
+    /** How deep the rock under a wide floor goes, the floor counted: over VOID_Y + 10. */
+    static final int UNDER = 10;
 
     /** The defenders and the attackers: the map's teams, their beds Site A and Site B. */
     static final TeamColor DEFENDERS = TeamColor.BLUE;
@@ -114,7 +116,8 @@ final class BreachMap {
     static CtfMaps.Plan plan() {
         CtfMaps.Plan plan = new CtfMaps.Plan();
         Mirror both = new Mirror(plan);
-        // the floors first, each on its cone of strata
+        // the rock under the wide floors first, then the floors
+        undersides(plan);
         floor(plan, KEEP, true);
         floor(plan, MID, true);
         floor(plan, GATEHOUSE, true);
@@ -176,9 +179,49 @@ final class BreachMap {
     }
 
     /**
-     * A floor of smooth sandstone edged with chiselled sandstone; under a wide one a cone of desert
-     * strata (sandstone, red sandstone, hardened and stained clay), under a narrow one a beam and, now
-     * and then, an arch hanging under it.
+     * The rock under the wide floors (the Keep, the Mid, the Gatehouse, the sites and the mains): cones
+     * of desert strata, sandstone, red sandstone, hardened clay and orange, yellow and brown clay in
+     * bands by height like a canyon, deep under the middle of each floor and thin at its rim, the same
+     * on both sides; it stays under its floor (it catches no fall) and over VOID_Y + 10.
+     */
+    private static void undersides(CtfMaps.Plan plan) {
+        MapKit.Canvas both = west(plan);
+        MapKit.Palette sand = MapKit.Palette.of(Material.SANDSTONE, 0);
+        MapKit.Palette red = MapKit.Palette.of(Material.RED_SANDSTONE, 0, 4).and(Material.RED_SANDSTONE, CHISELLED, 1);
+        MapKit.Palette clay = MapKit.Palette.of(Material.HARD_CLAY, 0, 4).and(Material.STAINED_CLAY, ORANGE, 1);
+        MapKit.Palette orange = MapKit.Palette.of(Material.STAINED_CLAY, ORANGE, 4).and(Material.HARD_CLAY, 0, 1);
+        MapKit.Palette yellow = MapKit.Palette.of(Material.STAINED_CLAY, YELLOW, 3).and(Material.SANDSTONE, 0, 1);
+        MapKit.Palette brown = MapKit.Palette.of(Material.STAINED_CLAY, BROWN, 3).and(Material.HARD_CLAY, 0, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.RED_SANDSTONE, 0, 2).and(Material.STAINED_CLAY, BROWN, 1);
+        MapKit.Palette[] canyon = {sand, red, clay, orange, orange, yellow, sand, brown, clay, red};
+        int seed = 111;
+        for (int[] box : new int[][] {KEEP, MID, GATEHOUSE, SITE, MAIN}) {
+            new MapKit.Island(seed++).smooth().top(sand).soil(sand, 1).strata(canyon).tip(tip).depth(UNDER, 1.4)
+                    .build(both, MapKit.rect(box[0], box[1], box[2], box[3], 1.5), FLOOR);
+        }
+    }
+
+    /** A canvas that keeps the west half (x <= 0) and writes each of its blocks at x and at -x. */
+    private static MapKit.Canvas west(final CtfMaps.Plan plan) {
+        return new MapKit.Canvas() {
+            @Override
+            public void set(int x, int y, int z, Material material, int data) {
+                if (x <= 0) {
+                    plan.set(x, y, z, material, data);
+                    plan.set(-x, y, z, material, data);
+                }
+            }
+
+            @Override
+            public CtfMaps.Piece at(int x, int y, int z) {
+                return plan.at(x, y, z);
+            }
+        };
+    }
+
+    /**
+     * A floor of smooth sandstone edged with chiselled sandstone (under a wide one, its rock:
+     * undersides); under a narrow one a beam and, now and then, an arch hanging under it.
      */
     private static void floor(CtfMaps.Plan plan, int[] box, boolean wide) {
         for (int x = box[0]; x <= box[2]; x++) {
@@ -188,15 +231,6 @@ final class BreachMap {
             }
         }
         if (wide) {
-            Material[] strata = {Material.SANDSTONE, Material.RED_SANDSTONE, Material.HARD_CLAY, Material.STAINED_CLAY,
-                Material.STAINED_CLAY, Material.STAINED_CLAY, Material.RED_SANDSTONE};
-            int[] data = {0, 0, 0, ORANGE, BROWN, YELLOW, 0};
-            for (int d = 1; d <= strata.length; d++) {
-                if (box[0] + d > box[2] - d || box[1] + d > box[3] - d) {
-                    break;
-                }
-                plan.fill(box[0] + d, FLOOR - d, box[1] + d, box[2] - d, FLOOR - d, box[3] - d, strata[d - 1], data[d - 1]);
-            }
             return;
         }
         boolean alongX = box[2] - box[0] >= box[3] - box[1];
