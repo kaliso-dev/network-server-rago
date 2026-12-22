@@ -58,6 +58,9 @@ Une map absente est sautée (la console le dit). Une map sert à un mode si elle
 | RagoClaim | Sky Claim |
 | RagoHaven | Living Bed |
 | RagoMoorings | Chained |
+| RagoFrontier | Rail Rush (PR #174, ouverte le 22/12 ; ajouter `RagoFrontier` aux lignes `rail-rush-2v2` et `rail-rush-4v4` du `config.yml` du serveur) |
+| RagoPalazzo | Breach (PR #173, ouverte le 22/12 ; ajouter `RagoPalazzo` aux lignes `breach-2v2`, `breach-3v3` et `breach-4v4` du `config.yml` du serveur) |
+| RagoGalleons | Chained (PR #171, ouverte le 22/12 ; ajouter `RagoGalleons` aux lignes `chained-2v2` et `chained-3v3` du `config.yml` du serveur) |
 | RagoBastion | Protect Our Base (PR #150) |
 
 Le nombre de blocs et le constat de chaque map sont dans [[Refonte des maps et modes]].
