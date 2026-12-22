@@ -1,7 +1,7 @@
 ---
 type: plan
 tags: [maps, modes, hypixel, minemen, bed-fight, plan]
-maj: 2026-12-21
+maj: 2026-12-22
 code: bukkit/rago-bedwars (MapKit, QuarterTurn, RagoSakuraMap, RagoMesaMap, RagoTundraMap, RagoJungleMap, RagoInfernoMap, RagoOlympusMap, RagoGroveMap, BedFightMapsTest, RagoOlympusMapTest, RagoGroveMapTest, MapDumpTest), tools/map-render
 ---
 # Refonte des maps et des modes
@@ -47,6 +47,8 @@ Les rendus (vue de dessus et vue isométrique) ont été envoyés à Abel le 21/
 | **RagoInferno** (nouvelle, 22/12) | aucun encore (PR #146) | 7 055 | Nether, tour de forteresse |
 | **RagoOlympus** (nouvelle, 22/12) | aucun encore (PR #151), pour Fireball Royale | 16 278 | temple dans le ciel, 8 terrasses |
 | **RagoGrove** (nouvelle, 22/12) | aucun encore (PR #152), pour Rising Void | 2 814 | arbre géant |
+| **RagoSkyport** (nouvelle, 22/12) | aucun encore (PR #153), pour Emerald Rush+ | 7 339 | dirigeables, port volant |
+| **RagoFoundry** (nouvelle, 22/12) | aucun encore (PR #154), pour Living Bed | 14 217 | usines de briques, machine |
 
 RagoPractice génère aussi des parcours et des plateformes, non rendus le 21/12 :
 - les parcours de Battle Rush+ (`BattleRushCourse`), de MLG Rush+ (`MlgRushCourse`), de Pillar Race (`PillarRaceCourse`) et de Parkour Duel (`ParkourCourse`) ;
@@ -100,7 +102,7 @@ Le wiki d'Hypixel n'était pas joignable depuis le fil le 21/12 : ce qui en vien
 1. **Un pool de maps pour Bed Fight** (c'est ce qui change le plus pour les joueurs). Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle et Rago Inferno sont faites (PR #146). En phase 2, elles vont dans les 13 modes de la famille, à côté de `BedFight`.
    - Pour Ranked Bed Fight 1v1, la proposition est un pool fixe par saison. **À VÉRIFIER** avec Abel ([[Questions ouvertes]]).
 2. **Refaire l'aspect des 5 maps les plus pauvres**, avec les mêmes mesures et les mêmes tests, donc sans changer le jeu : CtfBridge, RisingVoid, TowerFast, RagoArsenal, RagoReef. Puis CtfCastle.
-3. **Une 2e map pour les modes qui n'en ont qu'une.** D'abord Fireball Royale (Minemen en a 11) et Rising Void : faites le 22/12, Rago Olympus (PR #151) et Rago Grove (PR #152). Ensuite, selon ce qu'Abel voit jouer : Emerald Rush, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt.
+3. **Une 2e map pour les modes qui n'en ont qu'une.** D'abord Fireball Royale (Minemen en a 11) et Rising Void : faites le 22/12, Rago Olympus (PR #151) et Rago Grove (PR #152). Puis Emerald Rush+ et Living Bed, dont les jeux ne lisent que les points de leur map : Rago Skyport (PR #153) et Rago Foundry (PR #154), le 22/12. Ensuite, selon ce qu'Abel voit jouer : Breach (ses noms de lieux, `BreachMap.callout`, ne marchent que sur Rago Kasbah : à rendre propres à chaque map en phase 2), Sky Claim et Rail Rush (leurs jeux lisent les mesures de leur map : il faut d'abord changer le jeu), Bed Hunt. **Chained** est du Bed Fight 2v2 et 3v3 : les 5 maps de Bed Fight de la PR #146 pourront lui servir (à vérifier au branchement).
 4. **Une passe de finition** (dessous, sols mélangés, décor hors des voies) sur RagoAtlas, RagoBlaze, RagoKasbah, RagoRailway, RagoClaim, RagoQuarry, RagoSkyway, RagoWilds, RagoHaven et RagoMoorings.
 5. **Les modes** (partie 6).
 
@@ -163,7 +165,23 @@ Les cinq maps respectent les mêmes règles :
 - 12 champignons géants dans le vide, à trois hauteurs (pour poser un bloc quand on est poussé).
 - 35 × 35 blocs, 2 814 blocs. `RagoGroveMapTest` (5 tests).
 
+### Faite pour Emerald Rush+ (PR #153, pas encore branchée)
+**Rago Skyport** : deux dirigeables face à face, un port volant au milieu. `EmeraldRushGame` ne lit que les points de la map : la map a ceux de Rago Quarry (2 équipes, le bloc d'émeraude à 30 blocs du milieu, 1 générateur rapide au milieu, 1 plus lent par équipe, build limit 10 blocs au-dessus du sol) ; le jeu la joue telle quelle.
+- chaque dirigeable : une coque creuse de chêne noir avec une bande de l'argile de l'équipe, la proue vers le milieu ; le bloc d'émeraude sur une trappe de prismarine sombre, la place d'une défense de 3 couches autour ; le spawn sur la laine de l'équipe ; le shop à sa gauche sous un auvent de sa laine ; une cabine à la poupe ; une hélice ; un ballon de la couleur de l'équipe rayé de blanc, avec ses ailerons, tenu par 4 cordes, haut au-dessus de la build limit ;
+- le port : une place ronde de pierre taillée sur sa roche (avec du minerai d'émeraude), le générateur rapide sur un socle de quartz à deux marches, un mât et sa lampe à chaque coin, des caisses ;
+- une passerelle par voie, à gauche, 3 blocs plus haut (une échelle), qui s'arrête à 6 blocs d'air du dirigeable : un chemin plus haut pour attaquer, avec encore des blocs à poser ;
+- la barge de chaque équipe, à sa droite : le générateur lent sous un petit ballon ; une bouée à côté de chaque voie, plus basse que les ponts.
+- 49 × 99 blocs, 7 339 blocs. `RagoSkyportMapTest` (12 tests).
+
+### Faite pour Living Bed (PR #154, pas encore branchée)
+**Rago Foundry** : deux usines de briques face à face, une grande machine au milieu. Living Bed est du Bed Wars sans lit : il joue toute map à 2 équipes avec forge, shop, upgrades, diamants et émeraudes. Les mesures sont celles de Rago Haven (les maps connues de 3v3 et 4v4 : île de 25 × 24, 29 blocs de vide jusqu'au milieu, milieu de 14 blocs de rayon 2 blocs plus haut, build limit 20 blocs au-dessus du sol).
+- chaque usine : une cour bordée de l'argile de l'équipe ; le spawn sur sa laine, la forge derrière sur du fer, le shop à gauche et les upgrades à droite sous des auvents de sa laine ; une tour de briques à chaque coin avant (échelle, cheminée) ; au fond la Chaufferie, avec le trône (le point du lit, où un Capitaine peut s'asseoir), une porte devant et derrière, une trappe vers le toit ;
+- la Machine (le milieu) : la chaudière, un bras et une bielle vers chaque générateur d'émeraudes, des caisses ;
+- pour chaque équipe : la Grue à gauche (tour en treillis, le point haut, sa flèche au-dessus du vide), sa Mine à droite (le générateur de diamants, une colline avec l'entrée d'une mine et ses rails), un Crassier ; un Gazomètre à chaque bout de la ligne du milieu.
+- 71 × 135 blocs, 14 217 blocs. `RagoFoundryMapTest` (11 tests).
+
 ### Proposées ensuite
+- **Breach** : une 2e map, une fois les noms de lieux rendus propres à chaque map (phase 2).
 - **Fireball Royale** : une 3e map, un volcan (netherrack, briques du nether, argile noire et grise, glowstone), ouverte, avec des plateformes de 5 à 16 blocs.
 - **Bed Wars à 4 équipes** (bedwars-normal-4s, caché) : une map générée à 4 bases, la même tournée d'un quart de tour (`QuarterTurn` existe depuis la PR #151). Distances d'Hypixel : 48 à 64 blocs entre voisins, le milieu à 96 au plus.
 - **Sumo, Boxing, Block Fight** : des arènes générées à thème à la place des plateformes de secours (Minemen a ajouté 5 maps de NoDebuff et de Boxing en une saison).
@@ -184,10 +202,10 @@ Les cinq maps respectent les mêmes règles :
 **Aucune valeur de knockback n'est touchée.** Le profil verrouillé hypixel-approx-v1 reste celui des joueurs ([[Knockback et combat]]).
 
 ## 7. Ce qui attend
-- **Phase 2** : la consolidation est faite (22/12, PR #82 à #149 dans la branche de la #47). La PR #146 est passée sur cette branche (fusionnée dedans sans conflit, sans force-push), avec la #151 et la #152 au-dessus. Le branchement des maps (configs, menus, `MapStore`, scripts d'installation) attend encore le signal du Chef, que le fil n'a pas reçu (outils Rago Hub indisponibles dans sa session).
+- **Phase 2** : la consolidation est faite (22/12, PR #82 à #149 dans la branche de la #47). La PR #146 est passée sur cette branche (fusionnée dedans sans conflit, sans force-push), avec la #151, la #152, la #153 et la #154 au-dessus. Le branchement des maps (configs, menus, `MapStore`, scripts d'installation) attend encore le signal du Chef, que le fil n'a pas reçu (outils Rago Hub indisponibles dans sa session).
 - **À faire en phase 2 (vu le 22/12)** : mettre la règle `randomTickSpeed` à 0 dans les mondes de jeu (`Instances`, là où `doFireTick` et les autres règles sont réglées). Sans elle, l'herbe couverte par la laine d'un joueur devient de la terre. Le vide et le retour en arrière gardent ensuite cette terre, donc les maps à herbe virent peu à peu à la terre dans une copie réutilisée ; les lianes et les champignons poussent ou tombent aussi. DÉDUIT du code et des règles de la 1.8, pas vu en jeu.
-- **Abel, en jeu**, une fois les maps branchées : les hauteurs, le décor près des voies, la lumière des lanternes, l'aspect des monuments du milieu ; dans Rago Olympus, les sauts de boule de feu ; dans Rago Grove, les branches maîtresses et les cabanes quand le vide monte.
+- **Abel, en jeu**, une fois les maps branchées : les hauteurs, le décor près des voies, la lumière des lanternes, l'aspect des monuments du milieu ; dans Rago Olympus, les sauts de boule de feu ; dans Rago Grove, les branches maîtresses et les cabanes quand le vide monte ; dans Rago Skyport, les passerelles ; dans Rago Foundry, la Grue.
 - **Questions à Abel** ([[Questions ouvertes]]) :
   - Ranked Bed Fight 1v1 : un pool de maps, ou `BedFight` seule ?
-  - Les noms des 7 nouvelles maps (Sakura, Mesa, Tundra, Jungle, Inferno, Olympus, Grove) lui vont-ils ?
+  - Les noms des 9 nouvelles maps (Sakura, Mesa, Tundra, Jungle, Inferno, Olympus, Grove, Skyport, Foundry) lui vont-ils ?
   - Quels modes à map unique sont les plus joués, pour choisir les 2es maps ?

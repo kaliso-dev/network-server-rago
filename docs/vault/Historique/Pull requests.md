@@ -5,7 +5,7 @@ maj: 2026-12-22
 ---
 # Pull requests
 
-Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres, branches et états revérifiés sur GitHub le 10/12 : 118 PR, 43 ouvertes, la #118 comprise), puis les suivantes jusqu'à la #152 ; le 22/12 à 12h UTC, 7 PR ouvertes : #47, #146, #147, #148, #150, #151, #152. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
+Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres, branches et états revérifiés sur GitHub le 10/12 : 118 PR, 43 ouvertes, la #118 comprise), puis les suivantes jusqu'à la #154 ; le 22/12, 9 PR ouvertes : #47, #146, #147, #148, #150 à #154. État actuel des branches : [[Branches et PR]]. Retour à [[Chronologie du projet]].
 
 ## Ouvertes
 | PR | Titre | Branche | Note |
@@ -20,9 +20,11 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres,
 | #117 | Vault : fiche Rago Hub et état des PR au 10/12 (posée sur la #85) | `claude/wizardly-ritchie-iwzq19` | vault et `CLAUDE.md`, **base `claude/vault-modes-1-12`** (posée sur la #85 : à fusionner dans sa branche avant elle, ou à recibler sur `main` après) ; fiche [[Rago Hub]], titres et états des PR revérifiés ; ouverte le 10/12 ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
 | #118 | Serveur de test : les sauvegardes laissent de côté les mondes refaits à chaque démarrage | `claude/peaceful-lamport-o4d80r` | lanceurs (`tools/local-server`), LISEZ-MOI, job `local-server` de la CI et vault, **base `claude/wizardly-ritchie-iwzq19`** (posée sur la #117) ; Abel : « A » ; ouverte le 10/12 ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
 | #146 | Bed Fight maps in the style of Hypixel and Minemen: Rago Sakura, Mesa, Tundra, Jungle, Inferno (not wired yet) | `claude/maps-hypixel-style` | ouverte le 21/12 par le fil cloud « Maps et modes » ; base `claude/chained`, puis la branche de la #47 depuis le 22/12 (fusionnée dedans, sans force-push) ; 5 maps générées branchées sur aucun mode ([[Refonte des maps et modes]]) |
-| #147 | Vault: plan to redo the maps and modes (21/12), PR #146 | `claude/rago-maps-modes-refonte-2dri9h` | vault du fil cloud « Maps et modes », ouverte le 21/12 ; base `claude/vault-modes-1-12`, puis `main` depuis le 22/12 (`main` fusionné dedans) ; ses mises à jour du 22/12 : Jungle, Inferno, Olympus, Grove, PR #151 et #152 |
+| #147 | Vault: plan to redo the maps and modes (21/12), PR #146 | `claude/rago-maps-modes-refonte-2dri9h` | vault du fil cloud « Maps et modes », ouverte le 21/12 ; base `claude/vault-modes-1-12`, puis `main` depuis le 22/12 (`main` fusionné dedans) ; ses mises à jour du 22/12 : Jungle, Inferno, Olympus, Grove, Skyport, Foundry, PR #151 à #154 |
 | #151 | A second Fireball Royale map: Rago Olympus (not wired yet) | `claude/maps-fireball-olympus` | ouverte le 22/12, base la #146 ; Rago Olympus et `QuarterTurn` |
 | #152 | A second Rising Void map: Rago Grove (not wired yet) | `claude/maps-rising-grove` | ouverte le 22/12, base la #151 ; Rago Grove |
+| #153 | A second Emerald Rush+ map: Rago Skyport (not wired yet) | `claude/maps-emerald-skyport` | ouverte le 22/12, base la #152 ; Rago Skyport |
+| #154 | A second Living Bed map: Rago Foundry (not wired yet) | `claude/maps-living-foundry` | ouverte le 22/12, base la #153 ; Rago Foundry |
 | #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 ; marquée fusionnée par GitHub le 22/12 (avance de la branche de la #47) |
 | #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 ; **fermée le 22/12** (code dans la branche de la #47) |
 | #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 ; **fermée le 22/12** (code dans la branche de la #47) |
