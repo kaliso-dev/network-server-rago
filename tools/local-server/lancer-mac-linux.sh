@@ -107,10 +107,28 @@ keep=${RAGO_SAUVEGARDES:-10}
 case "$keep" in
   ''|*[!0-9]*) stop_with "RAGO_SAUVEGARDES must be a number (for example 10), not \"$keep\"." ;;
 esac
-if [ "$keep" -gt 0 ] && { [ -n "$(ls -A "$WORLDS")" ] || [ -n "$(ls -A "$SCHEMATICS")" ]; }; then
+# The worlds the plugins make again at each start are left out: the start that follows the backup
+# deletes them anyway. The file each plugin puts in the folder of such a world says so, the one it
+# reads before deleting it: arenes (RagoPractice), rago_replays (RagoLobby) and the copies
+# bw_<map>_<n> where the Bed Wars games are played (RagoBedwars).
+to_save=(schematics)
+not_saved=
+for entry in "$WORLDS"/* "$WORLDS"/.[!.]* "$WORLDS"/..?*; do
+  # an unmatched pattern stays as it is: it names nothing
+  if [ ! -e "$entry" ] && [ ! -L "$entry" ]; then continue; fi
+  name=${entry##*/}
+  if [ -d "$entry" ] && { [ -f "$entry/rago-arenas.txt" ] || [ -f "$entry/rago-replays.txt" ] \
+      || [ -f "$entry/rago-bedwars-copy.txt" ]; }; then
+    not_saved=${not_saved:+$not_saved, }$name
+  else
+    to_save+=("mondes/$name")
+  fi
+done
+if [ "$keep" -gt 0 ] && { [ "${#to_save[@]}" -gt 1 ] || [ -n "$(ls -A "$SCHEMATICS")" ]; }; then
   archive=$BACKUPS/mondes-$(date +%Y-%m-%d_%H-%M-%S).tar.gz
   say "Backup of the worlds and the schematics: $archive"
-  if ! tar -czf "$archive.part" -C "$DATA" mondes schematics; then
+  if [ -n "$not_saved" ]; then say "Not in the backup, made again by the plugins at each start: $not_saved"; fi
+  if ! tar -czf "$archive.part" -C "$DATA" "${to_save[@]}"; then
     rm -f "$archive.part"
     stop_with "the backup of the worlds failed (disk full?). The server does not start, so as not to" \
       "damage anything. Free some space, or run with RAGO_SAUVEGARDES=0 to start without a backup."
