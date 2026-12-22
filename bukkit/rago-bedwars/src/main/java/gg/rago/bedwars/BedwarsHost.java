@@ -168,7 +168,8 @@ final class BedwarsHost implements MatchHost, Listener {
             BedwarsSettings.Kind.LIVING_BED,
             BedwarsSettings.Kind.CHAINED,
             BedwarsSettings.Kind.SKY_HEIST,
-            BedwarsSettings.Kind.BOT_LANES));
+            BedwarsSettings.Kind.BOT_LANES,
+            BedwarsSettings.Kind.PROTECT_OUR_BASE));
 
     @Override
     public boolean forcible(MatchProposal match) {
@@ -486,6 +487,8 @@ final class BedwarsHost implements MatchHost, Listener {
                 return new SkyHeistGame(plugin, this, instance, mode.id(), name, sides, mode.playersPerTeam());
             case BOT_LANES:
                 return new BotLanesGame(plugin, this, instance, mode.id(), name, sides);
+            case PROTECT_OUR_BASE:
+                return new ProtectOurBaseGame(plugin, this, instance, mode.id(), name, sides);
             default:
                 return new BedwarsGame(plugin, this, instance, mode.id(), name, sides);
         }

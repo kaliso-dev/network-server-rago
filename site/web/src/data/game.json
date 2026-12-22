@@ -65,7 +65,7 @@
       ],
       "description": "Modes close to Ranked Bedwars: Sky Rise, first rush, invis, clutch scenarios, attack and defense, Bed Break Simulator, private games. With the server or your friends. Ranked Bedwars is in Ranked.",
       "skin": "ranked",
-      "modes": 25,
+      "modes": 29,
       "also": []
     },
     {
@@ -237,7 +237,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 24,
+      "modes": 25,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -262,6 +262,7 @@
         "sky-claim-2v2",
         "chained-2v2",
         "sky-heist-duo",
+        "protect-our-base-2v2",
         "bot-lanes-2v2"
       ]
     },
@@ -477,6 +478,17 @@
       "modes": [
         "sky-heist-solo",
         "sky-heist-duo"
+      ]
+    },
+    {
+      "id": "protect-our-base",
+      "name": "Protect Our Base",
+      "description": "Bed Wars with a Core instead of a bed: fortify your Bastion, then break their Core point by point. 1v1 to 4v4.",
+      "modes": [
+        "protect-our-base-1v1",
+        "protect-our-base-2v2",
+        "protect-our-base-3v3",
+        "protect-our-base-4v4"
       ]
     },
     {
@@ -1661,6 +1673,74 @@
       "event": false,
       "sizeOf": null,
       "description": "Sky Heist, two by two: up to eight teams, the biggest haul brought out wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-1v1",
+      "name": "Protect Our Base 1v1",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, one against one: fortify, then break their Core point by point.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-2v2",
+      "name": "Protect Our Base 2v2",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, two against two: one builds the walls, one raids their Core.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-3v3",
+      "name": "Protect Our Base 3v3",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, three against three: hold your Bastion, storm theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-4v4",
+      "name": "Protect Our Base 4v4",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, four against four: plate your Core, guard the gates, break theirs.",
       "plugins": [
         "bedwars"
       ]

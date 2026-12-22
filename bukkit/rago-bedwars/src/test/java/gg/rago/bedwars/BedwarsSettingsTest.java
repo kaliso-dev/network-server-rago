@@ -161,7 +161,8 @@ class BedwarsSettingsTest {
                 "pick-ban-bed-fight-1v1", "pick-ban-bed-fight-2v2", "battle-royale-solo", "battle-royale-duo", "bed-hunt-1v1", "bed-hunt-2v2", "bridge-race", "rail-rush-2v2",
                 "rail-rush-4v4", "breach-2v2", "breach-3v3", "breach-4v4", "sky-claim-2v2", "sky-claim-4v4",
                 "living-bed-3v3", "living-bed-4v4", "chained-2v2", "chained-3v3", "sky-heist-solo", "sky-heist-duo",
-                "bot-lanes-2v2", "bot-lanes-3v3",
+                "bot-lanes-2v2", "bot-lanes-3v3", "protect-our-base-1v1", "protect-our-base-2v2",
+                "protect-our-base-3v3", "protect-our-base-4v4",
                 "emerald-rush-1v1", "emerald-rush-2v2", "emerald-rush-3v3", "rush-defense-solo", "block-method-1v1",
                 "rbw-scenarios", "top-bed-fight-1v1",
                 "top-bed-fight-1v2", "chase-1v2", "lobby-fight-1v1", "lobby-fight-ffa", "bed-break-simulator-1v1", "bed-break-simulator-1v2",
@@ -572,6 +573,23 @@ class BedwarsSettingsTest {
         }
         assertArrayEquals(BedwarsSettings.BotLanesRules.DEFAULT.events(), lanes.events());
         assertEquals(6, lanes.botsPerTeam(), "two on each of the three lanes");
+        // Protect Our Base (Abel, 21/12): Bed Wars with a Core instead of a bed, 1v1 to 4v4, on its own map
+        for (String base : Arrays.asList("protect-our-base-1v1", "protect-our-base-2v2", "protect-our-base-3v3",
+                "protect-our-base-4v4")) {
+            assertEquals(BedwarsSettings.Kind.PROTECT_OUR_BASE, settings.kind(base), base);
+            assertEquals(Arrays.asList(BastionMap.WORLD), settings.mapsOf(base), "the Rago Bastion");
+            assertTrue(BedwarsHost.FORCIBLE.contains(settings.kind(base)), base + ": /forcestart takes it");
+        }
+        ProtectOurBaseRules pob = settings.protectOurBase();
+        for (java.lang.reflect.Field field : ProtectOurBaseRules.class.getDeclaredFields()) {
+            if (field.getType() == int.class && !java.lang.reflect.Modifier.isStatic(field.getModifiers())) {
+                assertEquals(field.get(ProtectOurBaseRules.DEFAULT), field.get(pob),
+                        "protect-our-base: of the config.yml is the default: " + field.getName());
+            }
+        }
+        assertArrayEquals(ProtectOurBaseRules.DEFAULT.events(), pob.events());
+        assertTrue(settings.specialItems().offered(BedwarsSettings.Kind.PROTECT_OUR_BASE).isEmpty(),
+                "no special item: the Architect sells the tools of the mode");
         BedwarsSettings.RisingVoidRules rising = settings.risingVoid();
         assertEquals(30, rising.calm, "Rising Void: 30 seconds of calm (the vault, 2/12)");
         assertEquals(8, rising.rise, "then a layer every 8 seconds");

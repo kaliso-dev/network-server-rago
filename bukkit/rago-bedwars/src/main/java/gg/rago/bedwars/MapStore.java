@@ -84,9 +84,9 @@ final class MapStore {
     /**
      * True for a map made for its own modes (Capture the Flag, Rising Void, Tower Fast, with no bed,
      * the Battle Royale, Bed Hunt, Bridge Race, Rail Rush, Emerald Rush+, Fireball Royale, Breach, Pick &amp; Ban
-     * Bed Fight, Sky Claim, Living Bed, Chained and Sky Heist, and the maps of the redo of 21/12: five of Bed
-     * Fight, a second map for Fireball Royale, Rising Void, Emerald Rush+, Living Bed, Tower Fast and Capture the
-     * Flag on the bridge): only the modes that name it play on it, never a game of Bed Wars.
+     * Bed Fight, Sky Claim, Living Bed, Chained, Sky Heist, Bot Lanes and Protect Our Base, and the maps of the redo
+     * of 21/12: five of Bed Fight, a second map for Fireball Royale, Rising Void, Emerald Rush+, Living Bed, Tower
+     * Fast and Capture the Flag on the bridge): only the modes that name it play on it, never a game of Bed Wars.
      */
     static boolean ownModesOnly(String world) {
         return CtfMaps.isCtfMap(world) || RisingVoidMap.WORLD.equalsIgnoreCase(world)
@@ -101,6 +101,7 @@ final class MapStore {
                 || ChainedMap.WORLD.equalsIgnoreCase(world)
                 || SkyHeistMap.WORLD.equalsIgnoreCase(world)
                 || BotLanesMap.WORLD.equalsIgnoreCase(world)
+                || BastionMap.WORLD.equalsIgnoreCase(world)
                 || RagoSakuraMap.WORLD.equalsIgnoreCase(world) || RagoMesaMap.WORLD.equalsIgnoreCase(world)
                 || RagoTundraMap.WORLD.equalsIgnoreCase(world) || RagoJungleMap.WORLD.equalsIgnoreCase(world)
                 || RagoInfernoMap.WORLD.equalsIgnoreCase(world)
