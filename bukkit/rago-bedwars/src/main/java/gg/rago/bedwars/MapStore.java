@@ -107,7 +107,8 @@ final class MapStore {
                 || RagoInfernoMap.WORLD.equalsIgnoreCase(world)
                 || RagoOlympusMap.WORLD.equalsIgnoreCase(world) || RagoGroveMap.WORLD.equalsIgnoreCase(world)
                 || RagoSkyportMap.WORLD.equalsIgnoreCase(world) || RagoFoundryMap.WORLD.equalsIgnoreCase(world)
-                || RagoAtlantisMap.WORLD.equalsIgnoreCase(world) || RagoMoonbaseMap.WORLD.equalsIgnoreCase(world);
+                || RagoAtlantisMap.WORLD.equalsIgnoreCase(world) || RagoMoonbaseMap.WORLD.equalsIgnoreCase(world)
+                || RagoGalleonsMap.WORLD.equalsIgnoreCase(world);
     }
 
     /**
