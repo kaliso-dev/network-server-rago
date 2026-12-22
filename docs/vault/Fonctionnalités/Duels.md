@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [duels, practice]
-maj: 2026-12-21
+maj: 2026-12-22
 code: bukkit/rago-practice (Duel, PracticeGame, SumoHost…), bukkit/rago-bedwars (Bed Fight, Top Bridge…)
 ---
 # Duels
@@ -131,6 +131,8 @@ La catégorie **Duels** (`duels`) : des 1v1 et 2v2 par la file ou par `/duel <jo
 - **Sky Claim** (`sky-claim-2v2`, `sky-claim-4v4`, 16/12, PR #143) : toutes les 5 s, chaque colonne de vide couverte par la laine d'une équipe rapporte (milieu ×3, côtés ×2, double la dernière minute), 4 min ; notre map `RagoClaim`. Détail : [[Modes et objets du 16-12]].
 - **Living Bed** (`living-bed-3v3`, `living-bed-4v4`, 16/12, PR #144) : pas de lit ; un Capitaine élu, on réapparaît à côté de lui tant qu'il vit ; notre map `RagoHaven`. Détail : [[Modes et objets du 16-12]].
 - **Chained** (`chained-2v2`, `chained-3v3`, 16/12, PR #145) : Bed Fight où les coéquipiers sont reliés par une chaîne (tirée comme une laisse vanilla, accroché 3 s à un bloc pour tenir) ; notre map `RagoMoorings`. Détail : [[Modes et objets du 16-12]].
+- **Sky Heist Solo / Duo** (`sky-heist-solo`, `sky-heist-duo`, 22/12, PR #149) : raid d'extraction sur Rago Bullion, une ville-trésor dans le ciel faite par le plugin ; partie ouverte de 8 à 16 joueurs, une capsule chacun ; on pille les coffres (équipement et trésor, le Grand Coffre-fort s'ouvre à 4:00), puis on sort par une balise allumée (10 s dans son cercle, sans ennemi dedans, sans être frappé) ; une seule vie, le tueur prend tout ; seul l'or sorti compte, le plus gros butin gagne ; classement des butins de la saison sous le mode. Détail : [[Modes et objets du 16-12]] (section Sky Heist).
+- **Bot Lanes** (`bot-lanes-2v2`, `bot-lanes-3v3`, 22/12, PR #149) : Bed Wars façon MOBA (générateurs, shop, upgrades) ; toutes les 30 s, des RagoBots de chaque équipe bridgent sur les trois voies vers les Tours puis le lit d'en face ; un lit ne se casse pas tant que les trois Tours de son équipe tiennent (tous les boucliers tombent à 12:00) ; notre map `RagoLanes` ; le 2v2 aussi dans Double. Détail : [[Modes et objets du 16-12]] (section Bot Lanes).
 - **Les nouveaux objets** (16/12, PR #140) : Wind Charge, Launch Pad, Grapple Rod, Decoy, Recall, Smoke Bomb, Bed Lock, Sonar, réglés dans `objets-speciaux:` ; commande d'op `/items` ; pas dans Bridge Race ni dans les modes classiques. Détail : [[Modes et objets du 16-12]].
 
 ## Les duels de RagoBedwars
