@@ -58,8 +58,11 @@ Une map absente est sautée (la console le dit). Une map sert à un mode si elle
 | RagoClaim | Sky Claim |
 | RagoHaven | Living Bed |
 | RagoMoorings | Chained |
+| RagoBastion | Protect Our Base (PR #150) |
 
 Le nombre de blocs et le constat de chaque map sont dans [[Refonte des maps et modes]].
+
+**Rago Bastion** (`RagoBastion`, `BastionMap`, environ 35 500 blocs) est la map de [[Protect Our Base]] : deux Bastions à remparts et tours, un Sanctuaire avec la balise du Cœur, une Mine de diamants par équipe, une Ruine, le Forum des émeraudes au milieu (IMPLÉMENTÉ, PR #150, 22/12) ; construite au démarrage par `RagoBedwars.ctfMap`, gardée à ses modes par `MapStore.ownModesOnly`.
 
 **Onze nouvelles maps générées**, branchées sur aucun mode (IMPLÉMENTÉ, 21 et 22/12) :
 - 5 de Bed Fight, Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle et Rago Inferno (PR #146) ;

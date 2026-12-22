@@ -57,6 +57,12 @@ Posées par le fil cloud « Maps et modes » (HUB-906f9a) dans son compte rendu,
 - **2es maps** : parmi les modes qui n'ont qu'une map générée (Fireball Royale, Rising Void, Emerald Rush+, Breach, Chained, Living Bed, Sky Claim, Rail Rush, Bed Hunt…), lesquels sont les plus joués ? Sans réponse, Fireball Royale et Rising Void sont passés d'abord (Rago Olympus et Rago Grove, 22/12), puis Emerald Rush+, Living Bed, Tower Fast et CTF Bridge (Rago Skyport, Rago Foundry, Rago Atlantis et Rago Moonbase, 22/12). **À VÉRIFIER** pour les suivantes.
 - **Party coupée en deux équipes** sur un mode à map générée : peut-être déjà possible ; **À VÉRIFIER** dans le code avant d'en faire une proposition.
 
+## Questions pour Abel (21/12, Protect Our Base)
+Posées par le fil cloud HUB-3bd07c dans son compte rendu, **pas sur la page** (Rago Hub n'était pas joignable depuis ce fil). Abel a laissé le mode libre : ce sont des réglages à confirmer en jeu, pas des blocages.
+- Les **points du Cœur** (2 + 1 par joueur), la **fortification de 90 s** et les **prix de l'Architecte** ([[Protect Our Base]]) : bons en jeu ? **À VÉRIFIER** en jeu.
+- Le mode **hors Ranked** et dans **Bedwars Modes** (les Duels sont pleins : 28 éléments au plus) : d'accord ? **À VÉRIFIER**.
+- Les noms **Protect Our Base** et **Rago Bastion** : lui vont-ils ? **À VÉRIFIER**.
+
 ## Réglée sans passer par la page
 - **q128** (préparée le 26/11, jamais posée) : le [[Serveur de test]] tourne sous **JDK 17.0.21** (OBSERVÉ le 28/11 : le lanceur prend `JAVA_HOME` ; `java` seul = Java 8). Rien à ajouter sur la page.
 - Abel, 26/11 : l'essai en jeu de la version du 25/11 n'était **pas encore fait** (toujours pas au 28/11, avec celles du 27/11 et du 28/11) ; Top Bed Fight 2v2 et Attack and Defense sont **finis** de son côté, il les envoie ([[État actuel]]). Les plugins de fireball qu'il a proposés : avis du 28/11, ne pas les installer ([[Boules de feu et TNT]]).
