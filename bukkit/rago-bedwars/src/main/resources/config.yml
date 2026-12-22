@@ -116,6 +116,16 @@ modes:
   # is played
   chained-2v2: [RagoMoorings]
   chained-3v3: [RagoMoorings]
+  # Sky Heist (the fourth of Abel's advanced list of modes: an extraction game, 8 to 16 players, solo or
+  # duo): RagoBullion, a treasury city in the sky (the Mint and its Grand Vault, four Bank Quarters, four
+  # Customs Depots, eight extraction pads, sixteen pods), made by the plugin the first time it is played
+  sky-heist-solo: [RagoBullion]
+  sky-heist-duo: [RagoBullion]
+  # Bot Lanes (Abel's advanced list of new modes, item 8: « Bed Wars façon MOBA »): RagoLanes, two keeps
+  # behind their rampart, three lanes over the void with a Tower of each team on each, the Forum and two
+  # Shrines in the middle, made by the plugin the first time it is played
+  bot-lanes-2v2: [RagoLanes]
+  bot-lanes-3v3: [RagoLanes]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
   # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
   emerald-rush-1v1: [RagoQuarry]
@@ -164,6 +174,15 @@ modes:
   bedwars-normal-2s: toutes
   # FFA Archway, the private FFA of a party (the owner's choice of 23/11): the FFA's map
   ffa-archway-partie: [ArchwayFFA]
+  # The Rago Cup (/cup in the lobby, Abel's list of new modes, item 6): its copies of our modes, played
+  # only in the cup, each on the maps of the mode it copies (and in its kind of game, jeux: below)
+  cup-bridge-race: [RagoSkyway]
+  cup-rising-void: [RisingVoid]
+  cup-top-bridge-ffa: [Invasion]
+  cup-fireball-royale: [RagoBlaze]
+  cup-battle-royale: [RagoAtlas]
+  cup-sky-claim: [RagoClaim]
+  cup-top-bed-fight: [TopBedFight]
 
 # The modes that are not a classic Bed Wars game, each with its kind of game:
 #   ffa        free for all, open: players join and leave when they like, each for themselves, and
@@ -339,6 +358,19 @@ modes:
 #              makes, each team tied by a chain of six blocks (in a line in a 3v3); the one who
 #              falls pulls the others, unless one sneaks on a block (an anchor), who holds them for
 #              a few seconds of grip; the rest is Bed Fight (chained: below)
+#   sky-heist  Sky Heist (the fourth of Abel's advanced list: an extraction game): on RagoBullion, a map
+#              the plugin makes, an open game of solos or duos, a pod each; loot the chests (gear and
+#              treasure; the Grand Vault opens later), then get out through a beacon lit on one of the
+#              eight pads (ten seconds in its circle, no enemy in it, no hit); one life, a death loses
+#              all one carries to the killer; only what is got out counts, the biggest haul wins; a
+#              board of the season's hauls (sky-heist: below)
+#   bot-lanes  Bot Lanes (Abel's advanced list of new modes, item 8: Bed Wars as a MOBA): on
+#              RagoLanes, a map the plugin makes, a game of Bed Wars (generators, shop, upgrades)
+#              with three lanes; every few seconds a wave of each team's RagoBots (summoned by
+#              the lobby, ragobot.bots-de-partie) bridges down each lane to the enemy Tower,
+#              then the Gate, then the bed; a Tower falls only to RagoBots (faster with their
+#              players), strikes the enemies in its ring; a bed is shielded while its three
+#              Towers stand (bot-lanes: below)
 #   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
 #              blows only push) and only the void takes a player out; it rises one layer at a time
 #              (rising-void: below); wool that never runs out, but built at most a few blocks above
@@ -498,6 +530,10 @@ jeux:
   living-bed-4v4: living-bed
   chained-2v2: chained
   chained-3v3: chained
+  sky-heist-solo: sky-heist
+  sky-heist-duo: sky-heist
+  bot-lanes-2v2: bot-lanes
+  bot-lanes-3v3: bot-lanes
   emerald-rush-1v1: emerald-rush
   emerald-rush-2v2: emerald-rush
   emerald-rush-3v3: emerald-rush
@@ -530,6 +566,15 @@ jeux:
   ffa-archway-partie: ffa
   pick-ban-bed-fight-1v1: pick-ban
   pick-ban-bed-fight-2v2: pick-ban
+  # The Rago Cup's copies of our modes: each the game of the mode it copies; one group of a round each,
+  # never joined to another game; its free for all a timed one (ffa-coupe-minutes)
+  cup-bridge-race: bridge-race
+  cup-rising-void: rising-void
+  cup-top-bridge-ffa: ffa
+  cup-fireball-royale: fireball-royale
+  cup-battle-royale: battle-royale
+  cup-sky-claim: sky-claim
+  cup-top-bed-fight: top-bed-fight
 
 # Attack and Defense: the kits each player chooses from before each round, in a menu that opens by
 # itself (/kit opens it again); the countdown is 10 seconds, 3 once everyone has chosen. The
@@ -928,6 +973,66 @@ chained:
   lacher-secondes: 2
   traction: 0.4
 
+# Sky Heist (the fourth of Abel's advanced list of modes: « on pille, puis on sort par l'une de 3 balises
+# tirées au hasard (10 s dedans, disputées) ; seul le butin sorti compte, la mort fait tout perdre ;
+# classement de saison »). Its map, RagoBullion, is made by the plugin the first time a mode of modes:
+# above plays it. An open game of joueurs-min (2 to joueurs-max) to joueurs-max players (2 to 16, a pod
+# each in the solo; Abel's 8 to 16), two teams at least (/forcestart starts it with fewer): it starts
+# attente-secondes (5 to 300) once joueurs-min players are in, or attente-pleine-secondes (3 to 60) once
+# it has no room for one more team. Each player starts with a wooden sword, shears, a wooden pickaxe,
+# laine-depart wool (0 to 64) and perles-depart ender pearls (0 to 16). A beacon lights at each of
+# balises-secondes (1 to 4 times, before duree-secondes), on a pad drawn at random, never next to one
+# already lit; the Grand Vault opens at coffre-fort-secondes; at dernier-appel-secondes (after the last
+# beacon; 0: never) only one beacon stays lit; at duree-secondes (180 to 3600) whoever is still in the
+# city is lost. A player gets out after extraction-secondes (3 to 60) in the circle of a lit beacon.
+# Choices of Claude, to set in game with Abel.
+sky-heist:
+  joueurs-min: 8
+  joueurs-max: 16
+  attente-secondes: 30
+  attente-pleine-secondes: 10
+  laine-depart: 32
+  perles-depart: 0
+  balises-secondes: [120, 210, 300]
+  coffre-fort-secondes: 240
+  dernier-appel-secondes: 480
+  duree-secondes: 600
+  extraction-secondes: 10
+
+# Bot Lanes (Abel's advanced list of new modes, item 8: « 3 voies au-dessus du vide ; toutes les 30 s,
+# des RagoBots de chaque équipe bridgent vers le lit d'en face et creusent sa défense ; on escorte les siens
+# et on tue ceux d'en face »): a wave every vague-secondes (10 to 120), the first at premiere-vague-secondes
+# (3 to 120), fills each lane of each team up to bots-par-voie RagoBots (1 to 3; the server's cap
+# ragobot.bots-de-partie of the lobby holds for all the games: a team never has more than the other). A Tower
+# has vie-tour health (10 to 1000); it loses siege-bot a second for each enemy RagoBot in its ring
+# (rayon-tour blocks, 3 to 8), and siege-joueur for each enemy player there while their RagoBots are there too
+# (0 to 50 each); every tir-secondes (1 to 10) it strikes the nearest enemy in its ring, RagoBots first, for
+# tir-degats (0 to 20, half hearts, no knockback). Gold for each RagoBot slain (or-par-bot, 0 to 16) and for
+# each player of the team that takes a Tower (or-par-tour, 0 to 64). A bed is shielded while all the Towers of
+# its team stand, until fin-des-boucliers (minutes of game, 1 to fin-des-lits). evenements: as those of a game,
+# in minutes; at fin-de-partie the team with more Towers standing wins, else a draw. The 30 s are Abel's; the
+# other values are choices of Claude, to set in game with Abel (À VÉRIFIER).
+bot-lanes:
+  vague-secondes: 30
+  premiere-vague-secondes: 15
+  bots-par-voie: 2
+  vie-tour: 100
+  siege-bot: 2
+  siege-joueur: 3
+  rayon-tour: 6
+  tir-secondes: 2
+  tir-degats: 4
+  or-par-bot: 2
+  or-par-tour: 6
+  fin-des-boucliers: 12
+  evenements:
+    diamant-2: 5
+    emeraude-2: 10
+    diamant-3: 15
+    emeraude-3: 20
+    fin-des-lits: 25
+    fin-de-partie: 35
+
 # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
 # RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your
 # Bed), a record for each. secondes-max: the seconds of a try at most, then it is failed (20 to
@@ -1139,6 +1244,11 @@ reglages-prives: [bedwars-normal-4s, bedwars-normal-2s]
 # has the most kills wins (several level at the top: a draw). The open FFA never ends.
 ffa-privee-minutes: 30
 
+# The free for all of the Rago Cup (cup-top-bridge-ffa, kind ffa: one group of a round, nobody else in
+# it): it ends after this many minutes (from 1 to 60), with the kills leaderboard, as FFA Archway; the
+# most kills first, the places of the cup's points.
+ffa-coupe-minutes: 5
+
 # The private games of Bedwars Normal (the owner's ask of 25/11): once its leader has chosen the map
 # in the lobby, the party goes to the waiting lobby over that map (salle-attente: in its bedwars.yml,
 # set with /bw lobbyfight on its floor), in a copy of its own, chooses its teams there while the
@@ -1172,7 +1282,7 @@ retour-secondes: 180
 # goes with the game. In a free for all (top-bridge-ffa), it links the two islands farthest apart,
 # and everyone starts and comes back on the platform, with a sword only; a player 10 blocks under
 # it has fallen, dead as in the void (in the top-bridge games too).
-top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1, top-bridge-rotation-2v2]
+top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1, top-bridge-rotation-2v2, cup-top-bridge-ffa]
 
 # The modes whose teams play on neighbouring islands (First Rush: the first island and the one
 # next to it), instead of opposite islands as in the other modes.
@@ -1323,7 +1433,7 @@ boule-de-feu:
 #                 they hear a ping and are told
 # jeux: the kinds of game that hand it out (the words of jeux in modes; never bridge-race, never invis
 # for smoke_bomb and sonar; [] for none): in their loot chests (Battle Royale, Fireball Royale, Bed Hunt,
-# Rising Void's supply chests), their shop (Emerald Rush+ in lives, Rush to Mid, Breach), or one at each life
+# Sky Heist, Rising Void's supply chests), their shop (Emerald Rush+ in lives, Rush to Mid, Breach), or one at each life
 # (Rail Rush, Tower Fast; the Bed Lock everywhere). attente-ms: the wait between two uses by a player
 # (0 to 60000). The values below are the defaults: to set in game with Abel.
 objets-speciaux:
@@ -1335,19 +1445,19 @@ objets-speciaux:
     attente-ms: 0
     haut: 1.3
   grapple_rod:
-    jeux: [battle-royale, bed-hunt, rail-rush]
+    jeux: [battle-royale, bed-hunt, rail-rush, sky-heist]
     attente-ms: 0
     vitesse-max: 1.6
   decoy:
-    jeux: [bed-hunt, emerald-rush, battle-royale, breach]
+    jeux: [bed-hunt, emerald-rush, battle-royale, breach, sky-heist]
     attente-ms: 3000
     secondes: 3
   recall:
-    jeux: [emerald-rush, rail-rush, fireball-royale]
+    jeux: [emerald-rush, rail-rush, fireball-royale, sky-heist]
     attente-ms: 3000
     secondes: 8
   smoke_bomb:
-    jeux: [rush-to-mid, tower-fast, breach]
+    jeux: [rush-to-mid, tower-fast, breach, sky-heist]
     attente-ms: 500
     secondes: 6
     rayon: 3.0
@@ -1357,7 +1467,7 @@ objets-speciaux:
     secondes: 4
     distance: 5.0
   sonar:
-    jeux: [bed-hunt, battle-royale, breach]
+    jeux: [bed-hunt, battle-royale, breach, sky-heist]
     attente-ms: 3000
     secondes: 3
     rayon: 24.0

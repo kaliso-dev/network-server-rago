@@ -5,6 +5,11 @@
       "kind": "item",
       "src": "/mc/items/arrow.png"
     },
+    "BEACON": {
+      "kind": "block",
+      "top": "/mc/blocks/beacon.png",
+      "side": "/mc/blocks/beacon.png"
+    },
     "BED": {
       "kind": "item",
       "src": "/mc/items/bed.png"
@@ -83,6 +88,10 @@
     "FIREWORK": {
       "kind": "item",
       "src": "/mc/items/firework.png"
+    },
+    "GHAST_TEAR": {
+      "kind": "item",
+      "src": "/mc/items/ghast_tear.png"
     },
     "GLOWSTONE_DUST": {
       "kind": "item",

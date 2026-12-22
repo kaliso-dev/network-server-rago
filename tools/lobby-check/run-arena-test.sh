@@ -11,7 +11,8 @@
 # training and checks the enemy: it breaks its way in at one side, with the cracks, hits only
 # through the hole, and breaks again a block put back. Then a bot plays Block Pattern Practice
 # (tools/kb-control/bots/pattern-bots.mjs): #1 built and RagoBot hit first, #2 by itself, RagoBot's
-# run and hit when nothing is built, the tunnel of #10. Then a bot plays the Block clutch training
+# run and hit when nothing is built, the last level (#34), the tunnel of #10 and the bridge over the
+# void of #15. Then a bot plays the Block clutch training
 # while ten others watch it at once with /spectate (tools/kb-control/bots/spectate-bots.mjs). Last,
 # bots play the modes of FUN PRACTICE (tools/kb-control/bots/fun-bots.mjs): two the Snowball Spleef
 # (the shovel, the snowballs, one that pushes, none that breaks a floor from below, a fall under the

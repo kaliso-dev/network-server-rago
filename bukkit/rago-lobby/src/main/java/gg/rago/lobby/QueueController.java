@@ -185,6 +185,14 @@ final class QueueController {
             player.sendMessage(ChatColor.GRAY + "Your ranked game starts in a moment.");
             return;
         }
+        if (CupSettings.cupMode(mode.id())) {
+            // a group of a round of the Rago Cup, which starts its games itself
+            player.sendMessage(ChatColor.GRAY + mode.name() + ChatColor.GRAY + " is played only in the Rago Cup: /cup");
+            return;
+        }
+        if (lobby.cup() != null && lobby.cup().holdsBack(player)) {
+            return;
+        }
         if (state.isInGame(player)) {
             if (!switchGame(player, mode, map) && !joinFromGame(player, mode, map)) {
                 player.sendMessage(ChatColor.RED + "You are already in a game.");
@@ -317,7 +325,8 @@ final class QueueController {
      */
     private boolean joinFromGame(Player player, GameMode mode, String map) {
         UUID id = player.getUniqueId();
-        if (Matchmaker.alone(mode) || settings.privateRoutes().containsKey(mode.id()) || !canLetGo(player)) {
+        // a ranked mode played alone (Ghost Ranked) goes through its queue, so that it is rated
+        if (Matchmaker.alone(mode) && !mode.ranked() || settings.privateRoutes().containsKey(mode.id()) || !canLetGo(player)) {
             return false;
         }
         if (lobby.isFrozen(id)) {
@@ -344,7 +353,8 @@ final class QueueController {
         UUID id = player.getUniqueId();
         String from = state.gameOf(id);
         MatchHost host = hosts.get(mode.id());
-        if (from == null || !hosts.containsKey(from) || host == null || !Matchmaker.alone(mode)
+        // a ranked mode played alone (Ghost Ranked) is not switched to: started so, it would not be rated
+        if (from == null || !hosts.containsKey(from) || host == null || !Matchmaker.alone(mode) || mode.ranked()
                 || settings.privateRoutes().containsKey(mode.id()) || lobby.isFrozen(id) || !isPlayable(mode.id())) {
             return false;
         }
@@ -1130,7 +1140,8 @@ final class QueueController {
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID id = player.getUniqueId();
             String mode = state.gameOf(id);
-            if (mode != null && !state.isInPrivateGame(id)) {
+            // the RagoBots of a game's own (Bot Lanes' waves) are no players
+            if (mode != null && !state.isInPrivateGame(id) && !RagoBots.isGameBot(id)) {
                 counts.merge(mode, 1, Integer::sum);
             }
         }
@@ -1145,7 +1156,7 @@ final class QueueController {
         Map<String, Integer> counts = new HashMap<>();
         for (Player player : Bukkit.getOnlinePlayers()) {
             String mode = state.gameOf(player.getUniqueId());
-            if (mode != null) {
+            if (mode != null && !RagoBots.isGameBot(player)) {
                 counts.merge(mode, 1, Integer::sum);
             }
         }
@@ -1157,7 +1168,7 @@ final class QueueController {
         int count = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
             UUID id = player.getUniqueId();
-            if (state.gameOf(id) != null && state.isInPrivateGame(id)) {
+            if (state.gameOf(id) != null && state.isInPrivateGame(id) && !RagoBots.isGameBot(id)) {
                 count++;
             }
         }
@@ -1306,6 +1317,11 @@ final class QueueController {
     boolean inPreGame(Player player) {
         Held one = heldOf(player.getUniqueId());
         return one != null && one.result == null;
+    }
+
+    /** True if this player's ranked match is held before its game (its vote, its draft, its map). */
+    boolean isHeld(UUID player) {
+        return heldOf(player) != null;
     }
 
     private Held heldOf(UUID player) {

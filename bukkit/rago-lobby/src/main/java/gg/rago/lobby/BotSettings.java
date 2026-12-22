@@ -48,6 +48,16 @@ final class BotSettings {
             Arrays.asList("block-edit-duel", "red-rover-block-edit")));
     static final int MAX_BOTS = 50;
     /**
+     * The game RagoBots online at once at most, whatever the setting (ragobot.bots-de-partie): the
+     * bots a game has of its own (Bot Lanes), each a player of the server, with its own slots.
+     */
+    static final int MAX_GAME_BOTS = 48;
+    /**
+     * The game RagoBots online at once by default: two games of Bot Lanes 3v3 at their full pool
+     * (two teams of six each), a choice of Claude to keep the server light.
+     */
+    static final int DEFAULT_GAME_BOTS = 24;
+    /**
      * The modes a player alone plays against a RagoBot that comes by itself (the owner's ask of
      * 28/11: Block Method 1v1, against a RagoBot much weaker than the one of the parties; Abel, 2/12:
      * Rush Defense, where it rushes the player's bed in waves; the analysis of 5/12: RBW Scenarios, a
@@ -71,9 +81,11 @@ final class BotSettings {
     final List<String> soloModes;
     /** The skill of that RagoBot (ragobot.seul.skill): much weaker. */
     final BotBrain.Skill soloSkill;
+    /** The RagoBots of the games' own (Bot Lanes) online at once at most (ragobot.bots-de-partie); 0: none. */
+    final int gameMax;
 
     private BotSettings(boolean enabled, String skin, int max, List<String> modes, String modeNames, BotBrain.Skill skill,
-            List<String> soloModes, BotBrain.Skill soloSkill) {
+            List<String> soloModes, BotBrain.Skill soloSkill, int gameMax) {
         this.enabled = enabled;
         this.skin = skin;
         this.max = max;
@@ -82,6 +94,7 @@ final class BotSettings {
         this.skill = skill;
         this.soloModes = Collections.unmodifiableList(new ArrayList<>(soloModes));
         this.soloSkill = soloSkill;
+        this.gameMax = gameMax;
     }
 
     /** True if a player alone plays this mode against a RagoBot that comes by itself. */
@@ -165,7 +178,12 @@ final class BotSettings {
         }
         BotBrain.Skill soloSkill = readSkill(solo == null ? null : solo.getConfigurationSection("skill"),
                 BotBrain.Skill.SOLO, "ragobot.seul.skill.");
-        return new BotSettings(enabled, skin, max, modes, join(names), skill, soloModes, soloSkill);
+        int gameMax = section == null ? DEFAULT_GAME_BOTS : section.getInt("bots-de-partie", DEFAULT_GAME_BOTS);
+        if (gameMax < 0 || gameMax > MAX_GAME_BOTS) {
+            throw new IllegalArgumentException("ragobot.bots-de-partie: from 0 to " + MAX_GAME_BOTS
+                    + " RagoBots of the games' own online at once");
+        }
+        return new BotSettings(enabled, skin, max, modes, join(names), skill, soloModes, soloSkill, gameMax);
     }
 
     private static BotBrain.Skill readSkill(ConfigurationSection section, BotBrain.Skill bundled, String path) {

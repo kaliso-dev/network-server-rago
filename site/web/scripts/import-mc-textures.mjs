@@ -37,6 +37,8 @@ const SKINS = path.resolve(WEB, '../../bukkit/rago-lobby/src/main/resources/skin
  */
 const ITEMS = {
   ARROW: { item: 'items/arrow.png' },
+  // a beacon, a cube of its core (icon of Sky Heist and of Ascent)
+  BEACON: { block: { top: 'blocks/beacon.png', side: 'blocks/beacon.png' } },
   BED: { item: 'items/bed.png' },
   BLAZE_POWDER: { item: 'items/blaze_powder.png' },
   BLAZE_ROD: { item: 'items/blaze_rod.png' },
@@ -57,6 +59,8 @@ const ITEMS = {
   FEATHER: { item: 'items/feather.png' },
   FIREBALL: { item: 'items/fireball.png' },
   FIREWORK: { item: 'items/fireworks.png' },
+  // a ghast tear (icon of Ghost Ranked: the ghost one races)
+  GHAST_TEAR: { item: 'items/ghast_tear.png' },
   GLOWSTONE_DUST: { item: 'items/glowstone_dust.png' },
   GOLD_AXE: { item: 'items/gold_axe.png' },
   GOLD_BLOCK: { block: { top: 'blocks/gold_block.png', side: 'blocks/gold_block.png' } },

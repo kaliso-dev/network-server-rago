@@ -8,6 +8,8 @@
     "bukkit/rago-practice/src/main/resources/config.yml",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/SumoHost.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/BedRush.java",
+    "bukkit/rago-practice/src/main/java/gg/rago/practice/GhostRace.java",
+    "bukkit/rago-practice/src/main/java/gg/rago/practice/AscentRun.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/EventGame.java",
     "bukkit/rago-lobby/src/main/java/gg/rago/lobby/LobbyGadgets.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/BlockFight.java",
@@ -43,7 +45,7 @@
       ],
       "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 18,
+      "modes": 20,
       "also": []
     },
     {
@@ -87,7 +89,7 @@
       ],
       "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 58,
+      "modes": 62,
       "also": []
     },
     {
@@ -235,7 +237,7 @@
       ],
       "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
       "skin": null,
-      "modes": 22,
+      "modes": 24,
       "also": [
         "ranked-2v2",
         "top-bridge-2v2",
@@ -258,7 +260,9 @@
         "breach-2v2",
         "pick-ban-bed-fight-2v2",
         "sky-claim-2v2",
-        "chained-2v2"
+        "chained-2v2",
+        "sky-heist-duo",
+        "bot-lanes-2v2"
       ]
     },
     {
@@ -278,7 +282,7 @@
       ],
       "description": "Ranked Bedwars 1v1 to 4v4 (one ELO for the four, RBW), and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1, by divisions.",
       "skin": "ranked",
-      "modes": 9,
+      "modes": 10,
       "also": []
     }
   ],
@@ -467,6 +471,24 @@
       ]
     },
     {
+      "id": "sky-heist",
+      "name": "Sky Heist",
+      "description": "8 to 16 raiders loot a city in the sky, then get out at a beacon: only the loot you extract counts. Solo or duo.",
+      "modes": [
+        "sky-heist-solo",
+        "sky-heist-duo"
+      ]
+    },
+    {
+      "id": "bot-lanes",
+      "name": "Bot Lanes",
+      "description": "Bed Wars on three lanes: your RagoBots bridge to their bed every 30 s. Escort them, take the towers. 2v2 or 3v3.",
+      "modes": [
+        "bot-lanes-2v2",
+        "bot-lanes-3v3"
+      ]
+    },
+    {
       "id": "red-rover",
       "name": "Red Rover",
       "description": "Three players, 1v1 in turn, who waits watches: the sumo, the block edit, the block placement, the top bridge, Top BedFight.",
@@ -610,6 +632,15 @@
         "bridge-chrono-bed-fight",
         "bridge-chrono-rbw",
         "bridge-chrono-bed-rush"
+      ]
+    },
+    {
+      "id": "ascent",
+      "name": "Ascent",
+      "description": "Climb the RagoSpire: ten floors of Practice, three lives, a blessing or a curse between two floors. Today's tower is the same for all. Solo or duo.",
+      "modes": [
+        "ascent",
+        "ascent-duo"
       ]
     }
   ],
@@ -763,6 +794,23 @@
       "event": false,
       "sizeOf": null,
       "description": "Boxing, ranked: first to 100 hits, your ELO follows.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ghost-ranked",
+      "name": "Ghost Ranked",
+      "colour": "#FFAA00",
+      "icon": "GHAST_TEAR",
+      "category": "classe",
+      "group": null,
+      "format": "Solo",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Race the ghost of a player of your ELO over a bridge and clutch course: beat their time, your ELO follows. Plays even when nobody is online.",
       "plugins": [
         "practice"
       ]
@@ -1579,6 +1627,74 @@
       "event": false,
       "sizeOf": null,
       "description": "Chained, three against three: a chain of three, the middle one holds both ends.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-heist-solo",
+      "name": "Sky Heist Solo",
+      "colour": "#55FF55",
+      "icon": "BEACON",
+      "category": "duels",
+      "group": "sky-heist",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Heist, each for themselves: loot, extract at a beacon; a death loses it all. 8 to 16.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-heist-duo",
+      "name": "Sky Heist Duo",
+      "colour": "#55FF55",
+      "icon": "BEACON",
+      "category": "duels",
+      "group": "sky-heist",
+      "format": "Duo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Heist, two by two: up to eight teams, the biggest haul brought out wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bot-lanes-2v2",
+      "name": "Bot Lanes 2v2",
+      "colour": "#55FF55",
+      "icon": "SKULL_ITEM:3",
+      "category": "duels",
+      "group": "bot-lanes",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bot Lanes, two against two: push your RagoBots down the lanes, break their towers.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bot-lanes-3v3",
+      "name": "Bot Lanes 3v3",
+      "colour": "#55FF55",
+      "icon": "SKULL_ITEM:3",
+      "category": "duels",
+      "group": "bot-lanes",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bot Lanes, three against three: a lane each, or all on one.",
       "plugins": [
         "bedwars"
       ]
@@ -2751,7 +2867,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "RagoBot runs at you: place the blocks of the technique, then hit it first. Ten techniques of Block Method, the dyes.",
+      "description": "RagoBot runs at you: place the blocks of the technique, then hit it first. 34 techniques of Block Method, the dyes.",
       "plugins": [
         "practice"
       ]
@@ -2820,6 +2936,40 @@
       "event": false,
       "sizeOf": null,
       "description": "On a Bed Wars map of four teams: bridge from your base to the one across the middle and break its bed, as fast as you can.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ascent",
+      "name": "Ascent Solo",
+      "colour": "#55FFFF",
+      "icon": "BEACON",
+      "category": "entrainement",
+      "group": "ascent",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Ten floors of Practice to the top of the RagoSpire: bridge, clutch, extend, beds, RagoBot. Three lives; a blessing or a curse between two floors.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ascent-duo",
+      "name": "Ascent Duo",
+      "colour": "#55FFFF",
+      "icon": "BEACON",
+      "category": "entrainement",
+      "group": "ascent",
+      "format": "Duo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The climb two by two, side by side on each floor: the lives are shared, one of you picks the boon, in turn.",
       "plugins": [
         "practice"
       ]

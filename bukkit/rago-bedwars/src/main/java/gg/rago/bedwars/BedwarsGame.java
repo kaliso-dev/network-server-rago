@@ -11,6 +11,7 @@ import gg.rago.lobby.api.Replays;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -174,6 +175,11 @@ class BedwarsGame {
     final List<Team> teams = new ArrayList<>();
     /** The teams already told out of the game (TEAM ELIMINATED), by colour id. */
     private final Set<String> teamsOut = new HashSet<>();
+    /**
+     * The teams out of the game (every player of it eliminated), in the order they went out, those
+     * that went out at once together: the places of the game for the Rago Cup ({@link #places}).
+     */
+    private final List<List<Team>> outOrder = new ArrayList<>();
     final Map<UUID, Gamer> gamers = new LinkedHashMap<>();
     final List<Generator> generators = new ArrayList<>();
     /** The island forges: iron and gold. */
@@ -1890,6 +1896,7 @@ class BedwarsGame {
      * once per team.
      */
     void teamOut(Team team) {
+        noteOut();
         if (!finalKillsCounted() || teams.size() < 2 || !teamsOut.add(team.color.id())) {
             return;
         }
@@ -2236,8 +2243,13 @@ class BedwarsGame {
     }
 
     void end(Team winner) {
+        noteOut();
         phase = Phase.ENDED;
         stopTasks();
+        if (recordsResult() && plugin.lobby().cupMode(modeId)) {
+            // a game of a round of the Rago Cup: its points come from the places
+            plugin.lobby().recordPlacing(modeId, places(winner));
+        }
         if (!recordsResult()) {
             // a practice (Rush Defense): no game in the stats
         } else if (winner != null) {
@@ -2297,6 +2309,101 @@ class BedwarsGame {
             replay = null;
         }
         afterTheEnd(winner != null);
+    }
+
+    /** The teams whose every player is now eliminated go in {@link #outOrder}, together if several. */
+    void noteOut() {
+        Set<Team> known = new HashSet<>();
+        for (List<Team> out : outOrder) {
+            known.addAll(out);
+        }
+        List<Team> now = new ArrayList<>();
+        for (Team team : teams) {
+            if (team.members.isEmpty() || known.contains(team)) {
+                continue;
+            }
+            boolean out = true;
+            for (UUID member : team.members) {
+                Gamer gamer = gamers.get(member);
+                out &= gamer != null && gamer.eliminated;
+            }
+            if (out) {
+                now.add(team);
+            }
+        }
+        if (!now.isEmpty()) {
+            outOrder.add(now);
+        }
+    }
+
+    /**
+     * How the teams still in at the end rank among themselves, the best first (Rising Void: the
+     * most players above the void, then the most points); level by default.
+     */
+    Comparator<Team> standingOrder() {
+        return (a, b) -> 0;
+    }
+
+    /**
+     * The places of the game at its end, first to last, each the players level with each other: the
+     * winner, then the teams still in ({@link #standingOrder}), then those out, the last to go out
+     * first. For the Rago Cup (LobbyService#recordPlacing).
+     */
+    List<List<UUID>> places(Team winner) {
+        List<Team> standing = new ArrayList<>();
+        Set<Team> out = new HashSet<>();
+        for (List<Team> group : outOrder) {
+            out.addAll(group);
+        }
+        for (Team team : teams) {
+            if (team != winner && !out.contains(team)) {
+                standing.add(team);
+            }
+        }
+        List<List<Team>> placed = placings(winner, standing, standingOrder(), outOrder);
+        List<List<UUID>> places = new ArrayList<>();
+        for (List<Team> group : placed) {
+            List<UUID> place = new ArrayList<>();
+            for (Team team : group) {
+                place.addAll(team.members);
+            }
+            if (!place.isEmpty()) {
+                places.add(place);
+            }
+        }
+        return places;
+    }
+
+    /**
+     * The places from a game's end: the winner alone first (if any), then those still in, by this
+     * order (level ones together), then those out, the last group out first. Pure, for the tests.
+     */
+    static <T> List<List<T>> placings(T winner, List<T> standing, Comparator<T> order, List<List<T>> outOrder) {
+        List<List<T>> places = new ArrayList<>();
+        if (winner != null) {
+            places.add(new ArrayList<>(Collections.singletonList(winner)));
+        }
+        List<T> sorted = new ArrayList<>(standing);
+        sorted.sort(order);
+        List<T> level = new ArrayList<>();
+        for (T team : sorted) {
+            if (!level.isEmpty() && order.compare(level.get(0), team) != 0) {
+                places.add(level);
+                level = new ArrayList<>();
+            }
+            level.add(team);
+        }
+        if (!level.isEmpty()) {
+            places.add(level);
+        }
+        for (int i = outOrder.size() - 1; i >= 0; i--) {
+            List<T> group = new ArrayList<>(outOrder.get(i));
+            group.remove(winner);
+            if (!group.isEmpty()) {
+                places.add(group);
+            }
+        }
+        return places;
     }
 
     /** The lines of the end summary under the winner: the three first killers, as on Hypixel (none without a kill). */
@@ -2590,7 +2697,23 @@ class BedwarsGame {
         }
         player.sendMessage(ChatColor.GREEN + "You purchased " + ChatColor.GOLD + bought.name());
         player.playSound(player.getLocation(), Sound.NOTE_PLING, 1f, 2f);
+        if (bought.material() == Material.OBSIDIAN) {
+            obsidianBought(gamer, bought);
+        }
         return true;
+    }
+
+    /**
+     * A player bought obsidian: the Rago Practice mods of the players of the other teams hear of it,
+     * if they may (see {@link PracticeModsChannel}). Nobody else is told.
+     */
+    private void obsidianBought(Gamer buyer, ShopItem bought) {
+        byte[] message = PracticeModsChannel.bought(bought.id(), buyer.coloured(), bought.amount());
+        for (Gamer other : gamers.values()) {
+            if (other.team != buyer.team) {
+                PracticeModsChannel.send(plugin, Bukkit.getPlayer(other.id), message);
+            }
+        }
     }
 
     /** The swords from the worst to the best. */

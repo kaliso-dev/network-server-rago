@@ -188,4 +188,15 @@ class EventsTest {
         assertTrue(Events.launches(0, 2, 2), "two players in, in a game or not: they leave their games");
         assertTrue(Events.launches(0, 5, 2));
     }
+
+    /** The Rago Cup (Abel's list of new modes, item 6): last in the menu of /host, after the three events. */
+    @Test
+    void theRagoCupIsLastInTheMenu() {
+        assertEquals(EventGame.Kind.values().length, Events.MENU_SLOTS.length, "a slot for each event");
+        for (int slot : Events.MENU_SLOTS) {
+            assertTrue(slot < Events.CUP_SLOT, "the cup after the events: " + slot);
+        }
+        assertTrue(Events.CUP_SLOT < 27, "in the menu of three rows");
+        assertEquals("rago.perk.cup", Events.CUP_PERMISSION, "the permission of /cup host in the lobby");
+    }
 }

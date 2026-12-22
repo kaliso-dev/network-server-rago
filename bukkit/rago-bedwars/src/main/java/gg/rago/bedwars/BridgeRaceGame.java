@@ -789,6 +789,34 @@ final class BridgeRaceGame extends BedwarsGame {
         return hearts.toString();
     }
 
+    /**
+     * The places for the Rago Cup: the winner, then the others as the race stood (still in, the
+     * farthest, the most lives), those level on all three together.
+     */
+    @Override
+    List<List<UUID>> places(Team winner) {
+        List<List<UUID>> places = new ArrayList<>();
+        if (winner != null) {
+            places.add(new ArrayList<>(winner.members));
+        }
+        Gamer previous = null;
+        for (Gamer gamer : standings()) {
+            if (winner != null && gamer.team == winner) {
+                continue;
+            }
+            boolean level = previous != null && previous.eliminated == gamer.eliminated
+                    && progress(reachedOf(previous), farthestOf(previous)) == progress(reachedOf(gamer), farthestOf(gamer))
+                    && livesOf(previous) == livesOf(gamer);
+            if (level && !places.isEmpty()) {
+                places.get(places.size() - 1).add(gamer.id);
+            } else {
+                places.add(new ArrayList<>(Collections.singletonList(gamer.id)));
+            }
+            previous = gamer;
+        }
+        return places;
+    }
+
     /** The players from the first to the last: those still in first, then the farthest, then the most lives. */
     private List<Gamer> standings() {
         List<Gamer> order = new ArrayList<>(gamers.values());

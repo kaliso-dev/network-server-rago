@@ -90,9 +90,10 @@ categories:
       - "skill at a time."
     # the modes with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin car
     # c'est les moins bien car rago bot est pas encore assez intéliggent »); Course Maker in the
-    # corner of the compass (boussole: above); RBW Scenarios out of the menus (Abel, 8/12)
+    # corner of the compass (boussole: above); RBW Scenarios out of the menus (Abel, 8/12); Ascent
+    # (the advanced list of modes, item 9) last, as each new mode
     ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-edit, ladder-practice, shop-practice,
-      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice]
+      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice, ascent]
   # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
     nom: "&6&lBedwars Modes"
@@ -121,7 +122,7 @@ categories:
     # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
     ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
       fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
-      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained]
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained, sky-heist, bot-lanes]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
@@ -211,7 +212,7 @@ categories:
     aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
       first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
       tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
-      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2]
+      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo, bot-lanes-2v2]
   # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
   # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
   # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
@@ -482,6 +483,25 @@ groupes:
       - "and you drag your team down,"
       - "sneak on a block to anchor them."
       - "2v2 or 3v3."
+  # Sky Heist (the fourth of Abel's advanced list of modes): a beacon, for the extraction beacons
+  sky-heist:
+    nom: "&aSky Heist"
+    icone: BEACON
+    description:
+      - "8 to 16 raiders loot a city"
+      - "in the sky, then get out at a"
+      - "beacon: only the loot you"
+      - "extract counts. Solo or duo."
+  # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA): a player head, for the RagoBots of each
+  # team that push the lanes; a RagoBot mode, so last
+  bot-lanes:
+    nom: "&aBot Lanes"
+    icone: "SKULL_ITEM:3"
+    description:
+      - "Bed Wars on three lanes: your"
+      - "RagoBots bridge to their bed"
+      - "every 30 s. Escort them, take"
+      - "the towers. 2v2 or 3v3."
   red-rover:
     nom: "&aRed Rover"
     icone: REDSTONE
@@ -606,6 +626,18 @@ groupes:
       - "middle of Bed Fight or Archway,"
       - "or to the bed across the middle"
       - "on a Bed Wars map."
+  # Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo »): a beacon, as the one on
+  # the crown of the RagoSpire
+  ascent:
+    nom: "&bAscent"
+    icone: BEACON
+    description:
+      - "Climb the RagoSpire: ten"
+      - "floors of Practice, three"
+      - "lives, a blessing or a curse"
+      - "between two floors. Today's"
+      - "tower is the same for all."
+      - "Solo or duo."
 
 # The NPCs of the lobby. Each one stands on a point placed with /lobby point <name> (the key) and
 # opens its modes: a click joins the queue if it has only one, else opens a menu of its modes.
@@ -1114,9 +1146,9 @@ rangs:
   media:
     prefixe: "&c[&fMEDIA&c] "
     couleur: "&c"
-    permissions: [rago.perk.spectate]
+    permissions: [rago.perk.spectate, rago.perk.cup]
     herite: premium
-    avantages: ["For content creators", "/spectate any game", "Everything of PREMIUM"]
+    avantages: ["For content creators", "/spectate any game", "Host the Rago Cup: /cup host", "Everything of PREMIUM"]
   premium:
     prefixe: "&d[PREMIUM{+}] "
     couleur: "&d"
@@ -1654,6 +1686,10 @@ ragobot:
   actif: true
   skin: qRago
   max: 10
+  # The RagoBots a game has of its own (Bot Lanes: the waves of each team), never counted in max nor
+  # with the players: at most this many online at once on the server (0 to 48; 0: none, the games
+  # play without). 24: two games of Bot Lanes 3v3 at their full pool, to keep the server light
+  bots-de-partie: 24
   # Boxing and Lobby Fight 1v1: step 1 of the owner's order of 22/11 (17h54), no new skill; the
   # Block Placement 1v1, 2v2 and its Red Rover: step 2, with the blocks; the Block edit 1v1 and its
   # Red Rover: step 3 (it opens the wall, hits through the hole, closes it); the Rotation 2v2 of a
@@ -1711,6 +1747,57 @@ outils-owner:
   compte: qRago
   uuid: ""
 
+# The Rago Cup (Abel's list of new modes, item 6: « une soirée pour créateurs »; /cup): an evening
+# event of our own modes, hosted by the staff or a MEDIA player (rago.perk.cup) with /cup host. Players
+# register (/cup join, a click in the chat) and keep playing until it starts; then rounds, each in one
+# of the cup's copies of our modes (the cup-... modes below: hidden, out of the queues, their own stats),
+# the players split into games of that mode, the best spread over them. Each game gives points by place
+# (the same table for every mode: points-premier for the first, points-dernier for the last, the others
+# in even steps; players level share the mean) and +points-kill a kill (kills-max a round at most). A
+# player without a game (no room, no arena) gets the middle of the table; one who leaves their game, 0.
+# Before the last round only the qualifies best stay in; the others are eliminated and vote its mode.
+# Then the final: the two best in finale, everyone else sent to watch it. Ties in the standings: the
+# most rounds won, then the most kills, then the better last place, then who registered first.
+# /cup stop ends it at any time (no podium). Bad values here stop the cup alone, not the lobby.
+#   actif                    false: /cup host refuses
+#   joueurs-min / -max       the players it starts with at least (2 to 100) / takes at most
+#   inscription-secondes     the registration (10 to 1800); without enough players, 5 more minutes
+#   pause-secondes           the break between two rounds: the standings, the vote (10 to 600)
+#   manche-minutes-max       a game of a round still on after this counts as it stands (2 to 60)
+#   parties-max              the games of a round at once (1 to 32); the others start as these end
+#                            (parties-max of RagoBedwars counts every game of the server)
+#   arrivee-tardive-manches  a player may still register until this many rounds have started (0 to
+#                            10), with the points of the last of those in
+#   qualifies                the players of the last round (2 to 100)
+#   manches                  the rounds before the final, each the ids of 1 to 5 cup-... modes: several,
+#                            a vote; x2 first, the round counts double. 1 to 9 rounds
+#   finale                   the cup mode of the final, of 2 teams of 1
+#   xp-...                   the Network XP of the winner, the second, the third, and every player
+coupe-rago:
+  actif: true
+  joueurs-min: 4
+  joueurs-max: 32
+  inscription-secondes: 180
+  pause-secondes: 45
+  manche-minutes-max: 15
+  parties-max: 6
+  arrivee-tardive-manches: 1
+  qualifies: 16
+  points-premier: 15
+  points-dernier: 3
+  points-kill: 1
+  kills-max: 5
+  xp-gagnant: 1000
+  xp-deuxieme: 600
+  xp-troisieme: 400
+  xp-participation: 100
+  manches:
+    - "cup-bridge-race"
+    - "cup-rising-void"
+    - "cup-top-bridge-ffa"
+    - "x2 cup-fireball-royale cup-battle-royale cup-sky-claim"
+  finale: cup-top-bed-fight
+
 # The modes, in the order of the selector. The id (the key) holds only lowercase letters without
 # accents, digits and dashes. A mode stays "Coming soon" in the selector until a game plugin
 # hosts it.
@@ -1730,6 +1817,8 @@ outils-owner:
 #   cache              true: not in the selector, played only through a private game or an
 #                      event, or holding the kit that other modes play (kit-de:)
 #   classe             true for a ranked mode (ELO)
+#   asynchrone         true for a mode played alone against the recorded run of another player
+#                      (Ghost Ranked): one team of one player, ranked all the same; false by default
 #   description        the lines under the name
 #   kit                the items the mode gives, which players arrange as they like with the kit
 #                      editor (the book of the lobby hotbar). A list: the first item goes in the
@@ -1856,6 +1945,23 @@ modes:
     description:
       - "Boxing, ranked: first to 100"
       - "hits, your ELO follows."
+  # Ghost Ranked (Abel's list of modes, item 5): a ranked 1v1 played alone, a bridge and clutch race
+  # against the ghost of the run of another player of your ELO, recorded earlier (ghost-ranked: in the
+  # config.yml of rago-practice: the courses, the ghosts kept). Its own ELO; last in Ranked.
+  ghost-ranked:
+    nom: "&6Ghost Ranked"
+    categorie: classe
+    icone: GHAST_TEAR
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: true
+    asynchrone: true
+    description:
+      - "Race the ghost of a player"
+      - "of your ELO over a bridge and"
+      - "clutch course: beat their"
+      - "time, your ELO follows. Plays"
+      - "even when nobody is online."
   skyrise-1v1:
     nom: "&6RBW Sky Rise 1v1"
     categorie: ranked
@@ -2718,6 +2824,66 @@ modes:
       - "Chained, three against three:"
       - "a chain of three, the middle"
       - "one holds both ends."
+  # Sky Heist (the fourth of Abel's advanced list of modes: « on pille, puis on sort par l'une de 3 balises
+  # tirées au hasard (10 s dedans, disputées) ; seul le butin sorti compte, la mort fait tout perdre ;
+  # classement de saison »): an open game on RagoBullion, a treasury city in the sky the plugin makes
+  # (sky-heist: in the config.yml of rago-bedwars): 8 to 16 players, a pod each; loot, then extract at a
+  # lit beacon; the biggest haul wins, a board of the season's hauls under the mode. One team here, the
+  # game puts each in a colour of its own. Last in the Duels, as each new mode
+  sky-heist-solo:
+    nom: "&aSky Heist Solo"
+    categorie: duels
+    groupe: sky-heist
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Sky Heist, each for themselves:"
+      - "loot, extract at a beacon; a"
+      - "death loses it all. 8 to 16."
+  sky-heist-duo:
+    nom: "&aSky Heist Duo"
+    categorie: duels
+    groupe: sky-heist
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "Sky Heist, two by two: up to"
+      - "eight teams, the biggest haul"
+      - "brought out wins."
+  # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA, « seul Rago a des bots qui bridgent »): three
+  # lanes over the void on RagoLanes, a map of its own the plugin makes (bot-lanes: in the config.yml of
+  # rago-bedwars); every 30 s a wave of RagoBots of each team bridges along each lane to the enemy bed
+  # (ragobot.bots-de-partie: how many at once on the server). A game of Bed Wars (generators, shop,
+  # upgrades): the game gives the kit of Bed Wars. Last in the Duels, as each RagoBot mode
+  bot-lanes-2v2:
+    nom: "&aBot Lanes 2v2"
+    categorie: duels
+    groupe: bot-lanes
+    icone: "SKULL_ITEM:3"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Bot Lanes, two against two:"
+      - "push your RagoBots down the"
+      - "lanes, break their towers."
+  bot-lanes-3v3:
+    nom: "&aBot Lanes 3v3"
+    categorie: duels
+    groupe: bot-lanes
+    icone: "SKULL_ITEM:3"
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Bot Lanes, three against three:"
+      - "a lane each, or all on one."
   # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
   # pillars side by side up to the height limit, then a bridge to the island at the top
   # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its
@@ -3891,7 +4057,7 @@ modes:
       - "yourself in and dig to the bed:"
       - "the time of each layer."
   # Block Pattern Practice (the owner's ask of 27/11), played by RagoPractice: the techniques of his
-  # video Block Method, one level each (the first ten), RagoBot running at the player.
+  # video Block Method, one level each (#1 to #34), RagoBot running at the player.
   block-pattern-practice:
     nom: "&bBlock Pattern Practice"
     categorie: entrainement
@@ -3903,7 +4069,7 @@ modes:
     description:
       - "RagoBot runs at you: place the"
       - "blocks of the technique, then"
-      - "hit it first. Ten techniques"
+      - "hit it first. 34 techniques"
       - "of Block Method, the dyes."
   bridge-chrono:
     nom: "&bTimed bridge"
@@ -3973,6 +4139,40 @@ modes:
       - "to the one across the middle"
       - "and break its bed, as fast as"
       - "you can."
+  # Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo : 10 étages tirés de nos
+  # Practice » ; Abel: « Finis tout ce que tu as commencé »): the RagoSpire, built by RagoPractice in
+  # each zone (ascent: in its config.yml); ten floors drawn from the trainings, lives, a boon between
+  # two floors, the tower of the day on its own board (/ascent). Alone, or two by two (a teammate is
+  # found in the queue); last in the Practice, as each new mode
+  ascent:
+    nom: "&bAscent Solo"
+    categorie: entrainement
+    groupe: ascent
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Ten floors of Practice to the"
+      - "top of the RagoSpire: bridge,"
+      - "clutch, extend, beds, RagoBot."
+      - "Three lives; a blessing or a"
+      - "curse between two floors."
+  ascent-duo:
+    nom: "&bAscent Duo"
+    categorie: entrainement
+    groupe: ascent
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "The climb two by two, side by"
+      - "side on each floor: the lives"
+      - "are shared, one of you picks"
+      - "the boon, in turn."
   # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
   # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
   # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot
@@ -4126,3 +4326,86 @@ modes:
     description:
       - "Hosted with /host: everyone at"
       - "once, the last one standing wins."
+  # The Rago Cup's copies of our modes (/cup, coupe-rago: above): played only in the cup, which starts
+  # their games itself (never from a queue, never joined to another game), each with its own stats.
+  # The game, the map and the kit are those of the mode they copy (jeux: and modes: of RagoBedwars),
+  # with a fixed number of places so that the cup fills each game with its group. Last of the modes.
+  cup-bridge-race:
+    nom: "&6Rago Cup: Bridge Race"
+    categorie: duels
+    cache: true
+    icone: GOLD_BLOCK
+    equipes: 8
+    joueurs-par-equipe: 1
+    format: 8 players
+    classe: false
+    description:
+      - "A round of the Rago Cup."
+  cup-rising-void:
+    nom: "&6Rago Cup: Rising Void"
+    categorie: duels
+    cache: true
+    icone: EYE_OF_ENDER
+    equipes: 4
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "A round of the Rago Cup."
+  cup-top-bridge-ffa:
+    nom: "&6Rago Cup: Top Bridge FFA"
+    categorie: duels
+    cache: true
+    icone: LADDER
+    equipes: 16
+    joueurs-par-equipe: 1
+    format: 16 players
+    classe: false
+    kit-de: top-bridge-ffa
+    description:
+      - "A round of the Rago Cup: the"
+      - "most kills in 5 minutes."
+  cup-fireball-royale:
+    nom: "&6Rago Cup: Fireball Royale"
+    categorie: duels
+    cache: true
+    icone: BLAZE_POWDER
+    equipes: 8
+    joueurs-par-equipe: 1
+    format: 8 players
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "A round of the Rago Cup."
+  cup-battle-royale:
+    nom: "&6Rago Cup: Battle Royale"
+    categorie: duels
+    cache: true
+    icone: FEATHER
+    equipes: 16
+    joueurs-par-equipe: 1
+    format: 16 players
+    classe: false
+    description:
+      - "A round of the Rago Cup."
+  cup-sky-claim:
+    nom: "&6Rago Cup: Sky Claim"
+    categorie: duels
+    cache: true
+    icone: "WOOL:3"
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: sky-claim-2v2
+    description:
+      - "A round of the Rago Cup."
+  cup-top-bed-fight:
+    nom: "&6Rago Cup: Top BedFight"
+    categorie: duels
+    cache: true
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: top-bed-fight-1v1
+    description:
+      - "The final of the Rago Cup."
