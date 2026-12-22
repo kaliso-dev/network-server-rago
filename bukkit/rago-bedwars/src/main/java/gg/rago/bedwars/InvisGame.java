@@ -669,7 +669,7 @@ final class InvisGame extends BedwarsGame {
                     return;
                 }
                 if (left > 0) {
-                    title(ChatColor.RED + "" + ChatColor.BOLD + left, "");
+                    title(ChatColor.RED + "" + ChatColor.BOLD + left, mapLine());
                     broadcast(ChatColor.YELLOW + "The round starts in " + ChatColor.RED + left + ChatColor.YELLOW + "...",
                             Sound.NOTE_STICKS);
                     left--;

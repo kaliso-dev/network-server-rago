@@ -1521,7 +1521,7 @@ final class BattleRoyaleGame extends BedwarsGame {
             lines.add(waitLeft >= 0 ? ChatColor.WHITE + "Starts in " + ChatColor.GREEN + clock(waitLeft + 1)
                     : ChatColor.WHITE + "Waiting for players...");
             lines.add("");
-            lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+            lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
             return lines;
         }
         lines.add(phase == Phase.STARTING ? ChatColor.WHITE + "Starting..." : next(royale, seconds));

@@ -26,4 +26,16 @@ class SidebarModeTest {
         List<String> full = Collections.nCopies(BedwarsGame.SIDEBAR_ROOM, "x");
         assertSame(full, BedwarsGame.withMode("§6Attack and defense 1v1", full), "no room left: the game's lines");
     }
+
+    /** The map of a game, in its countdown and its sidebar, as the players read it: a space between its words. */
+    @Test
+    void aMapIsNamedWithItsWordsApart() {
+        assertEquals("Rago Sakura", BedwarsGame.mapName("RagoSakura"));
+        assertEquals("Bed Fight", BedwarsGame.mapName("BedFight"));
+        assertEquals("Archway FFA", BedwarsGame.mapName("ArchwayFFA"), "a word in capitals stays one word");
+        assertEquals("Ctf Bridge", BedwarsGame.mapName("CtfBridge"));
+        assertEquals("Nebuc", BedwarsGame.mapName("Nebuc"));
+        assertEquals("aquarium", BedwarsGame.mapName("aquarium"), "a name in small letters as it is");
+        assertEquals("bw demo 1", BedwarsGame.mapName("bw_demo-1"), "underscores and dashes: spaces");
+    }
 }

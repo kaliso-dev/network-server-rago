@@ -852,7 +852,7 @@ final class RushDefenseGame extends BedwarsGame {
     @Override
     List<String> lines(Gamer viewer) {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + instance.map().world());
+        lines.add(ChatColor.WHITE + "Map: " + ChatColor.GREEN + mapName(instance.map().world()));
         lines.add("");
         if (waveOn) {
             lines.add(ChatColor.WHITE + "Wave: " + ChatColor.RED + wave);
