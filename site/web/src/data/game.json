@@ -389,7 +389,7 @@
     {
       "id": "fireball-royale",
       "name": "Fireball Royale",
-      "description": "Bed Wars with fireballs and the kit of Bed Fight on Rago Blaze: loot chests, then the zone closes. 1v1, 2v2, four or eight players.",
+      "description": "Bed Wars with fireballs and the kit of Bed Fight on Rago Blaze or Rago Olympus: loot chests, then the zone closes. 1v1, 2v2, four or eight players.",
       "modes": [
         "fireball-royale-1v1",
         "fireball-royale-2v2",
@@ -1320,7 +1320,7 @@
       "startHere": false,
       "event": false,
       "sizeOf": null,
-      "description": "Fireball Royale, eight players each for themselves: every island of Rago Blaze.",
+      "description": "Fireball Royale, eight players each for themselves: every island of the map.",
       "plugins": [
         "bedwars"
       ]
