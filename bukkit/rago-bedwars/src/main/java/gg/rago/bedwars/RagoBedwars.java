@@ -149,6 +149,7 @@ public final class RagoBedwars extends JavaPlugin {
         // the map of Bridge Race, the same way
         ctfMap(BridgeRaceMap.WORLD, BridgeRaceMap::plan, BridgeRaceMap::layout);
         ctfMap(RailRushMap.WORLD, RailRushMap::plan, RailRushMap::layout);
+        ctfMap(RagoFrontierMap.WORLD, RagoFrontierMap::plan, RagoFrontierMap::layout);
         // the map of Sky Claim, the same way; where the map is in each column (what is over the void), once
         ctfMap(SkyClaimMap.WORLD, SkyClaimMap::plan, SkyClaimMap::layout);
         if (settings.playsMap(SkyClaimMap.WORLD)) {

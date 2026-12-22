@@ -20,18 +20,27 @@ import org.junit.jupiter.api.Test;
  */
 class RailRushMapTest {
 
-    private static final CtfMaps.Plan PLAN = RailRushMap.plan();
+    private final CtfMaps.Plan PLAN = plan();
     private static final int FLOOR = RailRushMap.FLOOR;
     private static final int Y = RailRushMap.Y;
 
-    private static BedwarsMap map() {
-        BedwarsMap map = new BedwarsMap(RailRushMap.WORLD);
+    /** The map under test: Rago Railway here, its other maps in the tests that extend this one. */
+    CtfMaps.Plan plan() {
+        return RailRushMap.plan();
+    }
+
+    String world() {
+        return RailRushMap.WORLD;
+    }
+
+    BedwarsMap map() {
+        BedwarsMap map = new BedwarsMap(world());
         RailRushMap.layout(map);
         return map;
     }
 
     /** The rails of the map as the cart sees them, and those a test lays. */
-    private static final class Track implements RailRushTrack.Rails {
+    private final class Track implements RailRushTrack.Rails {
         final Map<Long, Integer> laid = new HashMap<>();
 
         Track lay(int x, int y, int z, int shape) {
@@ -64,11 +73,11 @@ class RailRushMapTest {
         assertEquals(2, map.sides(), "2v2 and 4v4: two teams");
         assertEquals(2, map.completeTeams().size());
         assertTrue(map.diamonds().isEmpty() && map.emeralds().isEmpty(), "no forge");
-        assertTrue(MapStore.ownModesOnly(RailRushMap.WORLD), "never a game of Bed Wars on it");
+        assertTrue(MapStore.ownModesOnly(world()), "never a game of Bed Wars on it");
         assertTrue(MapStore.ownModesOnly("ragorailway"), "whatever the case of its name");
         assertEquals(RailRushMap.BUILD_LIMIT, map.buildLimit());
         assertEquals(RailRushMap.VOID_Y, map.voidY());
-        BedwarsMap back = BedwarsMap.fromYaml(RailRushMap.WORLD, map.toYaml());
+        BedwarsMap back = BedwarsMap.fromYaml(world(), map.toYaml());
         assertEquals(2, back.completeTeams().size(), "kept in bedwars.yml");
     }
 
@@ -395,6 +404,9 @@ class RailRushMapTest {
         switch (piece.material) {
             case SMOOTH_BRICK:
                 return "SMOOTH_BRICK";
+            case SANDSTONE:
+            case RED_SANDSTONE:
+                return piece.material.name();
             case MOSSY_COBBLESTONE:
                 return "COBBLESTONE:0";
             case WOOL:
@@ -421,11 +433,11 @@ class RailRushMapTest {
     // --- Walking the map: the ways nobody breaks ------------------------------------------------
 
     /** Where a player stands: a block under the feet (a slab as a block), room for the body (a rail lets through). */
-    private static boolean standable(int x, int y, int z) {
+    private boolean standable(int x, int y, int z) {
         return PLAN.solid(x, y - 1, z) && !PLAN.solid(x, y, z) && !PLAN.solid(x, y + 1, z);
     }
 
-    private static boolean free(int x, int y, int z) {
+    private boolean free(int x, int y, int z) {
         return !PLAN.solid(x, y, z);
     }
 
@@ -438,7 +450,7 @@ class RailRushMapTest {
      * Every place a player reaches on foot from there on the map's own blocks alone: a step up of a
      * block (a jump), down as far as they like, a jump over one or two blocks of void.
      */
-    private static Set<Long> walk(int x0, int y0, int z0, Way way) {
+    private Set<Long> walk(int x0, int y0, int z0, Way way) {
         Set<Long> seen = new HashSet<>();
         ArrayDeque<int[]> queue = new ArrayDeque<>();
         assertTrue(standable(x0, y0, z0), "a player stands at " + x0 + " " + y0 + " " + z0);
@@ -495,7 +507,7 @@ class RailRushMapTest {
         return seen;
     }
 
-    private static void visit(Set<Long> seen, ArrayDeque<int[]> queue, int x, int y, int z) {
+    private void visit(Set<Long> seen, ArrayDeque<int[]> queue, int x, int y, int z) {
         if (seen.add(Instance.key(x, y, z))) {
             queue.add(new int[] {x, y, z});
         }
