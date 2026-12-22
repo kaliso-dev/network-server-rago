@@ -1,7 +1,7 @@
 ---
 type: code
 tags: [code, outils]
-maj: 2026-11-25
+maj: 2026-12-22
 code: tools/
 ---
 # Code des outils
@@ -22,7 +22,7 @@ Le test de contrôle sur un vrai PandaSpigot : `run-control-test.sh` (lance tout
 
 ### Les bots (`tools/kb-control/bots/`, Node 22, mineflayer 4.39.0)
 Partagés par tous les tests sur vrai serveur (un `package.json` et un `package-lock.json` communs) :
-`control-bots.mjs` (knockback), `hit-delay-bots.mjs` (délai entre deux coups), `lobby-bots.mjs` (1 527 lignes : le test du lobby), `arena-bots.mjs`, `visibility-bots.mjs`, `blockin-bots.mjs`, `fast-bots.mjs` (2017 Bedwars, Fast Shop), `fun-bots.mjs` (Fun Practice), `parkour-runner.mjs`, `ctf-bots.mjs`, `rover-bots.mjs` (Red Rover), `private-bots.mjs` (parties privées), `party-duel-bots.mjs` (duels entre parties), `ragobot-bots.mjs` (RagoBot), `owner-bots.mjs` (outils Owner), `spectate-bots.mjs`, `recorder-attacker.mjs` (attaquant du test bout en bout de kb-recorder).
+`control-bots.mjs` (knockback), `hit-delay-bots.mjs` (délai entre deux coups), `lobby-bots.mjs` (1 528 lignes : le test du lobby ; depuis le 27/11 il lit la boussole de 5 lignes, la laine des Arenas, la laisse du sumo et le nouveau texte de la salle des remerciements), `arena-bots.mjs`, `visibility-bots.mjs`, `blockin-bots.mjs`, `fast-bots.mjs` (2017 Bedwars, caché des menus depuis le 27/11 mais gardé pour ce test ; Fast Shop), `fun-bots.mjs` (Fun Practice), `block-method-bots.mjs` (Block Method 1v1, 28/11 : pont de RagoBot, manche qui recommence, bâton de blaze, menu des maps), `pattern-bots.mjs` (Block Pattern Practice, 28/11, dans le test des arènes ; depuis le 22/12, il va aussi jusqu'au #34, puis au pont du #15), `parkour-runner.mjs`, `ctf-bots.mjs`, `rover-bots.mjs` (Red Rover), `private-bots.mjs` (parties privées), `party-duel-bots.mjs` (duels entre parties), `ragobot-bots.mjs` (RagoBot), `owner-bots.mjs` (outils Owner), `spectate-bots.mjs`, `recorder-attacker.mjs` (attaquant du test bout en bout de kb-recorder).
 
 ## kb-analyzer (`tools/kb-analyzer`, module `:kb-analyzer`, Java + Gson)
 | Classe | Lignes | Ce qu'elle fait (javadoc, en anglais) |
@@ -62,7 +62,7 @@ Partagés par tous les tests sur vrai serveur (un `package.json` et un `package-
 `run-lobby-test.sh` (263 lignes), `run-arena-test.sh` (381), `run-billboard-test.sh` (239), `minecraft-client.py` (un vrai client 1.8.9 lancé sous affichage virtuel), `billboard-shot.py` (capture et contrôle de l'image des panneaux). README détaillé de 325 lignes.
 
 ## local-server (`tools/local-server`)
-`lancer-windows.bat` + `lancer.ps1`, `lancer-mac-linux.sh` (téléchargements avec SHA-256 fixés, sauvegardes des mondes, variables `RAGO_*`), `server.properties`, `server-icon.png`. Voir [[Serveur de test]].
+`lancer-windows.bat` + `lancer.ps1`, `lancer-mac-linux.sh` (téléchargements avec SHA-256 fixés, sauvegardes des mondes (sans `arenes`, `rago_replays` ni les copies `bw_…` avec la PR #118), variables `RAGO_*`), `server.properties`, `server-icon.png`. Voir [[Serveur de test]].
 
 ## bedwars-maps (`tools/bedwars-maps`, Python : numpy, scipy, pillow)
 `bwsetup.py` (946 lignes : trouve équipes, couleurs, générateurs, spawns, shops, diamants, émeraudes d'une map d'Hypixel et écrit `bedwars.yml`), `runall.py` (plusieurs maps, 4 à la fois), `anvil.py` et `world.py` (lecture du format de monde 1.8), `render.py` (vue de dessus).

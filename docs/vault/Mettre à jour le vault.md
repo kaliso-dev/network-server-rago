@@ -1,7 +1,7 @@
 ---
 type: règle
 tags: [règle, vault]
-maj: 2026-11-25
+maj: 2026-12-22
 ---
 # Mettre à jour le vault
 
@@ -11,8 +11,9 @@ Ce vault est la **mémoire du projet** : la mémoire intégrée de Claude est d�
 
 ## 1. Avant de commencer
 1. Lire [[Projet]], [[État actuel]], [[Règles de travail]], puis les notes du sujet. Pour coder : [[Reprendre le développement]].
-2. **Comparer avec la réalité** : le code de la bonne branche (aujourd'hui la PR #47, voir [[Branches et PR]]), les PR ouvertes, `docs/suivi-sortie-publique.md`, ce que dit Sofiene. Toute différence est corrigée dans le vault **dans la même tâche**.
-3. Lire les réponses de Sofiene pas encore traitées sur la page « Questions du vault Rago » (mode d'emploi dans [[Questions ouvertes]]) et les appliquer.
+2. **Comparer avec la réalité** : le code de la bonne branche (aujourd'hui la branche de la PR #47, `claude/project-thread-wi9w0x`, qui contient toute la pile depuis le 22/12, voir [[Branches et PR]]), les PR ouvertes, `docs/suivi-sortie-publique.md`, ce que dit Sofiene. Toute différence est corrigée dans le vault **dans la même tâche**.
+3. **Lire le bon vault** : tant qu'une PR du vault est ouverte (aujourd'hui la #85, la #117 posée dessus, puis la #118 posée sur la #117), le vault à jour est sur sa branche, pas sur `main` (qui garde celui du 25/11) ; une mise à jour du vault part de la branche de la plus récente (au 10/12 : la #118, `claude/peaceful-lamport-o4d80r`) et la prend pour base ([[Branches et PR]]).
+4. Lire les réponses de Sofiene pas encore traitées sur la page « Questions du vault Rago » (mode d'emploi dans [[Questions ouvertes]]) et les appliquer.
 
 ## 2. Pendant le travail : détecter tout changement
 À chaque info nouvelle, se demander : **est-ce que ça change une note ?**
@@ -26,7 +27,7 @@ Ce vault est la **mémoire du projet** : la mémoire intégrée de Claude est d�
 ## 3. À la fin de chaque tâche (obligatoire, avant de dire « fini »)
 1. **Mettre à jour** la note de chaque sujet touché pour qu'elle décrive **l'état réel d'aujourd'hui** (pas l'historique).
 2. **Supprimer** ce qui n'est plus vrai : un mode ou une fonction abandonnés perdent leur description ; il reste **une ligne** dans [[Décisions]] > « Abandonné » (date, quoi, raison). Un mode seulement *retiré des menus* (code gardé) reste listé comme tel dans [[Catalogue des modes]].
-3. [[État actuel]] : branche, PR ouvertes, dernière installation sur le serveur de test, ce qui attend Sofiene.
+3. [[État actuel]] : branche, PR ouvertes, dernière installation sur le serveur de test, ce qui attend Abel (en jeu) et Sofiene (décisions et accords).
 4. [[Journal]] : une ligne datée par événement marquant.
 5. [[Décisions]] : chaque décision de Sofiene, datée, avec ses mots entre « ».
 6. [[Bugs et problèmes connus]] ; [[Questions ouvertes]] (retirer les questions répondues).
