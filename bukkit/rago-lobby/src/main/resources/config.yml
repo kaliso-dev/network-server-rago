@@ -17,8 +17,8 @@ slime:
   haut: 1.3
 
 # The lobby scoreboard: its title (32 characters at most) and its last line.
-titre: "&c&lRAGO PRACTICE"
-adresse: "&crago.gg"
+titre: "&c&lRAGO &e&lPRACTICE"
+adresse: "&erago.gg"
 
 # The queues. A ranked queue matches players by their ELO (see elo: below), from
 # elo-par-defaut before a player's first ranked game: the ELO gap accepted starts at
@@ -50,12 +50,35 @@ replays:
   taille-max-mo: 2000
   spectateurs-max: 6
 
-# The categories of the selector, one per zone of the lobby, in the order of the menu (7 at most):
-# left to right, as in the lobby. The compass first shows the categories, then the games of the
-# one picked (28 modes at most per category). Without a categories section, the compass shows
-# every mode at once (35 at most). slogan: what a player does there, in a few words (40 characters
-# at most, colours not counted): under its name in the compass, under its NPC, and in the welcome
-# of the lobby; its key words in the colour of the category, the rest in grey (&7).
+# The compass (the owner's asks of 22/11, 17h54 and 19h51): six rows; its top row holds these
+# categories or groups (groupes:), in this order, one slot apart and centred (Abel, 29/11: as
+# before); the other categories (those of the lobby NPCs) go in the middle, side by side in the
+# centre (Abel, 29/11), and "Popular now" in the bottom row, side by side in the centre. A group (Red Rover) opens its modes,
+# whose back button comes back to the compass. Empty or missing: the compass as before, in three
+# rows, "Popular now" on top and every category in the middle row.
+# a-droite: categories of the middle row that stay apart at its right end, a free column between
+# (Fun Practice: Abel, 29/11); the first chest of the kit editor too.
+boussole:
+  haut: [classe, double, red-rover, trois-joueurs, un-contre-trois]
+  a-droite: [fun]
+  # en-bas-a-droite: modes apart, their own item at the end of the bottom row (the last in the
+  # corner), out of the menu of their category (Course Maker, Abel, 6/12: « c'est pas un mod
+  # practice mais un mod a par »); two at most.
+  en-bas-a-droite: [course-maker]
+
+# The categories of the selector, one per zone of the lobby, in the order of the menu (9 at most,
+# side by side in the top row of the compass): left to right, as in the lobby. The compass first
+# shows the categories, then the games of the one picked (28 modes at most per category). Without
+# a categories section, the compass shows every mode at once (35 at most). slogan: what a player
+# does there, in a few words (40 characters at most, colours not counted): under its name in the
+# compass, under its NPC, and in the welcome of the lobby; its key words in the colour of the
+# category, the rest in grey (&7). party: true makes it the category of the parties (one at
+# most): no modes of its own, the games each viewer's party plays against itself at its size.
+# stats: false takes a category out of the stats: no button in the stats menu, and its modes count
+# in no total (the leaderboards, the head of the stats); their games stay recorded. ordre: the
+# items of the menu shown first, in this order (modes, or groups as one item); the others after
+# them, in the order of the modes. Abel, 4/12: « en premier tu mes les plus populaire les plus
+# joueur et les mods type top bridhe top bedfght etc », and the modes of 27/11 and after last.
 categories:
   entrainement:
     nom: "&b&lPractice"
@@ -63,43 +86,148 @@ categories:
     slogan: "&bTrain alone&7, at your &bown pace"
     description:
       - "Clutch, block in, fast defense,"
-      - "bridging, extend, pearls, bow,"
-      - "fireballs, aim, bots: one skill"
-      - "at a time."
+      - "bridging, extend, bow, aim: one"
+      - "skill at a time."
+    # the modes with RagoBot last (Abel, 6/12: « Tout les mods avec Rago Bot met les a la fin car
+    # c'est les moins bien car rago bot est pas encore assez intéliggent »); Course Maker in the
+    # corner of the compass (boussole: above); RBW Scenarios out of the menus (Abel, 8/12); Ascent
+    # (the advanced list of modes, item 9) last, as each new mode
+    ordre: [clutch, timed-bridge, block-in, fast-defense, extend-practice, block-edit, ladder-practice, shop-practice,
+      aim-trainer, bow-practice, block-extend, block-method-1v1, block-pattern-practice, ascent]
+  # Bedwars Modes, RBW Modes before (renamed by the owner, 23/11)
   ranked:
-    nom: "&6&lRBW Modes"
+    nom: "&6&lBedwars Modes"
     icone: BED
-    slogan: "&6Ranked &7and &6RBW situations"
+    slogan: "&6RBW situations &7to practice"
     description:
-      - "Ranked 1v1 to 4v4, and modes"
-      - "close to Ranked Bedwars: Sky"
-      - "Rise, first rush, invis, clutch"
-      - "scenarios, attack and defense,"
-      - "Bed Break Simulator, private"
-      - "games. With the server or your"
-      - "friends."
+      - "Modes close to Ranked Bedwars:"
+      - "Sky Rise, first rush, invis,"
+      - "clutch scenarios, attack and"
+      - "defense, Bed Break Simulator,"
+      - "private games. With the server"
+      - "or your friends. Ranked Bedwars"
+      - "is in Ranked."
   duels:
     nom: "&a&lDuels"
     icone: IRON_SWORD
     slogan: "&aDuel your friends &7or &aanyone"
     description:
       - "Bed fight, Top BedFight, top"
-      - "bridge, bridge fight, block"
-      - "placement in 1v1 or 2v2; Lobby"
-      - "Fight, sumo, boxing, KB displace,"
-      - "fireball fight, bow."
-      - "/duel a player to challenge them."
+      - "bridge, block placement, Rising"
+      - "Void, Emerald Rush+ in 1v1 or"
+      - "2v2; Lobby Fight, sumo, boxing,"
+      - "fireball fight, bow. /duel a"
+      - "player to challenge them."
+    # Abel, 8/12: Swap Bed fight 1v3 in the category 1v3, and out of the menus Bed fight Handicap, Eco Rounds,
+    # Battle Rush+, MLG Rush+ and Pillar Race (their code, records and stats stay)
+    ordre: [top-bridge, top-bed-fight, bed-fight, block-placement, sumo, boxing, red-rover, lobby-fight-1v1, block-edit-duel,
+      fireball, bow-duel, rising-void, emerald-rush, rbw-roles, rush-to-mid, tower-fast, fireball-royale, battle-royale,
+      bed-hunt, bridge-race, rail-rush, breach, pick-ban, sky-claim, living-bed, chained, sky-heist, bot-lanes]
   # the modes without a queue: in at once, with whoever is there
   arenes:
     nom: "&c&lArenas"
-    icone: DIAMOND_SWORD
+    icone: "WOOL:14"
     slogan: "&cJump in &7and &cfight now"
     description:
-      - "No queue, come and go when you"
-      - "like: the FFA, Top Bridge FFA,"
-      - "Lobby Fight FFA, bridge fight,"
-      - "block placement arena and Arena"
-      - "Free. Someone to fight at once."
+      - "No queue: jump in, fight, leave"
+      - "when you like. Top Bridge FFA,"
+      - "Bedwars FFA on Archway or"
+      - "Artemis, Lobby Fight FFA, and"
+      - "the Warm-up Arena, classic or"
+      - "with blocks."
+    # Abel, 8/12 (« arrange toi pour que le PNK Arena soit plus clair, de meilleur nom qui attire les joueur et plus
+    # clair, de meilleur couleur des mod »): a colour for each mode, the two maps of the Bedwars FFA side by side, then
+    # the Warm-up Arena classic and with blocks side by side (« Arena Free et Arena Blockplacement c'est la meme arena
+    # mais classique sans block et avec block »): names, colours and order are choices of Claude, to confirm
+    ordre: [top-bridge-ffa, ffa, ffa-low-mid-artemis, lobby-fight-ffa, free-ffa, block-fight-arena]
+  # FUN PRACTICE (plan 6.1): the fun modes, one after the other
+  fun:
+    nom: "&d&lFun Practice"
+    icone: SNOW_BALL
+    slogan: "&dFun modes &7to play with &danyone"
+    # Out of the stats and the leaderboards (Abel, 29/11).
+    stats: false
+    description:
+      - "Fireball Fight: knock them off"
+      - "with fireballs, 1v1 to 3v3;"
+      - "Snowball Spleef: break the snow"
+      - "under their feet; Capture the"
+      - "Flag on The Bridge or castle"
+      - "against castle; 2012 Bedwars;"
+      - "Parkour Duel: race them to the"
+      - "finish."
+  # The games for three players (plan 6.6), in the compass only (the owner's choice, 21/11): no NPC.
+  # aussi: the modes (or groups) of other categories it shows too, with the same queues: Red Rover
+  # of the Duels, the 1v2 of the RBW modes and of the Duels (Abel, 29/11: « des mods 2v2 a 3 »:
+  # Bed Fight 1v2 and Top BedFight 1v2, each player alone in turn; Chase, Abel's own; Juggernaut). Its name,
+  # slogan and description are to confirm.
+  trois-joueurs:
+    nom: "&e&l3 Players"
+    icone: SKULL_ITEM
+    slogan: "&eThree friends&7? Play &etogether"
+    description:
+      - "Red Rover: 1v1 in turn, who"
+      - "waits watches. Bed Fight, Top"
+      - "BedFight, Block Placement 1v2,"
+      - "Chase: each plays alone in"
+      - "turn. Juggernaut: knock him"
+      - "off to take his place. Bed"
+      - "Break Simulator, Invis"
+      - "Practice, Clutch Scenario: one"
+      - "against two. Rotation 2v2"
+      - "with RagoBot: each plays with"
+      - "each."
+    # the Rotation 2v2 with RagoBot last (Abel, 6/12: the modes with RagoBot at the end)
+    aussi: [red-rover, bed-fight-1v2, clutch-scenario-1v2, invis-practice-1v2, bed-break-simulator-1v2,
+      top-bed-fight-1v2, block-fight-1v2, chase-1v2, juggernaut, top-bridge-rotation-2v2, block-fight-rotation-2v2]
+  # 1v3 (Abel, 8/12: « Swap Bedfight 1v3 : Décaler dans la catégorie 1v3 »): the games of four, one
+  # against three, in the compass only (no NPC), next to 3 Players: Swap Bed fight 1v3, its own (out of
+  # the Duels), and the 1v3 of the RBW modes (aussi:, the same queues, they stay in their category).
+  # Its name, icon, slogan and the 1v3 of the RBW modes: choices of Claude, to confirm.
+  un-contre-trois:
+    nom: "&3&l1v3"
+    icone: "SKULL_ITEM:2"
+    slogan: "&3Four friends&7? &3One &7against &3three"
+    description:
+      - "Swap Bed fight 1v3: one alone"
+      - "against the three others in"
+      - "turn. Clutch Scenario, Invis"
+      - "Practice, Bed Break Simulator:"
+      - "one against three."
+    aussi: [clutch-scenario-1v3, invis-practice-1v3, bed-break-simulator-1v3]
+  # DOUBLE (Abel, 29/11: in place of the category of the parties): every game in 2v2 but those of
+  # FUN PRACTICE (a category apart: Abel, 29/11), in the compass only (no NPC). A party queues from any menu: the queue sees how many it is (two
+  # players in a 2v2 play as one team against another; a party that fills a game plays it
+  # against itself, privately). The Rotation 2v2 are in 3 Players (three players and RagoBot).
+  double:
+    nom: "&9&lDouble"
+    icone: LEASH
+    slogan: "&9Every game &7in &92v2"
+    description:
+      - "Every game two against two:"
+      - "Ranked Bedwars, RBW modes,"
+      - "Bed fight, Top Bridge, Block"
+      - "placement..."
+    # the 2v2 of the modes out of the menus (Abel, 8/12) left
+    aussi: [ranked-2v2, top-bridge-2v2, bed-fight-2v2, block-fight-2v2, skyrise-2v2, skyrise-resources-2v2, first-rush-duo,
+      first-rush-full-duo, attack-defense-2v2, rising-void-2v2, emerald-rush-2v2, rbw-roles-2v2, rush-to-mid-2v2,
+      tower-fast-2v2, fireball-royale-2v2, battle-royale-duo, bed-hunt-2v2, rail-rush-2v2, breach-2v2,
+      pick-ban-bed-fight-2v2, sky-claim-2v2, chained-2v2, sky-heist-duo, protect-our-base-2v2, bot-lanes-2v2]
+  # RANKED (plan 3.7, the owner's choice of 22/11): every ranked mode (classe: true), each with its
+  # own ELO, division, queue by ELO and leaderboard: Ranked Bedwars 1v1 to 4v4, and five great
+  # duels in 1v1 (the Ranked Bridge Fight left: the owner, 29/11), the same games as their unranked
+  # modes (same maps, same kit, arranged once in the kit editor), with their own queue. /duel and
+  # the private games of a party are never ranked.
+  classe:
+    nom: "&6&lRanked"
+    icone: DIAMOND_SWORD
+    slogan: "&6Your ELO &7in every game"
+    description:
+      - "Ranked Bedwars 1v1 to 4v4 (one"
+      - "ELO for the four, RBW), and"
+      - "Bed Fight, Top Bridge, Block"
+      - "Placement, Sumo and Boxing"
+      - "in 1v1, by divisions."
 
 # At each arrival in the lobby, the ways to play in the chat: a line per category (its name and
 # slogan), a click opens its modes (/play category); at the first arrival, a title too. false: none.
@@ -112,7 +240,7 @@ accueil: true
 premiere-venue:
   entrainer:
     nom: "&bTrain a skill"
-    icone: LADDER
+    icone: SANDSTONE
     mode: clutch
     description:
       - "Start with the block clutch:"
@@ -175,6 +303,223 @@ groupes:
       - "Two islands, a bed each: break"
       - "theirs and kill them. You come"
       - "back while your bed stands."
+  top-bed-fight:
+    nom: "&aTop BedFight"
+    icone: IRON_BLOCK
+    description:
+      - "On the bridge at the top of"
+      - "Bed fight: rounds of one life,"
+      - "in 1v1, or one against two."
+  # Bed Fight Handicap (Abel, 2/12): obsidian, the weight of the handicaps (the site has no texture of the anvil)
+  handicap-bed-fight:
+    nom: "&aBed fight Handicap"
+    icone: OBSIDIAN
+    description:
+      - "Bed fight in rounds: each round"
+      - "won costs you a handicap. Win"
+      - "one with 3 handicaps to win."
+  # Eco Rounds (Abel, 2/12): a gold ingot, the bank
+  eco-rounds:
+    nom: "&aEco Rounds"
+    icone: GOLD_INGOT
+    description:
+      - "Bed fight in rounds: buy before"
+      - "each one with your bank, keep"
+      - "what you did not use."
+  # Rising Void (Abel, 2/12): an eye of ender, the void
+  rising-void:
+    nom: "&aRising Void"
+    icone: EYE_OF_ENDER
+    description:
+      - "No damage, endless wool: knock"
+      - "them into the rising void."
+      - "A pearl and Wind Boosts to"
+      - "come back. Last one wins."
+  # Emerald Rush+ (Abel, 2/12): an emerald
+  emerald-rush:
+    nom: "&aEmerald Rush+"
+    icone: EMERALD
+    description:
+      - "Bring emeralds back for lives;"
+      - "lives pay the shop. Defend"
+      - "your emerald block."
+  # Battle Rush+ (the analysis of 5/12): a block of quartz, as its islands
+  battle-rush:
+    nom: "&aBattle Rush+"
+    icone: QUARTZ_BLOCK
+    description:
+      - "Bridge across the void and"
+      - "step on their goal. Hits only"
+      - "push; the goal moves and your"
+      - "blocks go sooner each point."
+  # MLG Rush+ (the analysis of 5/12): a block of sandstone, as its bridge
+  mlg-rush:
+    nom: "&aMLG Rush+"
+    icone: SANDSTONE
+    description:
+      - "One narrow bridge, two beds:"
+      - "break theirs to score. Each"
+      - "point lowers the height limit"
+      - "and adds a layer to the bed"
+      - "of the side that scored."
+  # RBW Roles (the analysis of 5/12): a name tag, the role of each player
+  rbw-roles:
+    nom: "&aRBW Roles"
+    icone: NAME_TAG
+    description:
+      - "Bed fight in 2v2 or 4v4, each"
+      - "player in a role of Ranked"
+      - "Bedwars: bridger, rusher,"
+      - "defender or support."
+  # Bed Wars Challenges (the analysis of 5/12): a firework, for the title of a challenge kept
+  bedwars-challenges:
+    nom: "&6Bed Wars Challenges"
+    icone: FIREWORK
+    description:
+      - "Ranked Bedwars with a challenge"
+      - "you choose: no armour, wool"
+      - "only, one life... Win with it"
+      - "kept for its title."
+  # Rush to Mid (the analysis of 5/12; Abel, 13/12: every round at the mid): a block of diamond, its icon kept
+  rush-to-mid:
+    nom: "&aRush to Mid"
+    icone: DIAMOND_BLOCK
+    description:
+      - "Every round at the mid of"
+      - "Aquarium: hold it 5 seconds,"
+      - "then 10, then 15. Buy items"
+      - "before each round."
+  # Tower Fast (Abel, 12/12): a block of bricks, the blocks of the kit
+  tower-fast:
+    nom: "&aTower Fast"
+    icone: BRICK
+    description:
+      - "The TowerFast of Seaven in 1v1"
+      - "and 2v2: drop into the other"
+      - "pool to score, bricks to tower"
+      - "and block, no bed."
+  # Fireball Royale (Abel, 12/12): blaze powder, fire without the fireball of the Fireball fight
+  fireball-royale:
+    nom: "&aFireball Royale"
+    icone: BLAZE_POWDER
+    description:
+      - "Bed Wars with fireballs and the"
+      - "kit of Bed Fight on Rago Blaze:"
+      - "loot chests, then the zone"
+      - "closes. 1v1, 2v2, four or eight"
+      - "players."
+  # Battle Royale (Abel, 12/12): a feather, for the glide down from the sky
+  battle-royale:
+    nom: "&aBattle Royale"
+    icone: FEATHER
+    description:
+      - "4 to 16 players glide down"
+      - "on the Rago Atlas, 9 regions:"
+      - "loot, pearls, Wind Boosts,"
+      - "break the map; the zone moves."
+      - "Solo or duo."
+  # Bed Hunt (Abel, 12/12; survival, 13/12): a sapling, for the wild valley the beds hide in
+  bed-hunt:
+    nom: "&aBed Hunt"
+    icone: SAPLING
+    description:
+      - "Hide your bed anywhere in a"
+      - "wild valley, then hunt the"
+      - "enemy bed. Mine, craft and"
+      - "loot: no blocks to place."
+  # Rail Rush (Abel, 12/12): rails, for the track each team lays for its cart
+  rail-rush:
+    nom: "&aRail Rush"
+    icone: RAILS
+    description:
+      - "Lay rails over the void: your"
+      - "cart of TNT rolls to the enemy"
+      - "depot. Each halt it reaches"
+      - "locks your track. 2v2 or 4v4."
+  # Breach (Abel, 16/12: « Pousse les mods loins »): a Nether Star, the charge the attackers carry
+  breach:
+    nom: "&aBreach"
+    icone: NETHER_STAR
+    description:
+      - "Rounds of one life: attackers"
+      - "plant a charge on Site A or B,"
+      - "defenders defuse it. Buy each"
+      - "round, swap at half time."
+      - "First to 5. 2v2, 3v3 or 4v4."
+  # Pick & Ban Bed Fight (the vault's list of modes, item 7): a book and quill, for the draft before the fight
+  pick-ban:
+    nom: "&aPick & Ban Bed Fight"
+    icone: BOOK_AND_QUILL
+    description:
+      - "Ban, then pick your items in"
+      - "turn: pearl, fireball, TNT and"
+      - "the new ones. Each item is one"
+      - "side's: counter theirs. Then"
+      - "Bed Fight. 1v1 or 2v2."
+  # Sky Claim (Abel's list of new modes, item 2): light blue wool, for the sky the teams cover with theirs
+  sky-claim:
+    nom: "&aSky Claim"
+    icone: "WOOL:3"
+    description:
+      - "Cover the void with your wool:"
+      - "every square scores, the middle"
+      - "most. Blow up their bridges"
+      - "with fireballs. 2v2 or 4v4."
+  # Living Bed (the third of Abel's list of new modes): a gold helmet, for the Captain's crown
+  living-bed:
+    nom: "&aLiving Bed"
+    icone: GOLD_HELMET
+    description:
+      - "Bed Wars with no bed: your"
+      - "team respawns next to its"
+      - "Captain. Slay theirs, protect"
+      - "yours. 3v3 or 4v4."
+  # Chained (Abel's list of modes, 10): a lead, the chain that ties each team together
+  chained:
+    nom: "&aChained"
+    icone: LEASH
+    description:
+      - "Bed fight tied in a chain: fall"
+      - "and you drag your team down,"
+      - "sneak on a block to anchor them."
+      - "2v2 or 3v3."
+  # Sky Heist (the fourth of Abel's advanced list of modes): a beacon, for the extraction beacons
+  sky-heist:
+    nom: "&aSky Heist"
+    icone: BEACON
+    description:
+      - "8 to 16 raiders loot a city"
+      - "in the sky, then get out at a"
+      - "beacon: only the loot you"
+      - "extract counts. Solo or duo."
+  # Protect Our Base (Abel, 21/12): a block of iron, for the fortifications of the Bastion
+  protect-our-base:
+    nom: "&aProtect Our Base"
+    icone: IRON_BLOCK
+    description:
+      - "Bed Wars with a Core instead"
+      - "of a bed: fortify your Bastion,"
+      - "then break their Core point by"
+      - "point. 1v1 to 4v4."
+  # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA): a player head, for the RagoBots of each
+  # team that push the lanes; a RagoBot mode, so last
+  bot-lanes:
+    nom: "&aBot Lanes"
+    icone: "SKULL_ITEM:3"
+    description:
+      - "Bed Wars on three lanes: your"
+      - "RagoBots bridge to their bed"
+      - "every 30 s. Escort them, take"
+      - "the towers. 2v2 or 3v3."
+  red-rover:
+    nom: "&aRed Rover"
+    icone: REDSTONE
+    description:
+      - "Three players, 1v1 in turn,"
+      - "who waits watches: the sumo,"
+      - "the block edit, the block"
+      - "placement, the top bridge,"
+      - "Top BedFight."
   top-bridge:
     nom: "&aTop Bridge"
     icone: LADDER
@@ -182,7 +527,7 @@ groupes:
       - "The fight on the top bridge of"
       - "Antenna, on the 20 RBW maps:"
       - "rounds to 5 points in 1v1 or"
-      - "2v2."
+      - "2v2, the Rotation 2v2."
   clutch-scenario:
     nom: "&6Clutch scenario"
     icone: IRON_CHESTPLATE
@@ -200,18 +545,19 @@ groupes:
       - "a 1v1 or a 2v2, first to 5."
   block-placement:
     nom: "&aBlock placement"
-    icone: SANDSTONE
+    icone: "WOOL:4"
     description:
       - "Build, clutch and fight on the"
-      - "block placement maps: 1v1"
-      - "or 2v2."
+      - "block placement maps: 1v1,"
+      - "2v2, 1v2, the Rotation 2v2,"
+      - "Juggernaut."
   prive:
     nom: "&6Private games"
     icone: NAME_TAG
     description:
-      - "With your party: a real RBW"
-      - "game or a top bridge, the size"
-      - "follows the party."
+      - "With your party: Bedwars"
+      - "Normal on a map of 4s or 2s,"
+      - "2 to 16 players."
   attack-defense:
     nom: "&6Attack and defense"
     icone: IRON_SWORD
@@ -235,53 +581,133 @@ groupes:
     icone: DIAMOND_PICKAXE
     description:
       - "Archway or Invasion: attack"
-      - "from the top bridge with one of"
+      - "from the top with one of"
       - "3 kits and break the bed; the"
       - "defenders have their forge full."
       - "Each in turn, 1v1 to 1v4."
+  # the Fireball Fight of FUN PRACTICE in every size (the owner, 28/11)
+  fireball-knockback:
+    nom: "&dFireball Fight"
+    icone: FIREBALL
+    description:
+      - "Knock them off a big platform"
+      - "over the void with fireballs:"
+      - "1v1, 1v1v1, 1v1v1v1, or in"
+      - "teams, 2v2 and 3v3."
+  # Capture the Flag (category fun)
+  ctf-bridge:
+    nom: "&dCTF The Bridge"
+    icone: BOW
+    description:
+      - "The Bridge with a flag in each"
+      - "base: take theirs, bring it"
+      - "home. 1v1 or 2v2."
+  ctf-castle:
+    nom: "&dCTF Castle"
+    icone: IRON_SWORD
+    description:
+      - "A big map, castle against"
+      - "castle and a mid: Bed Wars with"
+      - "a flag in each keep. 2v2, 4v4."
+  # 2012 Bedwars (category fun), in the place of 2017 Bedwars (the owner, 27/11)
+  bedwars-2012:
+    nom: "&d2012 Bedwars"
+    icone: BED
+    description:
+      - "A rush of 2012: hide your bed,"
+      - "clay, no upgrades. 1v1, 2v2,"
+      - "4v4, and the Classic 4v4"
+      - "without diamonds nor emeralds."
   clutch:
     nom: "&bBlock clutch"
-    icone: LADDER
+    icone: SANDSTONE
     description:
       - "A hit throws you off: place"
       - "your wool to save yourself."
       - "On an island, or a top fight."
+  # the timed bridge: its courses, and on a real map (Abel, 4/12)
+  timed-bridge:
+    nom: "&bTimed bridge"
+    icone: WATCH
+    description:
+      - "Bridge against the clock: the"
+      - "courses, to the top of the"
+      - "middle of Bed Fight or Archway,"
+      - "or to the bed across the middle"
+      - "on a Bed Wars map."
+  # Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo »): a beacon, as the one on
+  # the crown of the RagoSpire
+  ascent:
+    nom: "&bAscent"
+    icone: BEACON
+    description:
+      - "Climb the RagoSpire: ten"
+      - "floors of Practice, three"
+      - "lives, a blessing or a curse"
+      - "between two floors. Today's"
+      - "tower is the same for all."
+      - "Solo or duo."
 
 # The NPCs of the lobby. Each one stands on a point placed with /lobby point <name> (the key) and
 # opens its modes: a click joins the queue if it has only one, else opens a menu of its modes.
 # An NPC whose point is not placed yet does not show.
 #   skin   the skin it wears: skins/<skin>.png in the folder of the plugin (64x64, yours), else
 #          the one of that name in the jar (attaque, clutch, ranked, prive, ffa, skyrise, rush,
-#          invis, bridge, arena, blocs, duels, practice, shop, stats, quetes). Without it: Steve.
+#          invis, bridge, arena, blocs, duels, practice, fun, shop, stats, quetes). Without it:
+#          Steve. The NPCs wear no item in their hands (the owner's ask of 22/11).
 #          A 1.8 client shows a skin on an NPC only once Mojang signed it: at the start the server
 #          sends each new PNG once to MineSkin (api.mineskin.org) and keeps the answer in skins.yml.
+#   skin-joueur  in place of skin: the skin of this Minecraft account (its name), read from Mojang
+#          at each start and kept in skins-joueurs.yml (worn at once on the next start).
+#   bloc   the block it stands on, put where the feet were on its point (the NPC one block
+#          higher): a name or an id, with its data after a colon (QUARTZ_BLOCK, "STONE:6",
+#          "159:14"). If that block is already under the point, on its own (you put it there; not
+#          a floor of it), the NPC stands on it and nothing is put. Without it: polished andesite,
+#          as on Hypixel.
+#   regard  point: it looks the way its point was placed (the way you looked when you placed it);
+#          without it (or spawn): at the spawn, where players come from.
 pnj:
   # The ways to play: each NPC opens its whole category (the menu of the compass), with the slogan
-  # of the category under its name (sous-titre: another line). Their points: /lobby point
-  # practice, rbw, duels, arenas.
+  # of the category under its name (sous-titre: another line), on a block of quartz. Their
+  # points: /lobby point practice, rbw, duels, arenas.
   practice:
     nom: "&b&lPractice"
     categorie: entrainement
     skin: practice
+    bloc: QUARTZ_BLOCK
   rbw:
-    nom: "&6&lRBW Modes"
+    nom: "&6&lBedwars Modes"
     categorie: ranked
     skin: ranked
+    bloc: QUARTZ_BLOCK
   duels:
     nom: "&a&lDuels"
     categorie: duels
     skin: duels
+    bloc: QUARTZ_BLOCK
   arenas:
     nom: "&c&lArenas"
     categorie: arenes
     skin: arena
-  # The private games (a Ranked Bedwars or a Top Bridge with friends, the host's settings): /lobby
-  # point prive. They stay in the RBW Modes too.
+    bloc: QUARTZ_BLOCK
+  # RANKED (the owner's ask of 23/11): on the point prive, in the place of the Fun Practice NPC,
+  # it opens the Ranked menu of the compass (as /ranked), on a block of quartz; its name tag in the
+  # colours and the layout of the Arenas NPC: its name in red and bold, the slogan of Ranked under
+  # it in red and grey. Its skin, the one of the old Ranked Bedwars NPC, is to confirm.
   prive:
-    nom: "&6&lPrivate game"
-    sous-titre: "&7Your game, your friends, your rules"
-    skin: prive
-    modes: [partie-privee, top-bridge-prive]
+    nom: "&c&lRanked"
+    categorie: classe
+    sous-titre: "&cYour ELO &7in every game"
+    skin: ranked
+    bloc: QUARTZ_BLOCK
+  # FUN PRACTICE (plan 6.1): its NPC left the point prive for the Ranked NPC (the owner, 23/11); it
+  # shows once its own point is placed: /lobby point funpractice where it goes. The private games
+  # are in the Bedwars Modes (the item Private games).
+  funpractice:
+    nom: "&d&lFun Practice"
+    categorie: fun
+    skin: fun
+    bloc: QUARTZ_BLOCK
   # Only the NPCs of the ways to play, so that a new player is not lost: every mode stays in its
   # category, in the compass and in the menus of the four. Remove the # before the lines of one to
   # show it again, on its point (/lobby point <name>; for the ones without a point now, place a
@@ -297,7 +723,7 @@ pnj:
   # clutchscenario:
   #   nom: "&6Clutch Scenario"
   #   skin: clutch
-  #   modes: [clutch-scenario-1v1, clutch-scenario-2v2, clutch-scenario-3v3, clutch-scenario-4v4]
+  #   modes: [clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3, clutch-scenario-1v4]
   # attackanddefense:
   #   nom: "&6Attack and Defense"
   #   skin: attaque
@@ -322,6 +748,14 @@ pnj:
   #   nom: "&aBlock placement"
   #   skin: blocs
   #   modes: [block-fight-1v1, block-fight-2v2, block-fight-arena]
+  # The Private game NPC (Bedwars Normal with friends since 22/11), on a point of its own (/lobby
+  # point partieprivee): the private games stay in the Bedwars Modes too.
+  # partieprivee:
+  #   nom: "&6&lPrivate game"
+  #   sous-titre: "&7Your game, your friends, your rules"
+  #   skin: prive
+  #   modes: [bedwars-normal]
+  #   bloc: QUARTZ_BLOCK
   # The NPCs of the side zones, on their front sign, if you want them there too:
   # attackdefenseversionrbw:
   #   nom: "&a&lDuels"
@@ -331,25 +765,205 @@ pnj:
   #   nom: "&b&lPractice"
   #   categorie: entrainement
   #   skin: practice
-  # The Shop NPC (type: shop), at the centre: a click opens the store, the starter pack
-  # (pack-depart) and VIP, then what Rago Points buy. sous-titre: the line under its name.
-  # Its point: /lobby point shop.
+  # The Shop NPC (type: shop), at the centre: a click opens the Rago Shop, as the emerald of the
+  # hotbar (Abel, 29/11); the starter pack (pack-depart) is its chest, and /pack. sous-titre: the
+  # line under its name. On a block of emerald. Its point: /lobby point shop.
   shop:
     nom: "&a&lSHOP"
-    sous-titre: "&cStarter Pack &7· &bVIP"
+    sous-titre: "&6Starter Pack &7· &bVIP"
     type: shop
+    # it looks the way its point was placed: at the centre of the lobby (the owner, 27/11)
+    regard: point
     skin: shop
+    bloc: EMERALD_BLOCK
   # The stats NPCs (type: stats): everyone sees their own profile above it, and a click opens
-  # their stats mode by mode. nom: the first line of the profile. Their points: /lobby point
-  # profil, profil2.
+  # their stats by category. nom: the first line of the profile. On a block of iron. Their
+  # points: /lobby point profil, profil2.
   profil:
     nom: "&6&lYour Rago profile"
     type: stats
     skin: stats
+    bloc: IRON_BLOCK
+  # The stats NPC of the podium, moved right of the mode NPCs where Abel stood, on the iron block
+  # he put there (Abel, 2/12): looking the way he looked (regard: point). Its point: /lobby point
+  # profil2.
   profil2:
     nom: "&6&lYour Rago profile"
     type: stats
     skin: stats
+    bloc: IRON_BLOCK
+    regard: point
+  # The stats NPC of the links wall (Abel, 2/12: "ajoute un PNJ STATS comme le PNJ à côté du
+  # podium", in its narrow bay, where he stood): looking the way he looked (regard: point), on the
+  # polished andesite he put there. Its point: /lobby point profil3.
+  profil3:
+    nom: "&6&lYour Rago profile"
+    type: stats
+    skin: stats
+    regard: point
+  # The leaderboard selector (type: selecteur): a click opens the menu of its stats, and the one
+  # chosen shows at once on the three walls that follow it (selecteur: in classements:), Daily,
+  # Weekly and Lifetime, for the one who chose. Its point: /lobby point newleaderboardselector.
+  #   stats            its stats, in the order of the menu (victoires, parties, series, kills,
+  #                    fkdr, niveau, wlr, elo: one item for each ranked mode); left out: series,
+  #                    niveau, elo, victoires, kills, fkdr, wlr, parties
+  #   minimum-parties  the games a ratio (FKDR, WLR) of a day and of a week needs, so that one game
+  #                    is not the first: jour 5 and semaine 15 when left out; for the FKDR, the games
+  #                    of the Bed Wars modes. A month needs those of a week; Lifetime has none.
+  # Over a day, a week or a month, the Network level ranks the XP earned, the ELO the ELO won (or lost).
+  newleaderboardselector:
+    nom: "&b&lLEADERBOARDS"
+    sous-titre: "&7Click to choose the stat"
+    type: selecteur
+    # it looks the way its point was placed: at the centre of the lobby (the owner, 27/11)
+    regard: point
+    skin: stats
+    minimum-parties: {jour: 5, semaine: 15}
+  # The people of the server in the thank-you room (type: personne): their name after the prefix
+  # of their rank (rang:, a rank of rangs:), as above a player's head, in the skin of their account;
+  # a click does nothing. One block higher than their point, on their block: obsidian for the Owner
+  # and the Dev; without bloc:, the block of every NPC. Their points: /lobby point qrago, kalisodev.
+  qrago:
+    nom: "qRago"
+    type: personne
+    rang: owner
+    skin-joueur: qRago
+    bloc: OBSIDIAN
+  kalisodev:
+    nom: "kaliso_dev"
+    type: personne
+    rang: dev
+    skin-joueur: kaliso_dev
+    bloc: OBSIDIAN
+  # The moderators directement (point jncl) and woryes (point nativ), out of the thank-you room at
+  # the owner's ask of 22/11 (17h56); their points stay in points.yml. To bring one back, take the
+  # # off its lines:
+  # jncl:
+  #   nom: "directement"
+  #   type: personne
+  #   rang: mod
+  #   skin-joueur: jncl
+  # nativ:
+  #   nom: "woryes"
+  #   type: personne
+  #   rang: mod
+  #   skin-joueur: Woryes
+  # OUR OTHER PRODUCTS (plan 5.6A), in the thank-you room (type: produit): its title (titre:) above
+  # its name, a line under it if sous-titre: is given; a click shows its links in the chat, line by
+  # line (liens:, from 1 to 8 lines). On a block of diamond. Their points: /lobby point ragoclient,
+  # ragooptimizer.
+  ragoclient:
+    nom: "&b&lRago Client"
+    type: produit
+    titre: "&6&lOUR OTHER PRODUCTS"
+    skin-joueur: qRago
+    bloc: DIAMOND_BLOCK
+    liens:
+      - "&c&lRAGO &8» &7Rago Client: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Join our Discord: &ediscord.gg/ragooptimizer"
+  ragooptimizer:
+    nom: "&b&lRago Optimizer"
+    type: produit
+    titre: "&6&lOUR OTHER PRODUCTS"
+    skin-joueur: qRago
+    bloc: DIAMOND_BLOCK
+    liens:
+      - "&c&lRAGO &8» &7Rago Optimizer: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Join our Discord: &ediscord.gg/ragooptimizer"
+  # THE LINKS WALL (Abel, 2/12: « un deuxième mur comme celui du leaderboard, pour les liens Rago
+  # Optimizer, Rago Client et le discord du serveur Rago Practice »), left of the spawn, the mirror
+  # image of the leaderboard build: in front of each of its three bays, an NPC of the product (type
+  # produit: a click writes its links in the chat), looking out of the wall (regard: point), on
+  # polished andesite as the leaderboard selector. Their points: /lobby point liens-optimizer,
+  # liens-client, liens-practice. The links: website and Discord as /site and /discord; the YouTube
+  # channels and a website of each product are to come from Abel.
+  liens-optimizer:
+    nom: "&b&lRago Optimizer"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &7Rago Optimizer: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Discord: &ediscord.gg/ragooptimizer"
+  liens-client:
+    nom: "&b&lRago Client"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &7Rago Client: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Discord: &ediscord.gg/ragooptimizer"
+  liens-practice:
+    nom: "&b&lRago Practice"
+    sous-titre: "&7Click for the links"
+    type: produit
+    regard: point
+    skin-joueur: qRago
+    liens:
+      - "&c&lRAGO &8» &7Rago Practice: &erago-optimizer.com"
+      - "&c&lRAGO &8» &7Discord: &ediscord.gg/ragooptimizer"
+
+# The texts of the lobby (textes:), each on its own point (/lobby point <name>), the same for
+# everyone; a click does nothing. Its lines (lignes:, from 1 to 30, top to bottom, colours with &)
+# float above the point: the last one half a block high, the others above it, 0.27 block apart
+# (20 lines rise 5.6 blocks). "" leaves a gap; a line is 64 characters at most, its colour codes
+# included (cut a longer one in two).
+textes:
+  # The texts on the two sides of the thank-you room (points textremerciement, on the left, and
+  # textremerciement2, on the right): INFORMATION : on both, in place of THANK YOU, and much
+  # shorter than the text of 22/11, a few words in yellow (the owner's ask of 23/11: people do not
+  # read long texts). The words are to confirm. /lobby point textremerciement, and
+  # textremerciement2.
+  textremerciement:
+    lignes:
+      - "&6&lINFORMATION :"
+      - "&7A server to &etrain &7and have &efun with friends&7."
+      - "&7Practice modes &efound nowhere else&7, made by us"
+      - "&7for &ereal game situations&7, to help you &eimprove&7."
+  textremerciement2:
+    lignes:
+      - "&6&lINFORMATION :"
+      - "&7Train Block Placement, Bedwars and RBW with"
+      - "&eHypixel KB &7and &elow ping&7, alone or with friends."
+      - "&7Join our Discord: &ediscord.gg/ragooptimizer"
+  # RagoBot, the feature of the server (the owner, 27/11), on its point ragobot (-3 65 10 on the
+  # test server)
+  ragobot:
+    lignes:
+      - "&b&l/p invite RagoBot"
+      - "&7No friends online? &eRagoBot &7plays with you, any time."
+      - "&7Every mode, like a real player, &e40 ms &7ping."
+      - "&eWarm up before Ranked&7, or learn with &eno pressure&7."
+  # The bays of the links wall (Abel, 2/12), above the NPC of each product (points liens-optimizer-texte,
+  # liens-client-texte, liens-practice-texte, in front of the andesite of the bay)
+  liens-optimizer-texte:
+    lignes:
+      - "&6&lRAGO OPTIMIZER"
+      - "&7Website: &erago-optimizer.com"
+      - "&7Discord: &ediscord.gg/ragooptimizer"
+  liens-client-texte:
+    lignes:
+      - "&6&lRAGO CLIENT"
+      - "&7Website: &erago-optimizer.com"
+      - "&7Discord: &ediscord.gg/ragooptimizer"
+  liens-practice-texte:
+    lignes:
+      - "&6&lRAGO PRACTICE"
+      - "&7Website: &erago-optimizer.com"
+      - "&7Discord: &ediscord.gg/ragooptimizer"
+
+# The points of the daily reward chest (DAILY REWARD above it, a click opens the Daily Chest)
+# and of the quests NPC (/lobby point <name>): daily and quests when left out. The chest stands on
+# its point (on the block under it); the quests NPC on its point, or beside the chest without one.
+point-coffre-du-jour: daily
+point-pnj-quetes: quests
+
+# The point where players come back to the lobby after a game (won or lost), /spawn and /l
+# (/lobby point <name>): retour when left out. Joining the server still brings them to the spawn
+# (/lobby setspawn). Without the point, the spawn for both.
+point-retour: retour
 
 # A MineSkin API key (free, https://account.mineskin.org/keys), only if MineSkin refuses to sign
 # the skins of the NPCs without one (the log says so). "" asks without a key.
@@ -521,8 +1135,8 @@ rangs:
     permissions: [rago.admin]
     herite: mod
   mod:
-    prefixe: "&2[MOD] "
-    couleur: "&2"
+    prefixe: "&e[MOD] "
+    couleur: "&e"
     staff: true
     permissions: [rago.mod]
     herite: helper
@@ -541,9 +1155,9 @@ rangs:
   media:
     prefixe: "&c[&fMEDIA&c] "
     couleur: "&c"
-    permissions: [rago.perk.spectate]
+    permissions: [rago.perk.spectate, rago.perk.cup]
     herite: premium
-    avantages: ["For content creators", "/spectate any game", "Everything of PREMIUM"]
+    avantages: ["For content creators", "/spectate any game", "Host the Rago Cup: /cup host", "Everything of PREMIUM"]
   premium:
     prefixe: "&d[PREMIUM{+}] "
     couleur: "&d"
@@ -652,6 +1266,21 @@ elo:
     Opal: {couleur: "&9", elo: 800, victoire: 15, defaite: 30}
     Amethyst: {couleur: "&5", elo: 900, victoire: 10, defaite: 30}
     Obsidian: {couleur: "&0", elo: 1000, victoire: 10, defaite: 35}
+  # Modes that share one ELO (Abel, 3/12): the Ranked Bedwars 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW,
+  # with its own ELO, left the same day: "Supprime le RBW 1v1"). A game of one moves it for all of
+  # them, and the menus, the profile and the boards show it once ("RBW Elo: Coal 0", its name
+  # below). An ELO from before they shared it: the highest of them.
+  partage:
+    - [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+  # Breach (16/12) is not ranked yet. To rank it: new modes breach-ranked-2v2, -3v3, -4v4 (classe: true, the
+  # same groupe), their kind breach in jeux: of rago-bedwars, a line here [breach-ranked-2v2,
+  # breach-ranked-3v3, breach-ranked-4v4] and a name below (breach-ranked-2v2: "Breach"): an ELO of its own,
+  # new keys, no other ELO changed.
+  # The name of a shared ELO, by one of its modes (Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en
+  # just RBW ELO"): "RBW Elo: Coal 0" in the menus and the profile, "RBW" on the boards. Without
+  # one, the sizes of its modes ("1v1/2v2/3v3/4v4 Elo").
+  noms-partage:
+    ranked-1v1: "RBW"
 
 # The ranked season (/season), as on the Ranked Bedwars servers: a new numero starts every ranked
 # ELO again from 0 (change it, then restart the server). The best ELO each player reached in the
@@ -666,18 +1295,36 @@ saison:
     Opal: 5000, Amethyst: 7500, Obsidian: 10000}
 
 # The Rago Points, spent in the shop: for a win, a game played (lost), a kill, each new level
-# (the level times par-niveau: 100 for level 10), and the daily reward (/daily): quotidien, plus
-# quotidien-serie for each day in a row, up to 7 days. The trainings, the practice, the aim
-# trainer and the events give one point for each xp-par-point Network XP they give (at least one;
-# 0: none). A points booster (x3) multiplies the points of the games, kills and trainings.
+# (the level times par-niveau: 100 for level 10), and the streak of the Daily Chest (/daily):
+# quotidien-serie for each day in a row after the first, up to 7 days, on top of what the chest
+# gives (coffre-du-jour: below). The trainings, the practice, the aim trainer and the events give
+# one point for each xp-par-point Network XP they give (at least one; 0: none). A points booster
+# (x3) multiplies the points of the games, kills and trainings.
 rago-points:
   victoire: 20
   defaite: 5
   kill: 2
   par-niveau: 10
-  quotidien: 100
   quotidien-serie: 25
   xp-par-point: 3
+
+# The Daily Chest (its chest at the spawn, /daily, the profile, the shop): once a day, a reel of
+# rewards spins, slows down and stops on the player's reward, which lights up in the colour of its
+# rarity. Each reward of recompenses, by name: rarete (commun white, rare blue, epique purple,
+# legendaire gold: the bigger the rarity, the bigger its show; a legendary is told to the lobby),
+# what it gives (rago-points or xp, Network XP without the boosters: an amount, or "min-max" for a
+# draw between both; or cosmetique: true, a cosmetic of the shop the player does not own yet,
+# never one of PREMIUM: with none left, the largest rago-points of the list instead) and chance
+# (in %, of the total of the list: 100 here). The menu shows the chance of each rarity.
+coffre-du-jour:
+  recompenses:
+    points-commun: {rarete: commun, rago-points: 100-200, chance: 30}
+    xp-commun: {rarete: commun, xp: 100-500, chance: 25}
+    points-rare: {rarete: rare, rago-points: 200-350, chance: 15}
+    xp-rare: {rarete: rare, xp: 500-1000, chance: 13}
+    points-epique: {rarete: epique, rago-points: 350-500, chance: 6}
+    xp-epique: {rarete: epique, xp: 1000-2000, chance: 6}
+    cosmetique: {rarete: legendaire, cosmetique: true, chance: 5}
 
 # The cosmetics of the shop: projectile trails, kill effects and victory effects. Each one has a
 # price in Rago Points and a Network level needed, which can be changed here by its name:
@@ -689,8 +1336,8 @@ rago-points:
 boutique: {}
 
 # The starter pack, the cheapest thing sold on the web store (lien), once per player: the store
-# gives it from the console with /pack give <player> after the payment. The Shop NPC and /pack
-# show it and its price (prix, in devise). prix-normal: a price it was really sold at before,
+# gives it from the console with /pack give <player> after the payment. The Rago Shop and
+# /pack show it and its price (prix, in devise). prix-normal: a price it was really sold at before,
 # shown crossed out with the saving (-25%...), or the same as prix for none (a price shown crossed
 # out must be one the pack was really sold at). It gives rago-points, boosters (x3 XP for 30
 # minutes each), boosters-pieces (x3 Rago Points for 30 minutes each) and the cosmetics of
@@ -716,50 +1363,55 @@ chat:
 
 # The header and footer of the tab list (4 lines each at most): {joueurs} the players online,
 # {ping} the player's ping. In the colours of the server (README: Les couleurs du serveur): its
-# name in red, the slogan, rago.gg in red at the bottom.
+# name in red, the slogan, rago.gg and what to type in yellow at the bottom.
 tab:
   haut:
-    - "&c&lRAGO PRACTICE"
+    - "&c&lRAGO &e&lPRACTICE"
     - "&7Train. Clutch. Climb."
     - ""
   bas:
     - ""
-    - "&f{joueurs} &7players online &8• &7Ping: &f{ping} ms"
-    - "&7Ranks, Rago Points & more: &c/shop"
-    - "&crago.gg"
+    - "&b{joueurs} &7players online &8• &7Ping: &b{ping} ms"
+    - "&7Ranks, Rago Points & more: &e/shop"
+    - "&erago.gg"
 
 # The message under the server's name in the server list: 2 lines of about 270 pixels each (a
 # letter is 6, a space 4, 1 more in bold; longer, the first line wraps and hides the second). The
-# first says what the server is; the second, NEW in red then what is new: change it at each update.
+# first says what the server is; the second, NEW in gold then what is new: change it at each update.
 motd:
-  - "&cRAGO PRACTICE &8• &fBed Wars Practice, Ranked & Duels"
-  - "&c&lNEW &8» &fHypixel knockback, prestiges & season badges"
+  - "&c&lRAGO &e&lPRACTICE &8• &bBed Wars, Ranked & Duels"
+  - "&6&lNEW &8» &eHypixel knockback&7, &eprestiges &7& &eseason badges"
 
 # The tips told to the lobby, one every "minutes", in turn. One prefix for the server's messages:
-# RAGO in bold red, then » in dark grey; short lines in English, starting with a verb.
+# RAGO in bold red, then » in dark grey; short lines in English, starting with a verb. Most teach
+# what a new player cannot guess (help, leaving and coming back, kits, reports, parties), the others
+# are the offers of the network, between them.
 annonces:
   minutes: 5
   messages:
-    - "&c&lRAGO &8» &fEarn Rago Points in every game, spend them in the &c/shop&f."
-    - "&c&lRAGO &8» &fClaim your daily reward with &c/daily&f: days in a row give more."
-    - "&c&lRAGO &8» &fAdd your friends with &c/friend add&f, play together in a &c/party&f."
-    - "&c&lRAGO &8» &fClimb the ranked divisions, from Coal to Obsidian: &c/top elo&f."
-    - "&c&lRAGO &8» &fRead the news and the store on &crago-optimizer.com&f."
-    - "&c&lRAGO &8» &fPick ranks, cosmetics and the colour of your &d+&f in the &c/shop&f."
-    - "&c&lRAGO &8» &fGo &d[PREMIUM+]&f: +50% XP, /fly, the &d+&f and gadgets of its own on &crago-optimizer.com&f."
-    - "&c&lRAGO &8» &fGet Rago Optimizer on &crago-optimizer.com&f."
-    - "&c&lRAGO &8» &fPlay any game for Rago Points, spend them in the &c/shop&f."
-    - "&c&lRAGO &8» &fDownload Rago Optimizer and read its news: &crago-optimizer.com&f."
-    - "&c&lRAGO &8» &fGrab the &6Starter Pack&f: 20,000 Rago Points, 5 boosters and 3 cosmetics for 3.99€: &c/pack"
-    - "&c&lRAGO &8» &fHost Sumo, Brackets and LMS for the whole server with &d[PREMIUM+]&f: &c/host"
+    - "&c&lRAGO &8» &7Lost? Type &e/help&7: the essentials, and every command to click."
+    - "&c&lRAGO &8» &7Claim your daily reward with &e/daily&7: days in a row give more."
+    - "&c&lRAGO &8» &7&e/l&7 in a duel gives up the game; in Bed Wars, &e/rejoin&7 takes you back while it goes on."
+    - "&c&lRAGO &8» &7Arrange your kits with the &ebook&7 of your hotbar: every game gives them your way."
+    - "&c&lRAGO &8» &7Earn Rago Points in every game, spend them in the &e/shop&7."
+    - "&c&lRAGO &8» &7Report a cheater with &e/report&7 after the game: click their name, then the reason."
+    - "&c&lRAGO &8» &7Play with friends: &e/party invite <name>&7, the leader queues for the whole party."
+    - "&c&lRAGO &8» &7Go &d[PREMIUM+]&7: +50% XP, /fly, the &d+&7 and gadgets of its own on &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Join up to 3 queues at once with the &ecompass&7: the first game found takes you."
+    - "&c&lRAGO &8» &7Climb the ranked divisions, from Coal to Obsidian: &e/top elo&7."
+    - "&c&lRAGO &8» &7Grab the &6Starter Pack&7: 20,000 Rago Points, 5 boosters and 3 cosmetics for 3.99€: &e/pack"
+    - "&c&lRAGO &8» &7Watch a friend's game with &e/spectate <name>&7."
+    - "&c&lRAGO &8» &7Set Play again to Automatic in &e/settings&7: after a game, back in the same queue on your own."
+    - "&c&lRAGO &8» &7Get Rago Optimizer on &erago-optimizer.com&7."
+    - "&c&lRAGO &8» &7Host Sumo, Brackets and LMS for the whole server with &d[PREMIUM+]&7: &e/host"
 
 # What /discord, /site, /rules and /store show (one line or a list).
 liens:
-  discord: "&c&lRAGO &8» &fJoin our Discord: &cdiscord.gg/ragooptimizer"
-  site: "&c&lRAGO &8» &fOur website: &crago-optimizer.com"
-  boutique: "&c&lRAGO &8» &fThe store: &crago-optimizer.com"
+  discord: "&c&lRAGO &8» &7Join our Discord: &ediscord.gg/ragooptimizer"
+  site: "&c&lRAGO &8» &7Our website: &erago-optimizer.com"
+  boutique: "&c&lRAGO &8» &7The store: &erago-optimizer.com"
   regles:
-    - "&c&lRules"
+    - "&6&lRules"
     - "&71. No cheats, macros or unfair mods."
     - "&72. No insults, spam or advertising."
     - "&73. No teaming in solo modes, no boosting."
@@ -803,34 +1455,61 @@ panneaux: {}
 #             above. Each player sees the top of what they read on the board (ELO, kills or level,
 #             the period, the ranked mode). A step is a /lobby point, or "x y z": where the feet of
 #             who stands on it go. A click on a step opens that player's stats.
-#   periode   jour, semaine or toujours: the boards of the wall stay on that period (a click only
-#             goes to the next leaderboard of a board). Left out, each player chooses it.
+#   periode   jour, semaine, mois or toujours: the boards of the wall stay on that period (a click
+#             only goes to the next leaderboard of a board). Left out, each player chooses it: Daily,
+#             Weekly, Monthly (from the 1st of the month; counted from the update that brought it),
+#             then Lifetime.
+#   selecteur the point of a leaderboard selector (pnj:, type: selecteur): the wall has one board,
+#             with the stat each player chose at the selector, on its periode (needed), and no
+#             tableaux. A click on it goes to the next stat on every wall of the selector.
+#   selecteur-podium the point of the podium's own selector (optional, with a podium): the line
+#             "Change Top: Kills" there; a click shows the next stat of the first board on the
+#             podium, lifetime, whatever the player reads on the board.
 # A board of the week says, under the player's place, what its top wins on Monday (semaine:).
 classements:
   top:
-    nom: "&c&lTop players"
+    nom: "&6&lTop players"
     # The Network level first (and on the podium); a click goes to the ELO, the FKDR, the kills,
     # then the games played.
     tableaux: [[niveau, elo, fkdr, kills, parties]]
     # The podium: the top 3 of the board, in their skin. Stand on each step and type /lobby point
     # top1 (the first), top2, then top3.
     podium: [top1, top2, top3]
+    # The podium's own selector (Abel, 2/12: the board went right of the mode NPCs): on its point,
+    # "Change Top: Network level"; a click shows the next stat of the board on the podium, lifetime.
+    # Its point: /lobby point podiumselector.
+    selecteur-podium: podiumselector
   leaderboards:
-    nom: "&c&lLeaderboards"
+    nom: "&6&lLeaderboards"
     tableaux: [victoires, series, parties]
   # The kills in the middle (on the point), the win streaks on the left, the Network level on the right.
   joueurs:
-    nom: "&c&lPlayer leaderboards"
+    nom: "&6&lPlayer leaderboards"
     tableaux: [series, kills, niveau]
   # The wall of the week: its boards stay on this week and show what their top 3 wins on Monday
   # (semaine: below). Place it with /lobby point semaine where it is seen from the spawn.
   semaine:
-    nom: "&c&lThis week"
+    nom: "&6&lThis week"
     periode: semaine
     tableaux: [victoires, series, [kills, parties]]
     # The podium in front of it: the top 3 of the wins of the week, in their skin. Stand on each
     # step and type /lobby point semaine1 (the first), semaine2, then semaine3.
     podium: [semaine1, semaine2, semaine3]
+  # The three walls of the leaderboard selector (pnj: newleaderboardselector), Daily, Weekly and
+  # Lifetime, the same stat on the three: the one each player chose at the selector. For example,
+  # on three points of their own (in the place of three walls above, take theirs away first):
+  # selecteur-jour:
+  #   nom: "&c&lDaily"
+  #   selecteur: newleaderboardselector
+  #   periode: jour
+  # selecteur-semaine:
+  #   nom: "&c&lWeekly"
+  #   selecteur: newleaderboardselector
+  #   periode: semaine
+  # selecteur-toujours:
+  #   nom: "&c&lLifetime"
+  #   selecteur: newleaderboardselector
+  #   periode: toujours
 
 # The leaderboards of the week: on Monday at midnight (Paris time), the first of each one win
 # Rago Points and the badge of the week, worn until the next results, and the whole server hears
@@ -872,10 +1551,12 @@ titres:
   familles:
     sky-rise: {nom: "Sky Rise", modes: [skyrise-1v1, skyrise-2v2, skyrise-resources-1v1, skyrise-resources-2v2]}
     first-rush: {nom: "First Rush", modes: [first-rush, first-rush-duo, first-rush-full, first-rush-full-duo]}
-    bed-fight: {nom: "Bed Fight", modes: [bed-fight-1v1, bed-fight-2v2, top-bed-fight-1v1]}
-    top-bridge: {nom: "Top Bridge", modes: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa]}
-    clutch-scenario: {nom: "Clutch Scenario", modes: [clutch-scenario-1v1, clutch-scenario-2v2, clutch-scenario-3v3,
-      clutch-scenario-4v4]}
+    bed-fight: {nom: "Bed Fight", modes: [bed-fight-1v1, bed-fight-2v2, bed-fight-1v2, top-bed-fight-1v1,
+      top-bed-fight-1v2]}
+    top-bridge: {nom: "Top Bridge", modes: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, top-bridge-rotation-2v2]}
+    # with the 2v2, 3v3 and 4v4 of before 22/11: their wins still count
+    clutch-scenario: {nom: "Clutch Scenario", modes: [clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
+      clutch-scenario-1v4, clutch-scenario-2v2, clutch-scenario-3v3, clutch-scenario-4v4]}
     attack-defense: {nom: "Attack Defense", modes: [attack-defense-1v1, attack-defense-2v2]}
     invis: {nom: "Invis", modes: [invis-practice, invis-practice-1v1, invis-practice-1v2, invis-practice-1v3,
       invis-practice-1v4]}
@@ -883,12 +1564,61 @@ titres:
       bed-break-simulator-1v3, bed-break-simulator-1v4]}
     sumo: {nom: "Sumo", modes: [sumo]}
     boxing: {nom: "Boxing", modes: [boxing]}
-    kb-displace: {nom: "KB Displace", modes: [kb-displace]}
-    block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2]}
+    block-placement: {nom: "Block Placement", modes: [block-fight-1v1, block-fight-2v2, block-fight-1v2,
+        block-fight-rotation-2v2, juggernaut]}
     bridge-fight: {nom: "Bridge Fight", modes: [bridge-fight-1v1, bridge-fight-2v2]}
     block-edit: {nom: "Block Edit", modes: [block-edit-duel]}
     fireball: {nom: "Fireball Fight", modes: [fireball]}
     bow: {nom: "Bow Duel", modes: [bow-duel]}
+    fireball-knockback: {nom: "Fireball Fight (Fun)", modes: [fireball-knockback-1v1, fireball-knockback,
+      fireball-knockback-1v1v1v1, fireball-knockback-2v2, fireball-knockback-3v3]}
+    snowball-spleef: {nom: "Snowball Spleef", modes: [snowball-spleef]}
+    parkour-duel: {nom: "Parkour Duel", modes: [parkour-duel]}
+    capture-the-flag: {nom: "Capture the Flag", modes: [ctf-bridge-1v1, ctf-bridge-2v2, ctf-castle-2v2, ctf-castle-4v4]}
+    bedwars-2012: {nom: "2012 Bedwars", modes: [bedwars-2012-1v1, bedwars-2012-2v2, bedwars-2012, bedwars-2012-classique]}
+    red-rover: {nom: "Red Rover", modes: [red-rover-sumo, red-rover-block-edit, red-rover-block-placement,
+        red-rover-top-bridge, red-rover-top-bed-fight]}
+
+# The win streaks told live, for the games that move them (from the queue: not a /duel, not a game
+# with RagoBot). After a win, the winner reads their streak in the mode and their best; after a
+# loss, the streak they lost (from 2). Left out: the values below.
+#   annonces      the streaks the whole server hears of: "STREAK! Alice is on a 10 win streak in
+#                 Sumo!" ([] for none)
+#   fin-annoncee  a streak of at least this many that a loss ends: the whole server hears of it, and
+#                 of who ended it in a 1v1 (0: never)
+# A nicked player's streak is not told to the others.
+series:
+  annonces: [10, 15, 20, 25, 30, 40, 50, 75, 100]
+  fin-annoncee: 10
+
+# Ranked as the Ranked Bedwars communities play it (the analysis of 5/12, point 14):
+#   remboursement  a ban whose reason holds one of the words of "raisons" (any case; the reason of
+#                  the staff menu is "Cheating") gives back, to each player who lost a ranked game
+#                  against the banned player in the last "jours" days of this season, the ELO that
+#                  game took, told at once or at their next arrival. The loss stays in the stats,
+#                  and an unban takes nothing back. Every ranked mode. jours: 0 to 30 (0: never).
+#   vote-maps      the ranked games of these modes start with a vote for the map, in a menu: "maps"
+#                  of the mode's (2 to 7) drawn at random, "secondes" to vote (3 to 60, over sooner
+#                  once everyone voted); the most voted map is played, a draw between the tied
+#                  ones. Not when the players chose a map in the queue. modes: [] for none.
+#   draft          in the ranked games of these modes, of two teams of players alone (no party),
+#                  the two best rated are the captains and pick their team mates in the same menu:
+#                  the captain with the lower ELO first, then two by two (1-2-2-1...). "secondes"
+#                  for each pick (3 to 60), after which the best rated player left joins the team.
+#                  The vote for the map ends with the draft. modes: [] for none.
+# Leaving a ranked match found before its game starts (leaving the server, a /duel...) closes the
+# ranked queues as leaving its game does (abandon-classe-minutes); the others keep their place.
+classe:
+  remboursement:
+    jours: 7
+    raisons: [cheat, hack, triche]
+  vote-maps:
+    modes: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+    maps: 5
+    secondes: 10
+  draft:
+    modes: [ranked-2v2, ranked-3v3, ranked-4v4]
+    secondes: 10
 
 # The Hypixel import: players copy the quick buy of their Bed Wars shop and their hotbar manager
 # from Hypixel, in one click (the emerald in the kit editor book) or with /hypixel import <name>,
@@ -902,16 +1632,193 @@ hypixel:
 # The private games whose size follows the party: a party leader who clicks one of these modes
 # starts a private game of the party against itself (in no stats), in the one of its modes made
 # for the party's size: 2 players play the 1v1, 4 the 2v2, 6 the 3v3, 8 the 4v4. A player without
-# a party is asked to make one (/party invite <name>).
+# a party is asked to make one (/party invite <name>). Since 22/11 the Private game (RBW 1v1 to
+# 4v4) and the Private top bridge are replaced by Bedwars Normal (the owner's answer), below:
+#   partie-privee: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
+# A free for all (more than two teams of one player) takes a party of 2 players up to its number
+# of teams, each for themselves: FFA Archway (the owner's choice of 23/11), its game in modes.
 parties-privees:
-  partie-privee: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4]
-  top-bridge-prive: [top-bridge-1v1, top-bridge-2v2]
+  ffa-archway: [ffa-archway-partie]
+
+# The private games whose players choose their teams: Bedwars Normal (the owner's answers of
+# 22/11), as on Hypixel. The party leader clicks it and chooses a map, in a row for each mode of
+# cartes (the 4s, then the 2s; the maps of each as its game plugin gives them: in Bed Wars, every
+# map of 4 teams for the 4s, of 8 teams for the 2s). Then each player of the party chooses their
+# team, among the colours of the map, for compte-a-rebours seconds (30, the owner's ask of 23/11;
+# 15 once everyone has chosen, unless fewer are left; /pg team opens the menu again), and the game
+# starts by itself, in no stats: the teams of the map's size (4 players in
+# the 4s, 2 in the 2s), as many as the party fills, two at least; a team full refuses a player,
+# and so does a team that would hold the whole party; who chose none goes in the emptiest. A
+# party of 2 to 16 players (the owner's limit). The party changing cancels it.
+parties-privees-equipes:
+  bedwars-normal:
+    cartes: [bedwars-normal-4s, bedwars-normal-2s]
+    compte-a-rebours: 30
+
+# RagoBot: a player of the server, with the skin of an account and the name RagoBot, invited
+# into a party with /p invite RagoBot (or /p RagoBot): it joins at once, next to the leader, one
+# for each party that invites it. It plays the party's games of its modes with it, as a member
+# of the party (a party of two plays the 1v1 against it, a party with it waits in the 2v2 queue as
+# one team), never ranked, never in a random queue, and never leads the party. A game with it
+# counts in the players' stats and XP, never in the ELO; it has no stats of its own. It leaves
+# the server once back in the lobby without a party (/p kick RagoBot, the party disbanded).
+#   actif   false: /p invite RagoBot finds nobody
+#   skin    the account whose skin it wears
+#   max     RagoBots online at once at most, 1 to 50 (each is a player of the server)
+#   modes   the modes it plays (two teams, or a Red Rover; not ranked). In the Block Placement
+#           (1v1, 2v2, Red Rover) it uses the blocks of its kit as a player: knocked off over the
+#           void, it clutches (a block under its feet); the other on one block of theirs over the
+#           void, out of its hits, it breaks that block (shears on the wool, pickaxe on the end
+#           stone) and they fall; it jumps up the steps of the maps. Everywhere it walks its own way
+#           round the blocks, apart from where it looks (at the other only close and in sight),
+#           gets unstuck, and pillars up after the other above it in the games of blocks
+#   skill   its one skill, the same for every RagoBot (no levels), to set in game:
+#     cps         clicks a second (1 to 20)
+#     precision   the chance that a click with its aim on the other lands (0 to 1)
+#     portee      its reach, from its eyes to the other's box (1 to 3); its hits land fewer the
+#                 further from 2.5, as in real fights, and never beyond 3 where the server has them
+#     strafe      the share of its runs round the other once close with a strafe (0 to 1)
+#     w-tap       the chance of a w-tap after one of its hits (0 to 1)
+#     jump-reset  the chance of a jump reset when it is hit on the ground (0 to 1)
+#     reaction    how many ticks behind the other it steers (0 to 9)
+#     rotation    the degrees it turns its head a tick at most (5 to 180)
+#     soin-a      under this health (20 is full), it eats a golden apple of its kit (0 to 20)
+#     blocs-par-seconde  blocks it places a second at most (1 to 20)
+#     ping        its ping in milliseconds (0 to 300), shown in the tab list: it sees the other half
+#                 of it and 2 ticks late (a client's smoothing), its clicks reach the server half of
+#                 it later, as a player's (40, the owner's ask of 23/11: without, it had the first
+#                 hit every time)
+#   The values below: the "hard" level of the old combo bot, a turn of 30 degrees a tick, a golden
+#   apple under 10 health, 6 blocks a second, a ping of 40 ms, and 10 RagoBots at most; all to
+#   confirm in game.
+ragobot:
+  actif: true
+  skin: qRago
+  max: 10
+  # The RagoBots a game has of its own (Bot Lanes: the waves of each team), never counted in max nor
+  # with the players: at most this many online at once on the server (0 to 48; 0: none, the games
+  # play without). 24: two games of Bot Lanes 3v3 at their full pool, to keep the server light
+  bots-de-partie: 24
+  # Boxing and Lobby Fight 1v1: step 1 of the owner's order of 22/11 (17h54), no new skill; the
+  # Block Placement 1v1, 2v2 and its Red Rover: step 2, with the blocks; the Block edit 1v1 and its
+  # Red Rover: step 3 (it opens the wall, hits through the hole, closes it); the Rotation 2v2 of a
+  # party of three (Abel, 29/11): the fourth player, its team changes at each round
+  modes: [top-bridge-1v1, top-bridge-2v2, sumo, boxing, lobby-fight-1v1, block-fight-1v1, block-fight-2v2,
+    red-rover-block-placement, block-edit-duel, red-rover-block-edit, block-fight-rotation-2v2, top-bridge-rotation-2v2]
+  skill:
+    cps: 11
+    precision: 0.88
+    portee: 3.0
+    strafe: 0.8
+    w-tap: 0.75
+    jump-reset: 0.45
+    reaction: 3
+    rotation: 30
+    soin-a: 10
+    blocs-par-seconde: 6
+    ping: 40
+  # Block Method 1v1 (the owner's ask of 28/11): a player alone plays these modes against a
+  # RagoBot that comes by itself (no party, never with one), much weaker than the one above (its
+  # skill here, to set in game): on the islands of a Bed Fight, it bridges at the player as a
+  # player does (backwards, sneaking at the edge), breaks the blocks of the player in its way and
+  # gets out of a full box. 1v1 modes out of the ranked only.
+  seul:
+    modes: [block-method-1v1, rush-defense-solo, rbw-scenarios]
+    skill:
+      cps: 7
+      precision: 0.65
+      portee: 2.9
+      strafe: 0.35
+      w-tap: 0.2
+      jump-reset: 0.15
+      reaction: 6
+      rotation: 18
+      soin-a: 0
+      blocs-par-seconde: 4
+      ping: 80
+
+# The Owner's test tools (plan 7.1), to test the PvP and the protections of the server:
+#   /owner reach <3-6|off>     the Owner's hits land up to that far (a fair player's reach is 3),
+#                              as a reach cheat's: the first player along their aim, with no block
+#                              between, as the server makes a hit
+#   /owner scaffold [on|off]   walking off an edge, a block of the one in hand goes under their feet,
+#                              as a scaffold cheat's (where the game lets them place a block)
+#   /owner off                 both off; /owner alone: what is on
+# For this account only: anyone else reads what Spigot answers for a command it does not know (the
+# account needs rago.admin too: the owner rank, or op). Off until the Owner turns them on, off
+# again once they leave the server. Never in a ranked game: they do nothing there. A game where
+# the Owner has a tool on counts for nobody in it: no stats, no XP, no ELO, no record.
+#   compte  the Owner's account ("": no tool for anyone)
+#   uuid    "" on a server that verifies the names (online mode, or behind BungeeCord); in offline
+#           mode, the id of the account on this server, without which the tools stay off (anyone
+#           can take a name there)
+outils-owner:
+  compte: qRago
+  uuid: ""
+
+# The Rago Cup (Abel's list of new modes, item 6: « une soirée pour créateurs »; /cup): an evening
+# event of our own modes, hosted by the staff or a MEDIA player (rago.perk.cup) with /cup host. Players
+# register (/cup join, a click in the chat) and keep playing until it starts; then rounds, each in one
+# of the cup's copies of our modes (the cup-... modes below: hidden, out of the queues, their own stats),
+# the players split into games of that mode, the best spread over them. Each game gives points by place
+# (the same table for every mode: points-premier for the first, points-dernier for the last, the others
+# in even steps; players level share the mean) and +points-kill a kill (kills-max a round at most). A
+# player without a game (no room, no arena) gets the middle of the table; one who leaves their game, 0.
+# Before the last round only the qualifies best stay in; the others are eliminated and vote its mode.
+# Then the final: the two best in finale, everyone else sent to watch it. Ties in the standings: the
+# most rounds won, then the most kills, then the better last place, then who registered first.
+# /cup stop ends it at any time (no podium). Bad values here stop the cup alone, not the lobby.
+#   actif                    false: /cup host refuses
+#   joueurs-min / -max       the players it starts with at least (2 to 100) / takes at most
+#   inscription-secondes     the registration (10 to 1800); without enough players, 5 more minutes
+#   pause-secondes           the break between two rounds: the standings, the vote (10 to 600)
+#   manche-minutes-max       a game of a round still on after this counts as it stands (2 to 60)
+#   parties-max              the games of a round at once (1 to 32); the others start as these end
+#                            (parties-max of RagoBedwars counts every game of the server)
+#   arrivee-tardive-manches  a player may still register until this many rounds have started (0 to
+#                            10), with the points of the last of those in
+#   qualifies                the players of the last round (2 to 100)
+#   manches                  the rounds before the final, each the ids of 1 to 5 cup-... modes: several,
+#                            a vote; x2 first, the round counts double. 1 to 9 rounds
+#   finale                   the cup mode of the final, of 2 teams of 1
+#   xp-...                   the Network XP of the winner, the second, the third, and every player
+coupe-rago:
+  actif: true
+  joueurs-min: 4
+  joueurs-max: 32
+  inscription-secondes: 180
+  pause-secondes: 45
+  manche-minutes-max: 15
+  parties-max: 6
+  arrivee-tardive-manches: 1
+  qualifies: 16
+  points-premier: 15
+  points-dernier: 3
+  points-kill: 1
+  kills-max: 5
+  xp-gagnant: 1000
+  xp-deuxieme: 600
+  xp-troisieme: 400
+  xp-participation: 100
+  manches:
+    - "cup-bridge-race"
+    - "cup-rising-void"
+    - "cup-top-bridge-ffa"
+    - "x2 cup-fireball-royale cup-battle-royale cup-sky-claim"
+  finale: cup-top-bed-fight
 
 # The modes, in the order of the selector. The id (the key) holds only lowercase letters without
 # accents, digits and dashes. A mode stays "Coming soon" in the selector until a game plugin
 # hosts it.
 #   nom                the name shown (colour codes with &)
-#   icone              the item shown in the selector (a Minecraft 1.8 item name)
+#   icone              the item shown in the selector (a Minecraft 1.8 item name). One game keeps
+#                      one item in all its modes (FFA, duel, practice, ranked, Red Rover), in the
+#                      menus and the NPCs, so that players find it again (the owner's ask of 22/11)
+#                      With a colour after a colon, from 0 to 15: "WOOL:14" a red wool, "WOOL:4"
+#                      a yellow one (the owner's ask of 27/11). Under it, the players in a game of
+#                      it, as on Minemen (1 to 64)
+#   icone-brillante    true: the icon shines as an enchanted item in the menus (the enchanted
+#                      golden pickaxe of Block in, the owner's list of 29/11); false without it
 #   equipes            the number of teams in a game
 #   joueurs-par-equipe the number of players in each team
 #   categorie          the category of the mode (one of categories: above)
@@ -919,6 +1826,8 @@ parties-privees:
 #   cache              true: not in the selector, played only through a private game or an
 #                      event, or holding the kit that other modes play (kit-de:)
 #   classe             true for a ranked mode (ELO)
+#   asynchrone         true for a mode played alone against the recorded run of another player
+#                      (Ghost Ranked): one team of one player, ranked all the same; false by default
 #   description        the lines under the name
 #   kit                the items the mode gives, which players arrange as they like with the kit
 #                      editor (the book of the lobby hotbar). A list: the first item goes in the
@@ -937,24 +1846,26 @@ parties-privees:
 #   format             how the menus and the queue show its size ("1v3"), instead of the one its
 #                      teams make (2v2; one team of 4 players: "4 joueurs")
 modes:
+  # Ranked Bedwars (Abel, 3/12): the 1v1, 2v2, 3v3 and 4v4 below share one ELO, RBW (elo.partage).
+  # The 1v1 RBW, a second 1v1 with an ELO of its own, left the same day (Abel: "Supprime le RBW
+  # 1v1 [...] il ne sert a rien").
   ranked-1v1:
     nom: "&6Ranked Bedwars 1v1"
-    categorie: ranked
+    categorie: classe
     groupe: ranked
     icone: BED
     equipes: 2
     joueurs-par-equipe: 1
     classe: true
     description:
-      - "Ranked Bedwars in 1v1,"
-      - "on the 20 maps of the RBW"
-      - "queue: your ELO goes up or"
-      - "down after every game."
+      - "Ranked Bedwars in 1v1, on"
+      - "the RBW maps: one ELO with"
+      - "the 2v2, 3v3 and 4v4."
   ranked-2v2:
     nom: "&6Ranked Bedwars 2v2"
-    categorie: ranked
+    categorie: classe
     groupe: ranked
-    icone: DIAMOND_SWORD
+    icone: BED
     equipes: 2
     joueurs-par-equipe: 2
     classe: true
@@ -963,9 +1874,9 @@ modes:
       - "two, on the RBW maps."
   ranked-3v3:
     nom: "&6Ranked Bedwars 3v3"
-    categorie: ranked
+    categorie: classe
     groupe: ranked
-    icone: DIAMOND_CHESTPLATE
+    icone: BED
     equipes: 2
     joueurs-par-equipe: 3
     classe: true
@@ -974,15 +1885,92 @@ modes:
       - "three, on the RBW maps."
   ranked-4v4:
     nom: "&6Ranked Bedwars 4v4"
-    categorie: ranked
+    categorie: classe
     groupe: ranked
-    icone: DIAMOND_BLOCK
+    icone: BED
     equipes: 2
     joueurs-par-equipe: 4
     classe: true
     description:
       - "Ranked Bedwars, four against"
       - "four, on the RBW maps."
+  # The great duels in ranked 1v1 (plan 3.7, the owner's choice of 22/11): the game of their
+  # unranked mode (kit-de: its kit, as each player arranged it), with their own queue by ELO. The
+  # Ranked Bridge Fight 1v1 left (the owner, 29/11: "Oui enleve le aussi", after the Bridge fight
+  # left the Duels): its ELO stays in the stats, never shown.
+  ranked-bed-fight-1v1:
+    nom: "&6Ranked Bed Fight 1v1"
+    categorie: classe
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: true
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight in 1v1, ranked: your"
+      - "ELO goes up or down after"
+      - "every game."
+  ranked-top-bridge-1v1:
+    nom: "&6Ranked Top Bridge 1v1"
+    categorie: classe
+    icone: LADDER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: true
+    kit-de: top-bridge-1v1
+    description:
+      - "Top Bridge in 1v1, ranked: the"
+      - "first to 5 points wins, your"
+      - "ELO follows."
+  ranked-block-fight-1v1:
+    nom: "&6Ranked Block Placement 1v1"
+    categorie: classe
+    icone: "WOOL:4"
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: true
+    kit-de: block-fight-1v1
+    description:
+      - "Block placement in 1v1, ranked:"
+      - "first to 100, your ELO follows."
+  ranked-sumo:
+    nom: "&6Ranked Sumo"
+    categorie: classe
+    icone: LEASH
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: true
+    description:
+      - "The sumo duel, ranked: knock"
+      - "them off, your ELO follows."
+  ranked-boxing:
+    nom: "&6Ranked Boxing"
+    categorie: classe
+    icone: DIAMOND_SWORD
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: true
+    kit-de: boxing
+    description:
+      - "Boxing, ranked: first to 100"
+      - "hits, your ELO follows."
+  # Ghost Ranked (Abel's list of modes, item 5): a ranked 1v1 played alone, a bridge and clutch race
+  # against the ghost of the run of another player of your ELO, recorded earlier (ghost-ranked: in the
+  # config.yml of rago-practice: the courses, the ghosts kept). Its own ELO; last in Ranked.
+  ghost-ranked:
+    nom: "&6Ghost Ranked"
+    categorie: classe
+    icone: GHAST_TEAR
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: true
+    asynchrone: true
+    description:
+      - "Race the ghost of a player"
+      - "of your ELO over a bridge and"
+      - "clutch course: beat their"
+      - "time, your ELO follows. Plays"
+      - "even when nobody is online."
   skyrise-1v1:
     nom: "&6RBW Sky Rise 1v1"
     categorie: ranked
@@ -1112,10 +2100,32 @@ modes:
       - "Bed fight, two against two:"
       - "break their bed, then the last"
       - "team standing wins."
+  # one team of 3 here, split by the game: the player alone, drawn at random (not one of a party),
+  # against the two others; when each of the three may play alone (a party of 3, three strangers),
+  # rounds, each one alone in turn (rotation-1v2: in the config.yml of rago-bedwars, Abel 29/11)
+  bed-fight-1v2:
+    nom: "&aBed fight 1v2"
+    categorie: duels
+    groupe: bed-fight
+    icone: BED
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # with full leather armour in the colour of the team; the player alone has the better stuff of
+    # stuff-ameliore: in the config.yml of rago-bedwars
+    kit: [WOOD_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 64"]
+    description:
+      - "Bed fight, one against two:"
+      - "the player alone has a better"
+      - "stuff. In a party of 3, each"
+      - "plays alone in turn, 3 rounds:"
+      - "the most points win."
   top-bed-fight-1v1:
     nom: "&aTop BedFight 1v1"
     categorie: duels
-    icone: SHEARS
+    groupe: top-bed-fight
+    icone: IRON_BLOCK
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
@@ -1126,98 +2136,1016 @@ modes:
       - "Bed fight: kill them or knock"
       - "them off, rounds of one life,"
       - "the first to 5 points wins."
-  top-bridge-1v1:
-    nom: "&aTop Bridge 1v1"
+  # Abel, 29/11 (« des mods 2v2 a 3 »): one team of 3, split by the game: the player alone in the
+  # middle of the bridge, the two others at its ends; each one alone in turn (rotation-1v2: in the
+  # config.yml of rago-bedwars), with the better stuff of the Bed fight 1v2
+  top-bed-fight-1v2:
+    nom: "&aTop BedFight 1v2"
     categorie: duels
-    groupe: top-bridge
-    icone: LADDER
+    groupe: top-bed-fight
+    icone: IRON_BLOCK
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of Top BedFight 1v1, as each player arranged it
+    kit-de: top-bed-fight-1v1
+    description:
+      - "One alone in the middle of the"
+      - "bridge, the two others come"
+      - "from both ends: rounds of one"
+      - "life, each plays alone in turn."
+      - "The most points win."
+  # Swap Bed Fight (Abel, 2/12: « Une partie de bedfight classique 1v1, sauf que ça swap de joueur
+  # toutes les 20 secondes : comme ça tous les joueurs de la party jouent »): one of each team on the
+  # map at a time, the next one takes over every swap-bed-fight.secondes-tour seconds (config.yml of
+  # rago-bedwars); each team plays as one player. The 1v3: one team of 4 here, split by the game,
+  # one alone (not one of a party) against the three others in turn. In 1v3 only (Abel, 2/12: « met
+  # le en mod 1v3 uniquement »): a clock (the swap every 20 seconds); in the category 1v3, out of the Duels
+  # (Abel, 8/12: « Décaler dans la catégorie 1v3 »).
+  swap-bed-fight-1v3:
+    nom: "&aSwap Bed fight 1v3"
+    categorie: un-contre-trois
+    icone: WATCH
+    equipes: 1
+    joueurs-par-equipe: 4
+    format: 1v3
+    classe: false
+    # the kit of the bed fight, as each player arranged it
+    kit-de: bed-fight-1v1
+    description:
+      - "One alone against three who"
+      - "take turns on the map: every"
+      - "20 seconds the next one takes"
+      - "over where the other stood."
+  # Bed Fight Handicap (Abel, 2/12: « vraiment bien, la thématique est bonne »): Bed Fight in
+  # rounds (handicap-bed-fight: in config.yml of rago-bedwars); each round won costs its winner a
+  # handicap, chosen by the winner (by the loser in the Draft); a round won with 3 handicaps wins.
+  handicap-bed-fight-1v1:
+    nom: "&aBed fight Handicap 1v1"
+    categorie: duels
+    groupe: handicap-bed-fight
+    icone: OBSIDIAN
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
-    # the fight kit: diamond leggings and boots, a leather helmet and chestplate in the team's
-    # colour, all with Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
+    # out of the menus (Abel, 8/12: « BedFight Handicap : Enlever »): its code, records and stats stay
+    cache: true
+    kit-de: bed-fight-1v1
     description:
-      - "On top of the top bridge of"
-      - "Antenna, on the 20 RBW maps:"
-      - "no bed, rounds of one life,"
-      - "the first to 5 points wins."
-  top-bridge-2v2:
-    nom: "&aTop Bridge 2v2"
+      - "Bed fight in rounds: each round"
+      - "you win, you take a handicap"
+      - "(no pickaxe, half the wool...)."
+      - "Win one with 3 handicaps."
+  handicap-bed-fight-2v2:
+    nom: "&aBed fight Handicap 2v2"
     categorie: duels
-    groupe: top-bridge
-    icone: LADDER
+    groupe: handicap-bed-fight
+    icone: OBSIDIAN
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
-    # the fight kit: diamond leggings and boots, a leather helmet and chestplate in the team's
-    # colour, all with Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
+    # out of the menus (Abel, 8/12: « BedFight Handicap : Enlever »): its code, records and stats stay
+    cache: true
+    kit-de: bed-fight-1v1
     description:
-      - "Top Bridge, two against two:"
-      - "the first team to 5 points."
+      - "Bed fight Handicap, two against"
+      - "two: each round won costs your"
+      - "team a handicap."
+  handicap-draft-bed-fight-1v1:
+    nom: "&aBed fight Handicap Draft 1v1"
+    categorie: duels
+    groupe: handicap-bed-fight
+    icone: OBSIDIAN
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « BedFight Handicap : Enlever »): its code, records and stats stay
+    cache: true
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight Handicap, but the"
+      - "loser of each round chooses"
+      - "the handicap of the winner."
+  # Eco Rounds (Abel, 2/12: Bed Fight Economy reworked): Bed Fight in rounds with the kit of Bed
+  # Wars (eco-rounds: in config.yml of rago-bedwars); before each round, the shop of a first rush
+  # with the player's bank; who survives a round keeps what they did not use. First to 4 rounds.
+  eco-rounds-1v1:
+    nom: "&aEco Rounds 1v1"
+    categorie: duels
+    groupe: eco-rounds
+    icone: GOLD_INGOT
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « Eco Round : Enlever »): its code, records and stats stay
+    cache: true
+    description:
+      - "Bed fight in rounds: before"
+      - "each one, buy with your bank."
+      - "Survive and keep what you did"
+      - "not use. First to 4 rounds."
+  eco-rounds-2v2:
+    nom: "&aEco Rounds 2v2"
+    categorie: duels
+    groupe: eco-rounds
+    icone: GOLD_INGOT
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # out of the menus (Abel, 8/12: « Eco Round : Enlever »): its code, records and stats stay
+    cache: true
+    description:
+      - "Eco Rounds, two against two:"
+      - "buy for the rush or save for"
+      - "the next round."
+  eco-fixed-budget-1v1:
+    nom: "&aEco Rounds Fixed Budget 1v1"
+    categorie: duels
+    groupe: eco-rounds
+    icone: GOLD_INGOT
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « Eco Round : Enlever »): its code, records and stats stay
+    cache: true
+    description:
+      - "Eco Rounds with the same budget"
+      - "for both at each round: only"
+      - "what you buy counts."
+  # Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items): the void rises
+  # (rising-void: in config.yml of rago-bedwars); the blows only push, the last above it wins.
+  rising-void-1v1:
+    nom: "&aRising Void 1v1"
+    categorie: duels
+    groupe: rising-void
+    icone: EYE_OF_ENDER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Nobody gets hurt: hits only"
+      - "push. The void rises, your"
+      - "wool never runs out. Knock"
+      - "your foe in: last one wins."
+  rising-void-2v2:
+    nom: "&aRising Void 2v2"
+    categorie: duels
+    groupe: rising-void
+    icone: EYE_OF_ENDER
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Rising Void, two against two:"
+      - "endless wool, hits that only"
+      - "push; the last team above"
+      - "the void wins."
+  rising-void-1v1v1v1:
+    nom: "&aRising Void 1v1v1v1"
+    categorie: duels
+    groupe: rising-void
+    icone: EYE_OF_ENDER
+    equipes: 4
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Rising Void, four players,"
+      - "each for themselves: endless"
+      - "wool, hits that only push."
+      - "Last one above the void wins."
+  # Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): emeralds brought back
+  # to the team's emerald block give lives, which pay the shop (emerald-rush: in config.yml of
+  # rago-bedwars); a death or the block broken costs one.
+  emerald-rush-1v1:
+    nom: "&aEmerald Rush+ 1v1"
+    categorie: duels
+    groupe: emerald-rush
+    icone: EMERALD
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Bring emeralds back to your"
+      - "base for lives; lives pay the"
+      - "shop. Defend your emerald"
+      - "block as a bed."
+  emerald-rush-2v2:
+    nom: "&aEmerald Rush+ 2v2"
+    categorie: duels
+    groupe: emerald-rush
+    icone: EMERALD
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Emerald Rush+, two against two:"
+      - "the lives are the team's."
+  emerald-rush-3v3:
+    nom: "&aEmerald Rush+ 3v3"
+    categorie: duels
+    groupe: emerald-rush
+    icone: EMERALD
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Emerald Rush+, three against"
+      - "three: rotate, defend, rush."
+  # Battle Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): the Battle Rush of
+  # Minemen, Rago's way (battle-rush: in config.yml of rago-practice): step on the goal of the other
+  # side to score; the goals move and the blocks go sooner at each point.
+  battle-rush-1v1:
+    nom: "&aBattle Rush+ 1v1"
+    categorie: duels
+    groupe: battle-rush
+    icone: QUARTZ_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « Battle Rush : Enlever »): its code, records and stats stay
+    cache: true
+    kit: [WOOD_SWORD, SHEARS, "WOOL 64"]
+    description:
+      - "Bridge across, knock them off,"
+      - "step on their goal: a point."
+      - "Hits only push. Your blocks go"
+      - "sooner each point. First to 5."
+  battle-rush-2v2:
+    nom: "&aBattle Rush+ 2v2"
+    categorie: duels
+    groupe: battle-rush
+    icone: QUARTZ_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # out of the menus (Abel, 8/12: « Battle Rush : Enlever »): its code, records and stats stay
+    cache: true
+    kit-de: battle-rush-1v1
+    description:
+      - "Battle Rush+, two against two:"
+      - "one rushes, one guards the goal."
+  # MLG Rush+ (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): MLG Rush with the rules
+  # of Ranked Bed Wars (mlg-rush: in config.yml of rago-practice): break the bed of the other side to
+  # score; a stone sword, 32 wool a point, the height limit drops and the scorer's bed gets a layer.
+  mlg-rush-1v1:
+    nom: "&aMLG Rush+ 1v1"
+    categorie: duels
+    groupe: mlg-rush
+    icone: SANDSTONE
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « MLG rush : enlever »): its code, records and stats stay
+    cache: true
+    kit: [STONE_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 32"]
+    description:
+      - "Break their bed: a point. A"
+      - "stone sword, 32 wool a point."
+      - "The height limit drops; your"
+      - "bed gets a layer when you"
+      - "score. First to 5."
+  mlg-rush-2v2:
+    nom: "&aMLG Rush+ 2v2"
+    categorie: duels
+    groupe: mlg-rush
+    icone: SANDSTONE
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # out of the menus (Abel, 8/12: « MLG rush : enlever »): its code, records and stats stay
+    cache: true
+    kit-de: mlg-rush-1v1
+    description:
+      - "MLG Rush+, two against two:"
+      - "one rushes, one guards the bed."
+  # RBW Roles (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): Bed Fight in 2v2 or 4v4
+  # with the roles of a team of Ranked Bed Wars (rbw-roles: in the config.yml of rago-bedwars), each
+  # player of a team a different one, chosen in a menu during the countdown; the kit of the bed
+  # fight, as each player arranged it, with the items of the role at each life.
+  rbw-roles-2v2:
+    nom: "&aRBW Roles 2v2"
+    categorie: duels
+    groupe: rbw-roles
+    icone: NAME_TAG
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight, two against two,"
+      - "each in a role of RBW: pick"
+      - "two of bridger, rusher,"
+      - "defender and support."
+  rbw-roles-4v4:
+    nom: "&aRBW Roles 4v4"
+    categorie: duels
+    groupe: rbw-roles
+    icone: NAME_TAG
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight, four against four:"
+      - "a bridger, a rusher, a"
+      - "defender and a support in"
+      - "each team."
+  # Rush to Mid (Abel, 13/12: « 1 seule map : Aquarium », « chaque round ca doit se joeur au mid »): on
+  # Aquarium with the kit of the bed fight and no bed (rush-to-mid: in the config.yml of rago-bedwars),
+  # every round at the mid, held with no enemy in it 5 seconds, then 10, then 15 (+5 a round), a shop
+  # before each round; first to 3 rounds. Its place in the Duels kept
+  rush-to-mid-1v1:
+    nom: "&aRush to Mid 1v1"
+    categorie: duels
+    groupe: rush-to-mid
+    icone: DIAMOND_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Rush to Mid, one against one:"
+      - "hold the mid, first to 3."
+  rush-to-mid-2v2:
+    nom: "&aRush to Mid 2v2"
+    categorie: duels
+    groupe: rush-to-mid
+    icone: DIAMOND_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Rush to Mid, two against two:"
+      - "one holds the mid, one fights."
+  # Tower Fast (Abel, 12/12: « Intégrer un mod Tower Fast comme Seaven Games mais jouable en 1v1 et double »): the
+  # TowerFast of Seaven Games (4v4 only there) on its own map, made by the plugin (tower-fast: in the
+  # config.yml of rago-bedwars): drop into the pool of the other team to score, first to 5 in 1v1 and
+  # 7 in 2v2; the kit of TowerFast at each life. Last in the Duels, as each new mode
+  tower-fast-1v1:
+    nom: "&aTower Fast 1v1"
+    categorie: duels
+    groupe: tower-fast
+    icone: BRICK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # with full leather armour in the colour of the team; 16 bricks and the golden apples of the victim for a kill
+    kit: [STONE_SWORD, "GOLDEN_APPLE 4", "BRICK 64", IRON_PICKAXE]
+    description:
+      - "Tower Fast, one against one:"
+      - "first to 5 points."
+  tower-fast-2v2:
+    nom: "&aTower Fast 2v2"
+    categorie: duels
+    groupe: tower-fast
+    icone: BRICK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: tower-fast-1v1
+    description:
+      - "Tower Fast, two against two:"
+      - "one attacks, one defends."
+  # Fireball Royale (Abel, 12/12: « Créer un mod Fireball Fight x Bedwars, une fireball royale comme minemen mais en mieux »):
+  # Bed Wars with fireballs and no shop on Rago Blaze, its own map made by the plugin, with the kit of Bed
+  # Fight as each player arranged it (14/12, kit-de:): loot chests, then the sudden death and a closing zone
+  # (fireball-royale: in the config.yml of rago-bedwars). Four and eight players each for themselves. Last
+  # in the Duels, as each new mode
+  fireball-royale-1v1:
+    nom: "&aFireball Royale 1v1"
+    categorie: duels
+    groupe: fireball-royale
+    kit-de: bed-fight-1v1
+    icone: BLAZE_POWDER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Fireball Royale, one against"
+      - "one: loot, fireballs, beds,"
+      - "then the zone closes."
+  fireball-royale-2v2:
+    nom: "&aFireball Royale 2v2"
+    categorie: duels
+    groupe: fireball-royale
+    kit-de: bed-fight-1v1
+    icone: BLAZE_POWDER
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Fireball Royale, two against"
+      - "two: the last team in wins."
+  fireball-royale-1v1v1v1:
+    nom: "&aFireball Royale 1v1v1v1"
+    categorie: duels
+    groupe: fireball-royale
+    kit-de: bed-fight-1v1
+    icone: BLAZE_POWDER
+    equipes: 4
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Fireball Royale, four players,"
+      - "each for themselves."
+  fireball-royale-8:
+    nom: "&aFireball Royale 8 Players"
+    categorie: duels
+    groupe: fireball-royale
+    kit-de: bed-fight-1v1
+    icone: BLAZE_POWDER
+    equipes: 8
+    joueurs-par-equipe: 1
+    format: 8 players
+    classe: false
+    description:
+      - "Fireball Royale, eight players"
+      - "each for themselves: every"
+      - "island of Rago Blaze."
+  # Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »,
+  # then « De 4 a 16 joueurs »; 13/12, the v3): an open game on RagoAtlas, a map of its own in nine regions the
+  # plugin makes (battle-royale: in the config.yml of rago-bedwars): 4 to 16 players wait on a platform in the
+  # sky, glide down, loot, break the map, cross it with ender pearls and Wind Boosts, put their bed, and the
+  # zone closes toward a region; one team here, the game puts each in a colour of its own. Last in the Duels,
+  # as each new mode
+  battle-royale-solo:
+    nom: "&aBattle Royale Solo"
+    categorie: duels
+    groupe: battle-royale
+    icone: FEATHER
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Battle Royale, each for"
+      - "themselves: 4 to 16 players,"
+      - "the last one standing wins."
+  battle-royale-duo:
+    nom: "&aBattle Royale Duo"
+    categorie: duels
+    groupe: battle-royale
+    icone: FEATHER
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "Battle Royale, two by two:"
+      - "up to eight teams, the last"
+      - "team standing wins."
+  # Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer l'adversaire
+  # et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout la map »): on
+  # RagoWilds, a valley the plugin makes (bed-hunt: in the config.yml of rago-bedwars): each team hides its bed,
+  # then hunts the other one; no block to place; the kit and the Tracker come from the game. Last in the Duels,
+  # as each new mode
+  bed-hunt-1v1:
+    nom: "&aBed Hunt 1v1"
+    categorie: duels
+    groupe: bed-hunt
+    icone: SAPLING
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Bed Hunt, one against one:"
+      - "hide your bed, find theirs."
+  bed-hunt-2v2:
+    nom: "&aBed Hunt 2v2"
+    categorie: duels
+    groupe: bed-hunt
+    icone: SAPLING
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Bed Hunt, two against two:"
+      - "one guards, one hunts."
+  # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): an open game on RagoSkyway, a map of its
+  # own the plugin makes (bridge-race: in the config.yml of rago-bedwars): 2 to 8 players bridge east from
+  # island to island and knock each other into the void, each fall costs a life, the Storm behind them. One
+  # mode, so no group of its own; one team here, the game puts each in a colour of its own. Last in the Duels,
+  # as each new mode
+  bridge-race:
+    nom: "&aBridge Race"
+    categorie: duels
+    icone: GOLD_BLOCK
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "2 to 8 players bridge from"
+      - "island to island and knock"
+      - "each other off, the Storm"
+      - "behind them. Limited lives:"
+      - "first on the Summit wins."
+  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: checkpoints): on
+  # RagoRailway, a map of its own the plugin makes (rail-rush: in the config.yml of rago-bedwars): each team lays
+  # rails on its line for its cart of TNT, from its station over four gaps and three halts (its checkpoints: the
+  # track behind locked, the team respawns there) to the gold depot of the other base, and breaks the other
+  # team's rails ahead of their cart; the first cart in the other depot wins. Last in the Duels, as each new mode
+  rail-rush-2v2:
+    nom: "&aRail Rush 2v2"
+    categorie: duels
+    groupe: rail-rush
+    icone: RAILS
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # with full leather armour in the colour of the team; rails and wool come back every 10 seconds
+    kit: [WOOD_SWORD, WOOD_PICKAXE, SHEARS, "RAILS 32", "WOOL 64"]
+    description:
+      - "Rail Rush, two against two:"
+      - "escort your cart, halt to halt."
+  rail-rush-4v4:
+    nom: "&aRail Rush 4v4"
+    categorie: duels
+    groupe: rail-rush
+    icone: RAILS
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: rail-rush-2v2
+    description:
+      - "Rail Rush, four against four:"
+      - "lay, break, hold the halts."
+  # Breach (Abel, 16/12: « Fais tout les mods et tout les nouveau item [...] Pousse les mods loins »): on
+  # RagoKasbah, a map of its own the plugin makes (breach: in the config.yml of rago-bedwars): rounds of one
+  # life; the attackers carry a charge to one of the defenders' two beds (Site A, Site B), break its defense
+  # and plant it; the defenders defuse it or kill them all first; a shop before each round, paid with a bank;
+  # the sides swap at half time, the first to 5 rounds wins (overtime at 4-4). The kit of Bed Fight, as each
+  # player arranged it. Not ranked yet: a mode breach-ranked-... with classe: true and its own entry in
+  # elo.partage would give it an ELO of its own (see elo:). Last in the Duels, as each new mode
+  breach-2v2:
+    nom: "&aBreach 2v2"
+    categorie: duels
+    groupe: breach
+    icone: NETHER_STAR
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Breach, two against two:"
+      - "plant on A or B, or defuse."
+  breach-3v3:
+    nom: "&aBreach 3v3"
+    categorie: duels
+    groupe: breach
+    icone: NETHER_STAR
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Breach, three against three:"
+      - "split the sites, trade kills."
+  breach-4v4:
+    nom: "&aBreach 4v4"
+    categorie: duels
+    groupe: breach
+    icone: NETHER_STAR
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Breach, four against four:"
+      - "fake a site, hit the other."
+  # Pick & Ban Bed Fight (the vault's list of modes, item 7): Bed Fight on Rago Arsenal or Rago Reef, maps of its
+  # own the plugin makes, after a draft: the sides ban, then pick in a snake, among the new items, the pearl, the
+  # fireball and TNT; an item banned or picked is out for both sides; the picks come on top of the kit of Bed
+  # Fight as each player arranged it (kit-de:) at each life (pick-ban: in the config.yml of rago-bedwars). Last
+  # in the Duels, as each new mode
+  pick-ban-bed-fight-1v1:
+    nom: "&aPick & Ban Bed Fight 1v1"
+    categorie: duels
+    groupe: pick-ban
+    kit-de: bed-fight-1v1
+    icone: BOOK_AND_QUILL
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Ban 2, pick 3 in turn, then"
+      - "Bed Fight with your picks:"
+      - "counter what they took."
+  pick-ban-bed-fight-2v2:
+    nom: "&aPick & Ban Bed Fight 2v2"
+    categorie: duels
+    groupe: pick-ban
+    kit-de: bed-fight-1v1
+    icone: BOOK_AND_QUILL
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "The draft two by two: take"
+      - "turns, suggest to your mate,"
+      - "then Bed Fight together."
+  # Sky Claim (Abel's list of new modes, item 2: « chaque laine de sa couleur posée au-dessus du vide
+  # rapporte ... le pont, c'est le score »): on RagoClaim, a map of its own the plugin makes (sky-claim: in the
+  # config.yml of rago-bedwars): every 5 seconds each square of the void a team's wool covers pays it, the
+  # Crown, the Eyrie and the Hollow more, all of it double in the final minute; fireballs, TNT and shears
+  # erase the other team's wool; no bed; the most points at 4 minutes wins. Last in the Duels, as each new mode
+  sky-claim-2v2:
+    nom: "&aSky Claim 2v2"
+    categorie: duels
+    groupe: sky-claim
+    icone: "WOOL:3"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # with full leather armour in the colour of the team; wool, fireballs and TNT come back on their own clocks
+    kit: [WOOD_SWORD, SHEARS, "WOOL 64", "FIREBALL 2", TNT]
+    description:
+      - "Sky Claim, two against two:"
+      - "your bridges are your score."
+  sky-claim-4v4:
+    nom: "&aSky Claim 4v4"
+    categorie: duels
+    groupe: sky-claim
+    icone: "WOOL:3"
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: sky-claim-2v2
+    description:
+      - "Sky Claim, four against four:"
+      - "claim the sky, erase theirs."
+  # Living Bed (the third of Abel's list of new modes: no bed, the team respawns next to its Captain while the
+  # Captain lives): on RagoHaven, a map of its own the plugin makes (living-bed: in the config.yml of
+  # rago-bedwars), a game of Bed Wars (generators, shop, upgrades) where each team votes for its Captain during
+  # the countdown; the Captain slain, the team is on its last lives. The game gives the kit of Bed Wars. Last in
+  # the Duels, as each new mode
+  living-bed-3v3:
+    nom: "&aLiving Bed 3v3"
+    categorie: duels
+    groupe: living-bed
+    icone: GOLD_HELMET
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Living Bed, three against"
+      - "three: vote for your Captain,"
+      - "respawn at their side."
+  living-bed-4v4:
+    nom: "&aLiving Bed 4v4"
+    categorie: duels
+    groupe: living-bed
+    icone: GOLD_HELMET
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "Living Bed, four against four:"
+      - "escort your Captain, hunt"
+      - "theirs with the Tracker."
+  # Chained (Abel's list of modes, 10): Bed fight with each team tied in a chain of 6 blocks
+  # (chained: in the config.yml of rago-bedwars), on Rago Moorings; the kit of Bed fight
+  chained-2v2:
+    nom: "&aChained 2v2"
+    categorie: duels
+    groupe: chained
+    icone: LEASH
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Bed fight, two against two, tied"
+      - "by a chain: hold your partner"
+      - "when they fall, or fall too."
+  chained-3v3:
+    nom: "&aChained 3v3"
+    categorie: duels
+    groupe: chained
+    icone: LEASH
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Chained, three against three:"
+      - "a chain of three, the middle"
+      - "one holds both ends."
+  # Sky Heist (the fourth of Abel's advanced list of modes: « on pille, puis on sort par l'une de 3 balises
+  # tirées au hasard (10 s dedans, disputées) ; seul le butin sorti compte, la mort fait tout perdre ;
+  # classement de saison »): an open game on RagoBullion, a treasury city in the sky the plugin makes
+  # (sky-heist: in the config.yml of rago-bedwars): 8 to 16 players, a pod each; loot, then extract at a
+  # lit beacon; the biggest haul wins, a board of the season's hauls under the mode. One team here, the
+  # game puts each in a colour of its own. Last in the Duels, as each new mode
+  sky-heist-solo:
+    nom: "&aSky Heist Solo"
+    categorie: duels
+    groupe: sky-heist
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Sky Heist, each for themselves:"
+      - "loot, extract at a beacon; a"
+      - "death loses it all. 8 to 16."
+  sky-heist-duo:
+    nom: "&aSky Heist Duo"
+    categorie: duels
+    groupe: sky-heist
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "Sky Heist, two by two: up to"
+      - "eight teams, the biggest haul"
+      - "brought out wins."
+  # Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base, peut-être avec de
+  # meilleurs matériaux, en gardant le système fer / or / diamant / émeraude »): on RagoBastion, a map of its own
+  # the plugin makes (protect-our-base: in the config.yml of rago-bedwars), a game of Bed Wars (generators, shop,
+  # upgrades) where each team defends a Core with points; a fortification first, then the Assault; the
+  # Architect sells the fortifications. The game gives the kit of Bed Wars. In the Bedwars Modes: a game of Bed Wars,
+  # and the Duels are full (28 items at most in a category)
+  protect-our-base-1v1:
+    nom: "&aProtect Our Base 1v1"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Protect Our Base, one against"
+      - "one: fortify, then break"
+      - "their Core point by point."
+  protect-our-base-2v2:
+    nom: "&aProtect Our Base 2v2"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Protect Our Base, two against"
+      - "two: one builds the walls, one"
+      - "raids their Core."
+  protect-our-base-3v3:
+    nom: "&aProtect Our Base 3v3"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Protect Our Base, three against"
+      - "three: hold your Bastion,"
+      - "storm theirs."
+  protect-our-base-4v4:
+    nom: "&aProtect Our Base 4v4"
+    categorie: ranked
+    groupe: protect-our-base
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "Protect Our Base, four against"
+      - "four: plate your Core, guard"
+      - "the gates, break theirs."
+  # Bot Lanes (Abel's list of modes, 8: Bed Wars as a MOBA, « seul Rago a des bots qui bridgent »): three
+  # lanes over the void on RagoLanes, a map of its own the plugin makes (bot-lanes: in the config.yml of
+  # rago-bedwars); every 30 s a wave of RagoBots of each team bridges along each lane to the enemy bed
+  # (ragobot.bots-de-partie: how many at once on the server). A game of Bed Wars (generators, shop,
+  # upgrades): the game gives the kit of Bed Wars. Last in the Duels, as each RagoBot mode
+  bot-lanes-2v2:
+    nom: "&aBot Lanes 2v2"
+    categorie: duels
+    groupe: bot-lanes
+    icone: "SKULL_ITEM:3"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Bot Lanes, two against two:"
+      - "push your RagoBots down the"
+      - "lanes, break their towers."
+  bot-lanes-3v3:
+    nom: "&aBot Lanes 3v3"
+    categorie: duels
+    groupe: bot-lanes
+    icone: "SKULL_ITEM:3"
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    description:
+      - "Bot Lanes, three against three:"
+      - "a lane each, or all on one."
+  # Pillar Race (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; block placement): two
+  # pillars side by side up to the height limit, then a bridge to the island at the top
+  # (pillar-race: in config.yml of rago-practice); hits only push. In 1v1 only, so no group of its
+  # own. Last in the Duels, as each new mode
+  pillar-race-1v1:
+    nom: "&aPillar Race 1v1"
+    categorie: duels
+    icone: FEATHER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « Pillar Race : Enlever »): its code, records and stats stay
+    cache: true
+    kit: [WOOD_SWORD, "WOOL 64"]
+    description:
+      - "Pillar up side by side to the"
+      - "height limit, then bridge to"
+      - "the island: first on it scores."
+      - "Hits only push. First to 5."
+  block-fight-1v1:
+    nom: "&aBlock placement 1v1"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit: [WOOD_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 64", "ENDER_STONE 12", "WOOL 64", "LADDER 16"]
+    description:
+      - "On the block placement maps,"
+      - "as on Minemen: each hit is a"
+      - "point, the void costs 10."
+      - "Build, clutch, knock them off:"
+      - "first to 100."
+  block-fight-2v2:
+    nom: "&aBlock placement 2v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit: [WOOD_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 64", "ENDER_STONE 12", "WOOL 64", "LADDER 16"]
+    description:
+      - "Block placement, two against"
+      - "two: each hit is a point,"
+      - "the void costs 10. First to 100."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): one team of 3, split by RagoPractice: the one alone to 50,
+  # the two others share one score to 100; in a party of 3, each one alone in turn (block-fight-1v2
+  # in the config.yml of rago-practice)
+  block-fight-1v2:
+    nom: "&aBlock placement 1v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of the block placement 1v1, as each player arranged it
+    kit-de: block-fight-1v1
+    description:
+      - "One against two: the one alone"
+      - "to 50, the two others share"
+      - "one score to 100. In a party"
+      - "of 3, each plays alone in turn,"
+      - "3 rounds: the most points win."
+  # Juggernaut (Abel, 29/11: « Code Juggernaut a la toute fin »): three players as one team, split by
+  # RagoPractice (juggernaut in its config.yml): the Juggernaut against the two others, on the maps
+  # of the block placement; red, as his name in the game
+  juggernaut:
+    nom: "&cJuggernaut"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:14"
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    # the kit of the block placement 1v1, as each player arranged it
+    kit-de: block-fight-1v1
+    description:
+      - "One is the Juggernaut, the two"
+      - "others fight him. Only he"
+      - "scores: a hit +1, void +10."
+      - "Knock him off: you are the"
+      - "Juggernaut. First to 100."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
+  # change at each round, each one with each of the three others in turn (block-fight-rotation-2v2
+  # in the config.yml of rago-practice); a party of three without it is asked to invite it
+  # Last of the Block placement (Abel, 6/12: the modes with RagoBot at the end)
+  block-fight-rotation-2v2:
+    nom: "&aBlock placement Rotation 2v2"
+    categorie: duels
+    groupe: block-placement
+    icone: "WOOL:4"
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # the kit of the block placement 2v2, as each player arranged it
+    kit-de: block-fight-2v2
+    description:
+      - "Three friends and RagoBot: the"
+      - "teams change each round, each"
+      - "plays with each, 3 rounds to"
+      - "100: the most rounds won win."
   top-bridge-ffa:
-    nom: "&cTop Bridge FFA"
+    nom: "&eTop Bridge FFA"
     categorie: arenes
     icone: LADDER
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
-    # the fight kit: diamond leggings and boots, a red leather helmet and chestplate, Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64"]
+    # the fight kit: diamond leggings and boots, a red leather helmet and chestplate, Protection IV;
+    # 10 wool to clutch (Abel, 12/12: « Dans les mods top fight rajoute des block, 10 block pour pouvoir laisser le joeur clutch »)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "WOOL 10"]
     description:
-      - "The top bridge of Invasion, free"
-      - "for all: come and go when you"
-      - "like, diamond armour, and back"
-      - "on top at each death."
+      - "Everyone on the top bridge of"
+      - "Invasion, in diamond armour,"
+      - "10 wool to clutch: knock them"
+      - "off; back on top at each death."
   ffa:
-    nom: "&cFFA Ranked Bedwars"
+    # its name: the FFA with a Bed Wars kit, and its map (Abel, 8/12: names that are clearer); before: FFA Ranked Bedwars
+    nom: "&cBedwars FFA: Archway"
+    categorie: arenes
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: DIAMOND_SWORD
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    # the fight kit, with 3 fireballs, a pearl, 2 stacks of wool (the blocks go after 10 s) and
+    # shears: diamond leggings and boots, a red leather helmet and chestplate, all with Protection
+    # IV; the spawns: the top bridge, the emeralds, the diamonds, the bases (Abel, 29/11)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "FIREBALL 3", ENDER_PEARL, "WOOL 64", "WOOL 64", SHEARS]
+    description:
+      - "Everyone against everyone on"
+      - "Archway, in diamond armour,"
+      - "with fireballs, a pearl and"
+      - "wool. Spawn on the top bridge,"
+      - "the emeralds, the diamonds, a"
+      - "base or at random. A kill heals"
+      - "you and gives your kit back."
+  # Low Mid FFA Artemis (the owner's ask of 29/11: « le meme mod que FFA Archway mais sur une
+  # differente map et sans top bridge »): the FFA above, its kit as each player arranged it
+  # (kit-de: ffa), its armour, damage and rules, on Low Mid FFA Artemis (the owner's Artemis with
+  # bridges of wool between its islands): spawn on the emeralds, the diamonds, a base or at
+  # random (Abel, 29/11), no top bridge
+  ffa-low-mid-artemis:
+    # before 8/12: Low Mid FFA Artemis
+    nom: "&6Bedwars FFA: Artemis"
     categorie: arenes
     icone: STONE_SWORD
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
-    # the fight kit, with 3 fireballs, a pearl, 2 stacks of wool (the blocks go after 10 s, and
-    # only on the islands) and shears: diamond leggings and boots, a red leather helmet and
-    # chestplate, all with Protection IV
-    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "FIREBALL 3", ENDER_PEARL, "WOOL 64", "WOOL 64", SHEARS]
+    kit-de: ffa
     description:
-      - "Free for all on Archway FFA,"
-      - "in diamond armour: spawn on"
-      - "the top bridge, low, mid or"
-      - "at random; come and go when"
-      - "you like, a kill heals you."
+      - "The Bedwars FFA on Artemis, a"
+      - "low mid, no top bridge: spawn"
+      - "on the emeralds, the diamonds,"
+      - "a base or at random. A kill"
+      - "heals you and gives your kit"
+      - "back."
   lobby-fight-ffa:
-    nom: "&cLobby Fight FFA"
+    nom: "&dLobby Fight FFA"
     categorie: arenes
-    icone: FIREBALL
+    icone: ENDER_PEARL
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
-    # a stone sword, 5 golden apples (each kill brings them back to 5) and 3 fireballs, nothing
-    # more (no blocks, no pearl), with the red leather of the FFA
-    kit: [STONE_SWORD, "GOLDEN_APPLE 5", "FIREBALL 3"]
+    # the kit of Lobby Fight, that Lobby Fight 1v1 plays too (kit-de:): a stone sword, 5 golden
+    # apples (each kill brings them back to 5), 3 fireballs, 12 end stone and a wooden pickaxe,
+    # then what the 1v1 had before them: a pearl, 2 stacks of wool and shears (the blocks go 10 s
+    # after being placed; the items added last, so that the layouts saved before stay as they
+    # were), with Haste, and the red leather of the FFA
+    kit: [STONE_SWORD, "GOLDEN_APPLE 5", "FIREBALL 3", "ENDER_STONE 12", WOOD_PICKAXE, ENDER_PEARL, "WOOL 64", "WOOL 64", SHEARS]
     description:
-      - "The FFA in the waiting lobby of"
-      - "Archway FFA, a sword, 5 golden"
-      - "apples (back to 5 at each kill)"
-      - "and 3 fireballs: come and go"
-      - "when you like, fall out of it"
-      - "and you die."
+      - "Fight in the waiting lobby of"
+      - "Archway: a sword, 5 golden"
+      - "apples (back to 5 at each kill),"
+      - "3 fireballs, blocks, a pickaxe,"
+      - "a pearl and shears. Fall out of"
+      - "it and you die."
+  # the Warm-up Arena, classic (Abel, 8/12: « Arena Free et Arena Blockplacement c'est la meme arena mais classique sans
+  # block et avec block »); before 8/12: Arena Free
   free-ffa:
-    nom: "&cArena Free"
+    nom: "&aWarm-up Arena: Classic"
     categorie: arenes
-    icone: EMERALD
+    icone: IRON_SWORD
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     kit: [IRON_SWORD]
     description:
-      - "Free for all in the arena,"
-      - "a sword only and Resistance:"
-      - "nobody dies, it is a practice."
-      - "The slime of the black pit"
-      - "throws you out."
+      - "Warm up with everyone, a sword"
+      - "only: the hits never kill, only"
+      - "the void sends you back. The"
+      - "same arena with blocks: Warm-up"
+      - "Arena: Blocks."
   # the kit of the invis practice, that its four sizes below play (kit-de: invis-practice): not
   # in the selector (cache: true), its games are the sizes'; in the kit editor, arranged once
   invis-practice:
@@ -1296,23 +3224,15 @@ modes:
       - "An invisible attacker against"
       - "four defenders: 5 players,"
       - "each attacks once, in turn."
-  bridge-fight:
-    nom: "&cBridge fight"
-    categorie: arenes
-    icone: WOOL
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    kit: [WOOD_SWORD, "GOLDEN_APPLE 2"]
-    description:
-      - "Free for all, no blocks: the"
-      - "hits only push, knock them into"
-      - "the void. Real damage on the"
-      - "middle platform only."
+  # Bridge fight FFA (the arena of several platforms) left the Arenas (the owner, 27/11): its
+  # records stay in the data. The Bridge fight 1v1 and 2v2 left the Duels too (the owner, 29/11:
+  # "Supprimer LE MOD BRIDGE FIGHT dans Duel"): hidden from the selector, /duel and the NPCs, their
+  # stats kept; the Ranked Bridge Fight 1v1 left too ("Oui enleve le aussi").
   bridge-fight-1v1:
     nom: "&aBridge fight 1v1"
     categorie: duels
     groupe: bridge-fight
+    cache: true
     icone: WOOL
     equipes: 2
     joueurs-par-equipe: 1
@@ -1326,6 +3246,7 @@ modes:
     nom: "&aBridge fight 2v2"
     categorie: duels
     groupe: bridge-fight
+    cache: true
     icone: WOOL
     equipes: 2
     joueurs-par-equipe: 2
@@ -1336,60 +3257,85 @@ modes:
       - "two on one platform: when a"
       - "whole team is out, the other"
       - "scores. First to 5."
-  block-fight-1v1:
-    nom: "&aBlock placement 1v1"
+  top-bridge-1v1:
+    nom: "&aTop Bridge 1v1"
     categorie: duels
-    groupe: block-placement
-    icone: SANDSTONE
+    groupe: top-bridge
+    icone: LADDER
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
-    kit: [WOOD_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 64", "ENDER_STONE 12", "WOOL 64", "LADDER 16"]
+    # the fight kit: diamond leggings and boots, a leather helmet and chestplate in the team's
+    # colour, all with Protection IV; 10 wool to clutch (Abel, 12/12: « Dans les mods top fight rajoute des block, 10 block pour pouvoir laisser le joeur clutch »);
+    # Ranked Top Bridge 1v1 and Red Rover Top Bridge play this kit (kit-de:)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "WOOL 10"]
     description:
-      - "On the block placement maps,"
-      - "as on Minemen: each hit is a"
-      - "point, the void costs 10."
-      - "Build, clutch, knock them off:"
-      - "first to 100."
-  block-fight-2v2:
-    nom: "&aBlock placement 2v2"
+      - "On top of the top bridge of"
+      - "Antenna, on the 20 RBW maps:"
+      - "no bed, rounds of one life,"
+      - "10 wool to clutch. The first"
+      - "to 5 points wins."
+  top-bridge-2v2:
+    nom: "&aTop Bridge 2v2"
     categorie: duels
-    groupe: block-placement
-    icone: SANDSTONE
+    groupe: top-bridge
+    icone: LADDER
     equipes: 2
     joueurs-par-equipe: 2
     classe: false
-    kit: [WOOD_SWORD, WOOD_PICKAXE, WOOD_AXE, SHEARS, "WOOL 64", "ENDER_STONE 12", "WOOL 64", "LADDER 16"]
+    # the fight kit: diamond leggings and boots, a leather helmet and chestplate in the team's
+    # colour, all with Protection IV; 10 wool to clutch (Abel, 12/12, as Top Bridge 1v1); Top Bridge
+    # Rotation 2v2 plays this kit (kit-de:)
+    kit: [STONE_SWORD, "GOLDEN_APPLE 64", "WOOL 10"]
     description:
-      - "Block placement, two against"
-      - "two: each hit is a point,"
-      - "the void costs 10. First to 100."
-  lobby-fight-1v1:
-    nom: "&aLobby Fight 1v1"
+      - "Top Bridge, two against two,"
+      - "10 wool to clutch: the first"
+      - "team to 5 points."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): a party of three with RagoBot plays a 2v2 where the teams
+  # change at each round, each one with each of the three others in turn (rotation-2v2 in the
+  # config.yml of rago-bedwars); a party of three without it is asked to invite it
+  top-bridge-rotation-2v2:
+    nom: "&aTop Bridge Rotation 2v2"
     categorie: duels
-    icone: ENDER_PEARL
+    groupe: top-bridge
+    icone: LADDER
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    # the kit of Top Bridge 2v2, as each player arranged it
+    kit-de: top-bridge-2v2
+    description:
+      - "Three friends and RagoBot: the"
+      - "teams change each round, each"
+      - "plays with each. Rounds of one"
+      - "life: the most rounds won win."
+  # KB displace 1v1 left the menus (the owner, 23/11): its records and wins stay in the data
+  block-edit-duel:
+    nom: "&aBlock edit 1v1"
+    categorie: duels
+    icone: SHEARS
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
-    # no kit of its own: the kit of the FFA (ffa:), as each player arranged it, with diamond
-    # leggings and boots, a leather helmet and chestplate in the team's colour, Protection IV
+    kit: [WOOD_SWORD, SHEARS, "WOOL 64"]
     description:
-      - "In the waiting lobby of Archway"
-      - "FFA, with the kit of the FFA:"
-      - "rounds of one life, knock them"
-      - "out; the first to 5 points wins."
+      - "A wall of wool between you:"
+      - "open, hit, close before they hit"
+      - "you back. First to 5."
+  # the Warm-up Arena with blocks (Abel, 8/12); before 8/12: Block placement arena
   block-fight-arena:
-    nom: "&cBlock placement arena"
+    nom: "&bWarm-up Arena: Blocks"
     categorie: arenes
-    icone: SANDSTONE
+    icone: "WOOL:4"
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "Block placement in an arena,"
-      - "with everyone: wool and shears,"
-      - "no damage, knock them off. The"
-      - "blocks break after 15 seconds."
+      - "The Warm-up Arena with blocks:"
+      - "wool and shears, the hits only"
+      - "push: knock them off into the"
+      - "void. Your blocks break after"
+      - "15 seconds."
   clutch-scenario-1v1:
     nom: "&6Clutch scenario 1v1"
     categorie: ranked
@@ -1402,42 +3348,50 @@ modes:
       - "A real RBW game: one of you"
       - "has no bed and must clutch,"
       - "the other's bed is defended."
-  clutch-scenario-2v2:
-    nom: "&6Clutch scenario 2v2"
+  # 1v2 to 1v4, as Invis Practice and the Bed Break Simulator (the owner's choice, 22/11, in place of
+  # the 2v2, 3v3 and 4v4): the players come as one team, the game draws the one alone.
+  clutch-scenario-1v2:
+    nom: "&6Clutch scenario 1v2"
     categorie: ranked
     groupe: clutch-scenario
     icone: IRON_CHESTPLATE
-    equipes: 2
-    joueurs-par-equipe: 2
-    classe: false
-    description:
-      - "A real RBW game, 2v2: one"
-      - "team has no bed and clutches,"
-      - "the other's bed is defended."
-  clutch-scenario-3v3:
-    nom: "&6Clutch scenario 3v3"
-    categorie: ranked
-    groupe: clutch-scenario
-    icone: IRON_CHESTPLATE
-    equipes: 2
+    equipes: 1
     joueurs-par-equipe: 3
+    format: 1v2
     classe: false
     description:
-      - "A real RBW game, 3v3: one"
-      - "team has no bed and clutches,"
-      - "the other's bed is defended."
-  clutch-scenario-4v4:
-    nom: "&6Clutch scenario 4v4"
+      - "A real RBW game: the player"
+      - "alone has no bed and must"
+      - "clutch, the bed of the 2"
+      - "others is defended."
+  clutch-scenario-1v3:
+    nom: "&6Clutch scenario 1v3"
     categorie: ranked
     groupe: clutch-scenario
     icone: IRON_CHESTPLATE
-    equipes: 2
+    equipes: 1
     joueurs-par-equipe: 4
+    format: 1v3
     classe: false
     description:
-      - "A real RBW game, 4v4: one"
-      - "team has no bed and clutches,"
-      - "the other's bed is defended."
+      - "A real RBW game: the player"
+      - "alone has no bed and must"
+      - "clutch, the bed of the 3"
+      - "others is defended."
+  clutch-scenario-1v4:
+    nom: "&6Clutch scenario 1v4"
+    categorie: ranked
+    groupe: clutch-scenario
+    icone: IRON_CHESTPLATE
+    equipes: 1
+    joueurs-par-equipe: 5
+    format: 1v4
+    classe: false
+    description:
+      - "A real RBW game: the player"
+      - "alone has no bed and must"
+      - "clutch, the bed of the 4"
+      - "others is defended."
   attack-defense-1v1:
     nom: "&6Attack and defense 1v1"
     categorie: ranked
@@ -1482,11 +3436,13 @@ modes:
     cache: true
     # the items of the three attack kits (Classic, Fireball, Fighter) of the bedwars plugin, to
     # arrange in the kit editor: each kit puts its items in their slots; a kit's Iron or Wooden
-    # Pickaxe takes the slot of the Golden one. The defenders have no kit: their forge full.
-    kit: [STONE_SWORD, GOLD_PICKAXE, "WOOL 64", "WOOL 64", FIREBALL, GOLDEN_APPLE, "LADDER 8", STICK]
+    # Pickaxe takes the slot of the Golden one, its Stone or Wooden Axe that of the Iron one (the
+    # axe and the shears last, so that the layouts saved before them stay as they were). The
+    # defenders have no kit: their forge full.
+    kit: [STONE_SWORD, GOLD_PICKAXE, "WOOL 64", "WOOL 64", FIREBALL, GOLDEN_APPLE, "LADDER 8", STICK, IRON_AXE, SHEARS]
     description:
       - "Archway or Invasion: attack"
-      - "from the top bridge with one of"
+      - "from the top with one of"
       - "3 kits and break the bed; the"
       - "defenders have their forge full."
       - "3-minute rounds, each in turn."
@@ -1548,42 +3504,214 @@ modes:
       - "One attacker against four"
       - "defenders: 5 players, each"
       - "attacks once, in turn."
-  partie-privee:
-    nom: "&6Private game"
+  # Chase (Abel, 29/11): one team of 3, split by the game, on a Bed Wars map of eight teams: one
+  # alone runs from the two others, one life each, no bed; each one alone in turn (chase: in the
+  # config.yml of rago-bedwars)
+  chase-1v2:
+    nom: "&6Chase"
+    categorie: ranked
+    icone: DIAMOND_CHESTPLATE
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v2
+    classe: false
+    description:
+      - "One runs alone, two chase:"
+      - "one life each, no bed. Kill"
+      - "both or survive 3 minutes."
+      - "Each runs alone in turn, the"
+      - "most points win."
+  # The Private games (the owner's answers of 22/11: they replace the Private game, RBW 1v1 to 4v4,
+  # and the Private top bridge): Bedwars Normal, see parties-privees-equipes. Its two sizes below
+  # are not in the selector (cache: true): the leader chooses one of their maps after the click.
+  bedwars-normal:
+    nom: "&6Bedwars Normal"
     categorie: ranked
     groupe: prive
-    icone: NAME_TAG
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 1
+    format: "2 to 16"
+    classe: false
+    description:
+      - "A Bed Wars game with your party,"
+      - "as on Hypixel: choose a map of"
+      - "4s or 2s, then everyone their"
+      - "team. 2 to 16 players."
+  bedwars-normal-4s:
+    nom: "&6Bedwars Normal"
+    categorie: ranked
+    icone: BED
+    equipes: 4
+    joueurs-par-equipe: 4
+    format: 4s
+    classe: false
+    cache: true
+  bedwars-normal-2s:
+    nom: "&6Bedwars Normal"
+    categorie: ranked
+    icone: BED
+    equipes: 8
+    joueurs-par-equipe: 2
+    format: 2s
+    classe: false
+    cache: true
+  # FFA Archway (the owner's choice of 23/11): the FFA of Archway FFA with the party alone, in a
+  # copy of the map of its own, each for themselves, as the FFA (its kit as each player arranged
+  # it, kit-de: ffa), in no stats; it ends after 30 minutes with the kills leaderboard of the game
+  # (ffa-privee-minutes in the config.yml of RagoBedwars). Its game, ffa-archway-partie, is not in
+  # the selector (cache: true): 16 teams of one, a party of 2 to 16 players, one in each.
+  ffa-archway:
+    nom: "&6FFA Archway"
+    categorie: ranked
+    groupe: prive
+    icone: STONE_SWORD
+    equipes: 2
+    joueurs-par-equipe: 1
+    format: "2 to 16"
+    classe: false
+    description:
+      - "The FFA of Archway with your"
+      - "party alone, each for"
+      - "themselves: 30 minutes, then"
+      - "the kills leaderboard."
+      - "2 to 16 players."
+  ffa-archway-partie:
+    nom: "&6FFA Archway"
+    categorie: ranked
+    icone: STONE_SWORD
+    equipes: 16
+    joueurs-par-equipe: 1
+    format: "2 to 16"
+    classe: false
+    cache: true
+    kit-de: ffa
+  # Bed Wars Challenges (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): a game of
+  # Ranked Bedwars without ELO (challenges: in the config.yml of rago-bedwars) where each player may
+  # take on one of 10 challenges in the menu of the countdown; won with it kept, its title for good
+  # (/challenges). Last in the Bedwars Modes, as each new mode
+  bedwars-challenges-1v1:
+    nom: "&6Bed Wars Challenges 1v1"
+    categorie: ranked
+    groupe: bedwars-challenges
+    icone: FIREWORK
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # out of the menus (Abel, 8/12: « Ranked Bedwars Challenge : Enlever »): its code, records and stats stay
+    cache: true
     description:
-      - "A real private RBW game with your"
-      - "party: 1v1, 2v2, 3v3 or 4v4, the"
-      - "size follows the party."
-  top-bridge-prive:
-    nom: "&6Private top bridge"
+      - "Ranked Bedwars, one against"
+      - "one, with a challenge: win"
+      - "with it kept for its title."
+  bedwars-challenges-2v2:
+    nom: "&6Bed Wars Challenges 2v2"
     categorie: ranked
-    groupe: prive
-    icone: LADDER
+    groupe: bedwars-challenges
+    icone: FIREWORK
     equipes: 2
-    joueurs-par-equipe: 1
+    joueurs-par-equipe: 2
     classe: false
+    # out of the menus (Abel, 8/12: « Ranked Bedwars Challenge : Enlever »): its code, records and stats stay
+    cache: true
     description:
-      - "A practice with your party on"
-      - "the top bridge: no bed, back on"
-      - "top at each death, 30 minutes."
-      - "1v1 or 2v2, as the party."
-  sumo:
-    nom: "&aSumo duel"
+      - "Ranked Bedwars, two against"
+      - "two, each with a challenge of"
+      - "their own, or none."
+  lobby-fight-1v1:
+    nom: "&aLobby Fight 1v1"
     categorie: duels
-    icone: SLIME_BALL
+    icone: ENDER_PEARL
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
+    # the kit of Lobby Fight FFA (lobby-fight-ffa:), as each player arranged it, with Haste and
+    # diamond leggings and boots, a leather helmet and chestplate in the team's colour, Protection IV
+    kit-de: lobby-fight-ffa
     description:
-      - "Knock the other player off"
-      - "the platform: great for"
-      - "working on knockback."
+      - "In the waiting lobby of Archway"
+      - "FFA, with the kit of Lobby Fight:"
+      - "rounds of one life, knock them"
+      - "out; the first to 3 points wins."
+  # Red Rover (plan 6.5): three players (a party of three, or three of the queue), 1v1 in turn on
+  # the sumo platform, at the wall of the block edit, on the block placement maps, on the top bridge
+  # (RagoBedwars); the rules in red-rover of RagoPractice's config.yml
+  red-rover-sumo:
+    nom: "&aRed Rover Sumo"
+    categorie: duels
+    groupe: red-rover
+    icone: LEASH
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    description:
+      - "Three players, 1v1 in turn"
+      - "on the sumo platform: who"
+      - "waits watches the 1v1."
+  red-rover-block-edit:
+    nom: "&aRed Rover Block Edit"
+    categorie: duels
+    groupe: red-rover
+    icone: SHEARS
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    # the kit of the block edit duel, as each player arranged it
+    kit-de: block-edit-duel
+    description:
+      - "Three players, 1v1 in turn"
+      - "at the wall of wool: a clean"
+      - "edit wins the 1v1."
+  red-rover-block-placement:
+    nom: "&aRed Rover Block Placement"
+    categorie: duels
+    groupe: red-rover
+    icone: "WOOL:4"
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    # the kit of the block placement 1v1, as each player arranged it
+    kit-de: block-fight-1v1
+    description:
+      - "Three players, 1v1 in turn"
+      - "on the block placement maps:"
+      - "a hit +1, the void +10, first"
+      - "to 10 wins the 1v1."
+  red-rover-top-bridge:
+    nom: "&aRed Rover Top Bridge"
+    categorie: duels
+    groupe: red-rover
+    icone: LADDER
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    # the kit of Top Bridge 1v1, as each player arranged it
+    kit-de: top-bridge-1v1
+    description:
+      - "Three players, 1v1 in turn"
+      - "on the top bridge: a round"
+      - "of one life wins the 1v1."
+  # Abel, 29/11 (« des mods 2v2 a 3 »): the Red Rover of Top Bridge on the bridge of Top BedFight
+  red-rover-top-bed-fight:
+    nom: "&aRed Rover Top BedFight"
+    categorie: duels
+    groupe: red-rover
+    icone: IRON_BLOCK
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    # the kit of Top BedFight 1v1, as each player arranged it
+    kit-de: top-bed-fight-1v1
+    description:
+      - "Three players, 1v1 in turn"
+      - "on the bridge of Top BedFight:"
+      - "a round of one life wins the"
+      - "1v1."
   boxing:
     nom: "&aBoxing"
     categorie: duels
@@ -1596,30 +3724,17 @@ modes:
       - "First to 100 hits,"
       - "to work on your combos."
       - "/speed: Speed II off or on."
-  kb-displace:
-    nom: "&aKB displace 1v1"
+  sumo:
+    nom: "&aSumo duel"
     categorie: duels
-    icone: STICK
+    icone: LEASH
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
-    kit: [STONE_SWORD]
     description:
-      - "A real top fight: run along the"
-      - "bridge and knock the defender"
-      - "off sideways. Roles swap each hit."
-  block-edit-duel:
-    nom: "&aBlock edit 1v1"
-    categorie: duels
-    icone: SHEARS
-    equipes: 2
-    joueurs-par-equipe: 1
-    classe: false
-    kit: [WOOD_SWORD, SHEARS, "WOOL 64"]
-    description:
-      - "A wall of wool between you:"
-      - "open, hit, close before they hit"
-      - "you back. First to 5."
+      - "Knock the other player off"
+      - "the platform: great for"
+      - "working on knockback."
   fireball:
     nom: "&aFireball fight"
     categorie: duels
@@ -1633,11 +3748,262 @@ modes:
       - "their bed, the last one"
       - "standing wins. Blasts and"
       - "falls do no damage."
+  # FUN PRACTICE (plan 6.1). The Fireball Fight of the knockback (not the one above, with beds):
+  # three players at once, each for themselves (the owner's ask of 22/11): a party of three, or
+  # three of the queue. The fireballs as many as the player likes, one every half second, unless
+  # fireball-knockback in the config.yml of RagoPractice says how many; the double jump from the
+  # start (no feather); wool that never runs out, each block gone after a few seconds; no hits.
+  # In other sizes too, in one item (the owner, 28/11: "Oui 1v1 1v1v1 ou meme 1v1v1v1 et meme par
+  # team quand les joueurs lance en party"): 1v1, 1v1v1v1 (one team of four, each for themselves
+  # as in the 1v1v1), and 2v2 and 3v3 in teams; one kit, that of fireball-knockback. A party plays
+  # the size it clicked if that one takes it, else the smallest that does (2: the 1v1, 3: the
+  # 1v1v1, 4: the 1v1v1v1 or the 2v2, 5 or 6: the 3v3); a party of 3 that clicks the 2v2 or the
+  # 3v3 plays the 1v1v1, not two against one (the owner, 28/11, night).
+  fireball-knockback-1v1:
+    nom: "&dFireball Fight 1v1"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "One against one on a big"
+      - "platform over the void:"
+      - "knock them off with"
+      - "fireballs. Double jump, and"
+      - "wool that goes fast."
+  fireball-knockback:
+    nom: "&dFireball Fight 1v1v1"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 1
+    joueurs-par-equipe: 3
+    format: 1v1v1
+    classe: false
+    kit: ["FIREBALL 64", "WOOL 64"]
+    description:
+      - "Three players on a big"
+      - "platform over the void:"
+      - "knock them off with"
+      - "fireballs. Double jump, and"
+      - "wool that goes fast. No"
+      - "hits, no damage."
+  fireball-knockback-1v1v1v1:
+    nom: "&dFireball Fight 1v1v1v1"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 1
+    joueurs-par-equipe: 4
+    format: 1v1v1v1
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "Four players, each for"
+      - "themselves: the last one on"
+      - "the platform wins the round."
+  fireball-knockback-2v2:
+    nom: "&dFireball Fight 2v2"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "Two against two: the last"
+      - "team on the platform wins"
+      - "the round."
+  fireball-knockback-3v3:
+    nom: "&dFireball Fight 3v3"
+    categorie: fun
+    groupe: fireball-knockback
+    icone: FIREBALL
+    equipes: 2
+    joueurs-par-equipe: 3
+    classe: false
+    kit-de: fireball-knockback
+    description:
+      - "Three against three: the"
+      - "last team on the platform"
+      - "wins the round."
+  snowball-spleef:
+    nom: "&dSnowball Spleef"
+    categorie: fun
+    icone: SNOW_BALL
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit: [DIAMOND_SPADE]
+    description:
+      - "Break the snow under them:"
+      - "each block gives a snowball"
+      - "that breaks the snow too,"
+      - "or pushes them. Two floors,"
+      - "no hand hits: don't fall!"
+  # Parkour Duel (the owner's choice of 22/11): a race on RagoPractice's course, each side on its
+  # own lane; a fall takes the player back to their last checkpoint. No kit, no hits.
+  parkour-duel:
+    nom: "&dParkour Duel"
+    categorie: fun
+    icone: FEATHER
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Race them on your own lane:"
+      - "five sections, four"
+      - "checkpoints. A fall takes"
+      - "you back to the last one."
+      - "First to the finish wins!"
+  # Capture the Flag (plan 6.2), The Bridge: played by RagoBedwars on its map CtfBridge; the kit of
+  # The Bridge (Hypixel's), in leather armour of the team without the cap; the clay in the team's
+  # colour, the pickaxe with Efficiency II, the arrow back 3.5 seconds after being shot. The two
+  # sizes share one kit.
+  ctf-bridge-1v1:
+    nom: "&dCTF The Bridge 1v1"
+    categorie: fun
+    groupe: ctf-bridge
+    icone: BOW
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit: [IRON_SWORD, BOW, DIAMOND_PICKAXE, "STAINED_CLAY 64", "STAINED_CLAY 64", "GOLDEN_APPLE 8", "", "", ARROW]
+    description:
+      - "The Bridge with a flag: take"
+      - "theirs at the back of their"
+      - "base and bring it home over"
+      - "the bridge to capture it."
+  ctf-bridge-2v2:
+    nom: "&dCTF The Bridge 2v2"
+    categorie: fun
+    groupe: ctf-bridge
+    icone: BOW
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    kit-de: ctf-bridge-1v1
+    description:
+      - "CTF The Bridge, two against"
+      - "two: one takes their flag,"
+      - "the other guards yours."
+  ctf-castle-2v2:
+    nom: "&dCTF Castle 2v2"
+    categorie: fun
+    groupe: ctf-castle
+    icone: IRON_SWORD
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "Castle against castle, a mid"
+      - "between: Bed Wars with a flag"
+      - "in each keep in place of the"
+      - "bed. Bring theirs to yours."
+  ctf-castle-4v4:
+    nom: "&dCTF Castle 4v4"
+    categorie: fun
+    groupe: ctf-castle
+    icone: IRON_SWORD
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "CTF Castle, four against four:"
+      - "defend your keep, raid theirs."
+  # 2012 Bedwars (the owner's ask of 27/11), in the place of 2017 Bedwars, whose stats are not kept
+  # (as every mode of the Fun Practice): a rush of 2012, four against four on its own map, each
+  # team hides its bed in the first minute; played by RagoBedwars (bedwars-2012 and
+  # bedwars-2012-classique in its jeux:), with or without the diamonds and the emeralds. In 1v1 and
+  # 2v2 too (the owner, 28/11, evening: "Bedwars 2012 pouvoir jouer en 1v1 ou 2v2"), on the same map.
+  bedwars-2012-1v1:
+    nom: "&d2012 Bedwars 1v1"
+    categorie: fun
+    groupe: bedwars-2012
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "A rush of 2012, one against"
+      - "one: hide your bed in the"
+      - "first minute. Clay, diamonds"
+      - "and emeralds, no upgrades."
+  bedwars-2012-2v2:
+    nom: "&d2012 Bedwars 2v2"
+    categorie: fun
+    groupe: bedwars-2012
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "A rush of 2012, two against"
+      - "two: hide your bed in the"
+      - "first minute. Clay, diamonds"
+      - "and emeralds, no upgrades."
+  bedwars-2012:
+    nom: "&d2012 Bedwars 4v4"
+    categorie: fun
+    groupe: bedwars-2012
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "A rush of 2012, four against"
+      - "four: hide your bed in the"
+      - "first minute. Clay, diamonds"
+      - "and emeralds, no upgrades."
+  bedwars-2012-classique:
+    nom: "&d2012 Bedwars Classic"
+    categorie: fun
+    groupe: bedwars-2012
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    description:
+      - "The same rush without the"
+      - "diamonds and the emeralds:"
+      - "the forges of the bases only."
+  # 2017 Bedwars (Fast Bedwars of plan 6.1) out of the menus (the owner, 27/11: 2012 Bedwars in its
+  # place): hidden (cache: true), kept for the bots of the CI that play its 1v1 and its 2v2
+  # (fast-bots.mjs, and the private games of test-equipes in run-arena-test.sh); its settings in the
+  # config.yml of RagoBedwars (fast-bedwars:).
+  fast-bedwars-1v1:
+    nom: "&d2017 Bedwars 1v1"
+    categorie: fun
+    cache: true
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Bed Wars made fast: faster"
+      - "forges, earlier events, the"
+      - "beds gone at 15 minutes, a"
+      - "smaller shop, no upgrades."
+  fast-bedwars-2v2:
+    nom: "&d2017 Bedwars 2v2"
+    categorie: fun
+    cache: true
+    icone: BED
+    equipes: 2
+    joueurs-par-equipe: 2
+    classe: false
+    description:
+      - "2017 Bedwars, two against"
+      - "two: rush fast, defend fast."
   clutch:
     nom: "&bBlock clutch"
     categorie: entrainement
     groupe: clutch
-    icone: LADDER
+    icone: SANDSTONE
     # "Start here" in the menus: the first training of a new player (one mode or more)
     commencer-ici: true
     equipes: 1
@@ -1654,7 +4020,7 @@ modes:
     nom: "&bBlock clutch: top fight"
     categorie: entrainement
     groupe: clutch
-    icone: WOOL
+    icone: "WOOL:14"   # a red wool again (the owner, 1/12)
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -1662,21 +4028,11 @@ modes:
       - "The block clutch on a top"
       - "fight platform, at the build"
       - "limit: no block above it."
-  block-in:
-    nom: "&bBlock in practice"
-    categorie: entrainement
-    icone: ENDER_STONE
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "Drop on a bed defense, block"
-      - "yourself in and dig to the bed:"
-      - "the time of each layer."
   fast-defense:
     nom: "&bFast defense"
     categorie: entrainement
-    icone: OBSIDIAN
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: "STAINED_GLASS:14"
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -1697,84 +4053,8 @@ modes:
       - "Break a block of the wall, hit"
       - "the bot behind it, put the block"
       - "back before it hits you."
-  extend-practice:
-    nom: "&bExtend practice"
-    categorie: entrainement
-    icone: QUARTZ_BLOCK
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "Double and triple extends:"
-      - "jump a gap too long, extend"
-      - "your wool in the air (5+1,"
-      - "6+0, 6+1, 7+0, 7-1, 7-2)."
-      - "Chain: 10 pads in a row,"
-      - "no stop. Ladders included."
-  block-extend:
-    nom: "&bBlock extend"
-    categorie: entrainement
-    icone: WOOL
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "As in a real bed fight: take"
-      - "a hit on the bridge, save"
-      - "yourself with your wool."
-      - "Gold, Diamond, Emerald: the"
-      - "hit comes from your look."
-      - "Wool and ladders."
-  bridge-chrono:
-    nom: "&bTimed bridge"
-    categorie: entrainement
-    icone: SANDSTONE
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "Bridge 16, 32 or 64 blocks"
-      - "against the clock, with any"
-      - "technique: straight or"
-      - "diagonal, flat or uphill."
-      - "A record for each course."
-  ladder-practice:
-    nom: "&bLadder practice"
-    categorie: entrainement
-    icone: LADDER
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "Block-ladder clutch: jump from"
-      - "4 to 24 blocks, wool and a"
-      - "ladder before the ground."
-  pearl-practice:
-    nom: "&bPearl practice"
-    categorie: entrainement
-    icone: ENDER_PEARL
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "A new Bed Wars map each try:"
-      - "pearl onto an island, back"
-      - "after a hit, and the pearl"
-      - "block clutch: to the wall of"
-      - "an island, then wool under you."
-  fireball-practice:
-    nom: "&bFireball practice"
-    categorie: entrainement
-    icone: FIREBALL
-    equipes: 1
-    joueurs-par-equipe: 1
-    classe: false
-    description:
-      - "A new Bed Wars map each try:"
-      - "fireball jump a broken bridge,"
-      - "knock bridgers and rushers"
-      - "into the void, and hit their"
-      - "fireballs back."
+  # Pearl practice and Fireball practice left the menus (the owner, 23/11): their records stay in
+  # RagoPractice's data
   shop-practice:
     nom: "&bFast Shop"
     categorie: entrainement
@@ -1787,45 +4067,217 @@ modes:
       - "as you can, with your own"
       - "Hypixel quick buy (copy it"
       - "in one click: the book)."
-  combo-bot:
-    nom: "&bCombo bot"
+  extend-practice:
+    nom: "&bExtend practice"
     categorie: entrainement
-    icone: SKULL_ITEM
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: PISTON_BASE
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "An AI that fights as a player:"
-      - "sprint hits, strafes, w-taps,"
-      - "jump resets. Easy to Expert:"
-      - "combo it without being hit."
-  kb-displace-bot:
-    nom: "&bKB displace against a bot"
+      - "Double and triple extends:"
+      - "jump a gap too long, extend"
+      - "your wool in the air (5+1,"
+      - "6+0, 6+1, 7+0, 7-1, 7-2)."
+      - "Chain: 10 pads in a row,"
+      - "no stop. Ladders included."
+  # Block extend on the owner's map Double Block Ladder (28/11, evening), RagoBot hits (RagoPractice)
+  block-extend:
+    nom: "&bBlock extend"
     categorie: entrainement
-    icone: STICK
+    icone: WOOL
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "Run, turn your head, hit: knock"
-      - "the bot off sideways. Back at"
-      - "the start after each hit."
-  bow-training:
-    nom: "&bBow training"
+      - "RagoBot hits you over a pit:"
+      - "double extend, wool and"
+      - "ladders. Five levels, the"
+      - "dyes: more knockback each."
+  ladder-practice:
+    nom: "&bLadder practice"
     categorie: entrainement
-    icone: BOW
+    icone: LADDER
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
     description:
-      - "On Archway: bots bridge from"
-      - "the middle to your base, knock"
-      - "them off with your bow. Hits,"
-      - "accuracy, the longest shot."
+      - "Block-ladder clutch: jump from"
+      - "4 to 24 blocks, wool and a"
+      - "ladder before the ground."
+  block-in:
+    nom: "&bBlock in practice"
+    categorie: entrainement
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: GOLD_PICKAXE
+    icone-brillante: true
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Drop on a bed defense, block"
+      - "yourself in and dig to the bed:"
+      - "the time of each layer."
+  # Block Pattern Practice (the owner's ask of 27/11), played by RagoPractice: the techniques of his
+  # video Block Method, one level each (#1 to #34), RagoBot running at the player.
+  block-pattern-practice:
+    nom: "&bBlock Pattern Practice"
+    categorie: entrainement
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: REDSTONE
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "RagoBot runs at you: place the"
+      - "blocks of the technique, then"
+      - "hit it first. 34 techniques"
+      - "of Block Method, the dyes."
+  bridge-chrono:
+    nom: "&bTimed bridge"
+    categorie: entrainement
+    groupe: timed-bridge
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: WATCH
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Bridge 16, 32 or 64 blocks"
+      - "against the clock, with any"
+      - "technique: straight or"
+      - "diagonal, flat or uphill, or"
+      - "with a turn. A record for"
+      - "each course."
+  # The timed bridge on a real map (Abel, 4/12: « met une base bedfight comme spawn avec la bonne
+  # height limit [...] le joueur doit build jusqu'au top et centre de la map le plus rapide comme si
+  # il était en vrai game »), alone on a copy of the map (RagoPractice, its maps in its config.yml)
+  bridge-chrono-bed-fight:
+    nom: "&bTimed bridge: Bed Fight"
+    categorie: entrainement
+    groupe: timed-bridge
+    icone: BED
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "From your base of Bed Fight,"
+      - "build up to the build limit"
+      - "and over the middle, as fast"
+      - "as in a real game."
+  # The same on Archway, a map of the RBW queue (Abel, 4/12: « le joueur est sur archway et la meme
+  # chose il doit build au top 2 block par 2 block le plus rapide avec la bonne height limit »)
+  bridge-chrono-rbw:
+    nom: "&bTimed bridge: RBW"
+    categorie: entrainement
+    groupe: timed-bridge
+    # end stone: the defence of a bed in the RBW queue
+    icone: ENDER_STONE
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "From your base of Archway, up"
+      - "to the build limit and over"
+      - "the middle: stairs one block"
+      - "up every two, as fast as you"
+      - "can."
+  # Bed Rush (Abel, 6/12: « Nouveau Mod dans bridge Training : Sur des maps bedwars 4s, cassé le lit
+  # adverse le plus rapidement en bridgant »): on the Bed Wars maps of four teams, alone on a copy
+  # of it (RagoPractice, its maps in its config.yml), to the bed of the base across (Abel, 8/12: « Doit
+  # casser le lit de la team opposé en face »); Aquarium, DreamGroove once the server has it
+  bridge-chrono-bed-rush:
+    nom: "&bTimed bridge: Bed Rush"
+    categorie: entrainement
+    groupe: timed-bridge
+    # red wool: the wool of the red base the player starts from
+    icone: "WOOL:14"
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "On a Bed Wars map of four"
+      - "teams: bridge from your base"
+      - "to the one across the middle"
+      - "and break its bed, as fast as"
+      - "you can."
+  # Ascent (the advanced list of modes, item 9: « roguelite, solo ou duo : 10 étages tirés de nos
+  # Practice » ; Abel: « Finis tout ce que tu as commencé »): the RagoSpire, built by RagoPractice in
+  # each zone (ascent: in its config.yml); ten floors drawn from the trainings, lives, a boon between
+  # two floors, the tower of the day on its own board (/ascent). Alone, or two by two (a teammate is
+  # found in the queue); last in the Practice, as each new mode
+  ascent:
+    nom: "&bAscent Solo"
+    categorie: entrainement
+    groupe: ascent
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 1
+    format: Solo
+    classe: false
+    description:
+      - "Ten floors of Practice to the"
+      - "top of the RagoSpire: bridge,"
+      - "clutch, extend, beds, RagoBot."
+      - "Three lives; a blessing or a"
+      - "curse between two floors."
+  ascent-duo:
+    nom: "&bAscent Duo"
+    categorie: entrainement
+    groupe: ascent
+    icone: BEACON
+    equipes: 1
+    joueurs-par-equipe: 2
+    format: Duo
+    classe: false
+    description:
+      - "The climb two by two, side by"
+      - "side on each floor: the lives"
+      - "are shared, one of you picks"
+      - "the boon, in turn."
+  # Find your sensitivity left the menus (the owner, 22/11, 19h51: "Find your sensivity
+  # supprime"): RagoPractice no longer opens it; its code stays, unplugged.
+  # Rush Defense (Abel, 2/12: « si c'est bien fait c'est excellent »): alone against RagoBot
+  # (ragobot.seul: above) on an island of Ranked Bed Wars (rush-defense: in config.yml of
+  # rago-bedwars); RagoBot rushes the bed in waves, a technique more each wave; no stats
+  rush-defense-solo:
+    nom: "&aRush Defense"
+    categorie: entrainement
+    icone: ENDER_STONE
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus for now (Abel, 4/12: « Deja supprime le mod Rush Defense pour l'instant »)
+    cache: true
+    description:
+      - "Defend your bed on a Ranked"
+      - "Bed Wars island: RagoBot rushes"
+      - "it in waves, a trick more each"
+      - "wave. Score: the waves held."
+  # Block Method 1v1 (the owner's ask of 28/11): alone against RagoBot (ragobot.seul: above), on
+  # the owner's four Bed Fight maps, chosen when joining and changed in game; the kit of Bed Fight
+  # (as each player arranged it), RagoBot too; nobody wins: each death and the blaze rod start
+  # again on the map as it was. In the Practice in the place of Block aim (the owner, 28/11, evening),
+  # out of the Duels
+  block-method-1v1:
+    nom: "&aBlock Method 1v1"
+    categorie: entrainement
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: BRICK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "Alone against RagoBot on a Bed"
+      - "Fight map: it bridges at you as"
+      - "a player. Block it, box it, kill"
+      - "it: the map starts again."
   bow-duel:
     nom: "&aBow duel"
     categorie: duels
-    icone: ARROW
+    icone: BOW
     equipes: 2
     joueurs-par-equipe: 1
     classe: false
@@ -1837,7 +4289,8 @@ modes:
   aim-trainer:
     nom: "&bAim trainer"
     categorie: entrainement
-    icone: BOW
+    # its icon: Abel's list of 29/11 (« Changer les item des menu pour les mods »)
+    icone: DIAMOND_SWORD
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -1846,13 +4299,68 @@ modes:
       - "moving targets. XP for"
       - "each second on the target,"
       - "and a top of the best."
+  # The Combo bot training left the menus (the owner, 22/11: "le combo bot on le supprime"): its
+  # records stay in RagoPractice's data, its fight goes to RagoBot. KB displace against a bot too
+  # (the owner, 23/11), its records kept.
+  # Hypixel Bow Practice (the owner's ask of 27/11), played by RagoPractice on the owner's map
+  # BowPractice: three levels, the dyes change them. Bow training left the menus (the owner, 28/11,
+  # evening: "Bow Training a enlever"), Block aim too (Block Method 1v1 in its place).
+  bow-practice:
+    nom: "&bHypixel Bow Practice"
+    categorie: entrainement
+    icone: BOW
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "A zombie comes along a bridge:"
+      - "knock it off with your bow,"
+      - "then hit it twice in the air."
+      - "Three levels, the dyes."
+  # Course Maker (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; after the Technique
+  # Maker of Voxyl), played by RagoPractice: the players build bridge and clutch courses, the others
+  # play them and vote, and the most liked go into the rotation of the week (courses.yml of
+  # rago-practice; /course). Its own item in the corner of the compass
+  # (boussole: above; Abel, 6/12: « c'est pas un mod practice mais un mod a par »): out of the
+  # menu of the Practice, its category kept for its stats.
+  course-maker:
+    nom: "&bCourse Maker"
+    categorie: entrainement
+    icone: BOOK
+    equipes: 1
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "Build your own bridge or"
+      - "clutch course, play the"
+      - "others' and vote: the most"
+      - "liked go into the rotation"
+      - "of the week."
+  # RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »; game sense): alone
+  # against RagoBot (ragobot.seul: above) on an island of Ranked Bed Wars, a situation of a real
+  # game at each try (rbw-scenarios: in config.yml of rago-bedwars), a record for each; no stats.
+  # Last in the Practice, as each new mode.
+  rbw-scenarios:
+    nom: "&aRBW Scenarios"
+    categorie: entrainement
+    icone: REDSTONE_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    # out of the menus (Abel, 8/12: « RBW Scenario : Enlever pour le moment »): its code, records and stats stay
+    cache: true
+    description:
+      - "Situations of a real Ranked"
+      - "Bed Wars game against RagoBot:"
+      - "stop a rush, beat a respawn,"
+      - "save your bed. A record each."
   # The events a PREMIUM player hosts with /host (RagoPractice): hidden from the selector, the
   # players come in with /join while the server is told about it.
   event-sumo:
     nom: "&aSumo event"
     categorie: duels
     cache: true
-    icone: SLIME_BALL
+    icone: LEASH
     equipes: 1
     joueurs-par-equipe: 1
     classe: false
@@ -1881,3 +4389,86 @@ modes:
     description:
       - "Hosted with /host: everyone at"
       - "once, the last one standing wins."
+  # The Rago Cup's copies of our modes (/cup, coupe-rago: above): played only in the cup, which starts
+  # their games itself (never from a queue, never joined to another game), each with its own stats.
+  # The game, the map and the kit are those of the mode they copy (jeux: and modes: of RagoBedwars),
+  # with a fixed number of places so that the cup fills each game with its group. Last of the modes.
+  cup-bridge-race:
+    nom: "&6Rago Cup: Bridge Race"
+    categorie: duels
+    cache: true
+    icone: GOLD_BLOCK
+    equipes: 8
+    joueurs-par-equipe: 1
+    format: 8 players
+    classe: false
+    description:
+      - "A round of the Rago Cup."
+  cup-rising-void:
+    nom: "&6Rago Cup: Rising Void"
+    categorie: duels
+    cache: true
+    icone: EYE_OF_ENDER
+    equipes: 4
+    joueurs-par-equipe: 1
+    classe: false
+    description:
+      - "A round of the Rago Cup."
+  cup-top-bridge-ffa:
+    nom: "&6Rago Cup: Top Bridge FFA"
+    categorie: duels
+    cache: true
+    icone: LADDER
+    equipes: 16
+    joueurs-par-equipe: 1
+    format: 16 players
+    classe: false
+    kit-de: top-bridge-ffa
+    description:
+      - "A round of the Rago Cup: the"
+      - "most kills in 5 minutes."
+  cup-fireball-royale:
+    nom: "&6Rago Cup: Fireball Royale"
+    categorie: duels
+    cache: true
+    icone: BLAZE_POWDER
+    equipes: 8
+    joueurs-par-equipe: 1
+    format: 8 players
+    classe: false
+    kit-de: bed-fight-1v1
+    description:
+      - "A round of the Rago Cup."
+  cup-battle-royale:
+    nom: "&6Rago Cup: Battle Royale"
+    categorie: duels
+    cache: true
+    icone: FEATHER
+    equipes: 16
+    joueurs-par-equipe: 1
+    format: 16 players
+    classe: false
+    description:
+      - "A round of the Rago Cup."
+  cup-sky-claim:
+    nom: "&6Rago Cup: Sky Claim"
+    categorie: duels
+    cache: true
+    icone: "WOOL:3"
+    equipes: 2
+    joueurs-par-equipe: 4
+    classe: false
+    kit-de: sky-claim-2v2
+    description:
+      - "A round of the Rago Cup."
+  cup-top-bed-fight:
+    nom: "&6Rago Cup: Top BedFight"
+    categorie: duels
+    cache: true
+    icone: IRON_BLOCK
+    equipes: 2
+    joueurs-par-equipe: 1
+    classe: false
+    kit-de: top-bed-fight-1v1
+    description:
+      - "The final of the Rago Cup."

@@ -143,10 +143,10 @@ class NetworkFeaturesTest {
         assertEquals(4, Profiles.nextStreak("2026-11-08", 3, "2026-11-09", "2026-11-08"), "claimed yesterday");
         assertEquals(1, Profiles.nextStreak("2026-11-06", 3, "2026-11-09", "2026-11-08"), "a missed day");
         assertEquals(0, Profiles.nextStreak("2026-11-09", 4, "2026-11-09", "2026-11-08"), "already claimed today");
-        ServerSettings.Points points = new ServerSettings.Points(20, 5, 2, 10, 100, 25);
-        assertEquals(100, points.dailyReward(1));
-        assertEquals(150, points.dailyReward(3));
-        assertEquals(250, points.dailyReward(30), "up to seven days");
+        ServerSettings.Points points = new ServerSettings.Points(20, 5, 2, 10, 25);
+        assertEquals(0, points.streakBonus(1), "the first day: what the Daily Chest gives, no bonus");
+        assertEquals(50, points.streakBonus(3));
+        assertEquals(150, points.streakBonus(30), "up to seven days");
         assertEquals("2026-11-08", StatsPeriod.previousDayKey(java.time.ZonedDateTime.of(2026, 11, 9, 12, 0, 0, 0,
                 StatsPeriod.ZONE).toInstant().toEpochMilli()));
     }
@@ -156,7 +156,23 @@ class NetworkFeaturesTest {
         assertEquals(10, ShopMenu.slotOf(0));
         assertEquals(16, ShopMenu.slotOf(6));
         assertEquals(19, ShopMenu.slotOf(7));
+        // Abel, 3/12: the Rago Shop, the points, a row of space, the ranks and cosmetics, a row of space, the rest
+        assertEquals(5, ShopMenu.MAIN_ROWS);
+        assertEquals(2, ShopMenu.MIDDLE_ROW / 9);
+        assertEquals(ShopMenu.MAIN_ROWS - 1, ShopMenu.LAST_ROW / 9);
         assertTrue(ProfileMenu.bar(0.5f).replaceAll("§.", "").length() == 10);
+        // Abel, 29/11: an empty row between the second row of items and the titles and daily reward
+        assertEquals(6, ProfileMenu.ROWS);
+        assertEquals(5, ProfileMenu.TITLES_SLOT / 9);
+        // Abel, 3/12: in the settings, a row of space between the settings (rows 2 to 4) and Go back
+        assertEquals(6, ProfileMenu.SETTINGS_ROWS);
+        assertEquals(3, ProfileMenu.AUTO_REMATCH_SLOT / 9);
+        assertEquals(3, ProfileMenu.OPPONENT_PING_SLOT / 9);
+        assertEquals(ProfileMenu.SETTINGS_ROWS - 1, ProfileMenu.SETTINGS_BACK_SLOT / 9);
+        assertEquals(4, ProfileMenu.SETTINGS_BACK_SLOT % 9);
+        assertEquals(5, ProfileMenu.DAILY_SLOT / 9);
+        assertEquals(3, ProfileMenu.TITLES_SLOT % 9);
+        assertEquals(5, ProfileMenu.DAILY_SLOT % 9);
     }
 
     @Test
@@ -310,22 +326,41 @@ class NetworkFeaturesTest {
         assertEquals(EloLadder.DEFAULT.divisions().size(), settings.elo().divisions().size());
         assertEquals(35, settings.elo().after(0, true, false));
         assertEquals(5, settings.elo().mvpBonus());
+        // Abel, 3/12: one Ranked Bedwars ELO for the 1v1, 2v2, 3v3 and 4v4 (the 1v1 RBW left)
+        assertEquals(java.util.Arrays.asList("ranked-1v1", "ranked-2v2", "ranked-3v3", "ranked-4v4"),
+                settings.elo().sharing("ranked-3v3"));
+        assertEquals(Collections.singletonList("ranked-sumo"), settings.elo().sharing("ranked-sumo"));
+        // Abel, 3/12: "Renomme 1v1/2v2/3v3/4v4 RBW ELO en just RBW ELO"
+        assertEquals("RBW", settings.elo().sharedName("ranked-4v4"));
+        assertEquals("RBW", settings.elo().sharedName("ranked-1v1"));
+        assertEquals(null, settings.elo().sharedName("ranked-sumo"), "a ranked duel: its own ELO, no shared name");
         assertEquals(20, settings.points().win);
         assertEquals(22, settings.cosmetics().size());
         assertEquals(8, settings.cosmetics(Cosmetic.Type.TRAIL).size());
         assertEquals(2000L, settings.chatCooldownMillis());
         assertTrue(settings.blockRepeats());
-        // the colours of the server, those of the logo: its name in red, the slogan, rago.gg at the bottom of the tab list
+        // the colours of the server, those of the logo: its name in red, the slogan, rago.gg at the bottom of the tab
+        // list, in the yellow of what one can do (the owner's ask of 22/11: less red)
         assertEquals(Arrays.asList(Brand.NAME, Brand.SLOGAN, ""), settings.tabHeader());
         assertEquals(4, settings.tabFooter().size());
         assertEquals(Brand.ADDRESS, settings.tabFooter().get(3));
-        assertEquals(Arrays.asList("§cRAGO PRACTICE §8• §fBed Wars Practice, Ranked & Duels",
-                "§c§lNEW §8» §fHypixel knockback, prestiges & season badges"), settings.motd(), "what it is, then what is new");
-        assertEquals("§c§lRAGO PRACTICE", Brand.NAME, "red, white and grey: the colours of the logo");
-        assertEquals("§c§lRAGO §8» §f", Brand.PREFIX);
-        assertEquals("§crago.gg", Brand.ADDRESS);
+        assertEquals(Arrays.asList("§c§lRAGO §e§lPRACTICE §8• §bBed Wars, Ranked & Duels",
+                "§6§lNEW §8» §eHypixel knockback§7, §eprestiges §7& §eseason badges"), settings.motd(), "what it is, then what is new");
+        assertEquals("§c§lRAGO §e§lPRACTICE", Brand.NAME, "Abel, 4/12: red for the touch of Rago, a clean base as on Hypixel");
+        assertEquals("§c§lRAGO §8» §7", Brand.PREFIX, "the text of the server's messages in grey, not white");
+        // the server list in its middle, as on Hypixel: as much room left and right, to a space
+        for (String line : settings.motd()) {
+            String centred = ServerInfo.centredMotd("  " + line);
+            assertEquals(line, centred.trim(), "the spaces it began with dropped, its own in their place");
+            int left = LobbyWelcome.width(centred) - LobbyWelcome.width(line);
+            int right = ServerInfo.MOTD_WIDTH - LobbyWelcome.width(centred);
+            assertTrue(right >= 0 && Math.abs(left - right) < 2 * LobbyWelcome.width(' '), line + ": " + left + " | " + right);
+        }
+        assertEquals("§erago.gg", Brand.ADDRESS);
         for (String line : settings.announcements()) {
-            assertFalse(line.contains("§e"), "no yellow of the old colours: " + line);
+            // red for RAGO only, yellow for the command or the link
+            assertEquals(1, line.split("§c", -1).length - 1, "one red, the RAGO of the prefix: " + line);
+            assertTrue(line.contains("§e"), "what to type or open, in yellow: " + line);
         }
         assertEquals(Collections.emptyList(), ServerInfo.tooWide(settings.motd()), "each line fits in the server list");
         assertEquals(5, settings.announceMinutes());
@@ -346,6 +381,7 @@ class NetworkFeaturesTest {
         assertEquals(Collections.emptyList(), ServerInfo.tooWide(settings.motd()));
         assertTrue(settings.announcements().get(0).startsWith(Brand.PREFIX));
         assertEquals(EloLadder.DEFAULT.format(450), settings.elo().format(450));
+        assertEquals(Collections.singletonList("ranked-1v1"), settings.elo().sharing("ranked-1v1"), "no shared ELO by default");
         assertEquals(Cosmetic.catalogue().size(), settings.cosmetics().size());
         ServerSettings priced = ServerSettings.load(yaml("boutique:\n  trail-flames: {prix: 10, niveau: 1}\n"));
         assertEquals(10, priced.cosmetics().get("trail-flames").price());

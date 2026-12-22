@@ -11,14 +11,26 @@ commands:
     aliases: [bedwars]
     usage: /bw help
   ffaspawn:
-    description: In the FFA, chooses where you spawn (Archway FFA - Top bridge, Low, Mid or Random).
+    description: In the FFA, chooses where you spawn (Top bridge, Low, Mid, Diamond, Base or Random).
     aliases: [spawnffa]
     usage: /ffaspawn
   kit:
     description: In Attack and Defense and the Bed Break Simulator, chooses your kit for the round.
     aliases: [kits]
     usage: /kit
+  items:
+    description: Gives you one of the new items (Wind Charge, Launch Pad, Grapple Rod...) in a Bed Wars game, to try it.
+    aliases: [gameitems]
+    usage: /items [item|all] [amount]
+    permission: rago.bedwars.admin
+  pickban:
+    description: Pick & Ban Bed Fight, the numbers of each item in the drafts (pick, ban and win rates), for the balance.
+    usage: /pickban [mode]
+    permission: rago.bedwars.admin
 permissions:
   rago.bedwars.admin:
     description: Sets up the Bed Wars maps with /bw.
+    default: op
+  rago.practice.mods:
+    description: The Rago Practice test mods of the player's client hear when an enemy buys obsidian.
     default: op

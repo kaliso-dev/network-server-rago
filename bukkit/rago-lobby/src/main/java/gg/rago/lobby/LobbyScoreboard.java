@@ -8,8 +8,10 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import java.util.function.Predicate;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
+import org.bukkit.World;
 import org.bukkit.entity.Player;
 import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scoreboard.DisplaySlot;
@@ -25,7 +27,9 @@ import org.bukkit.scoreboard.Team;
  * (team {@link #NPC_TEAM}): their names float above them as lines of their own. And it puts every
  * player in a team of their own, whose prefix shows their rank (in a game: their team, as the game
  * says) and whose suffix shows their badge and Network level, above their head: "§c[ADMIN] §cSofiene
- * §6[12✫]" (a name takes one colour there: the middle one of a gradient). In the lobby the tab list
+ * §6[12✫]" (a name takes one colour there: the middle one of a gradient); in the lobby, not the level
+ * when the line above the name shows it (the default); in a game that moves the ELO, the ELO of its
+ * mode in place of the level, which the opponents read above the head and in the tab list. In the lobby the tab list
  * shows the whole look, the gradient too: "§6[12✫] §d[PREMIUM§f+§d] §5So§dfi§fene §d§l✦". The tab list
  * sorts the teams by name: the players of a game first, then the highest ranks. In a game, the
  * sidebar shows the mode and the player's ping, and in a 1v1 the opponent and their ping; a game
@@ -97,6 +101,14 @@ final class LobbyScoreboard {
     private final Map<UUID, String> gamePrefixes = new HashMap<>();
     /** The number of each of those prefixes, the same on every scoreboard: its teams sort together. */
     private final Map<String, Integer> prefixTeams = new HashMap<>();
+    /** The lobby world, where a line floats above the names (HeadLines); null until it is known. */
+    private World lobby;
+    /** In the lobby, the line above this player's name shows their Network level (the default). */
+    private Predicate<Player> levelAbove = player -> false;
+    /** " §7[RAGO]": the tag of the player's clan in the tab list, "" for none. */
+    private java.util.function.Function<UUID, String> clanTag = id -> "";
+    /** The lines of the Rago Cup for its players in the lobby (RagoCup#sidebar), null for the others. */
+    private java.util.function.Function<UUID, List<String>> cupLines = id -> null;
 
     LobbyScoreboard(LobbySettings settings, QueueController queues, StatsBook book, LobbyState state, NameLooks names) {
         this.settings = settings;
@@ -251,10 +263,14 @@ final class LobbyScoreboard {
             }
             String badge = names.shownBadge(id);
             String game = gamePrefixes.get(id);
+            int shownLevel = names.shownLevel(id);
             // A rainbow level (100) in its first colour when it does not fit after the badge.
-            String level = " " + levels.tag(names.shownLevel(id), MAX_TEAM - 1 - (game != null ? 0 : badge.length()));
+            String level = " " + levels.tag(shownLevel, MAX_TEAM - 1 - (game != null ? 0 : badge.length()));
             boolean hidden = other.hasPotionEffect(PotionEffectType.INVISIBILITY);
-            String suffix = game != null ? fit(level) : suffix(badge, level);
+            boolean inLobby = other.getWorld().equals(lobby);
+            String elo = rankedTag(id);
+            String suffix = elo != null ? elo : game != null ? fit(level) : suffix(badge, level, " " + levels.tag(shownLevel, MAX_TEAM - 1),
+                    inLobby && levelAbove.test(other), !inLobby);
             listName(other, game != null ? null : listNameOf(other));
             if (game != null) {
                 Integer order = prefixTeams.get(game);
@@ -271,18 +287,74 @@ final class LobbyScoreboard {
         return tags;
     }
 
+    /**
+     * In a game that moves the ELO (a ranked mode from the queue: not a party's private game nor a
+     * /duel, not watched), what follows the player's name above their head and in the tab list in
+     * place of their Network level (plan 3.6): their ELO in that mode, " §6Gold 245". Null elsewhere,
+     * and for a nicked player, whose ELO would tell who they are.
+     */
+    private String rankedTag(UUID id) {
+        String modeId = state.gameOf(id);
+        GameMode mode = modeId == null ? null : settings.catalog().get(modeId);
+        if (mode == null || !mode.ranked() || state.isWatching(id) || state.isInPrivateGame(id) || state.isUnrated(id)
+                || names.nick(id) != null) {
+            return null;
+        }
+        return eloTag(book.ladder(), book.elo(id, modeId));
+    }
+
+    /** " §6Gold 245": the division and the ELO after a name, or " §61245" when both do not fit in 16 characters. */
+    static String eloTag(EloLadder ladder, int elo) {
+        String full = " " + ladder.format(elo);
+        return full.length() <= MAX_TEAM ? full : fit(" " + ladder.division(elo).colour() + elo);
+    }
+
     /** The badge and the level after the name, or the badge alone when both do not fit in 16 characters. */
     static String suffix(String badge, String level) {
+        return suffix(badge, level, level, false, false);
+    }
+
+    /**
+     * What follows a name above the head (plan 3.5): the badge and the Network level. The badge alone
+     * when the line above the name shows the level already (the lobby's default). When both do not
+     * fit in 16 characters: in the lobby the badge (the level is in the line above or the tab list),
+     * in a training or another game the level, alone in its longest form (levelAlone).
+     */
+    static String suffix(String badge, String level, String levelAlone, boolean levelAbove, boolean levelFirst) {
+        if (levelAbove) {
+            return fit(badge);
+        }
         if ((badge + level).length() <= MAX_TEAM) {
             return badge + level;
         }
+        if (levelFirst) {
+            return fit(levelAlone);
+        }
         return badge.isEmpty() ? fit(level) : fit(badge);
+    }
+
+    /** The tag of the player's clan after their name in the tab list ("" for none, or under a nick). */
+    void setClanTags(java.util.function.Function<UUID, String> clanTag) {
+        this.clanTag = clanTag;
+    }
+
+    /** The Rago Cup: its players in the lobby see its round and its standings instead of the lobby's lines. */
+    void setCupLines(java.util.function.Function<UUID, List<String>> cupLines) {
+        this.cupLines = cupLines;
+    }
+
+    /** The lobby world, and whether the line above a player's name there shows their level. */
+    void setLevelAbove(World lobby, Predicate<Player> levelAbove) {
+        this.lobby = lobby;
+        this.levelAbove = levelAbove;
     }
 
     /** "§7[12✫] §d[PREMIUM§f+§d] §5So§dfi§fene §d§l✦": the level, the rank, the name and the badge, in the tab list. */
     private String listNameOf(Player player) {
         UUID id = player.getUniqueId();
-        return book.levels().tag(names.shownLevel(id)) + " " + names.shownStyled(id, player.getName()) + names.shownBadge(id);
+        String tag = names.nick(id) != null ? null : clanTag.apply(id);
+        return book.levels().tag(names.shownLevel(id)) + " " + names.shownStyled(id, player.getName()) + names.shownBadge(id)
+                + (tag == null ? "" : tag);
     }
 
     /** The name of the player in the tab list (null: their plain name, which the game's team colours). */
@@ -464,6 +536,10 @@ final class LobbyScoreboard {
         if (replay != null) {
             return givenLines(replay, settings.address());
         }
+        List<String> cup = cupLines.apply(player.getUniqueId());
+        if (cup != null) {
+            return givenLines(cup, settings.address());
+        }
         // Few words, room between them: the player, their money and ranked, the server, the address.
         List<String> lines = new ArrayList<>();
         lines.add(blank(0));
@@ -485,19 +561,29 @@ final class LobbyScoreboard {
         }
         lines.add(blank(2));
         lines.add(ChatColor.WHITE + "Ping: " + pingText(pingOf(player)));
-        lines.add(ChatColor.WHITE + "Players: " + ChatColor.GREEN + String.format(java.util.Locale.US, "%,d", Bukkit.getOnlinePlayers().size()));
+        lines.add(ChatColor.WHITE + "Players: " + ChatColor.GREEN + String.format(java.util.Locale.US, "%,d",
+                Math.max(0, Bukkit.getOnlinePlayers().size() - RagoBots.gameBotsOnline())));
         List<GameMode> waiting = queues.queuesOf(player);
         if (!waiting.isEmpty()) {
             lines.add(blank(3));
             // the first queue joined, and how many others: "Queue: Sumo +1"
             lines.add(cut(ChatColor.WHITE + "Queue: " + waiting.get(0).name()
                     + (waiting.size() > 1 ? ChatColor.GRAY + " +" + (waiting.size() - 1) : "")));
-            lines.add(ChatColor.WHITE + "Waiting: " + Brand.ACCENT
-                    + clock(queues.waited(player, System.currentTimeMillis())));
+            long now = System.currentTimeMillis();
+            lines.add(cut(waitingLine(queues.waited(player, now), queues.range(player, now))));
         }
         lines.add(blank(4));
         lines.add(cut(settings.address()));
         return lines;
+    }
+
+    /**
+     * "Waiting: 0:42", and in a ranked queue the ELO of the opponents it may find now, wider as the
+     * player waits: "Waiting: 0:42 (1100-1300)".
+     */
+    static String waitingLine(long waitedMillis, int[] range) {
+        return ChatColor.WHITE + "Waiting: " + Brand.ACCENT + clock(waitedMillis)
+                + (range == null ? "" : ChatColor.GRAY + " (" + range[0] + "-" + range[1] + ")");
     }
 
     /** "45%" for 0.45; never 100% before the level is reached. */

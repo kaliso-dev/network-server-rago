@@ -15,6 +15,7 @@ modes:
   ranked-4v4: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   top-bridge-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   top-bridge-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  top-bridge-rotation-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   skyrise-1v1: [SkyRise]
   skyrise-2v2: [SkyRise]
   skyrise-resources-1v1: [SkyRise]
@@ -25,6 +26,9 @@ modes:
   first-rush-full-duo: [Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc]
   top-bridge-ffa: [Invasion]
   ffa: [ArchwayFFA]
+  # Low Mid FFA Artemis (the owner's ask of 29/11): the FFA on the owner's Artemis for the free for
+  # all, without the top bridge
+  ffa-low-mid-artemis: [LowMidArtemisFFA]
   invis-practice-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   invis-practice-1v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   invis-practice-1v3: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
@@ -33,25 +37,169 @@ modes:
   attack-defense-1v1: [BioHazard]
   attack-defense-2v2: [BioHazard]
   clutch-scenario-1v1: [SkyRise, Archway]
-  clutch-scenario-2v2: [SkyRise, Archway]
-  clutch-scenario-3v3: [SkyRise, Archway]
-  clutch-scenario-4v4: [SkyRise, Archway]
+  clutch-scenario-1v2: [SkyRise, Archway]
+  clutch-scenario-1v3: [SkyRise, Archway]
+  clutch-scenario-1v4: [SkyRise, Archway]
   bed-fight-1v1: [BedFight]
   bed-fight-2v2: [BedFight]
+  bed-fight-1v2: [BedFight]
+  # Swap Bed Fight (Abel, 2/12): the Bed Fight map; in 1v3 only (Abel, 2/12)
+  swap-bed-fight-1v3: [BedFight]
+  # Bed Fight Handicap (Abel, 2/12): the Bed Fight map
+  handicap-bed-fight-1v1: [BedFight]
+  handicap-bed-fight-2v2: [BedFight]
+  handicap-draft-bed-fight-1v1: [BedFight]
+  # Eco Rounds (Abel, 2/12): the Bed Fight map
+  eco-rounds-1v1: [BedFight]
+  eco-rounds-2v2: [BedFight]
+  eco-fixed-budget-1v1: [BedFight]
+  # RBW Roles (the analysis of 5/12): the Bed Fight map
+  rbw-roles-2v2: [BedFight]
+  rbw-roles-4v4: [BedFight]
+  # Bed Wars Challenges (the analysis of 5/12): the maps of Ranked Bedwars
+  bedwars-challenges-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  bedwars-challenges-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  # Rush to Mid (Abel, 13/12: « 1 seule map : Aquarium »): the red and the green base, the mid between them
+  rush-to-mid-1v1: [Aquarium]
+  rush-to-mid-2v2: [Aquarium]
+  # Rising Void (Abel, 2/12): its own island, made by the plugin the first time it is played
+  rising-void-1v1: [RisingVoid]
+  rising-void-2v2: [RisingVoid]
+  rising-void-1v1v1v1: [RisingVoid]
+  # Tower Fast (Abel, 12/12): its own map, made by the plugin the first time it is played
+  tower-fast-1v1: [TowerFast]
+  tower-fast-2v2: [TowerFast]
+  # Fireball Royale (Abel, 12/12; 14/12: « notre propre map fireball royale optimisée pour les fireball »):
+  # RagoBlaze, its own map, made by the plugin the first time it is played (as TowerFast), for the four modes
+  fireball-royale-1v1: [RagoBlaze]
+  fireball-royale-2v2: [RagoBlaze]
+  fireball-royale-1v1v1v1: [RagoBlaze]
+  fireball-royale-8: [RagoBlaze]
+  # Pick & Ban Bed Fight (the vault's list of modes, item 7; Abel, 15/12: « créé de nouvelle map optimizé »):
+  # RagoArsenal and RagoReef, its own maps, made by the plugin the first time they are played (as TowerFast)
+  pick-ban-bed-fight-1v1: [RagoArsenal, RagoReef]
+  pick-ban-bed-fight-2v2: [RagoArsenal, RagoReef]
+  # Battle Royale (Abel, 12/12: « non pas sur une map bedwars, a toi de créé une map »; 13/12: « la map
+  # beaucoup plus grande, avec des régions »): RagoAtlas, the map the plugin makes the first time it is
+  # played (as TowerFast)
+  battle-royale-solo: [RagoAtlas]
+  battle-royale-duo: [RagoAtlas]
+  # Bed Hunt (Abel, 12/12: « on doit cache notre lit dans la map »): RagoWilds, the valley of a survival world
+  # the plugin makes the first time it is played (as TowerFast)
+  bed-hunt-1v1: [RagoWilds]
+  bed-hunt-2v2: [RagoWilds]
+  # Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): RagoSkyway, islands in the sky in a
+  # row the plugin makes the first time it is played (as TowerFast)
+  bridge-race: [RagoSkyway]
+  # Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »; 13/12: checkpoints,
+  # a bigger map): RagoRailway, two stations, two halts and the Junction over the void, made by the plugin
+  # the first time it is played
+  rail-rush-2v2: [RagoRailway]
+  rail-rush-4v4: [RagoRailway]
+  # Breach (Abel, 16/12: « créé de nouvelle map optimizé puor le game sens, le block placement »): RagoKasbah,
+  # a walled desert town over the void with two bomb sites (the Keep's two beds), made by the plugin the
+  # first time it is played
+  breach-2v2: [RagoKasbah]
+  breach-3v3: [RagoKasbah]
+  breach-4v4: [RagoKasbah]
+  # Sky Claim (Abel's list of new modes, item 2; 15/12: « créé de nouvelle map optimizé pour le game sens, le
+  # block placement »): RagoClaim, two sky citadels over a big void with anchors, high and low lanes, made by
+  # the plugin the first time it is played
+  sky-claim-2v2: [RagoClaim]
+  sky-claim-4v4: [RagoClaim]
+  # Living Bed (the third of Abel's list of new modes): RagoHaven, two havens with their keep, the Heart in
+  # the middle, lanterns, watchposts and groves between them, made by the plugin the first time it is played
+  living-bed-3v3: [RagoHaven]
+  living-bed-4v4: [RagoHaven]
+  # Chained (Abel's list of 14/12: Bed Fight 2v2 and 3v3, teammates tied by a chain): RagoMoorings, two
+  # harbour docks over the void, buoys and a mooring in the middle, made by the plugin the first time it
+  # is played
+  chained-2v2: [RagoMoorings]
+  chained-3v3: [RagoMoorings]
+  # Sky Heist (the fourth of Abel's advanced list of modes: an extraction game, 8 to 16 players, solo or
+  # duo): RagoBullion, a treasury city in the sky (the Mint and its Grand Vault, four Bank Quarters, four
+  # Customs Depots, eight extraction pads, sixteen pods), made by the plugin the first time it is played
+  sky-heist-solo: [RagoBullion]
+  sky-heist-duo: [RagoBullion]
+  # Bot Lanes (Abel's advanced list of new modes, item 8: « Bed Wars façon MOBA »): RagoLanes, two keeps
+  # behind their rampart, three lanes over the void with a Tower of each team on each, the Forum and two
+  # Shrines in the middle, made by the plugin the first time it is played
+  bot-lanes-2v2: [RagoLanes]
+  bot-lanes-3v3: [RagoLanes]
+  # Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base »): RagoBastion, two
+  # walled Bastions with towers and gates, the Core in a Sanctum at the back, a Mine of diamonds each, a ruin,
+  # the Forum of the emeralds in the middle, made by the plugin the first time it is played
+  protect-our-base-1v1: [RagoBastion]
+  protect-our-base-2v2: [RagoBastion]
+  protect-our-base-3v3: [RagoBastion]
+  protect-our-base-4v4: [RagoBastion]
+  # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
+  # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
+  emerald-rush-1v1: [RagoQuarry]
+  emerald-rush-2v2: [RagoQuarry]
+  emerald-rush-3v3: [RagoQuarry]
+  # Rush Defense (Abel, 2/12): alone on an island of Ranked Bed Wars against RagoBot
+  rush-defense-solo: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
+  # RBW Scenarios (the analysis of 5/12): alone on an island of Ranked Bed Wars against RagoBot
+  rbw-scenarios: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   top-bed-fight-1v1: [TopBedFight]
+  top-bed-fight-1v2: [TopBedFight]
+  # Chase (Abel, 29/11): the Bed Wars maps of eight teams (doubles)
+  chase-1v2: [Acropolis, Ambush, Aqil, Cascade, Crogorm, Frosted, Gelato, Lighthouse, Lotus, Nebuc]
   lobby-fight-1v1: [ArchwayFFA]
   lobby-fight-ffa: [ArchwayFFA]
   bed-break-simulator-1v1: [Archway, Invasion]
   bed-break-simulator-1v2: [Archway, Invasion]
   bed-break-simulator-1v3: [Archway, Invasion]
   bed-break-simulator-1v4: [Archway, Invasion]
+  red-rover-top-bed-fight: [TopBedFight]
+  red-rover-top-bridge: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  # Capture the Flag: the two maps the plugin makes itself the first time a mode lists them
+  ctf-bridge-1v1: [CtfBridge]
+  ctf-bridge-2v2: [CtfBridge]
+  ctf-castle-2v2: [CtfCastle]
+  ctf-castle-4v4: [CtfCastle]
+  # Fast Bedwars: the 20 maps of the RBW queue, as the ranked modes (to confirm with the owner)
+  # 2012 Bedwars (the owner, 27/11), in the place of 2017 Bedwars: on its own map
+  bedwars-2012-1v1: [Bedwars2012]
+  bedwars-2012-2v2: [Bedwars2012]
+  bedwars-2012: [Bedwars2012]
+  bedwars-2012-classique: [Bedwars2012]
+  # 2017 Bedwars, out of the menus of the lobby (hidden) for the bots of the CI
+  fast-bedwars-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  fast-bedwars-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  # The ranked duels of Bed Wars (plan 3.7, the owner's choice of 22/11): the same game, maps and kit
+  # as their mode of Solo, with their own queue and ELO
+  ranked-bed-fight-1v1: [BedFight]
+  ranked-top-bridge-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
+  # Bedwars Normal, the private game of a party (the owner's answers of 22/11: "toutes les maps
+  # qu'on a, map 2s map 4s"): a classic game on every map of the server, only those of 4 teams for
+  # the 4s and of 8 teams for the 2s (equipes-exactes: below); the lobby's party chooses the map,
+  # then its teams (parties-privees-equipes in the lobby's config.yml)
+  bedwars-normal-4s: toutes
+  bedwars-normal-2s: toutes
+  # FFA Archway, the private FFA of a party (the owner's choice of 23/11): the FFA's map
+  ffa-archway-partie: [ArchwayFFA]
+  # The Rago Cup (/cup in the lobby, Abel's list of new modes, item 6): its copies of our modes, played
+  # only in the cup, each on the maps of the mode it copies (and in its kind of game, jeux: below)
+  cup-bridge-race: [RagoSkyway]
+  cup-rising-void: [RisingVoid]
+  cup-top-bridge-ffa: [Invasion]
+  cup-fireball-royale: [RagoBlaze]
+  cup-battle-royale: [RagoAtlas]
+  cup-sky-claim: [RagoClaim]
+  cup-top-bed-fight: [TopBedFight]
 
 # The modes that are not a classic Bed Wars game, each with its kind of game:
 #   ffa        free for all, open: players join and leave when they like, each for themselves, and
 #              come back at once after a death on the island farthest from the others; the
 #              mode's kit (the lobby's kit editor) and iron armour at each life, a kill heals the
 #              killer; the blocks placed go after 10 seconds, only on the islands of a map that
-#              lists them (iles: in its bedwars.yml, Archway FFA), and never near a spawn
+#              lists them (iles: in its bedwars.yml; the FFA maps list none since 29/11: blocks
+#              everywhere as in a game, but over the build limit, in a base, beside a generator),
+#              never on a spawn; with spawns to choose (apparitions:), 2 seconds of protection
+#              after a spawn, gone at the first hit given
 #   arene      the same with the forges, the diamonds and emeralds and a shop of its own (the
 #              diamonds buy Sharpness, Power II, Strength...), the armour and tools kept as in Bed
 #              Wars, on each bed a defense of three layers ready for top fights, and 3 seconds
@@ -78,9 +226,12 @@ modes:
 #              game, and is whole again each round. The attackers win the round by breaking the bed
 #              and killing the defenders, the defenders by killing the attackers or holding 5 minutes
 #   clutch-scenario  Clutch Scenario: a real game on Sky Rise or Archway, the two teams on opposite
-#              islands; one, drawn at random, has lost its bed already (one life each: clutch),
-#              the other keeps it under the owner's duo defense (end stone, then wool); everyone
-#              in iron armour with a stone sword, no enchantment, no emerald, every forge of the
+#              islands, 1v1 to 1v4 as Invis Practice and the Bed Break Simulator (the owner's
+#              choice, 22/11); one has lost its bed already, with one life (clutch): in 1v1 one of
+#              the two drawn at random, from 1v2 the player alone (drawn at random among the
+#              players of the game); the other keeps it under the owner's duo defense (end stone,
+#              then wool); everyone in iron armour with a stone sword, no enchantment, no emerald,
+#              every forge of the
 #              map full of iron and gold (the empty islands' too), the diamonds at Tier III and the
 #              emeralds at Tier II; each base has its bridges built, to its diamond island and to
 #              mid, and the bedless team's defense stands broken where its bed was
@@ -88,7 +239,172 @@ modes:
 #              map has on it (wood and end stone, breakable as in a game), no forge, no shop, no
 #              upgrade; the mode's kit (the lobby's kit editor) in leather armour of the team's
 #              colour at each life; back while the bed stands, the last team wins; the beds go at
-#              10 minutes, a draw at 15
+#              10 minutes, a draw at 15. In a 1v2 (one team of 3 in the lobby's config.yml), the
+#              player alone is drawn at random (not one of a party) and has the better stuff of
+#              stuff-ameliore: below; when each of the three may play alone (a party of 3, or three
+#              strangers), the 1v2 is played in rounds, each player alone in turn: rotation-1v2
+#   swap-bed-fight  Swap Bed Fight (Abel, 2/12): Bed Fight with one player of each team on the map at
+#              a time, the others watching through their eyes; every swap-bed-fight.secondes-tour
+#              seconds (below) the next one takes over where the other stood, with the same items,
+#              armour and health. Each team plays as one player: back while its bed stands, then out
+#              at its next death. In a 1v3 (one team of 4 in the lobby's config.yml), one plays alone
+#              all the game (not one of a party), the three others in turn
+#   block-method  Block Method 1v1: Bed Fight as a practice, the player alone against a RagoBot that
+#              comes for them (ragobot.seul in the lobby's config.yml), much weaker than the one of
+#              the parties; no clock, no result: each death starts the round again, the map as at the
+#              start; a blaze rod to start it again, a map to go on on another map of the mode
+#   handicap-bed-fight  Bed Fight Handicap (Abel, 2/12): Bed Fight in rounds (handicap-bed-fight:
+#              below); each round won costs its winner a handicap of their choice (no chestplate,
+#              half the wool, no pickaxe, no axe, no shears, a slow respawn, a thin defense), kept
+#              to the end; a round won with handicaps-pour-gagner of them wins the game
+#   handicap-draft-bed-fight  the same, but the loser of the round chooses the winner's handicap
+#   eco-rounds  Eco Rounds (Abel, 2/12: Bed Fight Economy reworked): Bed Fight in rounds with the
+#              kit of Bed Wars (eco-rounds: below); before each round, the shop of a first rush
+#              with the player's bank, filled by the rounds, kills, beds and rounds lost; who
+#              survives a round keeps what they did not use
+#   eco-fixed-budget  the same, with the same budget for everyone at each round, nothing kept
+#   rbw-roles  RBW Roles (the analysis of 5/12): Bed Fight in 2v2 or 4v4, each player of a team in a
+#              different role of Ranked Bed Wars, chosen in a menu during the countdown (rbw-roles:
+#              below): the bridger (a second stack of wool and a Bridge Egg at each life), the rusher
+#              (Efficiency II, Speed for 10 seconds at each life), the defender (end stone and planks
+#              at each life, warned when an enemy comes near the bed), the support (a fireball and two
+#              golden apples at each life); the rest as Bed Fight
+#   challenges  Bed Wars Challenges (the analysis of 5/12): a game of Ranked Bedwars (its maps,
+#              forges, shops and banned items, no ELO) where each player may take on a challenge
+#              in a menu during the countdown (challenges: below): no armour, wool only, the
+#              wooden sword, no utility, no tools, an open bed, iron and gold, no upgrades, one
+#              life, a speedrun (10 minutes); the game holds them to it. Won with it kept, still
+#              standing, the others beaten in play (not gone): its title in the lobby (/challenges)
+#   rush-to-mid  Rush to Mid (Abel, 13/12): on Aquarium, no bed, no forge, the kit of Bed Fight and
+#              more wool at each life (rush-to-mid: below); every round is played at the mid, held
+#              with no enemy in it, 5 seconds in the first round and 5 more at each round; a shop
+#              before each round, paid with a bank filled by the rounds and the kills; one comes
+#              back after a death, the map is made as it was after each round
+#   tower-fast  Tower Fast (Abel, 12/12: the TowerFast of Seaven Games, 4v4 there, in 1v1 and 2v2):
+#              on the map TowerFast, made by the plugin, two bases each with its pool (a dry pit) behind
+#              a wall of cobwebs (cut, they grow back; two doors; ramparts to drop in behind), joined
+#              through a middle island by a bridge, two high walkways and ramps between them; no bed:
+#              drop into the other team's pool to score, back to the spawn after; nobody builds in or
+#              over a pool, the build limit a few blocks over the bases; the kit of TowerFast at each
+#              life (a stone sword, 4 golden apples, 64 bricks, an iron pickaxe), bricks and the
+#              victim's golden apples for a kill, a golden apple in the middle now and then
+#              (tower-fast: below)
+#   fireball-royale  Fireball Royale (Abel, 12/12: Fireball Fight x Bed Wars; 14/12: its own map and
+#              the kit of Bed Fight): on RagoBlaze, a map the plugin makes, the beds in a defense of
+#              end stone and planks and no forge, shop or upgrade; the kit of Bed Fight with
+#              fireballs at each life, fireballs and wool given again every few seconds; loot
+#              chests on the islands, on the watchtowers and, later, in the forges of the middle; a
+#              kill gives fireballs, a bed a better armour; then the sudden death: the beds go and
+#              the world border closes on the middle, out of it one loses health (fireball-royale:
+#              below)
+#   battle-royale  Battle Royale (Abel, 12/12: a battle royale in Minecraft; 13/12: the v3): on
+#              RagoAtlas, a map of its own the plugin makes, in nine named regions, an open game
+#              of 4 to 16 players (one in a team in the solo, two in the duo) who wait on a
+#              platform in the sky, then glide down; shears, a wooden pickaxe, wool, ender pearls
+#              and Wind Boosts to start; the map breaks (its chests and obsidian stay); no shop,
+#              forge or upgrade: loot chests in the buildings and on the islets, in the best places
+#              of each region, on the spire, the temple and the shrines in the sky, supply drops;
+#              the team's bed goes where a player of it puts it, for one life more; the zone moves
+#              toward one of the regions as it closes (battle-royale: below)
+#   bed-hunt  Bed Hunt (Abel, 12/12: a survival map, the team's bed hidden anywhere in it): on
+#              RagoWilds, a valley of a survival world the plugin makes, two teams; no block to
+#              place, no bridge, no shop: the wooden sword, the leather armour, a Tracker; then
+#              survival (Abel, 13/12: « style survie on peut casser la map et se stuff »): the
+#              ground, the rock and the trees of the valley break (not its buildings, its camps
+#              nor the mountains round it), the ores give the ingot or the diamond at once (no
+#              furnace; iron all over, gold nearer the middle, diamond only where it is exposed),
+#              the workbenches craft pickaxes, swords, armour and golden apples; loot chests in
+#              the buildings, at the tops and in the depths, and chests buried at new places each
+#              game; each team hides its bed in the valley first, then the hunt: the beds beat, a
+#              kill shows the victim's bed, later every bed is shown, then they go (bed-hunt: below)
+#   bridge-race  Bridge Race (Abel, 12/12: a race of bridges to a far island, with limited lives):
+#              on RagoSkyway, islands in the sky the plugin makes, an open game of 2 to 8 players
+#              each for themselves, side by side on the start line; they bridge east from island
+#              to island with their wool and knock each other into the void with bare hands; each
+#              island is a checkpoint (the wool full again, the place one comes back to), each fall
+#              costs a life; the Storm comes from behind and costs a life to whoever stays in it;
+#              high roads and perches (a Fireball or a Bridge Egg) on the way, nothing over the void; the
+#              first on the Summit wins (bridge-race: below)
+#   rail-rush  Rail Rush (Abel, 12/12: a cart of TNT on rails the team lays, on a map of its own;
+#              13/12: checkpoints): on RagoRailway, a map the plugin makes; each team lays rails
+#              on its own line over the four gaps, from its station across the West Halt, the
+#              Junction and the East Halt (its three checkpoints) to the gold depot of the other
+#              base, its cart of TNT following them on its own; the track a cart went over is
+#              locked (nobody, no blast breaks it); at each checkpoint the team respawns there
+#              with its rails and wool back; catwalks, girders and stepping stones of the map
+#              cross every gap; the first cart in the other depot wins (rail-rush: below)
+#   breach     Breach (Abel, 16/12: « Pousse les mods loins »): on RagoKasbah, a map the plugin
+#              makes; two sides of 2 to 4 in rounds of one life each; the attackers carry a charge
+#              to one of the defenders' two beds (Site A, Site B), break its defense and plant it
+#              (sneak at the bed); the defenders defuse it (sneak at the bed) or kill them all
+#              first; a shop before each round paid with a bank; the sides swap at half time; the
+#              first to 5 rounds wins, overtime at 4-4 (breach: below)
+#   pick-ban  Pick & Ban Bed Fight (the vault's list of modes, item 7): Bed Fight, one or two a
+#              side, on RagoArsenal or RagoReef (maps the plugin makes), after a draft of about a
+#              minute, the players frozen at their spawn: the sides ban, one each in turn, then
+#              pick in a snake (A, B, B, A, A, B) among the new items, the pearl, the fireball and
+#              TNT, in a menu, a few seconds a turn (an item drawn when they run out); an item
+#              banned or picked is out for both sides, so each side's items are its own and the
+#              other sees them before the fight; the picks come on top of the kit of Bed Fight at
+#              each life; the numbers of each item (/pickban) for the balance (pick-ban: below)
+#   sky-claim  Sky Claim (Abel's list of new modes, item 2: each wool of one's colour over the
+#              void scores; the bridge is the score): on RagoClaim, a map the plugin makes; every
+#              few seconds (a pulse) each square of the void between the bases a team's wool
+#              covers pays it a point, more in the Crown, the Eyrie and the Hollow, double in the
+#              final minute; fireballs, TNT and shears erase the other team's wool; no bed, a
+#              death is never the last; the most points at the end wins, or a lead big enough
+#              at once (sky-claim: below)
+#   living-bed  Living Bed (the third of Abel's list of new modes: no bed, the team respawns next to
+#              its Captain): on RagoHaven, a map the plugin makes, a game of Bed Wars (generators,
+#              shop, upgrades) with no bed; each team votes for its Captain during the countdown;
+#              a dead player respawns next to the Captain unless an enemy hit the Captain a moment
+#              ago (then they wait a little, then respawn at their base); the Captain slain, the
+#              team is on its last lives; a Captain who leaves passes the crown on (living-bed:
+#              below)
+#   chained  Chained (Abel's list of 14/12): Bed Fight 2v2 or 3v3 on RagoMoorings, a map the plugin
+#              makes, each team tied by a chain of six blocks (in a line in a 3v3); the one who
+#              falls pulls the others, unless one sneaks on a block (an anchor), who holds them for
+#              a few seconds of grip; the rest is Bed Fight (chained: below)
+#   sky-heist  Sky Heist (the fourth of Abel's advanced list: an extraction game): on RagoBullion, a map
+#              the plugin makes, an open game of solos or duos, a pod each; loot the chests (gear and
+#              treasure; the Grand Vault opens later), then get out through a beacon lit on one of the
+#              eight pads (ten seconds in its circle, no enemy in it, no hit); one life, a death loses
+#              all one carries to the killer; only what is got out counts, the biggest haul wins; a
+#              board of the season's hauls (sky-heist: below)
+#   bot-lanes  Bot Lanes (Abel's advanced list of new modes, item 8: Bed Wars as a MOBA): on
+#              RagoLanes, a map the plugin makes, a game of Bed Wars (generators, shop, upgrades)
+#              with three lanes; every few seconds a wave of each team's RagoBots (summoned by
+#              the lobby, ragobot.bots-de-partie) bridges down each lane to the enemy Tower,
+#              then the Gate, then the bed; a Tower falls only to RagoBots (faster with their
+#              players), strikes the enemies in its ring; a bed is shielded while its three
+#              Towers stand (bot-lanes: below)
+#   protect-our-base  Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger
+#              sa base »): on RagoBastion, a map the plugin makes, a game of Bed Wars (generators,
+#              shop, upgrades) where each team defends a Core (a beacon) with points instead of a
+#              bed: each break of an enemy takes one, at 0 the team no longer respawns; first a
+#              fortification behind Veils of glass (no fight, nothing thrown, faster forges), then
+#              the Assault; the Architect sells harder blocks, team gates and the upgrades of the
+#              Core; the Core Decay against a stalemate (protect-our-base: below)
+#   rising-void  Rising Void (Abel, 2/12; 13/12): on the island of RisingVoid, nobody is hurt (the
+#              blows only push) and only the void takes a player out; it rises one layer at a time
+#              (rising-void: below); wool that never runs out, but built at most a few blocks above
+#              the void; the edge closes in; supply chests with items; the last team above the
+#              void wins, or at the end the most players still in, then the most knock-offs
+#   emerald-rush  Emerald Rush+ (Abel, 2/12: the Emerald Rush of Minemen, more Bed Wars): on
+#              RagoQuarry, a map the plugin makes; lives for each team (emerald-rush: below), an
+#              emerald block in the place of the bed; the emeralds of the Quarry (the middle) and
+#              of the Geodes (one by each camp) brought back next to it give lives; a death or the
+#              block broken costs one; the shop is paid in lives
+#   rush-defense  Rush Defense (Abel, 2/12): a practice alone against RagoBot (ragobot.seul in the
+#              lobby's config.yml), on an island of Ranked Bed Wars: a budget of blocks to defend
+#              the bed, then RagoBot rushes it in waves, a technique more each wave (rush-defense:
+#              below); its death or the time of the wave run out holds the wave; the bed broken
+#              ends the game, the score is the waves held. No stats
+#   rbw-scenarios  RBW Scenarios (the analysis of 5/12): a practice alone against RagoBot
+#              (ragobot.seul in the lobby's config.yml), on an island of Ranked Bed Wars, a
+#              situation of a real game at each try (rbw-scenarios: below): Stop the Rush, Beat the
+#              Respawn, Save Your Bed; the book chooses it, the blaze rod starts it again; a record
+#              of time for each (rbw-scenarios.yml). No stats
 #   top-bed-fight  Top Bed Fight, on a map with its own bridge on top (the owner's TopBedFight, at
 #              the build limit): the two players start on the spawns of the map, at its ends, each
 #              with a block at their back they cannot break nor go behind; the bridge breaks (to
@@ -97,30 +413,85 @@ modes:
 #              kill or a fall off the bridge (under hauteur-vide) gives a point, the first to 5 wins
 #   fast-shop  Fast Shop: each player on an island with its shop, lists of items to buy as fast as
 #              possible with their own quick buy (copied from Hypixel in the lobby), and records
-#   lobby-fight  Lobby Fight: the rounds of Top Bridge (one life, the first to 5 points) in the
+#   lobby-fight  Lobby Fight: the rounds of Top Bridge (one life, the first to 3 points) in the
 #              waiting lobby of the map, the platform over it where the players wait before a game
 #              (salle-attente: in its bedwars.yml, set with /bw lobbyfight on its floor; Archway FFA
-#              has one): the two players face to face across its middle, the kit of the FFA (ffa:
-#              in the lobby's config.yml, as each player arranged it) with diamond leggings and boots,
-#              dead a few blocks under its floor, the blocks in the lobby only
+#              has one): the two players face to face across its middle, the kit of Lobby Fight
+#              (lobby-fight-ffa: in the lobby's config.yml, as each player arranged it) with Haste
+#              and diamond leggings and boots, dead a few blocks under its floor, the blocks in the
+#              lobby only, gone 10 seconds after being placed
 #   lobby-fight-ffa  Lobby Fight FFA: the FFA in the waiting lobby (12 players at most), with
-#              its own kit (lobby-fight-ffa: in the lobby's config.yml: a sword, 5 golden apples
-#              that each kill brings back to 5, and 3 fireballs), each life somewhere on its floor
+#              the kit of Lobby Fight (lobby-fight-ffa: in the lobby's config.yml: a sword, 5 golden
+#              apples that each kill brings back to 5, 3 fireballs, 12 end stone, a wooden pickaxe,
+#              a pearl, 2 stacks of wool and shears) and Haste, each life somewhere on its floor
 #              away from the others
 #   bed-break  Bed Break Simulator: 1v1 to 1v4 (2 to 5 players, as the invis practice), on the
-#              map chosen, rounds of 3 minutes, the two
-#              opposite islands linked by a top bridge; each player in turn attacks from the middle
-#              of the top bridge with one life and the kit they choose (see bed-break: below), and
-#              wins the round only by breaking the bed; the others defend it (4 at most) with no kit,
-#              their forge full and their item shop, the bed under the owner's duo defense, back 5
-#              seconds after a death; everyone in iron armour, Protection II, no Sharpness; a bed
-#              broken or the attacker killed gives a point; it starts as the invis practice
+#              map chosen, rounds of 3 minutes, on two opposite islands; each player in turn
+#              attacks with one life and the kit they choose (see bed-break: below), from the
+#              middle of their bridge: one block wide, in their colour, from their island to the
+#              bed, straight, or along the side of the map then the other with one turn, never a
+#              diagonal (the defenders may break it); no block over the map's hauteur-max; they win
+#              the round only by breaking the bed; the others defend it (4 at most) with no kit,
+#              their forge full and their item shop, the bed under the Ranked Bedwars defense (end
+#              stone under glass), back 5 seconds after a death; everyone in iron armour,
+#              Protection II, no Sharpness; a bed broken or the attacker killed gives a point; it
+#              starts as the invis practice
+#   top-bridge-rotation-2v2  Top Bridge Rotation 2v2 (Abel, 29/11): Top Bridge 2v2 where the teams
+#              change at each round, each player with each of the three others in turn (a party of
+#              three with RagoBot): rotation-2v2
+#   top-bed-fight-1v2  Top BedFight 1v2 (Abel, 29/11): on the bridge of Top Bed Fight, the player
+#              alone in its middle, the two others at its two ends, one at each; rounds of one life,
+#              each player alone in turn with the better stuff of stuff-ameliore: rotation-1v2
+#   chase      Chase (Abel, 29/11): on a Bed Wars map, one alone runs from the two others, one life
+#              each, no bed, no forge nor shop; the one alone starts a few blocks ahead and wins the
+#              round by killing both or by staying alive to its end; each player alone in turn: chase
+#   red-rover-top-bed-fight  Red Rover Top BedFight (Abel, 29/11): Red Rover Top Bridge, each 1v1
+#              played as Top Bed Fight on the bridge of its map (points-par-1v1-top-bed-fight in
+#              red-rover of RagoPractice: the rounds that win a 1v1)
+#   red-rover-top-bridge  Red Rover Top Bridge (plan 6.5): three players (one team of the lobby's
+#              queue) on the top bridge of Top Bridge, on its maps, in 1v1 in turn; who waits
+#              watches above the bridge. A 1v1 is played as Top Bridge (one life a round, the kit of
+#              Top Bridge 1v1); who fights next and how the game is won, as in the Red Rovers of the
+#              practice plugin: their settings, red-rover in the config.yml of RagoPractice
+#              (points-par-1v1-top-bridge: the rounds that win a 1v1)
+#   ctf-bridge  Capture the Flag, The Bridge (plan 6.2, the owner's choice of 22/11): on CtfBridge,
+#              made by the plugin, two bases of quartz joined by a bridge of clay that breaks; at
+#              the back of each base its flag, a banner of the team on gold. Walk onto the enemy
+#              flag to take it (it goes on your head), bring it to your own flag while yours is at
+#              home: a capture. A carrier who dies drops it there: the enemy takes it again, its team
+#              brings it back by touching it, else it goes back by itself (ctf: below); into the
+#              void it goes back at once. No bed, no forge, no shop: back at once after a death,
+#              with the kit of The Bridge (Hypixel's): leather armour of the team without the cap,
+#              the mode's kit (the lobby's kit editor: an iron sword, a bow, a diamond pickaxe with
+#              Efficiency II, two stacks of clay of the team, 8 golden apples that heal at once and
+#              give two hearts of absorption, one arrow that comes back 3.5 seconds after being
+#              shot), where each player put it at their last death; nobody builds on a flag
+#   ctf-chateau  Capture the Flag, castle against castle (the owner's choice of 22/11): on
+#              CtfCastle, made by the plugin, a castle of stone bricks for each team (walls, four
+#              towers, a gate towards the middle, the keep with the flag at the back) and one
+#              middle island with the diamonds and the emerald; the forge, the shop and the upgrades
+#              of Bed Wars in each courtyard, the generators going up a tier as in a game; the flags
+#              as in ctf-bridge; no bed: back after reapparition-secondes, each time
+#   fast-bedwars  Fast Bedwars (plan 6.1, as proposed on 21/11): a game of Bed Wars, fast and
+#              simple, on the maps of Bed Wars: the forges of its modes in forge.modes (twice those
+#              of a Hypixel map of four teams or fewer, to start), its events earlier, a smaller shop
+#              and no team upgrades (see fast-bedwars: below); without the upgrades, no diamond
+#              generator (the diamonds buy only the upgrades), so no Diamond II nor III
+#   bedwars-2012  2012 Bedwars (the owner's ask of 27/11), a rush of 2012: two great bases, each
+#              team hides its bed in the first minute (right click on the top of a block with it,
+#              not on a spawn, a generator or next to a shop), else it goes on the bed of the
+#              map, behind its base; clay in the place of the wool, the shop and forges of a
+#              game, no team upgrades; the diamonds of the islands and the emeralds of the middle
+#   bedwars-2012-classique  the same without the diamond and emerald generators (bedwars-2012 is
+#              the game of the 1v1, the 2v2 and the 4v4, the owner's ask of 28/11)
 # A mode not listed is a classic game.
 jeux:
   top-bridge-1v1: top-bridge
   top-bridge-2v2: top-bridge
+  top-bridge-rotation-2v2: top-bridge-rotation-2v2
   top-bridge-ffa: ffa
   ffa: ffa
+  ffa-low-mid-artemis: ffa
   invis-practice-1v1: invis
   invis-practice-1v2: invis
   invis-practice-1v3: invis
@@ -129,18 +500,99 @@ jeux:
   attack-defense-1v1: attaque-defense
   attack-defense-2v2: attaque-defense
   clutch-scenario-1v1: clutch-scenario
-  clutch-scenario-2v2: clutch-scenario
-  clutch-scenario-3v3: clutch-scenario
-  clutch-scenario-4v4: clutch-scenario
+  clutch-scenario-1v2: clutch-scenario
+  clutch-scenario-1v3: clutch-scenario
+  clutch-scenario-1v4: clutch-scenario
   bed-fight-1v1: bed-fight
   bed-fight-2v2: bed-fight
+  bed-fight-1v2: bed-fight
+  swap-bed-fight-1v3: swap-bed-fight
+  handicap-bed-fight-1v1: handicap-bed-fight
+  handicap-bed-fight-2v2: handicap-bed-fight
+  handicap-draft-bed-fight-1v1: handicap-draft-bed-fight
+  eco-rounds-1v1: eco-rounds
+  eco-rounds-2v2: eco-rounds
+  eco-fixed-budget-1v1: eco-fixed-budget
+  rbw-roles-2v2: rbw-roles
+  rbw-roles-4v4: rbw-roles
+  bedwars-challenges-1v1: challenges
+  bedwars-challenges-2v2: challenges
+  rush-to-mid-1v1: rush-to-mid
+  rush-to-mid-2v2: rush-to-mid
+  rising-void-1v1: rising-void
+  rising-void-2v2: rising-void
+  rising-void-1v1v1v1: rising-void
+  tower-fast-1v1: tower-fast
+  tower-fast-2v2: tower-fast
+  fireball-royale-1v1: fireball-royale
+  fireball-royale-2v2: fireball-royale
+  fireball-royale-1v1v1v1: fireball-royale
+  fireball-royale-8: fireball-royale
+  battle-royale-solo: battle-royale
+  battle-royale-duo: battle-royale
+  bed-hunt-1v1: bed-hunt
+  bed-hunt-2v2: bed-hunt
+  bridge-race: bridge-race
+  rail-rush-2v2: rail-rush
+  rail-rush-4v4: rail-rush
+  breach-2v2: breach
+  breach-3v3: breach
+  breach-4v4: breach
+  sky-claim-2v2: sky-claim
+  sky-claim-4v4: sky-claim
+  living-bed-3v3: living-bed
+  living-bed-4v4: living-bed
+  chained-2v2: chained
+  chained-3v3: chained
+  sky-heist-solo: sky-heist
+  sky-heist-duo: sky-heist
+  bot-lanes-2v2: bot-lanes
+  bot-lanes-3v3: bot-lanes
+  protect-our-base-1v1: protect-our-base
+  protect-our-base-2v2: protect-our-base
+  protect-our-base-3v3: protect-our-base
+  protect-our-base-4v4: protect-our-base
+  emerald-rush-1v1: emerald-rush
+  emerald-rush-2v2: emerald-rush
+  emerald-rush-3v3: emerald-rush
+  rush-defense-solo: rush-defense
+  block-method-1v1: block-method
+  rbw-scenarios: rbw-scenarios
   top-bed-fight-1v1: top-bed-fight
+  top-bed-fight-1v2: top-bed-fight-1v2
+  chase-1v2: chase
   lobby-fight-1v1: lobby-fight
   lobby-fight-ffa: lobby-fight-ffa
   bed-break-simulator-1v1: bed-break
   bed-break-simulator-1v2: bed-break
   bed-break-simulator-1v3: bed-break
   bed-break-simulator-1v4: bed-break
+  red-rover-top-bridge: red-rover-top-bridge
+  red-rover-top-bed-fight: red-rover-top-bed-fight
+  ctf-bridge-1v1: ctf-bridge
+  ctf-bridge-2v2: ctf-bridge
+  ctf-castle-2v2: ctf-chateau
+  ctf-castle-4v4: ctf-chateau
+  bedwars-2012-1v1: bedwars-2012
+  bedwars-2012-2v2: bedwars-2012
+  bedwars-2012: bedwars-2012
+  bedwars-2012-classique: bedwars-2012-classique
+  fast-bedwars-1v1: fast-bedwars
+  fast-bedwars-2v2: fast-bedwars
+  ranked-bed-fight-1v1: bed-fight
+  ranked-top-bridge-1v1: top-bridge
+  ffa-archway-partie: ffa
+  pick-ban-bed-fight-1v1: pick-ban
+  pick-ban-bed-fight-2v2: pick-ban
+  # The Rago Cup's copies of our modes: each the game of the mode it copies; one group of a round each,
+  # never joined to another game; its free for all a timed one (ffa-coupe-minutes)
+  cup-bridge-race: bridge-race
+  cup-rising-void: rising-void
+  cup-top-bridge-ffa: ffa
+  cup-fireball-royale: fireball-royale
+  cup-battle-royale: battle-royale
+  cup-sky-claim: sky-claim
+  cup-top-bed-fight: top-bed-fight
 
 # Attack and Defense: the kits each player chooses from before each round, in a menu that opens by
 # itself (/kit opens it again); the countdown is 10 seconds, 3 once everyone has chosen. The
@@ -195,15 +647,664 @@ bed-break:
     - nom: Classic
       icone: GOLD_PICKAXE
       description: ["The Golden Pickaxe (tier III)", "digs the end stone fast:", "two stacks to bridge in."]
-      objets: [stone_sword, golden_pickaxe, "wool 64", "wool 64"]
+      objets: [stone_sword, golden_pickaxe, iron_axe, shears, "wool 64", "wool 64"]
     - nom: Fireball
       icone: FIREBALL
       description: ["A fireball to blow the wool and", "knock a defender off, the", "Iron Pickaxe (tier II), two stacks."]
-      objets: [stone_sword, fireball, iron_pickaxe, "wool 64", "wool 64"]
+      objets: [stone_sword, fireball, iron_pickaxe, stone_axe, shears, "wool 64", "wool 64"]
     - nom: Fighter
       icone: STICK
       description: ["Knock them off with the stick,", "a golden apple to last, ladders", "to climb; the Wooden Pickaxe."]
-      objets: [stone_sword, wooden_pickaxe, golden_apple, "ladder 8", stick]
+      objets: [stone_sword, wooden_pickaxe, wooden_axe, shears, golden_apple, "ladder 8", stick]
+
+# Bed Fight 1v2: the better stuff of the player alone, at each life, against the two others in the
+# mode's kit and leather armour. armure: the tier of their leggings and boots (0 leather as the
+# others, 1 chainmail, 2 iron, 3 diamond); epee: their sword in place of the kit's (WOOD_SWORD,
+# STONE_SWORD, GOLD_SWORD, IRON_SWORD, DIAMOND_SWORD); protection: the Protection level on their
+# armour, from 0 to 4. Starting values, to set in game.
+stuff-ameliore:
+  armure: 2
+  epee: STONE_SWORD
+  protection: 0
+
+# The 1v2 in turn (Abel, 29/11: « des mods 2v2 a 3 »): Bed Fight 1v2 (when each of the three may
+# play alone: a party of 3, or three strangers) and Top BedFight 1v2. Each player plays alone in
+# turn, with the better stuff above. manches-bed-fight and manches-top-bed-fight: the rounds of a
+# game (1 to 30; 3 = each one alone once, 6 = twice); points-seul: the points of a round won alone,
+# points-duo: those of each of the two who win it together (0 to 10). The most points win the
+# game. Starting values, to set in game with Abel.
+rotation-1v2:
+  manches-bed-fight: 3
+  manches-top-bed-fight: 6
+  points-seul: 2
+  points-duo: 1
+
+# Swap Bed Fight (Abel, 2/12: « ça swap de joueur toutes les 20 secondes (a determiner) »):
+# secondes-tour, the seconds one player of a team stays on the map before the next one takes over
+# (5 to 120). To set in game with Abel.
+swap-bed-fight:
+  secondes-tour: 20
+
+# RBW Roles (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): secondes-choix, the
+# seconds of the countdown where the players choose their roles (5 to 60), down to 3 once everyone
+# has one; who chose none gets one at the start. To set in game with Abel.
+rbw-roles:
+  secondes-choix: 15
+
+# Bed Wars Challenges (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): secondes-choix,
+# the seconds of the countdown where the players choose their challenges (5 to 60), down to 3
+# once everyone has chosen; who chose none plays a normal game. To set in game with Abel.
+challenges:
+  secondes-choix: 15
+
+# Rush to Mid (Abel, 13/12: « chaque round ca doit se joeur au mid », « chaque manche +5 secondes »):
+# every round is played at the mid of Aquarium (the hole between its two emerald generators, as far
+# from both bases), a disc of rayon blocks (2 to 8) from its lowest floor up. points-victoire, the
+# rounds to win (1 to 15: 3, a best of 5); secondes-tenir, how long the mid is held with no enemy
+# alive in it to win the first round (1 to 30: an enemy in it stops the clock, which goes back to 0
+# once nobody of the team is in it), and secondes-en-plus more at each round (0 to 30: 5, 10, 15...);
+# minutes-max, the minutes of play at most, then the team ahead wins, else a draw (5 to 30);
+# laine-en-plus, the wool given at each life on top of the kit of Bed Fight (0 to 192). Before each
+# round the shop is open secondes-achat seconds (3 to 30) and sells boutique (ids of the shop) at the
+# prices of Bed Wars; the armour bought lasts the round, the rest the life. Coins are [iron, gold,
+# emeralds], 0 to 999 each: the bank at the start (depart), after each round (par-manche), on top for
+# a round won (victoire) or lost (defaite), for a kill (kill). To set in game with Abel.
+rush-to-mid:
+  points-victoire: 3
+  secondes-tenir: 5
+  secondes-en-plus: 5
+  rayon: 5
+  minutes-max: 15
+  laine-en-plus: 64
+  secondes-achat: 8
+  depart: [24, 3, 0]
+  par-manche: [24, 3, 1]
+  victoire: [8, 1, 0]
+  defaite: [16, 2, 1]
+  kill: [8, 0, 0]
+  boutique: [wool, end_stone, stone_sword, iron_sword, chainmail, iron_boots, golden_apple, fireball, tnt, ender_pearl]
+
+# Tower Fast (Abel, 12/12: « Intégrer un mod Tower Fast comme Seaven Games mais jouable en 1v1 et double »): the points to win, a
+# 1v1 (points-victoire-1v1) and a 2v2 (points-victoire-equipes), 1 to 20; minutes-max, the minutes of
+# play at most, then the team ahead wins, else a draw (3 to 30); briques-par-kill, the bricks a kill
+# gives (0 to 64), with the golden apples of the victim, one at least; pomme-milieu-secondes, a golden
+# apple in the middle every this many seconds while none lies there (0: none, up to 300). The
+# TowerFast of Seaven is first to 10 in 20 minutes in 4v4, with 16 bricks a kill; first to 5 and 7 in
+# 10 minutes is a choice of Claude for the 1v1 and the 2v2. To set in game with Abel.
+tower-fast:
+  points-victoire-1v1: 5
+  points-victoire-equipes: 7
+  minutes-max: 10
+  briques-par-kill: 16
+  pomme-milieu-secondes: 30
+
+# Fireball Royale (Abel, 12/12: « Créer un mod Fireball Fight x Bedwars, une fireball royale comme minemen mais en mieux »): Bed Wars
+# with fireballs and no shop, on RagoBlaze with the kit of Bed Fight (14/12). Each life starts with the kit
+# (its 64 wool), boules-depart fireballs (0 to 16) and laine-depart more wool (0 to 64); every
+# recharge-secondes (2 to 60) a fireball and laine-recharge wool (0 to 64) come back, up to boules-max
+# fireballs (1 to 32) and laine-max wool (0 to 256); a kill gives boules-par-kill fireballs (0 to 16). Loot
+# chests stand on the islands and on the watchtowers from the start, in the forges of the middle from
+# coffres-milieu-secondes (0: from the start, up to 1800). At mort-subite-secondes (30 to 3600) the beds
+# go and the zone closes: the world border shrinks to zone-taille-finale blocks (4 to 200) in
+# zone-fermeture-secondes (10 to 600), and out of it a player loses zone-degats health points a second (1 to
+# 20; 2 is a heart). At duree-secondes (120 to 3600) the team still in with the most kills wins, else it is
+# a draw. All these values are choices of Claude, to set in game with Abel.
+fireball-royale:
+  boules-depart: 3
+  boules-max: 6
+  recharge-secondes: 8
+  laine-depart: 0
+  laine-recharge: 8
+  laine-max: 64
+  boules-par-kill: 3
+  coffres-milieu-secondes: 120
+  mort-subite-secondes: 300
+  zone-fermeture-secondes: 180
+  zone-taille-finale: 20
+  zone-degats: 2
+  duree-secondes: 600
+
+# Battle Royale (Abel, 12/12: « Créé un MOD BATTLE ROYALE SUR MINECRAFT comme fortnite mais en mod minecraft »):
+# then « De 4 a 16 joueurs comme une partie de bedwars, non pas sur une map bedwars, a toi de créé une map »;
+# 13/12, the v3: a much bigger map in regions, no instant builds, pearls and Wind Boosts as the main items,
+# shears, some blocks and a basic pickaxe, a map that breaks, balanced loot. Its map, RagoAtlas, is made by
+# the plugin the first time a mode of modes: above plays it. An open game of joueurs-min (2 to joueurs-max)
+# to joueurs-max players (2 to 16, a colour each in the solo), two teams at least: it starts
+# attente-secondes (5 to 300) once joueurs-min players are in, or attente-pleine-secondes (3 to 60) once it
+# has no room for one more team; a player still gliding after plane-secondes (5 to 60) is put down on the
+# nearest land. Each life starts with shears, a wooden pickaxe, laine-depart wool (0 to 64), perles-depart
+# ender pearls and vents-depart Wind Boosts (0 to 16 each). From the drop: the supply drops fall at
+# ravitaillements-secondes; the zone starts over the whole map, closes at zone-paliers-secondes to the sides
+# of zone-tailles (one for each, 4 to 2000 blocks), each in zone-fermeture-secondes (10 to 600), and moves
+# toward a region drawn at the start; out of it a player loses zone-degats health points a second (1 to 20;
+# 2 is a heart) times the step; at the last step the beds go. At duree-secondes (120 to 3600) the team still
+# in with the most kills wins, else it is a draw. 4 to 16 players: Abel's; the other values are choices of
+# Claude, to set in game with Abel.
+battle-royale:
+  joueurs-min: 4
+  joueurs-max: 16
+  attente-secondes: 30
+  attente-pleine-secondes: 10
+  plane-secondes: 25
+  laine-depart: 32
+  perles-depart: 1
+  vents-depart: 2
+  ravitaillements-secondes: [120, 270, 390, 510]
+  zone-paliers-secondes: [150, 300, 420, 540]
+  zone-tailles: [260, 150, 70, 24]
+  zone-fermeture-secondes: 60
+  zone-degats: 1
+  duree-secondes: 720
+
+# Bed Hunt (Abel, 12/12: « Un mod dans une map type survie, on doit cache notre lit dans la map et tuer
+# l'adversaire et casserr son lit sauf qu'il n'y a pas de bridhe ou de bloc et peu cacher notre lit dans tout
+# la map »), in seconds of game. The teams hide their beds until cache-secondes (10 to 600; the hunt begins
+# sooner once every team hid its own); then each bed beats every battement-secondes (5 to 300); a kill
+# shows the victim's bed to the killer's team for revele-kill-secondes (0: never, up to 300); every bed is
+# shown from lits-reveles-secondes (0 to 3600); the beds go at mort-subite-secondes (0 to 3600); at
+# duree-secondes (120 to 3600) the team with the most players left wins, then the one with the most kills,
+# else it is a draw. cache-secondes < lits-reveles-secondes < mort-subite-secondes < duree-secondes. All
+# these values are choices of Claude, to set in game with Abel. The survival (Abel, 13/12: its ores, its
+# buried chests, what its workbenches craft and for what) is set in the code (BedHuntGame), not here.
+bed-hunt:
+  cache-secondes: 60
+  battement-secondes: 20
+  revele-kill-secondes: 15
+  lits-reveles-secondes: 360
+  mort-subite-secondes: 540
+  duree-secondes: 720
+
+# Bridge Race (Abel, 12/12: « Bridge Race pas mal avec vie limité »): an open game of joueurs-min to
+# joueurs-max players (2 to 8, side by side on the start line of the Gate, centred whatever their number); it
+# starts attente-secondes (5 to 300) after joueurs-min are in, attente-pleine-secondes (3 to 60) once full. Each
+# player has vies lives (1 to 20) and laine wool (32 to 64: the longest crossing takes 28), full again at each
+# checkpoint; after a fall a player comes back on the last checkpoint they reached in reapparition-secondes
+# (0 to 10). The Storm (Abel, 13/12: « une zone qui arrive derriere pour forcer les joueur a avancé ») rises
+# behind the Gate zone-debut-secondes (0 to 3600) after the start and comes east zone-blocs-par-minute blocks a
+# minute (6 to 60: a block a second at most), up to the last checkpoint; zone-secondes (2 to 30) in it in
+# a row cost a life, and a checkpoint it reached is gone (the fallen come back on the first one ahead of it).
+# objets (true or false): the block of emerald of each perch gives a Fireball or a Bridge Egg, once a life. At
+# duree-secondes (120 to 3600) the player still in who went the farthest wins, else it is a draw. Limited
+# lives: Abel's; the values are choices of Claude, to set in game with Abel.
+bridge-race:
+  joueurs-min: 2
+  joueurs-max: 8
+  attente-secondes: 30
+  attente-pleine-secondes: 10
+  vies: 3
+  laine: 64
+  reapparition-secondes: 3
+  duree-secondes: 480
+  zone-debut-secondes: 60
+  zone-blocs-par-minute: 30
+  zone-secondes: 5
+  objets: true
+
+# Rail Rush (Abel, 12/12: « Rail Rush pas mal : a condition de créé une map unique »): a cart rolls a block
+# in chariot-ticks-par-bloc ticks (2 to 100; 20: a block a second). Every recharge-secondes seconds (0 to
+# 120; 0: never) each player gets rails-recharge rails (0 to 64) and laine-recharge wool (0 to 64), up to
+# rails-max (1 to 256) and laine-max (0 to 256) in their inventory. At duree-secondes (120 to 3600) the cart
+# closer to its depot wins, else it is a draw. At each checkpoint (13/12) the players of the team get their
+# rails and wool back up to rails-max and laine-max. All these values are choices of Claude, to set in game
+# with Abel.
+rail-rush:
+  rails-max: 32
+  laine-max: 64
+  recharge-secondes: 10
+  rails-recharge: 8
+  laine-recharge: 16
+  chariot-ticks-par-bloc: 20
+  duree-secondes: 600
+
+# Breach (Abel, 16/12: « Pousse les mods loins, reflechit »): rounds of one life each, the first side to
+# manches-victoire rounds wins (2 to 10; a half is one round fewer, then the sides swap). Both sides one
+# round from the win: overtime, a lead of two wins it; after prolongation-max rounds of it (0 to 20; 0: none)
+# the next round won does. Before each round the shop is open secondes-achat seconds (3 to 30) and sells
+# boutique (ids of the shop; the new items of objets-speciaux whose jeux list breach come on top). The
+# attackers have secondes-manche seconds (30 to 300) to plant the charge: secondes-pose seconds (1 to 15)
+# sneaking at a site's bed, looking at it; it goes off secondes-charge seconds later (10 to 120) unless a
+# defender defuses it, secondes-desamorcage seconds (1 to 20) sneaking at the bed (half of it is kept once
+# done). Coins are [iron, gold, emeralds], 0 to 999 each: the bank of each player at the start and again at
+# half time (depart), after a round won (victoire) or lost (defaite, with bonus-defaite more for each round
+# lost in a row after the first, defaites-max of them at most), for a kill (kill), to each attacker for a
+# plant (pose), to the defuser (desamorcage); a bank never holds more than plafond, and at least prolongation
+# in overtime. All these values are choices of Claude, to set in game with Abel.
+breach:
+  manches-victoire: 5
+  prolongation-max: 6
+  secondes-achat: 10
+  secondes-manche: 100
+  secondes-pose: 4
+  secondes-charge: 40
+  secondes-desamorcage: 5
+  depart: [32, 2, 0]
+  victoire: [40, 4, 0]
+  defaite: [24, 2, 0]
+  bonus-defaite: [8, 1, 0]
+  defaites-max: 3
+  kill: [8, 0, 0]
+  pose: [8, 1, 0]
+  desamorcage: [8, 1, 0]
+  plafond: [128, 16, 0]
+  prolongation: [48, 6, 0]
+  boutique: [wool, end_stone, ladder, plank, stone_sword, iron_sword, chainmail, iron_boots, golden_apple, fireball, tnt]
+
+# Pick & Ban Bed Fight (the vault's list of modes, item 7): before the fight, a draft. objets: the items
+# of the draft, by their id (ender_pearl, wind_charge, launch_pad, grapple_rod, fireball, tnt, bed_lock,
+# decoy, smoke_bomb, recall, sonar), each once, 2 x (bans + choix) at least; bans: the bans of each side
+# (0 to 3), one each in turn, the side drawn first bans first; choix: the picks of each side (1 to 4), in
+# a snake (A, B, B, A, A, B), A first, B the last pick; secondes-tour: the seconds of a turn (3 to 30),
+# then the teammate's suggestion, else an item drawn; secondes-absent: the seconds of the turns of a side
+# that let tours-manques turns run out in a row (1 to secondes-tour; tours-manques 1 to 10), until it
+# chooses again. quantites: how many of each item a life gives (1 to 16; the Bed Lock 1, the Grapple Rod 1
+# or 2, each with its pulls); an item not there gives its default (these). The first draft and every
+# value are choices of Claude, to set in game with Abel. The numbers of each item (/pickban, the staff)
+# are kept in plugins/RagoBedwars/pick-ban.yml.
+pick-ban:
+  objets: [ender_pearl, wind_charge, launch_pad, grapple_rod, fireball, tnt, bed_lock, decoy, smoke_bomb, recall, sonar]
+  bans: 2
+  choix: 3
+  secondes-tour: 7
+  secondes-absent: 3
+  tours-manques: 2
+  quantites:
+    ender_pearl: 1
+    wind_charge: 2
+    launch_pad: 1
+    grapple_rod: 1
+    fireball: 2
+    tnt: 1
+    bed_lock: 1
+    decoy: 1
+    smoke_bomb: 1
+    recall: 1
+    sonar: 1
+
+# Sky Claim (Abel's list of new modes, item 2: « chaque laine de sa couleur posée au-dessus du vide
+# rapporte ... le pont, c'est le score »). Every pulsation-secondes seconds (1 to 30), each square of the
+# Field (the void between the bases, seen from above) a team's wool covers over the void pays it a point:
+# poids-couronne points in the Crown (the middle, 1 to 10), poids-eyrie-hollow in the Eyrie and the Hollow
+# (1 to 10), all of it times multiplicateur-final (1 to 5) in the last minute-finale-secondes seconds (0:
+# none). At duree-secondes (60 to 1800) the most points wins, then the most squares, else a draw; a lead of
+# ecart-victoire-par-joueur points for each player of a team wins at once (0: never). Each player carries
+# at most laine-max wool (1 to 256), boules-de-feu-max fireballs (0 to 16) and tnt-max TNT (0 to 8), and
+# gets laine-recharge wool every laine-recharge-secondes (0: never), a fireball every
+# boules-de-feu-recharge-secondes and a TNT every tnt-recharge-secondes; a kill gives laine-par-kill wool
+# and boules-de-feu-par-kill fireballs. A team with fewer players there, or retard-pourcent of the
+# leader's points behind (0: never), gets a fireball more half-way between two. A player comes back with
+# the wool, fireballs and TNT they had at their death. All these values are choices of Claude, to set in
+# game with Abel.
+sky-claim:
+  duree-secondes: 240
+  pulsation-secondes: 5
+  minute-finale-secondes: 60
+  multiplicateur-final: 2
+  poids-couronne: 3
+  poids-eyrie-hollow: 2
+  ecart-victoire-par-joueur: 600
+  laine-max: 64
+  laine-recharge-secondes: 10
+  laine-recharge: 16
+  boules-de-feu-max: 3
+  boules-de-feu-recharge-secondes: 20
+  tnt-max: 1
+  tnt-recharge-secondes: 45
+  laine-par-kill: 16
+  boules-de-feu-par-kill: 1
+  retard-pourcent: 15
+
+# Living Bed (the third of Abel's list of new modes: no bed, the team respawns next to its Captain
+# while the Captain lives). vote-secondes (5 to 60): the countdown, the time each team votes for its Captain
+# (it drops to 3 s once everyone voted). A Captain an enemy hit less than combat-secondes ago (0 to 10; 0:
+# never) is in a fight: nobody respawns at their side then; a dead player waits for it at most
+# attente-max-secondes after their respawn time (0 to 15; 0: at once), then respawns at their base. One
+# respawns at most distance-max blocks from the Captain (3 to 8), on solid ground. evenements: as those of a
+# game, in minutes; at fin-des-lits every Captain falls (nobody respawns any more), at fin-de-partie the game
+# ends in a draw. 3 s in a fight: Abel's; the other values are choices of Claude, to set in game with Abel.
+living-bed:
+  vote-secondes: 15
+  combat-secondes: 3
+  attente-max-secondes: 4
+  distance-max: 4
+  evenements:
+    diamant-2: 5
+    emeraude-2: 10
+    diamant-3: 15
+    emeraude-3: 20
+    fin-des-lits: 25
+    fin-de-partie: 35
+
+# Chained (Abel's list of 14/12: « Bed Fight 2v2 et 3v3. Les coéquipiers sont reliés : 6 blocs max entre
+# joueurs liés. Celui qui tombe tire l'autre, sauf si l'autre est accroupi sur un bloc (ancre), qui les
+# retient tous les deux »): the chain is corde-blocs blocks long (3 to 10). An anchor (sneaking on a
+# block) holds a partner in the air for prise-secondes (1 to 10; at most 3.5 when the server does not
+# allow flight, before its kick of a player who floats); the grip comes back whole in
+# recharge-prise-secondes when it holds nobody (1 to 120); when it gives out, the anchor's chain is loose
+# for lacher-secondes (1 to 10). traction: the pull of a taut chain each tick (0.0 to 1.0), the vanilla
+# leash's 0.4 (EntityCreature, 1.8.8): the chain has no push of its own, it stops the players going apart
+# with their own speeds. The 6 blocks are Abel's; the grip, its refill and the slip are choices of
+# Claude, to set in game with Abel (À VÉRIFIER).
+chained:
+  corde-blocs: 6
+  prise-secondes: 3
+  recharge-prise-secondes: 10
+  lacher-secondes: 2
+  traction: 0.4
+
+# Sky Heist (the fourth of Abel's advanced list of modes: « on pille, puis on sort par l'une de 3 balises
+# tirées au hasard (10 s dedans, disputées) ; seul le butin sorti compte, la mort fait tout perdre ;
+# classement de saison »). Its map, RagoBullion, is made by the plugin the first time a mode of modes:
+# above plays it. An open game of joueurs-min (2 to joueurs-max) to joueurs-max players (2 to 16, a pod
+# each in the solo; Abel's 8 to 16), two teams at least (/forcestart starts it with fewer): it starts
+# attente-secondes (5 to 300) once joueurs-min players are in, or attente-pleine-secondes (3 to 60) once
+# it has no room for one more team. Each player starts with a wooden sword, shears, a wooden pickaxe,
+# laine-depart wool (0 to 64) and perles-depart ender pearls (0 to 16). A beacon lights at each of
+# balises-secondes (1 to 4 times, before duree-secondes), on a pad drawn at random, never next to one
+# already lit; the Grand Vault opens at coffre-fort-secondes; at dernier-appel-secondes (after the last
+# beacon; 0: never) only one beacon stays lit; at duree-secondes (180 to 3600) whoever is still in the
+# city is lost. A player gets out after extraction-secondes (3 to 60) in the circle of a lit beacon.
+# Choices of Claude, to set in game with Abel.
+sky-heist:
+  joueurs-min: 8
+  joueurs-max: 16
+  attente-secondes: 30
+  attente-pleine-secondes: 10
+  laine-depart: 32
+  perles-depart: 0
+  balises-secondes: [120, 210, 300]
+  coffre-fort-secondes: 240
+  dernier-appel-secondes: 480
+  duree-secondes: 600
+  extraction-secondes: 10
+
+# Bot Lanes (Abel's advanced list of new modes, item 8: « 3 voies au-dessus du vide ; toutes les 30 s,
+# des RagoBots de chaque équipe bridgent vers le lit d'en face et creusent sa défense ; on escorte les siens
+# et on tue ceux d'en face »): a wave every vague-secondes (10 to 120), the first at premiere-vague-secondes
+# (3 to 120), fills each lane of each team up to bots-par-voie RagoBots (1 to 3; the server's cap
+# ragobot.bots-de-partie of the lobby holds for all the games: a team never has more than the other). A Tower
+# has vie-tour health (10 to 1000); it loses siege-bot a second for each enemy RagoBot in its ring
+# (rayon-tour blocks, 3 to 8), and siege-joueur for each enemy player there while their RagoBots are there too
+# (0 to 50 each); every tir-secondes (1 to 10) it strikes the nearest enemy in its ring, RagoBots first, for
+# tir-degats (0 to 20, half hearts, no knockback). Gold for each RagoBot slain (or-par-bot, 0 to 16) and for
+# each player of the team that takes a Tower (or-par-tour, 0 to 64). A bed is shielded while all the Towers of
+# its team stand, until fin-des-boucliers (minutes of game, 1 to fin-des-lits). evenements: as those of a game,
+# in minutes; at fin-de-partie the team with more Towers standing wins, else a draw. The 30 s are Abel's; the
+# other values are choices of Claude, to set in game with Abel (À VÉRIFIER).
+bot-lanes:
+  vague-secondes: 30
+  premiere-vague-secondes: 15
+  bots-par-voie: 2
+  vie-tour: 100
+  siege-bot: 2
+  siege-joueur: 3
+  rayon-tour: 6
+  tir-secondes: 2
+  tir-degats: 4
+  or-par-bot: 2
+  or-par-tour: 6
+  fin-des-boucliers: 12
+  evenements:
+    diamant-2: 5
+    emeraude-2: 10
+    diamant-3: 15
+    emeraude-3: 20
+    fin-des-lits: 25
+    fin-de-partie: 35
+
+# Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base, peut-être avec de
+# meilleurs matériaux, en gardant le système fer / or / diamant / émeraude. À toi de l'imaginer complètement. »).
+# fortification-secondes (0 to 300; 0: none): the fortification at the start, behind the Veils, no fight;
+# forge-fortification (1 to 4): how many times faster the forges go meanwhile. The Core of a team has
+# coeur-pv-base (1 to 20) + coeur-pv-par-joueur (0 to 5) points a player of the team; each Core Plating
+# adds blindage-pv (1 to 5). Core Mending gives a point back every reparation-secondes (10 to 300), never
+# within reparation-calme-secondes (5 to 120) of a blow. A team hears its Core is under attack at most
+# every alerte-secondes (1 to 30). From usure-minutes (before fin-des-lits) every Core loses a point every
+# usure-secondes (10 to 600). evenements: as those of a game, in minutes; at fin-des-lits every Core
+# collapses (nobody respawns any more), at fin-de-partie the game ends in a draw. Choices of Claude, to set
+# in game with Abel.
+protect-our-base:
+  fortification-secondes: 90
+  forge-fortification: 2
+  coeur-pv-base: 2
+  coeur-pv-par-joueur: 1
+  blindage-pv: 2
+  reparation-secondes: 45
+  reparation-calme-secondes: 20
+  alerte-secondes: 4
+  usure-minutes: 30
+  usure-secondes: 60
+  evenements:
+    diamant-2: 7
+    emeraude-2: 12
+    diamant-3: 17
+    emeraude-3: 22
+    fin-des-lits: 40
+    fin-de-partie: 50
+
+# RBW Scenarios (the analysis of 5/12, Abel: « Code tout ce que tu m'as dis »): alone against
+# RagoBot, a situation of a real game at each try (Stop the Rush, Beat the Respawn, Save Your
+# Bed), a record for each. secondes-max: the seconds of a try at most, then it is failed (20 to
+# 180); vide-blocs: how far from the edge of the player's island RagoBot starts on its bridge (3
+# to 30); retour-blocs: how far out on their bridge the player starts in Save Your Bed (3 to 30).
+# To set in game with Abel.
+rbw-scenarios:
+  secondes-max: 60
+  vide-blocs: 12
+  retour-blocs: 8
+
+# Bed Fight Handicap (Abel, 2/12): each round is a short Bed Fight: the beds go at lits-detruits
+# seconds (sudden death), nobody wins it at fin-manche; manches-max rounds at most (then the most
+# rounds won win). A round won with handicaps-pour-gagner handicaps wins the game (1 to 7); the
+# handicap is chosen within secondes-choix seconds (3 to 60), else drawn at random. To set in game
+# with Abel.
+handicap-bed-fight:
+  lits-detruits: 180
+  fin-manche: 300
+  manches-max: 12
+  handicaps-pour-gagner: 3
+  secondes-choix: 10
+
+# Eco Rounds (Abel, 2/12): each round is a short Bed Fight with the kit of Bed Wars: the beds go at
+# lits-detruits seconds (sudden death), nobody wins it at fin-manche; manches-max rounds at most.
+# The first team to manches-pour-gagner rounds wins. Before each round the shop is open for
+# secondes-achat seconds (3 to 60) and sells boutique (ids of the shop) at the prices of Bed Wars.
+# Coins are [iron, gold, emeralds], 0 to 999 each: the bank at the start (depart), after each round
+# (par-manche), on top for a round won (victoire) or lost (defaite, times the rounds lost in a row,
+# defaites-max of them at most), for a kill (kill) and a bed broken (lit); in the Fixed Budget,
+# budget-fixe at each round and nothing else. To set in game with Abel.
+eco-rounds:
+  lits-detruits: 90
+  fin-manche: 150
+  manches-max: 9
+  manches-pour-gagner: 4
+  secondes-achat: 10
+  depart: [32, 4, 0]
+  par-manche: [24, 3, 0]
+  victoire: [8, 1, 0]
+  defaite: [16, 2, 0]
+  defaites-max: 3
+  kill: [4, 0, 0]
+  lit: [0, 2, 1]
+  budget-fixe: [64, 8, 1]
+  boutique: [wool, end_stone, plank, stone_sword, iron_sword, chainmail, iron_boots, diamond_boots, pickaxe,
+    ender_pearl, fireball, tnt]
+
+# Rising Void (Abel, 2/12; 13/12: no damage, endless wool, structures, items, a pearl and Wind
+# Boosts), in seconds: a calm at the start (calme-secondes, 0 to 300), then the void rises one block
+# every montee-secondes (2 to 60); the layer it eats next, and the strip the edge leaves next, turn to
+# red glass alerte-secondes before (0: no warning). Nobody is hurt: the blows only push. Each player
+# always holds laine wool (16 to 64, topped up after each block) but builds at most hauteur-max blocks
+# above the void (4 to 64), and starts with perles ender pearls and vents Wind Boosts (0 to 16 each;
+# a right click on a Wind Boost throws its holder where they look, as the leap feather of the lobby).
+# After the calm, every bord-secondes (0: never) the edge of the arena comes in by 2 blocks, down to
+# bord-min blocks from the middle (3 to 22). Every coffre-secondes (5 to 300) a supply chest for each
+# team, at the same place from each start, with two items (fireball, TNT, ender pearl, Jump or Speed
+# potion, Wind Boost). A player knocked into the void is a point for who hit them last. At
+# duree-secondes (60 to 3600), the team with the most players still in wins, then the most points.
+# To set in game with Abel.
+rising-void:
+  calme-secondes: 30
+  montee-secondes: 8
+  alerte-secondes: 3
+  coffre-secondes: 30
+  laine: 64
+  hauteur-max: 12
+  bord-secondes: 40
+  bord-min: 8
+  duree-secondes: 360
+  perles: 1
+  vents: 2
+
+# Emerald Rush+ (Abel, 2/12), times in seconds: vies-depart lives for each team (1 to 50), shared by
+# its players; an emerald every milieu-secondes at the generator of the Quarry (the middle), every
+# cote-secondes at each Geode; emeraudes-par-vie emeralds brought back next to the emerald block of the
+# team make a life. A death costs a life, the emerald block broken too (2 in the overtime), and it
+# comes back bare retour-bloc-secondes later. From overtime-secondes no more shop; at fin-secondes
+# the team with the most lives wins. laine-depart: the wool each life starts with (0 to 64), in the kit
+# with the wooden sword and pickaxe. boutique: the ids of the shop sold, and their price in lives. To
+# set in game with Abel.
+emerald-rush:
+  vies-depart: 5
+  emeraudes-par-vie: 2
+  milieu-secondes: 10
+  cote-secondes: 20
+  retour-bloc-secondes: 20
+  overtime-secondes: 600
+  fin-secondes: 900
+  laine-depart: 64
+  boutique:
+    wool: 1
+    end_stone: 1
+    plank: 1
+    glass: 1
+    stone_sword: 1
+    iron_sword: 2
+    chainmail: 1
+    iron_boots: 2
+    pickaxe: 1
+    ender_pearl: 2
+    fireball: 1
+    tnt: 2
+    jump: 1
+
+# Rush Defense (Abel, 2/12), times in seconds: defense-secondes to defend the bed before the first
+# wave (5 to 300); a wave RagoBot has not won after vague-secondes (20 to 600) is held, as when it
+# dies; then pause-secondes (3 to 120) with the blocks refilled. vide-blocs (2 to 40): the void between
+# the edge of the island and RagoBot's platform, its bridge. fireball-secondes (2 to 60): with the
+# fireballs, one at most this often. blocs: the defender's blocks, ids of the shop and how many (1
+# to 64), refilled between the waves. To set in game with Abel.
+rush-defense:
+  defense-secondes: 30
+  vague-secondes: 90
+  pause-secondes: 10
+  vide-blocs: 10
+  fireball-secondes: 6
+  blocs:
+    wool: 32
+    plank: 16
+    end_stone: 24
+    glass: 8
+
+# The Rotation 2v2 (Abel, 29/11: a party of three with RagoBot): four players, the teams change at
+# each round so that each plays with each of the three others in turn. manches-top-bridge: the
+# rounds of one life of the Top Bridge Rotation 2v2 (1 to 30; 6 = each pairing twice); a round won
+# is a point for each of its two winners, the most rounds won win. Starting value, to set in game
+# with Abel.
+rotation-2v2:
+  manches-top-bridge: 6
+
+# Chase (Abel, 29/11): one alone (in diamond armour) runs from the two others (in iron), all three
+# with one life, no bed; the two start on the spawn of a base of the map, drawn each round, and the
+# one alone avance blocks in front of them (0 to 20). The one alone wins the round by killing both,
+# or by staying alive secondes (30 to 1800; Abel: 3 minutes, then the one alone wins); the two, by
+# killing them. In the first objets-bloques-secondes of a round (0 to 10) nothing is thrown, eaten
+# nor drunk (the blocks and the sword do). manches, points-seul and points-duo as in rotation-1v2
+# (3 rounds = each one alone once). armure-seul and armure-duo: 0 leather, 1 chainmail, 2 iron,
+# 3 diamond; protection (0 to 4) on everyone's armour, tranchant (0 to 5, Sharpness) on the
+# swords. objets: the items of everyone, "id" or "id amount" of the shop (Abel: shears, no pickaxe
+# nor axe). Starting values, to set in game with Abel.
+chase:
+  manches: 3
+  points-seul: 2
+  points-duo: 1
+  secondes: 180
+  avance: 5
+  objets-bloques-secondes: 1
+  armure-seul: 3
+  armure-duo: 2
+  protection: 4
+  tranchant: 1
+  objets: [iron_sword, shears, wool 64, wool 64, fireball 3, golden_apple 2, jump, ender_pearl]
+
+# Capture the Flag (ctf-bridge and ctf-chateau): captures, the captures that win (1 to 20);
+# minutes-bridge and minutes-chateau, how long a game lasts at most (1 to 60): then the team with
+# the most captures wins, a draw when they have as many; retour-drapeau-secondes, how long a dropped
+# flag waits before it goes back to its base by itself (5 to 300). Starting values, to set in game.
+ctf:
+  captures: 3
+  minutes-bridge: 15
+  minutes-chateau: 20
+  retour-drapeau-secondes: 30
+
+# Fast Bedwars (fast-bedwars in jeux:): starting values, to set in game with the owner.
+#   evenements     when its events come, in minutes of game, each after the one above (as
+#                  evenements: below): twice as early as in a game, to start
+#   shop           the items its item shop sells, by their id (those of the kits of attaque-defense:);
+#                  the others are not in its categories nor in the Quick Buy. To start, the 20 items
+#                  of the default Quick Buy: wool, oak planks, end stone, blast-proof glass, the
+#                  stone and iron swords, the chainmail and iron armour, shears, the pickaxe and the
+#                  axe, the bow and the arrows, the speed and jump potions, TNT, the water bucket,
+#                  the golden apple, the fireball and the ender pearl. All the ids: wool, clay, glass,
+#                  end_stone, ladder, plank, obsidian, stone_sword, iron_sword, diamond_sword, stick,
+#                  chainmail, iron_boots, diamond_boots, shears, pickaxe, axe, arrow, bow,
+#                  bow_(power_i), bow_(power_i__punch_i), speed, jump, invisibility, golden_apple,
+#                  fireball, tnt, ender_pearl, water, sponge, bedbug, dream_defender, bridge_egg,
+#                  milk, tower
+#   ameliorations  true: the team upgrades and traps (their NPC) and the diamond generators, as in
+#                  a game; false: neither
+fast-bedwars:
+  evenements:
+    diamant-2: 3
+    emeraude-2: 6
+    diamant-3: 9
+    emeraude-3: 12
+    fin-des-lits: 15
+    fin-de-partie: 22.5
+  shop: [wool, plank, end_stone, glass, stone_sword, iron_sword, chainmail, iron_boots, shears, pickaxe, axe,
+    bow, arrow, speed, jump, tnt, water, golden_apple, fireball, ender_pearl]
+  ameliorations: false
+
+# The modes played only on the maps of exactly as many teams as the mode (in the lobby's
+# config.yml): Bedwars Normal, its 4s (4 teams) on the maps of 4 teams, its 2s (8 teams) on those of 8.
+equipes-exactes: [bedwars-normal-4s, bedwars-normal-2s]
+
+# The modes whose private games the party leader sets in the lobby before the game (Bedwars Normal,
+# the owner's answers of 22/11): Speed (none, I, II or III for everyone), Max Diamond (every team
+# with Sharpened Swords and Reinforced Armor IV from the start), Max Emerald (the emerald generators
+# at Tier III from the start, the game as long as usual), Break the Map (every block of the map
+# breaks, but around the spawns and the generators); then those of Hypixel's private games: Health
+# Buff, Low Gravity, Respawn Time, Event Times and Bed Instabreak. Each is as in a normal game until set.
+reglages-prives: [bedwars-normal-4s, bedwars-normal-2s]
+
+# FFA Archway, the FFA of a party alone in the Private games (the owner's choice of 23/11: « 30
+# minutes, puis classement des kills »): a game of a mode of kind ffa started as a private game of a
+# party ends after this many minutes (from 1 to 120), with the kills leaderboard of the game; who
+# has the most kills wins (several level at the top: a draw). The open FFA never ends.
+ffa-privee-minutes: 30
+
+# The free for all of the Rago Cup (cup-top-bridge-ffa, kind ffa: one group of a round, nobody else in
+# it): it ends after this many minutes (from 1 to 60), with the kills leaderboard, as FFA Archway; the
+# most kills first, the places of the cup's points.
+ffa-coupe-minutes: 5
+
+# The private games of Bedwars Normal (the owner's ask of 25/11): once its leader has chosen the map
+# in the lobby, the party goes to the waiting lobby over that map (salle-attente: in its bedwars.yml,
+# set with /bw lobbyfight on its floor), in a copy of its own, chooses its teams there while the
+# leader sets the game, then plays on that copy. A map without its waiting lobby: the party waits
+# in the one of this map instead (Archway FFA, the only one set on the owner's server for now, to
+# confirm), then plays on a copy of the map chosen. "" or a map without one: the teams are chosen
+# from the lobby, as before.
+salle-attente-privee: ArchwayFFA
 
 # How many game worlds the server keeps at most, so how many games at once (from 1 to 50).
 parties-max: 8
@@ -215,6 +1316,12 @@ carte-demo: true
 # Seconds before a dead player comes back, while their team's bed stands (from 0 to 30).
 reapparition-secondes: 5
 
+# Seconds a player gone from a game of Bed Wars (off the server, or to the lobby with /spawn, back
+# with /rejoin) has to come back while their bed stands and no teammate plays on; then they are
+# out, a forfeit (from 10 to 600). Ranked Bedwars, Sky Rise, First Rush and Bedwars Normal only:
+# in the other modes, one who leaves is out at once. The owner's ask of 23/11: 3 minutes.
+retour-secondes: 180
+
 # The modes whose games have a top bridge, the one the owner built on Antenna, on every map: when
 # the game starts, a platform of wool 17 blocks wide high over the middle, in the colours of the two
 # teams, and from the front of each island a stairway of wool up to it (one block up every two).
@@ -223,7 +1330,7 @@ reapparition-secondes: 5
 # goes with the game. In a free for all (top-bridge-ffa), it links the two islands farthest apart,
 # and everyone starts and comes back on the platform, with a sword only; a player 10 blocks under
 # it has fallen, dead as in the void (in the top-bridge games too).
-top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa]
+top-bridge: [top-bridge-1v1, top-bridge-2v2, top-bridge-ffa, ranked-top-bridge-1v1, top-bridge-rotation-2v2, cup-top-bridge-ffa]
 
 # The modes whose teams play on neighbouring islands (First Rush: the first island and the one
 # next to it), instead of opposite islands as in the other modes.
@@ -233,16 +1340,31 @@ iles-voisines: [first-rush, first-rush-duo, first-rush-full, first-rush-full-duo
 # Bedwars queue on the side islands of its maps of four, First Rush full map, Sky Rise Resources,
 # Clutch Scenario: their iron and gold for whoever goes to take it, with the diamonds and emeralds).
 forges-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
-  skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-2v2, clutch-scenario-3v3,
-  clutch-scenario-4v4]
+  skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
+  clutch-scenario-1v4,
+  bedwars-challenges-1v1, bedwars-challenges-2v2]
 
 # The modes whose games have an item shop on every island of the map, the empty islands' too (the
 # Ranked Bedwars queue, First Rush full map, Sky Rise Resources, Clutch Scenario: whoever goes to
 # take the iron of another island buys there), and its upgrades NPC: it opens the upgrades of
 # whoever clicks it. The same modes as forges-partout.
 shops-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full, first-rush-full-duo,
-  skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-2v2, clutch-scenario-3v3,
-  clutch-scenario-4v4]
+  skyrise-resources-1v1, skyrise-resources-2v2, clutch-scenario-1v1, clutch-scenario-1v2, clutch-scenario-1v3,
+  clutch-scenario-1v4,
+  bedwars-challenges-1v1, bedwars-challenges-2v2]
+
+# The items the ranked games do not sell, as on the Ranked Bedwars servers, whose list changes with
+# the season (the analysis of 5/12, point 14): by the number of the season of the lobby
+# (saison.numero in the config.yml of RagoLobby), or toutes for the seasons without a list of their
+# own. jamais: never sold; apres-lit: sold once your bed is broken. The ids are those of the shop
+# (obsidian, stick, tower, water, ender_pearl, bridge_egg, diamond_boots...). The shop shows why on
+# the item. modes: the modes whose games it holds for. Without this section: the lists below.
+objets-interdits-classe:
+  modes: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, bedwars-challenges-1v1, bedwars-challenges-2v2]
+  saisons:
+    toutes:
+      jamais: [obsidian, "bow_(power_i__punch_i)", tower, stick, water]
+      apres-lit: [ender_pearl, bridge_egg, diamond_boots]
 
 # The forge of each island, as on Hypixel (its iron and gold counted a minute long on each map): an
 # iron node drops an ingot every fer-secondes-par-noeud seconds (30 a minute), and a forge has 1
@@ -266,7 +1388,9 @@ shops-partout: [ranked-1v1, ranked-2v2, ranked-3v3, ranked-4v4, first-rush-full,
 #              Hypixel 4v4: 60 iron and 8 gold a minute in 1v1 (lente, one node more on its maps),
 #              90 iron and 12 gold in 2v2, 3v3 and 4v4 (moyenne), not 120. Sky Rise Resources, where
 #              every island's forge goes, has slow ones: 40 iron and 5 gold a minute each. The Bed
-#              Break Simulator has the forge of the RBW queue in 2v2 to 4v4 (moyenne).
+#              Break Simulator has the forge of the RBW queue in 2v2 to 4v4 (moyenne). Fast Bedwars
+#              has twice the forge of a Hypixel map of four teams or fewer, to start: 240 iron and
+#              24 gold a minute (rapide, an iron node every second, gold every 2.5 seconds).
 forge:
   fer-secondes-par-noeud: 2
   fer-par-lot: [2]
@@ -285,16 +1409,22 @@ forge:
     Lighthouse: {solo: lente, equipes: moyenne}
     Lotus: {solo: lente, equipes: moyenne}
   modes:
-    ranked-1v1: {vitesse: lente, or-secondes: 7.5}
+    # the 1v1 (Abel, 3/12): the forge of the 2v2, 3v3 and 4v4 it shares its ELO with (the slower
+    # forge of the 1v1 RBW left with it)
+    ranked-1v1: {vitesse: moyenne}
     ranked-2v2: {vitesse: moyenne}
     ranked-3v3: {vitesse: moyenne}
     ranked-4v4: {vitesse: moyenne}
+    bedwars-challenges-1v1: {vitesse: moyenne}
+    bedwars-challenges-2v2: {vitesse: moyenne}
     bed-break-simulator-1v1: {vitesse: moyenne}
     bed-break-simulator-1v2: {vitesse: moyenne}
     bed-break-simulator-1v3: {vitesse: moyenne}
     bed-break-simulator-1v4: {vitesse: moyenne}
     skyrise-resources-1v1: {vitesse: lente, fer-secondes-par-noeud: 1.5, or-secondes: 12}
     skyrise-resources-2v2: {vitesse: lente, fer-secondes-par-noeud: 1.5, or-secondes: 12}
+    fast-bedwars-1v1: {vitesse: rapide, fer-secondes-par-noeud: 1, or-secondes: 2.5}
+    fast-bedwars-2v2: {vitesse: rapide, fer-secondes-par-noeud: 1, or-secondes: 2.5}
 
 # The diamond and emerald generators: one item every so many seconds, at most so many lying on
 # it; three tiers (I, II, III), faster and faster.
@@ -334,3 +1464,58 @@ boule-de-feu:
   degats-sur-soi: 2.0
   degats-sur-les-autres: 2.0
   degats-sur-les-coequipiers: 0.0
+
+# The new items (Abel, 14/12), each with its id (also for /items, the loot and the shops):
+#   wind_charge   thrown; where it lands, a gust pushes everyone around as a fireball would (boule-de-feu
+#                 above: its reach and push), the thrower too, without damage nor a block broken
+#   launch_pad    a slime block placed; the first player on it is launched up (haut: the lobby's slime
+#                 pad, 1.3), then it is gone; never under a ceiling
+#   grapple_rod   a rod whose hook stuck in a block pulls its holder there (vitesse-max: the Wind
+#                 Boost's 1.6); on a player, a rod as any other; 3 pulls
+#   decoy         a clone of its user runs where they look for secondes, gone at the first hit
+#   recall        a click sets a beacon, a second within secondes brings back to it; damage puts it out
+#   smoke_bomb    thrown; a cloud of rayon blocks for secondes, Blindness 1 s inside, renewed each second
+#   bed_lock      the user's bed (Emerald Rush+: the emerald block), within distance blocks, can't be
+#                 broken for secondes; once a life
+#   sonar         for secondes, the user's team sees particles above the enemies within rayon blocks;
+#                 they hear a ping and are told
+# jeux: the kinds of game that hand it out (the words of jeux in modes; never bridge-race, never invis
+# for smoke_bomb and sonar; [] for none): in their loot chests (Battle Royale, Fireball Royale, Bed Hunt,
+# Sky Heist, Rising Void's supply chests), their shop (Emerald Rush+ in lives, Rush to Mid, Breach), or one at each life
+# (Rail Rush, Tower Fast; the Bed Lock everywhere). attente-ms: the wait between two uses by a player
+# (0 to 60000). The values below are the defaults: to set in game with Abel.
+objets-speciaux:
+  wind_charge:
+    jeux: [rising-void, battle-royale, fireball-royale]
+    attente-ms: 500
+  launch_pad:
+    jeux: [rising-void, battle-royale]
+    attente-ms: 0
+    haut: 1.3
+  grapple_rod:
+    jeux: [battle-royale, bed-hunt, rail-rush, sky-heist]
+    attente-ms: 0
+    vitesse-max: 1.6
+  decoy:
+    jeux: [bed-hunt, emerald-rush, battle-royale, breach, sky-heist]
+    attente-ms: 3000
+    secondes: 3
+  recall:
+    jeux: [emerald-rush, rail-rush, fireball-royale, sky-heist]
+    attente-ms: 3000
+    secondes: 8
+  smoke_bomb:
+    jeux: [rush-to-mid, tower-fast, breach, sky-heist]
+    attente-ms: 500
+    secondes: 6
+    rayon: 3.0
+  bed_lock:
+    jeux: [emerald-rush, fireball-royale]
+    attente-ms: 500
+    secondes: 4
+    distance: 5.0
+  sonar:
+    jeux: [bed-hunt, battle-royale, breach, sky-heist]
+    attente-ms: 3000
+    secondes: 3
+    rayon: 24.0

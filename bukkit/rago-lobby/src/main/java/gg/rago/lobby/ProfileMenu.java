@@ -62,8 +62,10 @@ final class ProfileMenu {
             lore.add("");
             lore.add(ChatColor.WHITE + "Ranked divisions " + ChatColor.GRAY + "(" + ChatColor.stripColor(lobby.server().season().name())
                     + ")");
-            for (GameMode mode : ranked) {
-                lore.add(ChatColor.GRAY + StatsMenu.shortName(mode) + ": " + book.ladder().format(book.elo(id, mode.id())));
+            // the modes sharing an ELO once: "1v1/2v2/3v3/4v4 Elo: Coal 0" (Abel, 3/12)
+            for (GameMode mode : StatsMenu.rankedRatings(ranked, book.ladder())) {
+                lore.add(ChatColor.GRAY + StatsMenu.ratingShortName(mode, ranked, book.ladder()) + " Elo: "
+                        + book.ladder().format(book.elo(id, mode.id())));
             }
             if (profile != null) {
                 for (java.util.Map.Entry<Integer, PlayerStats.SeasonResult> past : profile.seasons().entrySet()) {
@@ -82,6 +84,13 @@ final class ProfileMenu {
         this.levels = levels;
     }
 
+    /** The achievements, between the titles and the daily reward; null: not there. */
+    private PlayerAchievements achievements;
+
+    void setAchievements(PlayerAchievements achievements) {
+        this.achievements = achievements;
+    }
+
     void setTitles(TitlesMenu titles) {
         this.titles = titles;
     }
@@ -89,7 +98,7 @@ final class ProfileMenu {
     /** What shows above the name: each choice, with the line it gives. */
     void openDisplay(Player player) {
         PlayerStats profile = profiles.of(player);
-        HeadLines.Shown now = HeadLines.Shown.of(profile.headLine() == null ? "elo" : profile.headLine());
+        HeadLines.Shown now = HeadLines.Shown.chosen(profile.headLine());
         ClickMenu menu = new ClickMenu(4, "Above your name");
         int slot = 10;
         for (HeadLines.Shown shown : HeadLines.Shown.values()) {
@@ -140,9 +149,20 @@ final class ProfileMenu {
         return bar.toString();
     }
 
+    /**
+     * "My profile": the head on top, two rows of four, then an empty row (Abel, 29/11: « rajouter une
+     * ligne de vide entre la deuxieme ligne d'item et la derniere », to set the titles and the daily
+     * reward apart) and the titles and the daily reward in the bottom row.
+     */
+    static final int ROWS = 6;
+    static final int TITLES_SLOT = 48;
+    static final int DAILY_SLOT = 50;
+    /** Between the titles and the daily reward. */
+    static final int ACHIEVEMENTS_SLOT = 49;
+
     void open(Player player) {
         PlayerStats profile = profiles.of(player);
-        ClickMenu menu = new ClickMenu(5, "My profile");
+        ClickMenu menu = new ClickMenu(ROWS, "My profile");
         menu.set(4, ClickMenu.head(player.getName(), profiles.styledName(player.getUniqueId(), player.getName()),
                 summary(profile, player.getUniqueId())), null);
         menu.set(19, ClickMenu.item(Material.PAPER, ChatColor.GREEN + "Stats", "Wins, kills, streaks and ELO", "of every mode.",
@@ -164,10 +184,10 @@ final class ProfileMenu {
                     "", Brand.ACCENT + "Click to change")), (p, right) -> styles.open(p));
         }
         PlayerStats mine = profiles.of(player);
-        HeadLines.Shown above = HeadLines.Shown.of(mine.headLine() == null ? "elo" : mine.headLine());
+        HeadLines.Shown above = HeadLines.Shown.chosen(mine.headLine());
         menu.set(28, ClickMenu.item(Material.SIGN, 0, ChatColor.GREEN + "Above your name", listOf(
-                "What the others read above", "your name: your ELO, level,", "wins, kills, best streak,",
-                "title, or a message of yours", "(PREMIUM).", "", "Now: " + Brand.ACCENT + (above == null ? "Ranked ELO" : above.title()), "",
+                "What the others read above", "your name: your level, ELO,", "wins, kills, best streak,",
+                "title, or a message of yours", "(PREMIUM).", "", "Now: " + Brand.ACCENT + above.title(), "",
                 Brand.ACCENT + "Click to change")), (p, right) -> openDisplay(p));
         if (levels != null) {
             menu.set(32, ClickMenu.item(Material.BREWING_STAND_ITEM, 0, ChatColor.AQUA + "Network Level & quests", listOf(
@@ -182,17 +202,26 @@ final class ProfileMenu {
         Titles all = profiles.server().titles();
         if (titles != null && all.on()) {
             Titles.Title worn = all.worn(mine);
-            menu.set(39, ClickMenu.item(Material.GOLD_INGOT, 0, ChatColor.GOLD + "Titles", listOf(
+            menu.set(TITLES_SLOT, ClickMenu.item(Material.GOLD_INGOT, 0, ChatColor.GOLD + "Titles", listOf(
                     "A title for each mode, earned", "with wins: Sumo Gold III...", "", "Yours: " + (worn == null
                             ? ChatColor.DARK_GRAY + "none yet" : worn.text()), "",
                     Brand.ACCENT + "Click to see them")), (p, right) -> titles.open(p));
         }
+        if (achievements != null) {
+            menu.set(ACHIEVEMENTS_SLOT, ClickMenu.item(Material.DIAMOND, 0, ChatColor.YELLOW + "Achievements", listOf(
+                    "Wins, kills, streaks, levels...", "five tiers each, worth", "achievement points and Rago", "Points.", "",
+                    "Yours: " + ChatColor.YELLOW + Achievements.points(profile.achievements()) + ChatColor.GRAY + "/"
+                            + Achievements.maxPoints() + " points", "",
+                    Brand.ACCENT + "Click to see them")), (p, right) -> achievements.open(p));
+        }
         boolean ready = profiles.dailyReady(player.getUniqueId());
-        menu.set(41, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
+        menu.set(DAILY_SLOT, ClickMenu.item(ready ? Material.CHEST : Material.ENDER_CHEST, ChatColor.AQUA + "Daily reward",
                 ready ? Brand.ACCENT + "Click to claim" : ChatColor.GRAY + "Claimed today, come back tomorrow"),
                 (p, right) -> {
-                    profiles.claimDaily(p);
-                    open(p);
+                    // ready: the spin of the Daily Chest opens in place of the profile
+                    if (!lobby.daily().claim(p)) {
+                        open(p);
+                    }
                 });
         menu.open(player);
     }
@@ -233,9 +262,19 @@ final class ProfileMenu {
 
     // --- Settings -------------------------------------------------------------------------------
 
+    /**
+     * The rows of the settings: a row of space on top, two rows of settings, a row of space, then
+     * Go back (Abel, 3/12: « rajouter une ligne de vide entre les items et la fleche de retour »).
+     */
+    static final int SETTINGS_ROWS = 6;
+    static final int SETTINGS_BACK_SLOT = 49;
+    /** The settings of the games not ranked, in the row under the others. */
+    static final int AUTO_REMATCH_SLOT = 30;
+    static final int OPPONENT_PING_SLOT = 32;
+
     void openSettings(Player player) {
         final PlayerStats profile = profiles.of(player);
-        ClickMenu menu = new ClickMenu(4, "Settings");
+        ClickMenu menu = new ClickMenu(SETTINGS_ROWS, "Settings");
         menu.set(10, toggle(Material.PAPER, "Private messages", profile.messages().label(),
                 profile.messages() != PlayerStats.MessageSetting.NONE, "Who can /msg you."), (p, right) -> {
                     profile.setMessages(profile.messages().next());
@@ -289,7 +328,20 @@ final class ProfileMenu {
                     profile.setAutoRequeue(!profile.autoRequeue());
                     saved(p, profile);
                 });
-        menu.set(31, ClickMenu.back("My profile"), (p, right) -> open(p));
+        menu.set(AUTO_REMATCH_SLOT, toggle(Material.GOLD_SWORD, "Auto rematch", profile.autoRematch() ? "On" : "Off",
+                profile.autoRematch(), "After a 1v1 not ranked, the", "rematch starts on its own", "when your opponent has it", "on too."),
+                (p, right) -> {
+                    profile.setAutoRematch(!profile.autoRematch());
+                    saved(p, profile);
+                });
+        menu.set(OPPONENT_PING_SLOT, toggle(Material.DIODE, "Opponent ping", OpponentPing.label(profile.maxPing()),
+                profile.maxPing() != OpponentPing.ANY, "The highest ping of the", "players you meet in the", "queues not ranked (never",
+                "in ranked).", "Left click: next, right", "click: back."),
+                (p, right) -> {
+                    profile.setMaxPing(right ? OpponentPing.previous(profile.maxPing()) : OpponentPing.next(profile.maxPing()));
+                    saved(p, profile);
+                });
+        menu.set(SETTINGS_BACK_SLOT, ClickMenu.back("My profile"), (p, right) -> open(p));
         menu.open(player);
     }
 

@@ -12,7 +12,7 @@ import org.bukkit.configuration.ConfigurationSection;
  * The starter pack of the web store (section pack-depart of config.yml): a lot of Rago Points, XP
  * and coin boosters and cosmetics without their level, once per player, the cheapest thing sold.
  * No rank by default (VIP and PREMIUM+ are sold on their own); rang: can add one. The web store
- * gives it from the console with /pack give; the Shop NPC and /pack show it. Immutable.
+ * gives it from the console with /pack give; the Rago Shop and /pack show it. Immutable.
  */
 final class StarterPack {
 

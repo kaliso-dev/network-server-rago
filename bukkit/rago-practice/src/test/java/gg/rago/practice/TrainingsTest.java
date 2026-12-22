@@ -119,13 +119,15 @@ class TrainingsTest {
         assertEquals(14, count(ranked, Material.STAINED_GLASS));
         assertEquals(Material.ENDER_STONE, ranked.get("0,2,0"), "on the bed");
         assertEquals(Material.STAINED_GLASS, ranked.get("0,3,0"), "over it");
-        // two rows of end stone on each side, the outer one left bare
-        for (int z : new int[] {-2, -1, 1, 2}) {
-            assertEquals(Material.ENDER_STONE, ranked.get("1,1," + z));
+        // two rows of end stone on each side, the outer one left bare; the bed points at the player
+        // (from (0, 1, 0) to (0, 1, 1), the owner, 28/11: turned 90 degrees)
+        for (int x : new int[] {-2, -1, 1, 2}) {
+            assertEquals(Material.ENDER_STONE, ranked.get(x + ",1,1"));
         }
-        assertNull(ranked.get("1,2,2"));
-        assertNull(ranked.get("1,1,3"));
-        assertEquals(Material.STAINED_GLASS, ranked.get("3,1,0"), "beyond the head");
+        assertEquals(Material.ENDER_STONE, ranked.get("0,1,-1"), "the end on the player's side");
+        assertNull(ranked.get("2,2,1"));
+        assertNull(ranked.get("3,1,1"));
+        assertEquals(Material.STAINED_GLASS, ranked.get("0,1,3"), "beyond the head");
     }
 
     @Test

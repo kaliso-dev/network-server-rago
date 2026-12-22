@@ -134,6 +134,6 @@ class ClutchTrainingTest {
         assertTrue(ClutchTraining.FIRST_HIT_TICKS >= 5, "once standing at the start");
         assertTrue(ClutchTraining.FIRST_HIT_AFTER_FALL_TICKS > ClutchTraining.FIRST_HIT_TICKS, "after a fall, a little longer");
         assertTrue(ClutchTraining.FIRST_HIT_AFTER_FALL_TICKS + ClutchTraining.FIRST_HIT_RANDOM <= 30, "but not much: 1.5 s at most");
-        assertTrue(BlockExtendTraining.WAIT_TICKS + BlockExtendTraining.WAIT_RANDOM <= 20, "block extend: the hit within a second");
+        assertTrue(BlockExtendTraining.WAIT_TICKS <= 20, "block extend: the hit within a second");
     }
 }

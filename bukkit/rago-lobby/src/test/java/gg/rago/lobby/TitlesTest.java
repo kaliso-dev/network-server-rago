@@ -212,10 +212,14 @@ class TitlesTest {
     @Test
     void theMenuWritesTheModesAndTheNextLevel() {
         Titles titles = Titles.defaults();
-        assertEquals(10, TitlesMenu.slot(0));
-        assertEquals(16, TitlesMenu.slot(6));
-        assertEquals(19, TitlesMenu.slot(7));
-        assertEquals(43, TitlesMenu.slot(Titles.MAX_FAMILIES - 1));
+        // Abel, 3/12: a row of space under the name tag, the titles from the third row
+        assertEquals(19, TitlesMenu.slot(0, 21));
+        assertEquals(25, TitlesMenu.slot(6, 21));
+        assertEquals(28, TitlesMenu.slot(7, 21));
+        assertEquals(43, TitlesMenu.slot(20, 21), "the last of 21 above the buttons");
+        // more than 21: from the second row, as before
+        assertEquals(10, TitlesMenu.slot(0, 22));
+        assertEquals(43, TitlesMenu.slot(Titles.MAX_FAMILIES - 1, Titles.MAX_FAMILIES));
         assertEquals(Arrays.asList("Bed fight 1v1, Bed fight 2v2,", "Top BedFight 1v1"),
                 TitlesMenu.wrap(Arrays.asList("Bed fight 1v1", "Bed fight 2v2", "Top BedFight 1v1")));
         List<String> lore = TitlesMenu.lore(titles, titles.family("sumo"), 312, titles.of(titles.family("sumo"), 312),

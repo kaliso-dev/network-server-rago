@@ -6,7 +6,8 @@ import java.util.regex.Pattern;
 /**
  * One game mode players can queue for: its id (used in configs, commands and the database), its
  * name shown to players, how many teams of how many players a match has, and whether it is ranked.
- * Immutable.
+ * A ranked mode is played against others, but an asynchronous one: played alone against the run
+ * another player recorded earlier (Ghost Ranked), its ELO moving as a 1v1's would. Immutable.
  */
 public final class GameMode {
 
@@ -21,8 +22,17 @@ public final class GameMode {
     private final int teams;
     private final int playersPerTeam;
     private final boolean ranked;
+    private final boolean asynchronous;
 
     public GameMode(String id, String name, int teams, int playersPerTeam, boolean ranked) {
+        this(id, name, teams, playersPerTeam, ranked, false);
+    }
+
+    /**
+     * @param asynchronous true for a mode played alone against the recorded run of another player
+     *     (Ghost Ranked): one team of one player, which may be ranked
+     */
+    public GameMode(String id, String name, int teams, int playersPerTeam, boolean ranked, boolean asynchronous) {
         Objects.requireNonNull(id, "id");
         Objects.requireNonNull(name, "name");
         if (!ID.matcher(id).matches()) {
@@ -38,7 +48,10 @@ public final class GameMode {
         if ((long) teams * playersPerTeam > MAX_PLAYERS) {
             throw new IllegalArgumentException("mode " + id + ": more than " + MAX_PLAYERS + " players per match");
         }
-        if (ranked && teams < 2) {
+        if (asynchronous && (teams != 1 || playersPerTeam != 1)) {
+            throw new IllegalArgumentException("mode " + id + ": an asynchronous mode is played alone, one team of one player");
+        }
+        if (ranked && teams < 2 && !asynchronous) {
             throw new IllegalArgumentException("mode " + id + ": a ranked mode needs at least two teams");
         }
         this.id = id;
@@ -46,6 +59,7 @@ public final class GameMode {
         this.teams = teams;
         this.playersPerTeam = playersPerTeam;
         this.ranked = ranked;
+        this.asynchronous = asynchronous;
     }
 
     public String id() {
@@ -66,6 +80,11 @@ public final class GameMode {
 
     public boolean ranked() {
         return ranked;
+    }
+
+    /** True for a mode played alone against the recorded run of another player (Ghost Ranked). */
+    public boolean asynchronous() {
+        return asynchronous;
     }
 
     /** Players needed to start one match. */

@@ -18,7 +18,8 @@ import org.bukkit.scheduler.BukkitTask;
 /**
  * Top Bridge, as the owner plays it: no bed, no forge, no shop, only the fight on the platform of
  * the top bridge (the one he built on Antenna, on any map). The players start on top, each team on
- * its half, with the mode's kit (the lobby's kit editor: a stone sword and a stack of golden apples),
+ * its half, with the mode's kit (the lobby's kit editor: a stone sword, a stack of golden apples and
+ * 10 wool to clutch, Abel 12/12),
  * diamond leggings and boots with a leather helmet and chestplate in the team's colour, Protection
  * IV; one who falls off the platform is dead, as in the void.
  *
@@ -32,7 +33,8 @@ import org.bukkit.scheduler.BukkitTask;
  *       {@value #DECAY_SECONDS} seconds, and it lasts {@value #PRACTICE_MINUTES} minutes at most.
  * </ul>
  *
- * {@link TopBedFightGame} plays these rounds on the owner's own bridge. Main thread only.
+ * {@link TopBedFightGame} plays these rounds on the owner's own bridge, {@link RedRoverTopBridgeGame}
+ * in the 1v1 of a Red Rover. Main thread only.
  */
 class TopBridgeGame extends BedwarsGame {
 
@@ -46,16 +48,20 @@ class TopBridgeGame extends BedwarsGame {
     /** The countdown at the start of the game, before the first round. */
     private static final int COUNTDOWN = 3;
     /** Before the end of the game, once its last round is won. */
-    private static final long BETWEEN_TICKS = 20L;
+    static final long BETWEEN_TICKS = 20L;
     /** Between the end of a round and the next one: a tick, to be out of the event of the death. */
     static final long NEXT_ROUND_TICKS = 1L;
-    /** The kit when the lobby has none for the mode: the owner's fight kit. */
-    private static final ItemStack[] DEFAULT_KIT = {new ItemStack(Material.STONE_SWORD), new ItemStack(Material.GOLDEN_APPLE, 64)};
+    /** The wool of the kit, to clutch back on the bridge after a hit (Abel, 12/12: « 10 block pour pouvoir laisser le joeur clutch »). */
+    static final int CLUTCH_WOOL = 10;
+    /** The kit when the lobby has none for the mode: the owner's fight kit, and the wool to clutch. */
+    static final ItemStack[] DEFAULT_KIT = {new ItemStack(Material.STONE_SWORD), new ItemStack(Material.GOLDEN_APPLE, 64),
+            new ItemStack(Material.WOOL, CLUTCH_WOOL)};
 
     /** The private top bridge of a party (the Private games): the practice without rounds. */
     final boolean practice;
     private final BlockDecay decay = new BlockDecay(DECAY_SECONDS);
-    private final int[] points;
+    /** The rounds won by each team (in a Red Rover, in this 1v1: see {@link #resetPoints}). */
+    int[] points;
     private int round = 1;
     private boolean roundOver;
     /** The countdown before the current round, while it runs. */
@@ -95,6 +101,12 @@ class TopBridgeGame extends BedwarsGame {
     /** The private top bridge of a party, a practice, is not kept for /replay; a game of rounds is. */
     @Override
     boolean recorded() {
+        return !practice;
+    }
+
+    /** A fall in a practice is no death; in a game of rounds, it is one. */
+    @Override
+    boolean countsDeaths() {
         return !practice;
     }
 
@@ -308,16 +320,12 @@ class TopBridgeGame extends BedwarsGame {
         if (winner != null) {
             points[teams.indexOf(winner)]++;
         }
-        String score = score();
-        broadcast(winner == null ? ChatColor.YELLOW + "Round " + round + ": nobody is left, no point. " + score
-                : winner.color.coloured() + ChatColor.YELLOW + " wins round " + round + "! " + score,
-                winner == null ? Sound.NOTE_BASS : Sound.LEVEL_UP);
+        announceRound(winner, round);
+        if (winner != null) {
+            ding(winner);
+        }
         if (winner != null && points[teams.indexOf(winner)] >= pointsToWin()) {
-            later(BETWEEN_TICKS, () -> {
-                if (phase != Phase.ENDED) {
-                    end(winner);
-                }
-            });
+            reachedTarget(winner);
             sidebars();
             return;
         }
@@ -325,8 +333,33 @@ class TopBridgeGame extends BedwarsGame {
         sidebars();
     }
 
+    /** What everyone hears at the end of a round: who won it (null: nobody is left) and the score. */
+    void announceRound(Team winner, int round) {
+        String score = score();
+        broadcast(winner == null ? ChatColor.YELLOW + "Round " + round + ": nobody is left, no point. " + score
+                : winner.color.coloured() + ChatColor.YELLOW + " wins round " + round + "! " + score,
+                winner == null ? Sound.NOTE_BASS : Sound.LEVEL_UP);
+    }
+
+    /**
+     * This team reached the points to win: it wins the game, a second later. A Red Rover
+     * ({@link RedRoverTopBridgeGame}): its fighter wins the 1v1.
+     */
+    void reachedTarget(Team winner) {
+        later(BETWEEN_TICKS, () -> {
+            if (phase != Phase.ENDED) {
+                end(winner);
+            }
+        });
+    }
+
+    /** The points of every team back to 0, one per team (a Red Rover, at each 1v1). */
+    void resetPoints() {
+        points = new int[teams.size()];
+    }
+
     /** "Red 2 - 1 Blue". */
-    private String score() {
+    String score() {
         List<String> parts = new ArrayList<>();
         for (int i = 0; i < teams.size(); i++) {
             parts.add(teams.get(i).color.chat() + "" + points[i]);
@@ -348,7 +381,7 @@ class TopBridgeGame extends BedwarsGame {
      * The map as it was, the bridge again, everyone on top, and the fight (after the countdown of
      * roundCountdown, if any): the title says the round, and who won the last one.
      */
-    private void nextRound(Team lastWinner) {
+    void nextRound(Team lastWinner) {
         if (phase == Phase.ENDED) {
             return;
         }
@@ -371,11 +404,7 @@ class TopBridgeGame extends BedwarsGame {
             Player player = Bukkit.getPlayer(gamer.id);
             if (player != null) {
                 place(player, gamer);
-                String last = lastWinner == null ? ChatColor.YELLOW + "No point"
-                        : gamer.team == lastWinner ? ChatColor.GOLD + "Round won" : ChatColor.RED + "Round lost";
-                player.sendTitle(countdown > 0 ? ChatColor.YELLOW + "" + ChatColor.BOLD + "ROUND " + round
-                        : ChatColor.GREEN + "" + ChatColor.BOLD + "ROUND " + round + " - FIGHT!",
-                        last + ChatColor.GRAY + " · " + score());
+                roundTitle(player, gamer, lastWinner, countdown);
             }
         }
         if (countdown <= 0) {
@@ -404,6 +433,15 @@ class TopBridgeGame extends BedwarsGame {
             title(ChatColor.GREEN + "" + ChatColor.BOLD + "FIGHT!", "");
             sidebars();
         });
+    }
+
+    /** The title at the start of a round after the first: the round, who won the last one, the score. */
+    void roundTitle(Player player, Gamer gamer, Team lastWinner, int countdown) {
+        String last = lastWinner == null ? ChatColor.YELLOW + "No point"
+                : gamer.team == lastWinner ? ChatColor.GOLD + "Round won" : ChatColor.RED + "Round lost";
+        player.sendTitle(countdown > 0 ? ChatColor.YELLOW + "" + ChatColor.BOLD + "ROUND " + round
+                : ChatColor.GREEN + "" + ChatColor.BOLD + "ROUND " + round + " - FIGHT!",
+                last + ChatColor.GRAY + " · " + score());
     }
 
     @Override

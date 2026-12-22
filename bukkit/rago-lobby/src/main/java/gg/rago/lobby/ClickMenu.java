@@ -60,6 +60,12 @@ final class ClickMenu implements InventoryHolder {
         return inventory.getSize();
     }
 
+    /** Empties the menu, its items and their actions, to draw it again. */
+    void clear() {
+        inventory.clear();
+        actions.clear();
+    }
+
     void open(Player player) {
         player.openInventory(inventory);
     }

@@ -14,8 +14,8 @@ import org.bukkit.configuration.ConfigurationSection;
  * badges (styles), the ELO divisions (elo), the
  * Rago Points (rago-points), the prices of the shop (boutique), the chat rules (chat), the tab
  * list (tab), the server list message (motd), the announcements (annonces), the links (liens), the
- * rewards of the Network levels (niveau.recompenses), the quests (quetes) and the titles of the
- * modes (titres).
+ * rewards of the Network levels (niveau.recompenses), the quests (quetes), the Daily Chest
+ * (coffre-du-jour) and the titles of the modes (titres).
  * Every section is optional: a config.yml of an earlier version gets the defaults. Immutable.
  */
 final class ServerSettings {
@@ -27,8 +27,10 @@ final class ServerSettings {
         final int kill;
         /** A new level gives the level times this. */
         final int perLevel;
-        /** The daily reward, and what each day of a streak adds to it (up to {@link #MAX_STREAK} days). */
-        final int daily;
+        /**
+         * What each day of a streak of the Daily Chest adds to its reward, in Rago Points (up to
+         * {@link #MAX_STREAK} days); the chest draws the reward itself ({@link DailyRewards}).
+         */
         final int dailyStreak;
         /**
          * The trainings, the practice, the aim trainer and the events: one point for each xpPerPoint
@@ -38,16 +40,15 @@ final class ServerSettings {
 
         static final int MAX_STREAK = 7;
 
-        Points(int win, int loss, int kill, int perLevel, int daily, int dailyStreak) {
-            this(win, loss, kill, perLevel, daily, dailyStreak, 3);
+        Points(int win, int loss, int kill, int perLevel, int dailyStreak) {
+            this(win, loss, kill, perLevel, dailyStreak, 3);
         }
 
-        Points(int win, int loss, int kill, int perLevel, int daily, int dailyStreak, int xpPerPoint) {
+        Points(int win, int loss, int kill, int perLevel, int dailyStreak, int xpPerPoint) {
             this.win = win;
             this.loss = loss;
             this.kill = kill;
             this.perLevel = perLevel;
-            this.daily = daily;
             this.dailyStreak = dailyStreak;
             this.xpPerPoint = xpPerPoint;
         }
@@ -60,9 +61,9 @@ final class ServerSettings {
             return Math.max(1, xp / xpPerPoint);
         }
 
-        /** The reward of the n-th day in a row (1 for the first). */
-        int dailyReward(int day) {
-            return daily + dailyStreak * (Math.max(1, Math.min(MAX_STREAK, day)) - 1);
+        /** The streak bonus of the n-th day in a row (1 for the first: none). */
+        int streakBonus(int day) {
+            return dailyStreak * (Math.max(1, Math.min(MAX_STREAK, day)) - 1);
         }
     }
 
@@ -83,16 +84,21 @@ final class ServerSettings {
     private final Map<String, List<String>> links;
     private final LevelRewards levelRewards;
     private final Quests quests;
+    private final DailyRewards dailyRewards;
     private final GettingStarted gettingStarted;
     private final StarterPack starterPack;
     private final Season season;
     private final WeeklyRewards.Settings weekly;
     private final Titles titles;
+    private final WinStreaks streaks;
+    private final EloRefunds refunds;
+    private final PreGameSettings preGame;
 
     private ServerSettings(Ranks ranks, Map<String, NameStyle> styles, EloLadder elo, Points points, Map<String, Cosmetic> cosmetics, long chatCooldownMillis,
             boolean blockRepeats, List<String> tabHeader, List<String> tabFooter, List<String> motd, int announceMinutes,
             List<String> announcements, Map<String, List<String>> links, LevelRewards levelRewards, Quests quests,
-            GettingStarted gettingStarted, StarterPack starterPack, Season season, WeeklyRewards.Settings weekly, Titles titles) {
+            DailyRewards dailyRewards, GettingStarted gettingStarted, StarterPack starterPack, Season season, WeeklyRewards.Settings weekly, Titles titles,
+            WinStreaks streaks, EloRefunds refunds, PreGameSettings preGame) {
         this.ranks = ranks;
         this.styles = Collections.unmodifiableMap(styles);
         this.elo = elo;
@@ -108,11 +114,15 @@ final class ServerSettings {
         this.links = Collections.unmodifiableMap(links);
         this.levelRewards = levelRewards;
         this.quests = quests;
+        this.dailyRewards = dailyRewards;
         this.gettingStarted = gettingStarted;
         this.starterPack = starterPack;
         this.season = season;
         this.weekly = weekly;
         this.titles = titles;
+        this.streaks = streaks;
+        this.refunds = refunds;
+        this.preGame = preGame;
     }
 
     static ServerSettings load(ConfigurationSection config) {
@@ -122,8 +132,7 @@ final class ServerSettings {
         ConfigurationSection p = config.getConfigurationSection("rago-points");
         Points points = new Points(count(p, "rago-points", "victoire", 20), count(p, "rago-points", "defaite", 5),
                 count(p, "rago-points", "kill", 2), count(p, "rago-points", "par-niveau", 10),
-                count(p, "rago-points", "quotidien", 100), count(p, "rago-points", "quotidien-serie", 25),
-                count(p, "rago-points", "xp-par-point", 3));
+                count(p, "rago-points", "quotidien-serie", 25), count(p, "rago-points", "xp-par-point", 3));
         Map<String, Cosmetic> cosmetics = new LinkedHashMap<>();
         ConfigurationSection shop = config.getConfigurationSection("boutique");
         for (Cosmetic cosmetic : Cosmetic.catalogue().values()) {
@@ -174,6 +183,10 @@ final class ServerSettings {
         LevelRewards rewards = readRewards(config.getConfigurationSection("niveau.recompenses"),
                 config.getConfigurationSection("niveau.prestiges"), cosmetics, styles);
         Quests quests = readQuests(config.getConfigurationSection("quetes"));
+        if (config.isSet("coffre-du-jour") && !config.isConfigurationSection("coffre-du-jour")) {
+            throw new IllegalArgumentException("coffre-du-jour: a section (recompenses)");
+        }
+        DailyRewards daily = DailyRewards.read(config.getConfigurationSection("coffre-du-jour"));
         GettingStarted gettingStarted = readGettingStarted(config.getConfigurationSection("quetes.debut"), cosmetics, styles);
         StarterPack pack = StarterPack.read(config.getConfigurationSection("pack-depart"), cosmetics, ranks);
         Season season = Season.read(config.getConfigurationSection("saison"), elo);
@@ -182,8 +195,21 @@ final class ServerSettings {
             throw new IllegalArgumentException("titres: a section (paliers, familles, actif)");
         }
         Titles titles = readTitles(config.getConfigurationSection("titres"));
+        if (config.isSet("series") && !config.isConfigurationSection("series")) {
+            throw new IllegalArgumentException("series: a section (annonces, fin-annoncee)");
+        }
+        WinStreaks streaks = WinStreaks.read(config.getConfigurationSection("series"));
+        if (config.isSet("classe") && !config.isConfigurationSection("classe")) {
+            throw new IllegalArgumentException("classe: a section (remboursement, vote-maps, draft)");
+        }
+        if (config.isSet("classe.remboursement") && !config.isConfigurationSection("classe.remboursement")) {
+            throw new IllegalArgumentException("classe.remboursement: a section (jours, raisons)");
+        }
+        EloRefunds refunds = EloRefunds.read(config.getConfigurationSection("classe.remboursement"));
+        PreGameSettings preGame = PreGameSettings.read(config.getConfigurationSection("classe"));
         return new ServerSettings(ranks, styles, elo, points, cosmetics, cooldown * 1000L, repeats, header, footer, motd,
-                minutes, announcements, links, rewards, quests, gettingStarted, pack, season, weekly, titles);
+                minutes, announcements, links, rewards, quests, daily, gettingStarted, pack, season, weekly, titles, streaks,
+                refunds, preGame);
     }
 
     /**
@@ -666,6 +692,45 @@ final class ServerSettings {
     // --- ELO ------------------------------------------------------------------------------------
 
     private static EloLadder readElo(ConfigurationSection section) {
+        EloLadder ladder = readDivisions(section);
+        if (section == null || !section.contains("partage")) {
+            return ladder;
+        }
+        // elo.partage: lists of modes that share one ELO ([ranked-1v1, ranked-2v2])
+        List<List<String>> sharing = new ArrayList<>();
+        List<?> lists = section.getList("partage");
+        if (lists == null) {
+            throw new IllegalArgumentException("elo.partage: a list of lists of modes, [ranked-1v1, ranked-2v2]");
+        }
+        for (Object entry : lists) {
+            if (!(entry instanceof List)) {
+                throw new IllegalArgumentException("elo.partage: each entry a list of modes, [ranked-1v1, ranked-2v2]");
+            }
+            List<String> modes = new ArrayList<>();
+            for (Object id : (List<?>) entry) {
+                modes.add(String.valueOf(id));
+            }
+            sharing.add(modes);
+        }
+        // elo.noms-partage: the name of a shared ELO, by one of its modes (ranked-1v1: "RBW")
+        Map<String, String> names = new java.util.LinkedHashMap<>();
+        ConfigurationSection named = section.getConfigurationSection("noms-partage");
+        if (section.contains("noms-partage") && named == null) {
+            throw new IllegalArgumentException("elo.noms-partage: a mode of a shared ELO and its name, ranked-2v2: \"RBW\"");
+        }
+        if (named != null) {
+            for (String id : named.getKeys(false)) {
+                names.put(id, named.getString(id));
+            }
+        }
+        try {
+            return ladder.withSharing(sharing, names);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("elo.partage, elo.noms-partage: " + e.getMessage(), e);
+        }
+    }
+
+    private static EloLadder readDivisions(ConfigurationSection section) {
         if (section == null) {
             return EloLadder.DEFAULT;
         }
@@ -746,8 +811,8 @@ final class ServerSettings {
     private static List<String> defaultFooter() {
         List<String> lines = new ArrayList<>();
         lines.add("");
-        lines.add(ChatColor.WHITE + "{joueurs} " + ChatColor.GRAY + "players online " + ChatColor.DARK_GRAY + "\u2022 " + ChatColor.GRAY
-                + "Ping: " + ChatColor.WHITE + "{ping} ms");
+        lines.add(Brand.VALUE + "{joueurs} " + ChatColor.GRAY + "players online " + ChatColor.DARK_GRAY + "\u2022 " + ChatColor.GRAY
+                + "Ping: " + Brand.VALUE + "{ping} ms");
         lines.add(Brand.ADDRESS);
         return lines;
     }
@@ -755,24 +820,24 @@ final class ServerSettings {
     /** The server list: what the server is, then the slogan (config.yml says what is new there). */
     private static List<String> defaultMotd() {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.RED + "RAGO PRACTICE " + ChatColor.DARK_GRAY + "\u2022 " + ChatColor.WHITE + "Bed Wars Practice, Ranked & Duels");
+        lines.add(Brand.NAME + " " + ChatColor.DARK_GRAY + "\u2022 " + Brand.VALUE + "Bed Wars, Ranked & Duels");
         lines.add(Brand.SLOGAN);
         return lines;
     }
 
     private static List<String> defaultAnnouncements() {
         List<String> lines = new ArrayList<>();
-        lines.add(Brand.PREFIX + "Earn Rago Points in every game, spend them in the " + Brand.ACCENT + "/shop" + ChatColor.WHITE + ".");
-        lines.add(Brand.PREFIX + "Claim your daily reward: " + Brand.ACCENT + "/daily" + ChatColor.WHITE + ". Days in a row give more.");
-        lines.add(Brand.PREFIX + "Add your friends with " + Brand.ACCENT + "/friend add" + ChatColor.WHITE + ", play together in a "
-                + Brand.ACCENT + "/party" + ChatColor.WHITE + ".");
-        lines.add(Brand.PREFIX + "Climb the ranked divisions, from Coal to Obsidian: " + Brand.ACCENT + "/top elo" + ChatColor.WHITE + ".");
+        lines.add(Brand.PREFIX + "Earn Rago Points in every game, spend them in the " + Brand.ACCENT + "/shop" + Brand.TEXT + ".");
+        lines.add(Brand.PREFIX + "Claim your daily reward: " + Brand.ACCENT + "/daily" + Brand.TEXT + ". Days in a row give more.");
+        lines.add(Brand.PREFIX + "Add your friends with " + Brand.ACCENT + "/friend add" + Brand.TEXT + ", play together in a "
+                + Brand.ACCENT + "/party" + Brand.TEXT + ".");
+        lines.add(Brand.PREFIX + "Climb the ranked divisions, from Coal to Obsidian: " + Brand.ACCENT + "/top elo" + Brand.TEXT + ".");
         return lines;
     }
 
     private static List<String> defaultRules() {
         List<String> lines = new ArrayList<>();
-        lines.add(ChatColor.RED + "" + ChatColor.BOLD + "Rules");
+        lines.add(ChatColor.GOLD + "" + ChatColor.BOLD + "Rules");
         lines.add(ChatColor.GRAY + "1. No cheats, macros or unfair mods.");
         lines.add(ChatColor.GRAY + "2. No insults, spam or advertising.");
         lines.add(ChatColor.GRAY + "3. No teaming in solo modes, no boosting.");
@@ -792,6 +857,11 @@ final class ServerSettings {
 
     Quests quests() {
         return quests;
+    }
+
+    /** What the Daily Chest gives (coffre-du-jour). */
+    DailyRewards dailyRewards() {
+        return dailyRewards;
     }
 
     /** Getting started, the quests of a new player (quetes.debut). */
@@ -829,12 +899,27 @@ final class ServerSettings {
         return style(NameStyle.Kind.BADGE, weekly.badge);
     }
 
-    /** The ranked season now (saison: in config.yml). */
     /** The titles of the modes. */
     Titles titles() {
         return titles;
     }
 
+    /** The win streaks told live: the steps and the ends the whole server hears of (series:). */
+    WinStreaks streaks() {
+        return streaks;
+    }
+
+    /** The ELO given back after a ban for cheating (classe.remboursement:). */
+    EloRefunds refunds() {
+        return refunds;
+    }
+
+    /** The vote for the map and the captains' draft before the ranked games (classe.vote-maps:, classe.draft:). */
+    PreGameSettings preGame() {
+        return preGame;
+    }
+
+    /** The ranked season now (saison: in config.yml). */
     Season season() {
         return season;
     }

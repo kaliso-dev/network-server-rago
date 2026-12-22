@@ -13,6 +13,10 @@ commands:
     description: Back to the lobby spawn.
     usage: /spawn
     aliases: [hub, l]
+  rejoin:
+    description: Back into the game of Bed Wars you left with /l, while it goes on without you.
+    usage: /rejoin
+    aliases: [rej]
   playagain:
     description: The next game of the same mode, from the end of a game or from the lobby.
     usage: /playagain
@@ -25,19 +29,34 @@ commands:
     description: The ways to play, or the modes of one (practice, duels...).
     usage: /play [category]
     aliases: [modes, games, jouer]
+  ranked:
+    description: The Ranked menu of the compass - Ranked Bedwars and the ranked duels.
+    usage: /ranked
   duel:
     description: Challenge a lobby player to a 1v1.
-    usage: /duel <player> [mode], /duel accept <player>, /duel deny <player>
+    usage: /duel <player> [mode], /duel (a party leader - the other parties), /duel accept <player>, /duel deny <player>
   party:
     description: Parties as on Hypixel. Only the leader joins a queue, for the whole party.
     usage: /party <invite|accept|leave|list|kick|transfer|warp|disband|chat> [player], or /p <player>
     aliases: [p]
+  privategame:
+    description: The team menu of your party's private game of Bedwars Normal, while it chooses; its settings, for the party leader.
+    usage: /pg team, /pg settings
+    aliases: [pg]
   pc:
     description: Send a message to your party.
     usage: /pc <message>
   chat:
-    description: Send your chat to your party, or to everyone.
-    usage: /chat <party|all>
+    description: Send your chat to your party, to your clan, or to everyone.
+    usage: /chat <party|clan|all>
+  clan:
+    description: Clans - create one, invite your friends, a tag after your names and a chat of your own.
+    usage: /clan <create|invite|accept|leave|info|list|help> ...
+    aliases: [guild, g]
+  clanchat:
+    description: Send a message to your clan.
+    usage: /gc <message>
+    aliases: [gc]
   hypixel:
     description: Copy your Bed Wars shop and hotbar manager from Hypixel, or see it.
     usage: /hypixel import [name], /hypixel shop
@@ -76,6 +95,9 @@ commands:
     description: Friends as on Hypixel.
     usage: /friend <add|accept|deny|remove|list|requests|toggle> [player], or /f <player>
     aliases: [f, friends, ami, amis]
+  ping:
+    description: Your ping, or a player's.
+    usage: /ping [player]
   msg:
     description: A private message.
     usage: /msg <player> <message>
@@ -120,6 +142,18 @@ commands:
     description: The titles of the modes, earned with wins - wear one in the chat and above your name.
     usage: /titles, /titles <title|best|none>
     aliases: [titres]
+  challenges:
+    description: The challenges of Bed Wars Challenges - win with one kept to the end to earn its title.
+    usage: /challenges
+    aliases: [defis]
+  achievements:
+    description: Your achievements - five tiers each, worth achievement points and Rago Points.
+    usage: /achievements
+    aliases: [achievement, ach, succes]
+  halloffame:
+    description: The Hall of Fame - the ten best of each ranked ELO, season by season.
+    usage: /halloffame
+    aliases: [hof, fame]
   spectate:
     description: "Watch a friend's game, unseen, flying through it (the staff and the content creators: any game)."
     usage: /spectate <player>
@@ -209,6 +243,28 @@ commands:
   store:
     description: The web store of the server.
     usage: /store
+  # The Owner's test tools (outils-owner: of config.yml), for that account only. rago.admin (the
+  # owner rank, or op) hides the command from the others' tab completion; anyone without it, or
+  # with it but not the Owner's account, reads what Spigot answers for a command it does not know.
+  owner:
+    description: The Owner's test tools.
+    usage: /owner
+    permission: rago.admin
+    permission-message: 'Unknown command. Type "/help" for help.'
+  # Abel, 12/12: « une commande admin /forcestart qui permet de lancer de force le mod de jeu meme si il
+  # n'y a pas tout les jouers »: the admins (rago.admin) start the queue they wait in now, with the
+  # players there, alone too; or the Battle Royale that waits on its platform. Hidden from the others.
+  forcestart:
+    description: Start the queue you wait in now, with the players there (admins, to test the modes and maps).
+    usage: /forcestart [mode]
+    permission: rago.admin
+    permission-message: 'Unknown command. Type "/help" for help.'
+  # The Rago Cup (Abel's list of new modes, item 6: « une soirée pour créateurs »): an evening event of our
+  # own modes; the staff and the MEDIA rank (rago.perk.cup) host it, everyone joins, votes and watches.
+  cup:
+    description: "The Rago Cup: join, vote, watch, the standings; the staff and MEDIA host it."
+    usage: /cup [join|leave|vote <n>|watch [player]|top|stats [player]|history|host|start|skip|kick <player>|stop]
+    aliases: [ragocup]
 permissions:
   rago.lobby.admin:
     description: Place the lobby spawn and points, and edit the lobby in build mode.
@@ -234,6 +290,7 @@ permissions:
       rago.perk.nick: true
       rago.perk.speed: true
       rago.perk.spectate: true
+      rago.perk.cup: true
   # The perks of the ranks of the shop.
   rago.perk.chat:
     description: No chat cooldown, the same message twice allowed.
@@ -255,4 +312,7 @@ permissions:
     default: false
   rago.perk.spectate:
     description: /spectate any game, not only a friend's (the staff, the content creators).
+    default: false
+  rago.perk.cup:
+    description: Host the Rago Cup with /cup host (the staff, the MEDIA rank).
     default: false

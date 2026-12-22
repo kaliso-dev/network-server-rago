@@ -22,6 +22,8 @@ final class Season {
     static final int FIRST_WITH_DIVISIONS = 2;
     static final Season DEFAULT = new Season(FIRST_WITH_DIVISIONS, null, null, defaultRewards());
     private static final DateTimeFormatter SHOWN = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+    /** The last days of a season, told at each arrival in the lobby (choice of Claude, 5/12). */
+    static final int ENDS_SOON_DAYS = 7;
 
     private final int number;
     private final String name;
@@ -94,6 +96,15 @@ final class Season {
             return "ends today";
         }
         return "ends on " + end.format(SHOWN) + " (" + days + (days == 1 ? " day" : " days") + " left)";
+    }
+
+    /** The season ends within {@link #ENDS_SOON_DAYS} days, today included, and has not ended yet. */
+    boolean endsSoon(long now) {
+        if (end == null) {
+            return false;
+        }
+        long days = ChronoUnit.DAYS.between(Instant.ofEpochMilli(now).atZone(StatsPeriod.ZONE).toLocalDate(), end);
+        return days >= 0 && days <= ENDS_SOON_DAYS;
     }
 
     /** The section of config.yml (null: the default season). Throws IllegalArgumentException naming the wrong setting. */

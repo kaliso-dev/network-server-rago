@@ -32,6 +32,9 @@ final class LobbyCommands implements TabExecutor {
 
     private static final List<String> ADMIN = Arrays.asList("setspawn", "build", "modes", "point", "points");
 
+    /** The category /ranked opens: Ranked in the compass (the owner's ask of 23/11). */
+    static final String RANKED_CATEGORY = "classe";
+
     private final RagoLobby lobby;
 
     LobbyCommands(RagoLobby lobby) {
@@ -56,6 +59,18 @@ final class LobbyCommands implements TabExecutor {
         switch (name) {
             case "party":
                 return lobby.parties().command(player, args);
+            case "privategame":
+                // /pg team: the team menu of a private game of Bedwars Normal, while the party chooses
+                if (args.length == 1 && args[0].equalsIgnoreCase("team")) {
+                    lobby.queues().rooms().openTeams(player);
+                    return true;
+                }
+                // /pg settings: the party leader sets the game (Speed, Max Diamond...)
+                if (args.length == 1 && args[0].equalsIgnoreCase("settings")) {
+                    lobby.queues().rooms().openSettings(player);
+                    return true;
+                }
+                return false;
             case "pc":
                 if (args.length == 0) {
                     return false;
@@ -63,17 +78,33 @@ final class LobbyCommands implements TabExecutor {
                 lobby.parties().chat(player, String.join(" ", args));
                 return true;
             case "chat":
-                return lobby.parties().channel(player, args);
+                return lobby.clans().channel(player, args) || lobby.parties().channel(player, args);
+            case "clan":
+                return lobby.clans().command(player, args);
+            case "clanchat":
+                if (args.length == 0) {
+                    return false;
+                }
+                lobby.clans().chat(player, String.join(" ", args));
+                return true;
             case "spawn":
                 lobby.goToSpawn(player);
+                return true;
+            case "rejoin":
+                rejoin(player);
                 return true;
             case "playagain":
                 lobby.playAgainNow(player);
                 return true;
+            case "forcestart":
+                return forceStart(player, args);
             case "queue":
                 return queue(player, args);
             case "play":
                 return play(player, args);
+            case "ranked":
+                // /ranked: the Ranked menu of the compass, as /play does it (the owner's ask of 23/11)
+                return play(player, new String[] {RANKED_CATEGORY});
             case "duel":
                 return duel(player, args);
             case "hypixel":
@@ -94,6 +125,22 @@ final class LobbyCommands implements TabExecutor {
                 return admin(player, args);
             default:
                 return false;
+        }
+    }
+
+    /**
+     * /rejoin: back into the game of Bed Wars the player left with /spawn, while it waits for them;
+     * from the lobby, or from a game they only watch.
+     */
+    private void rejoin(Player player) {
+        if (lobby.state().isWatching(player.getUniqueId()) && lobby.queues().rejoinable(player)) {
+            lobby.goToSpawn(player);
+        }
+        if (lobby.state().isInGame(player)) {
+            player.sendMessage(ChatColor.RED + "You are in a game: go back to the lobby first (/l).");
+        } else if (!lobby.queues().rejoin(player)) {
+            player.sendMessage(ChatColor.RED + "No game waits for you. " + ChatColor.GRAY
+                    + "(/rejoin takes you back into a game of Bed Wars you left with /l, while it goes on.)");
         }
     }
 
@@ -163,11 +210,21 @@ final class LobbyCommands implements TabExecutor {
 
     private boolean duel(Player player, String[] args) {
         if (args.length == 2 && (args[0].equalsIgnoreCase("accept") || args[0].equalsIgnoreCase("accepter"))) {
-            lobby.duels().accept(player, args[1]);
+            // a party duel of that leader's party first, else a duel of that player
+            if (!lobby.partyDuels().accept(player, args[1])) {
+                lobby.duels().accept(player, args[1]);
+            }
             return true;
         }
         if (args.length == 2 && (args[0].equalsIgnoreCase("deny") || args[0].equalsIgnoreCase("refuser"))) {
-            lobby.duels().refuse(player, args[1]);
+            if (!lobby.partyDuels().refuse(player, args[1])) {
+                lobby.duels().refuse(player, args[1]);
+            }
+            return true;
+        }
+        if (args.length == 0 && lobby.parties().book().together(player.getUniqueId()) != null) {
+            // in a party of two or more: the other parties of the server (the owner's ask of 25/11)
+            lobby.partyDuels().open(player);
             return true;
         }
         if (args.length == 0 || args.length > 2) {
@@ -264,9 +321,12 @@ final class LobbyCommands implements TabExecutor {
         for (java.util.Map.Entry<String, SpawnPoint> entry : all.entrySet()) {
             SpawnPoint p = entry.getValue();
             LobbyNpc npc = lobby.settings().npc(entry.getKey());
+            LobbyText text = lobby.settings().text(entry.getKey());
             player.sendMessage(ChatColor.GRAY + " " + entry.getKey() + ": " + (int) Math.floor(p.x()) + " "
                     + (int) Math.floor(p.y()) + " " + (int) Math.floor(p.z())
-                    + (npc == null ? ChatColor.DARK_GRAY + " (no NPC)" : ChatColor.GREEN + " → " + npc.name()));
+                    + (npc != null ? ChatColor.GREEN + " → " + npc.name()
+                            : text != null ? ChatColor.GREEN + " → a text of " + text.lines.size() + " lines"
+                            : ChatColor.DARK_GRAY + " (no NPC)"));
         }
         List<String> missing = new ArrayList<>();
         for (LobbyNpc npc : lobby.settings().npcs()) {
@@ -274,8 +334,13 @@ final class LobbyCommands implements TabExecutor {
                 missing.add(npc.point());
             }
         }
+        for (LobbyText text : lobby.settings().texts()) {
+            if (!all.containsKey(text.point)) {
+                missing.add(text.point);
+            }
+        }
         if (!missing.isEmpty()) {
-            player.sendMessage(ChatColor.GRAY + "NPCs without a point (/lobby point <name>): " + String.join(", ", missing));
+            player.sendMessage(ChatColor.GRAY + "NPCs and texts without a point (/lobby point <name>): " + String.join(", ", missing));
         }
     }
 
@@ -288,6 +353,26 @@ final class LobbyCommands implements TabExecutor {
                     + (playable ? ChatColor.GREEN + "open, " + lobby.queues().waiting(mode.id()) + " in queue"
                             : ChatColor.DARK_GRAY + "coming soon"));
         }
+    }
+
+    /**
+     * /forcestart [mode], for the admins (rago.admin, as plugin.yml asks): the queue they wait in, or
+     * the game that waits for its players, starts now with the players there ({@link QueueController#forceStart}).
+     */
+    private boolean forceStart(Player player, String[] args) {
+        if (args.length > 1) {
+            return false;
+        }
+        GameMode mode = null;
+        if (args.length == 1) {
+            mode = lobby.mode(args[0].toLowerCase(java.util.Locale.ROOT));
+            if (mode == null) {
+                player.sendMessage(ChatColor.RED + "Unknown mode. The modes: " + modeIds());
+                return true;
+            }
+        }
+        lobby.queues().forceStart(player, mode);
+        return true;
     }
 
     private String modeIds() {
@@ -318,7 +403,22 @@ final class LobbyCommands implements TabExecutor {
             return startingWith(options, args[args.length - 1]);
         }
         if (command.getName().equals("chat") && args.length == 1) {
-            return startingWith(Arrays.asList("party", "all"), args[0]);
+            return startingWith(Arrays.asList("party", "clan", "all"), args[0]);
+        }
+        if (command.getName().equals("clan")) {
+            if (args.length == 1) {
+                return startingWith(Clans.subcommands(), args[0]);
+            }
+            if (args.length == 2 && Arrays.asList("invite", "kick", "promote", "demote", "transfer", "info")
+                    .contains(args[0].toLowerCase(java.util.Locale.ROOT))) {
+                for (Player online : org.bukkit.Bukkit.getOnlinePlayers()) {
+                    if (!(sender instanceof Player) || lobby.canSee((Player) sender, online)) {
+                        options.add(online.getName());
+                    }
+                }
+                return startingWith(options, args[1]);
+            }
+            return Collections.emptyList();
         }
         if (command.getName().equals("replay") && args.length == 1) {
             return startingWith(Collections.singletonList("leave"), args[0]);
@@ -372,8 +472,10 @@ final class LobbyCommands implements TabExecutor {
             options.add("shop");
         } else if (command.getName().equals("play")) {
             options.addAll(LobbyWelcome.ids(lobby.settings().categories()));
-        } else if (command.getName().equals("queue")) {
-            options.add("leave");
+        } else if (command.getName().equals("queue") || command.getName().equals("forcestart")) {
+            if (command.getName().equals("queue")) {
+                options.add("leave");
+            }
             for (GameMode mode : lobby.settings().catalog().all()) {
                 options.add(mode.id());
             }

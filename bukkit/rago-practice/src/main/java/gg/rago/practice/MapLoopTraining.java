@@ -242,9 +242,19 @@ abstract class MapLoopTraining extends Training {
         super.startRound();
         Player player = player();
         if (player != null) {
-            longTitle(player, ChatColor.AQUA + part.map, ChatColor.WHITE + situation.title, 50);
-            player.sendMessage(ChatColor.AQUA + part.map + ChatColor.GRAY + ": " + ChatColor.WHITE + situation.what);
+            longTitle(player, ChatColor.AQUA + part.map, ChatColor.WHITE + titleOf(situation), 50);
+            player.sendMessage(ChatColor.AQUA + part.map + ChatColor.GRAY + ": " + ChatColor.WHITE + whatOf(situation));
         }
+    }
+
+    /** The few words of the title of a situation, as this training says them: by default, the map's. */
+    String titleOf(MapParts.Situation situation) {
+        return situation.title;
+    }
+
+    /** The line of a situation in the chat, as this training says it: by default, the map's. */
+    String whatOf(MapParts.Situation situation) {
+        return situation.what;
     }
 
     /** The zone is about to change: what the attempt left in it goes first (a pearl in the air, a bot...). */

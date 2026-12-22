@@ -7,6 +7,9 @@
     "bukkit/rago-practice/src/main/java/gg/rago/practice/RagoPractice.java",
     "bukkit/rago-practice/src/main/resources/config.yml",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/SumoHost.java",
+    "bukkit/rago-practice/src/main/java/gg/rago/practice/BedRush.java",
+    "bukkit/rago-practice/src/main/java/gg/rago/practice/GhostRace.java",
+    "bukkit/rago-practice/src/main/java/gg/rago/practice/AscentRun.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/EventGame.java",
     "bukkit/rago-lobby/src/main/java/gg/rago/lobby/LobbyGadgets.java",
     "bukkit/rago-practice/src/main/java/gg/rago/practice/BlockFight.java",
@@ -40,32 +43,30 @@
           "colour": "#55FFFF"
         }
       ],
-      "description": "Clutch, block in, fast defense, bridging, extend, pearls, bow, fireballs, aim, bots: one skill at a time.",
+      "description": "Clutch, block in, fast defense, bridging, extend, bow, aim: one skill at a time.",
       "skin": "practice",
-      "modes": 16
+      "modes": 20,
+      "also": []
     },
     {
       "id": "ranked",
-      "name": "RBW Modes",
+      "name": "Bedwars Modes",
       "colour": "#FFAA00",
       "icon": "BED",
       "slogan": [
         {
-          "text": "Ranked ",
+          "text": "RBW situations ",
           "colour": "#FFAA00"
         },
         {
-          "text": "and ",
+          "text": "to practice",
           "colour": "#AAAAAA"
-        },
-        {
-          "text": "RBW situations",
-          "colour": "#FFAA00"
         }
       ],
-      "description": "Ranked 1v1 to 4v4, and modes close to Ranked Bedwars: Sky Rise, first rush, invis, clutch scenarios, attack and defense, Bed Break Simulator, private games. With the server or your friends.",
+      "description": "Modes close to Ranked Bedwars: Sky Rise, first rush, invis, clutch scenarios, attack and defense, Bed Break Simulator, private games. With the server or your friends. Ranked Bedwars is in Ranked.",
       "skin": "ranked",
-      "modes": 28
+      "modes": 29,
+      "also": []
     },
     {
       "id": "duels",
@@ -86,15 +87,16 @@
           "colour": "#55FF55"
         }
       ],
-      "description": "Bed fight, Top BedFight, top bridge, bridge fight, block placement in 1v1 or 2v2; Lobby Fight, sumo, boxing, KB displace, fireball fight, bow. /duel a player to challenge them.",
+      "description": "Bed fight, Top BedFight, top bridge, block placement, Rising Void, Emerald Rush+ in 1v1 or 2v2; Lobby Fight, sumo, boxing, fireball fight, bow. /duel a player to challenge them.",
       "skin": "duels",
-      "modes": 16
+      "modes": 62,
+      "also": []
     },
     {
       "id": "arenes",
       "name": "Arenas",
       "colour": "#FF5555",
-      "icon": "DIAMOND_SWORD",
+      "icon": "WOOL:14",
       "slogan": [
         {
           "text": "Jump in ",
@@ -109,9 +111,180 @@
           "colour": "#FF5555"
         }
       ],
-      "description": "No queue, come and go when you like: the FFA, Top Bridge FFA, Lobby Fight FFA, bridge fight, block placement arena and Arena Free. Someone to fight at once.",
+      "description": "No queue: jump in, fight, leave when you like. Top Bridge FFA, Bedwars FFA on Archway or Artemis, Lobby Fight FFA, and the Warm-up Arena, classic or with blocks.",
       "skin": "arena",
-      "modes": 6
+      "modes": 6,
+      "also": []
+    },
+    {
+      "id": "fun",
+      "name": "Fun Practice",
+      "colour": "#FF55FF",
+      "icon": "SNOW_BALL",
+      "slogan": [
+        {
+          "text": "Fun modes ",
+          "colour": "#FF55FF"
+        },
+        {
+          "text": "to play with ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "anyone",
+          "colour": "#FF55FF"
+        }
+      ],
+      "description": "Fireball Fight: knock them off with fireballs, 1v1 to 3v3; Snowball Spleef: break the snow under their feet; Capture the Flag on The Bridge or castle against castle; 2012 Bedwars; Parkour Duel: race them to the finish.",
+      "skin": "fun",
+      "modes": 15,
+      "also": []
+    },
+    {
+      "id": "trois-joueurs",
+      "name": "3 Players",
+      "colour": "#FFFF55",
+      "icon": "SKULL_ITEM",
+      "slogan": [
+        {
+          "text": "Three friends",
+          "colour": "#FFFF55"
+        },
+        {
+          "text": "? Play ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "together",
+          "colour": "#FFFF55"
+        }
+      ],
+      "description": "Red Rover: 1v1 in turn, who waits watches. Bed Fight, Top BedFight, Block Placement 1v2, Chase: each plays alone in turn. Juggernaut: knock him off to take his place. Bed Break Simulator, Invis Practice, Clutch Scenario: one against two. Rotation 2v2 with RagoBot: each plays with each.",
+      "skin": null,
+      "modes": 15,
+      "also": [
+        "red-rover-sumo",
+        "red-rover-block-edit",
+        "red-rover-block-placement",
+        "red-rover-top-bridge",
+        "red-rover-top-bed-fight",
+        "bed-fight-1v2",
+        "clutch-scenario-1v2",
+        "invis-practice-1v2",
+        "bed-break-simulator-1v2",
+        "top-bed-fight-1v2",
+        "block-fight-1v2",
+        "chase-1v2",
+        "juggernaut",
+        "top-bridge-rotation-2v2",
+        "block-fight-rotation-2v2"
+      ]
+    },
+    {
+      "id": "un-contre-trois",
+      "name": "1v3",
+      "colour": "#00AAAA",
+      "icon": "SKULL_ITEM:2",
+      "slogan": [
+        {
+          "text": "Four friends",
+          "colour": "#00AAAA"
+        },
+        {
+          "text": "? ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "One ",
+          "colour": "#00AAAA"
+        },
+        {
+          "text": "against ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "three",
+          "colour": "#00AAAA"
+        }
+      ],
+      "description": "Swap Bed fight 1v3: one alone against the three others in turn. Clutch Scenario, Invis Practice, Bed Break Simulator: one against three.",
+      "skin": null,
+      "modes": 4,
+      "also": [
+        "clutch-scenario-1v3",
+        "invis-practice-1v3",
+        "bed-break-simulator-1v3"
+      ]
+    },
+    {
+      "id": "double",
+      "name": "Double",
+      "colour": "#5555FF",
+      "icon": "LEASH",
+      "slogan": [
+        {
+          "text": "Every game ",
+          "colour": "#5555FF"
+        },
+        {
+          "text": "in ",
+          "colour": "#AAAAAA"
+        },
+        {
+          "text": "2v2",
+          "colour": "#5555FF"
+        }
+      ],
+      "description": "Every game two against two: Ranked Bedwars, RBW modes, Bed fight, Top Bridge, Block placement...",
+      "skin": null,
+      "modes": 25,
+      "also": [
+        "ranked-2v2",
+        "top-bridge-2v2",
+        "bed-fight-2v2",
+        "block-fight-2v2",
+        "skyrise-2v2",
+        "skyrise-resources-2v2",
+        "first-rush-duo",
+        "first-rush-full-duo",
+        "attack-defense-2v2",
+        "rising-void-2v2",
+        "emerald-rush-2v2",
+        "rbw-roles-2v2",
+        "rush-to-mid-2v2",
+        "tower-fast-2v2",
+        "fireball-royale-2v2",
+        "battle-royale-duo",
+        "bed-hunt-2v2",
+        "rail-rush-2v2",
+        "breach-2v2",
+        "pick-ban-bed-fight-2v2",
+        "sky-claim-2v2",
+        "chained-2v2",
+        "sky-heist-duo",
+        "protect-our-base-2v2",
+        "bot-lanes-2v2"
+      ]
+    },
+    {
+      "id": "classe",
+      "name": "Ranked",
+      "colour": "#FFAA00",
+      "icon": "DIAMOND_SWORD",
+      "slogan": [
+        {
+          "text": "Your ELO ",
+          "colour": "#FFAA00"
+        },
+        {
+          "text": "in every game",
+          "colour": "#AAAAAA"
+        }
+      ],
+      "description": "Ranked Bedwars 1v1 to 4v4 (one ELO for the four, RBW), and Bed Fight, Top Bridge, Block Placement, Sumo and Boxing in 1v1, by divisions.",
+      "skin": "ranked",
+      "modes": 10,
+      "also": []
     }
   ],
   "groups": [
@@ -154,16 +327,199 @@
       "description": "Two islands, a bed each: break theirs and kill them. You come back while your bed stands.",
       "modes": [
         "bed-fight-1v1",
-        "bed-fight-2v2"
+        "bed-fight-2v2",
+        "bed-fight-1v2"
+      ]
+    },
+    {
+      "id": "top-bed-fight",
+      "name": "Top BedFight",
+      "description": "On the bridge at the top of Bed fight: rounds of one life, in 1v1, or one against two.",
+      "modes": [
+        "top-bed-fight-1v1",
+        "top-bed-fight-1v2"
+      ]
+    },
+    {
+      "id": "rising-void",
+      "name": "Rising Void",
+      "description": "No damage, endless wool: knock them into the rising void. A pearl and Wind Boosts to come back. Last one wins.",
+      "modes": [
+        "rising-void-1v1",
+        "rising-void-2v2",
+        "rising-void-1v1v1v1"
+      ]
+    },
+    {
+      "id": "emerald-rush",
+      "name": "Emerald Rush+",
+      "description": "Bring emeralds back for lives; lives pay the shop. Defend your emerald block.",
+      "modes": [
+        "emerald-rush-1v1",
+        "emerald-rush-2v2",
+        "emerald-rush-3v3"
+      ]
+    },
+    {
+      "id": "rbw-roles",
+      "name": "RBW Roles",
+      "description": "Bed fight in 2v2 or 4v4, each player in a role of Ranked Bedwars: bridger, rusher, defender or support.",
+      "modes": [
+        "rbw-roles-2v2",
+        "rbw-roles-4v4"
+      ]
+    },
+    {
+      "id": "rush-to-mid",
+      "name": "Rush to Mid",
+      "description": "Every round at the mid of Aquarium: hold it 5 seconds, then 10, then 15. Buy items before each round.",
+      "modes": [
+        "rush-to-mid-1v1",
+        "rush-to-mid-2v2"
+      ]
+    },
+    {
+      "id": "tower-fast",
+      "name": "Tower Fast",
+      "description": "The TowerFast of Seaven in 1v1 and 2v2: drop into the other pool to score, bricks to tower and block, no bed.",
+      "modes": [
+        "tower-fast-1v1",
+        "tower-fast-2v2"
+      ]
+    },
+    {
+      "id": "fireball-royale",
+      "name": "Fireball Royale",
+      "description": "Bed Wars with fireballs and the kit of Bed Fight on Rago Blaze: loot chests, then the zone closes. 1v1, 2v2, four or eight players.",
+      "modes": [
+        "fireball-royale-1v1",
+        "fireball-royale-2v2",
+        "fireball-royale-1v1v1v1",
+        "fireball-royale-8"
+      ]
+    },
+    {
+      "id": "battle-royale",
+      "name": "Battle Royale",
+      "description": "4 to 16 players glide down on the Rago Atlas, 9 regions: loot, pearls, Wind Boosts, break the map; the zone moves. Solo or duo.",
+      "modes": [
+        "battle-royale-solo",
+        "battle-royale-duo"
+      ]
+    },
+    {
+      "id": "bed-hunt",
+      "name": "Bed Hunt",
+      "description": "Hide your bed anywhere in a wild valley, then hunt the enemy bed. Mine, craft and loot: no blocks to place.",
+      "modes": [
+        "bed-hunt-1v1",
+        "bed-hunt-2v2"
+      ]
+    },
+    {
+      "id": "rail-rush",
+      "name": "Rail Rush",
+      "description": "Lay rails over the void: your cart of TNT rolls to the enemy depot. Each halt it reaches locks your track. 2v2 or 4v4.",
+      "modes": [
+        "rail-rush-2v2",
+        "rail-rush-4v4"
+      ]
+    },
+    {
+      "id": "breach",
+      "name": "Breach",
+      "description": "Rounds of one life: attackers plant a charge on Site A or B, defenders defuse it. Buy each round, swap at half time. First to 5. 2v2, 3v3 or 4v4.",
+      "modes": [
+        "breach-2v2",
+        "breach-3v3",
+        "breach-4v4"
+      ]
+    },
+    {
+      "id": "pick-ban",
+      "name": "Pick & Ban Bed Fight",
+      "description": "Ban, then pick your items in turn: pearl, fireball, TNT and the new ones. Each item is one side's: counter theirs. Then Bed Fight. 1v1 or 2v2.",
+      "modes": [
+        "pick-ban-bed-fight-1v1",
+        "pick-ban-bed-fight-2v2"
+      ]
+    },
+    {
+      "id": "sky-claim",
+      "name": "Sky Claim",
+      "description": "Cover the void with your wool: every square scores, the middle most. Blow up their bridges with fireballs. 2v2 or 4v4.",
+      "modes": [
+        "sky-claim-2v2",
+        "sky-claim-4v4"
+      ]
+    },
+    {
+      "id": "living-bed",
+      "name": "Living Bed",
+      "description": "Bed Wars with no bed: your team respawns next to its Captain. Slay theirs, protect yours. 3v3 or 4v4.",
+      "modes": [
+        "living-bed-3v3",
+        "living-bed-4v4"
+      ]
+    },
+    {
+      "id": "chained",
+      "name": "Chained",
+      "description": "Bed fight tied in a chain: fall and you drag your team down, sneak on a block to anchor them. 2v2 or 3v3.",
+      "modes": [
+        "chained-2v2",
+        "chained-3v3"
+      ]
+    },
+    {
+      "id": "sky-heist",
+      "name": "Sky Heist",
+      "description": "8 to 16 raiders loot a city in the sky, then get out at a beacon: only the loot you extract counts. Solo or duo.",
+      "modes": [
+        "sky-heist-solo",
+        "sky-heist-duo"
+      ]
+    },
+    {
+      "id": "protect-our-base",
+      "name": "Protect Our Base",
+      "description": "Bed Wars with a Core instead of a bed: fortify your Bastion, then break their Core point by point. 1v1 to 4v4.",
+      "modes": [
+        "protect-our-base-1v1",
+        "protect-our-base-2v2",
+        "protect-our-base-3v3",
+        "protect-our-base-4v4"
+      ]
+    },
+    {
+      "id": "bot-lanes",
+      "name": "Bot Lanes",
+      "description": "Bed Wars on three lanes: your RagoBots bridge to their bed every 30 s. Escort them, take the towers. 2v2 or 3v3.",
+      "modes": [
+        "bot-lanes-2v2",
+        "bot-lanes-3v3"
+      ]
+    },
+    {
+      "id": "red-rover",
+      "name": "Red Rover",
+      "description": "Three players, 1v1 in turn, who waits watches: the sumo, the block edit, the block placement, the top bridge, Top BedFight.",
+      "modes": [
+        "red-rover-sumo",
+        "red-rover-block-edit",
+        "red-rover-block-placement",
+        "red-rover-top-bridge",
+        "red-rover-top-bed-fight"
       ]
     },
     {
       "id": "top-bridge",
       "name": "Top Bridge",
-      "description": "The fight on the top bridge of Antenna, on the 20 RBW maps: rounds to 5 points in 1v1 or 2v2.",
+      "description": "The fight on the top bridge of Antenna, on the 20 RBW maps: rounds to 5 points in 1v1 or 2v2, the Rotation 2v2.",
       "modes": [
         "top-bridge-1v1",
-        "top-bridge-2v2"
+        "top-bridge-2v2",
+        "top-bridge-rotation-2v2"
       ]
     },
     {
@@ -172,36 +528,30 @@
       "description": "A real RBW game on Sky Rise or Archway, bridges built: one team has lost its bed, iron armour, stone sword, full forges. Clutch or defend.",
       "modes": [
         "clutch-scenario-1v1",
-        "clutch-scenario-2v2",
-        "clutch-scenario-3v3",
-        "clutch-scenario-4v4"
-      ]
-    },
-    {
-      "id": "bridge-fight",
-      "name": "Bridge fight",
-      "description": "On a wool platform, no blocks: a 1v1 or a 2v2, first to 5.",
-      "modes": [
-        "bridge-fight-1v1",
-        "bridge-fight-2v2"
+        "clutch-scenario-1v2",
+        "clutch-scenario-1v3",
+        "clutch-scenario-1v4"
       ]
     },
     {
       "id": "block-placement",
       "name": "Block placement",
-      "description": "Build, clutch and fight on the block placement maps: 1v1 or 2v2.",
+      "description": "Build, clutch and fight on the block placement maps: 1v1, 2v2, 1v2, the Rotation 2v2, Juggernaut.",
       "modes": [
         "block-fight-1v1",
-        "block-fight-2v2"
+        "block-fight-2v2",
+        "block-fight-1v2",
+        "juggernaut",
+        "block-fight-rotation-2v2"
       ]
     },
     {
       "id": "prive",
       "name": "Private games",
-      "description": "With your party: a real RBW game or a top bridge, the size follows the party.",
+      "description": "With your party: Bedwars Normal on a map of 4s or 2s, 2 to 16 players.",
       "modes": [
-        "partie-privee",
-        "top-bridge-prive"
+        "bedwars-normal",
+        "ffa-archway"
       ]
     },
     {
@@ -227,12 +577,53 @@
     {
       "id": "bed-break",
       "name": "Bed Break Simulator",
-      "description": "Archway or Invasion: attack from the top bridge with one of 3 kits and break the bed; the defenders have their forge full. Each in turn, 1v1 to 1v4.",
+      "description": "Archway or Invasion: attack from the top with one of 3 kits and break the bed; the defenders have their forge full. Each in turn, 1v1 to 1v4.",
       "modes": [
         "bed-break-simulator-1v1",
         "bed-break-simulator-1v2",
         "bed-break-simulator-1v3",
         "bed-break-simulator-1v4"
+      ]
+    },
+    {
+      "id": "fireball-knockback",
+      "name": "Fireball Fight",
+      "description": "Knock them off a big platform over the void with fireballs: 1v1, 1v1v1, 1v1v1v1, or in teams, 2v2 and 3v3.",
+      "modes": [
+        "fireball-knockback-1v1",
+        "fireball-knockback",
+        "fireball-knockback-1v1v1v1",
+        "fireball-knockback-2v2",
+        "fireball-knockback-3v3"
+      ]
+    },
+    {
+      "id": "ctf-bridge",
+      "name": "CTF The Bridge",
+      "description": "The Bridge with a flag in each base: take theirs, bring it home. 1v1 or 2v2.",
+      "modes": [
+        "ctf-bridge-1v1",
+        "ctf-bridge-2v2"
+      ]
+    },
+    {
+      "id": "ctf-castle",
+      "name": "CTF Castle",
+      "description": "A big map, castle against castle and a mid: Bed Wars with a flag in each keep. 2v2, 4v4.",
+      "modes": [
+        "ctf-castle-2v2",
+        "ctf-castle-4v4"
+      ]
+    },
+    {
+      "id": "bedwars-2012",
+      "name": "2012 Bedwars",
+      "description": "A rush of 2012: hide your bed, clay, no upgrades. 1v1, 2v2, 4v4, and the Classic 4v4 without diamonds nor emeralds.",
+      "modes": [
+        "bedwars-2012-1v1",
+        "bedwars-2012-2v2",
+        "bedwars-2012",
+        "bedwars-2012-classique"
       ]
     },
     {
@@ -243,6 +634,26 @@
         "clutch",
         "clutch-top-fight"
       ]
+    },
+    {
+      "id": "timed-bridge",
+      "name": "Timed bridge",
+      "description": "Bridge against the clock: the courses, to the top of the middle of Bed Fight or Archway, or to the bed across the middle on a Bed Wars map.",
+      "modes": [
+        "bridge-chrono",
+        "bridge-chrono-bed-fight",
+        "bridge-chrono-rbw",
+        "bridge-chrono-bed-rush"
+      ]
+    },
+    {
+      "id": "ascent",
+      "name": "Ascent",
+      "description": "Climb the RagoSpire: ten floors of Practice, three lives, a blessing or a curse between two floors. Today's tower is the same for all. Solo or duo.",
+      "modes": [
+        "ascent",
+        "ascent-duo"
+      ]
     }
   ],
   "modes": [
@@ -251,13 +662,14 @@
       "name": "Ranked Bedwars 1v1",
       "colour": "#FFAA00",
       "icon": "BED",
-      "category": "ranked",
+      "category": "classe",
       "group": "ranked",
       "format": "1v1",
       "ranked": true,
       "startHere": false,
       "event": false,
-      "description": "Ranked Bedwars in 1v1, on the 20 maps of the RBW queue: your ELO goes up or down after every game.",
+      "sizeOf": null,
+      "description": "Ranked Bedwars in 1v1, on the RBW maps: one ELO with the 2v2, 3v3 and 4v4.",
       "plugins": [
         "bedwars"
       ]
@@ -266,13 +678,14 @@
       "id": "ranked-2v2",
       "name": "Ranked Bedwars 2v2",
       "colour": "#FFAA00",
-      "icon": "DIAMOND_SWORD",
-      "category": "ranked",
+      "icon": "BED",
+      "category": "classe",
       "group": "ranked",
       "format": "2v2",
       "ranked": true,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Ranked Bedwars, two against two, on the RBW maps.",
       "plugins": [
         "bedwars"
@@ -282,13 +695,14 @@
       "id": "ranked-3v3",
       "name": "Ranked Bedwars 3v3",
       "colour": "#FFAA00",
-      "icon": "DIAMOND_CHESTPLATE",
-      "category": "ranked",
+      "icon": "BED",
+      "category": "classe",
       "group": "ranked",
       "format": "3v3",
       "ranked": true,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Ranked Bedwars, three against three, on the RBW maps.",
       "plugins": [
         "bedwars"
@@ -298,16 +712,119 @@
       "id": "ranked-4v4",
       "name": "Ranked Bedwars 4v4",
       "colour": "#FFAA00",
-      "icon": "DIAMOND_BLOCK",
-      "category": "ranked",
+      "icon": "BED",
+      "category": "classe",
       "group": "ranked",
       "format": "4v4",
       "ranked": true,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Ranked Bedwars, four against four, on the RBW maps.",
       "plugins": [
         "bedwars"
+      ]
+    },
+    {
+      "id": "ranked-bed-fight-1v1",
+      "name": "Ranked Bed Fight 1v1",
+      "colour": "#FFAA00",
+      "icon": "BED",
+      "category": "classe",
+      "group": null,
+      "format": "1v1",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight in 1v1, ranked: your ELO goes up or down after every game.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ranked-top-bridge-1v1",
+      "name": "Ranked Top Bridge 1v1",
+      "colour": "#FFAA00",
+      "icon": "LADDER",
+      "category": "classe",
+      "group": null,
+      "format": "1v1",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Top Bridge in 1v1, ranked: the first to 5 points wins, your ELO follows.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ranked-block-fight-1v1",
+      "name": "Ranked Block Placement 1v1",
+      "colour": "#FFAA00",
+      "icon": "WOOL:4",
+      "category": "classe",
+      "group": null,
+      "format": "1v1",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Block placement in 1v1, ranked: first to 100, your ELO follows.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ranked-sumo",
+      "name": "Ranked Sumo",
+      "colour": "#FFAA00",
+      "icon": "LEASH",
+      "category": "classe",
+      "group": null,
+      "format": "1v1",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The sumo duel, ranked: knock them off, your ELO follows.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ranked-boxing",
+      "name": "Ranked Boxing",
+      "colour": "#FFAA00",
+      "icon": "DIAMOND_SWORD",
+      "category": "classe",
+      "group": null,
+      "format": "1v1",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Boxing, ranked: first to 100 hits, your ELO follows.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ghost-ranked",
+      "name": "Ghost Ranked",
+      "colour": "#FFAA00",
+      "icon": "GHAST_TEAR",
+      "category": "classe",
+      "group": null,
+      "format": "Solo",
+      "ranked": true,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Race the ghost of a player of your ELO over a bridge and clutch course: beat their time, your ELO follows. Plays even when nobody is online.",
+      "plugins": [
+        "practice"
       ]
     },
     {
@@ -321,6 +838,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "A solo Bedwars, RBW style, on Sky Rise.",
       "plugins": [
         "bedwars"
@@ -337,6 +855,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "A duo Bedwars, RBW style, on Sky Rise.",
       "plugins": [
         "bedwars"
@@ -353,6 +872,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Sky Rise 1v1 with the forge and the item shop of every island: go and take their iron and gold. Slow forges.",
       "plugins": [
         "bedwars"
@@ -369,6 +889,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Sky Rise 2v2 with the forge and the item shop of every island: go and take their iron and gold. Slow forges.",
       "plugins": [
         "bedwars"
@@ -385,6 +906,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "A real Bedwars 1v1, RBW style, on two islands side by side: the first rush decides it. Choose the map.",
       "plugins": [
         "bedwars"
@@ -401,6 +923,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "A real Bedwars 2v2, RBW style, on two islands side by side: the first rush decides it. Choose the map.",
       "plugins": [
         "bedwars"
@@ -417,6 +940,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "First rush 1v1 with the whole map: diamonds, emeralds and the forges of the empty islands. Choose the map.",
       "plugins": [
         "bedwars"
@@ -433,6 +957,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "First rush 2v2 with the whole map: diamonds, emeralds and the forges of the empty islands. Choose the map.",
       "plugins": [
         "bedwars"
@@ -449,6 +974,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Two islands face to face, a bed on each: bridge over, break their bed and kill them. You come back while yours stands.",
       "plugins": [
         "bedwars"
@@ -465,7 +991,25 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Bed fight, two against two: break their bed, then the last team standing wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bed-fight-1v2",
+      "name": "Bed fight 1v2",
+      "colour": "#55FF55",
+      "icon": "BED",
+      "category": "duels",
+      "group": "bed-fight",
+      "format": "1v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, one against two: the player alone has a better stuff. In a party of 3, each plays alone in turn, 3 rounds: the most points win.",
       "plugins": [
         "bedwars"
       ]
@@ -474,54 +1018,856 @@
       "id": "top-bed-fight-1v1",
       "name": "Top BedFight 1v1",
       "colour": "#55FF55",
-      "icon": "SHEARS",
+      "icon": "IRON_BLOCK",
       "category": "duels",
-      "group": null,
+      "group": "top-bed-fight",
       "format": "1v1",
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "On the bridge at the top of Bed fight: kill them or knock them off, rounds of one life, the first to 5 points wins.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "top-bridge-1v1",
-      "name": "Top Bridge 1v1",
+      "id": "top-bed-fight-1v2",
+      "name": "Top BedFight 1v2",
       "colour": "#55FF55",
-      "icon": "LADDER",
+      "icon": "IRON_BLOCK",
       "category": "duels",
-      "group": "top-bridge",
-      "format": "1v1",
+      "group": "top-bed-fight",
+      "format": "1v2",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, the first to 5 points wins.",
+      "sizeOf": null,
+      "description": "One alone in the middle of the bridge, the two others come from both ends: rounds of one life, each plays alone in turn. The most points win.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "top-bridge-2v2",
-      "name": "Top Bridge 2v2",
+      "id": "swap-bed-fight-1v3",
+      "name": "Swap Bed fight 1v3",
       "colour": "#55FF55",
-      "icon": "LADDER",
+      "icon": "WATCH",
+      "category": "un-contre-trois",
+      "group": null,
+      "format": "1v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One alone against three who take turns on the map: every 20 seconds the next one takes over where the other stood.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rising-void-1v1",
+      "name": "Rising Void 1v1",
+      "colour": "#55FF55",
+      "icon": "EYE_OF_ENDER",
       "category": "duels",
-      "group": "top-bridge",
+      "group": "rising-void",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Nobody gets hurt: hits only push. The void rises, your wool never runs out. Knock your foe in: last one wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rising-void-2v2",
+      "name": "Rising Void 2v2",
+      "colour": "#55FF55",
+      "icon": "EYE_OF_ENDER",
+      "category": "duels",
+      "group": "rising-void",
       "format": "2v2",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Top Bridge, two against two: the first team to 5 points.",
+      "sizeOf": null,
+      "description": "Rising Void, two against two: endless wool, hits that only push; the last team above the void wins.",
       "plugins": [
         "bedwars"
+      ]
+    },
+    {
+      "id": "rising-void-1v1v1v1",
+      "name": "Rising Void 1v1v1v1",
+      "colour": "#55FF55",
+      "icon": "EYE_OF_ENDER",
+      "category": "duels",
+      "group": "rising-void",
+      "format": "1v1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rising Void, four players, each for themselves: endless wool, hits that only push. Last one above the void wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "emerald-rush-1v1",
+      "name": "Emerald Rush+ 1v1",
+      "colour": "#55FF55",
+      "icon": "EMERALD",
+      "category": "duels",
+      "group": "emerald-rush",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bring emeralds back to your base for lives; lives pay the shop. Defend your emerald block as a bed.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "emerald-rush-2v2",
+      "name": "Emerald Rush+ 2v2",
+      "colour": "#55FF55",
+      "icon": "EMERALD",
+      "category": "duels",
+      "group": "emerald-rush",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Emerald Rush+, two against two: the lives are the team's.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "emerald-rush-3v3",
+      "name": "Emerald Rush+ 3v3",
+      "colour": "#55FF55",
+      "icon": "EMERALD",
+      "category": "duels",
+      "group": "emerald-rush",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Emerald Rush+, three against three: rotate, defend, rush.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rbw-roles-2v2",
+      "name": "RBW Roles 2v2",
+      "colour": "#55FF55",
+      "icon": "NAME_TAG",
+      "category": "duels",
+      "group": "rbw-roles",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, two against two, each in a role of RBW: pick two of bridger, rusher, defender and support.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rbw-roles-4v4",
+      "name": "RBW Roles 4v4",
+      "colour": "#55FF55",
+      "icon": "NAME_TAG",
+      "category": "duels",
+      "group": "rbw-roles",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, four against four: a bridger, a rusher, a defender and a support in each team.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rush-to-mid-1v1",
+      "name": "Rush to Mid 1v1",
+      "colour": "#55FF55",
+      "icon": "DIAMOND_BLOCK",
+      "category": "duels",
+      "group": "rush-to-mid",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rush to Mid, one against one: hold the mid, first to 3.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rush-to-mid-2v2",
+      "name": "Rush to Mid 2v2",
+      "colour": "#55FF55",
+      "icon": "DIAMOND_BLOCK",
+      "category": "duels",
+      "group": "rush-to-mid",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rush to Mid, two against two: one holds the mid, one fights.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "tower-fast-1v1",
+      "name": "Tower Fast 1v1",
+      "colour": "#55FF55",
+      "icon": "BRICK",
+      "category": "duels",
+      "group": "tower-fast",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Tower Fast, one against one: first to 5 points.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "tower-fast-2v2",
+      "name": "Tower Fast 2v2",
+      "colour": "#55FF55",
+      "icon": "BRICK",
+      "category": "duels",
+      "group": "tower-fast",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Tower Fast, two against two: one attacks, one defends.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-1v1",
+      "name": "Fireball Royale 1v1",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, one against one: loot, fireballs, beds, then the zone closes.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-2v2",
+      "name": "Fireball Royale 2v2",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, two against two: the last team in wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-1v1v1v1",
+      "name": "Fireball Royale 1v1v1v1",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "1v1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, four players, each for themselves.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "fireball-royale-8",
+      "name": "Fireball Royale 8 Players",
+      "colour": "#55FF55",
+      "icon": "BLAZE_POWDER",
+      "category": "duels",
+      "group": "fireball-royale",
+      "format": "8 players",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Fireball Royale, eight players each for themselves: every island of Rago Blaze.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "battle-royale-solo",
+      "name": "Battle Royale Solo",
+      "colour": "#55FF55",
+      "icon": "FEATHER",
+      "category": "duels",
+      "group": "battle-royale",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Battle Royale, each for themselves: 4 to 16 players, the last one standing wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "battle-royale-duo",
+      "name": "Battle Royale Duo",
+      "colour": "#55FF55",
+      "icon": "FEATHER",
+      "category": "duels",
+      "group": "battle-royale",
+      "format": "Duo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Battle Royale, two by two: up to eight teams, the last team standing wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bed-hunt-1v1",
+      "name": "Bed Hunt 1v1",
+      "colour": "#55FF55",
+      "icon": "SAPLING",
+      "category": "duels",
+      "group": "bed-hunt",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed Hunt, one against one: hide your bed, find theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bed-hunt-2v2",
+      "name": "Bed Hunt 2v2",
+      "colour": "#55FF55",
+      "icon": "SAPLING",
+      "category": "duels",
+      "group": "bed-hunt",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed Hunt, two against two: one guards, one hunts.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bridge-race",
+      "name": "Bridge Race",
+      "colour": "#55FF55",
+      "icon": "GOLD_BLOCK",
+      "category": "duels",
+      "group": null,
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "2 to 8 players bridge from island to island and knock each other off, the Storm behind them. Limited lives: first on the Summit wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rail-rush-2v2",
+      "name": "Rail Rush 2v2",
+      "colour": "#55FF55",
+      "icon": "RAILS",
+      "category": "duels",
+      "group": "rail-rush",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rail Rush, two against two: escort your cart, halt to halt.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "rail-rush-4v4",
+      "name": "Rail Rush 4v4",
+      "colour": "#55FF55",
+      "icon": "RAILS",
+      "category": "duels",
+      "group": "rail-rush",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Rail Rush, four against four: lay, break, hold the halts.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "breach-2v2",
+      "name": "Breach 2v2",
+      "colour": "#55FF55",
+      "icon": "NETHER_STAR",
+      "category": "duels",
+      "group": "breach",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Breach, two against two: plant on A or B, or defuse.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "breach-3v3",
+      "name": "Breach 3v3",
+      "colour": "#55FF55",
+      "icon": "NETHER_STAR",
+      "category": "duels",
+      "group": "breach",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Breach, three against three: split the sites, trade kills.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "breach-4v4",
+      "name": "Breach 4v4",
+      "colour": "#55FF55",
+      "icon": "NETHER_STAR",
+      "category": "duels",
+      "group": "breach",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Breach, four against four: fake a site, hit the other.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "pick-ban-bed-fight-1v1",
+      "name": "Pick & Ban Bed Fight 1v1",
+      "colour": "#55FF55",
+      "icon": "BOOK_AND_QUILL",
+      "category": "duels",
+      "group": "pick-ban",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Ban 2, pick 3 in turn, then Bed Fight with your picks: counter what they took.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "pick-ban-bed-fight-2v2",
+      "name": "Pick & Ban Bed Fight 2v2",
+      "colour": "#55FF55",
+      "icon": "BOOK_AND_QUILL",
+      "category": "duels",
+      "group": "pick-ban",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The draft two by two: take turns, suggest to your mate, then Bed Fight together.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-claim-2v2",
+      "name": "Sky Claim 2v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:3",
+      "category": "duels",
+      "group": "sky-claim",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Claim, two against two: your bridges are your score.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-claim-4v4",
+      "name": "Sky Claim 4v4",
+      "colour": "#55FF55",
+      "icon": "WOOL:3",
+      "category": "duels",
+      "group": "sky-claim",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Claim, four against four: claim the sky, erase theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "living-bed-3v3",
+      "name": "Living Bed 3v3",
+      "colour": "#55FF55",
+      "icon": "GOLD_HELMET",
+      "category": "duels",
+      "group": "living-bed",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Living Bed, three against three: vote for your Captain, respawn at their side.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "living-bed-4v4",
+      "name": "Living Bed 4v4",
+      "colour": "#55FF55",
+      "icon": "GOLD_HELMET",
+      "category": "duels",
+      "group": "living-bed",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Living Bed, four against four: escort your Captain, hunt theirs with the Tracker.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "chained-2v2",
+      "name": "Chained 2v2",
+      "colour": "#55FF55",
+      "icon": "LEASH",
+      "category": "duels",
+      "group": "chained",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bed fight, two against two, tied by a chain: hold your partner when they fall, or fall too.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "chained-3v3",
+      "name": "Chained 3v3",
+      "colour": "#55FF55",
+      "icon": "LEASH",
+      "category": "duels",
+      "group": "chained",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Chained, three against three: a chain of three, the middle one holds both ends.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-heist-solo",
+      "name": "Sky Heist Solo",
+      "colour": "#55FF55",
+      "icon": "BEACON",
+      "category": "duels",
+      "group": "sky-heist",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Heist, each for themselves: loot, extract at a beacon; a death loses it all. 8 to 16.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "sky-heist-duo",
+      "name": "Sky Heist Duo",
+      "colour": "#55FF55",
+      "icon": "BEACON",
+      "category": "duels",
+      "group": "sky-heist",
+      "format": "Duo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Sky Heist, two by two: up to eight teams, the biggest haul brought out wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-1v1",
+      "name": "Protect Our Base 1v1",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, one against one: fortify, then break their Core point by point.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-2v2",
+      "name": "Protect Our Base 2v2",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, two against two: one builds the walls, one raids their Core.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-3v3",
+      "name": "Protect Our Base 3v3",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, three against three: hold your Bastion, storm theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "protect-our-base-4v4",
+      "name": "Protect Our Base 4v4",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "ranked",
+      "group": "protect-our-base",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Protect Our Base, four against four: plate your Core, guard the gates, break theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bot-lanes-2v2",
+      "name": "Bot Lanes 2v2",
+      "colour": "#55FF55",
+      "icon": "SKULL_ITEM:3",
+      "category": "duels",
+      "group": "bot-lanes",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bot Lanes, two against two: push your RagoBots down the lanes, break their towers.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bot-lanes-3v3",
+      "name": "Bot Lanes 3v3",
+      "colour": "#55FF55",
+      "icon": "SKULL_ITEM:3",
+      "category": "duels",
+      "group": "bot-lanes",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Bot Lanes, three against three: a lane each, or all on one.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "block-fight-1v1",
+      "name": "Block placement 1v1",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "block-fight-2v2",
+      "name": "Block placement 2v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Block placement, two against two: each hit is a point, the void costs 10. First to 100.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "block-fight-1v2",
+      "name": "Block placement 1v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "1v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One against two: the one alone to 50, the two others share one score to 100. In a party of 3, each plays alone in turn, 3 rounds: the most points win.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "juggernaut",
+      "name": "Juggernaut",
+      "colour": "#FF5555",
+      "icon": "WOOL:14",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "1v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One is the Juggernaut, the two others fight him. Only he scores: a hit +1, void +10. Knock him off: you are the Juggernaut. First to 100.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "block-fight-rotation-2v2",
+      "name": "Block placement Rotation 2v2",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "block-placement",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three friends and RagoBot: the teams change each round, each plays with each, 3 rounds to 100: the most rounds won win.",
+      "plugins": [
+        "practice"
       ]
     },
     {
       "id": "top-bridge-ffa",
       "name": "Top Bridge FFA",
-      "colour": "#FF5555",
+      "colour": "#FFFF55",
       "icon": "LADDER",
       "category": "arenes",
       "group": null,
@@ -529,15 +1875,33 @@
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "The top bridge of Invasion, free for all: come and go when you like, diamond armour, and back on top at each death.",
+      "sizeOf": null,
+      "description": "Everyone on the top bridge of Invasion, in diamond armour, 10 wool to clutch: knock them off; back on top at each death.",
       "plugins": [
         "bedwars"
       ]
     },
     {
       "id": "ffa",
-      "name": "FFA Ranked Bedwars",
+      "name": "Bedwars FFA: Archway",
       "colour": "#FF5555",
+      "icon": "DIAMOND_SWORD",
+      "category": "arenes",
+      "group": null,
+      "format": "FFA",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Everyone against everyone on Archway, in diamond armour, with fireballs, a pearl and wool. Spawn on the top bridge, the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ffa-low-mid-artemis",
+      "name": "Bedwars FFA: Artemis",
+      "colour": "#FFAA00",
       "icon": "STONE_SWORD",
       "category": "arenes",
       "group": null,
@@ -545,7 +1909,8 @@
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Free for all on Archway FFA, in diamond armour: spawn on the top bridge, low, mid or at random; come and go when you like, a kill heals you.",
+      "sizeOf": null,
+      "description": "The Bedwars FFA on Artemis, a low mid, no top bridge: spawn on the emeralds, the diamonds, a base or at random. A kill heals you and gives your kit back.",
       "plugins": [
         "bedwars"
       ]
@@ -553,31 +1918,33 @@
     {
       "id": "lobby-fight-ffa",
       "name": "Lobby Fight FFA",
-      "colour": "#FF5555",
-      "icon": "FIREBALL",
+      "colour": "#FF55FF",
+      "icon": "ENDER_PEARL",
       "category": "arenes",
       "group": null,
       "format": "FFA",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "The FFA in the waiting lobby of Archway FFA, a sword, 5 golden apples (back to 5 at each kill) and 3 fireballs: come and go when you like, fall out of it and you die.",
+      "sizeOf": null,
+      "description": "Fight in the waiting lobby of Archway: a sword, 5 golden apples (back to 5 at each kill), 3 fireballs, blocks, a pickaxe, a pearl and shears. Fall out of it and you die.",
       "plugins": [
         "bedwars"
       ]
     },
     {
       "id": "free-ffa",
-      "name": "Arena Free",
-      "colour": "#FF5555",
-      "icon": "EMERALD",
+      "name": "Warm-up Arena: Classic",
+      "colour": "#55FF55",
+      "icon": "IRON_SWORD",
       "category": "arenes",
       "group": null,
       "format": "FFA",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Free for all in the arena, a sword only and Resistance: nobody dies, it is a practice. The slime of the black pit throws you out.",
+      "sizeOf": null,
+      "description": "Warm up with everyone, a sword only: the hits never kill, only the void sends you back. The same arena with blocks: Warm-up Arena: Blocks.",
       "plugins": [
         "practice"
       ]
@@ -593,6 +1960,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "An invisible attacker against one defender: 2 players, each attacks twice, in turn.",
       "plugins": [
         "bedwars"
@@ -609,6 +1977,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "An invisible attacker against two defenders: 3 players, each attacks twice, in turn.",
       "plugins": [
         "bedwars"
@@ -625,6 +1994,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "An invisible attacker against three defenders: 4 players, each attacks once, in turn.",
       "plugins": [
         "bedwars"
@@ -641,119 +2011,93 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "An invisible attacker against four defenders: 5 players, each attacks once, in turn.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "bridge-fight",
-      "name": "Bridge fight",
-      "colour": "#FF5555",
-      "icon": "WOOL",
-      "category": "arenes",
-      "group": null,
-      "format": "FFA",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "Free for all, no blocks: the hits only push, knock them into the void. Real damage on the middle platform only.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "bridge-fight-1v1",
-      "name": "Bridge fight 1v1",
+      "id": "top-bridge-1v1",
+      "name": "Top Bridge 1v1",
       "colour": "#55FF55",
-      "icon": "WOOL",
+      "icon": "LADDER",
       "category": "duels",
-      "group": "bridge-fight",
+      "group": "top-bridge",
       "format": "1v1",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A real 1v1 on a platform of its own, no blocks: a kill or a fall is a point. First to 5.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "bridge-fight-2v2",
-      "name": "Bridge fight 2v2",
-      "colour": "#55FF55",
-      "icon": "WOOL",
-      "category": "duels",
-      "group": "bridge-fight",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "The bridge fight, two against two on one platform: when a whole team is out, the other scores. First to 5.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "block-fight-1v1",
-      "name": "Block placement 1v1",
-      "colour": "#55FF55",
-      "icon": "SANDSTONE",
-      "category": "duels",
-      "group": "block-placement",
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "On the block placement maps, as on Minemen: each hit is a point, the void costs 10. Build, clutch, knock them off: first to 100.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "block-fight-2v2",
-      "name": "Block placement 2v2",
-      "colour": "#55FF55",
-      "icon": "SANDSTONE",
-      "category": "duels",
-      "group": "block-placement",
-      "format": "2v2",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "Block placement, two against two: each hit is a point, the void costs 10. First to 100.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "lobby-fight-1v1",
-      "name": "Lobby Fight 1v1",
-      "colour": "#55FF55",
-      "icon": "ENDER_PEARL",
-      "category": "duels",
-      "group": null,
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "In the waiting lobby of Archway FFA, with the kit of the FFA: rounds of one life, knock them out; the first to 5 points wins.",
+      "sizeOf": null,
+      "description": "On top of the top bridge of Antenna, on the 20 RBW maps: no bed, rounds of one life, 10 wool to clutch. The first to 5 points wins.",
       "plugins": [
         "bedwars"
       ]
     },
     {
+      "id": "top-bridge-2v2",
+      "name": "Top Bridge 2v2",
+      "colour": "#55FF55",
+      "icon": "LADDER",
+      "category": "duels",
+      "group": "top-bridge",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Top Bridge, two against two, 10 wool to clutch: the first team to 5 points.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "top-bridge-rotation-2v2",
+      "name": "Top Bridge Rotation 2v2",
+      "colour": "#55FF55",
+      "icon": "LADDER",
+      "category": "duels",
+      "group": "top-bridge",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three friends and RagoBot: the teams change each round, each plays with each. Rounds of one life: the most rounds won win.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "block-edit-duel",
+      "name": "Block edit 1v1",
+      "colour": "#55FF55",
+      "icon": "SHEARS",
+      "category": "duels",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A wall of wool between you: open, hit, close before they hit you back. First to 5.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
       "id": "block-fight-arena",
-      "name": "Block placement arena",
-      "colour": "#FF5555",
-      "icon": "SANDSTONE",
+      "name": "Warm-up Arena: Blocks",
+      "colour": "#55FFFF",
+      "icon": "WOOL:4",
       "category": "arenes",
       "group": null,
       "format": "FFA",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Block placement in an arena, with everyone: wool and shears, no damage, knock them off. The blocks break after 15 seconds.",
+      "sizeOf": null,
+      "description": "The Warm-up Arena with blocks: wool and shears, the hits only push: knock them off into the void. Your blocks break after 15 seconds.",
       "plugins": [
         "practice"
       ]
@@ -769,55 +2113,59 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "A real RBW game: one of you has no bed and must clutch, the other's bed is defended.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "clutch-scenario-2v2",
-      "name": "Clutch scenario 2v2",
+      "id": "clutch-scenario-1v2",
+      "name": "Clutch scenario 1v2",
       "colour": "#FFAA00",
       "icon": "IRON_CHESTPLATE",
       "category": "ranked",
       "group": "clutch-scenario",
-      "format": "2v2",
+      "format": "1v2",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A real RBW game, 2v2: one team has no bed and clutches, the other's bed is defended.",
+      "sizeOf": null,
+      "description": "A real RBW game: the player alone has no bed and must clutch, the bed of the 2 others is defended.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "clutch-scenario-3v3",
-      "name": "Clutch scenario 3v3",
+      "id": "clutch-scenario-1v3",
+      "name": "Clutch scenario 1v3",
       "colour": "#FFAA00",
       "icon": "IRON_CHESTPLATE",
       "category": "ranked",
       "group": "clutch-scenario",
-      "format": "3v3",
+      "format": "1v3",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A real RBW game, 3v3: one team has no bed and clutches, the other's bed is defended.",
+      "sizeOf": null,
+      "description": "A real RBW game: the player alone has no bed and must clutch, the bed of the 3 others is defended.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "clutch-scenario-4v4",
-      "name": "Clutch scenario 4v4",
+      "id": "clutch-scenario-1v4",
+      "name": "Clutch scenario 1v4",
       "colour": "#FFAA00",
       "icon": "IRON_CHESTPLATE",
       "category": "ranked",
       "group": "clutch-scenario",
-      "format": "4v4",
+      "format": "1v4",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A real RBW game, 4v4: one team has no bed and clutches, the other's bed is defended.",
+      "sizeOf": null,
+      "description": "A real RBW game: the player alone has no bed and must clutch, the bed of the 4 others is defended.",
       "plugins": [
         "bedwars"
       ]
@@ -833,6 +2181,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Bio Hazard: the attacker on the pink bridge, one life; the defender with forge and shop. First to 3 rounds, the roles swap at each round; 3 kits to attack, 3 to defend.",
       "plugins": [
         "bedwars"
@@ -849,6 +2198,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Bio Hazard: one team attacks from the pink bridge, the other defends with forge and shop. First to 3 rounds, the roles swap at each round; 3 kits to attack, 3 to defend.",
       "plugins": [
         "bedwars"
@@ -865,6 +2215,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "One attacker against one defender: 2 players, each attacks twice, in turn.",
       "plugins": [
         "bedwars"
@@ -881,6 +2232,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "One attacker against two defenders: 3 players, each attacks twice, in turn.",
       "plugins": [
         "bedwars"
@@ -897,6 +2249,7 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "One attacker against three defenders: 4 players, each attacks once, in turn.",
       "plugins": [
         "bedwars"
@@ -913,57 +2266,214 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "One attacker against four defenders: 5 players, each attacks once, in turn.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "partie-privee",
-      "name": "Private game",
+      "id": "chase-1v2",
+      "name": "Chase",
       "colour": "#FFAA00",
-      "icon": "NAME_TAG",
+      "icon": "DIAMOND_CHESTPLATE",
       "category": "ranked",
-      "group": "prive",
-      "format": "1v1",
+      "group": null,
+      "format": "1v2",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A real private RBW game with your party: 1v1, 2v2, 3v3 or 4v4, the size follows the party.",
+      "sizeOf": null,
+      "description": "One runs alone, two chase: one life each, no bed. Kill both or survive 3 minutes. Each runs alone in turn, the most points win.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "top-bridge-prive",
-      "name": "Private top bridge",
+      "id": "bedwars-normal",
+      "name": "Bedwars Normal",
       "colour": "#FFAA00",
-      "icon": "LADDER",
+      "icon": "BED",
       "category": "ranked",
       "group": "prive",
-      "format": "1v1",
+      "format": "2 to 16",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A practice with your party on the top bridge: no bed, back on top at each death, 30 minutes. 1v1 or 2v2, as the party.",
+      "sizeOf": null,
+      "description": "A Bed Wars game with your party, as on Hypixel: choose a map of 4s or 2s, then everyone their team. 2 to 16 players.",
       "plugins": [
         "bedwars"
       ]
     },
     {
-      "id": "sumo",
-      "name": "Sumo duel",
+      "id": "bedwars-normal-4s",
+      "name": "Bedwars Normal",
+      "colour": "#FFAA00",
+      "icon": "BED",
+      "category": "ranked",
+      "group": null,
+      "format": "4s",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": "bedwars-normal",
+      "description": "",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-normal-2s",
+      "name": "Bedwars Normal",
+      "colour": "#FFAA00",
+      "icon": "BED",
+      "category": "ranked",
+      "group": null,
+      "format": "2s",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": "bedwars-normal",
+      "description": "",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ffa-archway",
+      "name": "FFA Archway",
+      "colour": "#FFAA00",
+      "icon": "STONE_SWORD",
+      "category": "ranked",
+      "group": "prive",
+      "format": "2 to 16",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The FFA of Archway with your party alone, each for themselves: 30 minutes, then the kills leaderboard. 2 to 16 players.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ffa-archway-partie",
+      "name": "FFA Archway",
+      "colour": "#FFAA00",
+      "icon": "STONE_SWORD",
+      "category": "ranked",
+      "group": null,
+      "format": "2 to 16",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": "ffa-archway",
+      "description": "",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "lobby-fight-1v1",
+      "name": "Lobby Fight 1v1",
       "colour": "#55FF55",
-      "icon": "SLIME_BALL",
+      "icon": "ENDER_PEARL",
       "category": "duels",
       "group": null,
       "format": "1v1",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Knock the other player off the platform: great for working on knockback.",
+      "sizeOf": null,
+      "description": "In the waiting lobby of Archway FFA, with the kit of Lobby Fight: rounds of one life, knock them out; the first to 3 points wins.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "red-rover-sumo",
+      "name": "Red Rover Sumo",
+      "colour": "#55FF55",
+      "icon": "LEASH",
+      "category": "duels",
+      "group": "red-rover",
+      "format": "1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three players, 1v1 in turn on the sumo platform: who waits watches the 1v1.",
       "plugins": [
         "practice"
+      ]
+    },
+    {
+      "id": "red-rover-block-edit",
+      "name": "Red Rover Block Edit",
+      "colour": "#55FF55",
+      "icon": "SHEARS",
+      "category": "duels",
+      "group": "red-rover",
+      "format": "1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three players, 1v1 in turn at the wall of wool: a clean edit wins the 1v1.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "red-rover-block-placement",
+      "name": "Red Rover Block Placement",
+      "colour": "#55FF55",
+      "icon": "WOOL:4",
+      "category": "duels",
+      "group": "red-rover",
+      "format": "1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three players, 1v1 in turn on the block placement maps: a hit +1, the void +10, first to 10 wins the 1v1.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "red-rover-top-bridge",
+      "name": "Red Rover Top Bridge",
+      "colour": "#55FF55",
+      "icon": "LADDER",
+      "category": "duels",
+      "group": "red-rover",
+      "format": "1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three players, 1v1 in turn on the top bridge: a round of one life wins the 1v1.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "red-rover-top-bed-fight",
+      "name": "Red Rover Top BedFight",
+      "colour": "#55FF55",
+      "icon": "IRON_BLOCK",
+      "category": "duels",
+      "group": "red-rover",
+      "format": "1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three players, 1v1 in turn on the bridge of Top BedFight: a round of one life wins the 1v1.",
+      "plugins": [
+        "bedwars"
       ]
     },
     {
@@ -977,39 +2487,25 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "First to 100 hits, to work on your combos. /speed: Speed II off or on.",
       "plugins": [
         "practice"
       ]
     },
     {
-      "id": "kb-displace",
-      "name": "KB displace 1v1",
+      "id": "sumo",
+      "name": "Sumo duel",
       "colour": "#55FF55",
-      "icon": "STICK",
+      "icon": "LEASH",
       "category": "duels",
       "group": null,
       "format": "1v1",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A real top fight: run along the bridge and knock the defender off sideways. Roles swap each hit.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "block-edit-duel",
-      "name": "Block edit 1v1",
-      "colour": "#55FF55",
-      "icon": "SHEARS",
-      "category": "duels",
-      "group": null,
-      "format": "1v1",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "A wall of wool between you: open, hit, close before they hit you back. First to 5.",
+      "sizeOf": null,
+      "description": "Knock the other player off the platform: great for working on knockback.",
       "plugins": [
         "practice"
       ]
@@ -1025,22 +2521,279 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Fireballs and TNT: break their bed, the last one standing wins. Blasts and falls do no damage.",
       "plugins": [
         "practice"
       ]
     },
     {
+      "id": "fireball-knockback-1v1",
+      "name": "Fireball Fight 1v1",
+      "colour": "#FF55FF",
+      "icon": "FIREBALL",
+      "category": "fun",
+      "group": "fireball-knockback",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "One against one on a big platform over the void: knock them off with fireballs. Double jump, and wool that goes fast.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "fireball-knockback",
+      "name": "Fireball Fight 1v1v1",
+      "colour": "#FF55FF",
+      "icon": "FIREBALL",
+      "category": "fun",
+      "group": "fireball-knockback",
+      "format": "1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three players on a big platform over the void: knock them off with fireballs. Double jump, and wool that goes fast. No hits, no damage.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "fireball-knockback-1v1v1v1",
+      "name": "Fireball Fight 1v1v1v1",
+      "colour": "#FF55FF",
+      "icon": "FIREBALL",
+      "category": "fun",
+      "group": "fireball-knockback",
+      "format": "1v1v1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Four players, each for themselves: the last one on the platform wins the round.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "fireball-knockback-2v2",
+      "name": "Fireball Fight 2v2",
+      "colour": "#FF55FF",
+      "icon": "FIREBALL",
+      "category": "fun",
+      "group": "fireball-knockback",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Two against two: the last team on the platform wins the round.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "fireball-knockback-3v3",
+      "name": "Fireball Fight 3v3",
+      "colour": "#FF55FF",
+      "icon": "FIREBALL",
+      "category": "fun",
+      "group": "fireball-knockback",
+      "format": "3v3",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Three against three: the last team on the platform wins the round.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "snowball-spleef",
+      "name": "Snowball Spleef",
+      "colour": "#FF55FF",
+      "icon": "SNOW_BALL",
+      "category": "fun",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Break the snow under them: each block gives a snowball that breaks the snow too, or pushes them. Two floors, no hand hits: don't fall!",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "parkour-duel",
+      "name": "Parkour Duel",
+      "colour": "#FF55FF",
+      "icon": "FEATHER",
+      "category": "fun",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Race them on your own lane: five sections, four checkpoints. A fall takes you back to the last one. First to the finish wins!",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ctf-bridge-1v1",
+      "name": "CTF The Bridge 1v1",
+      "colour": "#FF55FF",
+      "icon": "BOW",
+      "category": "fun",
+      "group": "ctf-bridge",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The Bridge with a flag: take theirs at the back of their base and bring it home over the bridge to capture it.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ctf-bridge-2v2",
+      "name": "CTF The Bridge 2v2",
+      "colour": "#FF55FF",
+      "icon": "BOW",
+      "category": "fun",
+      "group": "ctf-bridge",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "CTF The Bridge, two against two: one takes their flag, the other guards yours.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ctf-castle-2v2",
+      "name": "CTF Castle 2v2",
+      "colour": "#FF55FF",
+      "icon": "IRON_SWORD",
+      "category": "fun",
+      "group": "ctf-castle",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Castle against castle, a mid between: Bed Wars with a flag in each keep in place of the bed. Bring theirs to yours.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "ctf-castle-4v4",
+      "name": "CTF Castle 4v4",
+      "colour": "#FF55FF",
+      "icon": "IRON_SWORD",
+      "category": "fun",
+      "group": "ctf-castle",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "CTF Castle, four against four: defend your keep, raid theirs.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-2012-1v1",
+      "name": "2012 Bedwars 1v1",
+      "colour": "#FF55FF",
+      "icon": "BED",
+      "category": "fun",
+      "group": "bedwars-2012",
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A rush of 2012, one against one: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-2012-2v2",
+      "name": "2012 Bedwars 2v2",
+      "colour": "#FF55FF",
+      "icon": "BED",
+      "category": "fun",
+      "group": "bedwars-2012",
+      "format": "2v2",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A rush of 2012, two against two: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-2012",
+      "name": "2012 Bedwars 4v4",
+      "colour": "#FF55FF",
+      "icon": "BED",
+      "category": "fun",
+      "group": "bedwars-2012",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "A rush of 2012, four against four: hide your bed in the first minute. Clay, diamonds and emeralds, no upgrades.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "bedwars-2012-classique",
+      "name": "2012 Bedwars Classic",
+      "colour": "#FF55FF",
+      "icon": "BED",
+      "category": "fun",
+      "group": "bedwars-2012",
+      "format": "4v4",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The same rush without the diamonds and the emeralds: the forges of the bases only.",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
       "id": "clutch",
       "name": "Block clutch",
       "colour": "#55FFFF",
-      "icon": "LADDER",
+      "icon": "SANDSTONE",
       "category": "entrainement",
       "group": "clutch",
       "format": "Solo",
       "ranked": false,
       "startHere": true,
       "event": false,
+      "sizeOf": null,
       "description": "Solo, on a small island next to the islands of the others: a hit throws you off, place your wool to save yourself. Set the knockback, the hits, a KB stick in the hotbar.",
       "plugins": [
         "practice"
@@ -1050,30 +2803,15 @@
       "id": "clutch-top-fight",
       "name": "Block clutch: top fight",
       "colour": "#55FFFF",
-      "icon": "WOOL",
+      "icon": "WOOL:14",
       "category": "entrainement",
       "group": "clutch",
       "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "The block clutch on a top fight platform, at the build limit: no block above it.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "block-in",
-      "name": "Block in practice",
-      "colour": "#55FFFF",
-      "icon": "ENDER_STONE",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "Drop on a bed defense, block yourself in and dig to the bed: the time of each layer.",
       "plugins": [
         "practice"
       ]
@@ -1082,13 +2820,14 @@
       "id": "fast-defense",
       "name": "Fast defense",
       "colour": "#55FFFF",
-      "icon": "OBSIDIAN",
+      "icon": "STAINED_GLASS:14",
       "category": "entrainement",
       "group": null,
       "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Build a bed defense as fast as you can: Ranked (end stone, glass) or duo (end stone, wool).",
       "plugins": [
         "practice"
@@ -1105,22 +2844,41 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Break a block of the wall, hit the bot behind it, put the block back before it hits you.",
       "plugins": [
         "practice"
       ]
     },
     {
-      "id": "extend-practice",
-      "name": "Extend practice",
+      "id": "shop-practice",
+      "name": "Fast Shop",
       "colour": "#55FFFF",
-      "icon": "QUARTZ_BLOCK",
+      "icon": "GOLD_INGOT",
       "category": "entrainement",
       "group": null,
       "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
+      "description": "Buy lists of items as fast as you can, with your own Hypixel quick buy (copy it in one click: the book).",
+      "plugins": [
+        "bedwars"
+      ]
+    },
+    {
+      "id": "extend-practice",
+      "name": "Extend practice",
+      "colour": "#55FFFF",
+      "icon": "PISTON_BASE",
+      "category": "entrainement",
+      "group": null,
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
       "description": "Double and triple extends: jump a gap too long, extend your wool in the air (5+1, 6+0, 6+1, 7+0, 7-1, 7-2). Chain: 10 pads in a row, no stop. Ladders included.",
       "plugins": [
         "practice"
@@ -1137,23 +2895,8 @@
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "As in a real bed fight: take a hit on the bridge, save yourself with your wool. Gold, Diamond, Emerald: the hit comes from your look. Wool and ladders.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "bridge-chrono",
-      "name": "Timed bridge",
-      "colour": "#55FFFF",
-      "icon": "SANDSTONE",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "Bridge 16, 32 or 64 blocks against the clock, with any technique: straight or diagonal, flat or uphill. A record for each course.",
+      "sizeOf": null,
+      "description": "RagoBot hits you over a pit: double extend, wool and ladders. Five levels, the dyes: more knockback each.",
       "plugins": [
         "practice"
       ]
@@ -1169,118 +2912,177 @@
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Block-ladder clutch: jump from 4 to 24 blocks, wool and a ladder before the ground.",
       "plugins": [
         "practice"
       ]
     },
     {
-      "id": "pearl-practice",
-      "name": "Pearl practice",
+      "id": "block-in",
+      "name": "Block in practice",
       "colour": "#55FFFF",
-      "icon": "ENDER_PEARL",
+      "icon": "GOLD_PICKAXE",
       "category": "entrainement",
       "group": null,
       "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A new Bed Wars map each try: pearl onto an island, back after a hit, and the pearl block clutch: to the wall of an island, then wool under you.",
+      "sizeOf": null,
+      "description": "Drop on a bed defense, block yourself in and dig to the bed: the time of each layer.",
       "plugins": [
         "practice"
       ]
     },
     {
-      "id": "fireball-practice",
-      "name": "Fireball practice",
+      "id": "block-pattern-practice",
+      "name": "Block Pattern Practice",
       "colour": "#55FFFF",
-      "icon": "FIREBALL",
+      "icon": "REDSTONE",
       "category": "entrainement",
       "group": null,
       "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "A new Bed Wars map each try: fireball jump a broken bridge, knock bridgers and rushers into the void, and hit their fireballs back.",
+      "sizeOf": null,
+      "description": "RagoBot runs at you: place the blocks of the technique, then hit it first. 34 techniques of Block Method, the dyes.",
       "plugins": [
         "practice"
       ]
     },
     {
-      "id": "shop-practice",
-      "name": "Fast Shop",
+      "id": "bridge-chrono",
+      "name": "Timed bridge",
       "colour": "#55FFFF",
-      "icon": "GOLD_INGOT",
+      "icon": "WATCH",
       "category": "entrainement",
-      "group": null,
+      "group": "timed-bridge",
       "format": "Solo",
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Buy lists of items as fast as you can, with your own Hypixel quick buy (copy it in one click: the book).",
+      "sizeOf": null,
+      "description": "Bridge 16, 32 or 64 blocks against the clock, with any technique: straight or diagonal, flat or uphill, or with a turn. A record for each course.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "bridge-chrono-bed-fight",
+      "name": "Timed bridge: Bed Fight",
+      "colour": "#55FFFF",
+      "icon": "BED",
+      "category": "entrainement",
+      "group": "timed-bridge",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "From your base of Bed Fight, build up to the build limit and over the middle, as fast as in a real game.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "bridge-chrono-rbw",
+      "name": "Timed bridge: RBW",
+      "colour": "#55FFFF",
+      "icon": "ENDER_STONE",
+      "category": "entrainement",
+      "group": "timed-bridge",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "From your base of Archway, up to the build limit and over the middle: stairs one block up every two, as fast as you can.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "bridge-chrono-bed-rush",
+      "name": "Timed bridge: Bed Rush",
+      "colour": "#55FFFF",
+      "icon": "WOOL:14",
+      "category": "entrainement",
+      "group": "timed-bridge",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "On a Bed Wars map of four teams: bridge from your base to the one across the middle and break its bed, as fast as you can.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ascent",
+      "name": "Ascent Solo",
+      "colour": "#55FFFF",
+      "icon": "BEACON",
+      "category": "entrainement",
+      "group": "ascent",
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Ten floors of Practice to the top of the RagoSpire: bridge, clutch, extend, beds, RagoBot. Three lives; a blessing or a curse between two floors.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "ascent-duo",
+      "name": "Ascent Duo",
+      "colour": "#55FFFF",
+      "icon": "BEACON",
+      "category": "entrainement",
+      "group": "ascent",
+      "format": "Duo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "The climb two by two, side by side on each floor: the lives are shared, one of you picks the boon, in turn.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "block-method-1v1",
+      "name": "Block Method 1v1",
+      "colour": "#55FF55",
+      "icon": "BRICK",
+      "category": "entrainement",
+      "group": null,
+      "format": "1v1",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Alone against RagoBot on a Bed Fight map: it bridges at you as a player. Block it, box it, kill it: the map starts again.",
       "plugins": [
         "bedwars"
-      ]
-    },
-    {
-      "id": "combo-bot",
-      "name": "Combo bot",
-      "colour": "#55FFFF",
-      "icon": "SKULL_ITEM",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "An AI that fights as a player: sprint hits, strafes, w-taps, jump resets. Easy to Expert: combo it without being hit.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "kb-displace-bot",
-      "name": "KB displace against a bot",
-      "colour": "#55FFFF",
-      "icon": "STICK",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "Run, turn your head, hit: knock the bot off sideways. Back at the start after each hit.",
-      "plugins": [
-        "practice"
-      ]
-    },
-    {
-      "id": "bow-training",
-      "name": "Bow training",
-      "colour": "#55FFFF",
-      "icon": "BOW",
-      "category": "entrainement",
-      "group": null,
-      "format": "Solo",
-      "ranked": false,
-      "startHere": false,
-      "event": false,
-      "description": "On Archway: bots bridge from the middle to your base, knock them off with your bow. Hits, accuracy, the longest shot.",
-      "plugins": [
-        "practice"
       ]
     },
     {
       "id": "bow-duel",
       "name": "Bow duel",
       "colour": "#55FF55",
-      "icon": "ARROW",
+      "icon": "BOW",
       "category": "duels",
       "group": null,
       "format": "1v1",
       "ranked": false,
       "startHere": false,
       "event": false,
+      "sizeOf": null,
       "description": "Bow 1v1 on Archway, the base against the middle: each arrow that hits is a point. First to 10.",
       "plugins": [
         "practice"
@@ -1290,6 +3092,23 @@
       "id": "aim-trainer",
       "name": "Aim trainer",
       "colour": "#55FFFF",
+      "icon": "DIAMOND_SWORD",
+      "category": "entrainement",
+      "group": null,
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Aim training, solo, moving targets. XP for each second on the target, and a top of the best.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "bow-practice",
+      "name": "Hypixel Bow Practice",
+      "colour": "#55FFFF",
       "icon": "BOW",
       "category": "entrainement",
       "group": null,
@@ -1297,7 +3116,25 @@
       "ranked": false,
       "startHere": false,
       "event": false,
-      "description": "Aim training, solo, moving targets. XP for each second on the target, and a top of the best.",
+      "sizeOf": null,
+      "description": "A zombie comes along a bridge: knock it off with your bow, then hit it twice in the air. Three levels, the dyes.",
+      "plugins": [
+        "practice"
+      ]
+    },
+    {
+      "id": "course-maker",
+      "name": "Course Maker",
+      "colour": "#55FFFF",
+      "icon": "BOOK",
+      "category": "entrainement",
+      "group": null,
+      "format": "Solo",
+      "ranked": false,
+      "startHere": false,
+      "event": false,
+      "sizeOf": null,
+      "description": "Build your own bridge or clutch course, play the others' and vote: the most liked go into the rotation of the week.",
       "plugins": [
         "practice"
       ]
@@ -1306,13 +3143,14 @@
       "id": "event-sumo",
       "name": "Sumo event",
       "colour": "#55FF55",
-      "icon": "SLIME_BALL",
+      "icon": "LEASH",
       "category": "duels",
       "group": null,
       "format": "FFA",
       "ranked": false,
       "startHere": false,
       "event": true,
+      "sizeOf": null,
       "description": "Hosted with /host: one 1v1 at a time, the last one in wins.",
       "plugins": [
         "practice"
@@ -1329,6 +3167,7 @@
       "ranked": false,
       "startHere": false,
       "event": true,
+      "sizeOf": null,
       "description": "Hosted with /host: a 1v1 tournament with a Bed Wars kit.",
       "plugins": [
         "practice"
@@ -1345,6 +3184,7 @@
       "ranked": false,
       "startHere": false,
       "event": true,
+      "sizeOf": null,
       "description": "Hosted with /host: everyone at once, the last one standing wins.",
       "plugins": [
         "practice"
@@ -1800,7 +3640,10 @@
     "win": 20,
     "loss": 5,
     "kill": 2,
-    "daily": 100
+    "daily": {
+      "min": 100,
+      "max": 500
+    }
   },
   "events": {
     "automatic": true,
@@ -1874,20 +3717,20 @@
     }
   },
   "privateGames": {
-    "partyMax": 8,
+    "partyMax": 16,
     "topBridgeMinutes": 30,
     "topBridgeBlockSeconds": 45,
     "modes": {
-      "partie-privee": [
-        "ranked-1v1",
-        "ranked-2v2",
-        "ranked-3v3",
-        "ranked-4v4"
+      "ffa-archway": [
+        "ffa-archway-partie"
       ],
-      "top-bridge-prive": [
-        "top-bridge-1v1",
-        "top-bridge-2v2"
+      "bedwars-normal": [
+        "bedwars-normal-4s",
+        "bedwars-normal-2s"
       ]
+    },
+    "teamChoiceSeconds": {
+      "bedwars-normal": 30
     }
   },
   "pointsToWin": {

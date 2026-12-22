@@ -109,6 +109,14 @@ final class Punishments implements Listener {
     private final Map<UUID, Sanction> bans = new ConcurrentHashMap<>();
     private final Map<UUID, Sanction> mutes = new ConcurrentHashMap<>();
     private final CountDownLatch loaded = new CountDownLatch(1);
+    /** Told of each ban (the player, their name, the reason): a line for the staff in return, or null. */
+    private BanListener banListener = (player, name, reason) -> null;
+
+    /** Told of each ban, as for the ELO given back after a ban for cheating ({@link EloRefunds}). */
+    interface BanListener {
+        /** A line for the staff, or null. */
+        String banned(UUID player, String name, String reason);
+    }
 
     Punishments(RagoLobby lobby, StatsBook book, Executor io, StatsService.Writer writer) {
         this.lobby = lobby;
@@ -116,6 +124,10 @@ final class Punishments implements Listener {
         this.file = new File(lobby.getDataFolder(), FILE_NAME);
         this.io = io;
         this.writer = writer;
+    }
+
+    void setBanListener(BanListener listener) {
+        this.banListener = java.util.Objects.requireNonNull(listener, "listener");
     }
 
     // --- The file -------------------------------------------------------------------------------
@@ -377,6 +389,12 @@ final class Punishments implements Listener {
         add(target, sanction);
         String length = duration == 0 ? "for good" : "for " + formatDuration(duration);
         tellStaff(sender.getName() + (kind == Kind.BAN ? " banned " : " muted ") + target.name() + " " + length + ": " + reason);
+        if (kind == Kind.BAN) {
+            String given = banListener.banned(target.id(), target.name(), reason);
+            if (given != null) {
+                tellStaff(given);
+            }
+        }
         Player online = Bukkit.getPlayer(target.id());
         if (online != null) {
             if (kind == Kind.BAN) {

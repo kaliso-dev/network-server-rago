@@ -1,11 +1,13 @@
 package gg.rago.lobby;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.Challenge;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
+import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
 import org.bukkit.command.Command;
@@ -23,7 +25,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
     static final String[] NAMES = {"shop", "gift", "profile", "daily", "friend", "msg", "reply", "rank", "points", "top", "stats",
         "fly", "staffchat", "vanish", "freeze", "report", "reports", "clearchat", "mutechat", "ban", "unban", "mute", "unmute", "kick",
         "warn", "history", "staff", "discord", "rules", "site", "store", "style", "level", "quests", "display", "nick", "realname", "booster", "pack", "settings", "season",
-        "titles", "spectate"};
+        "titles", "spectate", "ping", "achievements", "halloffame", "challenges"};
 
     private static final String[] TOPS = {"elo", "level", "wins", "kills", "fkdr", "streak", "games", "points"};
 
@@ -69,17 +71,29 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
         if (rewards.length() > 0) {
             sender.sendMessage(rewards.toString());
         }
+        sender.sendMessage(ChatColor.GRAY + "The ten best of each ranked ELO, season by season: " + Brand.ACCENT + "/halloffame");
         if (!(sender instanceof Player)) {
             return;
         }
         java.util.UUID id = ((Player) sender).getUniqueId();
         PlayerStats profile = book.get(id);
         List<String> mine = new ArrayList<>();
-        for (GameMode mode : StatsMenu.rankedModes(lobby.settings())) {
-            ModeStats stats = profile == null ? null : profile.modes().get(mode.id());
-            if (stats != null && stats.games() > 0) {
-                mine.add(ChatColor.GRAY + StatsMenu.shortName(mode) + " " + ladder.format(stats.elo)
-                        + (stats.peakElo > stats.elo ? ChatColor.DARK_GRAY + " (best " + stats.peakElo + ")" : ""));
+        List<GameMode> ranked = StatsMenu.rankedModes(lobby.settings());
+        // the modes sharing an ELO (elo.partage) once: "1v1/2v2/3v3/4v4 Gold 245"
+        for (GameMode mode : StatsMenu.rankedRatings(ranked, ladder)) {
+            boolean played = false;
+            int peak = 0;
+            for (String shared : ladder.sharing(mode.id())) {
+                ModeStats stats = profile == null ? null : profile.modes().get(shared);
+                if (stats != null && stats.decided() > 0) {
+                    played = true;
+                    peak = Math.max(peak, stats.peakElo);
+                }
+            }
+            if (played) {
+                int elo = book.elo(id, mode.id());
+                mine.add(ChatColor.GRAY + StatsMenu.ratingShortName(mode, ranked, ladder) + " " + ladder.format(elo)
+                        + (peak > elo ? ChatColor.DARK_GRAY + " (best " + peak + ")" : ""));
             }
         }
         sender.sendMessage(ChatColor.WHITE + "You: " + (mine.isEmpty() ? ChatColor.GRAY + "no ranked game this season yet"
@@ -91,6 +105,59 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
             }
             sender.sendMessage(ChatColor.WHITE + "Your seasons: " + String.join(ChatColor.DARK_GRAY + ", ", past));
         }
+    }
+
+    /**
+     * /ping [player] (the owner's ask of 22/11, as on Minemen): the player's ping, as the server
+     * measures it for the sidebar. A player under a nick is found by their nick; their real name
+     * finds them only for the staff and themselves.
+     */
+    private void ping(CommandSender sender, String[] args) {
+        if (args.length > 1) {
+            sender.sendMessage(ChatColor.RED + "Usage: /ping [player]");
+            return;
+        }
+        if (args.length == 0) {
+            Player self = player(sender);
+            if (self != null) {
+                self.sendMessage(ChatColor.GRAY + "Your ping: " + pingText(LobbyScoreboard.pingOf(self)));
+            }
+            return;
+        }
+        Player target = pingTarget(sender, args[0]);
+        if (target == null) {
+            sender.sendMessage(ChatColor.RED + "Can't find a player by the name of '" + args[0] + "'");
+            return;
+        }
+        if (target.equals(sender)) {
+            target.sendMessage(ChatColor.GRAY + "Your ping: " + pingText(LobbyScoreboard.pingOf(target)));
+            return;
+        }
+        String shown = lobby.profiles().names().shown(target.getUniqueId(), target.getName());
+        sender.sendMessage(shown + ChatColor.GRAY + "'s ping: " + pingText(LobbyScoreboard.pingOf(target)));
+    }
+
+    /** The player /ping names: by the name the others see, or by their real name for the staff and themselves. */
+    private Player pingTarget(CommandSender sender, String name) {
+        Player byNick = lobby.nicks().byNick(name);
+        if (byNick != null && (!(sender instanceof Player) || lobby.canSee((Player) sender, byNick))) {
+            return byNick;
+        }
+        Player target = sender instanceof Player ? lobby.social().visible((Player) sender, name) : Bukkit.getPlayerExact(name);
+        if (target == null) {
+            return null;
+        }
+        boolean nicked = lobby.profiles().names().nick(target.getUniqueId()) != null;
+        return !nicked || target.equals(sender) || sender.hasPermission("rago.staff") ? target : null;
+    }
+
+    /** "42 ms" in green, yellow or red, as the sidebars of the games colour it (80 and 150 ms); "?" unknown. */
+    static String pingText(int ms) {
+        if (ms < 0) {
+            return ChatColor.GRAY + "?";
+        }
+        ChatColor colour = ms < 80 ? ChatColor.GREEN : ms < 150 ? ChatColor.YELLOW : ChatColor.RED;
+        return colour + "" + ms + " ms";
     }
 
     private static String rest(String[] args, int from) {
@@ -113,6 +180,11 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "season":
                 season(sender);
+                return true;
+            case "halloffame":
+                if ((player = player(sender)) != null) {
+                    lobby.hallOfFame().open(player);
+                }
                 return true;
             case "settings":
                 if ((player = player(sender)) != null) {
@@ -138,13 +210,16 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "daily":
                 if ((player = player(sender)) != null) {
-                    lobby.profiles().claimDaily(player);
+                    lobby.daily().claim(player);
                 }
                 return true;
             case "friend":
                 if ((player = player(sender)) != null) {
                     lobby.social().command(player, args);
                 }
+                return true;
+            case "ping":
+                ping(sender, args);
                 return true;
             case "msg":
                 if ((player = player(sender)) != null) {
@@ -212,14 +287,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "report":
                 if ((player = player(sender)) != null) {
-                    Player target = args.length == 0 ? null : lobby.social().visible(player, args[0]);
-                    if (args.length < 2) {
-                        player.sendMessage(ChatColor.RED + "Usage: /report <player> <reason>");
-                    } else if (target == null || target.equals(player)) {
-                        player.sendMessage(ChatColor.RED + "Can't find a player by the name of '" + args[0] + "'");
-                    } else {
-                        lobby.staff().report(player, target, rest(args, 1));
-                    }
+                    report(player, args);
                 }
                 return true;
             case "reports":
@@ -304,6 +372,16 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 return true;
             case "pack":
                 pack(sender, args);
+                return true;
+            case "achievements":
+                if ((player = player(sender)) != null) {
+                    lobby.achievements().open(player);
+                }
+                return true;
+            case "challenges":
+                if ((player = player(sender)) != null) {
+                    lobby.challengesMenu().open(player);
+                }
                 return true;
             case "titles":
                 if ((player = player(sender)) != null) {
@@ -640,6 +718,59 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
 
     // --- Leaderboards in the chat ---------------------------------------------------------------
 
+    /** The reasons of a report, a button each (and [OTHER], to write one). */
+    static final String[] REPORT_REASONS = {"Cheating", "Teaming", "Chat"};
+
+    /**
+     * /report: with a name and a reason, the report; with a name alone, its reasons to click; with
+     * nothing, the players of the player's game (or of their last one), each with its reasons to
+     * click, as Minemen's /rp reports the opponent. A nicked player goes by their nick.
+     */
+    private void report(Player player, String[] args) {
+        if (args.length == 0) {
+            boolean inGame = lobby.state().isInGame(player) && !lobby.state().isWatching(player.getUniqueId());
+            List<String> names = new ArrayList<>();
+            for (UUID id : lobby.opponentsToReport(player)) {
+                Player online = Bukkit.getPlayer(id);
+                if (online != null && !online.equals(player) && lobby.canSee(player, online)) {
+                    String nick = lobby.nicks().nick(id);
+                    names.add(nick == null ? online.getName() : nick);
+                }
+            }
+            if (names.isEmpty()) {
+                player.sendMessage(ChatColor.RED + "Usage: /report <player> <reason>" + ChatColor.GRAY
+                        + " (after a game, /report alone lists its players)");
+                return;
+            }
+            player.sendMessage(ChatColor.GRAY + "Report a player of your " + (inGame ? "game" : "last game") + ": click a reason.");
+            for (String name : names.subList(0, Math.min(8, names.size()))) {
+                reportLine(name).send(player);
+            }
+            return;
+        }
+        Player target = lobby.social().visible(player, args[0]);
+        if (target == null) {
+            target = lobby.nicks().byNick(args[0]);
+        }
+        if (target == null || target.equals(player)) {
+            player.sendMessage(ChatColor.RED + "Can't find a player by the name of '" + args[0] + "'");
+        } else if (args.length < 2) {
+            reportLine(args[0]).send(player);
+        } else {
+            lobby.staff().report(player, target, rest(args, 1));
+        }
+    }
+
+    /** The line to report this player: a button per reason, and [OTHER] to write the reason. */
+    static ChatLine reportLine(String name) {
+        ChatLine line = new ChatLine().text(name + "  ", "white");
+        for (String reason : REPORT_REASONS) {
+            line.button("[" + reason.toUpperCase(Locale.ROOT) + "]", "red", "/report " + name + " " + reason,
+                    "Report " + name + " for " + reason.toLowerCase(Locale.ROOT)).text(" ", "gray");
+        }
+        return line.suggest("[OTHER]", "gray", "/report " + name + " ", "Write the reason yourself");
+    }
+
     private void top(CommandSender sender, String[] args) {
         String what = args.length == 0 ? "elo" : args[0].toLowerCase(Locale.ROOT);
         StatsBook book = lobby.stats().book();
@@ -693,7 +824,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                     return;
                 }
                 modeId = mode.id();
-                title = "Ranked ELO - " + ChatColor.stripColor(mode.name());
+                title = "Ranked ELO - " + StatsMenu.ratingName(mode, ranked, book.ladder());
             } else {
                 title = stat.title() + " (ever)";
             }
@@ -753,7 +884,7 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                 + profile.deaths() + ChatColor.GRAY + "  K/D: " + Brand.ACCENT + StatsMenu.ratio(kills, profile.deaths()));
         sender.sendMessage(ChatColor.GRAY + "Final kills: " + ChatColor.GREEN + profile.finalKills() + ChatColor.GRAY
                 + "  Final deaths: " + ChatColor.RED + profile.finalDeaths() + ChatColor.GRAY + "  FKDR: " + ChatColor.GOLD
-                + StatsMenu.ratio(profile.finalKills(), profile.finalDeaths()));
+                + StatsMenu.fkdr(profile.finalKills(), profile.finalDeaths()));
     }
 
     // --- Completion -----------------------------------------------------------------------------
@@ -763,6 +894,11 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
         List<String> options = new ArrayList<>();
         String typed = args.length == 0 ? "" : args[args.length - 1].toLowerCase(Locale.ROOT);
         switch (command.getName()) {
+            case "ping":
+                if (args.length == 1) {
+                    options.addAll(onlineNames(sender));
+                }
+                break;
             case "friend":
                 if (args.length == 1) {
                     options.addAll(Arrays.asList("add", "accept", "deny", "remove", "list", "requests", "toggle"));
@@ -802,6 +938,10 @@ final class NetworkCommands implements CommandExecutor, TabCompleter {
                     for (Titles.Family family : lobby.server().titles().families()) {
                         options.add(family.key);
                     }
+                    for (Challenge challenge : Challenge.values()) {
+                        options.add(Titles.CHALLENGE + challenge.id);
+                    }
+                    options.add(Titles.CHALLENGE + Challenge.MASTER_ID);
                 }
                 break;
             case "nick":
