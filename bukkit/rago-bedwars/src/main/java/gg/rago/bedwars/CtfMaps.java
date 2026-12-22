@@ -19,7 +19,8 @@ import org.bukkit.WorldCreator;
  *       bridge of stained clay one block wide and 41 long (red on the red half, blue on the blue
  *       one, white in the middle) that the players break and build on, in 9 blocks of height, as
  *       in The Bridge of Hypixel. Each base has its flag at the back, on gold, in front of a wall
- *       with windows of its colour.</li>
+ *       with windows of its colour, a ring of glass of its colour in its floor, and stands on a
+ *       cone of marble (diorite and quartz) lit at its tip; far under the void line, clouds.</li>
  *   <li><b>CtfCastle</b>, for the CTF of Bed Wars, the « type normal » of 22/11: a large map, castle
  *       against castle, two castles of stone bricks with one middle island between them, the
  *       diamonds and the emerald on it. Each castle has its walls with their walk and their
@@ -57,6 +58,16 @@ final class CtfMaps {
      * The Bridge.
      */
     static final int BRIDGE_BUILD = 4;
+
+    /** How deep the rock under each base goes, its floor counted (from y 64 to 52, over the void line, 49). */
+    static final int BRIDGE_UNDER = 13;
+    /**
+     * The clouds of CtfBridge, scenery only: their top 6 blocks under the void line, so that a player
+     * who falls dies before them.
+     */
+    static final int CLOUDS = FLOOR - 22;
+    static final int CLOUDS_HALF_X = 62;
+    static final int CLOUDS_HALF_Z = 34;
 
     /** CtfCastle: each castle from x 45 (its front, towards the middle) to 75, z -15 to 15. */
     static final int CASTLE_FRONT = 45;
@@ -141,6 +152,9 @@ final class CtfMaps {
     /** The plan of CtfBridge. */
     static Plan bridgePlan() {
         Plan plan = new Plan();
+        MapKit.Canvas both = MapKit.mirror(plan);
+        bridgeUnderside(both);
+        clouds(both);
         for (int side : new int[] {-1, 1}) {
             bridgeBase(plan, side, side < 0 ? TeamColor.RED.woolData() : TeamColor.BLUE.woolData());
         }
@@ -155,14 +169,20 @@ final class CtfMaps {
     private static void bridgeBase(Plan plan, int side, int colour) {
         int front = side * BASE_FRONT;
         int back = side * BASE_BACK;
-        // the island under it, narrower at each layer down
-        int[] insets = {0, 1, 2, 4, 6};
-        Material[] layers = {Material.QUARTZ_BLOCK, Material.STONE, Material.COBBLESTONE, Material.STONE, Material.STONE};
-        int[] layerData = {0, 0, 0, 5, 5};
-        for (int i = 0; i < insets.length; i++) {
-            int inset = insets[i];
-            plan.fill(front + side * inset, FLOOR - i, -BASE_HALF_Z + inset, back - side * inset, FLOOR - i,
-                    BASE_HALF_Z - inset, layers[i], layerData[i]);
+        // its floor of quartz (the rock under it: bridgeUnderside)
+        plan.fill(front, FLOOR, -BASE_HALF_Z, back, FLOOR, BASE_HALF_Z, Material.QUARTZ_BLOCK, 0);
+        // a ring of the team's glass two blocks in from the border, pillar quartz at its corners
+        int ringFront = side * (BASE_FRONT + 2);
+        int ringBack = side * (BASE_BACK - 2);
+        int ringZ = BASE_HALF_Z - 2;
+        for (int x = Math.min(ringFront, ringBack); x <= Math.max(ringFront, ringBack); x++) {
+            for (int z = -ringZ; z <= ringZ; z++) {
+                boolean onRing = x == ringFront || x == ringBack || Math.abs(z) == ringZ;
+                boolean corner = (x == ringFront || x == ringBack) && Math.abs(z) == ringZ;
+                if (onRing) {
+                    plan.set(x, FLOOR, z, corner ? Material.QUARTZ_BLOCK : Material.STAINED_GLASS, corner ? 2 : colour);
+                }
+            }
         }
         // a border of its colour, and the path from the bridge to the flag
         for (int x = Math.min(front, back); x <= Math.max(front, back); x++) {
@@ -175,9 +195,15 @@ final class CtfMaps {
         int flagX = side * BRIDGE_FLAG_X;
         plan.fill(flagX - 1, FLOOR, -1, flagX + 1, FLOOR, 1, Material.QUARTZ_BLOCK, 1);
         plan.set(flagX, FLOOR, 0, Material.GOLD_BLOCK);
-        // the wall at the back: quartz, windows of the team's glass, sea lanterns on top
+        // the wall at the back: quartz between courses of chiselled quartz, pillar quartz at its ends,
+        // windows of the team's glass, pillar quartz on top
         int wallX = side * (BASE_BACK - 1);
         plan.fill(wallX, Y, -BASE_HALF_Z + 1, wallX, FLOOR + 4, BASE_HALF_Z - 1, Material.QUARTZ_BLOCK, 0);
+        plan.fill(wallX, Y, -BASE_HALF_Z + 1, wallX, Y, BASE_HALF_Z - 1, Material.QUARTZ_BLOCK, 1);
+        plan.fill(wallX, FLOOR + 4, -BASE_HALF_Z + 1, wallX, FLOOR + 4, BASE_HALF_Z - 1, Material.QUARTZ_BLOCK, 1);
+        for (int z : new int[] {-BASE_HALF_Z + 1, BASE_HALF_Z - 1}) {
+            plan.fill(wallX, Y, z, wallX, FLOOR + 4, z, Material.QUARTZ_BLOCK, 2);
+        }
         for (int z = -BASE_HALF_Z + 3; z <= BASE_HALF_Z - 3; z += 3) {
             plan.fill(wallX, FLOOR + 2, z, wallX, FLOOR + 3, z, Material.STAINED_GLASS, colour);
         }
@@ -189,6 +215,47 @@ final class CtfMaps {
             int x = side * (BASE_FRONT + 1);
             plan.fill(x, Y, z, x, FLOOR + 3, z, Material.QUARTZ_BLOCK, 2);
             plan.set(x, FLOOR + 4, z, Material.SEA_LANTERN);
+        }
+    }
+
+    /**
+     * The rock under each base, the same on both sides: a cone of marble, diorite and quartz with
+     * some stone and andesite, deep under the middle of the base and thin at its rim, lit here and
+     * there at its tip (the floor over it: bridgeBase). Under the build floor of the map (4 blocks
+     * under the bridge), it is only seen.
+     */
+    private static void bridgeUnderside(MapKit.Canvas both) {
+        MapKit.Palette quartz = MapKit.Palette.of(Material.QUARTZ_BLOCK, 0);
+        MapKit.Palette marble = MapKit.Palette.of(Material.STONE, 3, 5).and(Material.STONE, 4, 2)
+                .and(Material.QUARTZ_BLOCK, 0, 2).and(Material.STONE, 0, 2).and(Material.STONE, 5, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.STONE, 5, 3).and(Material.STONE, 3, 2).and(Material.SEA_LANTERN, 0, 1);
+        new MapKit.Island(61).smooth().top(quartz).soil(quartz, 1).rock(marble).tip(tip).depth(BRIDGE_UNDER, 1.2)
+                .build(both, MapKit.rect(BASE_FRONT, -BASE_HALF_Z, BASE_BACK, BASE_HALF_Z, 0), FLOOR);
+    }
+
+    /**
+     * A field of clouds far under the map, white wool in long puffs, thicker at their core and fewer
+     * towards the edge of the field, the same on both sides.
+     */
+    private static void clouds(MapKit.Canvas both) {
+        for (int x = 0; x <= CLOUDS_HALF_X; x++) {
+            for (int z = -CLOUDS_HALF_Z; z <= CLOUDS_HALF_Z; z++) {
+                double ex = (double) x / CLOUDS_HALF_X;
+                double ez = (double) z / CLOUDS_HALF_Z;
+                double edge = ex * ex + ez * ez;
+                if (edge > 1) {
+                    continue;
+                }
+                // long puffs, stretched along the bridge
+                double puff = MapKit.noise(x / 2.5, z, 3.5, 71) * 0.75 + MapKit.noise(x, z, 2.5, 72) * 0.25 - 0.25 * edge;
+                if (puff > 0.63) {
+                    both.set(x, CLOUDS, z, Material.WOOL, 0);
+                }
+                if (puff > 0.70) {
+                    both.set(x, CLOUDS + 1, z, Material.WOOL, 0);
+                    both.set(x, CLOUDS - 1, z, Material.WOOL, 0);
+                }
+            }
         }
     }
 
