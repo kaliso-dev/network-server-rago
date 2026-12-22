@@ -84,6 +84,9 @@ final class CtfMaps {
     static final int CASTLE_GENERATOR_X = 59;
     /** The middle island, a disc of this radius. */
     static final int MID_RADIUS = 10;
+    /** How deep the rock under each castle and under the middle goes, the floor counted. */
+    static final int CASTLE_UNDER = 14;
+    static final int MID_UNDER = 12;
 
     private CtfMaps() {
     }
@@ -285,6 +288,7 @@ final class CtfMaps {
     /** The plan of CtfCastle. */
     static Plan castlePlan() {
         Plan plan = new Plan();
+        castleUndersides(MapKit.mirror(plan));
         for (int side : new int[] {-1, 1}) {
             castle(plan, side, side < 0 ? TeamColor.RED.woolData() : TeamColor.BLUE.woolData());
         }
@@ -306,13 +310,11 @@ final class CtfMaps {
         int back = side * CASTLE_BACK;
         int minX = Math.min(front, back);
         int maxX = Math.max(front, back);
-        // the island: grass over dirt and stone, narrower down
-        int[] insets = {0, 1, 2, 3, 5, 8};
-        for (int i = 0; i < insets.length; i++) {
-            int inset = insets[i];
-            Material material = i == 0 ? Material.GRASS : i < 3 ? Material.DIRT : Material.STONE;
-            plan.fill(minX + inset, FLOOR - i, -CASTLE_HALF_Z + inset, maxX - inset, FLOOR - i, CASTLE_HALF_Z - inset,
-                    material, 0);
+        // the floor of the island: grass, a few patches of coarse dirt (the rock under it: castleUndersides)
+        for (int x = minX; x <= maxX; x++) {
+            for (int z = -CASTLE_HALF_Z; z <= CASTLE_HALF_Z; z++) {
+                setGrass(plan, x, z);
+            }
         }
         // the path of stone bricks from the gate to the keep
         plan.fill(front, FLOOR, -1, side * KEEP_FRONT, FLOOR, 1, Material.SMOOTH_BRICK, 0);
@@ -428,16 +430,12 @@ final class CtfMaps {
         plan.fill(back - side, FLOOR + 2, -1, back - side, FLOOR + 5, 1, Material.WOOL, colour);
     }
 
-    /** The middle: a disc of grass and stone with ruins, two diamond generators and an emerald one. */
+    /** The middle: a disc of grass with ruins, two diamond generators and an emerald one. */
     private static void middle(Plan plan) {
-        int[] radii = {MID_RADIUS, MID_RADIUS - 1, MID_RADIUS - 2, MID_RADIUS - 4, MID_RADIUS - 6};
-        for (int i = 0; i < radii.length; i++) {
-            int r = radii[i];
-            for (int x = -r; x <= r; x++) {
-                for (int z = -r; z <= r; z++) {
-                    if (x * x + z * z <= r * r + r) {
-                        plan.set(x, FLOOR - i, z, i == 0 ? Material.GRASS : i < 2 ? Material.DIRT : Material.STONE, 0);
-                    }
+        for (int x = -MID_RADIUS; x <= MID_RADIUS; x++) {
+            for (int z = -MID_RADIUS; z <= MID_RADIUS; z++) {
+                if (inMiddle(x, z)) {
+                    setGrass(plan, x, z);
                 }
             }
         }
@@ -462,6 +460,36 @@ final class CtfMaps {
         plan.fill(-1, Y, -9, 1, Y, -9, Material.SMOOTH_BRICK, 2);
         plan.set(0, FLOOR + 2, 9, Material.SMOOTH_BRICK, 2);
         plan.set(0, FLOOR + 2, -9, Material.SMOOTH_BRICK, 2);
+    }
+
+    /** True if (x, z) is on the middle island of CtfCastle, a disc of MID_RADIUS. */
+    static boolean inMiddle(int x, int z) {
+        return x * x + z * z <= MID_RADIUS * MID_RADIUS + MID_RADIUS;
+    }
+
+    /** Grass at (x, FLOOR, z), or now and then coarse dirt: the same on both sides. */
+    private static void setGrass(Plan plan, int x, int z) {
+        boolean coarse = MapKit.noise(Math.abs(x), z, 3.0, 93) > 0.76;
+        plan.set(x, FLOOR, z, coarse ? Material.DIRT : Material.GRASS, coarse ? 1 : 0);
+    }
+
+    /**
+     * The rock under the two castles and the middle, the same on both sides: dirt under the grass,
+     * then stone, cobblestone and andesite, mossy at the tips, deep under the middle of each island
+     * and thin at its rim, as under the islands of Hypixel; it stays under the floor of its island.
+     */
+    private static void castleUndersides(MapKit.Canvas both) {
+        MapKit.Palette grass = MapKit.Palette.of(Material.GRASS, 0);
+        MapKit.Palette dirt = MapKit.Palette.of(Material.DIRT, 0);
+        MapKit.Palette rock = MapKit.Palette.of(Material.STONE, 0, 5).and(Material.COBBLESTONE, 0, 2)
+                .and(Material.STONE, 5, 2).and(Material.MOSSY_COBBLESTONE, 0, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.MOSSY_COBBLESTONE, 0, 2).and(Material.COBBLESTONE, 0, 1)
+                .and(Material.STONE, 5, 1);
+        new MapKit.Island(63).smooth().top(grass).soil(dirt, 2).rock(rock).tip(tip).depth(CASTLE_UNDER, 1.0)
+                .build(both, MapKit.rect(CASTLE_FRONT, -CASTLE_HALF_Z, CASTLE_BACK, CASTLE_HALF_Z, 0), FLOOR);
+        new MapKit.Island(64).smooth().top(grass).soil(dirt, 2).rock(rock).tip(tip).depth(MID_UNDER, 1.2)
+                .build(both, MapKit.footprint(new int[] {-MID_RADIUS, -MID_RADIUS, MID_RADIUS, MID_RADIUS}, MID_RADIUS,
+                        CtfMaps::inMiddle), FLOOR);
     }
 
     /** The points of CtfCastle: each castle's spawn, flag (bed point), forge, shop and upgrades; the middle's generators. */
