@@ -54,6 +54,8 @@ class MapDumpTest {
         maps.put(RagoSakuraMap.WORLD, new Entry(RagoSakuraMap::plan, RagoSakuraMap::layout));
         maps.put(RagoMesaMap.WORLD, new Entry(RagoMesaMap::plan, RagoMesaMap::layout));
         maps.put(RagoTundraMap.WORLD, new Entry(RagoTundraMap::plan, RagoTundraMap::layout));
+        maps.put(RagoJungleMap.WORLD, new Entry(RagoJungleMap::plan, RagoJungleMap::layout));
+        maps.put(RagoInfernoMap.WORLD, new Entry(RagoInfernoMap::plan, RagoInfernoMap::layout));
         return maps;
     }
 

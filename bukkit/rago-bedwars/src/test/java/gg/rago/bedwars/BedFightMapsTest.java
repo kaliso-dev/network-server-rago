@@ -35,7 +35,8 @@ class BedFightMapsTest {
             Material.SNOW, Material.SNOW_BLOCK, Material.PACKED_ICE, Material.SANDSTONE, Material.RED_SANDSTONE,
             Material.HARD_CLAY, Material.STAINED_CLAY, Material.WOOL, Material.ENDER_STONE, Material.BED_BLOCK,
             Material.SEA_LANTERN, Material.PRISMARINE, Material.QUARTZ_STAIRS, Material.SMOOTH_STAIRS, Material.FENCE,
-            Material.SPRUCE_FENCE, Material.DARK_OAK_FENCE, Material.STONE_SLAB2, Material.WOOD_STEP);
+            Material.SPRUCE_FENCE, Material.DARK_OAK_FENCE, Material.STONE_SLAB2, Material.WOOD_STEP, Material.MELON_BLOCK,
+            Material.NETHERRACK, Material.NETHER_BRICK, Material.NETHER_BRICK_STAIRS, Material.QUARTZ_ORE, Material.SOUL_SAND);
     /** The plants and snow: no block to a player, nor to a block placed into them. */
     private static final Set<Material> PASSABLE = EnumSet.of(Material.LONG_GRASS, Material.YELLOW_FLOWER, Material.RED_ROSE,
             Material.DEAD_BUSH, Material.SNOW, Material.DOUBLE_PLANT);
@@ -113,6 +114,14 @@ class BedFightMapsTest {
                 RagoTundraMap.BUILD_LIMIT, RagoTundraMap.VOID_Y, RagoTundraMap.BACK, RagoTundraMap.FRONT,
                 RagoTundraMap.MIN_GAP, RagoTundraMap.LANE_GAP, RagoTundraMap.PIECES, new int[] {-4, 4},
                 new int[] {0, RagoTundraMap.SPIRE - 1, 0}));
+        cases.add(new Case(RagoJungleMap.WORLD, RagoJungleMap::plan, RagoJungleMap::layout, RagoJungleMap.FLOOR,
+                RagoJungleMap.BUILD_LIMIT, RagoJungleMap.VOID_Y, RagoJungleMap.BACK, RagoJungleMap.FRONT,
+                RagoJungleMap.MIN_GAP, RagoJungleMap.LANE_GAP, RagoJungleMap.PIECES, new int[] {-4, 4},
+                new int[] {0, RagoJungleMap.TEMPLE_TOP, 0}));
+        cases.add(new Case(RagoInfernoMap.WORLD, RagoInfernoMap::plan, RagoInfernoMap::layout, RagoInfernoMap.FLOOR,
+                RagoInfernoMap.BUILD_LIMIT, RagoInfernoMap.VOID_Y, RagoInfernoMap.BACK, RagoInfernoMap.FRONT,
+                RagoInfernoMap.MIN_GAP, RagoInfernoMap.LANE_GAP, RagoInfernoMap.PIECES, new int[] {-4, 4},
+                new int[] {0, RagoInfernoMap.TOWER_TOP, 0}));
         return cases;
     }
 
