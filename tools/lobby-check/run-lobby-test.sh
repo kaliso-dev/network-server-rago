@@ -239,7 +239,7 @@ for expected in '[RagoLobby] Lobby in the world lobby' 'Mode sumo hosted by Rago
     '[RagoPractice] Arenas in the world arenes' '[RagoBedwars] Demo map bw-demo created' \
     'Mode ranked-1v1 hosted by RagoBedwars' '[RagoBedwars] Capture the Flag map CtfBridge created' \
     '[RagoBedwars] Capture the Flag map CtfCastle created' \
-    '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;'; do
+    '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlantis, RagoAtlas, RagoBlaze, RagoBullion, RagoClaim, RagoFoundry, RagoGrove, RagoHaven, RagoInferno, RagoJungle, RagoKasbah, RagoLanes, RagoMesa, RagoMoonbase, RagoMoorings, RagoOlympus, RagoQuarry, RagoRailway, RagoReef, RagoSakura, RagoSkyport, RagoSkyway, RagoTundra, RagoWilds, RisingVoid, TowerFast;'; do
   server_log_has "$expected" || { grep -n 'Rago' "$SERVER_LOG" >&2 || true; fail "missing in the server log: $expected"; }
 done
 log "server started with the lobby, the sumo duel and Bed Wars"
