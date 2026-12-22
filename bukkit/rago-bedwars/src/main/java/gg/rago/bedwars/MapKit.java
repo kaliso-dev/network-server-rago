@@ -242,6 +242,48 @@ final class MapKit {
         };
     }
 
+    /** Which columns a footprint of a map covers (a shape drawn by its own rule). */
+    interface Footprint {
+        boolean on(int x, int z);
+    }
+
+    /**
+     * The shape of a footprint in this box (min x, min z, max x, max z): each column of it as far inside
+     * as the nearest column off it (an edge column 1, as {@link #rect}), up to {@code reach} blocks.
+     */
+    static Shape footprint(final int[] box, final int reach, final Footprint footprint) {
+        final java.util.Map<Long, Double> known = new java.util.HashMap<>();
+        return new Shape() {
+            @Override
+            public double inside(int x, int z) {
+                if (!footprint.on(x, z)) {
+                    return -1;
+                }
+                long key = ((long) x << 32) ^ (z & 0xffffffffL);
+                Double cached = known.get(key);
+                if (cached != null) {
+                    return cached;
+                }
+                double nearest = reach;
+                for (int dx = -reach; dx <= reach; dx++) {
+                    for (int dz = -reach; dz <= reach; dz++) {
+                        double d = Math.sqrt(dx * dx + dz * dz);
+                        if (d < nearest && !footprint.on(x + dx, z + dz)) {
+                            nearest = d;
+                        }
+                    }
+                }
+                known.put(key, nearest);
+                return nearest;
+            }
+
+            @Override
+            public int[] box() {
+                return box.clone();
+            }
+        };
+    }
+
     /** Where either shape is. */
     static Shape union(final Shape a, final Shape b) {
         return new Shape() {
@@ -314,6 +356,16 @@ final class MapKit {
         Island depth(int depth, double slope) {
             this.depth = depth;
             this.slope = slope;
+            return this;
+        }
+
+        /**
+         * A smooth cone: no drips and less roughness, for the rock under a flat, square piece (a base, a
+         * keep), where drips and a rough rim show as stilts.
+         */
+        Island smooth() {
+            this.drips = 0;
+            this.roughness = 1.0;
             return this;
         }
 

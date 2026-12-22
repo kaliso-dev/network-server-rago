@@ -29,7 +29,7 @@ import org.bukkit.Material;
  * <li>a buoy on the right of each lane, lower than the bridges: a foothold.</li>
  * </ul>
  * No block that falls, flows or pops, nothing that grows. The design is a choice of Claude, to set in
- * game with Abel. Not played by any mode yet.
+ * game with Abel. Played by the three modes of Emerald Rush+, beside Rago Quarry (config.yml).
  */
 final class RagoSkyportMap {
 

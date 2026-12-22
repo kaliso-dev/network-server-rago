@@ -1,6 +1,7 @@
 // Capture the Flag test bots for RagoBedwars (see tools/lobby-check/README.md, run-arena-test.sh).
 //
-// Two bots play CTF The Bridge 1v1 (ctf-bridge-1v1) on CtfBridge, the map the plugin makes, with
+// Two bots play CTF The Bridge 1v1 (ctf-bridge-1v1) on CtfBridge, the first map the plugin makes for it (asked
+// for by name: the mode has RagoMoonbase too), with
 // the bundled settings (first to 3 captures):
 //   1. both start on their bases (red in the west, blue in the east), facing the bridge, with the
 //      kit of The Bridge (an iron sword, a bow, a diamond pickaxe, two stacks of clay of their
@@ -252,8 +253,9 @@ async function place (bot, against, face, at) {
 /** Both in the queue of CTF The Bridge 1v1: the red bot and the blue one, once the fight is on. */
 async function start (one, two) {
   const from = [mark(one), mark(two)]
-  one.chat('/queue ctf-bridge-1v1')
-  two.chat('/queue ctf-bridge-1v1')
+  // the mode has two maps since the redo of 21/12 (RagoMoonbase too): both ask for CtfBridge
+  one.chat('/queue ctf-bridge-1v1 CtfBridge')
+  two.chat('/queue ctf-bridge-1v1 CtfBridge')
   const teams = {}
   for (const [i, bot] of [one, two].entries()) {
     const line = await chatLine(bot,

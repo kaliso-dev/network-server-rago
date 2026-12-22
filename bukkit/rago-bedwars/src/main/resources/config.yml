@@ -40,41 +40,47 @@ modes:
   clutch-scenario-1v2: [SkyRise, Archway]
   clutch-scenario-1v3: [SkyRise, Archway]
   clutch-scenario-1v4: [SkyRise, Archway]
-  bed-fight-1v1: [BedFight]
-  bed-fight-2v2: [BedFight]
-  bed-fight-1v2: [BedFight]
+  # Bed Fight: the owner's BedFight, and the five maps of the redo of 21/12 the plugin makes the first time
+  # they are played (Rago Sakura, Mesa, Tundra, Jungle and Inferno, in the style of Hypixel and Minemen),
+  # for every mode of Bed Fight
+  bed-fight-1v1: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  bed-fight-2v2: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  bed-fight-1v2: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
   # Swap Bed Fight (Abel, 2/12): the Bed Fight map; in 1v3 only (Abel, 2/12)
-  swap-bed-fight-1v3: [BedFight]
+  swap-bed-fight-1v3: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
   # Bed Fight Handicap (Abel, 2/12): the Bed Fight map
-  handicap-bed-fight-1v1: [BedFight]
-  handicap-bed-fight-2v2: [BedFight]
-  handicap-draft-bed-fight-1v1: [BedFight]
+  handicap-bed-fight-1v1: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  handicap-bed-fight-2v2: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  handicap-draft-bed-fight-1v1: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
   # Eco Rounds (Abel, 2/12): the Bed Fight map
-  eco-rounds-1v1: [BedFight]
-  eco-rounds-2v2: [BedFight]
-  eco-fixed-budget-1v1: [BedFight]
+  eco-rounds-1v1: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  eco-rounds-2v2: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  eco-fixed-budget-1v1: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
   # RBW Roles (the analysis of 5/12): the Bed Fight map
-  rbw-roles-2v2: [BedFight]
-  rbw-roles-4v4: [BedFight]
+  rbw-roles-2v2: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
+  rbw-roles-4v4: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
   # Bed Wars Challenges (the analysis of 5/12): the maps of Ranked Bedwars
   bedwars-challenges-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   bedwars-challenges-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   # Rush to Mid (Abel, 13/12: « 1 seule map : Aquarium »): the red and the green base, the mid between them
   rush-to-mid-1v1: [Aquarium]
   rush-to-mid-2v2: [Aquarium]
-  # Rising Void (Abel, 2/12): its own island, made by the plugin the first time it is played
-  rising-void-1v1: [RisingVoid]
-  rising-void-2v2: [RisingVoid]
-  rising-void-1v1v1v1: [RisingVoid]
-  # Tower Fast (Abel, 12/12): its own map, made by the plugin the first time it is played
-  tower-fast-1v1: [TowerFast]
-  tower-fast-2v2: [TowerFast]
+  # Rising Void (Abel, 2/12): its own island, made by the plugin the first time it is played; RagoGrove, a
+  # giant tree on an island, its second map (the redo of 21/12), the same way
+  rising-void-1v1: [RisingVoid, RagoGrove]
+  rising-void-2v2: [RisingVoid, RagoGrove]
+  rising-void-1v1v1v1: [RisingVoid, RagoGrove]
+  # Tower Fast (Abel, 12/12): its own map, made by the plugin the first time it is played; RagoAtlantis, a
+  # sunken city, its second map (the redo of 21/12), the same way
+  tower-fast-1v1: [TowerFast, RagoAtlantis]
+  tower-fast-2v2: [TowerFast, RagoAtlantis]
   # Fireball Royale (Abel, 12/12; 14/12: « notre propre map fireball royale optimisée pour les fireball »):
-  # RagoBlaze, its own map, made by the plugin the first time it is played (as TowerFast), for the four modes
-  fireball-royale-1v1: [RagoBlaze]
-  fireball-royale-2v2: [RagoBlaze]
-  fireball-royale-1v1v1v1: [RagoBlaze]
-  fireball-royale-8: [RagoBlaze]
+  # RagoBlaze, its own map, made by the plugin the first time it is played (as TowerFast), for the four modes;
+  # RagoOlympus, a temple in the sky, its second map (the redo of 21/12), the same way
+  fireball-royale-1v1: [RagoBlaze, RagoOlympus]
+  fireball-royale-2v2: [RagoBlaze, RagoOlympus]
+  fireball-royale-1v1v1v1: [RagoBlaze, RagoOlympus]
+  fireball-royale-8: [RagoBlaze, RagoOlympus]
   # Pick & Ban Bed Fight (the vault's list of modes, item 7; Abel, 15/12: « créé de nouvelle map optimizé »):
   # RagoArsenal and RagoReef, its own maps, made by the plugin the first time they are played (as TowerFast)
   pick-ban-bed-fight-1v1: [RagoArsenal, RagoReef]
@@ -108,9 +114,10 @@ modes:
   sky-claim-2v2: [RagoClaim]
   sky-claim-4v4: [RagoClaim]
   # Living Bed (the third of Abel's list of new modes): RagoHaven, two havens with their keep, the Heart in
-  # the middle, lanterns, watchposts and groves between them, made by the plugin the first time it is played
-  living-bed-3v3: [RagoHaven]
-  living-bed-4v4: [RagoHaven]
+  # the middle, lanterns, watchposts and groves between them, made by the plugin the first time it is played;
+  # RagoFoundry, two brick factories and the Engine, its second map (the redo of 21/12), the same way
+  living-bed-3v3: [RagoHaven, RagoFoundry]
+  living-bed-4v4: [RagoHaven, RagoFoundry]
   # Chained (Abel's list of 14/12: Bed Fight 2v2 and 3v3, teammates tied by a chain): RagoMoorings, two
   # harbour docks over the void, buoys and a mooring in the middle, made by the plugin the first time it
   # is played
@@ -134,10 +141,11 @@ modes:
   protect-our-base-3v3: [RagoBastion]
   protect-our-base-4v4: [RagoBastion]
   # Emerald Rush+ (Abel, 2/12; 13/12: « Integre la nouvelle map Emerald Rush aussi »): RagoQuarry, two
-  # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played
-  emerald-rush-1v1: [RagoQuarry]
-  emerald-rush-2v2: [RagoQuarry]
-  emerald-rush-3v3: [RagoQuarry]
+  # mining camps, a Geode by each, the Quarry in the middle, made by the plugin the first time it is played;
+  # RagoSkyport, two airships and a sky port, its second map (the redo of 21/12), the same way
+  emerald-rush-1v1: [RagoQuarry, RagoSkyport]
+  emerald-rush-2v2: [RagoQuarry, RagoSkyport]
+  emerald-rush-3v3: [RagoQuarry, RagoSkyport]
   # Rush Defense (Abel, 2/12): alone on an island of Ranked Bed Wars against RagoBot
   rush-defense-solo: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   block-method-1v1: [GodMethod1, GodMethod2, MapV2, MinemenBedFight]
@@ -155,9 +163,10 @@ modes:
   bed-break-simulator-1v4: [Archway, Invasion]
   red-rover-top-bed-fight: [TopBedFight]
   red-rover-top-bridge: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
-  # Capture the Flag: the two maps the plugin makes itself the first time a mode lists them
-  ctf-bridge-1v1: [CtfBridge]
-  ctf-bridge-2v2: [CtfBridge]
+  # Capture the Flag: the two maps the plugin makes itself the first time a mode lists them; RagoMoonbase,
+  # two bases on the Moon, a second map for the bridge (the redo of 21/12), the same way
+  ctf-bridge-1v1: [CtfBridge, RagoMoonbase]
+  ctf-bridge-2v2: [CtfBridge, RagoMoonbase]
   ctf-castle-2v2: [CtfCastle]
   ctf-castle-4v4: [CtfCastle]
   # Fast Bedwars: the 20 maps of the RBW queue, as the ranked modes (to confirm with the owner)
@@ -171,7 +180,7 @@ modes:
   fast-bedwars-2v2: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   # The ranked duels of Bed Wars (plan 3.7, the owner's choice of 22/11): the same game, maps and kit
   # as their mode of Solo, with their own queue and ELO
-  ranked-bed-fight-1v1: [BedFight]
+  ranked-bed-fight-1v1: [BedFight, RagoSakura, RagoMesa, RagoTundra, RagoJungle, RagoInferno]
   ranked-top-bridge-1v1: [Antenna, Aquarium, Archway, Artemis, Boletum, Carapace, Catalyst, Chained, Eastwood, Extinction, Invasion, Katsu, Lectus, Obelisk, Paladin, Planet98, Rise, Stonekeep, Swashbuckle, Treenan]
   # Bedwars Normal, the private game of a party (the owner's answers of 22/11: "toutes les maps
   # qu'on a, map 2s map 4s"): a classic game on every map of the server, only those of 4 teams for
@@ -184,9 +193,9 @@ modes:
   # The Rago Cup (/cup in the lobby, Abel's list of new modes, item 6): its copies of our modes, played
   # only in the cup, each on the maps of the mode it copies (and in its kind of game, jeux: below)
   cup-bridge-race: [RagoSkyway]
-  cup-rising-void: [RisingVoid]
+  cup-rising-void: [RisingVoid, RagoGrove]
   cup-top-bridge-ffa: [Invasion]
-  cup-fireball-royale: [RagoBlaze]
+  cup-fireball-royale: [RagoBlaze, RagoOlympus]
   cup-battle-royale: [RagoAtlas]
   cup-sky-claim: [RagoClaim]
   cup-top-bed-fight: [TopBedFight]

@@ -22,7 +22,7 @@ import org.junit.jupiter.api.Test;
  * Rago Olympus, the second map made for Fireball Royale, as players would use it: the same for each
  * side turned a quarter turn, eight terraces each with its bed in a defense the game frees, the gaps
  * between its pieces (more than a jump, less than an easy fireball jump), its points where Fireball
- * Royale wants them, the ways on a terrace. Not played by any mode yet.
+ * Royale wants them, the ways on a terrace.
  */
 class RagoOlympusMapTest {
 

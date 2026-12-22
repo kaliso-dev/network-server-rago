@@ -85,6 +85,10 @@ final class RagoArsenalMap {
     private static final int CRACKED = 2;
     private static final int CHISELLED = 3;
     private static final int ANDESITE = 6;
+    /** Rough andesite, in the rock under the pieces. */
+    private static final int ROUGH_ANDESITE = 5;
+    /** The rock under each piece goes down at most this many blocks under the floor, the floor counted. */
+    static final int UNDER = 10;
     private static final int BRICK_SLAB = 5;
     /** Spruce planks: the defense. */
     private static final int SPRUCE = 1;
@@ -99,6 +103,7 @@ final class RagoArsenalMap {
     static CtfMaps.Plan plan() {
         CtfMaps.Plan plan = new CtfMaps.Plan();
         HalfTurn map = new HalfTurn(plan);
+        undersides(map);
         bastion(map);
         keep(map);
         rock(map, ROCK_X);
@@ -107,8 +112,37 @@ final class RagoArsenalMap {
     }
 
     /**
-     * A bastion (the north one, the south one the same turned): a floor of stone bricks edged with
-     * chiselled ones on a cone of stone, cobblestone and moss; the team's wool under the spawn, the
+     * The rock under each piece, deep under its middle and thin at its rim, as under the islands of
+     * Hypixel and Minemen (Abel, 21/12: « Améliore toutes les maps »): a course of stone bricks under the
+     * floor, then stone, cobblestone and andesite, mossy at the tips. Built first, under the floor the
+     * pieces lay over it: nothing of it is where a player walks.
+     */
+    private static void undersides(HalfTurn map) {
+        MapKit.Canvas c = MapKit.of(map);
+        MapKit.Palette brick = MapKit.Palette.of(Material.SMOOTH_BRICK, 0, 4).and(Material.SMOOTH_BRICK, CRACKED, 1)
+                .and(Material.SMOOTH_BRICK, MOSSY, 1);
+        MapKit.Palette rock = MapKit.Palette.of(Material.STONE, 0, 4).and(Material.COBBLESTONE, 0, 3)
+                .and(Material.STONE, ROUGH_ANDESITE, 2).and(Material.MOSSY_COBBLESTONE, 0, 1);
+        MapKit.Palette tip = MapKit.Palette.of(Material.MOSSY_COBBLESTONE, 0, 2).and(Material.COBBLESTONE, 0, 1);
+        new MapKit.Island(41).smooth().top(brick).soil(brick, 1).rock(rock).tip(tip).depth(UNDER, 1.5)
+                .build(c, MapKit.rect(-HALF, -BACK, HALF, -FRONT, 0), FLOOR);
+        new MapKit.Island(42).smooth().top(brick).soil(brick, 1).rock(rock).tip(tip).depth(UNDER, 1.8)
+                .build(c, MapKit.rect(-KEEP_X, -KEEP_Z, KEEP_X, KEEP_Z, 0), FLOOR);
+        for (int x : new int[] {-ROCK_X, ROCK_X}) {
+            new MapKit.Island(43 + x).smooth().top(brick).rock(rock).tip(tip).depth(UNDER, 2.0)
+                    .build(c, MapKit.rect(x - 1, -ROCK_Z - 1, x + 1, 1 - ROCK_Z, 0), FLOOR);
+        }
+    }
+
+    /** Stone bricks worn here and there (cracked, mossy), the same at each build. */
+    private static int wear(int x, int z) {
+        double u = MapKit.unit(x, FLOOR, z, 44);
+        return u < 0.1 ? CRACKED : u < 0.2 ? MOSSY : 0;
+    }
+
+    /**
+     * A bastion (the north one, the south one the same turned): a floor of stone bricks, worn here and
+     * there, edged with chiselled ones, over its rock ({@link #undersides}); the team's wool under the spawn, the
      * team's clay under the defense; the lanes; the parapet, the posts, the cover walls, the back wall
      * and the towers.
      */
@@ -116,16 +150,10 @@ final class RagoArsenalMap {
         for (int x = -HALF; x <= HALF; x++) {
             for (int z = -BACK; z <= -FRONT; z++) {
                 boolean edge = Math.abs(x) == HALF || z == -BACK || z == -FRONT;
-                int data = edge ? CHISELLED : (x * 7 + z * 3) % 11 == 0 ? CRACKED : 0;
+                int data = edge ? CHISELLED : wear(x, z);
                 map.set(x, FLOOR, z, Material.SMOOTH_BRICK, data);
             }
         }
-        // the cone under it
-        map.fill(1 - HALF, FLOOR - 1, 1 - BACK, HALF - 1, FLOOR - 1, -1 - FRONT, Material.SMOOTH_BRICK, 0);
-        map.fill(3 - HALF, FLOOR - 2, 3 - BACK, HALF - 3, FLOOR - 2, -3 - FRONT, Material.COBBLESTONE, 0);
-        map.fill(5 - HALF, FLOOR - 3, 5 - BACK, HALF - 5, FLOOR - 3, -5 - FRONT, Material.COBBLESTONE, 0);
-        map.fill(-3, FLOOR - 4, -26, 3, FLOOR - 4, -22, Material.MOSSY_COBBLESTONE, 0);
-        map.fill(-1, FLOOR - 5, -25, 1, FLOOR - 5, -23, Material.MOSSY_COBBLESTONE, 0);
         // the lanes each side of the defense, the path to the front, lights in the floor
         for (int x : new int[] {-4, 4}) {
             map.fill(x, FLOOR, 1 - BACK, x, FLOOR, -1 - FRONT, Material.STONE, ANDESITE);
@@ -163,7 +191,7 @@ final class RagoArsenalMap {
 
     /**
      * A tower at a back corner of the bastion, three by three, its middle at (x, {@code 1 - BACK}):
-     * stone bricks, chiselled at the corners, a light in its top, a slab on each corner of the top.
+     * stone bricks, chiselled at the corners, mossy at the foot, a light in its top, a slab on each corner of the top.
      * Up with a Launch Pad, a Grapple Rod or blocks.
      */
     private static void tower(HalfTurn map, int x) {
@@ -172,7 +200,7 @@ final class RagoArsenalMap {
             for (int dz = -1; dz <= 1; dz++) {
                 boolean corner = dx != 0 && dz != 0;
                 for (int y = Y; y <= TOWER; y++) {
-                    int data = corner ? CHISELLED : y == FLOOR + 3 ? CRACKED : 0;
+                    int data = corner ? CHISELLED : y == FLOOR + 3 ? CRACKED : y == Y ? MOSSY : 0;
                     map.set(x + dx, y, z + dz, Material.SMOOTH_BRICK, data);
                 }
                 if (corner) {
@@ -184,8 +212,8 @@ final class RagoArsenalMap {
     }
 
     /**
-     * The keep in the middle: a floor of stone bricks edged with chiselled ones, andesite across it, on
-     * a small cone; the deck over its middle on four pillars, corbels under its edges, a light in it, a
+     * The keep in the middle: a floor of stone bricks, worn here and there, edged with chiselled ones,
+     * andesite across it, over its rock; the deck over its middle on four pillars, corbels under its edges, a light in it, a
      * slab on each corner; under the deck the covered low ground; a cover wall at each end; low walls
      * at its corners facing the bastions; the spots of the pads (chiselled) each side of the deck.
      */
@@ -194,7 +222,7 @@ final class RagoArsenalMap {
             for (int z = -KEEP_Z; z <= KEEP_Z; z++) {
                 boolean edge = Math.abs(x) == KEEP_X || Math.abs(z) == KEEP_Z;
                 Material material = Material.SMOOTH_BRICK;
-                int data = edge ? CHISELLED : 0;
+                int data = edge ? CHISELLED : wear(x, z);
                 if (!edge && (x == 0 || z == 0)) {
                     material = Material.STONE;
                     data = ANDESITE;
@@ -203,8 +231,6 @@ final class RagoArsenalMap {
             }
         }
         map.set(PAD[0], FLOOR, PAD[1], Material.SMOOTH_BRICK, CHISELLED);
-        map.fill(1 - KEEP_X, FLOOR - 1, 1 - KEEP_Z, KEEP_X - 1, FLOOR - 1, KEEP_Z - 1, Material.COBBLESTONE, 0);
-        map.fill(-2, FLOOR - 2, -1, 2, FLOOR - 2, 1, Material.MOSSY_COBBLESTONE, 0);
         // the deck on its pillars
         int h = DECK_HALF;
         for (int x : new int[] {-h, h}) {
@@ -231,15 +257,12 @@ final class RagoArsenalMap {
 
     /**
      * A rock of a flank, three by three, its middle at (x, {@code -ROCK_Z}): mossy stone bricks, a
-     * spire of stone bricks in its middle (an anchor for the Grapple Rod, cover), a light on top; a
-     * small cone under it.
+     * spire of stone bricks in its middle (an anchor for the Grapple Rod, cover), a light on top; its
+     * rock under it ({@link #undersides}).
      */
     private static void rock(HalfTurn map, int x) {
         int z = -ROCK_Z;
         map.fill(x - 1, FLOOR, z - 1, x + 1, FLOOR, z + 1, Material.SMOOTH_BRICK, MOSSY);
-        map.fill(x, FLOOR - 1, z - 1, x, FLOOR - 1, z + 1, Material.COBBLESTONE, 0);
-        map.fill(x - 1, FLOOR - 1, z, x + 1, FLOOR - 1, z, Material.COBBLESTONE, 0);
-        map.set(x, FLOOR - 2, z, Material.MOSSY_COBBLESTONE, 0);
         for (int y = Y; y < SPIRE; y++) {
             map.set(x, y, z, Material.SMOOTH_BRICK, y == FLOOR + 3 ? CHISELLED : 0);
         }
