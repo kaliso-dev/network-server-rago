@@ -61,14 +61,15 @@ Une map absente est sautée (la console le dit). Une map sert à un mode si elle
 
 Le nombre de blocs et le constat de chaque map sont dans [[Refonte des maps et modes]].
 
-**Neuf nouvelles maps générées**, branchées sur aucun mode (IMPLÉMENTÉ, 21 et 22/12) :
+**Dix nouvelles maps générées**, branchées sur aucun mode (IMPLÉMENTÉ, 21 et 22/12) :
 - 5 de Bed Fight, Rago Sakura, Rago Mesa, Rago Tundra, Rago Jungle et Rago Inferno (PR #146) ;
 - Rago Olympus, 2e map de Fireball Royale (PR #151) ;
 - Rago Grove, 2e map de Rising Void (PR #152) ;
 - Rago Skyport, 2e map d'Emerald Rush+ (PR #153) ;
-- Rago Foundry, 2e map de Living Bed (PR #154).
+- Rago Foundry, 2e map de Living Bed (PR #154) ;
+- Rago Atlantis, 2e map de Tower Fast (PR #155).
 
-Elles ne seront construites qu'une fois branchées, en phase 2 du plan. Rago Olympus a les points de Rago Blaze, Rago Grove le cadre de `RisingVoidMap`, Rago Skyport les points de Rago Quarry, Rago Foundry ceux d'une map de Bed Wars à 2 équipes (les mesures de Rago Haven) : les jeux actuels les jouent tels quels.
+Elles ne seront construites qu'une fois branchées, en phase 2 du plan. Rago Olympus a les points de Rago Blaze, Rago Grove le cadre de `RisingVoidMap`, Rago Skyport les points de Rago Quarry, Rago Foundry ceux d'une map de Bed Wars à 2 équipes (les mesures de Rago Haven), Rago Atlantis les piscines et les murs de toiles de la map TowerFast (`TowerFastMap.overPool`, `inPool` et `wallWeb`) : les jeux actuels les jouent tels quels.
 
 **Les règles des mondes de jeu** (`Instances`) coupent le cycle du jour, les monstres, le feu et le grief, mais pas les ticks aléatoires (`randomTickSpeed`). Sous la laine d'un joueur, l'herbe devient de la terre, et le retour en arrière la garde. Pour cette raison, aucune map générée n'a de lianes. Mettre cette règle à 0 est proposé pour la phase 2 (DÉDUIT du code, pas vu en jeu ; [[Refonte des maps et modes]]).
 
