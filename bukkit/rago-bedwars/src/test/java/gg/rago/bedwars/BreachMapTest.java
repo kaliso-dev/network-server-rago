@@ -38,15 +38,41 @@ class BreachMapTest {
     /** In front of each bed's defense, on the way in: where a planter stands, x as the bed's. */
     private static final int FRONT_Z = BreachMap.BED_Z + 3;
 
-    private static BedwarsMap map() {
-        BedwarsMap map = new BedwarsMap(BreachMap.WORLD);
+    /** The map under test: Rago Kasbah here, its other maps in the tests that extend this one. */
+    CtfMaps.Plan plan() {
+        return BreachMap.plan();
+    }
+
+    String world() {
+        return BreachMap.WORLD;
+    }
+
+    /** The blocks the map may be made of. */
+    Set<Material> blocks() {
+        return BLOCKS;
+    }
+
+    /** The name of the part of the map at this place, as the game calls it on this map. */
+    String callout(double x, double y, double z) {
+        String name = BreachGame.callout(world(), x, y, z);
+        assertNotNull(name, "a map of Breach");
+        return name;
+    }
+
+    /** The name of the tower of Site A. */
+    String tower() {
+        return "A Minaret";
+    }
+
+    BedwarsMap map() {
+        BedwarsMap map = new BedwarsMap(world());
         BreachMap.layout(map);
         return map;
     }
 
     @Test
     void theFloorIsTheSameOnBothSides() {
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         int floor = 0;
         for (Long key : plan.blocks.keySet()) {
             if (Instance.yOf(key) != BreachMap.FLOOR) {
@@ -68,10 +94,10 @@ class BreachMapTest {
 
     @Test
     void theDefendersOnTheKeepTheAttackersOnTheGatehouseEachOnItsWool() {
-        assertTrue(MapStore.ownModesOnly(BreachMap.WORLD), "only Breach plays it, never another Bed Wars");
-        assertTrue(MapStore.ownModesOnly("ragokasbah"), "whatever the case of its name");
+        assertTrue(MapStore.ownModesOnly(world()), "only Breach plays it, never another Bed Wars");
+        assertTrue(MapStore.ownModesOnly(world().toLowerCase(java.util.Locale.ROOT)), "whatever the case of its name");
         BedwarsMap map = map();
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         assertEquals(Arrays.asList(TeamColor.RED, TeamColor.BLUE), sorted(map.completeTeams()), "two teams: the two sides");
         assertTrue(map.diamonds().isEmpty() && map.emeralds().isEmpty(), "no generator");
         for (TeamColor color : Arrays.asList(BreachMap.DEFENDERS, BreachMap.ATTACKERS)) {
@@ -107,7 +133,7 @@ class BreachMapTest {
     @Test
     void eachBedIsWholeInADefenseOfBedFightThatTheGameFreesAndNothingElse() {
         BedwarsMap map = map();
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         Material[][] layers = {{Material.WOOD, Material.ENDER_STONE}, {Material.ENDER_STONE, Material.WOOL}};
         TeamColor[] sites = {BreachMap.DEFENDERS, BreachMap.ATTACKERS};
         for (int site = 0; site < 2; site++) {
@@ -174,7 +200,7 @@ class BreachMapTest {
     @Test
     void bothSitesAreAsFarFromEachSpawnAndTheDefendersGetThereFirst() {
         BedwarsMap map = map();
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         Map<Long, Integer> keep = walk(plan, map.team(BreachMap.DEFENDERS).spawn);
         Map<Long, Integer> gate = walk(plan, map.team(BreachMap.ATTACKERS).spawn);
         long frontA = Instance.key(-BreachMap.BED_X, BreachMap.Y, FRONT_Z);
@@ -245,7 +271,7 @@ class BreachMapTest {
 
     @Test
     void theHighGroundIsClimbed() {
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         int[] ladder = BreachMap.MINARET_LADDER;
         for (int y = BreachMap.Y; y <= BreachMap.MINARET_TOP; y++) {
             CtfMaps.Piece piece = plan.at(ladder[0], y, ladder[1]);
@@ -266,7 +292,7 @@ class BreachMapTest {
     /** The rock under the wide floors stays under a floor (it catches no fall) and goes deep under their middles. */
     @Test
     void theRockUnderTheFloorsStaysUnderThem() {
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         int under = 0;
         int lowest = BreachMap.FLOOR;
         for (Long key : plan.blocks.keySet()) {
@@ -287,7 +313,7 @@ class BreachMapTest {
 
     @Test
     void nothingFallsNorFloatsAndAllIsBetweenTheVoidAndTheBuildLimit() {
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         BedwarsMap map = map();
         assertEquals(BreachMap.BUILD_LIMIT, map.buildLimit());
         assertEquals(BreachMap.VOID_Y, map.voidY());
@@ -297,7 +323,7 @@ class BreachMapTest {
             int x = Instance.xOf(key);
             int y = Instance.yOf(key);
             int z = Instance.zOf(key);
-            assertTrue(BLOCKS.contains(plan.blocks.get(key).material), "nothing falls nor pops off: " + plan.blocks.get(key).material);
+            assertTrue(blocks().contains(plan.blocks.get(key).material), "nothing falls nor pops off: " + plan.blocks.get(key).material);
             assertTrue(y < BreachMap.BUILD_LIMIT - 4, "room to build over every block: " + x + " " + y + " " + z);
             assertTrue(y > BreachMap.VOID_Y + 10, "far over the void: " + x + " " + y + " " + z);
             if (y == BreachMap.FLOOR) {
@@ -324,33 +350,33 @@ class BreachMapTest {
 
     @Test
     void eachPartOfTheMapHasItsName() {
-        assertEquals("Site A", BreachMap.callout(-27.5, BreachMap.Y, FRONT_Z + 0.5));
-        assertEquals("Site B", BreachMap.callout(28.5, BreachMap.Y, FRONT_Z + 0.5));
-        assertEquals("Keep", BreachMap.callout(0.5, BreachMap.Y, -39.5));
-        assertEquals("Gatehouse", BreachMap.callout(0.5, BreachMap.Y, 30.5));
-        assertEquals("Mid", BreachMap.callout(5.5, BreachMap.Y, -14.5));
-        assertEquals("Mid Fountain", BreachMap.callout(0.5, BreachMap.Y + 2, -12.5), "the high ground of the Mid");
-        assertEquals("A Arch", BreachMap.callout(-28.5, BreachMap.Y, -5.5));
-        assertEquals("B Tunnel", BreachMap.callout(29.5, BreachMap.Y, -5.5));
-        assertEquals("A Short", BreachMap.callout(-13.5, BreachMap.Y, -21.5));
-        assertEquals("B Short", BreachMap.callout(13.5, BreachMap.Y, -21.5));
-        assertEquals("A Rampart", BreachMap.callout(-13.5, BreachMap.Y, -35.5));
-        assertEquals("B Rampart", BreachMap.callout(13.5, BreachMap.Y, -35.5));
-        assertEquals("A Main", BreachMap.callout(-29.5, BreachMap.Y, 14.5));
-        assertEquals("B Main", BreachMap.callout(29.5, BreachMap.Y, 14.5));
-        assertEquals("A Long", BreachMap.callout(-14.5, BreachMap.Y, 27.5));
-        assertEquals("B Long", BreachMap.callout(14.5, BreachMap.Y, 27.5));
-        assertEquals("Mid Lane", BreachMap.callout(0.5, BreachMap.Y, 11.5), "over the gap of the Mid Lane too");
-        assertEquals("A Minaret", BreachMap.callout(-34.5, BreachMap.MINARET_TOP + 1, -35.5));
-        assertEquals("Site A", BreachMap.callout(-34.5, BreachMap.Y, -33.5), "at the foot of the Minaret: the site");
-        assertEquals("B Terrace", BreachMap.callout(35.5, BreachMap.TERRACE_TOP + 1, -35.5));
-        assertEquals("Mid", BreachMap.callout(0.5, BreachMap.Y, -26.5), "a bridge from the Keep to the Mid: by the Mid");
-        assertEquals("Void", BreachMap.callout(0.5, BreachMap.Y, 100.5), "far from everything");
+        assertEquals("Site A", callout(-27.5, BreachMap.Y, FRONT_Z + 0.5));
+        assertEquals("Site B", callout(28.5, BreachMap.Y, FRONT_Z + 0.5));
+        assertEquals("Keep", callout(0.5, BreachMap.Y, -39.5));
+        assertEquals("Gatehouse", callout(0.5, BreachMap.Y, 30.5));
+        assertEquals("Mid", callout(5.5, BreachMap.Y, -14.5));
+        assertEquals("Mid Fountain", callout(0.5, BreachMap.Y + 2, -12.5), "the high ground of the Mid");
+        assertEquals("A Arch", callout(-28.5, BreachMap.Y, -5.5));
+        assertEquals("B Tunnel", callout(29.5, BreachMap.Y, -5.5));
+        assertEquals("A Short", callout(-13.5, BreachMap.Y, -21.5));
+        assertEquals("B Short", callout(13.5, BreachMap.Y, -21.5));
+        assertEquals("A Rampart", callout(-13.5, BreachMap.Y, -35.5));
+        assertEquals("B Rampart", callout(13.5, BreachMap.Y, -35.5));
+        assertEquals("A Main", callout(-29.5, BreachMap.Y, 14.5));
+        assertEquals("B Main", callout(29.5, BreachMap.Y, 14.5));
+        assertEquals("A Long", callout(-14.5, BreachMap.Y, 27.5));
+        assertEquals("B Long", callout(14.5, BreachMap.Y, 27.5));
+        assertEquals("Mid Lane", callout(0.5, BreachMap.Y, 11.5), "over the gap of the Mid Lane too");
+        assertEquals(tower(), callout(-34.5, BreachMap.MINARET_TOP + 1, -35.5));
+        assertEquals("Site A", callout(-34.5, BreachMap.Y, -33.5), "at the foot of the Minaret: the site");
+        assertEquals("B Terrace", callout(35.5, BreachMap.TERRACE_TOP + 1, -35.5));
+        assertEquals("Mid", callout(0.5, BreachMap.Y, -26.5), "a bridge from the Keep to the Mid: by the Mid");
+        assertEquals("Void", callout(0.5, BreachMap.Y, 100.5), "far from everything");
         // every block of the floor has a name
-        CtfMaps.Plan plan = BreachMap.plan();
+        CtfMaps.Plan plan = plan();
         for (Long key : plan.blocks.keySet()) {
             if (Instance.yOf(key) == BreachMap.FLOOR) {
-                assertFalse("Void".equals(BreachMap.callout(Instance.xOf(key) + 0.5, BreachMap.Y, Instance.zOf(key) + 0.5)),
+                assertFalse("Void".equals(callout(Instance.xOf(key) + 0.5, BreachMap.Y, Instance.zOf(key) + 0.5)),
                         Instance.xOf(key) + " " + Instance.zOf(key));
             }
         }

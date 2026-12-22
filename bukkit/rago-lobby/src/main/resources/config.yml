@@ -2673,8 +2673,8 @@ modes:
       - "Rail Rush, four against four:"
       - "lay, break, hold the halts."
   # Breach (Abel, 16/12: « Fais tout les mods et tout les nouveau item [...] Pousse les mods loins »): on
-  # RagoKasbah, a map of its own the plugin makes (breach: in the config.yml of rago-bedwars): rounds of one
-  # life; the attackers carry a charge to one of the defenders' two beds (Site A, Site B), break its defense
+  # RagoKasbah or RagoPalazzo, maps of its own the plugin makes (breach: in the config.yml of rago-bedwars):
+  # rounds of one life; the attackers carry a charge to one of the defenders' two beds (Site A, Site B), break its defense
   # and plant it; the defenders defuse it or kill them all first; a shop before each round, paid with a bank;
   # the sides swap at half time, the first to 5 rounds wins (overtime at 4-4). The kit of Bed Fight, as each
   # player arranged it. Not ranked yet: a mode breach-ranked-... with classe: true and its own entry in
