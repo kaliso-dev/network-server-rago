@@ -76,7 +76,7 @@ final class ProtectOurBaseGame extends BedwarsGame {
     ProtectOurBaseGame(RagoBedwars plugin, BedwarsHost host, Instance instance, String modeId, String modeName,
             List<List<Player>> sides) {
         super(plugin, host, instance, modeId, modeName, sides);
-        this.pob = ProtectOurBaseRules.read(plugin.getConfig());
+        this.pob = settings.protectOurBase();
         this.bastion = BastionMap.WORLD.equalsIgnoreCase(instance.map().world());
         for (Team team : teams) {
             cores.put(team, new BaseCore(pob.corePoints(team.members.size())));

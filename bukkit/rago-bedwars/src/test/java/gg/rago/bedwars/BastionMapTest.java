@@ -38,6 +38,20 @@ class BastionMapTest {
     }
 
     @Test
+    void itsNameIsItsOwnAndOnlyProtectOurBasePlaysIt() {
+        assertTrue(MapStore.ownModesOnly(BastionMap.WORLD), "never a game of Bed Wars on it");
+        assertTrue(MapStore.ownModesOnly("ragobastion"), "whatever the case of its name");
+        assertFalse(MapStore.ownModesOnly("Bastion"), "nor any other map");
+        for (String other : Arrays.asList(RagoBlazeMap.WORLD, RailRushMap.WORLD, BridgeRaceMap.WORLD, EmeraldRushMap.WORLD,
+                BedHuntMap.WORLD, BattleRoyaleMap.WORLD, TowerFastMap.WORLD, RisingVoidMap.WORLD, DemoMap.WORLD, BreachMap.WORLD,
+                RagoArsenalMap.WORLD, RagoReefMap.WORLD, SkyClaimMap.WORLD, LivingBedMap.WORLD, ChainedMap.WORLD,
+                SkyHeistMap.WORLD, BotLanesMap.WORLD)) {
+            assertFalse(BastionMap.WORLD.equalsIgnoreCase(other), "a name of its own, not " + other);
+        }
+        assertFalse(CtfMaps.isCtfMap(BastionMap.WORLD));
+    }
+
+    @Test
     void theMapIsPlayableByTwoTeams() throws Exception {
         BedwarsMap map = map();
         assertTrue(map.playable());

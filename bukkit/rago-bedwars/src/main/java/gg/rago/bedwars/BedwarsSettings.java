@@ -757,7 +757,14 @@ final class BedwarsSettings {
          * along them in waves to the towers and the bed of the other; the bed is shielded while all
          * its team's towers stand ({@link BotLanesGame}, bot-lanes:).
          */
-        BOT_LANES("bot-lanes");
+        BOT_LANES("bot-lanes"),
+        /**
+         * Protect Our Base (Abel, 21/12: « Comme Bed Wars, mais le but est de protéger sa base »): on its
+         * own map, the Rago Bastion ({@link BastionMap}), a game of Bed Wars where each team defends a
+         * Core with points instead of a bed, after a fortification behind Veils; the Architect sells the
+         * fortifications ({@link ProtectOurBaseGame}, protect-our-base:).
+         */
+        PROTECT_OUR_BASE("protect-our-base");
 
         /** True if this kind is played in the waiting lobby of its maps, which they must have. */
         boolean inWaitingLobby() {
@@ -866,6 +873,8 @@ final class BedwarsSettings {
     private SkyHeistRules skyHeist = SkyHeistRules.DEFAULT;
     /** bot-lanes: see {@link BotLanesRules}. */
     private BotLanesRules botLanes = BotLanesRules.DEFAULT;
+    /** protect-our-base: see {@link ProtectOurBaseRules}. */
+    private ProtectOurBaseRules protectOurBase = ProtectOurBaseRules.DEFAULT;
     /** rbw-scenarios: see {@link ScenarioRules}. */
     private ScenarioRules scenarios = ScenarioRules.DEFAULT;
     /** pick-ban: see {@link PickBanRules}. */
@@ -1045,6 +1054,7 @@ final class BedwarsSettings {
         settings.chained = chained(config);
         settings.skyHeist = skyHeist(config);
         settings.botLanes = botLanes(config);
+        settings.protectOurBase = ProtectOurBaseRules.read(config);
         settings.scenarios = scenarios(config);
         settings.pickBan = pickBan(config);
         settings.handicap = handicap(config);
@@ -3158,6 +3168,11 @@ final class BedwarsSettings {
     /** The settings of Bot Lanes. */
     BotLanesRules botLanes() {
         return botLanes;
+    }
+
+    /** The settings of Protect Our Base. */
+    ProtectOurBaseRules protectOurBase() {
+        return protectOurBase;
     }
 
     /** The settings of RBW Scenarios. */

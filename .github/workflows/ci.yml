@@ -521,7 +521,7 @@ jobs:
           # The maps of Capture the Flag, made by the plugin since its modes list them in its config.yml.
           expect '[RagoBedwars] Capture the Flag map CtfBridge created' logs/latest.log
           expect '[RagoBedwars] Capture the Flag map CtfCastle created' logs/latest.log
-          # The maps of Tower Fast, of the Battle Royale, of Bed Hunt, of Bridge Race, of Rail Rush, of Emerald Rush+, of Fireball Royale, of Breach, of Pick & Ban Bed Fight, of Sky Claim, of Living Bed, of Chained, of Sky Heist and of Bot Lanes, made by the plugin the same way.
+          # The maps of Tower Fast, of the Battle Royale, of Bed Hunt, of Bridge Race, of Rail Rush, of Emerald Rush+, of Fireball Royale, of Breach, of Pick & Ban Bed Fight, of Sky Claim, of Living Bed, of Chained, of Sky Heist, of Bot Lanes and of Protect Our Base, made by the plugin the same way.
           expect '[RagoBedwars] Map TowerFast created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoAtlas created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoWilds created by the plugin' logs/latest.log
@@ -537,7 +537,8 @@ jobs:
           expect '[RagoBedwars] Map RagoMoorings created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoBullion created by the plugin' logs/latest.log
           expect '[RagoBedwars] Map RagoLanes created by the plugin' logs/latest.log
-          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
+          expect '[RagoBedwars] Map RagoBastion created by the plugin' logs/latest.log
+          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
           echo 'monde creer ci vide' >&3
           wait_for 'World ci created' 30 || fail "/monde creer did not create the world"
           echo 'schematic list' >&3
@@ -553,7 +554,7 @@ jobs:
           [ -f "$data/mondes/bw-demo/bedwars.yml" ] || fail "the Bed Wars demo map was not saved in $data/mondes"
           [ -f "$data/mondes/CtfBridge/bedwars.yml" ] || fail "the map of CTF The Bridge was not saved in $data/mondes"
           [ -f "$data/mondes/CtfCastle/bedwars.yml" ] || fail "the map of CTF Castle was not saved in $data/mondes"
-          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
+          expect '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;' logs/latest.log
           [ -f "$data/mondes/lobby/level.dat" ] || fail "the lobby world was not saved in $data/mondes"
           archive=$(ls "$data"/sauvegardes/mondes-*.tar.gz | sort | tail -n 1)
           echo "Backup: $archive"
@@ -619,7 +620,8 @@ jobs:
               '[RagoBedwars] Map RagoMoorings created by the plugin',
               '[RagoBedwars] Map RagoBullion created by the plugin',
               '[RagoBedwars] Map RagoLanes created by the plugin',
-              '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;') {
+              '[RagoBedwars] Map RagoBastion created by the plugin',
+              '[RagoBedwars] Bed Wars maps ready: bw-demo, CtfBridge, CtfCastle, RagoArsenal, RagoAtlas, RagoBastion, RagoBlaze, RagoBullion, RagoClaim, RagoHaven, RagoKasbah, RagoLanes, RagoMoorings, RagoQuarry, RagoRailway, RagoReef, RagoSkyway, RagoWilds, RisingVoid, TowerFast;') {
             Assert-Log $expected
           }
           $config = Get-Content plugins/WorldEdit/config.yml -Raw
