@@ -2,6 +2,7 @@ package gg.rago.bedwars;
 
 import gg.rago.bedwars.ShopItem.Category;
 import gg.rago.bedwars.ShopItem.Currency;
+import gg.rago.lobby.api.ClientsWait;
 import gg.rago.lobby.api.EndOfGame;
 import gg.rago.lobby.api.FireballAim;
 import gg.rago.lobby.api.ReplayRecording;
@@ -10,6 +11,7 @@ import gg.rago.lobby.api.Replays;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -66,11 +68,18 @@ class BedwarsGame {
         final Upgrades upgrades = new Upgrades();
         /** How far its base goes around its spawn: for its traps and its Heal Pool. */
         final double baseRadius;
+        /** Where the team hid its bed (2012 Bedwars, {@link Bedwars2012Game}); null: the bed of the map. */
+        MapPoint hiddenBed;
 
         Team(TeamColor color, BedwarsMap.Team points) {
             this.color = color;
             this.points = points;
             this.baseRadius = Upgrades.baseRadius(points);
+        }
+
+        /** Its bed: where the team hid it, else the bed of the map. */
+        MapPoint bedPoint() {
+            return hiddenBed != null ? hiddenBed : points == null ? null : points.bed;
         }
 
         /** True if this place is in the team's base. */
@@ -111,6 +120,12 @@ class BedwarsGame {
         /** Their ender chest in this game, made when first opened. */
         Inventory enderChest;
         BukkitTask respawn;
+        /** Gone from the server in the middle of the game, and may come back: see {@link BedwarsGame#away}. */
+        boolean away;
+        /** When they left the server, while {@link #away}. */
+        long awaySince;
+        /** After a respawn, while no enemy can hurt them: see {@link BedwarsGame#spawnProtectionMillis}. */
+        final SpawnProtection protection = new SpawnProtection();
 
         Gamer(Player player, Team team, List<String> hotbar, List<ShopItem> quickBuy) {
             this.id = player.getUniqueId();
@@ -127,6 +142,12 @@ class BedwarsGame {
 
     /** A hit gives the kill to its author if the player dies within this time (a fall in the void). */
     static final long CREDIT_MS = 10_000L;
+    /**
+     * The protection after a respawn, in every mode where a player comes back during the game: the
+     * one of Minemen's Bed Fight (1.5 s, as the owner measured it there), first made for Bed Fight
+     * and then asked for the other Bed Wars modes.
+     */
+    static final long SPAWN_PROTECTION_MILLIS = 1_500L;
     /** Around a spawn, no block can be placed: this many blocks, horizontally. */
     static final double SPAWN_PROTECTION = 3.0;
     /** Around a generator, no block can be placed. */
@@ -154,12 +175,19 @@ class BedwarsGame {
     final List<Team> teams = new ArrayList<>();
     /** The teams already told out of the game (TEAM ELIMINATED), by colour id. */
     private final Set<String> teamsOut = new HashSet<>();
+    /**
+     * The teams out of the game (every player of it eliminated), in the order they went out, those
+     * that went out at once together: the places of the game for the Rago Cup ({@link #places}).
+     */
+    private final List<List<Team>> outOrder = new ArrayList<>();
     final Map<UUID, Gamer> gamers = new LinkedHashMap<>();
     final List<Generator> generators = new ArrayList<>();
     /** The island forges: iron and gold. */
     final List<Generator> forges = new ArrayList<>();
     final List<Generator> diamonds = new ArrayList<>();
     final List<Generator> emeralds = new ArrayList<>();
+    /** The settings of the party leader of a private game of Bedwars Normal; those of a normal game else. */
+    PrivateRules rules = PrivateRules.NONE;
     /** The shop and upgrades NPCs, and where they stand. */
     private final Map<Entity, Location> npcs = new HashMap<>();
     /** The upgrades NPCs (each opens the upgrades of the team of whoever clicks it). */
@@ -171,12 +199,19 @@ class BedwarsGame {
     private BukkitTask clock;
     private BukkitTask ticker;
     private BukkitTask countdown;
+    /** Before the countdown: the wait for the clients of the players (see waitForClients); null once over. */
+    private ClientsWait clients;
+    private BukkitTask clientsTask;
     /** The seconds left in the countdown before the game (or a round): see {@link #shortenCountdown}. */
     int countdownLeft;
     /** The tasks of a kind of game (its rounds, its waiting room): stopped with the game. */
     private final List<BukkitTask> tasks = new ArrayList<>();
     /** The Bedbugs, the Dream Defenders, the Bridge Eggs, the Pop-up Towers, the Magic Milk. */
     final Utilities utilities = new Utilities(this);
+    /** The Wind Boosts thrown in this game: the wait between two, the falls that do not hurt. */
+    final WindBoost windBoost = new WindBoost();
+    /** The new items ({@link GameItem}) used in this game: what they leave behind goes with the game. */
+    final GameItems items = new GameItems(this);
     /** The chests of the map as the players fill them in this game: the map's own stay empty. */
     private final Map<Block, Inventory> chests = new HashMap<>();
     /** The invisible players, whose armour the others do not see. */
@@ -208,6 +243,10 @@ class BedwarsGame {
         this.catalog = catalog;
         List<TeamColor> colors = teamColors(sides.size());
         for (int i = 0; i < sides.size(); i++) {
+            if (sides.get(i).isEmpty()) {
+                // a team nobody chose in a private game of Bedwars Normal: no team, its bed taken away
+                continue;
+            }
             TeamColor color = colors.get(i);
             Team team = new Team(color, instance.map().teams().get(color));
             teams.add(team);
@@ -361,6 +400,7 @@ class BedwarsGame {
             economyUp(islands());
         }
         setUp();
+        applyRules();
         for (Gamer gamer : gamers.values()) {
             Player player = Bukkit.getPlayer(gamer.id);
             if (player == null) {
@@ -368,6 +408,10 @@ class BedwarsGame {
             }
             place(player, gamer);
             welcome(player, gamer);
+            if (rules.any()) {
+                player.sendMessage(ChatColor.GOLD + "Settings of the party leader: " + ChatColor.WHITE
+                        + String.join(", ", rules.summary()));
+            }
             if (teamNameTags()) {
                 plugin.lobby().setGameNameTag(player, gamer.team.color.letter() + " " + gamer.team.color.chat());
             }
@@ -376,9 +420,167 @@ class BedwarsGame {
         repeat(2L, 2L, this::hideArmour);
         final int total = countdownSeconds();
         countdownLeft = total;
+        if (gamers.size() > 1) {
+            waitForClients(total);
+        } else {
+            countDown(total);
+        }
+        sidebars();
+    }
+
+    /**
+     * Before the countdown, the game waits until the client of every player is at their start (see
+     * ClientsWait): checked every tick; those there are told whom they wait for; past the time, the
+     * game is called off, without a result. Those there may sink back onto their spawn until the
+     * countdown, and a while after it (see unstuck).
+     */
+    private void waitForClients(final int total) {
+        clients = new ClientsWait(System.currentTimeMillis());
+        clientsTask = repeat(1L, 1L, () -> {
+            if (phase != Phase.STARTING || clients == null) {
+                cancel(clientsTask);
+                return;
+            }
+            long now = System.currentTimeMillis();
+            List<Gamer> missing = missingClients();
+            if (missing.isEmpty()) {
+                if (clients.waited(now) >= ClientsWait.FIRST_TELL_MS) {
+                    plugin.getLogger().info(modeId + ": the game waited " + clients.waited(now) / 1000.0
+                            + " s for the clients of its players to load the map.");
+                }
+                cancel(clientsTask);
+                clientsTask = null;
+                clients = null;
+                for (Gamer gamer : gamers.values()) {
+                    if (gamer.unstickUntil == Long.MAX_VALUE) {
+                        gamer.unstickUntil = now + UNSTICK_MS;
+                    }
+                }
+                countDown(total);
+                return;
+            }
+            if (clients.overdue(now)) {
+                callOff(ClientsWait.tooSlowLine(namesOf(missing)));
+                return;
+            }
+            String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
+            for (Gamer gamer : present()) {
+                if (clients.tellNow(gamer.id, now)) {
+                    Bukkit.getPlayer(gamer.id).sendMessage(line);
+                }
+            }
+        });
+    }
+
+    /**
+     * The players still in the game whose client is not at their start yet (it has not taken the
+     * teleport there); one who is now is no longer waited for.
+     */
+    private List<Gamer> missingClients() {
+        List<Gamer> missing = new ArrayList<>();
+        for (Gamer gamer : present()) {
+            if (clients.isThere(gamer.id)) {
+                continue;
+            }
+            Player player = Bukkit.getPlayer(gamer.id);
+            if (inPlaceWorld(player, gamer) && plugin.lobby().teleportTaken(player)) {
+                there(gamer);
+            } else {
+                missing.add(gamer);
+            }
+        }
+        return missing;
+    }
+
+    /** True if the player is in the world of their start (the server has them there). */
+    private boolean inPlaceWorld(Player player, Gamer gamer) {
+        World start = gamer.placedAt != null ? gamer.placedAt.getWorld() : instance.world();
+        return start == null || player.getWorld().equals(start);
+    }
+
+    private void there(Gamer gamer) {
+        clients.there(gamer.id);
+        // until the countdown (then UNSTICK_MS more): a client just there may not have its chunks yet
+        gamer.unstickUntil = Long.MAX_VALUE;
+    }
+
+    /**
+     * A player of the game moved: their client took its teleport (the server takes no move before),
+     * so it is at its start if in its world. The game's own teleports (kept still) would hide it
+     * from waitForClients for a moment.
+     */
+    void clientMoved(Player player) {
+        if (!waitingForClients()) {
+            return;
+        }
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (gamer != null && !clients.isThere(gamer.id) && host.gameOf(gamer.id) == this && inPlaceWorld(player, gamer)) {
+            there(gamer);
+        }
+    }
+
+    /** True while the game waits for the client of a player before its countdown. */
+    boolean waitingForClients() {
+        return clients != null && phase == Phase.STARTING;
+    }
+
+    private static List<String> namesOf(List<Gamer> gamers) {
+        List<String> names = new ArrayList<>();
+        for (Gamer gamer : gamers) {
+            names.add(gamer.name);
+        }
+        return names;
+    }
+
+    /**
+     * The game is called off before its start (see waitForClients): nobody wins or loses; everyone
+     * reads the line and goes back to the lobby.
+     */
+    void callOff(String line) {
+        if (phase == Phase.ENDED) {
+            return;
+        }
+        plugin.getLogger().info(modeId + ": " + ChatColor.stripColor(line));
+        clients = null;
+        for (Gamer gamer : present()) {
+            Bukkit.getPlayer(gamer.id).sendMessage(line);
+        }
+        close();
+    }
+
+    /**
+     * The player leaves the game (/spawn, out of the server, out of its world). While the game
+     * still waits for a client before its countdown, it is called off: nobody wins or loses (the
+     * ones who stay have not played). Otherwise as the game says ({@link #leave}).
+     */
+    final void leaveOrCallOff(Player player, boolean toLobby) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (waitingForClients() && gamer != null && host.gameOf(gamer.id) == this) {
+            String line = ClientsWait.leftLine(gamer.name);
+            player.sendMessage(line);
+            plugin.watchers().playerLeft(this, player);
+            host.release(gamer.id);
+            if (toLobby) {
+                plugin.lobby().sendToLobby(player);
+            }
+            callOff(line);
+            return;
+        }
+        leave(player, toLobby);
+    }
+
+    /**
+     * The countdown, from {@link #countdownLeft}; at its end, the game is on. While the game holds it
+     * ({@link #holdsCountdown}: the draft of Pick &amp; Ban), it waits, its seconds not counted.
+     */
+    private void countDown(final int total) {
+        countdownStarts();
         countdown = Bukkit.getScheduler().runTaskTimer(plugin, new Runnable() {
             @Override
             public void run() {
+                if (holdsCountdown()) {
+                    return;
+                }
                 int left = countdownLeft;
                 if (left > 0) {
                     if (left <= 5 || left == total) {
@@ -415,7 +617,6 @@ class BedwarsGame {
                 started();
             }
         }, 0L, 20L);
-        sidebars();
     }
 
     /**
@@ -629,7 +830,7 @@ class BedwarsGame {
             }
         }
         npcsUp(islands);
-        for (MapPoint point : midGenerators() ? map.diamonds() : Collections.<MapPoint>emptyList()) {
+        for (MapPoint point : midGenerators() && diamondGenerators() ? map.diamonds() : Collections.<MapPoint>emptyList()) {
             Generator generator = new Generator(point.in(world), Material.DIAMOND, settings.diamond().get(0), "Diamond");
             diamonds.add(generator);
         }
@@ -772,8 +973,38 @@ class BedwarsGame {
         return true;
     }
 
+    /** True if the map's diamond generators go with its emerald ones (see {@link #midGenerators}). */
+    boolean diamondGenerators() {
+        return true;
+    }
+
+    /**
+     * When the timed events come, in seconds of game: tier II and III of the diamonds and the
+     * emeralds, the end of the beds, the end (those of evenements: in config.yml); -1 for one that
+     * does not come.
+     */
+    int[] times() {
+        return new int[] {settings.diamondII(), settings.emeraldII(), settings.diamondIII(), settings.emeraldIII(),
+            settings.bedsGone(), settings.gameEnd()};
+    }
+
     /** Before the players are placed: what the game builds or changes on the map. */
     void setUp() {
+    }
+
+    /**
+     * The countdown starts: every client is at its start (or the game waits for none). Nothing by
+     * default; Pick &amp; Ban starts its draft.
+     */
+    void countdownStarts() {
+    }
+
+    /**
+     * True while the countdown waits, checked each second before it counts one: false by default;
+     * Pick &amp; Ban holds it until its draft is done.
+     */
+    boolean holdsCountdown() {
+        return false;
     }
 
     /** The seconds of the countdown before the game. */
@@ -817,9 +1048,14 @@ class BedwarsGame {
         return true;
     }
 
-    /** The seconds before a dead player comes back. */
+    /** The seconds before a dead player comes back (Respawn Time of the party leader's settings). */
     int respawnSeconds() {
-        return settings.respawnSeconds();
+        return rules.respawnSeconds(settings.respawnSeconds());
+    }
+
+    /** The wait before this player's next life: the game's ({@link #respawnSeconds()}), unless a mode makes it theirs. */
+    int respawnSeconds(Gamer gamer) {
+        return respawnSeconds();
     }
 
     /** A player died (author: who gets the kill, or null), after the game counted it. */
@@ -839,17 +1075,91 @@ class BedwarsGame {
         return false;
     }
 
+    /**
+     * /forcestart (an admin, Abel 12/12): a game that waits for its players starts now with the
+     * players there. False, by default: this game waits for nobody.
+     */
+    boolean forceStart() {
+        return false;
+    }
+
     /** A player joins this game while it is on. Only when {@link #joinable()}. */
     void join(Player player) {
         throw new IllegalStateException(modeId + " cannot be joined while it is on");
+    }
+
+    /** The players of a side of the lobby's match join this game while it is on: each on their own, unless a mode keeps them together. */
+    void join(List<Player> side) {
+        for (Player player : side) {
+            join(player);
+        }
     }
 
     /** A player placed this block (it is marked as placed already). */
     void placed(Player player, Block block) {
     }
 
+    /** A player broke this block, one placed by a player (no longer marked as placed). */
+    void broke(Player player, Block block) {
+    }
+
+    /**
+     * An explosion (a fireball, a TNT) breaks these blocks placed by players: no longer marked as
+     * placed, still in the world. author: who threw or lit it, or null.
+     */
+    void blasted(UUID author, List<Block> blocks) {
+    }
+
     /** A player opened the item shop. */
     void shopOpened(Player player) {
+    }
+
+    // --- The new items ----------------------------------------------------------------------------
+
+    /** The new items this mode offers (objets-speciaux.<item>.jeux): none in most. */
+    List<GameItem> offeredItems() {
+        return offered(plugin, modeId);
+    }
+
+    /** The new items a mode offers, before its game is made (a shop built in its constructor). */
+    static List<GameItem> offered(RagoBedwars plugin, String modeId) {
+        BedwarsSettings settings = plugin.settings();
+        return settings.specialItems().offered(settings.kind(modeId));
+    }
+
+    /**
+     * One of each new item this mode offers to the player (all of them, or only those of no chest
+     * nor shop: the Bed Lock), in the utility slots; the Bed Lock only while their bed stands.
+     */
+    void giveItems(Player player, Gamer gamer, boolean all) {
+        for (GameItem item : offeredItems()) {
+            if (!all && !item.kitOnly()) {
+                continue;
+            }
+            if (item == GameItem.BED_LOCK && objective(gamer.team) == null) {
+                continue;
+            }
+            give(player, gamer, item.create(1), Category.UTILITY);
+        }
+    }
+
+    /** True if the players of this mode are invisible: no Smoke Bomb, no Sonar there. */
+    boolean hidesPlayers() {
+        return false;
+    }
+
+    /** What a team defends, as the messages call it: its bed; another block in some modes. */
+    String objectiveName() {
+        return "bed";
+    }
+
+    /** The block a team defends (a half of its bed), or null once it is gone: the Bed Lock's. */
+    Block objective(Team team) {
+        if (!team.bed || team.bedPoint() == null) {
+            return null;
+        }
+        Block block = team.bedPoint().blockIn(instance.world());
+        return Instance.bedOf(block).isEmpty() ? null : block;
     }
 
     /** True if the players of different teams can hurt each other. */
@@ -881,6 +1191,11 @@ class BedwarsGame {
     /** True if the players can use their items (eat, drink, throw, shoot); false: the shop practice. */
     boolean itemsUsable() {
         return true;
+    }
+
+    /** True if the player can use this item now (eat, drink, throw, shoot it): {@link #itemsUsable()} unless a game says more. */
+    boolean itemUsable(ItemStack item) {
+        return itemsUsable();
     }
 
     /**
@@ -1042,6 +1357,9 @@ class BedwarsGame {
                 utilities.second();
                 everySecond();
             }
+            if (phase == Phase.PLAYING) {
+                awayTooLong();
+            }
         }
         for (Generator generator : diamonds) {
             generator.refreshText();
@@ -1059,17 +1377,40 @@ class BedwarsGame {
         }
     }
 
+    /**
+     * Before the players are placed: the settings of the party leader ({@link PrivateRules}): with Max
+     * Diamond, every team with Sharpened Swords and Reinforced Armor IV; with Max Emerald, the emerald
+     * generators at Tier III (Emerald II and III then do not come, see {@link #events}). Speed, Low
+     * Gravity and Health Buff are on the players each second ({@link #teamEffects}), Break the Map at
+     * each block ({@link #breaksMap}), Respawn Time at each death ({@link #respawnSeconds}), Event
+     * Times in {@link #events}, Bed Instabreak at each punch on a bed (BedwarsHost.onBedPunch).
+     */
+    void applyRules() {
+        if (rules.maxDiamond()) {
+            for (Team team : teams) {
+                team.upgrades.setTier(Upgrades.Kind.SHARPENED_SWORDS, Upgrades.Kind.SHARPENED_SWORDS.tiers());
+                team.upgrades.setTier(Upgrades.Kind.REINFORCED_ARMOR, Upgrades.Kind.REINFORCED_ARMOR.tiers());
+            }
+        }
+        if (rules.maxEmerald()) {
+            for (Generator generator : emeralds) {
+                generator.upgrade(3, settings.emerald().get(2));
+            }
+        }
+    }
+
     /** The timed events of a game: the generators going up a tier, the end of the beds, the end. */
     void events() {
-        if (seconds == settings.diamondII()) {
+        int[] times = rules.times(times());
+        if (seconds == times[0]) {
             upgrade(diamonds, 2, settings.diamond().get(1), "Diamond");
-        } else if (seconds == settings.emeraldII()) {
+        } else if (seconds == times[1]) {
             upgrade(emeralds, 2, settings.emerald().get(1), "Emerald");
-        } else if (seconds == settings.diamondIII()) {
+        } else if (seconds == times[2]) {
             upgrade(diamonds, 3, settings.diamond().get(2), "Diamond");
-        } else if (seconds == settings.emeraldIII()) {
+        } else if (seconds == times[3]) {
             upgrade(emeralds, 3, settings.emerald().get(2), "Emerald");
-        } else if (seconds == settings.bedsGone()) {
+        } else if (seconds == times[4]) {
             for (Team team : teams) {
                 if (team.bed) {
                     destroyBed(team);
@@ -1077,7 +1418,7 @@ class BedwarsGame {
             }
             broadcast(ChatColor.RED + "" + ChatColor.BOLD + "All beds have been destroyed!", Sound.ENDERDRAGON_GROWL);
             title(ChatColor.RED + "" + ChatColor.BOLD + "BEDS DESTROYED", ChatColor.WHITE + "Nobody respawns any more!");
-        } else if (seconds >= settings.gameEnd()) {
+        } else if (seconds >= times[5]) {
             broadcast(ChatColor.YELLOW + "Time is up: the game ends in a draw.", Sound.NOTE_BASS);
             end(null);
         }
@@ -1095,8 +1436,7 @@ class BedwarsGame {
 
     /** The next timed event and when: "Diamond II", 180 seconds. */
     private String nextEvent() {
-        int[] times = {settings.diamondII(), settings.emeraldII(), settings.diamondIII(), settings.emeraldIII(),
-            settings.bedsGone(), settings.gameEnd()};
+        int[] times = rules.times(times());
         String[] names = {"Diamond II", "Emerald II", "Diamond III", "Emerald III", "Bed Gone", "Game End"};
         for (int i = 0; i < times.length; i++) {
             if (times[i] > seconds) {
@@ -1171,10 +1511,63 @@ class BedwarsGame {
 
     /**
      * True if this block of the map, not placed by a player, may be broken (the rollback puts it
-     * back): never, but on the bridge of Top Bed Fight.
+     * back): never, but on the bridge of Top Bed Fight, and where a block may be placed in a private
+     * game of Bedwars Normal with Break the Map (so not around the spawns and the generators).
      */
     boolean breaksMap(Block block) {
+        return rules.breakMap() && cannotBuildAt(block) == null;
+    }
+
+    /**
+     * A player breaks this block of the map where {@link #breaksMap} lets them (marked as broken
+     * already, the rollback puts it back): true if the mode takes it itself (what it drops, what goes
+     * with it), and the server's break goes no further; false: the server breaks it as usual.
+     */
+    boolean takesMapBlock(Player player, Block block) {
         return false;
+    }
+
+    /**
+     * A right click on this block (a workbench of Bed Hunt): true if the mode used it, and the click
+     * goes no further.
+     */
+    boolean clickedBlock(Player player, Block block) {
+        return false;
+    }
+
+    /**
+     * A right click with a Wind Boost ({@link WindBoost}): a player in the game, not out nor waiting
+     * to come back, is thrown the way they look, once the wait since their last throw is over, unless
+     * the mode refuses it ({@link #cannotWindBoost}); one is used.
+     */
+    void windBoost(Player player) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        if (gamer == null || phase != Phase.PLAYING || gamer.eliminated || gamer.respawning || !present(gamer)) {
+            return;
+        }
+        String refused = cannotWindBoost(player, gamer);
+        if (refused != null) {
+            if (!refused.isEmpty()) {
+                player.sendMessage(ChatColor.RED + refused);
+            }
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (!windBoost.ready(player.getUniqueId(), now)) {
+            return;
+        }
+        ItemStack hand = player.getItemInHand();
+        if (hand != null && hand.getAmount() > 1) {
+            hand.setAmount(hand.getAmount() - 1);
+        } else {
+            player.setItemInHand(null);
+        }
+        windBoost.launch(player, now);
+    }
+
+    /** Why this player may not throw a Wind Boost now (null when they may, "" to say nothing): a mode may say. */
+    String cannotWindBoost(Player player, Gamer gamer) {
+        return null;
     }
 
     /**
@@ -1231,10 +1624,24 @@ class BedwarsGame {
         return true;
     }
 
+    /**
+     * True if a blow hurts, as in Bed Wars. When false (Rising Void), nobody ever loses health: the
+     * hits, the TNT and the fireballs keep their knockback and still count as hits for the kill, and
+     * only the void eliminates.
+     */
+    boolean hurts() {
+        return true;
+    }
+
     /** True if the block is within this horizontal radius of the point, from just under it to this height above. */
     static boolean near(MapPoint point, Block block, double radius, int height) {
-        return point != null && point.flatDistanceSquared(block.getX(), block.getZ()) < radius * radius
-                && block.getY() >= point.blockY() - 1 && block.getY() <= point.blockY() + height;
+        return near(point, block.getX(), block.getY(), block.getZ(), radius, height);
+    }
+
+    /** The same, for the block at these coordinates. */
+    static boolean near(MapPoint point, int x, int y, int z, double radius, int height) {
+        return point != null && point.flatDistanceSquared(x, z) < radius * radius
+                && y >= point.blockY() - 1 && y <= point.blockY() + height;
     }
 
     // --- Beds -----------------------------------------------------------------------------------
@@ -1252,7 +1659,10 @@ class BedwarsGame {
     /** The team whose bed this block is part of, or null. */
     Team bedTeam(Block block) {
         for (Team team : teams) {
-            for (Block half : Instance.bedOf(team.points.bed.blockIn(instance.world()))) {
+            if (team.bedPoint() == null) {
+                continue;
+            }
+            for (Block half : Instance.bedOf(team.bedPoint().blockIn(instance.world()))) {
                 if (half.equals(block)) {
                     return team;
                 }
@@ -1290,7 +1700,10 @@ class BedwarsGame {
 
     void destroyBed(Team team) {
         team.bed = false;
-        for (Block half : Instance.bedOf(team.points.bed.blockIn(instance.world()))) {
+        if (team.bedPoint() == null) {
+            return;
+        }
+        for (Block half : Instance.bedOf(team.bedPoint().blockIn(instance.world()))) {
             half.setType(Material.AIR, false);
         }
     }
@@ -1352,8 +1765,7 @@ class BedwarsGame {
         boolean out = finalDeath(gamer);
         // the last death of a round is not a final kill: the player plays the next round
         boolean finalKill = out && finalKillsCounted();
-        String how = voidDeath ? (author == null ? " fell into the void." : " was knocked into the void by ")
-                : (author == null ? " died." : " was killed by ");
+        String how = how(gamer, author, voidDeath);
         // a final kill shows the killer's own count, as on Hypixel: "X was Y's final #41,000. FINAL KILL!"
         String line = finalKill && author != null
                 ? KillLines.finalKill(gamer.coloured(), author.coloured(), plugin.lobby().recordFinalKill(modeId, author.id))
@@ -1371,7 +1783,8 @@ class BedwarsGame {
             } else {
                 author.kills++;
             }
-            plugin.lobby().recordKill(modeId, author.id, gamer.id);
+            // a final kill: the XP of a kill, counted in the final kills only (not again in the kills)
+            plugin.lobby().recordKill(modeId, author.id, gamer.id, finalKill);
             Player authorPlayer = Bukkit.getPlayer(author.id);
             if (authorPlayer != null) {
                 loot(victim, authorPlayer);
@@ -1379,7 +1792,12 @@ class BedwarsGame {
                     authorPlayer.playSound(authorPlayer.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
                 }
             }
+        } else if (!finalKill && countsDeaths()) {
+            // a death nobody gets the kill of (the void, a fall): a death all the same
+            plugin.lobby().recordKill(modeId, null, gamer.id);
         }
+        items.died(gamer.id);
+        beforeDeath(victim, gamer);
         // Tools lose a tier at each death; armour and shears stay.
         if (gamer.pickaxe > 0) {
             gamer.pickaxe--;
@@ -1410,6 +1828,61 @@ class BedwarsGame {
         sidebars();
     }
 
+    /**
+     * How a death reads in the chat, after the victim's name (and before the author's, if any): a mode
+     * may tell its own.
+     */
+    String how(Gamer victim, Gamer author, boolean voidDeath) {
+        return voidDeath ? (author == null ? " fell into the void." : " was knocked into the void by ")
+                : (author == null ? " died." : " was killed by ");
+    }
+
+    /**
+     * True if a death nobody gets the kill of (the void, a fall) counts in the player's deaths: in a
+     * game against other players. False in a free for all or a training, where one falls as one
+     * likes (a kill there still counts, for the killer and the victim).
+     */
+    boolean countsDeaths() {
+        return true;
+    }
+
+    /** A death of the player (by a hit, the void, anything), before their inventory is emptied: a mode may look at it. */
+    void beforeDeath(Player victim, Gamer gamer) {
+    }
+
+    /**
+     * A right click with this item in hand (Block Method's blaze rod, a mode's menu item): true if
+     * the mode used it, and the click goes no further.
+     */
+    boolean use(Player player, ItemStack item) {
+        return false;
+    }
+
+    /**
+     * Why this player may not place this block where the map lets them (a challenge of Bed Wars
+     * Challenges): null when they may, "" to say nothing.
+     */
+    String refusedPlace(Player player, Block block) {
+        return null;
+    }
+
+    /**
+     * Why no player may break this block, whoever placed it (the track a cart of Rail Rush went over):
+     * null when the usual rules decide, "" to say nothing.
+     */
+    String cannotBreak(Block block) {
+        return null;
+    }
+
+    /** True if this player may not pick up this item (a challenge of Bed Wars Challenges). */
+    boolean refusesPickup(Player player, Item item) {
+        return false;
+    }
+
+    /** The player ate or drank this (a golden apple, a potion), after the game let them: a mode may add to it. */
+    void ate(Player player, ItemStack item) {
+    }
+
     /** A final death: what the player is told, with [PLAY AGAIN] and [LEAVE] to go on at once. */
     void outOfGame(Player victim, Gamer gamer) {
         victim.sendTitle(ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!", ChatColor.GRAY + "You are now a spectator.");
@@ -1423,6 +1896,7 @@ class BedwarsGame {
      * once per team.
      */
     void teamOut(Team team) {
+        noteOut();
         if (!finalKillsCounted() || teams.size() < 2 || !teamsOut.add(team.color.id())) {
             return;
         }
@@ -1434,6 +1908,11 @@ class BedwarsGame {
         }
         broadcast(ChatColor.WHITE + "" + ChatColor.BOLD + "TEAM ELIMINATED > " + team.color.coloured() + " Team"
                 + ChatColor.RED + " has been eliminated!", null);
+    }
+
+    /** A new round of the same game (a 1v2 in turn): each team may be announced out again. */
+    void teamsBackIn() {
+        teamsOut.clear();
     }
 
     /** The victim's iron, gold, diamonds and emeralds go to the killer. */
@@ -1453,14 +1932,21 @@ class BedwarsGame {
         }
     }
 
-    private void respawnLater(final Player victim, final Gamer gamer) {
-        final int total = respawnSeconds();
+    void respawnLater(final Player victim, final Gamer gamer) {
+        respawnLater(victim, gamer, respawnSeconds(gamer), ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!", false);
+    }
+
+    /**
+     * Back in the game after these seconds as a spectator, under this title; with needsBed (a
+     * return to the game, {@link #returned}), out of the game instead if the bed is gone by then.
+     */
+    private void respawnLater(final Player victim, final Gamer gamer, final int total, final String title,
+            final boolean needsBed) {
         if (total <= 0) {
             respawn(victim, gamer);
             return;
         }
-        victim.sendTitle(ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!",
-                ChatColor.YELLOW + "You will respawn in " + ChatColor.RED + total + ChatColor.YELLOW + " seconds!");
+        victim.sendTitle(title, ChatColor.YELLOW + "You will respawn in " + ChatColor.RED + total + ChatColor.YELLOW + " seconds!");
         gamer.respawn = Bukkit.getScheduler().runTaskTimer(plugin, new Runnable() {
             private int left = total;
 
@@ -1473,11 +1959,15 @@ class BedwarsGame {
                     return;
                 }
                 if (left > 0) {
-                    player.sendTitle(ChatColor.RED + "" + ChatColor.BOLD + "YOU DIED!", ChatColor.YELLOW
+                    player.sendTitle(title, ChatColor.YELLOW
                             + "You will respawn in " + ChatColor.RED + left + ChatColor.YELLOW + " seconds!");
                     return;
                 }
                 cancel(gamer.respawn);
+                if (needsBed && !gamer.team.bed) {
+                    outWithoutBed(player, gamer);
+                    return;
+                }
                 respawn(player, gamer);
             }
         }, 20L, 20L);
@@ -1486,6 +1976,7 @@ class BedwarsGame {
     void respawn(Player player, Gamer gamer) {
         gamer.respawning = false;
         gamer.respawn = null;
+        gamer.protection.start(System.currentTimeMillis(), spawnProtectionMillis());
         heal(player);
         player.setGameMode(GameMode.SURVIVAL);
         player.teleport(spawnOf(gamer));
@@ -1493,6 +1984,179 @@ class BedwarsGame {
         teamEffects(player, gamer);
         player.sendTitle(ChatColor.GREEN + "" + ChatColor.BOLD + "RESPAWNED!", "");
         player.sendMessage(ChatColor.YELLOW + "You have respawned!");
+    }
+
+    /**
+     * How long no enemy can hurt a player who has just respawned ({@value #SPAWN_PROTECTION_MILLIS}
+     * ms in every mode; 0: no protection); a hit of their own on an enemy ends it at once
+     * ({@link SpawnProtection}, {@link BedwarsHost#onDamage}).
+     */
+    long spawnProtectionMillis() {
+        return SPAWN_PROTECTION_MILLIS;
+    }
+
+    // --- Back after a disconnection -------------------------------------------------------------
+
+    /** Back on the server: a spectator for this long first, as after a death, then back on their island. */
+    static final int RETURN_SPECTATOR_SECONDS = 10;
+
+    /**
+     * True if a player who leaves the server in the middle of this game may come back into it (the
+     * owner's ask of 23/11: in the Bed Wars games and in ranked, not in the duels): a classic game
+     * of Bed Wars, so Ranked Bedwars, Sky Rise, First Rush and the private games of Bedwars Normal.
+     * The other modes of the plugin (duels, trainings, arenas, fun modes) each have their own class:
+     * a player who leaves is out at once, as before.
+     */
+    boolean waitsForReturn() {
+        return getClass() == BedwarsGame.class;
+    }
+
+    /** True if this player, leaving the server now, may come back into this game ({@link #away}). */
+    boolean mayComeBack(Player player) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        return gamer != null && !gamer.eliminated && !gamer.away && waitsForReturn() && host.gameOf(gamer.id) == this
+                && (phase == Phase.PLAYING || phase == Phase.STARTING);
+    }
+
+    /**
+     * The player left the server in the middle of the game ({@link #mayComeBack}): the game goes on
+     * without them, their team keeps them. In a game where a teammate of theirs plays on, they may
+     * come back as long as one does; else (a 1v1, or the last of their team) within
+     * {@link BedwarsSettings#returnMillis} (3 minutes), or they are out and the game goes on (a 1v1:
+     * the other wins). Back,
+     * {@link #returned}.
+     */
+    void away(Player player) {
+        away(player, false);
+    }
+
+    /**
+     * The same, gone back to the lobby with /spawn ({@code toLobby}, the host keeps them apart: in the
+     * lobby, nothing of the game reaches them) rather than off the server; back with /rejoin.
+     */
+    void away(Player player, boolean toLobby) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        plugin.watchers().playerLeft(this, player);
+        gamer.away = true;
+        gamer.awaySince = System.currentTimeMillis();
+        items.left(gamer.id);
+        gamer.respawning = false;
+        cancel(gamer.respawn);
+        gamer.respawn = null;
+        broadcast(gamer.coloured() + ChatColor.GRAY + (toLobby ? " went to the lobby: they may come back." : " disconnected."), null);
+        sidebars();
+    }
+
+    /** True while this player's bed stands: away, they may come back to their island. */
+    boolean bedStands(UUID player) {
+        Gamer gamer = gamers.get(player);
+        return gamer != null && gamer.team.bed;
+    }
+
+    /**
+     * True if this player left this game (off the server, or back in the lobby with /spawn) and may
+     * still come back into it.
+     */
+    boolean awaits(UUID player) {
+        Gamer gamer = gamers.get(player);
+        return gamer != null && gamer.away && !gamer.eliminated && phase != Phase.ENDED
+                && (host.gameOf(player) == this || host.inLobbyFrom(player) == this);
+    }
+
+    /**
+     * Back on the server ({@link #awaits}), the lobby has them in this game again: as after a
+     * death, a spectator for {@value #RETURN_SPECTATOR_SECONDS} seconds (their inventory gone, their
+     * tools a tier down), then back on their island; out of the game at once if their bed is gone,
+     * or if it is gone by then.
+     */
+    void returned(Player player) {
+        Gamer gamer = gamers.get(player.getUniqueId());
+        gamer.away = false;
+        if (phase == Phase.STARTING) {
+            // the game has not begun: on their spawn, as the others
+            place(player, gamer);
+            welcome(player, gamer);
+            if (teamNameTags()) {
+                plugin.lobby().setGameNameTag(player, gamer.team.color.letter() + " " + gamer.team.color.chat());
+            }
+            sidebars();
+            return;
+        }
+        if (gamer.pickaxe > 0) {
+            gamer.pickaxe--;
+        }
+        if (gamer.axe > 0) {
+            gamer.axe--;
+        }
+        prepare(player);
+        player.setGameMode(GameMode.SPECTATOR);
+        player.teleport(watchPoint());
+        if (teamNameTags()) {
+            plugin.lobby().setGameNameTag(player, gamer.team.color.letter() + " " + gamer.team.color.chat());
+        }
+        broadcast(gamer.coloured() + ChatColor.GRAY + " reconnected.", null);
+        if (!gamer.team.bed) {
+            outWithoutBed(player, gamer);
+            return;
+        }
+        gamer.respawning = true;
+        respawnLater(player, gamer, RETURN_SPECTATOR_SECONDS, ChatColor.YELLOW + "" + ChatColor.BOLD + "RECONNECTED!", true);
+        sidebars();
+    }
+
+    /** Back with no bed (on their return, or by the end of its seconds): out of the game, a spectator. */
+    private void outWithoutBed(Player player, Gamer gamer) {
+        gamer.respawning = false;
+        gamer.eliminated = true;
+        broadcast(gamer.coloured() + ChatColor.GRAY + " has no bed any more: out of the game.", null);
+        outOfGame(player, gamer);
+        teamOut(gamer.team);
+        sidebars();
+        checkEnd();
+    }
+
+    /** True if a teammate of this player plays on: in the game, on the server. */
+    private boolean teammatePlays(Gamer gamer) {
+        for (UUID member : gamer.team.members) {
+            Gamer mate = gamers.get(member);
+            if (mate != gamer && mate != null && !mate.eliminated && !mate.away && host.gameOf(member) == this) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Each second: a player gone for {@link BedwarsSettings#returnMillis} with no teammate playing on is out of
+     * the game, a forfeit (the ranked queues close for a while, as when one leaves); at once if their
+     * bed is gone (they could only come back to be out: the others do not wait for them).
+     */
+    private void awayTooLong() {
+        long now = System.currentTimeMillis();
+        for (Gamer gamer : new ArrayList<>(gamers.values())) {
+            if (phase != Phase.PLAYING) {
+                return;
+            }
+            if (!gamer.away || gamer.eliminated || teammatePlays(gamer)
+                    || gamer.team.bed && now - gamer.awaySince < settings.returnMillis()) {
+                continue;
+            }
+            boolean inLobby = host.inLobbyFrom(gamer.id) == this;
+            gamer.eliminated = true;
+            plugin.lobby().forfeited(modeId, gamer.id);
+            host.release(gamer.id, this);
+            broadcast(gamer.coloured() + ChatColor.GRAY + (gamer.team.bed ? " did not come back in time: out of the game."
+                    : " has no bed any more: out of the game."), null);
+            Player player = inLobby ? Bukkit.getPlayer(gamer.id) : null;
+            if (player != null) {
+                // in the lobby: their /rejoin is over
+                player.sendMessage(ChatColor.RED + "Your game of " + modeName + " went on without you: you are out of it.");
+            }
+            left(gamer);
+            teamOut(gamer.team);
+            sidebars();
+            checkEnd();
+        }
     }
 
     /** The player left the game: out of the server, or /spawn. Their team plays on without them. */
@@ -1506,6 +2170,7 @@ class BedwarsGame {
         }
         plugin.watchers().playerLeft(this, player);
         host.release(gamer.id);
+        items.left(gamer.id);
         if (phase != Phase.ENDED) {
             boolean wasPlaying = !gamer.eliminated;
             if (wasPlaying) {
@@ -1572,10 +2237,22 @@ class BedwarsGame {
 
     // --- End ------------------------------------------------------------------------------------
 
+    /** True if the end of the game counts in the stats (a win, a loss, a draw); false: a practice. */
+    boolean recordsResult() {
+        return true;
+    }
+
     void end(Team winner) {
+        noteOut();
         phase = Phase.ENDED;
         stopTasks();
-        if (winner != null) {
+        if (recordsResult() && plugin.lobby().cupMode(modeId)) {
+            // a game of a round of the Rago Cup: its points come from the places
+            plugin.lobby().recordPlacing(modeId, places(winner));
+        }
+        if (!recordsResult()) {
+            // a practice (Rush Defense): no game in the stats
+        } else if (winner != null) {
             List<UUID> winners = new ArrayList<>(winner.members);
             List<UUID> losers = new ArrayList<>();
             for (Team team : teams) {
@@ -1584,8 +2261,16 @@ class BedwarsGame {
                 }
             }
             plugin.lobby().recordMatch(modeId, winners, losers);
+        } else if (teams.size() > 1 && !present().isEmpty()) {
+            // a draw (the time ran out, nobody left standing): a game played for everyone in it;
+            // nothing when everyone left
+            List<UUID> players = new ArrayList<>();
+            for (Team team : teams) {
+                players.addAll(team.members);
+            }
+            plugin.lobby().recordDraw(modeId, players);
         }
-        List<Gamer> killers = topKillers(new ArrayList<>(gamers.values()));
+        List<String> board = endBoard();
         for (Gamer gamer : gamers.values()) {
             Player player = Bukkit.getPlayer(gamer.id);
             if (player == null || host.gameOf(gamer.id) != this) {
@@ -1596,6 +2281,7 @@ class BedwarsGame {
             } else if (gamer.team == winner) {
                 player.sendTitle(ChatColor.GOLD + "" + ChatColor.BOLD + "VICTORY!", "");
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
+                ding(player);
             } else {
                 player.sendTitle(ChatColor.RED + "" + ChatColor.BOLD + "GAME OVER!", "");
             }
@@ -1603,31 +2289,139 @@ class BedwarsGame {
             player.sendMessage(ChatColor.WHITE + "" + ChatColor.BOLD + "  " + modeName);
             player.sendMessage(winner == null ? ChatColor.YELLOW + "  Draw: no team won."
                     : ChatColor.YELLOW + "  Winner: " + winner.color.coloured() + ChatColor.YELLOW + " - " + names(winner));
-            if (!killers.isEmpty()) {
+            if (!board.isEmpty()) {
                 player.sendMessage("");
             }
-            for (int i = 0; i < killers.size(); i++) {
-                Gamer killer = killers.get(i);
-                player.sendMessage(KILLER_PLACES[i] + ChatColor.GRAY + " - " + killer.coloured() + ChatColor.GRAY + " - "
-                        + ChatColor.WHITE + (killer.kills + killer.finalKills));
+            for (String line : board) {
+                player.sendMessage(line);
             }
-            player.sendMessage(ChatColor.GRAY + "  You: " + gamer.kills + " kills, " + gamer.finalKills
-                    + " final kills, " + gamer.beds + " beds broken");
+            player.sendMessage(summaryLine(gamer));
             player.sendMessage(ChatColor.GREEN + "" + ChatColor.STRIKETHROUGH + "                                        ");
         }
         // the end for the replay and those who watch the game
         replayChat(winner == null ? ChatColor.YELLOW + "Draw: no team won."
                 : ChatColor.YELLOW + "Winner: " + winner.color.coloured() + ChatColor.YELLOW + " - " + names(winner));
-        for (int i = 0; i < killers.size(); i++) {
-            Gamer killer = killers.get(i);
-            replayChat(KILLER_PLACES[i] + ChatColor.GRAY + " - " + killer.coloured() + ChatColor.GRAY + " - "
-                    + ChatColor.WHITE + (killer.kills + killer.finalKills));
+        for (String line : board) {
+            replayChat(line);
         }
         if (replay != null) {
             replay.finish(winner == null ? "Draw" : winner.color.displayName() + " won (" + names(winner) + ")");
             replay = null;
         }
         afterTheEnd(winner != null);
+    }
+
+    /** The teams whose every player is now eliminated go in {@link #outOrder}, together if several. */
+    void noteOut() {
+        Set<Team> known = new HashSet<>();
+        for (List<Team> out : outOrder) {
+            known.addAll(out);
+        }
+        List<Team> now = new ArrayList<>();
+        for (Team team : teams) {
+            if (team.members.isEmpty() || known.contains(team)) {
+                continue;
+            }
+            boolean out = true;
+            for (UUID member : team.members) {
+                Gamer gamer = gamers.get(member);
+                out &= gamer != null && gamer.eliminated;
+            }
+            if (out) {
+                now.add(team);
+            }
+        }
+        if (!now.isEmpty()) {
+            outOrder.add(now);
+        }
+    }
+
+    /**
+     * How the teams still in at the end rank among themselves, the best first (Rising Void: the
+     * most players above the void, then the most points); level by default.
+     */
+    Comparator<Team> standingOrder() {
+        return (a, b) -> 0;
+    }
+
+    /**
+     * The places of the game at its end, first to last, each the players level with each other: the
+     * winner, then the teams still in ({@link #standingOrder}), then those out, the last to go out
+     * first. For the Rago Cup (LobbyService#recordPlacing).
+     */
+    List<List<UUID>> places(Team winner) {
+        List<Team> standing = new ArrayList<>();
+        Set<Team> out = new HashSet<>();
+        for (List<Team> group : outOrder) {
+            out.addAll(group);
+        }
+        for (Team team : teams) {
+            if (team != winner && !out.contains(team)) {
+                standing.add(team);
+            }
+        }
+        List<List<Team>> placed = placings(winner, standing, standingOrder(), outOrder);
+        List<List<UUID>> places = new ArrayList<>();
+        for (List<Team> group : placed) {
+            List<UUID> place = new ArrayList<>();
+            for (Team team : group) {
+                place.addAll(team.members);
+            }
+            if (!place.isEmpty()) {
+                places.add(place);
+            }
+        }
+        return places;
+    }
+
+    /**
+     * The places from a game's end: the winner alone first (if any), then those still in, by this
+     * order (level ones together), then those out, the last group out first. Pure, for the tests.
+     */
+    static <T> List<List<T>> placings(T winner, List<T> standing, Comparator<T> order, List<List<T>> outOrder) {
+        List<List<T>> places = new ArrayList<>();
+        if (winner != null) {
+            places.add(new ArrayList<>(Collections.singletonList(winner)));
+        }
+        List<T> sorted = new ArrayList<>(standing);
+        sorted.sort(order);
+        List<T> level = new ArrayList<>();
+        for (T team : sorted) {
+            if (!level.isEmpty() && order.compare(level.get(0), team) != 0) {
+                places.add(level);
+                level = new ArrayList<>();
+            }
+            level.add(team);
+        }
+        if (!level.isEmpty()) {
+            places.add(level);
+        }
+        for (int i = outOrder.size() - 1; i >= 0; i--) {
+            List<T> group = new ArrayList<>(outOrder.get(i));
+            group.remove(winner);
+            if (!group.isEmpty()) {
+                places.add(group);
+            }
+        }
+        return places;
+    }
+
+    /** The lines of the end summary under the winner: the three first killers, as on Hypixel (none without a kill). */
+    List<String> endBoard() {
+        List<String> lines = new ArrayList<>();
+        List<Gamer> killers = topKillers(new ArrayList<>(gamers.values()));
+        for (int i = 0; i < killers.size(); i++) {
+            Gamer killer = killers.get(i);
+            lines.add(KILLER_PLACES[i] + ChatColor.GRAY + " - " + killer.coloured() + ChatColor.GRAY + " - "
+                    + ChatColor.WHITE + (killer.kills + killer.finalKills));
+        }
+        return lines;
+    }
+
+    /** The player's own line of the end summary: their kills, final kills and beds broken. */
+    String summaryLine(Gamer gamer) {
+        return ChatColor.GRAY + "  You: " + gamer.kills + " kills, " + gamer.finalKills + " final kills, " + gamer.beds
+                + " beds broken";
     }
 
     /** The places of the end summary, as on Hypixel. */
@@ -1703,6 +2497,18 @@ class BedwarsGame {
         host.finished(this);
     }
 
+    /**
+     * Its players go on in another game at once (a Block Method practice on another map): this one
+     * ends without a result, nobody sent anywhere; the host then frees its copy of the map.
+     */
+    void handOver() {
+        phase = Phase.ENDED;
+        stopTasks();
+        cancelReplay();
+        plugin.watchers().ended(this);
+        cleanUp();
+    }
+
     /** The plugin stops: the game ends without a result. */
     void abort() {
         phase = Phase.ENDED;
@@ -1735,10 +2541,13 @@ class BedwarsGame {
             cancel(gamer.respawn);
             gamer.respawn = null;
         }
+        items.clear();
     }
 
     void cleanUp() {
         utilities.clear();
+        windBoost.clear();
+        items.clear();
         chests.clear();
         for (Generator generator : generators) {
             generator.remove();
@@ -1777,8 +2586,16 @@ class BedwarsGame {
         return item;
     }
 
-    /** Why the player cannot buy it now (they have it already...), or null. */
+    /**
+     * Why the player cannot buy it now (they have it already, the ranked season does not sell it...),
+     * or null.
+     */
     String cannotBuy(Gamer gamer, ShopItem item) {
+        boolean bedStands = gamer.team == null || gamer.team.bed;
+        String banned = plugin.seasonBans().refused(modeId, plugin.lobby().season(), item.id(), bedStands);
+        if (banned != null) {
+            return banned;
+        }
         switch (item.kind()) {
             case COMING_SOON:
                 return "Coming soon: not in this version yet.";
@@ -1795,6 +2612,29 @@ class BedwarsGame {
         }
     }
 
+    /** The price of an item of the shop as the menu shows it ("4 Iron"); a mode may sell in its own way. */
+    String priceText(ShopItem item) {
+        return item.currency().amount(item.price());
+    }
+
+    /** True if the player has the price of this item of the shop. */
+    boolean affords(Player player, Gamer gamer, ShopItem item) {
+        return count(player, item.currency()) >= item.price();
+    }
+
+    /** The player pays this item of the shop: true if they did, else they hear why not. */
+    boolean pay(Player player, Gamer gamer, ShopItem item) {
+        int have = count(player, item.currency());
+        if (have < item.price()) {
+            player.sendMessage(ChatColor.RED + "You don't have enough " + item.currency().displayName() + "! Need "
+                    + (item.price() - have) + " more!");
+            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+            return false;
+        }
+        player.getInventory().removeItem(new ItemStack(item.currency().material(), item.price()));
+        return true;
+    }
+
     /** The player buys this item of the shop. True if they did. */
     boolean buy(Player player, ShopItem item) {
         Gamer gamer = gamers.get(player.getUniqueId());
@@ -1808,14 +2648,9 @@ class BedwarsGame {
             player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
             return false;
         }
-        int have = count(player, bought.currency());
-        if (have < bought.price()) {
-            player.sendMessage(ChatColor.RED + "You don't have enough " + bought.currency().displayName() + "! Need "
-                    + (bought.price() - have) + " more!");
-            player.playSound(player.getLocation(), Sound.VILLAGER_NO, 1f, 1f);
+        if (!pay(player, gamer, bought)) {
             return false;
         }
-        player.getInventory().removeItem(new ItemStack(bought.currency().material(), bought.price()));
         PlayerInventory inventory = player.getInventory();
         switch (bought.kind()) {
             case SWORD: {
@@ -1862,7 +2697,23 @@ class BedwarsGame {
         }
         player.sendMessage(ChatColor.GREEN + "You purchased " + ChatColor.GOLD + bought.name());
         player.playSound(player.getLocation(), Sound.NOTE_PLING, 1f, 2f);
+        if (bought.material() == Material.OBSIDIAN) {
+            obsidianBought(gamer, bought);
+        }
         return true;
+    }
+
+    /**
+     * A player bought obsidian: the Rago Practice mods of the players of the other teams hear of it,
+     * if they may (see {@link PracticeModsChannel}). Nobody else is told.
+     */
+    private void obsidianBought(Gamer buyer, ShopItem bought) {
+        byte[] message = PracticeModsChannel.bought(bought.id(), buyer.coloured(), bought.amount());
+        for (Gamer other : gamers.values()) {
+            if (other.team != buyer.team) {
+                PracticeModsChannel.send(plugin, Bukkit.getPlayer(other.id), message);
+            }
+        }
     }
 
     /** The swords from the worst to the best. */
@@ -1925,6 +2776,11 @@ class BedwarsGame {
 
     /** The item the shop gives: in the team's colour, enchanted, unbreakable, with its potion effect. */
     ItemStack stack(ShopItem item, Gamer gamer) {
+        GameItem special = GameItem.byId(item.id());
+        if (special != null) {
+            // a new item bought: made as everywhere else (its name, its lore, the Grapple Rod's pulls)
+            return special.create(item.amount());
+        }
         short data = item.kind() == ShopItem.Kind.TEAM_BLOCK ? gamer.team.color.woolData() : item.data();
         ItemStack stack = new ItemStack(item.material(), item.amount(), data);
         ItemMeta meta = stack.getItemMeta();
@@ -1967,6 +2823,14 @@ class BedwarsGame {
 
     /** At the start and after each death: the wooden sword, the armour, the tools and shears kept. */
     void giveKit(Player player, Gamer gamer) {
+        bedwarsKit(player, gamer);
+    }
+
+    /**
+     * The kit of Bed Wars, whatever the mode gives: the wooden sword, the armour, the tools and
+     * shears the player has (Eco Rounds gives it in the Bed Fight map).
+     */
+    final void bedwarsKit(Player player, Gamer gamer) {
         PlayerInventory inventory = player.getInventory();
         inventory.clear();
         wearArmor(player, gamer);
@@ -2120,8 +2984,10 @@ class BedwarsGame {
 
     /**
      * A fireball thrown by this player (or null) has exploded: each player of the game around it is
-     * pushed away and up, as on Hypixel, and takes its fixed damage (none to a teammate). Hurting an
-     * enemy counts as a hit, for the kill if they fall.
+     * pushed away and up, as on Hypixel, and takes its fixed damage (none to a teammate, none in a
+     * game where nothing hurts: {@link #hurts()}). Hurting an
+     * enemy counts as a hit, for the kill if they fall; with the fireball in One Hit One Kill (a
+     * private game's setting), it kills them.
      */
     void blast(org.bukkit.entity.Fireball fireball, Player thrower) {
         if (phase != Phase.PLAYING) {
@@ -2153,8 +3019,12 @@ class BedwarsGame {
             } else {
                 damage = rules.enemies;
                 hit(gamer, author);
+                if (this.rules.oneHitKills(PrivateRules.FIREBALL)) {
+                    kill(player, thrower, false);
+                    continue;
+                }
             }
-            if (damage <= 0) {
+            if (damage <= 0 || !hurts()) {
                 continue;
             }
             if (player.getHealth() - damage <= 0) {
@@ -2449,9 +3319,27 @@ class BedwarsGame {
 
     /**
      * The upgrades of the player's team on them, each second and at each respawn: Haste, Sharpness on
-     * the swords and axes they carry, the Heal Pool's Regeneration while they are in their base.
+     * the swords and axes they carry, the Heal Pool's Regeneration while they are in their base; and
+     * the party leader's settings: Speed, Low Gravity, Health Buff.
      */
     void teamEffects(Player player, Gamer gamer) {
+        if (rules.speed() > 0) {
+            // the Speed of the party leader's settings, under a stronger potion of the shop
+            keep(player, PotionEffectType.SPEED, rules.speed() - 1);
+        }
+        if (rules.lowGravity()) {
+            // Low Gravity: Jump Boost III, as on Hypixel
+            keep(player, PotionEffectType.JUMP, 2);
+        }
+        if (rules.healthBoost() >= 0) {
+            // Health Buff: the hearts more, full at the start and at each respawn
+            PotionEffect now = effect(player, PotionEffectType.HEALTH_BOOST);
+            if (now == null || now.getAmplifier() < rules.healthBoost()) {
+                player.addPotionEffect(new PotionEffect(PotionEffectType.HEALTH_BOOST, FOREVER, rules.healthBoost(), true, false),
+                        true);
+                player.setHealth(player.getMaxHealth());
+            }
+        }
         Upgrades upgrades = gamer.team.upgrades;
         if (upgrades.haste() > 0) {
             keep(player, PotionEffectType.FAST_DIGGING, upgrades.haste() - 1);
@@ -2600,6 +3488,24 @@ class BedwarsGame {
     }
 
     // --- Messages -------------------------------------------------------------------------------
+
+    /**
+     * The ding (the owner's ask of 22/11), the sound of an XP orb: each round, point or game won
+     * rings it for those who won it.
+     */
+    static void ding(Player player) {
+        player.playSound(player.getLocation(), Sound.ORB_PICKUP, 1f, 1f);
+    }
+
+    /** The ding for the players of this team still in the game. */
+    void ding(Team team) {
+        for (UUID id : team.members) {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null && host.gameOf(id) == this) {
+                ding(player);
+            }
+        }
+    }
 
     void broadcast(String message, Sound sound) {
         replayChat(message);

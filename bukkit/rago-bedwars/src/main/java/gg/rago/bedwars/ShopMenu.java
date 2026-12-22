@@ -108,7 +108,8 @@ final class ShopMenu {
             ShopItem item = shown.get(i);
             int slot = ITEM_SLOTS[i];
             if (item == null) {
-                if (holder.category == null) {
+                // a slot of the player's own, empty; in a reduced shop (Fast Bedwars), also an item it does not sell
+                if (holder.category == null && !holder.game.catalog().reduced()) {
                     inventory.setItem(slot, icon(Material.STAINED_GLASS_PANE, RED, ChatColor.RED + "Empty slot!",
                             ChatColor.GRAY + "Set your Quick Buy on Hypixel,", ChatColor.GRAY + "then copy it in the lobby:",
                             ChatColor.GRAY + "/hypixel import"));
@@ -125,10 +126,10 @@ final class ShopMenu {
         ShopItem item = game.shown(gamer, sold);
         ItemStack stack = game.stack(item, gamer);
         String refused = game.cannotBuy(gamer, item);
-        boolean affordable = BedwarsGame.count(player, item.currency()) >= item.price();
+        boolean affordable = game.affords(player, gamer, item);
         ItemMeta meta = stack.getItemMeta();
         List<String> lore = new ArrayList<>();
-        lore.add(ChatColor.GRAY + "Cost: " + item.currency().amount(item.price()));
+        lore.add(ChatColor.GRAY + "Cost: " + game.priceText(item));
         if (item.amount() > 1) {
             lore.add(ChatColor.GRAY + "Amount: " + ChatColor.WHITE + item.amount());
         }

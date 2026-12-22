@@ -44,12 +44,28 @@ final class StatsFiles {
         yaml.options().header("Stats of " + stats.name() + ", written by RagoLobby.");
         yaml.set("nom", stats.name());
         yaml.set("xp", stats.xp());
+        if (stats.dayXp() > 0) {
+            yaml.set("xp-jour.date", stats.xpDay());
+            yaml.set("xp-jour.xp", stats.dayXp());
+        }
+        if (stats.weekXp() > 0) {
+            yaml.set("xp-semaine.date", stats.xpWeek());
+            yaml.set("xp-semaine.xp", stats.weekXp());
+        }
+        if (stats.monthXp() > 0) {
+            yaml.set("xp-mois.date", stats.xpMonth());
+            yaml.set("xp-mois.xp", stats.monthXp());
+        }
         yaml.set("elo-saison", season);
         for (Map.Entry<Integer, PlayerStats.SeasonResult> ended : stats.seasons().entrySet()) {
             String path = "profil.saisons." + ended.getKey();
             yaml.set(path + ".elo", ended.getValue().elo);
             yaml.set(path + ".division", ended.getValue().division);
             yaml.set(path + ".recompense", ended.getValue().rewarded);
+            // the best ELO of each mode in that season, for the Hall of Fame
+            for (Map.Entry<String, Integer> peak : ended.getValue().peaks.entrySet()) {
+                yaml.set(path + ".modes." + peak.getKey(), peak.getValue());
+            }
         }
         yaml.set("profil.points", stats.points());
         if (stats.rank() != null) {
@@ -73,6 +89,46 @@ final class StatsFiles {
         yaml.set("profil.reglages.duels", stats.duelRequests());
         yaml.set("profil.reglages.vitesse", stats.lobbySpeed());
         yaml.set("profil.reglages.rejouer", stats.autoRequeue());
+        yaml.set("profil.reglages.ping-max", stats.maxPing());
+        yaml.set("profil.reglages.revanche", stats.autoRematch());
+        if (!stats.recentModes().isEmpty()) {
+            yaml.set("profil.recents", new ArrayList<>(stats.recentModes()));
+        }
+        if (!stats.achievementsSince().isEmpty()) {
+            yaml.set("profil.succes-depuis", stats.achievementsSince());
+        }
+        for (Map.Entry<String, Integer> achievement : stats.achievements().entrySet()) {
+            yaml.set("profil.succes." + achievement.getKey(), achievement.getValue());
+        }
+        // the challenges of Bed Wars Challenges done, their titles the player's
+        if (!stats.challenges().isEmpty()) {
+            yaml.set("profil.defis", new ArrayList<>(stats.challenges()));
+        }
+        // the ranked games of the last days, for the ELO given back after a ban for cheating
+        if (!stats.rankedGames().isEmpty()) {
+            List<Map<String, Object>> games = new ArrayList<>();
+            for (PlayerStats.RankedGame game : stats.rankedGames()) {
+                Map<String, Object> one = new LinkedHashMap<>();
+                one.put("quand", game.when);
+                one.put("mode", game.mode);
+                one.put("saison", game.season);
+                one.put("elo", game.change);
+                List<String> against = new ArrayList<>();
+                for (UUID opponent : game.opponents) {
+                    against.add(opponent.toString());
+                }
+                one.put("contre", against);
+                if (game.refunded) {
+                    one.put("rendu", true);
+                }
+                games.add(one);
+            }
+            yaml.set("profil.classees", games);
+        }
+        if (stats.refundToTell() > 0) {
+            yaml.set("profil.elo-rendu.elo", stats.refundToTell());
+            yaml.set("profil.elo-rendu.parties", stats.refundGamesToTell());
+        }
         yaml.set("profil.reglages.heure", stats.timeOfDay().id());
         yaml.set("profil.reglages.vol", stats.lobbyFly());
         yaml.set("profil.gadget", stats.gadget());
@@ -126,6 +182,9 @@ final class StatsFiles {
             ConfigurationSection section = yaml.createSection("modes." + entry.getKey());
             section.set("victoires", m.wins);
             section.set("defaites", m.losses);
+            if (m.draws > 0) {
+                section.set("egalites", m.draws);
+            }
             section.set("serie", m.streak);
             section.set("meilleure-serie", m.bestStreak);
             if (m.rated()) {
@@ -150,13 +209,39 @@ final class StatsFiles {
             section.set("jour.parties", m.dayGames);
             section.set("jour.meilleure-serie", m.dayBest);
             section.set("jour.kills", m.dayKills);
+            setIfAny(section, "jour.defaites", m.dayLosses);
+            setIfAny(section, "jour.final-kills", m.dayFinalKills);
+            setIfAny(section, "jour.morts-finales", m.dayFinalDeaths);
+            setIfAny(section, "jour.elo", m.dayElo);
             section.set("semaine.date", m.week);
             section.set("semaine.victoires", m.weekWins);
             section.set("semaine.parties", m.weekGames);
             section.set("semaine.meilleure-serie", m.weekBest);
             section.set("semaine.kills", m.weekKills);
+            setIfAny(section, "semaine.defaites", m.weekLosses);
+            setIfAny(section, "semaine.final-kills", m.weekFinalKills);
+            setIfAny(section, "semaine.morts-finales", m.weekFinalDeaths);
+            setIfAny(section, "semaine.elo", m.weekElo);
+            if (!m.month.isEmpty()) {
+                section.set("mois.date", m.month);
+                section.set("mois.victoires", m.monthWins);
+                section.set("mois.parties", m.monthGames);
+                section.set("mois.meilleure-serie", m.monthBest);
+                section.set("mois.kills", m.monthKills);
+                setIfAny(section, "mois.defaites", m.monthLosses);
+                setIfAny(section, "mois.final-kills", m.monthFinalKills);
+                setIfAny(section, "mois.morts-finales", m.monthFinalDeaths);
+                setIfAny(section, "mois.elo", m.monthElo);
+            }
         }
         return yaml.saveToString();
+    }
+
+    /** Written only when not 0 (an ELO lost is under 0), so that the files stay short. */
+    private static void setIfAny(ConfigurationSection section, String key, int value) {
+        if (value != 0) {
+            section.set(key, value);
+        }
     }
 
     /** The win streaks of a mode's teams. */
@@ -177,6 +262,10 @@ final class StatsFiles {
             entry.put("jour-meilleure-serie", team.dayBest);
             entry.put("semaine", team.week);
             entry.put("semaine-meilleure-serie", team.weekBest);
+            if (!team.month.isEmpty()) {
+                entry.put("mois", team.month);
+                entry.put("mois-meilleure-serie", team.monthBest);
+            }
             list.add(entry);
         }
         yaml.set("equipes", list);
@@ -208,6 +297,8 @@ final class StatsFiles {
             team.dayBest = count(entry.get("jour-meilleure-serie"));
             team.week = entry.get("semaine") == null ? "" : String.valueOf(entry.get("semaine"));
             team.weekBest = count(entry.get("semaine-meilleure-serie"));
+            team.month = entry.get("mois") == null ? "" : String.valueOf(entry.get("mois"));
+            team.monthBest = count(entry.get("mois-meilleure-serie"));
             teams.add(team);
         }
         return teams;
@@ -232,6 +323,9 @@ final class StatsFiles {
         yaml.loadFromString(text);
         PlayerStats stats = new PlayerStats(player, yaml.getString("nom", "?"));
         stats.addXp(Math.max(0, yaml.getInt("xp")));
+        stats.setPeriodXp(yaml.getString("xp-jour.date", ""), yaml.getInt("xp-jour.xp"),
+                yaml.getString("xp-semaine.date", ""), yaml.getInt("xp-semaine.xp"));
+        stats.setMonthXp(yaml.getString("xp-mois.date", ""), yaml.getInt("xp-mois.xp"));
         int fileSeason = yaml.getInt("elo-saison", 1);
         boolean thisSeason = fileSeason == season;
         ConfigurationSection ended = yaml.getConfigurationSection("profil.saisons");
@@ -240,15 +334,24 @@ final class StatsFiles {
                 try {
                     int number = Integer.parseInt(key);
                     String division = ended.getString(key + ".division", "");
+                    Map<String, Integer> peaks = new LinkedHashMap<>();
+                    ConfigurationSection modesOf = ended.getConfigurationSection(key + ".modes");
+                    if (modesOf != null) {
+                        for (String modeId : modesOf.getKeys(false)) {
+                            peaks.put(modeId, modesOf.getInt(modeId));
+                        }
+                    }
                     stats.seasons().put(number, new PlayerStats.SeasonResult(Math.max(0, ended.getInt(key + ".elo")),
                             division.isEmpty() ? ladder.division(Math.max(0, ended.getInt(key + ".elo"))).name() : division,
-                            ended.getBoolean(key + ".recompense", true)));
+                            ended.getBoolean(key + ".recompense", true), peaks));
                 } catch (NumberFormatException e) {
                     // not a season: left out
                 }
             }
         }
         int seasonBest = 0;
+        // the best ELO of each mode in the file's season: kept with it if it ended (the Hall of Fame)
+        Map<String, Integer> seasonPeaks = new LinkedHashMap<>();
         stats.addPoints(Math.max(0, yaml.getInt("profil.points")));
         String rank = yaml.getString("profil.rang", null);
         stats.setRank(rank == null || rank.trim().isEmpty() ? null : rank.trim());
@@ -273,6 +376,26 @@ final class StatsFiles {
         stats.setDuelRequests(yaml.getBoolean("profil.reglages.duels", true));
         stats.setLobbySpeed(yaml.getInt("profil.reglages.vitesse", 0));
         stats.setAutoRequeue(yaml.getBoolean("profil.reglages.rejouer", false));
+        stats.setMaxPing(yaml.getInt("profil.reglages.ping-max", OpponentPing.ANY));
+        stats.setAutoRematch(yaml.getBoolean("profil.reglages.revanche", false));
+        stats.setRecentModes(yaml.getStringList("profil.recents"));
+        stats.setAchievementsSince(yaml.getString("profil.succes-depuis", ""));
+        ConfigurationSection achievements = yaml.getConfigurationSection("profil.succes");
+        if (achievements != null) {
+            for (String id : achievements.getKeys(false)) {
+                stats.setAchievement(id, achievements.getInt(id));
+            }
+        }
+        for (String challenge : yaml.getStringList("profil.defis")) {
+            stats.completeChallenge(challenge);
+        }
+        for (Map<?, ?> one : yaml.getMapList("profil.classees")) {
+            PlayerStats.RankedGame game = rankedGame(one);
+            if (game != null) {
+                stats.addRankedGame(game, Long.MIN_VALUE);
+            }
+        }
+        stats.addRefundToTell(yaml.getInt("profil.elo-rendu.elo"), yaml.getInt("profil.elo-rendu.parties"));
         stats.setTimeOfDay(PlayerStats.TimeOfDay.of(yaml.getString("profil.reglages.heure", "jour")));
         stats.setLobbyFly(yaml.getBoolean("profil.reglages.vol", false));
         stats.setGadget(yaml.getString("profil.gadget", null));
@@ -313,11 +436,15 @@ final class StatsFiles {
                 ModeStats m = stats.modeOrNew(modeId);
                 m.wins = Math.max(0, section.getInt("victoires"));
                 m.losses = Math.max(0, section.getInt("defaites"));
+                m.draws = Math.max(0, section.getInt("egalites"));
                 m.streak = Math.max(0, section.getInt("serie"));
                 m.bestStreak = Math.max(m.streak, section.getInt("meilleure-serie"));
                 int elo = Math.max(0, section.getInt("elo"));
                 int peak = Math.max(elo, section.getInt("elo-max"));
                 seasonBest = Math.max(seasonBest, peak);
+                if (peak > 0) {
+                    seasonPeaks.put(modeId, peak);
+                }
                 m.elo = thisSeason ? elo : 0;
                 m.peakElo = thisSeason ? peak : 0;
                 m.kills = Math.max(0, section.getInt("kills"));
@@ -330,17 +457,60 @@ final class StatsFiles {
                 m.dayGames = Math.max(0, section.getInt("jour.parties"));
                 m.dayBest = Math.max(0, section.getInt("jour.meilleure-serie"));
                 m.dayKills = Math.max(0, section.getInt("jour.kills"));
+                m.dayLosses = Math.max(0, section.getInt("jour.defaites"));
+                m.dayFinalKills = Math.max(0, section.getInt("jour.final-kills"));
+                m.dayFinalDeaths = Math.max(0, section.getInt("jour.morts-finales"));
+                m.dayElo = section.getInt("jour.elo");
                 m.week = section.getString("semaine.date", "");
                 m.weekWins = Math.max(0, section.getInt("semaine.victoires"));
                 m.weekGames = Math.max(0, section.getInt("semaine.parties"));
                 m.weekBest = Math.max(0, section.getInt("semaine.meilleure-serie"));
                 m.weekKills = Math.max(0, section.getInt("semaine.kills"));
+                m.weekLosses = Math.max(0, section.getInt("semaine.defaites"));
+                m.weekFinalKills = Math.max(0, section.getInt("semaine.final-kills"));
+                m.weekFinalDeaths = Math.max(0, section.getInt("semaine.morts-finales"));
+                m.weekElo = section.getInt("semaine.elo");
+                m.month = section.getString("mois.date", "");
+                m.monthWins = Math.max(0, section.getInt("mois.victoires"));
+                m.monthGames = Math.max(0, section.getInt("mois.parties"));
+                m.monthBest = Math.max(0, section.getInt("mois.meilleure-serie"));
+                m.monthKills = Math.max(0, section.getInt("mois.kills"));
+                m.monthLosses = Math.max(0, section.getInt("mois.defaites"));
+                m.monthFinalKills = Math.max(0, section.getInt("mois.final-kills"));
+                m.monthFinalDeaths = Math.max(0, section.getInt("mois.morts-finales"));
+                m.monthElo = section.getInt("mois.elo");
             }
         }
         if (!thisSeason && fileSeason >= Season.FIRST_WITH_DIVISIONS && fileSeason < season && seasonBest > 0
                 && !stats.seasons().containsKey(fileSeason)) {
-            stats.seasons().put(fileSeason, new PlayerStats.SeasonResult(seasonBest, ladder.division(seasonBest).name(), false));
+            stats.seasons().put(fileSeason, new PlayerStats.SeasonResult(seasonBest, ladder.division(seasonBest).name(), false,
+                    seasonPeaks));
         }
         return stats;
+    }
+
+    /** A ranked game of profil.classees, or null if it cannot be read (left out). */
+    static PlayerStats.RankedGame rankedGame(Map<?, ?> one) {
+        Object when = one.get("quand");
+        Object mode = one.get("mode");
+        Object season = one.get("saison");
+        Object change = one.get("elo");
+        if (!(when instanceof Number) || !(mode instanceof String) || ((String) mode).isEmpty() || !(season instanceof Number)
+                || !(change instanceof Number)) {
+            return null;
+        }
+        List<UUID> opponents = new ArrayList<>();
+        Object against = one.get("contre");
+        if (against instanceof Collection) {
+            for (Object id : (Collection<?>) against) {
+                try {
+                    opponents.add(UUID.fromString(String.valueOf(id)));
+                } catch (IllegalArgumentException e) {
+                    // an unreadable opponent is left out
+                }
+            }
+        }
+        return new PlayerStats.RankedGame(((Number) when).longValue(), (String) mode, ((Number) season).intValue(),
+                ((Number) change).intValue(), opponents, Boolean.TRUE.equals(one.get("rendu")));
     }
 }

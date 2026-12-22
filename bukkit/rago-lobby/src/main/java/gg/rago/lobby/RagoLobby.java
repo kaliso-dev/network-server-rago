@@ -1,8 +1,10 @@
 package gg.rago.lobby;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.Challenge;
 import gg.rago.lobby.api.LobbyService;
 import gg.rago.lobby.api.MatchHost;
+import gg.rago.lobby.api.ModeRecord;
 import gg.rago.lobby.api.Replays;
 import gg.rago.lobby.api.VoidGenerator;
 import java.io.File;
@@ -12,6 +14,7 @@ import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.EnumSet;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -23,6 +26,8 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.function.BiConsumer;
+import java.util.function.BiFunction;
+import java.util.function.BooleanSupplier;
 import java.util.function.Function;
 import java.util.logging.Level;
 import org.bukkit.ChatColor;
@@ -31,6 +36,7 @@ import org.bukkit.Material;
 import org.bukkit.Sound;
 import org.bukkit.World;
 import org.bukkit.WorldCreator;
+import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.PlayerInventory;
@@ -60,6 +66,13 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private LobbyScoreboard scoreboard;
     /** Writes files (spawn.yml, points.yml) away from the main thread, one at a time. */
     private ExecutorService writer;
+    /**
+     * The reset of every player's stats asked by the owner on 23/11/2026 (the XP, the levels, the
+     * wins, the kills, the ELO; not the Rago Points, the ranks, the cosmetics, the friends, the
+     * settings). Done once: its name is kept in plugins/RagoLobby/stats-remises-a-zero.txt. No other
+     * reset of the stats, the records or the leaderboards until the release.
+     */
+    static final String STATS_RESET = "stats-2026-11";
     private LobbyPoints points;
     private LobbyNpcs npcs;
     private DailyChest daily;
@@ -69,6 +82,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private FakeEntities fakes;
     private Billboards billboards;
     private DuelRequests duels;
+    private PartyDuels partyDuels;
     private StatsService stats;
     private StatsDisplays statsDisplays;
     private NetworkRanks ranks;
@@ -79,18 +93,38 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private HypixelProfiles hypixel;
     private Skins skins;
     private NpcSkins npcSkins;
+    private AccountSkins accountSkins;
     private Parties parties;
+    /** The clans (/clan), their chat and their tags. */
+    private Clans clans;
+    /** RagoBot, invited into the parties (/p invite RagoBot). */
+    private RagoBots bots;
+    /** outils-owner: of config.yml, read at the start. */
+    private OwnerTools.Settings ownerSettings;
+    private OwnerTools ownerTools;
     private ServerSettings server;
     private Profiles profiles;
+    /** The Rago Cup (/cup, coupe-rago: of config.yml): an evening event of our modes. */
+    private RagoCup cup;
+    /** True while an event of /host (RagoPractice) is announced or played; never without it. */
+    private volatile BooleanSupplier eventsBusy = () -> false;
     private ShopMenu shop;
-    /** The Shop NPC's menu: everything sold, the starter pack first (/pack). */
+    /** The store: everything sold, the starter pack first (/pack, the chest of the shop). */
     private StoreMenu store;
     private StyleMenu styleMenu;
     private LevelMenu levelMenu;
     private Nicks nicks;
+    /** The clones only the clients see: the Decoy of the Bed Wars modes ({@link #spawnClone}). */
+    private PlayerClones clones;
+    private GhostFigures figures;
     private HeadLines headLines;
     private ProfileMenu profileMenu;
     private TitlesMenu titlesMenu;
+    private ChallengesMenu challengesMenu;
+    /** The achievements of the players (/achievements). */
+    private PlayerAchievements achievements;
+    /** The ten best of each ranked ELO, season by season (/halloffame). */
+    private HallOfFame hallOfFame;
     private Social social;
     private CosmeticEffects cosmetics;
     private Punishments punishments;
@@ -106,13 +140,22 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     private final Set<UUID> arrivedOnce = new HashSet<>();
     /** The players leaving their game themselves (/spawn): not put back in a queue on their own. */
     private final Set<UUID> leaving = new HashSet<>();
+    /** The opponents of each player's last game, for /report alone after it. */
+    private final Map<UUID, List<UUID>> lastOpponents = new HashMap<>();
     /** The mode the Play again paper queues, for each player back from a game (see NextGame). */
     private final Map<UUID, String> playAgain = new HashMap<>();
     /** Until when the Play again paper stays in the hotbar (then [PLAY AGAIN] and /playagain only). */
     private final Map<UUID, Long> paperUntil = new HashMap<>();
+    /** The items of other plugins in the last slot of the hotbar (setHotbarExtra), and their right click. */
+    private final Map<UUID, ItemStack> extraItems = new HashMap<>();
+    private final Map<UUID, java.util.function.Consumer<Player>> extraUses = new HashMap<>();
     /** How long the Play again paper stays in the hotbar after a game. */
     static final long PLAY_AGAIN_PAPER_MS = 10000L;
     private final NextGame nextGame = new NextGame(this);
+    /** The line above the hotbar: where the player stands (watching, a game to rejoin, the queue). */
+    private final StatusBar statusBar = new StatusBar(this);
+    /** The players who wait in a queue without a move for 5 minutes leave it. */
+    private final QueueIdle queueIdle = new QueueIdle(this);
     /** The seconds a won game lasts after its end (fin-de-partie-secondes). */
     private int endSeconds = 3;
     /** The ranked queues closed for a while after a forfeit (file.abandon-classe-minutes). */
@@ -147,6 +190,33 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
     }
 
+    /** config.yml, read as UTF-8 ({@link Utf8Config}): Bukkit 1.8 reads it in the system's charset. */
+    private FileConfiguration utf8Config;
+
+    @Override
+    public FileConfiguration getConfig() {
+        if (utf8Config == null) {
+            reloadConfig();
+        }
+        return utf8Config;
+    }
+
+    @Override
+    public void reloadConfig() {
+        utf8Config = Utf8Config.read(new File(getDataFolder(), "config.yml"), getResource("config.yml"), getLogger());
+    }
+
+    @Override
+    public void saveConfig() {
+        File file = new File(getDataFolder(), "config.yml");
+        try {
+            Files.createDirectories(getDataFolder().toPath());
+            Files.write(file.toPath(), getConfig().saveToString().getBytes(StandardCharsets.UTF_8));
+        } catch (IOException e) {
+            getLogger().log(Level.SEVERE, "Could not save " + file, e);
+        }
+    }
+
     @Override
     public void onEnable() {
         saveDefaultConfig();
@@ -154,8 +224,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         try {
             settings = LobbySettings.load(getConfig());
             server = ServerSettings.load(getConfig());
+            LobbySettings.checkRanks(settings.npcs(), server.ranks());
             endSeconds = Math.max(0, Math.min(10, getConfig().getInt("fin-de-partie-secondes", 3)));
             rankedBans = new RankedBans(getConfig().getInt("file.abandon-classe-minutes", 5));
+            ownerSettings = OwnerTools.Settings.read(getConfig().getConfigurationSection("outils-owner"));
         } catch (IllegalArgumentException e) {
             getLogger().severe("config.yml is invalid, RagoLobby is disabled: " + e.getMessage());
             getServer().getPluginManager().disablePlugin(this);
@@ -211,6 +283,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         stats = new StatsService(this, settings.defaultRating(), settings.levels(), server, writer, this::write, this::xpChanged);
         weekly = readWeekly();
         queues.setBook(stats.book());
+        queues.setPreGame(server.preGame());
         names = new NameLooks(stats.book(), server);
         ranks = new NetworkRanks(stats.book(), names);
         ranks.setTitles(id -> {
@@ -222,11 +295,19 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         boosters = new XpBoosters(this, profiles, stats.book(), state);
         // The rank's boost (PREMIUM: x1.5), times 2 while an XP booster runs.
         stats.book().setBoost(id -> names.xpBoost(id) * boosters.multiplier(id));
+        // RagoBot has no stats of its own: its games count for the players against it
+        stats.book().setCounted(id -> !RagoBots.isBot(id));
+        // FUN PRACTICE out of the totals: the leaderboards, the head of the stats (Abel, 29/11)
+        java.util.Set<String> outOfStats = settings.outOfStats();
+        stats.book().setInTotals(mode -> !outOfStats.contains(mode));
         queues.setPriorities(names::queuePriority);
+        queues.setAccepts(this::acceptsPing);
         stats.setCoinBoost(boosters::coinMultiplier);
         stats.setPrestiges(this::prestige);
+        stats.setStreaks(this::streakHeard);
         social = new Social(this, stats, profiles);
         punishments = new Punishments(this, stats.book(), writer, this::write);
+        punishments.setBanListener(stats::banned);
         punishments.load();
         staff = new StaffTools(this, server, punishments);
         visibility.setVanish(staff::vanished);
@@ -235,19 +316,29 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         parties = new Parties(this, partyBook, state, ranks);
         parties.setQueues(queues);
         parties.setGate(social::acceptsParty);
+        clans = readClans();
+        ranks.setClanTags(clans::shownTag);
         kits = new KitLayouts(this, writer, this::write);
         hypixel = new HypixelProfiles(this, settings.hypixelKey(), writer, this::write);
         hypixel.setOnImported(id -> gettingStarted(id, GettingStarted.Step.QUICK_BUY));
         kitEditor = new KitEditor(this, settings, kits, state, this::giveHotbar, hypixel);
         menu = new ModeMenu(settings, queues, stats.book());
         scoreboard = new LobbyScoreboard(settings, queues, stats.book(), state, names);
+        scoreboard.setClanTags(clans::shownTag);
         duels = new DuelRequests(settings, state, queues);
         duels.setGate(social::acceptsDuel);
         duels.setFrozen(this::isFrozen);
         menu.setDuels(duels);
+        partyDuels = new PartyDuels(settings, state, queues, partyBook, ranks);
+        partyDuels.setGate(social::acceptsDuel);
+        partyDuels.setFrozen(this::isFrozen);
+        menu.setPartyDuels(partyDuels);
         firstJoin = new FirstJoinMenu(this, settings, queues, menu);
         // once every file is read: the week may have turned while the server was off
         stats.load(this::checkWeek);
+        // then, once ever: every player's stats start again from nothing (the owner, 23/11/2026),
+        // a copy of them kept
+        stats.resetStatsOnce(STATS_RESET);
         fakes = new FakeEntities(this, world);
         fakes.start();
         getServer().getPluginManager().registerEvents(fakes, this);
@@ -273,11 +364,29 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         titlesMenu = new TitlesMenu(settings, profiles);
         titlesMenu.setBack((p, right) -> profileMenu.open(p));
         profileMenu.setTitles(titlesMenu);
+        challengesMenu = new ChallengesMenu(profiles);
+        challengesMenu.setBack((p, right) -> titlesMenu.open(p));
+        // Bed Wars Challenges out of the menus (Abel, 8/12: « Ranked Bedwars Challenge : Enlever »): its titles stay, no Play
+        ModeDisplay challenges = settings.display(ChallengesMenu.MODE);
+        if (challenges != null && !challenges.hidden()) {
+            challengesMenu.setPlay((p, right) -> openModesOf(p, ChallengesMenu.MODE));
+        }
+        titlesMenu.setChallenges(challengesMenu);
+        achievements = new PlayerAchievements(stats, id -> {
+            GameMode mode = settings.catalog().get(id);
+            return mode != null && mode.ranked();
+        });
+        achievements.setBack((p, right) -> profileMenu.open(p));
+        profileMenu.setAchievements(achievements);
+        hallOfFame = new HallOfFame(stats, this::settings, () -> server().season());
+        statsDisplays.setHallOfFame(hallOfFame);
         statsMenu.setTitles(server.titles());
         store = new StoreMenu(profiles, stats.book(), shop, styleMenu, boosters);
         shop.setStore(store::open);
         npcs = new LobbyNpcs(settings, state, points, queues, menu, fakes, statsDisplays);
-        npcs.setStore(store::open);
+        // the Shop NPC opens the Rago Shop, as the emerald does (Abel, 29/11: « Le PNJ shop doit
+        // afficher le Menu Shop comme dans L'emerald »); the starter pack is its chest, and /pack
+        npcs.setShop(shop::open);
         // -Drago.mineskin.api=... points the signing elsewhere (a test server); MineSkin else.
         npcSkins = new NpcSkins(this, System.getProperty("rago.mineskin.api", MineSkin.API), settings.mineskinKey(), this::write);
         List<String> skinIds = new ArrayList<>();
@@ -289,7 +398,41 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         skinIds.add(QuestsNpc.SKIN);
         npcSkins.load(skinIds);
         npcs.setSkins(npcSkins::get);
+        // skin-joueur: the skin of a Minecraft account, read from Mojang (skins-joueurs.yml keeps it)
+        accountSkins = new AccountSkins(this, this::write);
+        accountSkins.load();
+        npcs.setAccountSkins(accountSkins::get);
+        npcs.setRanks(id -> server.ranks().get(id));
         getServer().getPluginManager().registerEvents(npcs, this);
+        // RagoBot wears the skin of its account (qRago), from the same file
+        bots = new RagoBots(this, settings.bots(), state, partyBook, accountSkins::get);
+        partyBook.setMayLead(id -> !RagoBots.isBot(id));
+        parties.setBots(bots);
+        getServer().getPluginManager().registerEvents(bots, this);
+        // outils-owner: the Owner's test tools (/owner), for their account only
+        ownerTools = new OwnerTools(this, state, ownerSettings);
+        getServer().getPluginManager().registerEvents(ownerTools, this);
+        getCommand("owner").setExecutor(ownerTools);
+        getCommand("owner").setTabCompleter(ownerTools);
+        // coupe-rago: the Rago Cup (/cup); bad values stop the cup alone, not the lobby
+        CupSettings cupSettings;
+        try {
+            cupSettings = CupSettings.read(getConfig().getConfigurationSection("coupe-rago"));
+        } catch (IllegalArgumentException e) {
+            getLogger().severe("config.yml: " + e.getMessage() + ": the Rago Cup is off");
+            cupSettings = null;
+        }
+        CupHistory cupHistory = new CupHistory(new File(getDataFolder(), CupHistory.FILE_NAME), this::write);
+        try {
+            cupHistory.load();
+        } catch (Exception e) {
+            getLogger().severe(CupHistory.FILE_NAME + " could not be read (" + e.getMessage() + "): it is kept as it is,"
+                    + " the cups played now are not written in it");
+        }
+        cup = new RagoCup(this, cupSettings, cupHistory);
+        getCommand("cup").setExecutor(cup);
+        getCommand("cup").setTabCompleter(cup);
+        scoreboard.setCupLines(cup::sidebar);
 
         getServer().getPluginManager().registerEvents(new LobbyListener(this, state, visibility), this);
         // every world of the server: the lobby's, the maps, the arenas (those loaded later too: the listener)
@@ -303,6 +446,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         getServer().getPluginManager().registerEvents(staff, this);
         getServer().getPluginManager().registerEvents(ranks, this);
         getServer().getPluginManager().registerEvents(parties, this);
+        getServer().getPluginManager().registerEvents(clans, this);
         getServer().getPluginManager().registerEvents(cosmetics, this);
         getServer().getPluginManager().registerEvents(info, this);
         getServer().getPluginManager().registerEvents(new PearlGuard(), this);
@@ -310,20 +454,27 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         getServer().getPluginManager().registerEvents(gadgets, this);
         nicks = new Nicks();
         nicks.start();
+        clones = new PlayerClones(this);
+        clones.start();
+        figures = new GhostFigures(this);
+        figures.start();
         profiles.names().setNicks(nicks::nick);
         headLines = new HeadLines(world, this::headLine);
         headLines.start();
+        scoreboard.setLevelAbove(world, this::levelAbove);
         getServer().getPluginManager().registerEvents(headLines, this);
         cosmetics.start();
         getServer().getPluginManager().registerEvents(kitEditor, this);
+        getServer().getPluginManager().registerEvents(queueIdle, this);
+        getServer().getPluginManager().registerEvents(new HelpMenu(this), this);
         replays = new ReplayService(this, getConfig());
         if (replays.enabled()) {
             getServer().getPluginManager().registerEvents(replays, this);
             replays.start();
         }
         LobbyCommands commands = new LobbyCommands(this);
-        for (String name : new String[] {"lobby", "spawn", "playagain", "queue", "play", "duel", "hypixel", "party", "pc", "chat",
-                "replay"}) {
+        for (String name : new String[] {"lobby", "spawn", "playagain", "queue", "play", "ranked", "duel", "hypixel", "party", "pc",
+                "chat", "replay", "privategame", "rejoin", "clan", "clanchat", "forcestart"}) {
             getCommand(name).setExecutor(commands);
             getCommand(name).setTabCompleter(commands);
         }
@@ -338,6 +489,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             seconds++;
             queues.tick();
             parties.tick();
+            clans.tick();
             social.expire();
             staff.tick(seconds);
             info.tick(seconds);
@@ -347,14 +499,28 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
                 ranks.refresh(player);
             }
             scoreboard.updateAll();
+            queueIdle.tick();
+            statusBar.tick();
             headLines.tick();
+            bots.second();
+            ownerTools.second();
+            cup.tick();
             menu.refreshOpen();
             npcs.update();
             if (seconds % 20 == 0) {
                 checkWeek();
             }
+            if (seconds % PlayerAchievements.CHECK_SECONDS == 0) {
+                for (Player player : getServer().getOnlinePlayers()) {
+                    if (!RagoBots.isBot(player)) {
+                        achievements.check(player);
+                    }
+                }
+            }
         }, 20L, 20L);
         getServer().getScheduler().runTaskTimer(this, fakes::tick, 10L, 10L);
+        // RagoBot plays each tick, as a client sends its moves each tick
+        getServer().getScheduler().runTaskTimer(this, bots::tick, 1L, 1L);
         getServer().getScheduler().runTaskTimer(this, billboards::tick, 1L, 1L);
         // In a game, the health under the names: a hit shows at once.
         getServer().getScheduler().runTaskTimer(this, scoreboard::updateHealth, 20L, 1L);
@@ -366,10 +532,13 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             names.advance();
             scoreboard.updateListNames();
         }, 16L, 6L);
-        daily = new DailyChest(profiles);
+        daily = new DailyChest(this, profiles);
+        shop.setDaily(daily);
         questsNpc = new QuestsNpc(stats.book(), server, levelMenu::openQuests);
         questsNpc.setStartSteps(this::gettingStartedSteps);
         questsNpc.setSkins(npcSkins::get);
+        // a skin of an account that changed since the last start: the NPCs are placed again
+        accountSkins.onChange(this::placeDecor);
         int placed = placeDecor();
         List<String> missing = npcs.missingPoints();
         getLogger().info(placed + " NPCs and leaderboards placed" + (missing.isEmpty() ? ""
@@ -385,7 +554,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             hypixel.load(player.getUniqueId());
             profiles.apply(player);
             arrivedOnce.add(player.getUniqueId());
-            sendToLobby(player);
+            sendToLobby(player, true);
         }
         getLogger().info("Lobby in the world " + world.getName() + ", " + settings.modes().size() + " modes: "
                 + settings.catalog().all());
@@ -396,6 +565,18 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     @Override
     public void onDisable() {
         getServer().getServicesManager().unregisterAll(this);
+        if (cup != null) {
+            // no podium nor record: the games on play on as ordinary games
+            cup.shutdown();
+        }
+        if (daily != null) {
+            // a Daily Chest that spins gives its reward, saved with the others below
+            daily.stop();
+        }
+        if (bots != null) {
+            // no RagoBot without its plugin: it would stand still
+            bots.removeAll();
+        }
         if (replays != null && replays.enabled()) {
             replays.stop();
         }
@@ -404,6 +585,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         if (fakes != null) {
             fakes.stop();
+        }
+        if (clones != null) {
+            clones.stop();
+        }
+        if (figures != null) {
+            figures.stop();
         }
         if (kitEditor != null) {
             kitEditor.closeAll();
@@ -433,6 +620,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         if (npcSkins != null) {
             npcSkins.stop();
+        }
+        if (accountSkins != null) {
+            accountSkins.stop();
         }
         if (writer != null) {
             writer.shutdown();
@@ -495,8 +685,17 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     // --- Players --------------------------------------------------------------------------------
 
+    /** Back from a game, /spawn or /l: to the point of point-retour: (the spawn without it). */
     @Override
     public void sendToLobby(Player player) {
+        sendToLobby(player, false);
+    }
+
+    /**
+     * Into the lobby: on joining the server, to the spawn; else (back from a game, /spawn, /l) to
+     * the return point when it is placed (Abel, 1/12), the spawn without it.
+     */
+    void sendToLobby(Player player, boolean joining) {
         UUID id = player.getUniqueId();
         final String lastMode = state.gameOf(id);
         final List<UUID> lastOpponents = new ArrayList<>(state.opponentsOf(id));
@@ -506,6 +705,15 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (fromGame) {
             // the paper of the game before goes: NextGame gives the one of this game
             playAgain.remove(id);
+            if (!lastOpponents.isEmpty()) {
+                this.lastOpponents.put(id, lastOpponents);
+            }
+            // the first of the modes played recently, in the bottom row of the compass
+            PlayerStats profile = profiles == null ? null : profiles.of(player);
+            if (profile != null && !lastMode.equals(profile.recentModes().isEmpty() ? null : profile.recentModes().get(0))) {
+                profile.played(lastMode);
+                stats.save(profile);
+            }
         }
         state.leaveGame(player.getUniqueId());
         scoreboard.setGameLines(player.getUniqueId(), null);
@@ -513,7 +721,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (state.isBuilding(player)) {
             state.toggleBuilding(player.getUniqueId());
         }
-        player.teleport(state.spawn());
+        player.teleport(joining ? state.spawn() : returnSpot());
         resetForLobby(player);
         if (fromGame || !arrivedOnce.contains(player.getUniqueId())) {
             arrivedOnce.add(player.getUniqueId());
@@ -522,11 +730,37 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         if (fromGame) {
             // after the game's last words (XP, points, ELO): [PLAY AGAIN], [REMATCH]
             getServer().getScheduler().runTaskLater(this, () -> nextGame.offer(player, lastMode, lastOpponents, left), 20L);
+        } else if (joining) {
+            // back on the server while the game they left with /l still waits for them: [REJOIN]
+            getServer().getScheduler().runTaskLater(this, () -> {
+                if (player.isOnline() && state.isInLobby(player) && queues.rejoinable(player)) {
+                    nextGame.offerRejoin(player);
+                }
+            }, 40L);
         }
         if (replays != null && replays.enabled()) {
             // the [REPLAY] clicked at the end of the game
             replays.backInLobby(player);
         }
+    }
+
+    /** The players /report alone lists: the opponents of the player's game, else of their last one. */
+    List<UUID> opponentsToReport(Player player) {
+        UUID id = player.getUniqueId();
+        if (state.isInGame(player) && !state.isWatching(id)) {
+            List<UUID> now = new ArrayList<>(state.opponentsOf(id));
+            if (!now.isEmpty()) {
+                return now;
+            }
+        }
+        List<UUID> last = lastOpponents.get(id);
+        return last == null ? Collections.<UUID>emptyList() : last;
+    }
+
+    /** Where players come back to the lobby: the return point, else the spawn. */
+    private Location returnSpot() {
+        SpawnPoint back = points.get(settings.returnPoint());
+        return back == null ? state.spawn() : back.in(state.world());
     }
 
     /** The player's own sky (/settings): the server's noon, a sunset or the night. */
@@ -634,6 +868,51 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
     }
 
+    /**
+     * A win streak the whole server hears of (series:): a step reached, or one that a loss ended,
+     * with who ended it in a 1v1. Not told of a nicked player's own streak; a nicked winner shows
+     * under their nick, as a player without a rank.
+     */
+    /**
+     * True if the player accepts to play with the other in a queue not ranked: the other's ping is
+     * within what the player allows in /settings (any for a player offline or without a profile).
+     */
+    private boolean acceptsPing(UUID one, UUID other) {
+        PlayerStats profile = stats.book().get(one);
+        if (profile == null || profile.maxPing() == OpponentPing.ANY) {
+            return true;
+        }
+        Player opponent = getServer().getPlayer(other);
+        return opponent == null || OpponentPing.allows(profile.maxPing(), LobbyScoreboard.pingOf(opponent));
+    }
+
+    private void streakHeard(UUID id, GameMode mode, int streak, List<UUID> endedBy) {
+        if (names.nick(id) != null) {
+            return;
+        }
+        PlayerStats known = stats.book().get(id);
+        Player online = getServer().getPlayer(id);
+        String who = names.display(id, online != null ? online.getName() : known != null ? known.name() : "?");
+        if (endedBy == null) {
+            getServer().broadcastMessage(WinStreaks.reached(who, streak, mode.name()));
+            return;
+        }
+        String by = null;
+        if (endedBy.size() == 1) {
+            UUID winner = endedBy.get(0);
+            String nick = names.nick(winner);
+            PlayerStats winnerStats = stats.book().get(winner);
+            Player winnerOnline = getServer().getPlayer(winner);
+            String real = winnerOnline != null ? winnerOnline.getName() : winnerStats != null ? winnerStats.name() : null;
+            if (nick != null) {
+                by = Ranks.DEFAULT.prefix() + Ranks.DEFAULT.nameColour() + nick;
+            } else if (real != null) {
+                by = names.display(winner, real);
+            }
+        }
+        getServer().broadcastMessage(WinStreaks.endedBy(who, streak, mode.name(), by));
+    }
+
     /** A player's Network XP changed: their rank in the chat, their XP bar in the lobby, the sidebars. */
     private void xpChanged(UUID id) {
         Player player = getServer().getPlayer(id);
@@ -655,6 +934,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     /** The player belongs to a game from now on: sees and is seen by everyone. */
     void enterGame(Player player, String modeId) {
         state.enterGame(player.getUniqueId(), modeId);
+        // back in the game they left (or in a new one of its mode): none of it waits for them any more
+        rankedBans.cameBack(player.getUniqueId(), modeId);
         gameKills.remove(player.getUniqueId());
         staff.unvanishForGame(player);
         player.closeInventory();
@@ -675,6 +956,17 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         visibility.showAll(player);
     }
 
+    /** Back on the server, into the game of this mode that waited for them: in it again, out of the queues. */
+    @Override
+    public boolean backInGame(Player player, String modeId) {
+        if (queues.hostOf(modeId) == null) {
+            return false;
+        }
+        queues.leave(player, false);
+        enterGame(player, modeId);
+        return true;
+    }
+
     /** The game did not start after all. */
     void cancelGame(Player player) {
         state.leaveGame(player.getUniqueId());
@@ -688,6 +980,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
     }
 
+    @Override
+    public void leaveGame(Player player) {
+        goToSpawn(player);
+    }
+
     /** /spawn: back to the lobby, through the game's host when in a game. */
     void goToSpawn(Player player) {
         if (replays != null && replays.leave(player)) {
@@ -696,9 +993,14 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         String modeId = state.gameOf(player.getUniqueId());
         MatchHost host = modeId == null ? null : queues.hostOf(modeId);
         if (host != null) {
+            // a ranked game they play: if it goes on and waits for them (Bed Wars), a forfeit there later counts
+            boolean rated = playsRated(player.getUniqueId(), modeId);
             leaving.add(player.getUniqueId());
             try {
                 host.abandon(player);
+                if (rated && host.rejoinable(player)) {
+                    rankedBans.awayFrom(player.getUniqueId(), modeId, System.currentTimeMillis());
+                }
                 if (state.isInGame(player)) {
                     // The host did not give the player back: do it, the lobby must stay reachable.
                     sendToLobby(player);
@@ -760,9 +1062,12 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     void forget(Player player) {
         final UUID id = player.getUniqueId();
         Runnable[] steps = {
+            () -> daily.forget(player),
             () -> arrivedOnce.remove(id),
             () -> info.forget(id),
             () -> social.announce(player, false),
+            () -> clans.announce(player, false),
+            () -> clans.forget(id),
             () -> staff.quit(player),
             () -> social.forget(id),
             () -> profiles.forget(id),
@@ -770,10 +1075,14 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             () -> gameKills.remove(id),
             () -> playAgain.remove(id),
             () -> paperUntil.remove(id),
+            () -> extraItems.remove(id),
+            () -> extraUses.remove(id),
+            () -> cup.forget(id),
             () -> kitEditor.forget(id),
             () -> kits.forget(id),
             () -> hypixel.forget(id),
             () -> statsDisplays.forget(id),
+            () -> parties.leaving(player),
             () -> ranks.forget(id),
             () -> queues.forget(id),
             () -> parties.forget(id),
@@ -782,6 +1091,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             () -> gadgets.forget(id),
             () -> nicks.forget(id),
             () -> scoreboard.forget(id),
+            () -> awayFromRanked(id),
             () -> state.forget(id),
         };
         for (Runnable step : steps) {
@@ -849,6 +1159,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             case PLAY_AGAIN:
                 playAgain(player);
                 break;
+            case MAP_VOTE:
+                queues.openPreGame(player);
+                break;
             case KIT_EDITOR:
                 kitEditor.openModes(player);
                 break;
@@ -879,7 +1192,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         inventory.setItem(HotbarItem.FIREBALL.slot(), HotbarItem.FIREBALL.create());
         HotbarItem gadget = gadgetOf(player);
         inventory.setItem(gadget.slot(), gadget.create());
-        if (queues.queueOf(player) != null) {
+        if (queues.inPreGame(player)) {
+            inventory.setItem(HotbarItem.MAP_VOTE.slot(), HotbarItem.MAP_VOTE.create());
+        } else if (queues.queueOf(player) != null) {
             inventory.setItem(HotbarItem.LEAVE_QUEUE.slot(), HotbarItem.LEAVE_QUEUE.create());
         } else {
             ItemStack paper = playAgainPaper(player);
@@ -888,8 +1203,42 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             }
         }
         inventory.setItem(HotbarItem.SHOP.slot(), HotbarItem.SHOP.create());
-        inventory.setItem(HotbarItem.PROFILE.slot(), ownHead(player));
+        ItemStack extra = extraItems.get(player.getUniqueId());
+        inventory.setItem(HotbarItem.PROFILE.slot(), extra != null ? extra.clone() : ownHead(player));
         player.updateInventory();
+    }
+
+    @Override
+    public void setHotbarExtra(Player player, ItemStack item, java.util.function.Consumer<Player> onUse) {
+        UUID id = player.getUniqueId();
+        if (item == null || onUse == null) {
+            if (extraItems.remove(id) == null) {
+                return;
+            }
+            extraUses.remove(id);
+        } else {
+            extraItems.put(id, item.clone());
+            extraUses.put(id, onUse);
+        }
+        if (player.isOnline() && state.isProtected(player)) {
+            giveHotbar(player);
+        }
+    }
+
+    /**
+     * A right click with this item in the lobby: true if it is this player's item of another plugin
+     * (setHotbarExtra), whose use then runs.
+     */
+    boolean useExtra(Player player, ItemStack item) {
+        ItemStack extra = extraItems.get(player.getUniqueId());
+        if (item == null || extra == null || !extra.isSimilar(item)) {
+            return false;
+        }
+        java.util.function.Consumer<Player> use = extraUses.get(player.getUniqueId());
+        if (use != null) {
+            use.accept(player);
+        }
+        return true;
     }
 
     /**
@@ -1056,13 +1405,21 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     /**
      * The NPCs, the leaderboards, then the daily chest and the quests NPC beside it, on their
-     * points, and the billboards. The number of NPCs placed.
+     * points, the billboards and the texts (textes:, the thank-you text). The number of NPCs placed.
      */
     private int placeDecor() {
         int placed = npcs.spawnAll();
-        daily.place(points, state.world(), fakes);
-        questsNpc.place(points, state.world(), state.spawn(), fakes);
+        daily.place(points, settings.dailyPoint(), state.world(), fakes);
+        questsNpc.place(points, settings.questsPoint(), settings.dailyPoint(), state.world(), state.spawn(), fakes);
         billboards.place(points, state.spawn(), fakes);
+        for (LobbyText text : settings.texts()) {
+            SpawnPoint point = points.get(text.point);
+            if (point != null) {
+                List<String> lines = text.lines;
+                fakes.add(new FakeHologram(point.in(state.world()).add(0, LobbyText.BOTTOM, 0), lines.size(),
+                        viewer -> lines, null));
+            }
+        }
         for (PluginBoard board : pluginBoards.values()) {
             SpawnPoint point = points.get(board.point);
             if (point != null) {
@@ -1132,6 +1489,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     @Override
     public void unregisterHosts(Plugin plugin) {
         queues.unregister(plugin);
+        if (menu != null) {
+            menu.dropRecords(plugin);
+        }
         for (java.util.Iterator<PluginBoard> boards = pluginBoards.values().iterator(); boards.hasNext();) {
             PluginBoard board = boards.next();
             if (board.plugin.equals(plugin)) {
@@ -1182,6 +1542,44 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     public Set<UUID> friends(UUID player) {
         PlayerStats profile = stats.book().get(player);
         return profile == null ? Collections.<UUID>emptySet() : Collections.unmodifiableSet(new HashSet<>(profile.friends()));
+    }
+
+    // --- The clans -----------------------------------------------------------------------------
+
+    /**
+     * The clans of clans.yml. If it cannot be read, or only part of it, it is kept aside first
+     * (clans-unreadable-<time>.yml): nothing of it is lost when the clans are written again; if it
+     * cannot even be kept aside, nothing is written over it until the next start.
+     */
+    private Clans readClans() {
+        File file = new File(getDataFolder(), ClanBook.FILE_NAME);
+        ClanBook book = new ClanBook();
+        String problem = null;
+        Exception cause = null;
+        if (file.isFile()) {
+            try {
+                book = ClanBook.fromYaml(new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8));
+                if (!book.leftOut().isEmpty()) {
+                    problem = "part of it could not be read (" + String.join("; ", book.leftOut()) + ")";
+                }
+            } catch (IOException | org.bukkit.configuration.InvalidConfigurationException e) {
+                problem = "it could not be read, the clans start empty";
+                cause = e;
+            }
+        }
+        StatsService.Writer saver = this::write;
+        if (problem != null) {
+            File aside = new File(getDataFolder(), "clans-unreadable-" + System.currentTimeMillis() + ".yml");
+            try {
+                Files.copy(file.toPath(), aside.toPath());
+                getLogger().log(Level.SEVERE, ClanBook.FILE_NAME + ": " + problem + "; the file is kept as " + aside.getName(), cause);
+            } catch (IOException copy) {
+                getLogger().log(Level.SEVERE, ClanBook.FILE_NAME + ": " + problem + "; it could not be kept aside, so nothing is"
+                        + " written over it until the next start", cause);
+                saver = (where, text) -> { };
+            }
+        }
+        return new Clans(this, stats, book, file, saver);
     }
 
     // --- The leaderboards of the week -----------------------------------------------------------
@@ -1303,6 +1701,17 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return state.isInGame(player);
     }
 
+    /** Read on the player's connection (see TeleportCheck). */
+    private TeleportCheck teleports;
+
+    @Override
+    public boolean teleportTaken(Player player) {
+        if (teleports == null) {
+            teleports = new TeleportCheck(getLogger());
+        }
+        return teleports.taken(player);
+    }
+
     @Override
     public boolean queue(Player player, String modeId) {
         GameMode mode = settings.catalog().get(modeId);
@@ -1316,6 +1725,16 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             return true;
         }
         menu.open(player);
+        return true;
+    }
+
+    @Override
+    public boolean openMaps(Player player, String modeId) {
+        GameMode mode = settings.catalog().get(modeId);
+        if (mode == null || !queues.isPlayable(modeId) || queues.mapsOf(mode).size() < 2) {
+            return false;
+        }
+        menu.openMaps(player, mode);
         return true;
     }
 
@@ -1337,14 +1756,44 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     /**
+     * True if the player plays (does not watch) a game of this ranked mode that moves the ELO: from
+     * the queue, not a party's private game nor a /duel.
+     */
+    private boolean playsRated(UUID player, String modeId) {
+        GameMode mode = settings.catalog().get(modeId);
+        return mode != null && mode.ranked() && !state.isWatching(player) && !state.isInPrivateGame(player)
+                && !state.isUnrated(player);
+    }
+
+    /**
+     * Off the server in the middle of a ranked game, which may go on and wait for them (Bed Wars): the
+     * lobby forgets the game, but their forfeit there, if they do not come back in time, counts.
+     */
+    private void awayFromRanked(UUID player) {
+        String modeId = state.gameOf(player);
+        if (modeId != null && playsRated(player, modeId)) {
+            rankedBans.awayFrom(player, modeId, System.currentTimeMillis());
+        }
+    }
+
+    /**
      * A forfeit in a game that moves the ELO (a ranked mode, from the queue, not a party's private
-     * game nor a /duel): the ranked queues are closed to the player for a while.
+     * game nor a /duel): the ranked queues are closed to the player for a while. Also out of such a
+     * game that waited for them (off the server, or back in the lobby with /spawn in Bed Wars) when
+     * they do not come back in time, though the lobby forgot it.
      */
     @Override
     public void forfeited(String modeId, UUID player) {
-        GameMode mode = settings.catalog().get(modeId);
-        if (mode == null || !mode.ranked() || !modeId.equals(state.gameOf(player)) || state.isWatching(player)
-                || state.isInPrivateGame(player) || state.isUnrated(player) || rankedBans.minutes() <= 0) {
+        if (cup != null) {
+            cup.forfeited(modeId, player);
+            if (cup.pulling()) {
+                // taken out of their game by the Rago Cup, not left: no ranked ban
+                return;
+            }
+        }
+        boolean away = rankedBans.forfeitedAway(player, modeId, System.currentTimeMillis());
+        if (rankedBans.minutes() <= 0
+                || !away && (!modeId.equals(state.gameOf(player)) || !playsRated(player, modeId))) {
             return;
         }
         rankedBans.forfeited(player, System.currentTimeMillis());
@@ -1359,6 +1808,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void recordMatch(String modeId, List<UUID> winners, List<UUID> losers) {
+        if (cup != null) {
+            cup.result(modeId, winners, losers);
+        }
         GameMode mode = settings.catalog().get(modeId);
         if (mode == null) {
             getLogger().warning("Result of an unknown mode ignored: " + modeId);
@@ -1366,6 +1818,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         if (isPrivate(winners) || isPrivate(losers)) {
             getLogger().info("Private game of a party in " + modeId + ": not counted in the stats");
+            return;
+        }
+        if (isOwnerToolGame(winners) || isOwnerToolGame(losers)) {
+            getLogger().info("Game with an Owner tool in " + modeId + ": not counted in the stats");
             return;
         }
         boolean rated = !isUnrated(winners) && !isUnrated(losers);
@@ -1392,6 +1848,39 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
     }
 
+    @Override
+    public void resetKillsOnce(String name, java.util.Collection<String> modeIds) {
+        if (stats != null) {
+            stats.resetKillsOnce(name, modeIds);
+        }
+    }
+
+    @Override
+    public void recordDraw(String modeId, List<UUID> players) {
+        if (cup != null) {
+            cup.draw(modeId, players);
+        }
+        GameMode mode = settings.catalog().get(modeId);
+        if (mode == null) {
+            getLogger().warning("Draw of an unknown mode ignored: " + modeId);
+            return;
+        }
+        if (players.isEmpty() || isPrivate(players) || isOwnerToolGame(players)) {
+            return;
+        }
+        checkWeek();
+        stats.draw(mode, players);
+        if (mode.teams() == 2 && mode.playersPerTeam() == 1) {
+            // a 1v1 played to the end: "Play a duel" of Getting started
+            for (UUID player : players) {
+                gettingStarted(player, GettingStarted.Step.DUEL);
+            }
+        }
+        for (UUID player : players) {
+            gameKills.remove(player);
+        }
+    }
+
     /** The MVPs of a game: the most kills, at least one. */
     private List<UUID> mvps(List<UUID> winners, List<UUID> losers) {
         List<UUID> all = new ArrayList<>(winners);
@@ -1411,6 +1900,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             }
         }
         return mvps;
+    }
+
+    @Override
+    public int season() {
+        return server == null ? 1 : server.season().number();
     }
 
     @Override
@@ -1436,7 +1930,8 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public int recordFinalKill(String modeId, UUID killer) {
-        if (killer == null || settings.catalog().get(modeId) == null || state.isInPrivateGame(killer)) {
+        if (killer == null || settings.catalog().get(modeId) == null || state.countsNothing(killer)
+                || RagoBots.isBot(killer)) {
             return 0;
         }
         return stats.finalKill(modeId, killer);
@@ -1444,30 +1939,92 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void recordFinalDeath(String modeId, UUID player) {
-        if (player != null && settings.catalog().get(modeId) != null && !state.isInPrivateGame(player)) {
+        if (player != null && settings.catalog().get(modeId) != null && !state.countsNothing(player)
+                && !RagoBots.isBot(player)) {
             stats.finalDeath(modeId, player);
         }
     }
 
     @Override
     public int recordBedBroken(String modeId, UUID player) {
-        if (player == null || settings.catalog().get(modeId) == null || state.isInPrivateGame(player)) {
+        if (player == null || settings.catalog().get(modeId) == null || state.countsNothing(player)
+                || RagoBots.isBot(player)) {
             return 0;
         }
         return stats.bedBroken(modeId, player);
     }
 
     @Override
+    public void challengeCompleted(String modeId, UUID player, Challenge challenge) {
+        if (player == null || challenge == null || settings.catalog().get(modeId) == null || state.countsNothing(player)
+                || RagoBots.isBot(player)) {
+            return;
+        }
+        PlayerStats before = stats.book().get(player);
+        boolean master = before != null && Challenge.allDone(before.challenges());
+        boolean fresh = stats.challengeDone(player, challenge.id);
+        Player online = getServer().getPlayer(player);
+        if (online == null) {
+            return;
+        }
+        if (!fresh) {
+            online.sendMessage(ChatColor.YELLOW + "Challenge kept again: " + ChatColor.GOLD + challenge.displayName
+                    + ChatColor.GRAY + " (its title is yours already: /challenges).");
+            return;
+        }
+        online.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "CHALLENGE COMPLETE! " + ChatColor.YELLOW + challenge.displayName
+                + ChatColor.GRAY + ": the title " + Titles.challengeText(challenge.id) + ChatColor.GRAY
+                + " is yours. Wear it with /challenges.");
+        online.playSound(online.getLocation(), Sound.LEVEL_UP, 1f, 1.2f);
+        PlayerStats after = stats.book().get(player);
+        if (!master && after != null && Challenge.allDone(after.challenges())) {
+            online.sendMessage(ChatColor.LIGHT_PURPLE + "" + ChatColor.BOLD + "EVERY CHALLENGE DONE! " + ChatColor.GRAY
+                    + "The title " + Titles.challengeText(Challenge.MASTER_ID) + ChatColor.GRAY + " is yours too.");
+        }
+    }
+
+    @Override
+    public Set<Challenge> challengesDone(UUID player) {
+        PlayerStats profile = player == null ? null : stats.book().get(player);
+        Set<Challenge> done = EnumSet.noneOf(Challenge.class);
+        if (profile != null) {
+            for (String id : profile.challenges()) {
+                Challenge challenge = Challenge.of(id);
+                if (challenge != null) {
+                    done.add(challenge);
+                }
+            }
+        }
+        return done;
+    }
+
+    @Override
     public void recordKill(String modeId, UUID killer, UUID victim) {
+        recordKill(modeId, killer, victim, false);
+    }
+
+    @Override
+    public void recordKill(String modeId, UUID killer, UUID victim, boolean finalKill) {
+        if (cup != null) {
+            cup.kill(modeId, killer, victim);
+        }
         if (settings.catalog().get(modeId) == null) {
             getLogger().warning("Kill in an unknown mode ignored: " + modeId);
             return;
         }
-        if ((killer != null && state.isInPrivateGame(killer)) || (victim != null && state.isInPrivateGame(victim))) {
+        if ((killer != null && state.countsNothing(killer)) || (victim != null && state.countsNothing(victim))) {
             return;
         }
+        if (RagoBots.isGameBot(victim)) {
+            // a RagoBot of a game's own (Bot Lanes' waves) slain: no kill in anybody's stats
+            return;
+        }
+        if (RagoBots.isGameBot(killer)) {
+            // slain by a RagoBot of a game's own: a death all the same, nobody's kill
+            killer = null;
+        }
         checkWeek();
-        stats.kill(modeId, killer, victim);
+        stats.kill(modeId, killer, victim, finalKill);
         if (killer != null && !killer.equals(victim)) {
             Integer kills = gameKills.get(killer);
             gameKills.put(killer, kills == null ? 1 : kills + 1);
@@ -1481,10 +2038,56 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
             getLogger().warning("XP of an unknown mode ignored: " + modeId);
             return;
         }
-        if (player == null || xp <= 0 || state.isInPrivateGame(player)) {
+        if (player == null || xp <= 0 || state.countsNothing(player) || RagoBots.isBot(player)) {
             return;
         }
         stats.giveXp(player, xp, reason);
+    }
+
+    @Override
+    public void recordPlacing(String modeId, List<List<UUID>> places) {
+        if (cup != null && places != null) {
+            cup.placing(modeId, places);
+        }
+    }
+
+    @Override
+    public boolean cupRunning() {
+        return cup != null && cup.running();
+    }
+
+    @Override
+    public boolean inCup(UUID player) {
+        return cup != null && player != null && cup.contains(player);
+    }
+
+    @Override
+    public boolean cupMode(String modeId) {
+        return cup != null && modeId != null && cup.playsMode(modeId);
+    }
+
+    @Override
+    public void setEventsBusy(BooleanSupplier busy) {
+        eventsBusy = busy == null ? () -> false : busy;
+    }
+
+    /** True while an event of /host (RagoPractice) is announced or played. */
+    boolean eventsBusy() {
+        try {
+            return eventsBusy.getAsBoolean();
+        } catch (RuntimeException e) {
+            getLogger().log(Level.WARNING, "The events of /host could not say whether one is on", e);
+            return false;
+        }
+    }
+
+    /** The item of another plugin in the last slot of this player's hotbar (setHotbarExtra), or null. */
+    ItemStack hotbarExtra(UUID player) {
+        return extraItems.get(player);
+    }
+
+    RagoCup cup() {
+        return cup;
     }
 
     @Override
@@ -1493,14 +2096,151 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public Map<String, Integer> privateSettings(UUID player) {
+        return state.privateSettings(player);
+    }
+
+    @Override
+    public boolean inOwnerToolGame(UUID player) {
+        return state.isOwnerToolGame(player);
+    }
+
+    @Override
     public boolean inPartyPractice(UUID player) {
         return state.isInPractice(player);
+    }
+
+    @Override
+    public boolean sameParty(UUID one, UUID other) {
+        PartyBook.Party party = parties.book().together(one);
+        return party != null && !one.equals(other) && party == parties.book().together(other);
+    }
+
+    @Override
+    public void botGoal(UUID bot, Location goal) {
+        if (bots != null) {
+            bots.goal(bot, goal);
+        }
+    }
+
+    @Override
+    public gg.rago.lobby.api.PlayerClone spawnClone(Player owner, Location at, ItemStack held,
+            java.util.Collection<? extends Player> viewers, java.util.function.Consumer<Player> onHit) {
+        return clones == null ? null : clones.spawn(owner, at, held, viewers, onHit);
+    }
+
+    @Override
+    public gg.rago.lobby.api.GhostFigure spawnFigure(String name, String skinValue, String skinSignature, Location at,
+            java.util.Collection<? extends Player> viewers) {
+        return figures == null ? null : figures.spawn(name, skinValue, skinSignature, at, viewers);
+    }
+
+    @Override
+    public String[] ghostLook(Player player) {
+        String nick = nicks == null ? null : nicks.nick(player.getUniqueId());
+        // a nicked player's ghost keeps the nick, and no skin of theirs (as in the replays)
+        Skin skin = nick == null ? Skin.of(player) : null;
+        return new String[] {nick == null ? player.getName() : nick, skin == null ? "" : skin.value(),
+            skin == null ? "" : skin.signature()};
+    }
+
+    @Override
+    public boolean banned(UUID player) {
+        return punishments != null && punishments.ban(player) != null;
+    }
+
+    @Override
+    public boolean ratedGame(UUID player) {
+        String modeId = state.gameOf(player);
+        return modeId != null && playsRated(player, modeId);
+    }
+
+    @Override
+    public void recordRace(String modeId, UUID player, int outcome, UUID ghostOwner, boolean rated) {
+        GameMode mode = settings.catalog().get(modeId);
+        if (mode == null || stats == null) {
+            getLogger().warning("Race of an unknown mode ignored: " + modeId);
+            return;
+        }
+        List<UUID> racer = Collections.singletonList(player);
+        if (isPrivate(racer) || isOwnerToolGame(racer)) {
+            return;
+        }
+        // the lobby may have forgotten a player who left the race: the game says whether it was rated
+        checkWeek();
+        stats.raced(mode, player, outcome, ghostOwner, rated && !isUnrated(racer));
+        if (outcome > 0) {
+            cosmetics.win(player);
+        }
+        gameKills.remove(player);
+    }
+
+    @Override
+    public Player summonBot(String mode, Location at, boolean strong) {
+        return bots == null ? null : bots.summon(mode, at, strong);
+    }
+
+    @Override
+    public void botTarget(UUID bot, Player target) {
+        if (bots != null) {
+            bots.target(bot, target);
+        }
+    }
+
+    @Override
+    public void dismissBot(UUID bot) {
+        if (bots != null) {
+            bots.dismiss(bot);
+        }
+    }
+
+    @Override
+    public void botSkill(UUID bot, boolean strong) {
+        if (bots != null) {
+            bots.skill(bot, strong);
+        }
+    }
+
+    @Override
+    public void teamsChanged(List<List<UUID>> teams) {
+        for (Map.Entry<UUID, List<UUID>> opponents : opponentsOf(teams).entrySet()) {
+            if (state.gameOf(opponents.getKey()) != null) {
+                state.setOpponents(opponents.getKey(), opponents.getValue());
+            }
+        }
+    }
+
+    /** For each player of these teams, the players of the other teams. */
+    static Map<UUID, List<UUID>> opponentsOf(List<List<UUID>> teams) {
+        Map<UUID, List<UUID>> opponents = new LinkedHashMap<>();
+        for (int t = 0; t < teams.size(); t++) {
+            List<UUID> others = new ArrayList<>();
+            for (int o = 0; o < teams.size(); o++) {
+                if (o != t) {
+                    others.addAll(teams.get(o));
+                }
+            }
+            for (UUID player : teams.get(t)) {
+                opponents.put(player, others);
+            }
+        }
+        return opponents;
     }
 
     /** True if one of these players plays a game started without the queue (a /duel). */
     private boolean isUnrated(List<UUID> players) {
         for (UUID player : players) {
             if (state.isUnrated(player)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** True if one of these players plays a game where the Owner had a test tool on (/owner). */
+    private boolean isOwnerToolGame(List<UUID> players) {
+        for (UUID player : players) {
+            if (state.isOwnerToolGame(player)) {
                 return true;
             }
         }
@@ -1578,6 +2318,10 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     @Override
     public void setGameSidebar(Player player, List<String> lines) {
+        if (RagoBots.isGameBot(player)) {
+            // a RagoBot of a game's own (Bot Lanes' waves) has no screen to show it on
+            return;
+        }
         scoreboard.setGameLines(player.getUniqueId(), lines);
         scoreboard.update(player);
     }
@@ -1631,7 +2375,7 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     /** A training of a mode of this lobby, not in a private game: the quests count it. */
     private boolean countsForQuests(Player player, String modeId) {
-        return player != null && settings.catalog().get(modeId) != null && !state.isInPrivateGame(player.getUniqueId());
+        return player != null && settings.catalog().get(modeId) != null && !state.countsNothing(player.getUniqueId());
     }
 
     /** The steps of Getting started on this server: the Hypixel import needs its key, the Discord its link. */
@@ -1642,6 +2386,9 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
 
     /** The player did this step of Getting started: its points the first time, and the next one. */
     void gettingStarted(UUID player, GettingStarted.Step step) {
+        if (RagoBots.isBot(player)) {
+            return;
+        }
         stats.gettingStarted(player, step, gettingStartedSteps());
     }
 
@@ -1653,9 +2400,22 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
     }
 
     @Override
+    public void setModeRecords(Plugin plugin, BiFunction<String, UUID, ModeRecord> records) {
+        if (menu != null && records != null) {
+            menu.setRecords(plugin, records);
+        }
+    }
+
+    @Override
     public void setGameNameTag(Player player, String prefix) {
         // every scoreboard takes it at its next update, within a second
         scoreboard.setGamePrefix(player.getUniqueId(), prefix);
+    }
+
+    @Override
+    public void actionBar(Player player, String text) {
+        // the status bar writes only in the lobby and for spectators: the game has this line to itself
+        ActionBar.send(player, text);
     }
 
     @Override
@@ -1664,24 +2424,42 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return profile == null ? null : profile.hotbar();
     }
 
-    /** The line above the name of a lobby player (none while nicked): what they chose, the ELO by default. */
-    private String headLine(Player player) {
+    /**
+     * What shows above the name of a lobby player: what they chose, the Network level by default (plan
+     * 3.5); null while nicked (nothing).
+     */
+    private HeadLines.Shown headChoice(Player player) {
         UUID id = player.getUniqueId();
         if (nicks.nick(id) != null) {
+            return null;
+        }
+        PlayerStats profile = stats.book().get(id);
+        HeadLines.Shown shown = HeadLines.Shown.chosen(profile == null ? null : profile.headLine());
+        if (shown == HeadLines.Shown.MESSAGE && (profile.headMessage() == null || !player.hasPermission("rago.perk.message"))
+                || shown == HeadLines.Shown.TITLE && !server.titles().on()) {
+            shown = HeadLines.Shown.DEFAULT;
+        }
+        return shown;
+    }
+
+    /** In the lobby, the line above the name of this player shows their level (they are not nicked). */
+    private boolean levelAbove(Player player) {
+        return headChoice(player) == HeadLines.Shown.LEVEL;
+    }
+
+    /** The line above the name of a lobby player (none while nicked): what they chose, the Network level by default. */
+    private String headLine(Player player) {
+        UUID id = player.getUniqueId();
+        HeadLines.Shown shown = headChoice(player);
+        if (shown == null) {
             return "";
         }
         PlayerStats profile = stats.book().get(id);
-        HeadLines.Shown shown = profile == null || profile.headLine() == null ? HeadLines.Shown.ELO
-                : HeadLines.Shown.of(profile.headLine());
-        if (shown == null || shown == HeadLines.Shown.MESSAGE && (profile.headMessage() == null
-                || !player.hasPermission("rago.perk.message")) || shown == HeadLines.Shown.TITLE && !server.titles().on()) {
-            shown = HeadLines.Shown.ELO;
-        }
         Titles.Title title = shown == HeadLines.Shown.TITLE ? server.titles().worn(profile) : null;
         int elo = -1;
         for (GameMode mode : settings.catalog().all()) {
             ModeStats played = profile == null ? null : profile.mode(mode.id());
-            if (mode.ranked() && played != null && played.games() > 0) {
+            if (mode.ranked() && played != null && played.decided() > 0) {
                 elo = Math.max(elo, played.elo);
             }
         }
@@ -1730,10 +2508,20 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         }
         visibility.applyVanish(player);
         social.announce(player, true);
+        clans.announce(player, true);
+        // back within a minute of leaving: still in their party (the owner's ask of 25/11)
+        parties.rejoined(player);
         LobbyWelcome.clearTitle(player);
         LobbyWelcome.greet(player, settings);
         if (profiles.dailyReady(player.getUniqueId())) {
             player.sendMessage(ChatColor.AQUA + "Your daily reward is waiting: " + Brand.ACCENT + "/daily");
+        }
+        Season season = server.season();
+        long now = System.currentTimeMillis();
+        if (season.endsSoon(now)) {
+            // the last days of the season: one line at each arrival
+            player.sendMessage(ChatColor.GOLD + ChatColor.stripColor(season.name()) + " " + season.endText(now) + "! " + ChatColor.GRAY
+                    + "Your best division gives its reward: " + Brand.ACCENT + "/season");
         }
         weeklyNews(player);
         List<GettingStarted.Step> steps = gettingStartedSteps();
@@ -1799,6 +2587,11 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return visibility.canSee(viewer, target);
     }
 
+    @Override
+    public boolean announcesSpectator(Player watcher) {
+        return canBeSeen(watcher);
+    }
+
     /** False for a vanished member of the staff. */
     boolean canBeSeen(Player player) {
         return !staff.vanished(player.getUniqueId());
@@ -1852,8 +2645,20 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return profileMenu;
     }
 
+    PlayerAchievements achievements() {
+        return achievements;
+    }
+
+    HallOfFame hallOfFame() {
+        return hallOfFame;
+    }
+
     TitlesMenu titlesMenu() {
         return titlesMenu;
+    }
+
+    ChallengesMenu challengesMenu() {
+        return challengesMenu;
     }
 
     Social social() {
@@ -1884,8 +2689,22 @@ public final class RagoLobby extends JavaPlugin implements LobbyService {
         return duels;
     }
 
+    PartyDuels partyDuels() {
+        return partyDuels;
+    }
+
     Parties parties() {
         return parties;
+    }
+
+    /** The clans, null before the start. */
+    Clans clans() {
+        return clans;
+    }
+
+    /** RagoBot, null before the start. */
+    RagoBots bots() {
+        return bots;
     }
 
     LobbySettings settings() {

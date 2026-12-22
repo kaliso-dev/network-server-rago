@@ -1,5 +1,6 @@
 package gg.rago.lobby;
 
+import gg.rago.lobby.api.Challenge;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -13,7 +14,9 @@ import org.bukkit.ChatColor;
  * every few more wins. A player wears one in the chat and their profile, and above their name if
  * they choose it: their best by default, another of theirs, or none (/titles). Nothing to pay.
  * The ranked modes have their divisions of ELO instead (a "Ranked Gold" of wins would read as the
- * Gold division). Immutable.
+ * Gold division). The titles of Bed Wars Challenges ({@link Challenge}) are worn the same way, once
+ * their challenge is done: the choice {@link #CHALLENGE} and its id; never the best by themselves.
+ * Immutable.
  */
 final class Titles {
 
@@ -24,6 +27,8 @@ final class Titles {
     static final int MAX_FAMILIES = 28;
     /** The choice of wearing no title. */
     static final String NONE = "aucun";
+    /** The choice of a title of Bed Wars Challenges: this, then the id of its challenge ({@link Challenge#MASTER_ID}: all). */
+    static final String CHALLENGE = "challenge:";
     private static final String[] ROMAN = {"I", "II", "III", "IV", "V"};
 
     /** A step of the titles: "Gold" in its colour, the wins of its level I and between two levels. */
@@ -59,7 +64,10 @@ final class Titles {
         }
     }
 
-    /** A title a player has: its family, its step and level, and the wins it counts. */
+    /**
+     * A title a player has: its family, its step and level, and the wins it counts; or a title of
+     * Bed Wars Challenges, with its text alone (no step: never above another).
+     */
     static final class Title {
         final Family family;
         final Step step;
@@ -67,6 +75,8 @@ final class Titles {
         final int wins;
         /** The place of its step and level among all of them, from 0: the higher, the better. */
         final int order;
+        /** The text of a title of Bed Wars Challenges, null for one of wins. */
+        private final String fixed;
 
         Title(Family family, Step step, int level, int wins, int order) {
             this.family = family;
@@ -74,11 +84,22 @@ final class Titles {
             this.level = level;
             this.wins = wins;
             this.order = order;
+            this.fixed = null;
+        }
+
+        /** A title of Bed Wars Challenges: always this text ("§6Unarmoured"), its family that of its choice. */
+        Title(Family family, String text) {
+            this.family = family;
+            this.step = null;
+            this.level = 0;
+            this.wins = 0;
+            this.order = -1;
+            this.fixed = text;
         }
 
         /** "§eSumo Gold III". */
         String text() {
-            return step.colour + family.name + " " + step.name + " " + roman(level);
+            return fixed != null ? fixed : step.colour + family.name + " " + step.name + " " + roman(level);
         }
 
         /** "§8[§eSumo Gold III§8] ": before the rank in the chat. */
@@ -134,10 +155,14 @@ final class Titles {
                         "skyrise-resources-2v2")),
                 new Family("first-rush", "First Rush", Arrays.asList("first-rush", "first-rush-duo", "first-rush-full",
                         "first-rush-full-duo")),
-                new Family("bed-fight", "Bed Fight", Arrays.asList("bed-fight-1v1", "bed-fight-2v2", "top-bed-fight-1v1")),
-                new Family("top-bridge", "Top Bridge", Arrays.asList("top-bridge-1v1", "top-bridge-2v2", "top-bridge-ffa")),
-                new Family("clutch-scenario", "Clutch Scenario", Arrays.asList("clutch-scenario-1v1", "clutch-scenario-2v2",
-                        "clutch-scenario-3v3", "clutch-scenario-4v4")),
+                new Family("bed-fight", "Bed Fight", Arrays.asList("bed-fight-1v1", "bed-fight-2v2", "bed-fight-1v2",
+                        "top-bed-fight-1v1", "top-bed-fight-1v2")),
+                new Family("top-bridge", "Top Bridge", Arrays.asList("top-bridge-1v1", "top-bridge-2v2", "top-bridge-ffa",
+                        "top-bridge-rotation-2v2")),
+                // with the 2v2, 3v3 and 4v4 of before 22/11 (now 1v2 to 1v4): their wins still count
+                new Family("clutch-scenario", "Clutch Scenario", Arrays.asList("clutch-scenario-1v1", "clutch-scenario-1v2",
+                        "clutch-scenario-1v3", "clutch-scenario-1v4", "clutch-scenario-2v2", "clutch-scenario-3v3",
+                        "clutch-scenario-4v4")),
                 new Family("attack-defense", "Attack Defense", Arrays.asList("attack-defense-1v1", "attack-defense-2v2")),
                 new Family("invis", "Invis", Arrays.asList("invis-practice", "invis-practice-1v1", "invis-practice-1v2",
                         "invis-practice-1v3", "invis-practice-1v4")),
@@ -145,12 +170,22 @@ final class Titles {
                         "bed-break-simulator-1v2", "bed-break-simulator-1v3", "bed-break-simulator-1v4")),
                 new Family("sumo", "Sumo", Arrays.asList("sumo")),
                 new Family("boxing", "Boxing", Arrays.asList("boxing")),
-                new Family("kb-displace", "KB Displace", Arrays.asList("kb-displace")),
-                new Family("block-placement", "Block Placement", Arrays.asList("block-fight-1v1", "block-fight-2v2")),
+                new Family("block-placement", "Block Placement", Arrays.asList("block-fight-1v1", "block-fight-2v2",
+                        "block-fight-1v2", "block-fight-rotation-2v2", "juggernaut")),
                 new Family("bridge-fight", "Bridge Fight", Arrays.asList("bridge-fight-1v1", "bridge-fight-2v2")),
                 new Family("block-edit", "Block Edit", Arrays.asList("block-edit-duel")),
                 new Family("fireball", "Fireball Fight", Arrays.asList("fireball")),
-                new Family("bow", "Bow Duel", Arrays.asList("bow-duel")));
+                new Family("bow", "Bow Duel", Arrays.asList("bow-duel")),
+                new Family("fireball-knockback", "Fireball Fight (Fun)", Arrays.asList("fireball-knockback-1v1",
+                        "fireball-knockback", "fireball-knockback-1v1v1v1", "fireball-knockback-2v2", "fireball-knockback-3v3")),
+                new Family("snowball-spleef", "Snowball Spleef", Arrays.asList("snowball-spleef")),
+                new Family("parkour-duel", "Parkour Duel", Arrays.asList("parkour-duel")),
+                new Family("capture-the-flag", "Capture the Flag", Arrays.asList("ctf-bridge-1v1", "ctf-bridge-2v2",
+                        "ctf-castle-2v2", "ctf-castle-4v4")),
+                new Family("bedwars-2012", "2012 Bedwars", Arrays.asList("bedwars-2012-1v1", "bedwars-2012-2v2",
+                        "bedwars-2012", "bedwars-2012-classique")),
+                new Family("red-rover", "Red Rover", Arrays.asList("red-rover-sumo", "red-rover-block-edit",
+                        "red-rover-block-placement", "red-rover-top-bridge", "red-rover-top-bed-fight")));
         return new Titles(true, steps, families);
     }
 
@@ -293,9 +328,36 @@ final class Titles {
         return best;
     }
 
+    /** The text of the title of this challenge ("§6Unarmoured"), or of all of them ({@link Challenge#MASTER_ID}); null for none. */
+    static String challengeText(String id) {
+        if (Challenge.MASTER_ID.equals(id)) {
+            return ChatColor.LIGHT_PURPLE + Challenge.MASTER_TITLE;
+        }
+        Challenge challenge = Challenge.of(id);
+        return challenge == null ? null : ChatColor.GOLD + challenge.title;
+    }
+
     /**
-     * The title the player wears: the one they chose (a key of a family), none ({@link #NONE}), or
-     * by default (null, or a title they no longer have) their best.
+     * The title of Bed Wars Challenges of this choice ("challenge:no-armour", "challenge:master"),
+     * if the player did its challenge (all of them for the master's); else null.
+     */
+    Title challengeTitle(PlayerStats player, String choice) {
+        if (!on || player == null || choice == null || !choice.startsWith(CHALLENGE)) {
+            return null;
+        }
+        String id = choice.substring(CHALLENGE.length());
+        String text = challengeText(id);
+        boolean done = Challenge.MASTER_ID.equals(id) ? Challenge.allDone(player.challenges()) : player.challenges().contains(id);
+        if (text == null || !done) {
+            return null;
+        }
+        return new Title(new Family(choice, ChatColor.stripColor(text), Collections.<String>emptyList()), text);
+    }
+
+    /**
+     * The title the player wears: the one they chose (a key of a family, or a title of Bed Wars
+     * Challenges), none ({@link #NONE}), or by default (null, or a title they no longer have) their
+     * best.
      */
     Title worn(PlayerStats player) {
         if (!on || player == null) {
@@ -304,6 +366,10 @@ final class Titles {
         String choice = player.titleChoice();
         if (NONE.equals(choice)) {
             return null;
+        }
+        if (choice != null && choice.startsWith(CHALLENGE)) {
+            Title challenge = challengeTitle(player, choice);
+            return challenge != null ? challenge : best(player);
         }
         Family chosen = choice == null ? null : family(choice);
         Title title = chosen == null ? null : title(player, chosen);

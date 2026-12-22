@@ -12,6 +12,7 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BiPredicate;
 import java.util.function.ToIntFunction;
 
 /**
@@ -27,7 +28,8 @@ import java.util.function.ToIntFunction;
  * </ul>
  *
  * <p>In both, the players of a match agree on the map: a player who chose a map only plays with
- * players who chose the same one or none. The players of a party ({@link QueueEntry#party()}) wait
+ * players who chose the same one or none. And every two players of a match accept each other
+ * ({@link #poll(long, ToIntFunction, Set, BiPredicate)}: the opponent's ping each one allows). The players of a party ({@link QueueEntry#party()}) wait
  * as one: they play the same match, in the same team, with the party's average rating in a ranked
  * mode. A party never has more players than a team.
  *
@@ -53,6 +55,8 @@ public final class ModeQueue {
     private final RatingWindow window;
     /** Sorted by join time, oldest first. */
     private final List<QueueEntry> waiting = new ArrayList<>();
+    /** Whether a player accepts to play with another, for the poll under way. */
+    private BiPredicate<UUID, UUID> accepts = (one, other) -> true;
 
     public ModeQueue(GameMode mode, RatingWindow window) {
         this.mode = Objects.requireNonNull(mode, "mode");
@@ -155,6 +159,16 @@ public final class ModeQueue {
      * queue in the same pass): they, and their party, keep their place here but play nothing now.
      */
     public List<MatchProposal> poll(long nowMillis, ToIntFunction<UUID> priority, Set<UUID> busy) {
+        return poll(nowMillis, priority, busy, (one, other) -> true);
+    }
+
+    /**
+     * As {@link #poll(long, ToIntFunction, Set)}, every two players of a match accepting each other:
+     * {@code accepts} tells whether the first accepts to play with the second, asked both ways.
+     */
+    public List<MatchProposal> poll(long nowMillis, ToIntFunction<UUID> priority, Set<UUID> busy,
+            BiPredicate<UUID, UUID> accepts) {
+        this.accepts = Objects.requireNonNull(accepts, "accepts");
         List<MatchProposal> matches = new ArrayList<>();
         Set<UUID> taken = new HashSet<>();
         List<Unit> units = units();
@@ -297,7 +311,8 @@ public final class ModeQueue {
                 return null;
             }
             Unit unit = candidates.get(i);
-            if (count + unit.size() > mode.playersPerMatch() || unit.size() > mode.playersPerTeam() || !unit.accepts(map)) {
+            if (count + unit.size() > mode.playersPerMatch() || unit.size() > mode.playersPerTeam() || !unit.accepts(map)
+                    || !together(unit, chosen)) {
                 continue;
             }
             chosen.add(unit);
@@ -309,6 +324,20 @@ public final class ModeQueue {
             chosen.remove(chosen.size() - 1);
         }
         return null;
+    }
+
+    /** True if every player of the unit and every player already chosen accept each other, both ways. */
+    private boolean together(Unit unit, List<Unit> chosen) {
+        for (Unit other : chosen) {
+            for (QueueEntry one : unit.entries) {
+                for (QueueEntry two : other.entries) {
+                    if (!accepts.test(one.player(), two.player()) || !accepts.test(two.player(), one.player())) {
+                        return false;
+                    }
+                }
+            }
+        }
+        return true;
     }
 
     // --- The teams -------------------------------------------------------------------------------

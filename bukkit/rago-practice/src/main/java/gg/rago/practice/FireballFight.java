@@ -34,7 +34,6 @@ import org.bukkit.inventory.ItemStack;
 final class FireballFight extends Duel {
 
     private static final int RESPAWN_SECONDS = 3;
-    private static final int TNT_FUSE_TICKS = 52;
     /** Each side's bed: its foot, its head one block further from the middle. */
     private static final int BED_X = 15;
 
@@ -196,7 +195,7 @@ final class FireballFight extends Duel {
                 player.setItemInHand(null);
             }
             TNTPrimed tnt = block.getWorld().spawn(block.getLocation().add(0.5, 0, 0.5), TNTPrimed.class);
-            tnt.setFuseTicks(TNT_FUSE_TICKS);
+            tnt.setFuseTicks(Fireballs.TNT_FUSE_TICKS);
             host.litBy(tnt, player);
             return false;
         }
@@ -297,7 +296,8 @@ final class FireballFight extends Duel {
         }
         UUID by = killerOf(id);
         deathMessage(player, by, fell);
-        if (by != null && counts()) {
+        if (counts()) {
+            // by null: a death nobody gets the kill of (the void, a fall), a death all the same
             plugin.lobby().recordKill(mode.id(), by, id);
         }
         forgetHits(id);

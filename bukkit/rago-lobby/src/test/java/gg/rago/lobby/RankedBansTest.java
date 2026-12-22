@@ -1,6 +1,8 @@
 package gg.rago.lobby;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.InputStreamReader;
 import java.io.Reader;
@@ -46,6 +48,44 @@ class RankedBansTest {
         assertEquals(0, bans.minutes());
         assertEquals(RankedBans.MAX_MINUTES, new RankedBans(500).minutes(), "an hour at most");
         assertEquals(0, new RankedBans(-3).minutes());
+    }
+
+    @Test
+    void aRankedGameLeftWhileItWaitedCountsOnceForItsModeOnly() {
+        RankedBans bans = new RankedBans(5);
+        UUID leaver = UUID.randomUUID();
+        bans.awayFrom(leaver, "ranked-1v1", 0);
+        assertFalse(bans.forfeitedAway(leaver, "ranked-2v2", MINUTE), "another mode");
+        assertFalse(bans.forfeitedAway(UUID.randomUUID(), "ranked-1v1", MINUTE), "another player");
+        assertTrue(bans.forfeitedAway(leaver, "ranked-1v1", 3 * MINUTE), "out of it after 3 minutes away");
+        assertFalse(bans.forfeitedAway(leaver, "ranked-1v1", 3 * MINUTE), "once");
+    }
+
+    @Test
+    void backInAGameOfItsModeNothingWaitsForThePlayerAnyMore() {
+        RankedBans bans = new RankedBans(5);
+        UUID leaver = UUID.randomUUID();
+        bans.awayFrom(leaver, "ranked-1v1", 0);
+        bans.cameBack(leaver, "sumo");
+        assertTrue(bans.forfeitedAway(leaver, "ranked-1v1", MINUTE), "a game of another mode does not take them back");
+        bans.awayFrom(leaver, "ranked-1v1", 0);
+        bans.cameBack(leaver, "ranked-1v1");
+        assertFalse(bans.forfeitedAway(leaver, "ranked-1v1", MINUTE), "back in it");
+    }
+
+    @Test
+    void aGameLeftLongAgoIsForgottenAndNoneIsKeptWithoutBans() {
+        RankedBans bans = new RankedBans(5);
+        UUID old = UUID.randomUUID();
+        bans.awayFrom(old, "ranked-1v1", 0);
+        assertFalse(bans.forfeitedAway(old, "ranked-1v1", RankedBans.AWAY_MILLIS));
+        UUID other = UUID.randomUUID();
+        bans.awayFrom(other, "ranked-1v1", 0);
+        bans.awayFrom(old, "ranked-1v1", RankedBans.AWAY_MILLIS);
+        assertFalse(bans.forfeitedAway(other, "ranked-1v1", RankedBans.AWAY_MILLIS), "gone with the old ones");
+        RankedBans none = new RankedBans(0);
+        none.awayFrom(old, "ranked-1v1", 0);
+        assertFalse(none.forfeitedAway(old, "ranked-1v1", MINUTE));
     }
 
     @Test

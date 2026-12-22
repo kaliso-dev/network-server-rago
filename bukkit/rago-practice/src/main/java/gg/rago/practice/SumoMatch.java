@@ -1,8 +1,11 @@
 package gg.rago.practice;
 
+import gg.rago.lobby.api.ClientsWait;
 import gg.rago.lobby.api.EndOfGame;
 import gg.rago.lobby.api.ReplayRecording;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.ChatColor;
@@ -42,6 +45,8 @@ final class SumoMatch implements Spectators.Watched {
 
     private final RagoPractice plugin;
     private final SumoHost host;
+    /** The lobby mode of the duel: the sumo, or its ranked twin (plan 3.7), with its own ELO. */
+    private final String modeId;
     private final int slot;
     private final Location centre;
     /** The name of the map, or null on the plain platform. */
@@ -53,15 +58,19 @@ final class SumoMatch implements Spectators.Watched {
     private final MatchRecap recap = new MatchRecap();
     private Phase phase = Phase.COUNTDOWN;
     private BukkitTask countdown;
+    /** Before the first countdown: the wait for the clients of both players (see waitForClients); null once over. */
+    private ClientsWait clients;
+    private BukkitTask clientsTask;
     /** The rounds started: the first one waits 3 seconds, the next ones a second. */
     private int round;
     /** The recording of the duel for /replay, or null. */
     private ReplayRecording replay;
 
-    SumoMatch(RagoPractice plugin, SumoHost host, int slot, Location centre, String map, Player first, Player second,
-            int target) {
+    SumoMatch(RagoPractice plugin, SumoHost host, String modeId, int slot, Location centre, String map, Player first,
+            Player second, int target) {
         this.plugin = plugin;
         this.host = host;
+        this.modeId = modeId;
         this.slot = slot;
         this.centre = centre;
         this.map = map;
@@ -112,6 +121,18 @@ final class SumoMatch implements Spectators.Watched {
         double dz = location.getZ() - centre.getZ();
         return dx * dx + dz * dz <= WATCH_RANGE * WATCH_RANGE && location.getY() >= fallY() - 20
                 && location.getY() <= centre.getY() + WATCH_RANGE;
+    }
+
+    @Override
+    public java.util.List<Player> watchedPlayers() {
+        java.util.List<Player> online = new java.util.ArrayList<>();
+        for (UUID id : players) {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null) {
+                online.add(player);
+            }
+        }
+        return online;
     }
 
     /** Above the side of the platform, looking at its middle. */
@@ -172,6 +193,106 @@ final class SumoMatch implements Spectators.Watched {
             }
         }
         cancelCountdown();
+        if (round == 1) {
+            waitForClients(count);
+            return;
+        }
+        countDown(count);
+    }
+
+    /**
+     * Before the first countdown, the duel waits until the client of both players is on the
+     * platform (see ClientsWait): checked every tick; the one there is told whom they wait for;
+     * past the time, the duel is called off, without a result.
+     */
+    private void waitForClients(final int count) {
+        clients = new ClientsWait(System.currentTimeMillis());
+        clientsTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (phase != Phase.COUNTDOWN || clients == null) {
+                cancelClients();
+                return;
+            }
+            long now = System.currentTimeMillis();
+            List<String> missing = new ArrayList<>();
+            for (int side = 0; side < 2; side++) {
+                UUID id = players[side];
+                Player player = Bukkit.getPlayer(id);
+                if (player == null || host.matchOf(id) != this || clients.isThere(id)) {
+                    continue;
+                }
+                if (player.getWorld().equals(centre.getWorld()) && plugin.lobby().teleportTaken(player)) {
+                    clients.there(id);
+                } else {
+                    missing.add(names[side]);
+                }
+            }
+            if (missing.isEmpty()) {
+                if (clients.waited(now) >= ClientsWait.FIRST_TELL_MS) {
+                    plugin.getLogger().info(modeId + ": the duel waited " + clients.waited(now) / 1000.0
+                            + " s for the clients of its players to load the map.");
+                }
+                cancelClients();
+                clients = null;
+                countDown(count);
+                return;
+            }
+            if (clients.overdue(now)) {
+                callOff(ClientsWait.tooSlowLine(missing));
+                return;
+            }
+            String line = ClientsWait.waitingLine(missing, clients.secondsLeft(now));
+            for (UUID id : players) {
+                Player player = Bukkit.getPlayer(id);
+                if (player != null && host.matchOf(id) == this && clients.tellNow(id, now)) {
+                    player.sendMessage(line);
+                }
+            }
+        }, 1L, 1L);
+    }
+
+    /** A player of the duel moved: their client took its teleport (the server takes no move before). */
+    void clientMoved(Player player) {
+        if (clients != null && phase == Phase.COUNTDOWN && sideOf(player.getUniqueId()) >= 0
+                && player.getWorld().equals(centre.getWorld())) {
+            clients.there(player.getUniqueId());
+        }
+    }
+
+    private void cancelClients() {
+        if (clientsTask != null) {
+            clientsTask.cancel();
+            clientsTask = null;
+        }
+    }
+
+    /**
+     * The duel is called off before its start (see waitForClients): nobody wins or loses; both
+     * read the line and go back to the lobby.
+     */
+    private void callOff(String line) {
+        if (phase == Phase.ENDED) {
+            return;
+        }
+        plugin.getLogger().info(modeId + ": " + ChatColor.stripColor(line));
+        clients = null;
+        phase = Phase.ENDED;
+        cancelCountdown();
+        cancelClients();
+        if (replay != null) {
+            replay.cancel();
+            replay = null;
+        }
+        for (UUID id : players) {
+            Player player = Bukkit.getPlayer(id);
+            if (player != null && host.matchOf(id) == this) {
+                player.sendMessage(line);
+            }
+        }
+        Bukkit.getScheduler().runTaskLater(plugin, this::backToLobby, 1L);
+    }
+
+    /** The countdown of the round, then the fight. */
+    private void countDown(final int count) {
         countdown = Bukkit.getScheduler().runTaskTimer(plugin, new Runnable() {
             private int left = count;
 
@@ -215,7 +336,7 @@ final class SumoMatch implements Spectators.Watched {
         }
         int scorer = 1 - side;
         // A point is a kill for the scorer and a death for the player who fell.
-        plugin.lobby().recordKill(SumoHost.MODE_ID, players[scorer], players[side]);
+        plugin.lobby().recordKill(modeId, players[scorer], players[side]);
         boolean won = score.point(scorer);
         replayChat(Duel.CHAT[scorer] + "Point for " + names[scorer] + ChatColor.GRAY + " (" + score.text(0) + ")");
         for (int s = 0; s < 2; s++) {
@@ -223,6 +344,9 @@ final class SumoMatch implements Spectators.Watched {
             if (p != null) {
                 p.sendMessage((s == scorer ? ChatColor.GREEN + "Your point" : ChatColor.RED + "Point for " + names[scorer])
                         + ChatColor.GRAY + " (" + score.text(s) + ")");
+                if (s == scorer) {
+                    PracticeGame.ding(p);
+                }
             }
         }
         if (won) {
@@ -238,10 +362,22 @@ final class SumoMatch implements Spectators.Watched {
         if (side < 0) {
             return;
         }
+        if (clients != null && phase == Phase.COUNTDOWN && host.matchOf(player.getUniqueId()) == this) {
+            // before the first countdown, while a client is not there: nobody wins or loses
+            String line = ClientsWait.leftLine(names[side]);
+            player.sendMessage(line);
+            plugin.spectators().playerLeft(this, player);
+            host.release(player.getUniqueId());
+            if (toLobbyNow) {
+                plugin.lobby().sendToLobby(player);
+            }
+            callOff(line);
+            return;
+        }
         plugin.spectators().playerLeft(this, player);
         if (phase != Phase.ENDED) {
             // a forfeit: the queues of a ranked mode close for a while (the lobby says which)
-            plugin.lobby().forfeited(SumoHost.MODE_ID, player.getUniqueId());
+            plugin.lobby().forfeited(modeId, player.getUniqueId());
             end(1 - side, true);
         }
         host.release(player.getUniqueId());
@@ -254,7 +390,7 @@ final class SumoMatch implements Spectators.Watched {
         phase = Phase.ENDED;
         cancelCountdown();
         // Counted in the stats and the leaderboards; a forfeit is a loss.
-        plugin.lobby().recordMatch(SumoHost.MODE_ID, Collections.singletonList(players[winner]),
+        plugin.lobby().recordMatch(modeId, Collections.singletonList(players[winner]),
                 Collections.singletonList(players[1 - winner]));
         for (int side = 0; side < 2; side++) {
             Player player = Bukkit.getPlayer(players[side]);
@@ -265,6 +401,7 @@ final class SumoMatch implements Spectators.Watched {
                 player.sendMessage(ChatColor.GOLD + "Victory!" + ChatColor.GRAY + " (" + score.text(side) + ")"
                         + (forfeit ? ChatColor.GRAY + " " + names[1 - side] + " gave up." : ""));
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
+                PracticeGame.ding(player);
             } else {
                 player.sendMessage(ChatColor.RED + "Defeat." + ChatColor.GRAY + " (" + score.text(side) + ")");
             }
@@ -321,6 +458,7 @@ final class SumoMatch implements Spectators.Watched {
     void abort() {
         phase = Phase.ENDED;
         cancelCountdown();
+        cancelClients();
         if (replay != null) {
             replay.cancel();
             replay = null;
@@ -372,7 +510,7 @@ final class SumoMatch implements Spectators.Watched {
         player.getInventory().setArmorContents(null);
         // A sumo gives no items, unless its kit: in the lobby's config.yml has some (a stick...):
         // then the player gets them as they arranged them in the kit editor.
-        ItemStack[] kit = plugin.lobby().kit(player, SumoHost.MODE_ID);
+        ItemStack[] kit = plugin.lobby().kit(player, modeId);
         if (kit != null) {
             player.getInventory().setContents(kit);
         }

@@ -40,6 +40,8 @@ final class NetworkRanks implements Listener {
     private final Map<UUID, Look> looks = new ConcurrentHashMap<>();
     /** The tag of the title a player wears ("§8[§eSumo Gold III§8] "), "" for none. Main thread. */
     private java.util.function.Function<UUID, String> title = id -> "";
+    /** " §7[RAGO]": the tag of the player's clan, "" for none (none under a nick). */
+    private java.util.function.Function<UUID, String> clanTag = id -> "";
 
     NetworkRanks(StatsBook book, NameLooks names) {
         this.book = book;
@@ -51,6 +53,11 @@ final class NetworkRanks implements Listener {
         this.title = title;
     }
 
+    /** The tag of the player's clan after their name (none under a nick: it would tell who plays). */
+    void setClanTags(java.util.function.Function<UUID, String> clanTag) {
+        this.clanTag = clanTag;
+    }
+
     /** Main thread: the player's level, rank, style or title may have changed. */
     void refresh(Player player) {
         UUID id = player.getUniqueId();
@@ -59,7 +66,12 @@ final class NetworkRanks implements Listener {
         String name = nicked ? names.shown(id, player.getName()) : names.headColour(id) + player.getName();
         String worn = nicked ? "" : title.apply(id);
         looks.put(id, new Look(book.levels().tag(names.shownLevel(id)) + " " + (worn == null ? "" : worn) + names.shownPrefix(id),
-                name + names.shownBadge(id), rank.chatColour()));
+                name + names.shownBadge(id) + (nicked ? "" : clanTagOf(id)), rank.chatColour()));
+    }
+
+    private String clanTagOf(UUID id) {
+        String tag = clanTag.apply(id);
+        return tag == null ? "" : tag;
     }
 
     void forget(UUID player) {

@@ -9,8 +9,10 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.concurrent.Executor;
 import java.util.logging.Level;
@@ -48,6 +50,8 @@ final class StatsService {
     private final XpListener xpListener;
     /** Told of a player who reached a prestige (100, 200... 1000): the whole server hears of it. */
     private java.util.function.BiConsumer<UUID, Integer> prestiges = (player, level) -> { };
+    /** Told of a win streak the whole server hears of: a step reached, or one that a loss ended (series:). */
+    private StreakListener streaks = (player, mode, streak, endedBy) -> { };
     /** The Rago Points multiplier of a player's coin booster (1 without one). */
     private java.util.function.ToDoubleFunction<UUID> coinBoost = id -> 1.0;
 
@@ -73,6 +77,13 @@ final class StatsService {
 
     /** True once every player's file is read and in the book. */
     private boolean filesRead;
+    /** Beside the stats folder: the names of the resets done ({@link #resetKillsOnce}), one a line. */
+    static final String RESETS_FILE = "stats-remises-a-zero.txt";
+    /** Beside the stats folder: the copy of the stats folder made before a reset, this name then the reset's. */
+    static final String BACKUP_PREFIX = "stats-sauvegarde-";
+    private final Set<String> resetsDone = new LinkedHashSet<>();
+    /** What waits for the files to be read. */
+    private final List<Runnable> afterLoad = new ArrayList<>();
 
     /** Reads every player's file on the writer thread, then fills the book on the main thread. */
     void load() {
@@ -90,6 +101,20 @@ final class StatsService {
      */
     void load(Runnable whenLoaded) {
         io.execute(() -> {
+            final List<String> resets = new ArrayList<>();
+            File resetsFile = new File(plugin.getDataFolder(), RESETS_FILE);
+            if (resetsFile.isFile()) {
+                try {
+                    for (String line : Files.readAllLines(resetsFile.toPath(), StandardCharsets.UTF_8)) {
+                        if (!line.trim().isEmpty()) {
+                            resets.add(line.trim());
+                        }
+                    }
+                } catch (IOException e) {
+                    plugin.getLogger().log(Level.WARNING, "Unreadable " + resetsFile + ": its resets are not done again", e);
+                    resets.add("*");
+                }
+            }
             final List<PlayerStats> loaded = new ArrayList<>();
             final Map<String, List<TeamStreak>> loadedTeams = new HashMap<>();
             File[] teamFiles = new File(folder, StatsFiles.TEAMS_FOLDER).listFiles((dir, name) -> name.endsWith(".yml"));
@@ -122,11 +147,14 @@ final class StatsService {
                     int added = 0;
                     for (PlayerStats stats : loaded) {
                         if (book.load(stats)) {
-                            added++;
-                            if (Bukkit.getPlayer(stats.id()) != null) {
-                                // Online before the files were read (a /reload): level and rank follow.
-                                xpListener.xpChanged(stats.id());
-                            }
+                            // A profile made before the files were read (a /reload) may have been
+                            // written over the file meanwhile: the file's stats are written again.
+                            save(stats);
+                        }
+                        added++;
+                        if (Bukkit.getPlayer(stats.id()) != null) {
+                            // Online before the files were read (a /reload): level and rank follow.
+                            xpListener.xpChanged(stats.id());
                         }
                     }
                     for (Map.Entry<String, List<TeamStreak>> mode : loadedTeams.entrySet()) {
@@ -135,8 +163,15 @@ final class StatsService {
                         }
                     }
                     plugin.getLogger().info("Stats of " + added + " players loaded");
+                    resetsDone.addAll(resets);
                     filesRead = true;
+                    // the week that ended gets its results first, then the resets waiting
                     whenLoaded.run();
+                    List<Runnable> waiting = new ArrayList<>(afterLoad);
+                    afterLoad.clear();
+                    for (Runnable task : waiting) {
+                        task.run();
+                    }
                 });
             }
         });
@@ -151,6 +186,17 @@ final class StatsService {
     void record(GameMode mode, Collection<UUID> winners, Collection<UUID> losers, Collection<UUID> mvps, boolean rated) {
         Map<UUID, Integer> before = xpOf(winners, losers);
         Map<UUID, Integer> eloBefore = new HashMap<>();
+        // each player's win streak and best in the mode before the game, for what the game changes
+        Map<UUID, int[]> streakBefore = new HashMap<>();
+        if (rated) {
+            List<UUID> all = new ArrayList<>(winners);
+            all.addAll(losers);
+            for (UUID id : all) {
+                PlayerStats known = book.get(id);
+                ModeStats m = known == null ? null : known.mode(mode.id());
+                streakBefore.put(id, m == null ? new int[2] : new int[] {m.streak, m.bestStreak});
+            }
+        }
         if (mode.ranked() && rated) {
             List<UUID> all = new ArrayList<>(winners);
             all.addAll(losers);
@@ -158,8 +204,8 @@ final class StatsService {
                 eloBefore.put(id, book.elo(id, mode.id()));
             }
         }
-        List<PlayerStats> changed = book.record(mode, winners, losers, StatsService::nameOf, System.currentTimeMillis(), mvps,
-                rated);
+        long now = System.currentTimeMillis();
+        List<PlayerStats> changed = book.record(mode, winners, losers, StatsService::nameOf, now, mvps, rated);
         if (!changed.isEmpty() && rated) {
             writer.write(new File(new File(folder, StatsFiles.TEAMS_FOLDER), mode.id() + ".yml"),
                     StatsFiles.teamsToYaml(mode.id(), book.teams(mode.id())));
@@ -174,8 +220,18 @@ final class StatsService {
             }
             played(stats, won ? server.points().win : server.points().loss, won ? "win" : "game played");
             Integer oldElo = eloBefore.get(stats.id());
+            if (oldElo != null) {
+                // kept some days: a ban for cheating of an opponent gives back the ELO of a loss
+                List<UUID> opponents = new ArrayList<>(won ? losers : winners);
+                opponents.removeAll(won ? winners : Collections.singleton(stats.id()));
+                stats.addRankedGame(new PlayerStats.RankedGame(now, mode.id(), server.season().number(),
+                        book.elo(stats.id(), mode.id()) - oldElo, opponents, false), server.refunds().oldest(now));
+            }
             if (player != null && oldElo != null) {
                 tellElo(player, oldElo, book.elo(stats.id(), mode.id()), mvps.contains(stats.id()));
+            }
+            if (rated) {
+                tellStreak(stats, player, mode, won, streakBefore.get(stats.id()), winners);
             }
             if (won && player != null) {
                 newTitles(player, stats, mode.id());
@@ -188,6 +244,193 @@ final class StatsService {
                 }
             }
             questsDone(stats, done);
+            gained(stats, old);
+            save(stats);
+        }
+    }
+
+    /**
+     * A race against the recorded run of another player is over (Ghost Ranked): as {@link #record},
+     * for the player who raced only (the owner of the run did not play). outcome: 1 won, -1 lost, 0 a
+     * draw (a game played, nothing else moves). Rated: the ELO moves, kept in the ranked games with
+     * the owner of the run as the opponent, so that a ban of the owner for cheating gives back the
+     * ELO lost against their run ({@link EloRefunds}). ghostOwner: null for a run of the server.
+     */
+    void raced(GameMode mode, UUID racer, int outcome, UUID ghostOwner, boolean rated) {
+        if (outcome == 0) {
+            draw(mode, Collections.singletonList(racer));
+            return;
+        }
+        boolean won = outcome > 0;
+        Map<UUID, Integer> before = xpOf(Collections.singletonList(racer), Collections.<UUID>emptyList());
+        PlayerStats known = book.get(racer);
+        ModeStats m = known == null ? null : known.mode(mode.id());
+        int[] streakBefore = m == null ? new int[2] : new int[] {m.streak, m.bestStreak};
+        Integer eloBefore = mode.ranked() && rated ? book.elo(racer, mode.id()) : null;
+        long now = System.currentTimeMillis();
+        for (PlayerStats stats : book.raced(mode, racer, won, StatsService::nameOf, now, rated)) {
+            Integer old = before.get(stats.id());
+            Player player = Bukkit.getPlayer(stats.id());
+            if (player != null && old != null && stats.xp() > old) {
+                player.sendMessage(Brand.XP + "+" + (stats.xp() - old) + " Network XP"
+                        + ChatColor.GRAY + " (" + (won ? "win" : "game played") + ")" + boostNote(stats.id()));
+            }
+            played(stats, won ? server.points().win : server.points().loss, won ? "win" : "game played");
+            if (eloBefore != null) {
+                List<UUID> opponents = ghostOwner == null || ghostOwner.equals(racer) ? Collections.<UUID>emptyList()
+                        : Collections.singletonList(ghostOwner);
+                stats.addRankedGame(new PlayerStats.RankedGame(now, mode.id(), server.season().number(),
+                        book.elo(stats.id(), mode.id()) - eloBefore, opponents, false), server.refunds().oldest(now));
+                if (player != null) {
+                    tellElo(player, eloBefore, book.elo(stats.id(), mode.id()), false);
+                }
+            }
+            if (rated) {
+                tellStreak(stats, player, mode, won, streakBefore, Collections.<UUID>emptyList());
+            }
+            if (won && player != null) {
+                newTitles(player, stats, mode.id());
+            }
+            List<Quests.Quest> done = new ArrayList<>(quest(stats, Quests.Goal.GAMES, mode.id()));
+            if (won) {
+                done.addAll(quest(stats, Quests.Goal.WINS, mode.id()));
+                if (mode.ranked() && rated) {
+                    done.addAll(quest(stats, Quests.Goal.RANKED_WINS, mode.id()));
+                }
+            }
+            questsDone(stats, done);
+            gained(stats, old);
+            save(stats);
+        }
+    }
+
+    /**
+     * Once ever for this name (kept in plugins/RagoLobby/{@value #RESETS_FILE}): the kills and the
+     * deaths of these modes go back to 0 for every player (ever, of the day, of the week), after a
+     * copy of the stats folder in plugins/RagoLobby/{@value #BACKUP_PREFIX}name/ (never written
+     * over: a copy already there stays). The rest of the stats stays as it is. For a change in how
+     * they are counted, so that everyone starts again from the same rule. Waits for the files to be
+     * read. Main thread.
+     */
+    void resetKillsOnce(String name, Collection<String> modeIds) {
+        if (!filesRead) {
+            afterLoad.add(() -> resetKillsOnce(name, modeIds));
+            return;
+        }
+        if (resetsDone.contains("*") || !resetsDone.add(name)) {
+            return;
+        }
+        final File backup = new File(plugin.getDataFolder(), BACKUP_PREFIX + name);
+        // on the writer thread, before the files written below: the copy is of the stats as they were
+        io.execute(() -> {
+            if (backup.exists()) {
+                return;
+            }
+            try {
+                copyFolder(folder.toPath(), backup.toPath());
+            } catch (IOException e) {
+                plugin.getLogger().log(Level.WARNING, "Cannot copy the stats in " + backup, e);
+            }
+        });
+        List<PlayerStats> changed = book.resetKills(modeIds);
+        for (PlayerStats stats : changed) {
+            save(stats);
+        }
+        writer.write(new File(plugin.getDataFolder(), RESETS_FILE), String.join("\n", resetsDone) + "\n");
+        plugin.getLogger().info("Kills and deaths of " + modeIds + " back to 0 (" + name + ") for " + changed.size()
+                + " players; the stats before are in " + backup);
+    }
+
+    /**
+     * Once ever for this name (kept in plugins/RagoLobby/{@value #RESETS_FILE}): every player's
+     * stats back to nothing ({@link StatsBook#resetStats}: the XP and the level, the wins, the
+     * kills, the ELO, the streaks, and those of the teams), after a copy of the stats folder in
+     * plugins/RagoLobby/{@value #BACKUP_PREFIX}name/. Nothing is reset if the copy cannot be made
+     * (the next start tries again); a copy already there stays, never written over. The rest of
+     * the profile stays (Rago Points, ranks, cosmetics, friends, settings). Waits for the files to
+     * be read. Main thread.
+     */
+    void resetStatsOnce(String name) {
+        if (!filesRead) {
+            afterLoad.add(() -> resetStatsOnce(name));
+            return;
+        }
+        if (resetsDone.contains("*") || resetsDone.contains(name)) {
+            return;
+        }
+        final File backup = new File(plugin.getDataFolder(), BACKUP_PREFIX + name);
+        // the copy first, on the writer thread after the files written so far; the reset after it
+        io.execute(() -> {
+            boolean copied = true;
+            if (!backup.exists()) {
+                try {
+                    copyFolder(folder.toPath(), backup.toPath());
+                } catch (IOException e) {
+                    plugin.getLogger().log(Level.SEVERE, "Cannot copy the stats in " + backup + ": they are not reset ("
+                            + name + ")", e);
+                    copied = false;
+                }
+            }
+            if (copied && plugin.isEnabled()) {
+                Bukkit.getScheduler().runTask(plugin, () -> resetStatsNow(name, backup));
+            }
+        });
+    }
+
+    /** The reset of {@link #resetStatsOnce}, the copy made. Main thread. */
+    private void resetStatsNow(String name, File backup) {
+        if (!resetsDone.add(name)) {
+            return;
+        }
+        Set<String> teamModes = book.teamModes();
+        List<PlayerStats> changed = book.resetStats();
+        for (PlayerStats stats : changed) {
+            save(stats);
+            if (Bukkit.getPlayer(stats.id()) != null) {
+                xpListener.xpChanged(stats.id());
+            }
+        }
+        for (String mode : teamModes) {
+            writer.write(new File(new File(folder, StatsFiles.TEAMS_FOLDER), mode + ".yml"),
+                    StatsFiles.teamsToYaml(mode, Collections.<TeamStreak>emptyList()));
+        }
+        writer.write(new File(plugin.getDataFolder(), RESETS_FILE), String.join("\n", resetsDone) + "\n");
+        plugin.getLogger().info("Stats of " + changed.size() + " players and the team streaks of " + teamModes.size()
+                + " modes back to 0 (" + name + "); the stats before are in " + backup);
+    }
+
+    /** Copies a folder and everything in it, its files kept as they are. Writer thread. */
+    private static void copyFolder(java.nio.file.Path from, java.nio.file.Path to) throws IOException {
+        if (!Files.isDirectory(from)) {
+            return;
+        }
+        try (java.util.stream.Stream<java.nio.file.Path> paths = Files.walk(from)) {
+            for (java.nio.file.Path path : (Iterable<java.nio.file.Path>) paths::iterator) {
+                java.nio.file.Path target = to.resolve(from.relativize(path).toString());
+                if (Files.isDirectory(path)) {
+                    Files.createDirectories(target);
+                } else {
+                    Files.copy(path, target, java.nio.file.StandardCopyOption.COPY_ATTRIBUTES);
+                }
+            }
+        }
+    }
+
+    /**
+     * A game without a winner: a game played for each player (its XP, its Rago Points, the quests
+     * of games), told to them, and their files written. Neither the ELO nor the streaks move.
+     */
+    void draw(GameMode mode, Collection<UUID> players) {
+        Map<UUID, Integer> before = xpOf(players, Collections.<UUID>emptyList());
+        for (PlayerStats stats : book.draw(mode, players, StatsService::nameOf, System.currentTimeMillis())) {
+            Integer old = before.get(stats.id());
+            Player player = Bukkit.getPlayer(stats.id());
+            if (player != null && old != null && stats.xp() > old) {
+                player.sendMessage(Brand.XP + "+" + (stats.xp() - old) + " Network XP" + ChatColor.GRAY + " (game played)"
+                        + boostNote(stats.id()));
+            }
+            played(stats, server.points().loss, "game played");
+            questsDone(stats, quest(stats, Quests.Goal.GAMES, mode.id()));
             gained(stats, old);
             save(stats);
         }
@@ -261,9 +504,22 @@ final class StatsService {
 
     /** A kill in a game: counts it, gives the killer some XP, and writes both files. */
     void kill(String modeId, UUID killer, UUID victim) {
-        Map<UUID, Integer> before = xpOf(Collections.singletonList(killer),
+        kill(modeId, killer, victim, false);
+    }
+
+    /**
+     * A kill in a game (killer null: a death nobody gets the kill of), or a Bed Wars final kill: the
+     * XP, the points and the quests of a kill, but counted in the final kills only (see
+     * {@link StatsBook#kill(String, UUID, UUID, boolean, StatsBook.Names, long)}). Writes the files.
+     */
+    void kill(String modeId, UUID killer, UUID victim, boolean finalKill) {
+        if (killer != null && killer.equals(victim)) {
+            // no kill of oneself: a death
+            killer = null;
+        }
+        Map<UUID, Integer> before = xpOf(killer == null ? Collections.<UUID>emptyList() : Collections.singletonList(killer),
                 victim == null ? Collections.<UUID>emptyList() : Collections.singletonList(victim));
-        for (PlayerStats stats : book.kill(modeId, killer, victim, StatsService::nameOf, System.currentTimeMillis())) {
+        for (PlayerStats stats : book.kill(modeId, killer, victim, finalKill, StatsService::nameOf, System.currentTimeMillis())) {
             Integer old = before.get(stats.id());
             Player player = Bukkit.getPlayer(stats.id());
             if (player != null && old != null && stats.xp() > old) {
@@ -298,6 +554,16 @@ final class StatsService {
         return stats.beds();
     }
 
+    /** A challenge of Bed Wars Challenges done (its id): kept and written if new to the player; true if it was. */
+    boolean challengeDone(UUID player, String challenge) {
+        PlayerStats stats = book.challengeDone(player, challenge, StatsService::nameOf);
+        if (stats == null) {
+            return false;
+        }
+        save(stats);
+        return true;
+    }
+
     /** Network XP earned in a training: adds it, tells the player, and writes their file. */
     void giveXp(UUID id, int xp, String reason) {
         PlayerStats before = book.get(id);
@@ -312,6 +578,18 @@ final class StatsService {
                     + boostNote(id));
         }
         played(stats, server.points().forXp(xp), reason);
+        gained(stats, old);
+        save(stats);
+    }
+
+    /**
+     * Network XP of a reward (the Daily Chest): as it is, without the boosters nor the Rago Points of
+     * the trainings; a new level gives its own. The caller tells the player. The file is written.
+     */
+    void rewardXp(UUID id, int xp) {
+        PlayerStats stats = book.profile(id, nameOf(id));
+        int old = stats.xp();
+        book.rewardXp(stats, xp);
         gained(stats, old);
         save(stats);
     }
@@ -436,6 +714,7 @@ final class StatsService {
                         + season.name() + ChatColor.GRAY + " has begun: every ranked ELO starts again from 0. /season");
                 player.sendMessage(ChatColor.GRAY + "Your badge of the season: " + NameLooks.seasonBadge(entry.getKey(),
                         result.division, book.ladder()).text() + ChatColor.GRAY + ", to wear after your name: /style badges");
+                player.sendMessage(HallOfFame.endedLine(entry.getKey()));
             }
             points(stats, season.reward(result.division), "season " + entry.getKey() + ": " + result.division);
         }
@@ -519,6 +798,50 @@ final class StatsService {
         this.prestiges = prestiges;
     }
 
+    /** Who hears of a win streak the whole server hears of. */
+    interface StreakListener {
+        /**
+         * The player reached a step of their win streak in this mode ({@code endedBy} null), or lost
+         * a streak this long to the winners of the game ({@code endedBy}).
+         */
+        void heard(UUID player, GameMode mode, int streak, List<UUID> endedBy);
+    }
+
+    void setStreaks(StreakListener streaks) {
+        this.streaks = streaks;
+    }
+
+    /**
+     * The win streaks of a game that moved them (rated): the winners read theirs and their best,
+     * the losers the streak they lost (from 2); the whole server hears of the steps and the ends of
+     * series:. {@code before}: each player's streak and best in the mode before the game.
+     */
+    private void tellStreak(PlayerStats stats, Player player, GameMode mode, boolean won, int[] before,
+            Collection<UUID> winners) {
+        ModeStats now = stats.mode(mode.id());
+        if (now == null || before == null) {
+            return;
+        }
+        WinStreaks rules = server.streaks();
+        if (won) {
+            if (player != null) {
+                player.sendMessage(WinStreaks.won(now.streak, before[1], mode.name()));
+            }
+            if (now.streak > before[0] && rules.heard(now.streak)) {
+                streaks.heard(stats.id(), mode, now.streak, null);
+            }
+            return;
+        }
+        if (before[0] >= WinStreaks.TOLD_LOST && now.streak == 0) {
+            if (player != null) {
+                player.sendMessage(WinStreaks.lost(before[0], mode.name()));
+            }
+            if (rules.endHeard(before[0])) {
+                streaks.heard(stats.id(), mode, before[0], new ArrayList<>(winners));
+            }
+        }
+    }
+
     /**
      * After an XP gain: a new level gives Rago Points (the level times the points of a level, as at
      * the level 100 after it), maybe a new colour of the level tag, and unlocks what the shop sells
@@ -594,8 +917,46 @@ final class StatsService {
     }
 
     /**
+     * A player was banned: for a reason of cheating ({@link EloRefunds}), gives back to each player
+     * the ELO of the ranked games they lost against them in the last days of this season, told at
+     * once or at their next arrival. Returns the line for the staff, or null if nothing was given.
+     */
+    String banned(UUID banned, String name, String reason) {
+        EloRefunds refunds = server.refunds();
+        if (!refunds.forCheating(reason)) {
+            return null;
+        }
+        long now = System.currentTimeMillis();
+        int players = 0;
+        int total = 0;
+        for (EloRefunds.Due due : refunds.due(book.all(), banned, now, server.season().number())) {
+            int elo = 0;
+            int games = 0;
+            for (PlayerStats.RankedGame game : due.games) {
+                game.refunded = true;
+                if (book.giveBack(due.stats, game.mode, -game.change, now)) {
+                    elo -= game.change;
+                    games++;
+                }
+            }
+            if (elo > 0) {
+                Player online = Bukkit.getPlayer(due.stats.id());
+                if (online != null) {
+                    online.sendMessage(EloRefunds.told(elo, games));
+                } else {
+                    due.stats.addRefundToTell(elo, games);
+                }
+                players++;
+                total += elo;
+            }
+            save(due.stats);
+        }
+        return players == 0 ? null : EloRefunds.staffLine(players, total, name);
+    }
+
+    /**
      * The player joined: keeps their name and skin (for the podiums) up to date, gives the rewards
-     * of levels passed before.
+     * of levels passed before, tells the ELO given back while they were away.
      */
     void seen(Player player) {
         PlayerStats renamed = book.seen(player.getUniqueId(), player.getName());
@@ -609,6 +970,11 @@ final class StatsService {
             }
             changed |= claimRewards(stats);
             changed |= claimSeasons(stats);
+            if (stats.refundToTell() > 0) {
+                player.sendMessage(EloRefunds.told(stats.refundToTell(), stats.refundGamesToTell()));
+                stats.clearRefundToTell();
+                changed = true;
+            }
         }
         if (changed && stats != null) {
             save(stats);

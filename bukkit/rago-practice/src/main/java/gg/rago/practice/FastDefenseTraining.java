@@ -19,7 +19,9 @@ import org.bukkit.inventory.ItemStack;
 /**
  * Fast defense: a bed on an island, and the player covers it as fast as they can, as in a game.
  * Two defenses, as the owner builds them: the Ranked Bedwars one, end stone (the top of the bed,
- * two rows on each side, one block at each end) under a layer of glass, its side rows left bare;
+ * two rows on each side, one block at each end) under a layer of glass, its side rows left bare,
+ * the bed pointing at the player as they come to it in a game (the owner, 28/11, evening: turned
+ * 90 degrees);
  * and the duo one of the owner's map "Defense Claude" ({@link BedDefense#DUO}), the bed pointing
  * at the player: end stone around it and on it, one more past its head, then wool over all of it.
  * Each place takes its block; the time runs from the first block to the last place filled. Before each
@@ -29,12 +31,12 @@ final class FastDefenseTraining extends Training {
 
     private static final int BED_Y = 1;
     /**
-     * The side of the player, in front of the bed: z below 0. The foot of the bed is at (0, 1, 0);
-     * in Ranked it lies along x (the player sees its side), in duo along z (it points at them).
+     * The side of the player, in front of the bed: z below 0. The foot of the bed is at (0, 1, 0),
+     * and the bed lies along z (it points at the player), in Ranked as in duo.
      */
     private static final int FRONT = -1;
     /** Where the head of the bed is from its foot, {x, z}: Ranked, duo. */
-    private static final int[][] HEADS = {{1, 0}, {0, 1}};
+    private static final int[][] HEADS = {{0, 1}, {0, 1}};
     /** The variants, in their order. */
     private static final int RANKED = 0;
     private static final int DUO = 1;
@@ -67,7 +69,7 @@ final class FastDefenseTraining extends Training {
         return x + "," + y + "," + z;
     }
 
-    /** The places of the Ranked defense and their blocks: end stone and glass, the bed from (0, 1, 0) to (1, 1, 0). */
+    /** The places of the Ranked defense and their blocks: end stone and glass, the bed from (0, 1, 0) to (0, 1, 1). */
     static Map<String, Material> rankedDefense() {
         int[] head = HEADS[RANKED];
         List<List<int[]>> layers = Shapes.defense(0, BED_Y, 0, head[0], head[1], 2);
@@ -75,10 +77,10 @@ final class FastDefenseTraining extends Training {
         for (int[] place : layers.get(0)) {
             defense.put(key(place[0], place[1], place[2]), Material.ENDER_STONE);
         }
-        // the second row of end stone on each side
-        for (int x = 0; x <= 1; x++) {
-            defense.put(key(x, BED_Y, 2 * FRONT), Material.ENDER_STONE);
-            defense.put(key(x, BED_Y, -2 * FRONT), Material.ENDER_STONE);
+        // the second row of end stone on each side (left and right of the player)
+        for (int z = 0; z <= 1; z++) {
+            defense.put(key(-2, BED_Y, z), Material.ENDER_STONE);
+            defense.put(key(2, BED_Y, z), Material.ENDER_STONE);
         }
         for (int[] place : layers.get(1)) {
             defense.putIfAbsent(key(place[0], place[1], place[2]), Material.STAINED_GLASS);
@@ -121,8 +123,8 @@ final class FastDefenseTraining extends Training {
     /** In front of the bed, facing it, as the owner stands to build the defense. */
     @Override
     Location spawnOf(UUID player) {
-        // the middle of the bed: across it in Ranked, in line with it in duo
-        return arena.at(ranked() ? 1.0 : 0.5, 1, 5.5 * FRONT, 0f);
+        // in line with the bed, its foot towards them
+        return arena.at(0.5, 1, 5.5 * FRONT, 0f);
     }
 
     @Override
@@ -139,7 +141,7 @@ final class FastDefenseTraining extends Training {
 
     @Override
     void roundReset() {
-        // the bed of the mode, each round (the other mode lays it the other way)
+        // the bed of the mode, each round
         int[] head = HEADS[variant];
         Shapes.putBed(arena, 0, BED_Y, 0, head[0], head[1]);
         started = 0;

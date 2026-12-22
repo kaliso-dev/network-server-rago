@@ -1,6 +1,7 @@
 package gg.rago.practice;
 
 import gg.rago.game.GameMode;
+import gg.rago.lobby.api.ClientsWait;
 import gg.rago.lobby.api.EndOfGame;
 import gg.rago.lobby.api.ReplayRecording;
 import java.util.ArrayList;
@@ -31,6 +32,7 @@ import org.bukkit.event.entity.EntityDamageByEntityEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
 import org.bukkit.event.entity.ProjectileLaunchEvent;
 import org.bukkit.event.player.PlayerInteractEvent;
+import org.bukkit.event.player.PlayerToggleFlightEvent;
 import org.bukkit.event.player.PlayerTeleportEvent;
 import org.bukkit.event.player.PlayerVelocityEvent;
 import org.bukkit.inventory.ItemStack;
@@ -87,6 +89,9 @@ abstract class PracticeGame implements Spectators.Watched {
     private BukkitTask clock;
     private BukkitTask countdown;
     private BukkitTask ticker;
+    /** Before the first countdown: the wait for the clients of the players (see waitForClients); null once over. */
+    private ClientsWait clients;
+    private BukkitTask clientsTask;
     /** The recording of the game for /replay, or null. */
     private ReplayRecording replay;
 
@@ -136,6 +141,11 @@ abstract class PracticeGame implements Spectators.Watched {
     /** The countdown before this round (1 for the first). */
     static int countdownOf(int round, int first) {
         return round > 1 ? Math.min(first, NEXT_ROUND_COUNTDOWN) : first;
+    }
+
+    /** The countdown before the round starting now: {@link #countdownOf} by default. */
+    int roundCountdown() {
+        return countdownOf(round, countdownSeconds());
     }
 
     /** True if the players stand still during the countdown. */
@@ -207,6 +217,13 @@ abstract class PracticeGame implements Spectators.Watched {
 
     /** The player moved (in the fight or not, not in the void). */
     void moved(Player player, Location from, Location to) {
+    }
+
+    /**
+     * A player of the game (not watching) pressed jump twice in the air, which starts a flight
+     * when they may fly: by default nothing more happens (a mode lets them fly, or not).
+     */
+    void toggledFlight(Player player, PlayerToggleFlightEvent event) {
     }
 
     /**
@@ -463,7 +480,151 @@ abstract class PracticeGame implements Spectators.Watched {
         for (Player player : online()) {
             placeAtStart(player);
         }
-        int count = countdownOf(round, countdownSeconds());
+        int count = roundCountdown();
+        if (round == 1 && waitsForClients() && online().size() > 1) {
+            waitForClients(count);
+            return;
+        }
+        countDown(count);
+    }
+
+    /**
+     * True if the first countdown waits until the client of every player is at their start (see
+     * ClientsWait): a game against others (a duel), not a training.
+     */
+    boolean waitsForClients() {
+        return false;
+    }
+
+    /**
+     * Before the first countdown, the game waits until the client of every player is at their
+     * start (see ClientsWait): checked every tick; those there are told whom they wait for; past
+     * the time, the game is called off, without a result. Meanwhile one who sinks under their
+     * start goes back on it (see unstuck).
+     */
+    private void waitForClients(final int count) {
+        clients = new ClientsWait(System.currentTimeMillis());
+        unstickUntil = Long.MAX_VALUE;
+        clientsTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+            if (phase != Phase.COUNTDOWN || clients == null) {
+                cancel(clientsTask);
+                return;
+            }
+            long now = System.currentTimeMillis();
+            List<Player> missing = missingClients();
+            if (missing.isEmpty()) {
+                if (clients.waited(now) >= ClientsWait.FIRST_TELL_MS) {
+                    plugin.getLogger().info(mode.id() + ": the game waited " + clients.waited(now) / 1000.0
+                            + " s for the clients of its players to load the map.");
+                }
+                cancel(clientsTask);
+                clientsTask = null;
+                clients = null;
+                countDown(count);
+                return;
+            }
+            if (clients.overdue(now)) {
+                callOff(ClientsWait.tooSlowLine(namesOf(missing)));
+                return;
+            }
+            String line = ClientsWait.waitingLine(namesOf(missing), clients.secondsLeft(now));
+            for (Player player : online()) {
+                if (clients.tellNow(player.getUniqueId(), now)) {
+                    player.sendMessage(line);
+                }
+            }
+        }, 1L, 1L);
+    }
+
+    /**
+     * The players still in the game whose client is not at their start yet (it has not taken the
+     * teleport there); one who is now is no longer waited for.
+     */
+    private List<Player> missingClients() {
+        List<Player> missing = new ArrayList<>();
+        for (Player player : online()) {
+            UUID id = player.getUniqueId();
+            if (clients.isThere(id)) {
+                continue;
+            }
+            if (inStartWorld(player) && plugin.lobby().teleportTaken(player)) {
+                clients.there(id);
+            } else {
+                missing.add(player);
+            }
+        }
+        return missing;
+    }
+
+    /** True if the player is in the world of their start (the server has them there), or has none. */
+    private boolean inStartWorld(Player player) {
+        Location start = startOf.get(player.getUniqueId());
+        return start == null || start.getWorld() == null || player.getWorld().equals(start.getWorld());
+    }
+
+    /**
+     * A player of the game moved: their client took its teleport (the server takes no move before),
+     * so it is at its start if in its world. The game's own teleports (kept still) would hide it
+     * from waitForClients for a moment.
+     */
+    void clientMoved(Player player) {
+        if (clients != null && phase == Phase.COUNTDOWN && host.gameOf(player.getUniqueId()) == this
+                && inStartWorld(player)) {
+            clients.there(player.getUniqueId());
+        }
+    }
+
+    private static List<String> namesOf(List<Player> players) {
+        List<String> names = new ArrayList<>();
+        for (Player player : players) {
+            names.add(player.getName());
+        }
+        return names;
+    }
+
+    /**
+     * The game is called off before its start (see waitForClients): nobody wins or loses; everyone
+     * reads the line and goes back to the lobby.
+     */
+    void callOff(String line) {
+        if (phase == Phase.ENDED) {
+            return;
+        }
+        plugin.getLogger().info(mode.id() + ": " + ChatColor.stripColor(line));
+        clients = null;
+        for (Player player : online()) {
+            player.sendMessage(line);
+        }
+        phase = Phase.ENDED;
+        stopTasks();
+        cancelReplay();
+        ended();
+        Bukkit.getScheduler().runTaskLater(plugin, this::backToLobby, 1L);
+    }
+
+    /**
+     * The player leaves the game (/spawn, out of the server). While the game still waits for a
+     * client before its first countdown, it is called off: nobody wins or loses (the ones who stay
+     * have not played). Otherwise as the game says ({@link #leave}).
+     */
+    final void leaveOrCallOff(Player player, boolean toLobby) {
+        UUID id = player.getUniqueId();
+        if (clients != null && phase == Phase.COUNTDOWN && host.gameOf(id) == this) {
+            String line = ClientsWait.leftLine(nameOf(id));
+            player.sendMessage(line);
+            plugin.spectators().playerLeft(this, player);
+            host.release(id);
+            if (toLobby) {
+                plugin.lobby().sendToLobby(player);
+            }
+            callOff(line);
+            return;
+        }
+        leave(player, toLobby);
+    }
+
+    /** The countdown of the round, then the fight. */
+    private void countDown(final int count) {
         if (round == 1) {
             // just come from the lobby's world: a client sinks into the map while its chunks have
             // not come yet (down through the block under its start); during the countdown and a
@@ -671,6 +832,13 @@ abstract class PracticeGame implements Spectators.Watched {
                 }
             }
             plugin.lobby().recordMatch(mode.id(), winners, losers);
+        } else if (winner < 0 && sides.size() > 1 && counts()) {
+            // a draw is a game played for everyone in it
+            List<UUID> players = new ArrayList<>();
+            for (List<UUID> side : sides) {
+                players.addAll(side);
+            }
+            plugin.lobby().recordDraw(mode.id(), players);
         }
         for (Player player : online()) {
             if (winner < 0) {
@@ -682,6 +850,7 @@ abstract class PracticeGame implements Spectators.Watched {
                 player.sendMessage(ChatColor.GOLD + "" + ChatColor.BOLD + "Victory!" + ChatColor.GRAY + " " + result(winner)
                         + (why == null ? "" : " " + why));
                 player.playSound(player.getLocation(), Sound.LEVEL_UP, 1f, 1f);
+                ding(player);
             } else {
                 player.sendMessage(ChatColor.RED + "" + ChatColor.BOLD + "Defeat." + ChatColor.GRAY + " " + result(winner));
             }
@@ -710,7 +879,16 @@ abstract class PracticeGame implements Spectators.Watched {
             replay = null;
         }
         ended();
-        afterTheEnd(winner >= 0 && sides.size() > 1);
+        afterTheEnd(staysAtEnd(winner));
+    }
+
+    /**
+     * True if the players stay the seconds of the end (see afterTheEnd) once the game is over with
+     * this winner (-1: none): when a side won a duel. A race against a ghost (Ghost Ranked) stays
+     * too, won or lost.
+     */
+    boolean staysAtEnd(int winner) {
+        return winner >= 0 && sides.size() > 1;
     }
 
     /**
@@ -783,6 +961,7 @@ abstract class PracticeGame implements Spectators.Watched {
     }
 
     private void stopTasks() {
+        cancel(clientsTask);
         cancel(countdown);
         cancel(clock);
         cancel(ticker);
@@ -833,6 +1012,11 @@ abstract class PracticeGame implements Spectators.Watched {
         return new ArrayList<>(names.keySet());
     }
 
+    @Override
+    public List<Player> watchedPlayers() {
+        return online();
+    }
+
     /** The players still in this game, online. */
     List<Player> online() {
         List<Player> online = new ArrayList<>();
@@ -871,6 +1055,22 @@ abstract class PracticeGame implements Spectators.Watched {
 
     boolean sameSide(UUID one, UUID other) {
         return sideOf(one) >= 0 && sideOf(one) == sideOf(other);
+    }
+
+    /**
+     * The same players on other sides (a 1v2 in turn: another one alone each round; its winners at
+     * the end): for the next round, or the result.
+     */
+    void resetSides(List<List<UUID>> newSides) {
+        sides.clear();
+        sideOf.clear();
+        for (List<UUID> side : newSides) {
+            List<UUID> copy = new ArrayList<>(side);
+            for (UUID id : copy) {
+                sideOf.put(id, sides.size());
+            }
+            sides.add(copy);
+        }
     }
 
     /** A player joins this game while it runs (an open arena), on a side of their own. */
@@ -1121,7 +1321,8 @@ abstract class PracticeGame implements Spectators.Watched {
             if (!Fireballs.reaches(at.getX() - centre.getX(), at.getY() - centre.getY(), at.getZ() - centre.getZ())) {
                 continue;
             }
-            double[] push = Fireballs.push(centre.getX(), centre.getY(), centre.getZ(), at.getX(), at.getY(), at.getZ());
+            double[] push = fireballPush(player, thrower,
+                    Fireballs.push(centre.getX(), centre.getY(), centre.getZ(), at.getX(), at.getY(), at.getZ()));
             player.setVelocity(new Vector(push[0], push[1], push[2]));
             double damage;
             if (thrower == null || thrower.equals(player)) {
@@ -1142,6 +1343,15 @@ abstract class PracticeGame implements Spectators.Watched {
                 entity.setVelocity(new Vector(push[0], push[1], push[2]));
             }
         }
+    }
+
+    /**
+     * The push of a fireball's blast on this player, from the one of Bed Wars ({@link Fireballs#push}):
+     * a mode may make it stronger (the Fireball Fight of FUN PRACTICE). Thrower: the player of the
+     * game who threw it, or null. Default: as it is.
+     */
+    double[] fireballPush(Player player, Player thrower, double[] push) {
+        return push;
     }
 
     /** True if the TNT of this mode hurts as the server's own does; false: it only pushes ({@link #tntBlast}). */
@@ -1209,6 +1419,14 @@ abstract class PracticeGame implements Spectators.Watched {
 
     static void sound(Player player, Sound sound, float pitch) {
         player.playSound(player.getLocation(), sound, 1f, pitch);
+    }
+
+    /**
+     * The ding (the owner's ask of 22/11), the sound of an XP orb: each round, point or game won
+     * rings it for those who won it (a point of a duel already rang it: {@link Duel#pointSound}).
+     */
+    static void ding(Player player) {
+        sound(player, Sound.ORB_PICKUP, 1f);
     }
 
     @SuppressWarnings("deprecation") // Player#sendTitle is marked "API subject to change" in 1.8.8

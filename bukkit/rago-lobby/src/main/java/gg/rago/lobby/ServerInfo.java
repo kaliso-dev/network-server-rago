@@ -52,7 +52,8 @@ final class ServerInfo implements Listener {
     private int shownPlayers() {
         int count = 0;
         for (Player player : Bukkit.getOnlinePlayers()) {
-            if (lobby.canBeSeen(player)) {
+            // the RagoBots of a game's own (Bot Lanes' waves) are no players of the server
+            if (lobby.canBeSeen(player) && !RagoBots.isGameBot(player)) {
                 count++;
             }
         }
@@ -82,11 +83,29 @@ final class ServerInfo implements Listener {
         return wide;
     }
 
+    /**
+     * A line of the server list in its middle, as on Hypixel (Abel, 4/12: "clean comme hypixel"):
+     * spaces before it, half of what is left of the width; the spaces it began with are dropped.
+     */
+    static String centredMotd(String line) {
+        String text = line.replaceAll("^ +", "");
+        int pad = (MOTD_WIDTH - LobbyWelcome.width(text)) / 2 / LobbyWelcome.width(' ');
+        StringBuilder centred = new StringBuilder();
+        for (int i = 0; i < pad; i++) {
+            centred.append(' ');
+        }
+        return centred.append(text).toString();
+    }
+
     @EventHandler
     public void onPing(ServerListPingEvent event) {
         List<String> motd = server.motd();
         if (!motd.isEmpty()) {
-            event.setMotd(colours(String.join("\n", motd)));
+            List<String> lines = new java.util.ArrayList<>();
+            for (String line : motd) {
+                lines.add(centredMotd(colours(line)));
+            }
+            event.setMotd(String.join("\n", lines));
         }
     }
 
