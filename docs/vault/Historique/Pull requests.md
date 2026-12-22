@@ -1,7 +1,7 @@
 ---
 type: historique
 tags: [historique, pr, github]
-maj: 2026-12-15
+maj: 2026-12-22
 ---
 # Pull requests
 
@@ -10,70 +10,70 @@ Toutes les PR du dépôt `kaliso-dev/network-server-rago` au 10/12/2026 (titres,
 ## Ouvertes
 | PR | Titre | Branche | Note |
 |---|---|---|---|
-| **#47** | Reset des arènes, spectateurs, kit Bed Fight, stats fiables, et checklist de la sortie publique | `claude/project-thread-wi9w0x` | ouverte le 21/11 ; **le travail sur le jeu du 21 au 29/11** (240 commits d'avance sur `main` au 10/12, dont les PR #54 à #58, #60 à #67, #69 et #71 à #80) ; la suite est la pile #82 → #116 ; sans conflit avec `main` ; la fusion attend Sofiene ou Abel |
-| #53 | Vault : réponses d'Abel du 26/11, PR #48 et #10 fermées, accord d'Abel | `claude/vault-abel-26-11` | ouverte le 26/11 ; `docs/vault/` et `CLAUDE.md` seulement ; la fusion attend Abel ou Sofiene |
-| #68 | Bed Wars: tell the Rago Practice mods when an enemy buys obsidian | `claude/practice-mods-obby-alert` | ouverte le 29/11, base `claude/project-thread-wi9w0x` ; alerte d'achat d'obsidienne pour les mods de test d'Abel (canal `rago:practice`, permission `rago.practice.mods`) ; CI 14/14 verte sur `f2f8fd4` ; installée sur le serveur de test le 29/11 à 1h41 ; la fusion attend Abel ou Sofiene |
-| #59 | Vault : PR #54 à #71, installations du 28 et 29/11, Block Method | `claude/vault-28-11` | ouverte le 28/11, base `claude/vault-abel-26-11` : à fusionner après la #53 ; `docs/vault/` seulement |
-| #70 | Vault : PR #68 (alerte d'achat d'obsidienne des mods de test d'Abel), installée à 1h41 | `claude/vault-29-11-obby-alert` | vault (la PR #68), base `claude/vault-28-11` ; ouverte le 29/11 |
-| #81 | Vault: lobby decor v9 installed on the test server | `claude/vault-lobby-v3-29-11` | vault (décor du lobby, serveur de test des 1 et 2/12), base `main` ; ouverte le 29/11 |
-| #85 | Vault: the whole vault, 26/11 to 5/12 (holds #53, #59, #70 and #81) | `claude/vault-modes-1-12` | vault du 26/11 au 9/12 (dernier envoi le 9/12), base `main` ; **contient depuis le 5/12 les PR de vault #53, #59, #70 et #81** ; ouverte le 1/12 (d'abord sous le titre « Vault: research on popular modes and 12 new mode ideas (1/12) ») |
-| #117 | Vault : fiche Rago Hub et état des PR au 10/12 (posée sur la #85) | `claude/wizardly-ritchie-iwzq19` | vault et `CLAUDE.md`, **base `claude/vault-modes-1-12`** (posée sur la #85 : à fusionner dans sa branche avant elle, ou à recibler sur `main` après) ; fiche [[Rago Hub]], titres et états des PR revérifiés ; ouverte le 10/12 |
-| #118 | Serveur de test : les sauvegardes laissent de côté les mondes refaits à chaque démarrage | `claude/peaceful-lamport-o4d80r` | lanceurs (`tools/local-server`), LISEZ-MOI, job `local-server` de la CI et vault, **base `claude/wizardly-ritchie-iwzq19`** (posée sur la #117) ; Abel : « A » ; ouverte le 10/12 |
-| #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 |
-| #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 |
-| #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 |
-| #86 | Swap Bed Fight: one player of each team on the map, swapping every 20 s | `claude/swap-bed-fight` | pile du 1/12 au 5/12, base `claude/clutch-top-fight-red-wool` ; ouverte le 2/12 |
-| #87 | Add Bed Fight Handicap (Abel, 2/12) | `claude/handicap-bed-fight` | pile du 1/12 au 5/12, base `claude/swap-bed-fight` ; ouverte le 2/12 |
-| #88 | Add Eco Rounds (Abel, 2/12) | `claude/eco-rounds` | pile du 1/12 au 5/12, base `claude/handicap-bed-fight` ; ouverte le 2/12 |
-| #89 | Add Rising Void (Abel, 2/12) | `claude/rising-void` | pile du 1/12 au 5/12, base `claude/eco-rounds` ; ouverte le 2/12 |
-| #90 | Add Emerald Rush+ (Abel, 2/12) | `claude/emerald-rush` | pile du 1/12 au 5/12, base `claude/rising-void` ; ouverte le 2/12 |
-| #91 | Add Rush Defense (Abel, 2/12) | `claude/rush-defense` | pile du 1/12 au 5/12, base `claude/emerald-rush` ; ouverte le 2/12 |
-| #92 | Swap Bed Fight in 1v3 only (Abel, 2/12) | `claude/swap-1v3-only` | pile du 1/12 au 5/12, base `claude/rush-defense` ; ouverte le 2/12 |
-| #93 | Lobby: the links wall (Rago Optimizer, Rago Client, Rago Practice) | `claude/links-wall` | pile du 1/12 au 5/12, base `claude/swap-1v3-only` ; ouverte le 2/12 |
-| #94 | Lobby: stats menu, categories centred with a row of space at the end | `claude/stats-menu-rows` | pile du 1/12 au 5/12, base `claude/links-wall` ; ouverte le 3/12 |
-| #95 | Lobby: Rago Shop, a row of space under the points | `claude/shop-menu-rows` | pile du 1/12 au 5/12, base `claude/stats-menu-rows` ; ouverte le 3/12 |
-| #96 | Lobby: Titles menu, a row of space under the name tag | `claude/titles-menu-row` | pile du 1/12 au 5/12, base `claude/shop-menu-rows` ; ouverte le 3/12 |
-| #97 | Lobby: Settings menu, a row of space above Go back | `claude/settings-menu-row` | pile du 1/12 au 5/12, base `claude/titles-menu-row` ; ouverte le 3/12 |
-| #98 | Lobby: Ranked Bedwars 1v1/2v2 and 3v3/4v4 share their ELO | `claude/rbw-shared-elo` | pile du 1/12 au 5/12, base `claude/settings-menu-row` ; ouverte le 3/12 |
-| #99 | Lobby: recolour, a clean base as on Hypixel with red for the touch of Rago | `claude/recolor` | pile du 1/12 au 5/12, base `claude/rbw-shared-elo` ; ouverte le 4/12 |
-| #100 | Timed bridge on Bed Fight and Archway, alone; menus: most played first | `claude/timed-bridge-maps` | pile du 1/12 au 5/12, base `claude/recolor` ; ouverte le 4/12 |
-| #101 | Never lost: /help, /rejoin in Bed Wars, queue line, idle queues, /report alone | `claude/ux-not-lost` | pile du 1/12 au 5/12, base `claude/timed-bridge-maps` ; ouverte le 5/12 |
-| #102 | Retention: monthly boards, live win streaks, unranked settings, achievements, Hall of Fame, clans | `claude/retention` | pile du 1/12 au 5/12, base `claude/ux-not-lost` ; ouverte le 5/12 |
-| #103 | Ranked Bed Wars: ELO given back after a cheating ban, season item bans, map vote and captains' draft | `claude/rbw-ranked` | pile du 1/12 au 5/12, base `claude/retention` ; ouverte le 5/12 |
-| #104 | Battle Rush+: step on the other side's goal, which moves at each point | `claude/battle-rush` | pile du 1/12 au 5/12, base `claude/rbw-ranked` ; ouverte le 5/12 |
-| #105 | MLG Rush+: MLG Rush with the rules of Ranked Bed Wars | `claude/mlg-rush` | pile du 1/12 au 5/12, base `claude/battle-rush` ; ouverte le 5/12 |
-| #106 | Add Fireball Lab: fireball and TNT jumps on the Bed Wars maps, scored | `claude/fireball-lab` | pile du 1/12 au 5/12, base `claude/mlg-rush` ; ouverte le 5/12 |
-| #107 | Add RBW Roles: Bed Fight in 2v2 or 4v4 with the roles of Ranked Bed Wars | `claude/rbw-roles` | pile du 1/12 au 5/12, base `claude/fireball-lab` ; ouverte le 5/12 |
-| #108 | Add Bed Wars Challenges: Ranked Bedwars with a challenge that earns a title | `claude/bedwars-challenges` | pile du 1/12 au 5/12, base `claude/rbw-roles` ; ouverte le 5/12 |
-| #109 | Add Rush to Mid: hold the diamond, the mid, then the other base | `claude/rush-to-mid` | pile du 1/12 au 5/12, base `claude/bedwars-challenges` ; ouverte le 5/12 |
-| #110 | Add Pillar Race: pillar up side by side, first on the island scores | `claude/pillar-race` | pile du 1/12 au 5/12, base `claude/rush-to-mid` ; ouverte le 5/12 |
-| #111 | Add Course Maker: players build bridge and clutch courses, vote, weekly rotation | `claude/course-maker` | pile du 1/12 au 6/12, base `claude/pillar-race` ; ouverte le 6/12 |
-| #112 | Add RBW Scenarios: situations of a real game against RagoBot, a record each | `claude/rbw-scenarios` | pile du 1/12 au 6/12, base `claude/course-maker` ; ouverte le 6/12 |
-| #113 | Abel's feedback of 6/12: one start in Course Maker, its own corner, no Fireball Lab, RagoBot last | `claude/abel-feedback-6-12` | pile du 1/12 au 6/12, base `claude/rbw-scenarios` ; ouverte le 6/12 |
-| #121 | Fireball Royale: Bed Wars with fireballs, loot and a closing zone | `claude/fireball-royale` | pile du 1/12 au 12/12, base `claude/tower-fast` ; ouverte le 12/12 |
-| #122 | Battle Royale: a new mode in Solo and Duo, 4 to 16 players on its own map, the Rago Isles | `claude/battle-royale` | pile du 1/12 au 12/12, base `claude/fireball-royale` ; ouverte le 12/12 |
-| #123 | /forcestart: admins start a queue now with the players there | `claude/forcestart` | pile du 1/12 au 12/12, base `claude/battle-royale` ; ouverte le 12/12 |
-| #124 | Bed Hunt: hide your bed in a wild valley, then hunt the enemy bed | `claude/bed-hunt` | pile du 1/12 au 12/12, base `claude/forcestart` ; ouverte le 12/12 |
-| #125 | Bridge Race: bridge from island to island to the Summit, with limited lives | `claude/bridge-race` | pile du 1/12 au 12/12, base `claude/bed-hunt` ; ouverte le 12/12 |
-| #126 | Rail Rush: lay rails for a cart of TNT to the other depot, on a map of its own | `claude/rail-rush` | pile du 1/12 au 13/12, base `claude/bridge-race` ; ouverte le 13/12 |
-| #127 | Games wait for every player's client before the countdown | `claude/party-load-wait` | pile du 1/12 au 13/12, base `claude/rail-rush` ; ouverte le 13/12 |
-| #128 | Emerald Rush+: its own map, the Rago Quarry | `claude/emerald-rush-map` | pile du 1/12 au 13/12, base `claude/party-load-wait` ; ouverte le 13/12 |
-| #129 | Emerald Rush+ v2: a Geode by each camp, gameplay structures, the kit of each life | `claude/emerald-rush-v2` | pile du 1/12 au 13/12, base `claude/emerald-rush-map` ; ouverte le 13/12 |
-| #130 | Rail Rush: checkpoints, a locked track and a bigger map with ways across | `claude/rail-rush-checkpoints` | pile du 1/12 au 13/12, base `claude/emerald-rush-v2` ; ouverte le 13/12 |
-| #131 | Rising Void v2: no damage, endless wool, map structures, supply items | `claude/rising-void-sumo` | pile du 1/12 au 13/12, base `claude/rail-rush-checkpoints` ; ouverte le 13/12 |
-| #132 | Bridge Race v2: a fair start, the Storm, bigger islands with high roads, spans and perches | `claude/bridge-race-v2` | pile du 1/12 au 13/12, base `claude/rising-void-sumo` ; ouverte le 13/12 |
-| #133 | Tower Fast: a new map with three ways and a wall of cobwebs before each pool | `claude/tower-fast-map-v2` | pile du 1/12 au 13/12, base `claude/bridge-race-v2` ; ouverte le 13/12 |
-| #134 | Rush to Mid v2: Aquarium only, every round at the mid, longer holds, a shop | `claude/rush-to-mid-v2` | pile du 1/12 au 13/12, base `claude/tower-fast-map-v2` ; ouverte le 13/12 |
-| #135 | Bed Hunt: survival loot, break the map, mine, craft, buried chests | `claude/bed-hunt-survival` | pile du 1/12 au 15/12, base `claude/rush-to-mid-v2` ; ouverte le 14/12 |
-| #136 | Fireball Royale: its own map Rago Blaze and the Bed Fight kit | `claude/fireball-royale-map` | pile du 1/12 au 15/12, base `claude/bed-hunt-survival` ; ouverte le 14/12 |
-| #137 | Rising Void: a pearl and Wind Boosts; the Wind Boost, the lobby's leap as an item | `claude/wind-boost-rising-void` | pile du 1/12 au 15/12, base `claude/fireball-royale-map` ; ouverte le 14/12 |
-| #138 | Battle Royale v3: the Rago Atlas in nine regions, pearls and Wind Boosts, a map that breaks | `claude/battle-royale-v3` | pile du 1/12 au 15/12, base `claude/wind-boost-rising-void` ; ouverte le 14/12 |
-| #139 | Bridge Race: no more broken spans, the only way over the void is your wool | `claude/bridge-race-no-jumps` | pile du 1/12 au 15/12, base `claude/battle-royale-v3` ; ouverte le 15/12 |
-| #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 |
-| #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 |
-| #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 |
-| #115 | Abel's feedback of 8/12: modes out of the menus, a 1v3 category, Bed Rush across | `claude/abel-feedback-8-12` | pile du 1/12 au 8/12, base `claude/bed-rush` ; ouverte le 8/12 |
-| #114 | Bed Rush: break the bed of the next base against the clock, on the Bed Wars maps of four teams | `claude/bed-rush` | pile du 1/12 au 6/12, base `claude/abel-feedback-6-12` ; ouverte le 6/12 |
+| **#47** | Reset des arènes, spectateurs, kit Bed Fight, stats fiables, et checklist de la sortie publique | `claude/project-thread-wi9w0x` | ouverte le 21/11 ; **le travail sur le jeu du 21 au 29/11** (240 commits d'avance sur `main` au 10/12, dont les PR #54 à #58, #60 à #67, #69 et #71 à #80) ; la suite est la pile #82 → #116 ; sans conflit avec `main` ; la fusion attend Sofiene ou Abel ; depuis le 22/12 : `fc223d9`, **toute la pile #82 → #149** ; fusion dans `main` proposée à Abel |
+| #53 | Vault : réponses d'Abel du 26/11, PR #48 et #10 fermées, accord d'Abel | `claude/vault-abel-26-11` | ouverte le 26/11 ; `docs/vault/` et `CLAUDE.md` seulement ; la fusion attend Abel ou Sofiene ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
+| #68 | Bed Wars: tell the Rago Practice mods when an enemy buys obsidian | `claude/practice-mods-obby-alert` | ouverte le 29/11, base `claude/project-thread-wi9w0x` ; alerte d'achat d'obsidienne pour les mods de test d'Abel (canal `rago:practice`, permission `rago.practice.mods`) ; CI 14/14 verte sur `f2f8fd4` ; installée sur le serveur de test le 29/11 à 1h41 ; la fusion attend Abel ou Sofiene ; **fermée le 22/12** (code dans la branche de la #47) |
+| #59 | Vault : PR #54 à #71, installations du 28 et 29/11, Block Method | `claude/vault-28-11` | ouverte le 28/11, base `claude/vault-abel-26-11` : à fusionner après la #53 ; `docs/vault/` seulement ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
+| #70 | Vault : PR #68 (alerte d'achat d'obsidienne des mods de test d'Abel), installée à 1h41 | `claude/vault-29-11-obby-alert` | vault (la PR #68), base `claude/vault-28-11` ; ouverte le 29/11 ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
+| #81 | Vault: lobby decor v9 installed on the test server | `claude/vault-lobby-v3-29-11` | vault (décor du lobby, serveur de test des 1 et 2/12), base `main` ; ouverte le 29/11 ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
+| #85 | Vault: the whole vault, 26/11 to 5/12 (holds #53, #59, #70 and #81) | `claude/vault-modes-1-12` | vault du 26/11 au 9/12 (dernier envoi le 9/12), base `main` ; **contient depuis le 5/12 les PR de vault #53, #59, #70 et #81** ; ouverte le 1/12 (d'abord sous le titre « Vault: research on popular modes and 12 new mode ideas (1/12) ») ; **fusionnée dans `main` le 22/12** |
+| #117 | Vault : fiche Rago Hub et état des PR au 10/12 (posée sur la #85) | `claude/wizardly-ritchie-iwzq19` | vault et `CLAUDE.md`, **base `claude/vault-modes-1-12`** (posée sur la #85 : à fusionner dans sa branche avant elle, ou à recibler sur `main` après) ; fiche [[Rago Hub]], titres et états des PR revérifiés ; ouverte le 10/12 ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
+| #118 | Serveur de test : les sauvegardes laissent de côté les mondes refaits à chaque démarrage | `claude/peaceful-lamport-o4d80r` | lanceurs (`tools/local-server`), LISEZ-MOI, job `local-server` de la CI et vault, **base `claude/wizardly-ritchie-iwzq19`** (posée sur la #117) ; Abel : « A » ; ouverte le 10/12 ; **fermée le 22/12** (dans la #85, fusionnée dans `main`) |
+| #82 | Lobby: quests NPC looks the way its point was placed | `claude/lobby-quests-npc-facing` | pile du 1/12 au 5/12, base `claude/project-thread-wi9w0x` ; ouverte le 1/12 ; marquée fusionnée par GitHub le 22/12 (avance de la branche de la #47) |
+| #83 | Lobby: return point after games, /spawn and /l; stray NPC names; daily chest kept | `claude/lobby-return-spawn` | pile du 1/12 au 5/12, base `claude/lobby-quests-npc-facing` ; ouverte le 1/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #84 | Lobby menus: Block clutch top fight shows a red wool again | `claude/clutch-top-fight-red-wool` | pile du 1/12 au 5/12, base `claude/lobby-return-spawn` ; ouverte le 1/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #86 | Swap Bed Fight: one player of each team on the map, swapping every 20 s | `claude/swap-bed-fight` | pile du 1/12 au 5/12, base `claude/clutch-top-fight-red-wool` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #87 | Add Bed Fight Handicap (Abel, 2/12) | `claude/handicap-bed-fight` | pile du 1/12 au 5/12, base `claude/swap-bed-fight` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #88 | Add Eco Rounds (Abel, 2/12) | `claude/eco-rounds` | pile du 1/12 au 5/12, base `claude/handicap-bed-fight` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #89 | Add Rising Void (Abel, 2/12) | `claude/rising-void` | pile du 1/12 au 5/12, base `claude/eco-rounds` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #90 | Add Emerald Rush+ (Abel, 2/12) | `claude/emerald-rush` | pile du 1/12 au 5/12, base `claude/rising-void` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #91 | Add Rush Defense (Abel, 2/12) | `claude/rush-defense` | pile du 1/12 au 5/12, base `claude/emerald-rush` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #92 | Swap Bed Fight in 1v3 only (Abel, 2/12) | `claude/swap-1v3-only` | pile du 1/12 au 5/12, base `claude/rush-defense` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #93 | Lobby: the links wall (Rago Optimizer, Rago Client, Rago Practice) | `claude/links-wall` | pile du 1/12 au 5/12, base `claude/swap-1v3-only` ; ouverte le 2/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #94 | Lobby: stats menu, categories centred with a row of space at the end | `claude/stats-menu-rows` | pile du 1/12 au 5/12, base `claude/links-wall` ; ouverte le 3/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #95 | Lobby: Rago Shop, a row of space under the points | `claude/shop-menu-rows` | pile du 1/12 au 5/12, base `claude/stats-menu-rows` ; ouverte le 3/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #96 | Lobby: Titles menu, a row of space under the name tag | `claude/titles-menu-row` | pile du 1/12 au 5/12, base `claude/shop-menu-rows` ; ouverte le 3/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #97 | Lobby: Settings menu, a row of space above Go back | `claude/settings-menu-row` | pile du 1/12 au 5/12, base `claude/titles-menu-row` ; ouverte le 3/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #98 | Lobby: Ranked Bedwars 1v1/2v2 and 3v3/4v4 share their ELO | `claude/rbw-shared-elo` | pile du 1/12 au 5/12, base `claude/settings-menu-row` ; ouverte le 3/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #99 | Lobby: recolour, a clean base as on Hypixel with red for the touch of Rago | `claude/recolor` | pile du 1/12 au 5/12, base `claude/rbw-shared-elo` ; ouverte le 4/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #100 | Timed bridge on Bed Fight and Archway, alone; menus: most played first | `claude/timed-bridge-maps` | pile du 1/12 au 5/12, base `claude/recolor` ; ouverte le 4/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #101 | Never lost: /help, /rejoin in Bed Wars, queue line, idle queues, /report alone | `claude/ux-not-lost` | pile du 1/12 au 5/12, base `claude/timed-bridge-maps` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #102 | Retention: monthly boards, live win streaks, unranked settings, achievements, Hall of Fame, clans | `claude/retention` | pile du 1/12 au 5/12, base `claude/ux-not-lost` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #103 | Ranked Bed Wars: ELO given back after a cheating ban, season item bans, map vote and captains' draft | `claude/rbw-ranked` | pile du 1/12 au 5/12, base `claude/retention` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #104 | Battle Rush+: step on the other side's goal, which moves at each point | `claude/battle-rush` | pile du 1/12 au 5/12, base `claude/rbw-ranked` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #105 | MLG Rush+: MLG Rush with the rules of Ranked Bed Wars | `claude/mlg-rush` | pile du 1/12 au 5/12, base `claude/battle-rush` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #106 | Add Fireball Lab: fireball and TNT jumps on the Bed Wars maps, scored | `claude/fireball-lab` | pile du 1/12 au 5/12, base `claude/mlg-rush` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #107 | Add RBW Roles: Bed Fight in 2v2 or 4v4 with the roles of Ranked Bed Wars | `claude/rbw-roles` | pile du 1/12 au 5/12, base `claude/fireball-lab` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #108 | Add Bed Wars Challenges: Ranked Bedwars with a challenge that earns a title | `claude/bedwars-challenges` | pile du 1/12 au 5/12, base `claude/rbw-roles` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #109 | Add Rush to Mid: hold the diamond, the mid, then the other base | `claude/rush-to-mid` | pile du 1/12 au 5/12, base `claude/bedwars-challenges` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #110 | Add Pillar Race: pillar up side by side, first on the island scores | `claude/pillar-race` | pile du 1/12 au 5/12, base `claude/rush-to-mid` ; ouverte le 5/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #111 | Add Course Maker: players build bridge and clutch courses, vote, weekly rotation | `claude/course-maker` | pile du 1/12 au 6/12, base `claude/pillar-race` ; ouverte le 6/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #112 | Add RBW Scenarios: situations of a real game against RagoBot, a record each | `claude/rbw-scenarios` | pile du 1/12 au 6/12, base `claude/course-maker` ; ouverte le 6/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #113 | Abel's feedback of 6/12: one start in Course Maker, its own corner, no Fireball Lab, RagoBot last | `claude/abel-feedback-6-12` | pile du 1/12 au 6/12, base `claude/rbw-scenarios` ; ouverte le 6/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #121 | Fireball Royale: Bed Wars with fireballs, loot and a closing zone | `claude/fireball-royale` | pile du 1/12 au 12/12, base `claude/tower-fast` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #122 | Battle Royale: a new mode in Solo and Duo, 4 to 16 players on its own map, the Rago Isles | `claude/battle-royale` | pile du 1/12 au 12/12, base `claude/fireball-royale` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #123 | /forcestart: admins start a queue now with the players there | `claude/forcestart` | pile du 1/12 au 12/12, base `claude/battle-royale` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #124 | Bed Hunt: hide your bed in a wild valley, then hunt the enemy bed | `claude/bed-hunt` | pile du 1/12 au 12/12, base `claude/forcestart` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #125 | Bridge Race: bridge from island to island to the Summit, with limited lives | `claude/bridge-race` | pile du 1/12 au 12/12, base `claude/bed-hunt` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #126 | Rail Rush: lay rails for a cart of TNT to the other depot, on a map of its own | `claude/rail-rush` | pile du 1/12 au 13/12, base `claude/bridge-race` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #127 | Games wait for every player's client before the countdown | `claude/party-load-wait` | pile du 1/12 au 13/12, base `claude/rail-rush` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #128 | Emerald Rush+: its own map, the Rago Quarry | `claude/emerald-rush-map` | pile du 1/12 au 13/12, base `claude/party-load-wait` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #129 | Emerald Rush+ v2: a Geode by each camp, gameplay structures, the kit of each life | `claude/emerald-rush-v2` | pile du 1/12 au 13/12, base `claude/emerald-rush-map` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #130 | Rail Rush: checkpoints, a locked track and a bigger map with ways across | `claude/rail-rush-checkpoints` | pile du 1/12 au 13/12, base `claude/emerald-rush-v2` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #131 | Rising Void v2: no damage, endless wool, map structures, supply items | `claude/rising-void-sumo` | pile du 1/12 au 13/12, base `claude/rail-rush-checkpoints` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #132 | Bridge Race v2: a fair start, the Storm, bigger islands with high roads, spans and perches | `claude/bridge-race-v2` | pile du 1/12 au 13/12, base `claude/rising-void-sumo` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #133 | Tower Fast: a new map with three ways and a wall of cobwebs before each pool | `claude/tower-fast-map-v2` | pile du 1/12 au 13/12, base `claude/bridge-race-v2` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #134 | Rush to Mid v2: Aquarium only, every round at the mid, longer holds, a shop | `claude/rush-to-mid-v2` | pile du 1/12 au 13/12, base `claude/tower-fast-map-v2` ; ouverte le 13/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #135 | Bed Hunt: survival loot, break the map, mine, craft, buried chests | `claude/bed-hunt-survival` | pile du 1/12 au 15/12, base `claude/rush-to-mid-v2` ; ouverte le 14/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #136 | Fireball Royale: its own map Rago Blaze and the Bed Fight kit | `claude/fireball-royale-map` | pile du 1/12 au 15/12, base `claude/bed-hunt-survival` ; ouverte le 14/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #137 | Rising Void: a pearl and Wind Boosts; the Wind Boost, the lobby's leap as an item | `claude/wind-boost-rising-void` | pile du 1/12 au 15/12, base `claude/fireball-royale-map` ; ouverte le 14/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #138 | Battle Royale v3: the Rago Atlas in nine regions, pearls and Wind Boosts, a map that breaks | `claude/battle-royale-v3` | pile du 1/12 au 15/12, base `claude/wind-boost-rising-void` ; ouverte le 14/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #139 | Bridge Race: no more broken spans, the only way over the void is your wool | `claude/bridge-race-no-jumps` | pile du 1/12 au 15/12, base `claude/battle-royale-v3` ; ouverte le 15/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #120 | Tower Fast: a new mode in 1v1 and 2v2 on its own map | `claude/tower-fast` | pile du 1/12 au 12/12, base `claude/top-bridge-clutch-wool` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #119 | Top Bridge: 10 wool to clutch in every Top Bridge kit | `claude/top-bridge-clutch-wool` | pile du 1/12 au 12/12, base `claude/arenas-clearer` ; ouverte le 12/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #116 | Arenas: clearer names, a colour for each mode, the Warm-up Arena classic and with blocks | `claude/arenas-clearer` | pile du 1/12 au 8/12, base `claude/abel-feedback-8-12` ; ouverte le 8/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #115 | Abel's feedback of 8/12: modes out of the menus, a 1v3 category, Bed Rush across | `claude/abel-feedback-8-12` | pile du 1/12 au 8/12, base `claude/bed-rush` ; ouverte le 8/12 ; **fermée le 22/12** (code dans la branche de la #47) |
+| #114 | Bed Rush: break the bed of the next base against the clock, on the Bed Wars maps of four teams | `claude/bed-rush` | pile du 1/12 au 6/12, base `claude/abel-feedback-6-12` ; ouverte le 6/12 ; **fermée le 22/12** (code dans la branche de la #47) |
 
 ## Fusionnées dans la branche de la PR #47 (`claude/project-thread-wi9w0x`)
 | PR | Fusion | Titre | Branche | Contenu |

@@ -1,7 +1,7 @@
 ---
 type: technique
 tags: [rago-hub, claude, hook, outils]
-maj: 2026-12-10
+maj: 2026-12-22
 ---
 # Rago Hub
 
@@ -13,7 +13,7 @@ Retour à [[Projet]]. Voir aussi [[Architecture]], [[Branches et PR]], [[Clés e
 | Sujet | État | Statut |
 |---|---|---|
 | Rôle | renvoyer au Hub les réponses et l'activité des **sessions Claude Code cloud lancées par Rago Hub** (les « fils », nommés `HUB-` suivi de 6 caractères hexadécimaux) ; donner à ces fils des commandes pour voir les autres fils, leur écrire, écrire au chef, partager une mémoire et des fichiers | CONFIRMÉ (code ; descriptions des PR #50 à #52) |
-| Où dans le dépôt | `.claude/settings.json`, `.claude/hooks/rago-hub-report.py`, `.claude/hooks/hub.py` : sur `main` et sur les branches du vault ; **absents** de la branche de la PR #47 et de la pile #82 → #116 | CONFIRMÉ (git, 10/12) |
+| Où dans le dépôt | `.claude/settings.json`, `.claude/hooks/rago-hub-report.py`, `.claude/hooks/hub.py` : sur `main` et sur les branches du vault ; **absents** de la branche de la PR #47 (qui contient toute la pile depuis le 22/12) | CONFIRMÉ (git, 10/12) |
 | Sans Hub | aucun effet : sans `RAGO_HUB_URL` et `RAGO_HUB_TOKEN`, ou dans une session qui n'est pas un fil, le hook n'envoie rien et sort sans erreur | CONFIRMÉ (code, essayé le 10/12) |
 | Qui s'en sert | Abel lance des fils depuis le Hub (ses réponses du 26/11 y ont été données) ; Sofiene y a écrit le 26/11 « l'accord d'abel suffira désormais », dans la **conversation principale**, où un « chef » coordonne les fils et relaie les messages ([[Décisions]]) | OBSERVÉ (vault du 26/11) |
 | Fils dans le cloud | le 10/12, une session cloud de ce dépôt tournait dans l'environnement cloud **« Rago Hub »** : il donne `RAGO_HUB_URL` et `RAGO_HUB_TOKEN`, et son réseau n'autorise que l'hôte du Hub (en plus des registres de paquets et des serveurs MCP) | CONFIRMÉ (10/12) |

@@ -1,7 +1,7 @@
 ---
 type: fonctionnalité
 tags: [modes, idées, recherche, ranked-bedwars, minemen, hypixel]
-maj: 2026-12-16
+maj: 2026-12-22
 ---
 # Idées de nouveaux modes (recherche du 1/12)
 
@@ -48,7 +48,7 @@ Demandes du 13/12 au soir, **faites le 14/12** (une PR par sujet, installées le
 ## Liste avancée de modes et d'objets innovants (PvP 2026, 14/12)
 Demandée par Abel le 13/12 au soir (une liste avancée de modes PvP innovants pour 2026, et des objets comme les perles et les boosts de vent pour les autres modes) ; **proposée à Abel le 14/12, rien de décidé**. Faite par un agent de recherche (choix de Claude) : aucun mode ne reprend un mode qui existe déjà chez nous, a déjà été proposé ou a été refusé ; tout se fait côté serveur en 1.8.8. Effort : S petit, M moyen, L gros. **L'unicité n'a été vérifiée que pour Sky Claim** (face à Wool Wars) ; pour les neuf autres modes : **À VÉRIFIER**.
 
-**Fait le 16/12** (Abel, 15/12 : « Fais tout les mods et tout les nouveau item […] il faut qu'il soit le plus complet possible. ») : les 8 objets, Breach, Pick & Ban Bed Fight, Sky Claim, Living Bed et Chained (PR #140 à #145, CI 14/14 verte (pour #141 et #142, après la relance le 17/12 d'un test instable : le site sur téléphone, RagoBot tombé dans le vide), installées le 17/12 à 10h01 (jars rago-bedwars et rago-lobby ; personne connecté, serveur éteint avant, démarré par l'installation, prêt à 10h02 en 12,7 s, 0 erreur ; les six maps faites par le plugin au démarrage ; sauvegarde `sauvegarde-avant-modes-af-2026-12-17`)) : [[Modes et objets du 16-12]]. **Pas finis** (arrêtés par la limite d'usage) : Sky Heist, Bot Lanes, Ghost Ranked, Ascent ; **pas commencé** : Rago Cup.
+**Fait le 16/12** (Abel, 15/12 : « Fais tout les mods et tout les nouveau item […] il faut qu'il soit le plus complet possible. ») : les 8 objets, Breach, Pick & Ban Bed Fight, Sky Claim, Living Bed et Chained (PR #140 à #145, CI 14/14 verte (pour #141 et #142, après la relance le 17/12 d'un test instable : le site sur téléphone, RagoBot tombé dans le vide), installées le 17/12 à 10h01 (jars rago-bedwars et rago-lobby ; personne connecté, serveur éteint avant, démarré par l'installation, prêt à 10h02 en 12,7 s, 0 erreur ; les six maps faites par le plugin au démarrage ; sauvegarde `sauvegarde-avant-modes-af-2026-12-17`)) : [[Modes et objets du 16-12]]. **Faits le 22/12** (Abel, 21/12 : « Finis tout ce que tu as commencé. ») : Sky Heist, Bot Lanes, Ghost Ranked, Ascent et Rago Cup (PR #149, dans la branche de la #47, installée le 22/12) : [[Modes et objets du 16-12]], [[Entraînements]] (Ascent), [[Events host]] (Rago Cup).
 
 **Les modes**, du plus fort impact au plus faible :
 1. **Breach** (2v2 à 4v4, Ranked possible ; la formule en manches des jeux de tir esport) : sur une map RBW, les attaquants posent une charge sur l'un des deux lits d'en face (sites A et B), les défenseurs la désamorcent (accroupis 5 s) ou tuent tous les attaquants ; une vie par manche, camps inversés à mi-match, premier à 5 ; autre chose qu'Attack and Defense (un seul site). Réutilise les maps RBW, le kit de Bed Fight et les manches de Rush to Mid. **M**

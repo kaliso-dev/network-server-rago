@@ -1,18 +1,18 @@
 ---
 type: fonctionnalité
 tags: [duels, bedwars, objets, nouveaux-modes]
-maj: 2026-12-16
-code: bukkit/rago-bedwars (GameItems, BreachGame, PickBanGame, SkyClaimGame, LivingBedGame, ChainedGame), bukkit/rago-lobby (PlayerClones, menus)
+maj: 2026-12-22
+code: bukkit/rago-bedwars (GameItems, BreachGame, PickBanGame, SkyClaimGame, LivingBedGame, ChainedGame, SkyHeistGame, SkyHeistMap, SkyHeistRecords, BotLanesGame, BotLanesMap), bukkit/rago-practice (GhostRace, GhostRun, GhostStore, GhostCourse), bukkit/rago-lobby (PlayerClones, menus)
 ---
-# Modes et objets du 16/12
+# Modes et objets du 16/12 et du 22/12
 
 Demande d'Abel (15/12) : « Fais tout les mods et tout les nouveau item, créé de nouvelle map optimizé puor le game sens, le block placement, les possiblité de jouer et de faire des moove mais faut aussi qu'elle soit belle, et se base sur les maps connue de hypixel et minemen. Pousse les mods loins, reflechit, pousse la reflexion il faut qu'il soit le plus complet possible. »
 
-La liste vient de [[Idées de nouveaux modes]] (« Liste avancée de modes et d'objets innovants », 14/12). Les cinq modes sont dans [[Duels]], en dernier. Chaque map est faite par le plugin au premier démarrage ; elle est **inspirée** des mesures des maps connues (distances, hauteurs, place autour du lit), **pas copiée**.
+La liste vient de [[Idées de nouveaux modes]] (« Liste avancée de modes et d'objets innovants », 14/12). Les cinq modes du 16/12 sont dans [[Duels]], après les anciens ; Sky Heist et Bot Lanes (22/12) les suivent ; Ghost Ranked (22/12) est en dernier dans Ranked ([[Files, Ranked et ELO]]). Chaque map est faite par le plugin au premier démarrage ; elle est **inspirée** des mesures des maps connues (distances, hauteurs, place autour du lit), **pas copiée**.
 
-PR empilées : #140 (objets) → #141 (Breach) → #142 (Pick & Ban Bed Fight) → #143 (Sky Claim) → #144 (Living Bed) → #145 (Chained), chacune sur la précédente, la première sur #139.
+PR empilées : #140 (objets) → #141 (Breach) → #142 (Pick & Ban Bed Fight) → #143 (Sky Claim) → #144 (Living Bed) → #145 (Chained), chacune sur la précédente, la première sur #139 ; puis la PR #149 (la consolidation, 22/12) sur la #145. Toutes fermées le 22/12 : leur contenu est dans la branche de la PR #47 (`claude/project-thread-wi9w0x`, `fc223d9`), pas encore dans `main` ([[Branches et PR]]).
 
-Pas finis (arrêtés par la limite d'usage, rien de poussé) : Sky Heist, Bot Lanes, Ghost Ranked et Ascent (travail commencé dans leurs worktrees), Rago Cup (pas commencé).
+**Finis le 22/12** (Abel, 21/12 : « Finis tout ce que tu as commencé. ») : Sky Heist, Ghost Ranked et Bot Lanes (sections plus bas), Ascent ([[Entraînements]]) et Rago Cup ([[Events host]]) ; avec eux, Block Pattern Practice #11 à #34 ([[Entraînements]]). Tout est installé sur le [[Serveur de test]] depuis le 22/12, **rien n'est encore joué en jeu**.
 
 ## Les nouveaux objets : Wind Charge, Launch Pad, Grapple Rod, Decoy, Recall, Smoke Bomb, Bed Lock, Sonar (PR #140)
 
@@ -500,4 +500,258 @@ Liste des modes d'Abel, point 10 : « Bed Fight 2v2 et 3v3. Les coéquipiers son
 - La map en jeu : largeur des quais, bouées, passerelles, distance de 29 blocs à bridger à deux.
 - Le nom du mode « Chained », alors qu'une map ranked s'appelle déjà « Chained ».
 - Le serveur ne doit pas avoir de monde `RagoMoorings` pour que le plugin le construise.
-- Fusion avec les autres branches AF : conflits possibles sur `RagoBedwars.java` (`ctfMap`), `BedwarsSettings.java`, les config.yml, `LobbySettingsTest` (nombre de modes, fin de la liste Duels).
+
+## Sky Heist (PR #149)
+
+Liste avancée des nouveaux modes d'Abel, point 4 : « **Sky Heist** (extraction, la tendance d'Arc Raiders ; 8 à 16 joueurs, solo ou duo) : on pille, puis on sort par l'une de 3 balises tirées au hasard (10 s dedans, disputées) ; seul le butin sorti compte, la mort fait tout perdre ; classement de saison. » Il était resté « pas fini » le 16/12 ; Abel, 21/12 : « Finis tout ce que tu as commencé. »
+
+**État :** commit `4cd998d` de la PR #149 (la consolidation du 21-22/12 ; fermée le 22/12, son contenu est dans la branche de la PR #47, `claude/project-thread-wi9w0x`, à `fc223d9`, pas encore dans `main`, [[Branches et PR]]) ; installé sur le [[Serveur de test]] le 22/12 (la map `RagoBullion` faite par le plugin au démarrage) ; **pas encore joué en jeu**.
+
+### Fait
+- **Nouveau mode** Sky Heist dans Duels, après Chained et avant Bot Lanes ; le duo aussi dans Double, juste avant Bot Lanes 2v2 :
+  - `sky-heist-solo` et `sky-heist-duo`, de genre `sky-heist` dans rago-bedwars (`SkyHeistGame`, qui étend `BedwarsGame`) ;
+  - non classé ; pas de lit, pas de boutique, pas de forge, pas d'ELO ;
+  - stats sous les ids `sky-heist-solo` et `sky-heist-duo`. Ce sont de nouvelles clés ; rien d'existant n'est touché.
+- **Partie ouverte**, comme le Battle Royale :
+  - les équipes (1 joueur en solo, 2 en duo) arrivent pendant l'attente, chacune sur sa capsule, prises dans un ordre qui écarte ceux qui attendent ;
+  - départ 30 s après 8 joueurs d'au moins deux équipes, ou 10 s une fois pleine (16 joueurs) ; `/forcestart` lance avec ceux qui sont là ;
+  - au départ, les équipes sont placées sur des capsules réparties régulièrement autour de la ville, à partir d'une tirée au hasard : personne n'est plus près du centre qu'un autre.
+- **Kit :** épée en bois, armure en cuir de la couleur de l'équipe, cisailles, pioche en bois, 32 laines. Pas de perles au départ : elles sont dans les coffres.
+- **Une seule vie.** La map ne se casse pas ; seuls les blocs posés se cassent. On ne peut rien poser sur une plateforme de balise.
+- **Les coffres** (remplis au départ, au premier arrivé) :
+  - 36 **Caches** (capsules, îlots, banques, dépôts), 16 **Coffres-forts de banque** (« Strongbox », banques et dépôts), 8 **Coffres de la Monnaie** (les salles de comptage), 4 **Coffres du Grand Coffre-fort** et le **Sky Core** au centre ;
+  - équipement par rang, les objets du Battle Royale, jamais mieux qu'une épée en fer et des bottes en diamant ; pas d'end stone ni d'obsidienne (personne ne s'enferme sur une balise) ; l'armure ramassée se porte tout de suite ;
+  - les nouveaux objets : Grappin, Leurre, Rappel, Fumigène et Sonar (`objets-speciaux`) ;
+  - **le trésor :** pièce d'or 1, lingot 5, émeraude 12, diamant 25, Sky Core 100 or. Environ 1 400 or sur la map, dont un tiers dans le coffre-fort.
+- **Le déroulé** (valeurs par défaut) :
+  - à 2:00, 3:30 et 5:00, une balise s'allume sur l'une des huit plateformes d'extraction, tirée au hasard, **jamais à côté d'une déjà allumée** ; tout le monde est prévenu, avec un éclair ;
+  - à 4:00, les portes en barreaux du **Grand Coffre-fort** s'ouvrent (annoncé 30 s avant) ;
+  - à 8:00, **dernier appel :** une seule balise allumée reste, tirée au hasard ;
+  - à 10:00, ceux encore dans la ville sont perdus avec leur butin ;
+  - quand il ne reste qu'une équipe dans la ville, elle a **90 s** pour sortir (une balise s'allume tout de suite s'il n'y en a aucune).
+- **L'extraction :** 10 s dans le cercle d'une balise allumée (rayon 4, trois blocs en haut et en bas). Un ennemi dans le cercle met le compte en pause ; un coup reçu ou une sortie du cercle le remet à zéro. Celui qui sort met en banque tout ce qu'il porte et regarde la fin. Ce qui est dans la grille de craft 2x2 compte aussi et n'est jamais lâché sur la plateforme.
+- **La mort :** le tueur prend tout ce que la victime portait (équipement et trésor, pas le kit) et son rang d'armure. Une mort sans tueur fait tout tomber là où le joueur est tombé ; dans le vide, c'est perdu.
+- **Le Sky Core :** des étincelles au-dessus de celui qui le porte ; tout le monde est prévenu quand il change de mains. Porté par personne, dans aucun coffre et sur aucun sol pendant 3 s (jeté dans le vide), il revient dans le coffre-fort.
+- **La victoire :** l'équipe au plus gros butin sorti gagne ; aucun butin, ou égalité : match nul.
+- **Affichage :**
+  - **Barre d'action :** ce qu'on porte, la balise allumée la plus proche (son nom, une flèche vers elle, la distance) ; dans un cercle, « EXTRACTING » avec une barre et les secondes restantes, ou « CONTESTED » quand un ennemi y est ;
+  - **Scoreboard :** la prochaine étape et son horloge, l'or porté, l'or en banque (de l'équipe en duo), les balises allumées, les raiders restants, où est le Core, les kills ;
+  - **Fin :** les trois plus gros butins, combien sont sortis, et pour chacun son butin de la saison et sa place.
+- **Aucune vitesse nouvelle.** Les objets de déplacement gardent leurs valeurs mesurées (Wind Boost de `LobbyGadgets.leap`, la canne vanilla, le Grappin de sa config existante).
+- **Nouvelle map** `RagoBullion` (Rago Bullion, classe `SkyHeistMap`), construite par le plugin la première fois qu'on la joue :
+  - **Disposition :** une ville-trésor dans le ciel, identique dans chaque quart à un quart de tour près : toutes les capsules sont équitables ;
+  - **La Monnaie** au centre : une place en quartz autour du **Grand Coffre-fort** (obsidienne et or, quatre portes en barreaux de 3 de large sur 3 de haut), une salle de comptage sur chaque diagonale ;
+  - **Quatre Quartiers des Banques** sur les axes : une rue entre deux banques, toits par des escaliers extérieurs, un pont vers la Monnaie ;
+  - **Quatre Dépôts de Douane** sur les diagonales : un hangar en sapin, une échelle vers le toit ;
+  - **L'anneau :** huit plateformes d'extraction (base en fer 3x3, ciel dégagé pour le faisceau), huit îlots avec un autel, seize capsules d'insertion, chacune sur une passerelle vers son îlot ;
+  - **Le reste est du vide à bridger :** environ quinze blocs entre voisins, les écarts des maps Bed Wars connues, avec des demi-ponts vers les plateformes (4 blocs à combler). Rien ne tombe, ne pourrit ni ne saute ;
+  - le nom est dans `MapStore.ownModesOnly`.
+- **Classement de saison** (`SkyHeistRecords`, fichier `plugins/RagoBedwars/sky-heist.yml`) :
+  - par saison et par joueur : l'or sorti (`butin`), le meilleur raid (`meilleur`), les extractions et les raids, et le dernier nom connu ;
+  - chaque saison a ses propres clés et n'en efface jamais une autre ; un fichier illisible, ou avec des lignes écartées, est d'abord gardé tel quel (`sky-heist.yml.kept-<heure>`) ; si la copie échoue, rien n'est écrit jusqu'au redémarrage ;
+  - les menus du lobby affichent « Season N haul » sous le mode, à la place de la Daily Streak : les meilleurs butins, et le butin et la place de celui qui regarde.
+- **Réglages** (`sky-heist:` dans le config.yml de rago-bedwars) :
+  - `joueurs-min: 8` (de 2 à joueurs-max) et `joueurs-max: 16` (de 2 à 16) ;
+  - `attente-secondes: 30` (de 5 à 300) et `attente-pleine-secondes: 10` (de 3 à 60) ;
+  - `laine-depart: 32` (de 0 à 64) et `perles-depart: 0` (de 0 à 16) ;
+  - `balises-secondes: [120, 210, 300]` (1 à 4 balises, avant la fin) ;
+  - `coffre-fort-secondes: 240` ;
+  - `dernier-appel-secondes: 480` (après la dernière balise ; 0 : jamais) ;
+  - `duree-secondes: 600` (de 180 à 3600) ;
+  - `extraction-secondes: 10` (de 3 à 60).
+- **Scripts de config** (patch en place, idempotents, testés sur des copies : résultat identique octet pour octet au commit, deuxième passage « already done », aussi en CRLF et sans les ancres ; lancés sur le [[Serveur de test]] à l'installation du 22/12) :
+  - `travail/af-skyheist/install_config_bedwars.py` → `plugins/RagoBedwars/config.yml`
+  - `travail/af-skyheist/install_config_lobby.py` → `plugins/RagoLobby/config.yml`
+- **Tests :**
+  - nouveaux : `SkyHeistMapTest` (9 : symétrie, capsules, marche jusqu'aux îlots et écarts de 4 blocs, coffres, coffre-fort fermé par des barreaux seulement, plateformes, limites, rien ne tombe), `SkyHeistGameTest` (12), `SkyHeistRecordsTest` (6) ;
+  - mis à jour : `BedwarsSettingsTest`, `LobbySettingsTest` (161 modes sur sa branche, 173 après la consolidation ; Sky Heist avant Bot Lanes dans Duels et Double) ;
+  - builds verts : bedwars 617 et lobby 488 tests sur sa branche ; après la consolidation (`fc223d9`) : bedwars 640 et lobby 526, 0 échec.
+
+### Choix de Claude
+- **Les valeurs du trésor :** pièce 1, lingot 5, émeraude 12, diamant 25, Sky Core 100. Environ 1 400 or sur la map, un tiers dans le coffre-fort : le centre rapporte gros mais attire tout le monde.
+- **Le déroulé :** 3 balises sur 8 plateformes, jamais côte à côte, allumées à 2:00, 3:30 et 5:00 (les « 3 balises tirées au hasard » d'Abel) ; coffre-fort à 4:00 ; dernier appel à 8:00 avec une seule balise ; fin à 10:00.
+- **« Disputées » :** un ennemi dans le cercle met l'extraction en pause (sans la remettre à zéro) ; un coup la remet à zéro. On ne peut ni poser de blocs sur une plateforme, ni avoir d'end stone ou d'obsidienne : pas de bunker.
+- **La dernière équipe a 90 s** pour sortir, pour ne pas attendre la fin du chrono seul.
+- **Le tueur prend tout**, directement dans son inventaire (le reste à ses pieds s'il est plein) : la mort fait tout perdre, comme le veut Abel, et tuer un porteur rapporte.
+- **Les capsules réparties régulièrement** et tirées au hasard : aucune équipe ne commence avantagée.
+- **Pas de perles dans le kit** (`perles-depart: 0`), 32 laines : on bridge entre les îlots, les perles se trouvent dans les coffres.
+- **Le classement de saison par joueur** (même en duo, chacun son butin), affiché sous le mode dans les menus du lobby.
+- **Minimum 8 joueurs**, la fourchette d'Abel ; `/forcestart` lance avec moins.
+- **L'équipement plafonné** à l'épée en fer et aux bottes en diamant : pas d'épée en diamant.
+- **Une map à nous** plutôt que celle du Battle Royale (Abel disait « Réutilise la map, les coffres et la zone du Battle Royale ») : le brief demande une belle map faite par le plugin pour chaque mode, et l'extraction a besoin de plateformes, d'un coffre-fort et d'un anneau de capsules. Les coffres et les objets reprennent ceux du Battle Royale ; la zone est remplacée par les balises et le chrono.
+
+### À VÉRIFIER en jeu avec Abel
+- Les valeurs du trésor et le déroulé (2:00 / 3:30 / 5:00, 4:00, 8:00, 10:00) : trop long, trop court ?
+- L'extraction : 10 s, le rayon de 4, la pause quand c'est disputé, la remise à zéro au coup.
+- Les flèches de la barre d'action (↑ ↗ → …) et sa lisibilité ; la longueur des lignes du scoreboard.
+- Le faisceau de la balise bien visible depuis sa base en fer.
+- Les étincelles du Sky Core visibles de loin.
+- La file de la partie ouverte en duo (deux joueurs du lobby mis ensemble).
+- Les écarts à bridger (4 blocs vers les plateformes, environ 15 entre voisins).
+- Minimum 8 joueurs : sans doute trop pour le serveur de test ; `/forcestart` ou baisser `joueurs-min`.
+
+## Ghost Ranked (PR #149)
+
+Liste des modes d'Abel, point 5 : « Ghost Ranked (1v1 asynchrone, les fantômes de Trackmania) : course de bridge ou de clutch contre le fantôme (un PNJ, sans ses blocs) d'un joueur de son ELO ; un ranked qui marche même avec 3 joueurs en ligne. »
+
+**État :** commit `fb206b2` de la PR #149 (la consolidation du 21-22/12 ; fermée le 22/12, son contenu est dans la branche de la PR #47, `claude/project-thread-wi9w0x`, à `fc223d9`, pas encore dans `main`, [[Branches et PR]]) ; installé sur le [[Serveur de test]] le 22/12 ; **pas encore joué en jeu**.
+
+### Fait
+- **Nouveau mode classé** `ghost-ranked` (« Ghost Ranked », icône larme de ghast), en **dernier dans Ranked** (`categorie: classe`).
+  - Une équipe d'un joueur, classé quand même : nouvelle clé `asynchrone: true` du config du lobby (`GameMode.asynchronous`).
+  - On ne joue pas contre quelqu'un de connecté : la partie part tout de suite, même seul sur le serveur.
+  - Son propre ELO, sous la clé `ghost-ranked` : une nouvelle clé, rien d'existant n'est touché.
+- **La course** (rago-practice, `GhostRace`, dernière ligne des zones dans le monde `arenes`) :
+  - deux couloirs côte à côte, le même parcours en miroir : celui du joueur et celui du fantôme, avec 12 blocs de vide entre les deux parcours (10 au moins entre les blocs posés) ;
+  - le fantôme est un PNJ que seuls le joueur et les spectateurs voient (paquets, comme les joueurs des replays) : il rejoue le trajet enregistré tick par tick (position, regard, accroupi, sprint, coups de bras, objet en main) ;
+  - ses blocs sont du verre blanc côté client seulement : « sans ses blocs », ils ne gênent personne et disparaissent à la fin ;
+  - compte à rebours de 5 s, qui montre le nom du fantôme, sa cote et son temps ;
+  - chaque île est un checkpoint, dans l'ordre (une île sautée est signalée et ne compte pas) ;
+  - une chute ramène sur la dernière île atteinte, le chrono continue ;
+  - le **bloc rouge** d'une planche de clutch pousse le joueur vers l'extérieur comme un coup : le lancer mesuré du bloc de coup de Course Maker (`ClutchTraining.throwOf(CourseMaker.HIT_KNOCKBACK)`), aucune valeur inventée ;
+  - les blocs à côté de la planche ne se posent qu'après la poussée (pas de filet posé à l'avance).
+- **Fin de course** :
+  - le joueur arrive avant le fantôme : victoire, la fin tout de suite ;
+  - le même tick : égalité ;
+  - le fantôme arrive avant : défaite, mais le joueur a encore 15 s pour finir et avoir son temps ;
+  - quitter, même pendant le compte à rebours (après avoir vu le fantôme), c'est une défaite et un abandon (files classées fermées 5 min, comme les autres ranked).
+- **Écran de fin** : résultat, les deux temps, l'écart à chaque île (I1, I2… F), chutes, blocs, record personnel ou du serveur, « Your ghost now runs … ». Scoreboard : parcours, fantôme, cote, temps, chutes, île, avance ou retard en blocs, ELO, ping.
+- **L'ELO asynchrone** :
+  - seul l'ELO du joueur qui court bouge, avec les gains et pertes des divisions comme un 1v1 (`EloLadder`) ;
+  - le propriétaire du fantôme n'est pas là : son ELO ne bouge jamais ;
+  - chaque fantôme a **sa propre cote** (un Elo de facteur 20 contre l'ELO des joueurs qu'il affronte) : il monte s'il gagne, descend s'il perd. Un fort joueur qui laisse tomber son ELO pour enregistrer un fantôme « piège » voit ce fantôme remonter vite à son vrai niveau ;
+  - la partie est gardée dans l'historique classé avec le propriétaire comme adversaire : un ban pour triche du propriétaire rend l'ELO perdu contre son fantôme (`EloRefunds`) ;
+  - le propriétaire, s'il est en ligne, apprend que son fantôme a gagné ou perdu.
+- **Le choix du fantôme** (`GhostStore`) :
+  - un fantôme dont la cote est à ±50 de l'ELO du joueur, sinon ±100, sinon ±200, tiré au hasard ;
+  - jamais le sien, ni celui d'un ami, de sa party ou d'un joueur banni ;
+  - pas un des 5 derniers affrontés s'il y en a un autre ;
+  - le parcours de la course précédente en dernier choix ;
+  - personne assez proche : le fantôme du serveur (« RagoBot »), qui suit le parcours à une vitesse liée à l'ELO (3,2 blocs/s à 0 ELO, 6,6 à 1000) et clutch aux planches.
+- **Fantômes gardés** dans `plugins/RagoPractice/ghosts.yml` :
+  - le meilleur trajet de chaque joueur sur chaque parcours (environ 0,5 Ko par trajet), son nom ou son nick et son skin (pas de skin pour un nick, comme les replays) ;
+  - 100 fantômes par parcours au plus, le plus ancien part ;
+  - seulement un trajet **légal** d'une course **classée** ; un parcours modifié rend ses anciens fantômes inutilisés ;
+  - un fichier illisible est mis de côté (`ghosts.yml.kept-…`), jamais écrasé.
+- **Anti-triche** (`GhostRun.problem`, vérifié à chaque arrivée) : départ sur l'île de départ, chaque île dans l'ordre, pas plus rapide que 9 blocs/s sur le parcours, aucun pas de plus de 3 blocs (téléport), pas plus de 9,5 blocs en une seconde (vitesse), en l'air jamais plus haut qu'un saut ni en vol plus d'une seconde, chaque bloc rouge a bien poussé le joueur (anti-knockback, 1 s de marge pour le ping), chaque bloc posé à portée et dans son couloir, chaque retour après chute sur la bonne île. Un trajet qui échoue : une victoire ou une égalité ne compte pas, la défaite si ; il n'est jamais gardé comme fantôme ni comme record ; c'est écrit dans la console.
+- **Quatre parcours faits par le plugin** (`GhostCourse`), aux mesures des maps de bridge connues mais à nous :
+  - **Sakura Isles** (quartz, argile rose, bouleau) : lignes droites et une montée, l'échauffement ;
+  - **Frostline** (neige, glace compacte, prismarine) : les diagonales ;
+  - **Ember Ridge** (grès rouge, brique du Nether) : les montées et deux clutchs ;
+  - **Jade Temple** (pierre taillée, mousse, argile verte) : la longue ligne droite de 14, puis un peu de tout.
+  - Chacun : départ 7×7 avec ligne blanche et grise et arche, 4 îles de 5×5, arrivée 7×7 vert et or ; trous de 5 à 14 blocs, montées de 3 au plus, diagonales de 3 à 5 ; planche de clutch de 9 sous une arche ; lanternes sur le côté extérieur ; 80 à 87 blocs de long ; rien qui tombe, fond ou pourrit.
+- **Records** : un tableau par parcours (`ghost-ranked.sakura`, `.frost`, `.ember`, `.jade`) dans le menu des records, un temps légal seulement.
+- **Party** : comme les autres modes à un joueur, chaque membre court de son côté, non classé (ni ELO ni fantôme gardé, le record compte).
+- **Réglages** (`ghost-ranked:` du config.yml de rago-practice) : `ecarts-elo: [50, 100, 200]`, `recents: 5`, `fantomes-par-parcours: 100`, `k-fantome: 20`, `apres-le-fantome-secondes: 15`, `fantome-du-serveur.vitesse-min: 3.2`, `vitesse-max: 6.6` (9 au plus).
+- **Scripts de config** (en place, idempotents, testés deux fois sur des copies, aussi en CRLF ; lancés sur le [[Serveur de test]] à l'installation du 22/12) :
+  - `travail/af-ghost/install_config_practice.py` → `plugins/RagoPractice/config.yml`
+  - `travail/af-ghost/install_config_lobby.py` → `plugins/RagoLobby/config.yml`
+- **Tests** : nouveaux `GhostCourseTest` (10), `GhostRunTest` (16), `GhostStoreTest` (11) ; mis à jour `GameModeTest`, `MatchmakerTest`, `LobbySettingsTest`, `StatsBookTest`, `StatsDisplaysTest`, `RecordsMenuTest`. Builds verts sur sa branche : game-model 80, lobby 490, practice 415 tests ; après la consolidation (`fc223d9`) : game-model 80, lobby 526, practice 438, 0 échec.
+
+### Choix de Claude
+- **Le couloir miroir** : le fantôme court à côté, pas dans le couloir du joueur. Comme ça ses blocs (en verre, côté client) ne gênent jamais, et on le voit tout le temps.
+- **La cote propre de chaque fantôme** (Elo, facteur 20), en plus de l'ELO du joueur : c'est ce qui empêche le « sandbagging ».
+- **Partir pendant le compte à rebours = défaite** : sinon on pourrait regarder le fantôme et fuir ceux qu'on n'aime pas.
+- **15 s après le fantôme** pour finir : le joueur a son temps (record, fantôme) même s'il a perdu.
+- **Le fantôme du serveur** quand personne n'est à ±200 : la file ne reste jamais vide, mais sa vitesse est une estimation.
+- **Seules les courses classées** créent des fantômes : une party ou un `/forcestart` ne peut pas en fabriquer.
+- **Exclusions** : soi, amis, party, bannis ; les 5 derniers seulement s'il n'y a personne d'autre.
+- **Pas de replay** : seuls les Duels sont enregistrés ; le fantôme est déjà le replay de la course.
+- **Pas de nouveau monde** : les zones sont dans `arenes`, en dernière ligne.
+
+### À VÉRIFIER en jeu avec Abel
+- La vitesse du fantôme RagoBot (3,2 à 6,6 blocs/s selon l'ELO) : trop facile ou trop dur en bas et en haut ?
+- La poussée du bloc rouge (celle de Course Maker) et la zone de clutch : clutch faisable, pas trop dur ?
+- Le fantôme : le PNJ suit bien (pas de saccade), le skin s'affiche, le verre disparaît bien à la fin, y compris pour les spectateurs.
+- Les seuils anti-triche avec un vrai joueur, surtout avec du ping (téléport 3 blocs, 9,5 blocs/s, 1 s pour la poussée) : aucun vrai trajet refusé ?
+- Les parcours en jeu : longueurs (80 à 87 blocs), trous, diagonales, beauté.
+- Les écarts d'ELO (±50/100/200), le facteur 20, les 15 s après le fantôme.
+
+## Bot Lanes (PR #149)
+
+Liste avancée des nouveaux modes d'Abel, point 8 : « Bot Lanes (Bed Wars façon MOBA ; 2v2, 3v3) : 3 voies au-dessus du vide ; toutes les 30 s, des RagoBots de chaque équipe bridgent vers le lit d'en face et creusent sa défense ; on escorte les siens et on tue ceux d'en face ; seul Rago a des bots qui bridgent. Réutilise RagoBot (le pont et le creusage de Rush Defense). »
+
+**État :** commit `c3234fa` de la PR #149 (la consolidation du 21-22/12 ; fermée le 22/12, son contenu est dans la branche de la PR #47, `claude/project-thread-wi9w0x`, à `fc223d9`, pas encore dans `main`, [[Branches et PR]]) ; installé sur le [[Serveur de test]] le 22/12 (la map `RagoLanes` faite par le plugin au démarrage) ; **pas encore joué en jeu**.
+
+### Fait
+- **Nouveau mode** Bot Lanes dans Duels, en dernier (mode à RagoBot) :
+  - `bot-lanes-2v2` et `bot-lanes-3v3`, de genre `bot-lanes` dans rago-bedwars (`BotLanesGame`, qui étend `BedwarsGame`) ;
+  - c'est du Bed Wars : générateurs, shop, upgrades, pièges, kit Bed Wars ;
+  - stats sous les ids `bot-lanes-2v2` et `bot-lanes-3v3` : de nouvelles clés, rien d'existant n'est touché.
+- **Les RagoBots de la partie :**
+  - **Réserves :** chaque équipe a une réserve de 2 RagoBots par voie (6 par équipe), appelés par le lobby au début, un toutes les 2 ticks.
+  - **Équité :** les deux équipes en ont toujours autant. Si le plafond du serveur en laisse moins, les joueurs sont prévenus.
+  - **Entre deux vagues :** un RagoBot attend en spectateur au-dessus de la map, sans rien : il ne coûte presque rien.
+  - **Plafond du serveur :** `ragobot.bots-de-partie: 24` (de 0 à 48), le nombre de RagoBots de partie en ligne en même temps. Un 3v3 complet en prend 12, donc deux parties tiennent.
+  - **Hors de la partie :** jamais dans les stats, ni dans le nombre de joueurs, les files ou le scoreboard ; ils ne déclenchent aucun piège, ne ramassent rien et ne donnent ni ne prennent de butin.
+  - **Départ :** un RagoBot de partie sans ordre depuis 30 s, ou trouvé dans le monde du lobby, quitte le serveur tout seul.
+- **Les vagues :**
+  - **Rythme :** la première à 0:15, puis une toutes les 30 s (les 30 s d'Abel). Chaque vague remet 2 RagoBots sur chaque voie de chaque équipe, la voie du milieu d'abord. Le scoreboard affiche « Next Wave ».
+  - **Le chemin :** ils partent de la Porte de leur voie et marchent sur la Tour ennemie de la voie. Une fois la Tour tombée, ils vont à la Porte ennemie de la voie, puis (voie de côté) à la Porte du milieu, puis au lit.
+  - **Pont et combat :** ils bridgent au-dessus du vide (le pont du RagoBot) et se battent contre tout ennemi, joueur ou RagoBot, à 6 blocs.
+  - **Équipement :** cuir et bois au début, mailles et pierre à partir de la vague 6 (vers 2:45), fer à la vague 12 (vers 5:45) ; l'épée du shop avec le Sharpness de l'équipe ; 64 laines de l'équipe, rechargées toutes les 10 s.
+  - **Au lit :** ils creusent la défense comme le RagoBot de Rush Defense (le premier bloc entre les yeux et le lit, le temps du meilleur outil) et cassent le lit s'il n'est plus protégé ; le Bed Lock est respecté.
+  - **Blocage :** un RagoBot arrêté 2 s casse le bloc posé devant lui ; un RagoBot qui n'avance plus pendant 25 s, hors combat, rentre dans sa réserve.
+  - **Mort :** un RagoBot tué (ou tombé) retourne dans sa réserve. Son tueur, ou le dernier ennemi qui l'a frappé, gagne 2 golds.
+- **Les Tours** (une par voie et par équipe : une arche au-dessus de la voie, un pont en haut par une échelle, un cristal, une balise dans le verre de l'équipe, avec sa vie affichée au-dessus) :
+  - **Vie :** 100.
+  - **Siège :** chaque seconde, −2 par RagoBot ennemi dans son cercle (6 blocs, 4 en hauteur) et −3 par joueur ennemi, **seulement si ses RagoBots sont là aussi**. Des joueurs seuls ne prennent pas une Tour.
+  - **Tir :** toutes les 2 s, elle frappe l'ennemi le plus proche pour 4 (2 cœurs), les RagoBots d'abord. Le coup est un `Player.damage` sans source : **aucun knockback**, aucune vitesse donnée ni inventée. Une ligne de poussière colorée le montre ; une mort par la Tour s'écrit « was struck down by the Red Tower ».
+  - **Équilibre :** simulé dans `BotLanesGameTest`. Une vague seule descend une Tour à peu près à moitié, car la Tour tue ses RagoBots d'abord. Avec un joueur en escorte la Tour tombe en 17 s environ, avec deux en 11 s, avant la vague suivante.
+  - **Alerte :** « Your North Tower is under attack! » à son équipe, au plus toutes les 10 s.
+  - **Construction :** interdite dans l'arche, du sol jusqu'au-dessus du cristal : personne ne peut murer une Tour.
+  - **Chute :** le cristal s'éteint (bloc de charbon, explosion) ; annonce à tous et titres « SHIELD DOWN » / « TOWER DOWN » à la première chute ; 6 golds à chaque joueur de l'équipe qui l'a prise ; les RagoBots de cette voie prennent le niveau de jeu du RagoBot des parties, et les vagues suivantes de cette voie partent un équipement au-dessus, droit sur la Porte.
+- **Boucliers, événements, fin :**
+  - **Bouclier :** un lit ne peut pas être cassé tant que les trois Tours de son équipe tiennent (message « take a Tower first! »). Tous les boucliers tombent à 12:00.
+  - **Événements :** Diamant II 5:00, Émeraude II 10:00, Diamant III 15:00, Émeraude III 20:00, plus de lits 25:00, fin 35:00. À la fin, l'équipe qui a le plus de Tours debout gagne, sinon match nul. Le reste est du Bed Wars.
+  - **Scoreboard :** prochain événement (dont « Shields Down ») et prochaine vague ; chaque équipe avec son lit et ses trois Tours (`▲▲▲`, gris si tombée) ; Kills, RagoBots Slain, Final Kills.
+  - **Fin de partie :** le tableau de fin ajoute les Tours debout, le résumé les RagoBots tués et les Tours prises.
+- **Nouvelle map** `RagoLanes` (Rago Lanes, classe `BotLanesMap`), construite par le plugin la première fois qu'on la joue :
+  - **Mesures :** celles des maps Bed Wars connues, avec un plan à nous : 15 blocs de vide entre le sol d'une équipe et le milieu d'une voie (comme d'une base à ses diamants), environ 85 blocs de Porte à Porte, limite de construction 20 blocs au-dessus du sol. Rouge à l'ouest, bleu à l'est, la même pour les deux équipes en miroir.
+  - **Trois voies** (z −24, 0, +24) à la hauteur du sol, rien sur leur ligne (3 de large, 3 de haut) : les RagoBots vont tout droit.
+  - **Les milieux :** le Forum sur la voie du milieu (quartz et briques de pierre, les deux générateurs d'émeraudes sur leurs blocs d'émeraude, quatre piliers de quartz pour se cacher) et un Sanctuaire sur chaque voie de côté (piliers brisés).
+  - **Les Tours :** sur une plateforme en losange de l'argile de l'équipe. Une chaussée de 3 de large avec des lampes mène à la Porte du Rempart, le long mur de l'équipe qui relie ses trois voies, avec deux tourelles à chaque Porte.
+  - **Le Donjon :** le lit devant, ouvert vers les voies (les joueurs font sa défense) ; le spawn sur la laine de l'équipe ; la forge sur un bloc de fer ; le shop et les upgrades ; deux tours d'angle avec échelle ; un mur de bannières en laine de l'équipe.
+  - **Les Bosquets :** deux par équipe, entre ses Tours : une île verte avec un générateur de diamants sur un bloc de diamant et un chêne aux feuilles qui ne pourrissent pas. Ils sont à 3 blocs de vide de chaque Tour : le passage d'une voie à l'autre.
+  - **Les Ruines :** sous chaque voie, entre le milieu et chaque Tour, 4 blocs sous le sol : de quoi atterrir.
+  - **Matériaux :** roche suspendue sous chaque île ; rien ne tombe, ne pourrit ni ne saute (ni sable, ni gravier, ni torche).
+  - Le nom est dans `MapStore.ownModesOnly`.
+- **Lobby :**
+  - **Menus :** le groupe `bot-lanes` (une tête de joueur) en dernier dans Duels, et `bot-lanes-2v2` en dernier dans Double. Non classé.
+  - **API :** nouvelles méthodes par défaut de `LobbyService` : `summonBot`, `botTarget`, `dismissBot`, `botSkill`.
+- **Réglages** (`bot-lanes:` dans le config.yml de rago-bedwars) :
+  - `vague-secondes: 30` (de 10 à 120) ;
+  - `premiere-vague-secondes: 15` (de 3 à 120) ;
+  - `bots-par-voie: 2` (de 1 à 3) ;
+  - `vie-tour: 100` (de 10 à 1000) ;
+  - `siege-bot: 2` et `siege-joueur: 3` (de 0 à 50) ;
+  - `rayon-tour: 6` (de 3 à 8) ;
+  - `tir-secondes: 2` (de 1 à 10) et `tir-degats: 4` (de 0 à 20, en demi-cœurs) ;
+  - `or-par-bot: 2` (de 0 à 16) et `or-par-tour: 6` (de 0 à 64) ;
+  - `fin-des-boucliers: 12` (en minutes, de 1 à fin-des-lits) ;
+  - `evenements:` 5 / 10 / 15 / 20 / 25 / 35 minutes.
+  - Dans le config.yml de rago-lobby : `ragobot.bots-de-partie: 24`.
+- **Scripts de config** (patch en place, idempotents ; testés sur des copies des configs de 2452f7de : résultat identique octet pour octet à celui du commit, aussi en CRLF et sans les ancres ; une 2e exécution dit « already done » ; lancés sur le [[Serveur de test]] à l'installation du 22/12) :
+  - `travail/af-botlanes/install_config_bedwars.py` → `plugins/RagoBedwars/config.yml`
+  - `travail/af-botlanes/install_config_lobby.py` → `plugins/RagoLobby/config.yml`
+- **Tests :**
+  - nouveaux : `BotLanesGameTest` (8), `BotLanesMapTest` (8 : symétrie, donjons, voies dégagées, 15 blocs de vide, Tours et échelles, Bosquets et Ruines, rien ne tombe ni ne flotte, marche depuis le spawn sans traverser le vide) ;
+  - mis à jour : `BedwarsSettingsTest`, `BotSettingsTest`, `LobbySettingsTest` ;
+  - `./gradlew build` vert sur sa branche : bedwars 606 et lobby 491 tests ; après la consolidation (`fc223d9`) : bedwars 640 et lobby 526, 0 échec.
+
+### Choix de Claude
+- **Les Tours et les boucliers** (pas dans la phrase d'Abel) : sans eux, les RagoBots iraient droit au lit dès la première vague. Les Tours donnent un vrai rythme de MOBA (pousser une voie, la défendre) et rendent l'escorte nécessaire : des joueurs seuls ne prennent pas une Tour, des RagoBots seuls non plus.
+- **Le tir de la Tour sans knockback** (dégâts sans source) : aucune valeur de poussée à inventer.
+- **2 RagoBots par voie**, réserves égales et plafond de 24 sur le serveur : 12 corps par partie au plus, pour ne pas charger le serveur. Les RagoBots en attente sont des spectateurs qui ne font rien.
+- **L'équipement qui monte avec les vagues**, et les RagoBots « d'élite » d'une voie dont la Tour est tombée : la partie avance même si personne ne pousse.
+- **Le gold :** 2 par RagoBot tué, 6 par Tour à chaque joueur. Tuer les RagoBots ennemis rapporte, mais moins qu'un générateur de diamants.
+- **La fin à 35:00 sur les Tours debout**, pour départager une partie bloquée.
+- **La map :** trois voies droites et dégagées pour que les RagoBots ne se perdent pas ; des Bosquets et des Ruines pour passer d'une voie à l'autre et atterrir ; le lit ouvert pour que chaque équipe bâtisse sa défense, comme en Bed Wars.
+
+### À VÉRIFIER en jeu avec Abel
+- Le pont et le chemin des RagoBots sur les voies, sous les arches et par les Portes (retour à la réserve au bout de 25 s s'ils sont bloqués).
+- Le TPS avec 12 RagoBots par partie, et le plafond de 24.
+- L'équilibre : vie des Tours 100, siège 2/3, tir 4 toutes les 2 s, cercle de 6, gold 2/6, boucliers à 12:00, fin à 35:00.
+- Le rythme de l'équipement des RagoBots (mailles à la vague 6, fer à la 12).
+- La map en jeu : son allure, la largeur des voies, les distances des Bosquets (3 blocs) et des Ruines.
+- Les RagoBots en attente (spectateurs) : invisibles pour les joueurs et absents de la liste Tab ?
