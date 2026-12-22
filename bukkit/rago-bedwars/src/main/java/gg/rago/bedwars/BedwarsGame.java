@@ -1045,16 +1045,13 @@ class BedwarsGame {
 
     /**
      * A map's name as the players read it: its world's name with a space between its words
-     * (RagoSakura: Rago Sakura; ArchwayFFA: Archway FFA; bw_demo: bw demo).
+     * (RagoSakura: Rago Sakura; ArchwayFFA: Archway FFA); a name in small letters or with dashes as it
+     * is (bw-demo).
      */
     static String mapName(String world) {
         StringBuilder name = new StringBuilder();
         for (int i = 0; i < world.length(); i++) {
             char c = world.charAt(i);
-            if (c == '_' || c == '-') {
-                name.append(' ');
-                continue;
-            }
             if (i > 0 && Character.isUpperCase(c)) {
                 char before = world.charAt(i - 1);
                 boolean wordStarts = i + 1 < world.length() && Character.isLowerCase(world.charAt(i + 1));
@@ -1064,7 +1061,7 @@ class BedwarsGame {
             }
             name.append(c);
         }
-        return name.toString().trim().replaceAll(" +", " ");
+        return name.toString();
     }
 
     /** True if this death is the last of the player (their bed is gone). */

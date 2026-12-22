@@ -36,6 +36,6 @@ class SidebarModeTest {
         assertEquals("Ctf Bridge", BedwarsGame.mapName("CtfBridge"));
         assertEquals("Nebuc", BedwarsGame.mapName("Nebuc"));
         assertEquals("aquarium", BedwarsGame.mapName("aquarium"), "a name in small letters as it is");
-        assertEquals("bw demo 1", BedwarsGame.mapName("bw_demo-1"), "underscores and dashes: spaces");
+        assertEquals("bw-demo", BedwarsGame.mapName("bw-demo"), "dashes kept");
     }
 }
